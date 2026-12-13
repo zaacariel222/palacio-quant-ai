@@ -118,7 +118,8 @@ def test_stop_loss_between_cycles_emits_risk_and_order_events(tmp_path):
     price[0] = "90"
     assert service.protect()[0][0] == "stop_loss"
     types = [e["type"] for e in service.store.office_events()]
-    assert types == ["risk_approved", "simulation_order_created", "risk_approved", "simulation_order_closed"]
+    assert types == ["risk_approved", "simulation_order_created", "risk_approved", "simulation_order_closed",
+                     "portfolio_updated"]
     wallet = service.wallet()
     assert wallet["realized_pnl"] < 0 and wallet["trades"] == 2 and not wallet["open_positions"]
     assert wallet["equity"] == pytest.approx(10000 + wallet["realized_pnl"])

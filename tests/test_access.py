@@ -296,6 +296,20 @@ def test_signals_are_scored_at_a_fixed_horizon(service):
     assert card["judged"] == 2 and card["accuracy_pct"] == 50 and not card["conclusive"]
 
 
+def test_window_report_measures_closed_trades(service):
+    from conftest import order, quote
+    from palacio.evaluation import window_report
+    now = utcnow()
+    for price in ("110", "90"):
+        assert service.broker.execute(order(now=now, qty="1"), quote(at=now), now)[1]
+        assert service.broker.protect(quote(price, at=now), now)[0][2]
+        now += timedelta(seconds=301)
+    report = window_report(service.store, service.cache, "90d", ["BTCUSDT"], "1h")
+    assert report["closed_trades"] == 2 and report["win_rate_pct"] == 50
+    assert report["profit_factor"] == pytest.approx(report["gross_profit"] / report["gross_loss"], abs=1e-3)
+    assert report["expectancy"] == pytest.approx(report["realized_pnl"] / 2, abs=1e-5)
+
+
 def test_evaluation_and_muse_routes(client):
     for path in ("/wallet", "/evaluation/24h", "/events", "/api/wallet", "/api/orders", "/api/evaluation/7d",
                  "/api/ai/performance", "/api/office", "/api/system/services"):

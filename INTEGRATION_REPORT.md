@@ -1,4 +1,6 @@
-# Relatório de integração — `integration/palacio-quant-core`
+# Relatório de integração
+
+Primeira parte: `integration/palacio-quant-core`. A versão oficial está na última seção.
 
 ## Histórico
 O merge `4e81ae2` registra `b1fbfcf` (Muse) como ancestral, com a árvore baseada no código auditado.
@@ -28,17 +30,27 @@ cenários de teste.
 - `/ws/events` publica `agent.report` e `cycle.finished` (não mais `agent.started`/`cycle.started`).
 - Com token configurado, o WebSocket exige o token como primeira mensagem.
 
-## Sobre o Lovable e o Muse
-Não há código do Lovable neste repositório, então a compatibilidade com o escritório 3D **não foi
-testada**. A branch `muse/market-intelligence` avançou depois (ver a última seção). Se o Muse
-for publicar um coletor da Binance, deve partir desta branch e usar `src/palacio/data/binance.py`.
+---
 
-## Atualização: `muse/market-intelligence` (`c692b14`, 12/12 22:36) — NÃO integrado
-Publicado durante esta integração e identificado pelo autor como "Fase 02 (1/2)".
-Traz `binance_rest.py`, `binance_ws.py` (fluxo em tempo real, que aqui não existe), `market_store.py`,
-`simulation/wallet.py` e `events/catalog.py`. Parte sobrepõe o que já há nesta branch.
+# Versão oficial — `integration/palacio-quant-official`
 
-- Testes: aqui a coleta falha por falta de `httpx`; com um substituto vazio de `httpx`, 21 aprovados.
-  O commit não altera testes, portanto **os módulos novos não têm cobertura**.
-- Não passou por auditoria de código. Revisar quando a fase for concluída; o candidato natural a
-  portar é o WebSocket da Binance.
+Parte de `84a5469`. Os merges registram `muse/market-intelligence` até `e882f40` como ancestral, mantendo a árvore auditada.
+`feat/base-simulacao` e `main` já estavam contidas. **Um PR para a `main` remove a árvore antiga do Muse** (recuperável no histórico).
+
+| Ideia do Muse | Como entrou |
+|---|---|
+| Fluxo WebSocket da Binance | `data/stream.py`: reescrito, com horário da corretora e reconexão testada |
+| Fontes públicas (notícias, Fear & Greed, on-chain, macro) | `data/intelligence.py`: fonte fora do ar vira erro, nunca dado simulado |
+| Catálogo de 14 eventos | `events.py`: persistido, com cursor e entrega entre processos |
+| Carteira, avaliação por janela, scorecard | `service.wallet()` e `evaluation.py`, com custos e horizonte corrigidos |
+| Verificação numérica das respostas de IA | `ai/gateway.py`: número sem origem vira WAIT |
+| Rotas `/wallet`, `/evaluation`, `/events`, tipo de inteligência | `api/compat.py`, agora com login |
+
+Não portados: provedores simulados, motor de risco do Muse, reuniões extraordinárias (repetiriam decisões no mesmo candle),
+execução parcial, Sharpe/Sortino por ciclo e `assets/` 3D (pertence ao frontend, e o arquivo está corrompido).
+
+## Mudanças para quem já usava a API
+- Tudo, exceto `/health` e a página `/painel`, exige login. Sem login configurado a API responde 503.
+- `/ws/events` usa os 14 eventos (antes `agent.report`/`cycle.finished`) e começa com `connected`.
+- O Compose exige `POSTGRES_PASSWORD`. A carteira de um SQLite anterior é importada se continuar no mesmo arquivo;
+  **não há migração automática de SQLite para PostgreSQL**.

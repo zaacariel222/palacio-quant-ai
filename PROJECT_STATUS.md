@@ -1,55 +1,51 @@
 # Estado do projeto — atualizado em 12/12/2026
 
-Branch ativa: `integration/palacio-quant-core`. `main` contém a versão v0.1.0 do Muse, intocada.
-**Dinheiro real: não existe caminho no código.**
+Backend oficial: branch `integration/palacio-quant-official`. `main` segue intocada (v0.1.0 do Muse).
+**Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
 
-## Implementado e testado (automatizado, com dublês no lugar de Binance e IA)
-- Coletor de candles públicos: paginação, cache, validação, lacunas, duplicatas, limites de API
-- Backtesting (custos, latência, liquidez, métricas, fora da amostra, walk-forward)
-- Monte Carlo até 10.000; NEURAL de referência
-- 24 agentes no fluxo; hierarquia; memória individual e coletiva
-- LangGraph; motor de risco; corretora simulada persistente; parada de emergência
-- API FastAPI, WebSockets, token; custos e orçamento de IA; recuperação de falhas
-- Docker: o CI constrói e verifica `/health` com o coletor desligado
+## Verificado com serviço real (12/12/2026)
+- Binance, dados públicos: REST (relógio, 299 candles de 1 h × 5 ativos sem lacunas, preços, livro) e WebSocket.
+- API e trabalhador em processos separados: 2 reuniões com dados reais, os 24 agentes e os eventos recebidos ao vivo;
+  trabalhador morto à força voltou a operar em 28 s, sem repetir reunião nem mudar a carteira (SQLite local).
+- Fear & Greed, blockchain.info, BLS e Treasury responderam. CoinDesk (HTTP 429) e Cointelegraph (DNS) falharam aqui:
+  ORACLE ficou sem notícias, e assim foi registrado.
 
-## Depende de serviço externo — NÃO verificado contra o serviço real
-| Item | O que falta |
+## Coberto só por testes automatizados
+- Stop-loss, take profit, liquidação, duplicidade, verificação independente, reconciliação, trava de escritor único.
+- Login, papéis, 2FA e sessões, com chaves geradas no teste (nenhum projeto Supabase foi usado).
+- IA: autorização, orçamento, modelos por agente (respostas falsas; **nenhuma chamada real, nenhum gasto**).
+- PostgreSQL, Redis, Docker Compose, HTTPS/WSS local, reinício e backup: somente no CI do GitHub.
+
+## Quem usa IA
+| Tipo | Agentes |
 |---|---|
-| Binance (dados reais) | rodar fora deste ambiente (acesso bloqueado aqui); **nenhum dado real foi usado** |
-| Claude, Grok, OpenAI, Gemini, modelo local | chaves no `.env`; **nenhuma chamada real feita** |
-| Frontend Lovable | código/contrato do escritório 3D |
+| Podem usar IA (hoje desconectados) | ORACLE, PULSE, SUPERVISOR, CHALLENGER, STRATEGIST, MAGNUS |
+| Cálculo, estatística ou regras | os outros 18 |
 
-## Agentes sem contribuição hoje
-ORACLE e PULSE (sem fonte de notícias/redes), LEVIATHAN e MACRO (sem fonte). Sem chave de IA também
-ficam desconectados SUPERVISOR, CHALLENGER, STRATEGIST e MAGNUS, e o sistema decide WAIT
-(ou usa regras fixas, se `PALACIO_RULES_FALLBACK=1`).
+Sem IA, ORACLE e PULSE usam regras sobre fontes públicas; os do Conselho ficam desconectados e a decisão é WAIT
+(ou regras fixas, com `PALACIO_RULES_FALLBACK=1`).
 
-## Trabalho paralelo
-`muse/market-intelligence` (`c692b14`) ainda não foi auditado nem integrado: ver
-`INTEGRATION_REPORT.md`.
+## Depende do proprietário
+1. Servidor e DNS para `api.quant.palaciododigital.com.br` (custo a aprovar).
+2. Projeto Supabase: URL e papel `proprietario` na primeira conta.
+3. Domínio do Lovable para `PALACIO_CORS_ORIGINS`, e teste com o frontend real.
+4. Chave de IA, `PALACIO_AI_MAX_DAILY_USD` e autorização no painel, se quiser IA.
+5. Revisar os limites de `config/risk_limits.yaml` e decidir sobre o PR para a `main`.
 
-## Pendente, em ordem sugerida
-1. Rodar `sync` + `backtest` com dados reais e revisar resultados.
-2. **Stop-loss determinístico** (hoje só o MAGNUS fecha posições).
-3. Conectar uma IA e conferir custo e qualidade reais.
-4. Fontes para ORACLE, PULSE, LEVIATHAN, MACRO.
-5. PostgreSQL + Alembic e Redis (hoje: SQLite e fila em processo).
-6. Binance Spot Testnet com host fixo.
-7. Alertas externos, métricas, multiusuário (SaaS), TLS.
-
-## Limitações conhecidas
-Ver `docs/risco.md`.
+## Próximos passos técnicos
+Dias de simulação contínua antes de julgar estratégias; cópia dos backups fora do servidor; envio dos alertas do
+Prometheus (hoje só aparecem nele); filtros de lote/tick; escalar a API além de um processo exige limite de chamadas compartilhado.
 
 ## Executar
 ```bash
-cp .env.example .env            # defina PALACIO_API_TOKEN
-docker compose up -d --build
-docker compose exec palacio python -m palacio sync --symbol BTCUSDT --interval 1h --days 365
-docker compose exec palacio python -m palacio backtest --symbol BTCUSDT --strategy sma_cross
-docker compose exec palacio python -m palacio halt     # parada de emergência (resume desfaz)
+cp .env.example .env
+docker compose up -d --build                         # + --profile publico (HTTPS) · --profile monitor (Prometheus)
+docker compose exec worker python -m palacio validate-binance
+docker compose exec worker python -m palacio halt    # parada (--liquidate fecha posições; resume retoma)
+sh infra/restore.sh backups/ARQUIVO.dump             # restaura um backup
 ```
 
-## Custo de IA (estimativa)
+## Custo de IA (estimativa da versão anterior, não medida em uso real)
 Entrada medida: ~3,7 mil tokens por ciclo em 4 chamadas (caracteres ÷ 4; dados de teste).
 Saída suposta: 300–700 tokens por chamada. 2 ativos, candles de 1h (48 ciclos/dia), 30 dias:
 
@@ -60,5 +56,5 @@ Saída suposta: 300–700 tokens por chamada. 2 ativos, candles de 1h (48 ciclos
 | Opus 5.5 | 56 – 102 |
 
 Preços em <https://platform.claude.com/docs/en/about-claude/pricing>, consultados em 12/12/2026.
-Outros provedores não foram estimados. Os tetos em `config/models.yaml` (US$ 2/dia, 500 mil tokens)
-bloqueiam o plano Opus antes do fim do dia. Servidor não incluído.
+Outros provedores não foram estimados. A configuração atual mistura Haiku e Sonnet; o gasto fica limitado pelo
+menor valor entre `PALACIO_AI_MAX_DAILY_USD` e o orçamento do painel. Servidor não incluído.

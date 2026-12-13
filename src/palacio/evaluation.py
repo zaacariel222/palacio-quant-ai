@@ -10,7 +10,8 @@ from palacio.schemas import utcnow
 
 HORIZON_CANDLES = 24
 MIN_SAMPLES = 30
-WINDOWS = {"1h": timedelta(hours=1), "24h": timedelta(hours=24), "7d": timedelta(days=7), "30d": timedelta(days=30)}
+WINDOWS = {"1h": timedelta(hours=1), "24h": timedelta(hours=24), "7d": timedelta(days=7), "30d": timedelta(days=30),
+           "90d": timedelta(days=90)}
 
 
 def record_signals(store, meeting: dict, candles, interval: str) -> None:
@@ -67,6 +68,7 @@ def window_report(store, cache, window: str, symbols, interval: str) -> dict:
     fills = store.fills(start)
     equity = [float(e["equity"]) for e in reversed(store.events("equity", since=start))]
     closed = [float(f["realized_pnl"]) for f in fills if f["realized_pnl"] is not None]
+    gains, losses = sum(p for p in closed if p > 0), -sum(p for p in closed if p < 0)
     peak, drawdown = 0.0, 0.0
     for value in equity:
         peak = max(peak, value)
@@ -83,6 +85,9 @@ def window_report(store, cache, window: str, symbols, interval: str) -> dict:
     return {
         "window": window, "since": start, "fills": len(fills), "closed_trades": len(closed),
         "win_rate_pct": round(sum(p > 0 for p in closed) / len(closed) * 100, 1) if closed else None,
+        "expectancy": round(sum(closed) / len(closed), 6) if closed else None,
+        "gross_profit": round(gains, 6), "gross_loss": round(losses, 6),
+        "profit_factor": round(gains / losses, 4) if losses else None,
         "realized_pnl": round(sum(closed), 6), "fees": round(sum(float(f["fee"]) for f in fills), 6),
         "slippage": round(sum(float(f["slippage"]) for f in fills), 6),
         "equity_points": len(equity),

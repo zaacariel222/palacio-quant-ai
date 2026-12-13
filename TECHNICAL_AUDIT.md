@@ -71,3 +71,28 @@ formato diferente), `risk_limits.yaml`, `models.yaml`, `pyproject.toml`, Docker 
 - `test_evidence_requires_source`: não tenta criar evidência sem fonte.
 - `test_full_cycle_produces_meeting`: a checagem de risco só roda se houver ordem (a decisão foi WAIT).
 - `test_circuit_breaker_blocks_after_losses`: alimenta o breaker à mão; o sistema nunca faz isso.
+
+---
+
+# Atualização: Muse Fases 02 e 03 (`791f788` → `e882f40`)
+
+Testes do Muse nesta máquina: 38 aprovados em `791f788`, 58 em `e882f40`. As sondas abaixo rodaram em `791f788`;
+`risk/engine.py` não mudou depois disso.
+
+| # | Falha | Evidência |
+|---|---|---|
+| 1 | 59% + 14% de exposição continua aprovado com limite de 60% | sonda |
+| 2 | BUY sem volatilidade, quantidade ou preço continua aprovado | sonda |
+| 3 | `record_trade_result` continua sem ser chamado: bloqueio por perdas não atua | busca no código |
+| 4 | WebSocket não conecta com `websockets` 17.4: passa `ssl=None` para `wss://` | execução real, 4 reconexões silenciosas |
+| 5 | PnL realizado omite a taxa de compra (−0,0502 informado; −0,1502 no patrimônio) | sonda |
+| 6 | Candle ainda em formação entra nos cálculos | execução real |
+| 7 | API sem login; eventos só em memória, invisíveis entre API e serviço | leitura |
+| 8 | Orçamento de IA só em memória (zera ao reiniciar); chave do Gemini na URL | leitura |
+| 9 | `net_profit` é o total da carteira em todas as janelas; Sharpe usa √365 sobre pontos por ciclo | leitura |
+| 10 | Acerto dos agentes julgado no ciclo seguinte, sem horizonte fixo | leitura |
+| 11 | `docs/deployment.md` e `docs/DEPLOYMENT.md` colidem no Windows | extração |
+| 12 | `muse/3d-assets`: `chair-desk.glb` é texto base64, não GLB binário; não abre num visualizador 3D | leitura dos bytes |
+
+A alegação de que a Binance funciona foi confirmada por execução própria: REST sim; o cliente WebSocket do Muse, não
+(com a versão testada). O serviço contínuo descrito pelo Muse roda em outra máquina e não foi verificado.

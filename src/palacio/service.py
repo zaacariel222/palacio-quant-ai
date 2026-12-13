@@ -204,6 +204,10 @@ class Service:
             self._save_marks(quotes)
             if any(fill for _, _, fill in done):
                 self.store.log("equity", {"at": utcnow().isoformat(), "equity": str(equity)})
+                after = self.broker.snapshot()
+                self.office.emit(EventType.PORTFOLIO_UPDATED, activity="Carteira virtual atualizada",
+                                 payload={"cash": after.cash, "equity": equity, "positions": after.positions,
+                                          "protection": after.protection})
         return done
 
     def _on_order(self, decision, result, fill, origin) -> None:
