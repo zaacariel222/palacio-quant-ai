@@ -67,11 +67,9 @@ loader.setDRACOLoader(draco)
 const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
 
 const data = await (await fetch('../assets/characters/employees.json')).json()
-const [male, female, ual1, ual2, desk, chair] = await Promise.all([
-  load('../assets/characters/body-male.gltf'),
-  load('../assets/characters/body-female.gltf'),
-  load('../assets/animations/ual1-office.gltf'),
-  load('../assets/animations/ual2-office.gltf'),
+const [male, female, desk, chair] = await Promise.all([
+  load('../assets/characters/body-male-anim.gltf'),
+  load('../assets/characters/body-female-anim.gltf'),
   load('../assets/furniture/desk.gltf'),
   load('../assets/furniture/chair-desk.gltf'),
 ])
@@ -81,7 +79,6 @@ async function hairFor(file) {
   return hairCache[file]
 }
 
-const clips = [...ual1.animations, ...ual2.animations]
 const employees = []
 const deptRows = {}
 data.employees.forEach((e, i) => {
@@ -98,12 +95,18 @@ for (const e of data.employees) {
       o.material.color = new THREE.Color(e.skin_tone)
     }
   })
-  // cabelo anexado ao osso da cabeça
+  // cabelo: remonta o esqueleto do cabelo sobre os ossos do corpo (mesmos nomes)
   const hair = await hairFor(e.hair_file)
   const hairClone = SkeletonUtils.clone(hair.scene)
-  let head = null
-  model.traverse((o) => { if (o.isBone && /head/i.test(o.name) && !head) head = o })
-  if (head) head.add(hairClone)
+  const bodyBones = {}
+  model.traverse((o) => { if (o.isBone) bodyBones[o.name] = o })
+  hairClone.traverse((o) => {
+    if (o.isSkinnedMesh && o.skeleton) {
+      const bones = o.skeleton.bones.map((b) => bodyBones[b.name] || b)
+      o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
+    }
+  })
+  model.add(hairClone)
   // mesa na grade do departamento
   const row = deptRows[e.department]
   const col = data.employees.filter((x) => x.department === e.department).indexOf(e)
@@ -115,7 +118,7 @@ for (const e of data.employees) {
   const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.1); scene.add(c)
   const mixer = new THREE.AnimationMixer(model)
   const actions = {}
-  for (const clip of clips) actions[clip.name] = mixer.clipAction(clip)
+  for (const clip of base.animations) actions[clip.name] = mixer.clipAction(clip)
   const emp = { data: e, model, mixer, actions, current: null, home, target: home.clone(), state: 'work' }
   employees.push(emp)
   play(emp, 'Sitting_Idle_Loop')
