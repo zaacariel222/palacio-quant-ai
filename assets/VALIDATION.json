@@ -2,8 +2,8 @@
  "total": 106,
  "valid": 106,
  "invalid": [],
- "totalBytes": 31610949,
- "totalTriangles": 423339,
+ "totalBytes": 31622179,
+ "totalTriangles": 423375,
  "assets": [
   {
    "file": "assets/animations/ual1-office.gltf",
@@ -67,7 +67,7 @@
   },
   {
    "file": "assets/building/building-completo.gltf",
-   "bytes": 2756646,
+   "bytes": 2759799,
    "ok": true,
    "issues": [],
    "meshes": 996,
@@ -77,19 +77,7 @@
    "animations": [
     "separar_andares",
     "reconstruir_edificio",
-    "separar_andares",
-    "reconstruir_edificio",
-    "separar_andares",
-    "reconstruir_edificio",
-    "separar_andares",
-    "reconstruir_edificio",
-    "separar_andares",
-    "reconstruir_edificio",
-    "separar_andares",
-    "reconstruir_edificio",
-    "separar_andares",
     "elevador",
-    "portas_automaticas",
     "portas_automaticas",
     "veiculo_estacionando"
    ],
@@ -99,11 +87,11 @@
   },
   {
    "file": "assets/building/building-facade.gltf",
-   "bytes": 160320,
+   "bytes": 162043,
    "ok": true,
    "issues": [],
-   "meshes": 194,
-   "triangles": 2460,
+   "meshes": 196,
+   "triangles": 2484,
    "skins": 0,
    "joints": 0,
    "animations": [],
@@ -113,7 +101,7 @@
   },
   {
    "file": "assets/building/building-roof.gltf",
-   "bytes": 14905,
+   "bytes": 14906,
    "ok": true,
    "issues": [],
    "meshes": 16,
@@ -141,7 +129,7 @@
   },
   {
    "file": "assets/building/floor-01.gltf",
-   "bytes": 407422,
+   "bytes": 407742,
    "ok": true,
    "issues": [],
    "meshes": 164,
@@ -155,7 +143,7 @@
   },
   {
    "file": "assets/building/floor-02.gltf",
-   "bytes": 216576,
+   "bytes": 216896,
    "ok": true,
    "issues": [],
    "meshes": 140,
@@ -169,7 +157,7 @@
   },
   {
    "file": "assets/building/floor-03.gltf",
-   "bytes": 225718,
+   "bytes": 226038,
    "ok": true,
    "issues": [],
    "meshes": 152,
@@ -183,7 +171,7 @@
   },
   {
    "file": "assets/building/floor-04.gltf",
-   "bytes": 207769,
+   "bytes": 208089,
    "ok": true,
    "issues": [],
    "meshes": 130,
@@ -197,7 +185,7 @@
   },
   {
    "file": "assets/building/floor-05.gltf",
-   "bytes": 1030285,
+   "bytes": 1030605,
    "ok": true,
    "issues": [],
    "meshes": 146,
@@ -211,7 +199,7 @@
   },
   {
    "file": "assets/building/floor-06.gltf",
-   "bytes": 1006853,
+   "bytes": 1007173,
    "ok": true,
    "issues": [],
    "meshes": 119,
@@ -225,7 +213,7 @@
   },
   {
    "file": "assets/building/landscape.gltf",
-   "bytes": 612912,
+   "bytes": 614168,
    "ok": true,
    "issues": [],
    "meshes": 75,
@@ -239,7 +227,7 @@
   },
   {
    "file": "assets/building/parking.gltf",
-   "bytes": 117747,
+   "bytes": 118051,
    "ok": true,
    "issues": [],
    "meshes": 41,
@@ -253,11 +241,11 @@
   },
   {
    "file": "assets/building/reception.gltf",
-   "bytes": 32288,
+   "bytes": 33460,
    "ok": true,
    "issues": [],
-   "meshes": 34,
-   "triangles": 706,
+   "meshes": 35,
+   "triangles": 718,
    "skins": 0,
    "joints": 0,
    "animations": [],
@@ -623,7 +611,7 @@
   },
   {
    "file": "assets/characters/outfits/analista-f.gltf",
-   "bytes": 1519509,
+   "bytes": 1519628,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -654,7 +642,7 @@
   },
   {
    "file": "assets/characters/outfits/analista-m.gltf",
-   "bytes": 1481098,
+   "bytes": 1481260,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -685,7 +673,7 @@
   },
   {
    "file": "assets/characters/outfits/cientista-f.gltf",
-   "bytes": 1507118,
+   "bytes": 1507390,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -716,7 +704,7 @@
   },
   {
    "file": "assets/characters/outfits/cientista-m.gltf",
-   "bytes": 1464903,
+   "bytes": 1465065,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -747,7 +735,7 @@
   },
   {
    "file": "assets/characters/outfits/executivo-f.gltf",
-   "bytes": 1511016,
+   "bytes": 1511098,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -778,7 +766,7 @@
   },
   {
    "file": "assets/characters/outfits/executivo-m.gltf",
-   "bytes": 1472610,
+   "bytes": 1472733,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -809,7 +797,7 @@
   },
   {
    "file": "assets/characters/outfits/magnus.gltf",
-   "bytes": 1472595,
+   "bytes": 1472714,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -840,7 +828,7 @@
   },
   {
    "file": "assets/characters/outfits/recepcionista.gltf",
-   "bytes": 1506858,
+   "bytes": 1506956,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -871,7 +859,7 @@
   },
   {
    "file": "assets/characters/outfits/risco-f.gltf",
-   "bytes": 1509427,
+   "bytes": 1509692,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -902,7 +890,7 @@
   },
   {
    "file": "assets/characters/outfits/risco-m.gltf",
-   "bytes": 1471014,
+   "bytes": 1471313,
    "ok": true,
    "issues": [],
    "meshes": 4,

@@ -19,6 +19,118 @@
    "bytes": 376728
   },
   {
+   "file": "assets/building/building-base.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 2223
+  },
+  {
+   "file": "assets/building/building-completo.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 2759799
+  },
+  {
+   "file": "assets/building/building-facade.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 162043
+  },
+  {
+   "file": "assets/building/building-roof.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 14906
+  },
+  {
+   "file": "assets/building/elevator.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 10037
+  },
+  {
+   "file": "assets/building/floor-01.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 407742
+  },
+  {
+   "file": "assets/building/floor-02.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 216896
+  },
+  {
+   "file": "assets/building/floor-03.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 226038
+  },
+  {
+   "file": "assets/building/floor-04.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 208089
+  },
+  {
+   "file": "assets/building/floor-05.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 1030605
+  },
+  {
+   "file": "assets/building/floor-06.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 1007173
+  },
+  {
+   "file": "assets/building/landscape.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 614168
+  },
+  {
+   "file": "assets/building/parking.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 118051
+  },
+  {
+   "file": "assets/building/reception.gltf",
+   "category": "building",
+   "pack": "Edifício corporativo procedural Palácio Digital 4.0",
+   "source": "scripts/build-building.mjs",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 33460
+  },
+  {
    "file": "assets/characters/body-female-anim.gltf",
    "category": "characters",
    "pack": "Quaternius Universal Base Characters + Universal Animation Library (animações fundidas)",
@@ -208,7 +320,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1527591
+   "bytes": 1519628
   },
   {
    "file": "assets/characters/outfits/analista-m.gltf",
@@ -216,7 +328,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1490275
+   "bytes": 1481260
   },
   {
    "file": "assets/characters/outfits/cientista-f.gltf",
@@ -224,7 +336,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1506130
+   "bytes": 1507390
   },
   {
    "file": "assets/characters/outfits/cientista-m.gltf",
@@ -232,7 +344,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1464915
+   "bytes": 1465065
   },
   {
    "file": "assets/characters/outfits/executivo-f.gltf",
@@ -240,7 +352,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1513166
+   "bytes": 1511098
   },
   {
    "file": "assets/characters/outfits/executivo-m.gltf",
@@ -248,7 +360,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1475775
+   "bytes": 1472733
   },
   {
    "file": "assets/characters/outfits/magnus.gltf",
@@ -256,7 +368,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1475760
+   "bytes": 1472714
   },
   {
    "file": "assets/characters/outfits/recepcionista.gltf",
@@ -264,7 +376,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1509820
+   "bytes": 1506956
   },
   {
    "file": "assets/characters/outfits/risco-f.gltf",
@@ -272,7 +384,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1508336
+   "bytes": 1509692
   },
   {
    "file": "assets/characters/outfits/risco-m.gltf",
@@ -280,7 +392,7 @@
    "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
    "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
-   "bytes": 1470525
+   "bytes": 1471313
   },
   {
    "file": "assets/environment/building-a.gltf",
@@ -667,6 +779,70 @@
    "bytes": 8256
   },
   {
+   "file": "assets/textures/asphalt.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 58415
+  },
+  {
+   "file": "assets/textures/floor-carpet.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 70749
+  },
+  {
+   "file": "assets/textures/floor-marble.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 197799
+  },
+  {
+   "file": "assets/textures/floor-wood.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 226765
+  },
+  {
+   "file": "assets/textures/grass.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 170039
+  },
+  {
+   "file": "assets/textures/normal-noise.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 450772
+  },
+  {
+   "file": "assets/textures/roughness-noise.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 303778
+  },
+  {
+   "file": "assets/textures/sidewalk.png",
+   "category": "textures",
+   "pack": "Texturas procedurais Palácio Digital",
+   "source": "scripts/make-textures.py",
+   "license": "Palácio Digital (gerado proceduralmente, uso comercial livre)",
+   "bytes": 236872
+  },
+  {
    "file": "assets/vehicles/delivery.gltf",
    "category": "vehicles",
    "pack": "Kenney Car Kit",
@@ -739,6 +915,6 @@
    "bytes": 118666
   }
  ],
- "total_assets": 92,
- "total_bytes": 24835393
+ "total_assets": 114,
+ "total_bytes": 33337368
 }

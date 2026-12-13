@@ -52,9 +52,30 @@ function dominantJoint(joints, weights, v, jointNames) {
   return jointNames[best];
 }
 
+function dequantScale(accessor) {
+  // Corpos UBC quantizados (KHR_mesh_quantization): int16 normalizado = metros (volume 1.0).
+  // Sem desquantizar, as cascas saem 32767x maiores e somem na renderização.
+  if (!accessor.getNormalized()) return 1;
+  const ct = accessor.getComponentType();
+  if (ct === 5122) return 1 / 32767; // SHORT
+  if (ct === 5120) return 1 / 127; // BYTE
+  if (ct === 5123) return 1 / 65535; // UNSIGNED_SHORT
+  if (ct === 5121) return 1 / 255; // UNSIGNED_BYTE
+  return 1;
+}
+
 function shellMesh(doc, bodyPrim, jointNames, regionNames, offset, colorFn) {
-  const pos = bodyPrim.getAttribute('POSITION').getArray();
-  const nor = bodyPrim.getAttribute('NORMAL').getArray();
+  const posAcc = bodyPrim.getAttribute('POSITION');
+  const norAcc = bodyPrim.getAttribute('NORMAL');
+  const ps = dequantScale(posAcc), ns = dequantScale(norAcc);
+  const posRaw = posAcc.getArray(), norRaw = norAcc.getArray();
+  const pos = new Float32Array(posRaw.length), nor = new Float32Array(norRaw.length);
+  for (let i = 0; i < posRaw.length; i++) pos[i] = posRaw[i] * ps;
+  for (let v = 0; v < norRaw.length / 3; v++) {
+    let nx = norRaw[v * 3] * ns, ny = norRaw[v * 3 + 1] * ns, nz = norRaw[v * 3 + 2] * ns;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nor[v * 3] = nx / len; nor[v * 3 + 1] = ny / len; nor[v * 3 + 2] = nz / len;
+  }
   const jnt = bodyPrim.getAttribute('JOINTS_0').getArray();
   const wgt = bodyPrim.getAttribute('WEIGHTS_0').getArray();
   const idx = bodyPrim.getIndices().getArray();
@@ -147,9 +168,33 @@ function torusPrim(doc, cx, cy, cz, r, tube, jointIdx, color, axis = 'z') {
     .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(I)));
 }
 
+function inv4(m) {
+  const a = m;
+  const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4],
+    b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6],
+    b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12],
+    b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+  let det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+  det = 1 / det;
+  return [
+    (a[5] * b11 - a[6] * b10 + a[7] * b09) * det, (a[2] * b10 - a[1] * b11 - a[3] * b09) * det,
+    (a[13] * b05 - a[14] * b04 + a[15] * b03) * det, (a[10] * b04 - a[9] * b05 - a[11] * b03) * det,
+    (a[6] * b08 - a[4] * b11 - a[7] * b07) * det, (a[0] * b11 - a[2] * b08 + a[3] * b07) * det,
+    (a[14] * b02 - a[12] * b05 - a[15] * b01) * det, (a[8] * b05 - a[10] * b02 + a[11] * b01) * det,
+    (a[4] * b10 - a[5] * b08 + a[7] * b06) * det, (a[1] * b08 - a[0] * b10 - a[3] * b06) * det,
+    (a[12] * b04 - a[13] * b02 + a[15] * b00) * det, (a[9] * b02 - a[8] * b04 - a[11] * b00) * det,
+    (a[5] * b07 - a[4] * b09 - a[6] * b06) * det, (a[0] * b09 - a[1] * b07 + a[2] * b06) * det,
+    (a[13] * b01 - a[12] * b03 - a[14] * b00) * det, (a[8] * b03 - a[9] * b01 + a[10] * b00) * det,
+  ];
+}
+
 function bonePos(doc, name) {
-  const node = doc.getRoot().listNodes().find((n) => n.getName() === name);
-  const m = node.getWorldMatrix();
+  // Posição do osso no espaço bind (origem no quadril), via inversa da IBM.
+  // Usar a matriz mundial da cena deslocava os acessórios ~0,95 m para cima.
+  const skin = doc.getRoot().listNodes().find((n) => n.getMesh() && /SuperHero/i.test(n.getName())).getSkin();
+  const idx = skin.listJoints().findIndex((j) => j.getName() === name);
+  const ibm = skin.getInverseBindMatrices().getArray();
+  const m = inv4(Array.from(ibm.slice(idx * 16, idx * 16 + 16)));
   return [m[12], m[13], m[14]];
 }
 function jointIndex(doc, skin, name) {
@@ -166,15 +211,16 @@ async function buildOutfit(bodyFile, outfitName, spec) {
   const jointNames = skin.listJoints().map((j) => j.getName());
   const bodyPrim = bodyNode.getMesh().listPrimitives()[0];
   const material = doc.createMaterial(`Roupa-${outfitName}`)
-    .setBaseColorFactor([1, 1, 1, 1]).setRoughnessFactor(0.85).setMetallicFactor(0.0);
+    .setBaseColorFactor([1, 1, 1, 1]).setRoughnessFactor(0.85).setMetallicFactor(0.0)
+    .setDoubleSided(true);
   const mesh = doc.createMesh(`Outfit-${outfitName}`);
   const add = (prim) => { if (prim) { prim.setMaterial(material); mesh.addPrimitive(prim); } };
 
   const shirtTriangle = (base) => (x, y, z) => {
-    // triângulo da camisa no peito: frente (z>0.05), centro (|x|<0.07), parte alta do torso
-    return (z > 0.05 && Math.abs(x) < 0.07 && y > 1.25) ? C('#F8FAFC') : C(base);
+    // triângulo da camisa no peito (espaço bind desquantizado: torso y 0–0.77, frente +z)
+    return (z > 0.08 && Math.abs(x) < 0.07 && y > 0.35) ? C('#F8FAFC') : C(base);
   };
-  const stripe = (base, accent) => (x, y, z) => (y > 1.18 && y < 1.26) ? C(accent) : C(base);
+  const stripe = (base, accent) => (x, y, z) => (y > 0.30 && y < 0.38) ? C(accent) : C(base);
 
   // torso
   add(shellMesh(doc, bodyPrim, jointNames, REGIONS.torso, spec.torsoOffset || 0.02,
@@ -200,22 +246,22 @@ async function buildOutfit(bodyFile, outfitName, spec) {
   const handL = bonePos(doc, 'hand_l'), handR = bonePos(doc, 'hand_r');
   const wristL = bonePos(doc, 'lowerarm_l');
   if (spec.tie) {
-    add(boxPrim(doc, chest[0], chest[1] + 0.02, chest[2] + 0.16, 0.055, 0.30, 0.015, jointIndex(doc, skin, 'spine_03'), C(spec.tie)));
-    add(boxPrim(doc, chest[0], chest[1] + 0.19, chest[2] + 0.155, 0.045, 0.05, 0.02, jointIndex(doc, skin, 'spine_03'), C(spec.tie)));
+    add(boxPrim(doc, chest[0], chest[1] + 0.02, chest[2] + 0.135, 0.055, 0.30, 0.015, jointIndex(doc, skin, 'spine_03'), C(spec.tie)));
+    add(boxPrim(doc, chest[0], chest[1] + 0.19, chest[2] + 0.13, 0.045, 0.05, 0.02, jointIndex(doc, skin, 'spine_03'), C(spec.tie)));
   }
   if (spec.watch) {
     add(torusPrim(doc, (wristL[0] + handL[0]) / 2, (wristL[1] + handL[1]) / 2, (wristL[2] + handL[2]) / 2, 0.045, 0.012, jointIndex(doc, skin, 'hand_l'), C(spec.watch), 'x'));
   }
   if (spec.glasses) {
     const j = jointIndex(doc, skin, 'Head');
-    add(torusPrim(doc, head[0] - 0.045, head[1] + 0.03, head[2] + 0.085, 0.028, 0.004, j, C('#1F2937'), 'z'));
-    add(torusPrim(doc, head[0] + 0.045, head[1] + 0.03, head[2] + 0.085, 0.028, 0.004, j, C('#1F2937'), 'z'));
-    add(boxPrim(doc, head[0], head[1] + 0.035, head[2] + 0.085, 0.04, 0.006, 0.006, j, C('#1F2937')));
+    add(torusPrim(doc, head[0] - 0.045, head[1] + 0.03, head[2] + 0.105, 0.028, 0.004, j, C('#1F2937'), 'z'));
+    add(torusPrim(doc, head[0] + 0.045, head[1] + 0.03, head[2] + 0.105, 0.028, 0.004, j, C('#1F2937'), 'z'));
+    add(boxPrim(doc, head[0], head[1] + 0.035, head[2] + 0.105, 0.04, 0.006, 0.006, j, C('#1F2937')));
   }
   if (spec.badge) {
     const j = jointIndex(doc, skin, 'spine_03');
-    add(boxPrim(doc, chest[0] + 0.09, chest[1] - 0.02, chest[2] + 0.155, 0.05, 0.07, 0.008, j, C('#E0F2FE')));
-    add(boxPrim(doc, chest[0] + 0.09, chest[1] + 0.06, chest[2] + 0.15, 0.012, 0.09, 0.006, j, C('#2563EB')));
+    add(boxPrim(doc, chest[0] + 0.09, chest[1] - 0.02, chest[2] + 0.13, 0.05, 0.07, 0.008, j, C('#E0F2FE')));
+    add(boxPrim(doc, chest[0] + 0.09, chest[1] + 0.06, chest[2] + 0.125, 0.012, 0.09, 0.006, j, C('#2563EB')));
   }
   if (spec.headset) {
     const j = jointIndex(doc, skin, 'Head');
