@@ -1,0 +1,857 @@
+{
+ "protocolo": "research/fase06/PRE_REGISTRO.md (emenda 2)",
+ "natureza": "exploratória (dados já consultados)",
+ "janelas_teste": [
+  "2024-01-01",
+  "2024-07-01",
+  "2025-01-01",
+  "2025-07-01",
+  "2026-01-01",
+  "2026-07-01"
+ ],
+ "ativos": {
+  "BTCUSDT": {
+   "metricas": {
+    "logistica": {
+     "dias": 1076,
+     "retorno_liquido_pct": -17.275010343180462,
+     "retorno_bruto_pct": 28.31749502980554,
+     "custos_pct_do_capital": 43.822950338350836,
+     "rotatividade": 290.0,
+     "operacoes": 145,
+     "acerto_pct": 55.172413793103445,
+     "expectativa_pct": -0.04817380223107714,
+     "fator_de_lucro": 0.9638657705486354,
+     "drawdown_max_pct": 57.38942914466817,
+     "sharpe": -0.015264373711703461,
+     "sortino": -0.02226995854297832,
+     "exposicao_pct": 46.56133828996282
+    },
+    "floresta": {
+     "dias": 1076,
+     "retorno_liquido_pct": -36.957738310704926,
+     "retorno_bruto_pct": -2.182146590818723,
+     "custos_pct_do_capital": 43.83274107533816,
+     "rotatividade": 290.0,
+     "operacoes": 145,
+     "acerto_pct": 55.172413793103445,
+     "expectativa_pct": -0.22903402725407027,
+     "fator_de_lucro": 0.8321621171066382,
+     "drawdown_max_pct": 53.51366432380361,
+     "sharpe": -0.2843946516580195,
+     "sortino": -0.40551868530053825,
+     "exposicao_pct": 44.42379182156134
+    },
+    "boosting": {
+     "dias": 1076,
+     "retorno_liquido_pct": -53.272760582123226,
+     "retorno_bruto_pct": -26.9565513576945,
+     "custos_pct_do_capital": 44.588421165457895,
+     "rotatividade": 295.0,
+     "operacoes": 148,
+     "acerto_pct": 52.02702702702703,
+     "expectativa_pct": -0.4312964574307561,
+     "fator_de_lucro": 0.7015627173189419,
+     "drawdown_max_pct": 69.04419318972185,
+     "sharpe": -0.5498055634352834,
+     "sortino": -0.7640184870478879,
+     "exposicao_pct": 46.56133828996282
+    },
+    "hmm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -50.40889473938901,
+     "retorno_bruto_pct": -18.087484996108337,
+     "custos_pct_do_capital": 50.163635168943586,
+     "rotatividade": 332.0,
+     "operacoes": 166,
+     "acerto_pct": 43.97590361445783,
+     "expectativa_pct": -0.34628833136530746,
+     "fator_de_lucro": 0.7612620320622216,
+     "drawdown_max_pct": 63.2365010930881,
+     "sharpe": -0.5431634024089698,
+     "sortino": -0.7938985513526686,
+     "exposicao_pct": 42.28624535315985
+    },
+    "ensemble": {
+     "dias": 1076,
+     "retorno_liquido_pct": -13.668409579266715,
+     "retorno_bruto_pct": 31.47688272696143,
+     "custos_pct_do_capital": 42.01231306308576,
+     "rotatividade": 278.0,
+     "operacoes": 139,
+     "acerto_pct": 56.11510791366906,
+     "expectativa_pct": -0.013330092636662877,
+     "fator_de_lucro": 0.9890410954171629,
+     "drawdown_max_pct": 50.75595805199826,
+     "sharpe": 0.024942362770838212,
+     "sortino": 0.03680120742675809,
+     "exposicao_pct": 46.56133828996282,
+     "controle_aleatorio_mesma_exposicao_pct": -16.285941539255404
+    },
+    "ensemble_anomalia": {
+     "dias": 1076,
+     "retorno_liquido_pct": -23.920357973180394,
+     "retorno_bruto_pct": 16.92079609855819,
+     "custos_pct_do_capital": 42.920676804447034,
+     "rotatividade": 284.0,
+     "operacoes": 142,
+     "acerto_pct": 56.33802816901409,
+     "expectativa_pct": -0.08093423353001647,
+     "fator_de_lucro": 0.9386181624580299,
+     "drawdown_max_pct": 54.34113670530563,
+     "sharpe": -0.11818173693004375,
+     "sortino": -0.17050158483123853,
+     "exposicao_pct": 45.446096654275095,
+     "controle_aleatorio_mesma_exposicao_pct": -19.974919794226416
+    },
+    "por_regime": {
+     "dias": 1076,
+     "retorno_liquido_pct": 16.875737999535943,
+     "retorno_bruto_pct": 42.862760205664486,
+     "custos_pct_do_capital": 20.105217209997107,
+     "rotatividade": 133.0,
+     "operacoes": 67,
+     "acerto_pct": 44.776119402985074,
+     "expectativa_pct": 0.34595091737530825,
+     "fator_de_lucro": 1.2196296087287184,
+     "drawdown_max_pct": 28.56330938699376,
+     "sharpe": 0.333333688061069,
+     "sortino": 0.531215587423211,
+     "exposicao_pct": 35.78066914498142,
+     "controle_aleatorio_mesma_exposicao_pct": 13.878832190905438
+    },
+    "melhor_unica": {
+     "dias": 1076,
+     "retorno_liquido_pct": 101.88933635877136,
+     "retorno_bruto_pct": 111.88729780290161,
+     "custos_pct_do_capital": 4.8387974029439995,
+     "rotatividade": 32.0,
+     "operacoes": 16,
+     "acerto_pct": 43.75,
+     "expectativa_pct": 5.327751511197292,
+     "fator_de_lucro": 3.676510723040441,
+     "drawdown_max_pct": 26.016829028567667,
+     "sharpe": 0.8757114198068474,
+     "sortino": 1.3932071597528572,
+     "exposicao_pct": 54.646840148698885
+    },
+    "regra_simples": {
+     "dias": 1076,
+     "retorno_liquido_pct": 62.486702494859344,
+     "retorno_bruto_pct": 68.74680829954339,
+     "custos_pct_do_capital": 3.7798502439907136,
+     "rotatividade": 26.0,
+     "operacoes": 13,
+     "acerto_pct": 53.84615384615385,
+     "expectativa_pct": 5.477495845642608,
+     "fator_de_lucro": 2.2496607467978014,
+     "drawdown_max_pct": 38.71686157608325,
+     "sharpe": 0.6550031315696248,
+     "sortino": 1.0192765149028864,
+     "exposicao_pct": 55.66914498141264
+    },
+    "comprar_e_manter": {
+     "dias": 1076,
+     "retorno_liquido_pct": 10.806877139574889,
+     "retorno_bruto_pct": 10.96747247986103,
+     "custos_pct_do_capital": 0.15121218306679954,
+     "rotatividade": 1.0,
+     "operacoes": 1,
+     "acerto_pct": 100.0,
+     "expectativa_pct": 10.806877139574889,
+     "fator_de_lucro": null,
+     "drawdown_max_pct": 65.44325803912035,
+     "sharpe": 0.3135537277360086,
+     "sortino": 0.45635744352292573,
+     "exposicao_pct": 100.0
+    },
+    "caixa": {
+     "retorno_liquido_pct": 0.0,
+     "sharpe": null,
+     "drawdown_max_pct": 0.0,
+     "operacoes": 0
+    },
+    "referencia_tendencia_10_30_1h": {
+     "dias": 1076,
+     "retorno_liquido_pct": -75.39913204952167,
+     "retorno_bruto_pct": 17.358739310734038,
+     "custos_pct_do_capital": 156.1524035070914,
+     "rotatividade": 1034.0,
+     "operacoes": 517,
+     "acerto_pct": 29.013539651837522,
+     "expectativa_pct": -0.2409623013753416,
+     "fator_de_lucro": 0.7530919516444075,
+     "drawdown_max_pct": 80.66953396451365,
+     "sharpe": -1.1905416158657631,
+     "sortino": -1.8410844108306017,
+     "exposicao_pct": 51.79290582403965
+    }
+   },
+   "testes": [
+    {
+     "hipotese": "H-M1",
+     "candidato": "logistica",
+     "contra": "regra_simples",
+     "media": -0.0006203292625175305,
+     "ic95": [
+      -0.0016513085014944636,
+      0.00034699330455749845
+     ],
+     "p_unilateral": 0.8827117288271172,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "floresta",
+     "contra": "regra_simples",
+     "media": -0.0008733419964591249,
+     "ic95": [
+      -0.0019727003722592187,
+      0.0002153538928109942
+     ],
+     "p_unilateral": 0.9396060393960604,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "boosting",
+     "contra": "regra_simples",
+     "media": -0.0011399456546253544,
+     "ic95": [
+      -0.002380304523401871,
+      3.22254640627023e-05
+     ],
+     "p_unilateral": 0.9655034496550345,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "hmm",
+     "contra": "regra_simples",
+     "media": -0.0011045615483454886,
+     "ic95": [
+      -0.0020980525014521003,
+      -0.00010807141920374511
+     ],
+     "p_unilateral": 0.9858014198580142,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "ensemble",
+     "contra": "regra_simples",
+     "media": -0.000582542176754787,
+     "ic95": [
+      -0.001660046552344747,
+      0.000450968011213779
+     ],
+     "p_unilateral": 0.8579142085791421,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "ensemble_anomalia",
+     "contra": "regra_simples",
+     "media": -0.0007122881908810415,
+     "ic95": [
+      -0.0018335923678440796,
+      0.00037299384870525
+     ],
+     "p_unilateral": 0.8987101289871013,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-R1",
+     "candidato": "por_regime",
+     "contra": "melhor_unica",
+     "media": -0.0005732796685250192,
+     "ic95": [
+      -0.0016729721475291378,
+      0.0004987446101868563
+     ],
+     "p_unilateral": 0.8521147885211479,
+     "p_holm": 1.0
+    }
+   ],
+   "escolhas": [
+    {
+     "teste_de": "2024-01-01",
+     "melhor_unica": "regime:200",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "reversao:30",
+      "baixa/alta": "volume:100",
+      "baixa/baixa": "regime:300",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "momentum:120"
+     }
+    },
+    {
+     "teste_de": "2024-07-01",
+     "melhor_unica": "regime:200",
+     "por_regime": {
+      "alta/alta": "volume:50",
+      "alta/baixa": "reversao:35",
+      "baixa/alta": "tendencia:(10, 30)",
+      "baixa/baixa": "reversao:30",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "rompimento:100"
+     }
+    },
+    {
+     "teste_de": "2025-01-01",
+     "melhor_unica": "volume:50",
+     "por_regime": {
+      "alta/alta": "volume:50",
+      "alta/baixa": "momentum:120",
+      "baixa/alta": "caixa",
+      "baixa/baixa": "reversao:35",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "momentum:20"
+     }
+    },
+    {
+     "teste_de": "2025-07-01",
+     "melhor_unica": "combinacao:2",
+     "por_regime": {
+      "alta/alta": "tendencia:(20, 50)",
+      "alta/baixa": "momentum:120",
+      "baixa/alta": "reversao:35",
+      "baixa/baixa": "tendencia:(10, 30)",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "combinacao:2"
+     }
+    },
+    {
+     "teste_de": "2026-01-01",
+     "melhor_unica": "combinacao:2",
+     "por_regime": {
+      "alta/alta": "tendencia:(20, 50)",
+      "alta/baixa": "volatilidade:0.7",
+      "baixa/alta": "reversao:35",
+      "baixa/baixa": "tendencia:(20, 50)",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "combinacao:3"
+     }
+    },
+    {
+     "teste_de": "2026-07-01",
+     "melhor_unica": "combinacao:2",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "rompimento:100",
+      "baixa/alta": "reversao:35",
+      "baixa/baixa": "regime:300",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "combinacao:3"
+     }
+    }
+   ],
+   "tempo_treino_s": {
+    "logistica": 0.22460174560546875,
+    "floresta": 17.7054922580719,
+    "boosting": 25.099910497665405,
+    "hmm": 6.333225965499878
+   },
+   "familias_por_regime_retorno_diario_medio_pct": {
+    "alta/alta": {
+     "dias": 65,
+     "tendencia": 0.15497843110577128,
+     "momentum": 0.23277683422824302,
+     "reversao": -0.0015442110525825013,
+     "rompimento": 0.12138740711986702,
+     "volatilidade": -0.008227310738534867,
+     "volume": 0.23912036625867353,
+     "regime": 0.2964588681985788,
+     "combinacao": 0.07311011616385941
+    },
+    "alta/baixa": {
+     "dias": 611,
+     "tendencia": 0.10827849461048251,
+     "momentum": 0.12042302615168894,
+     "reversao": 0.01704968948864294,
+     "rompimento": 0.08735471818628306,
+     "volatilidade": 0.030343466349301913,
+     "volume": 0.09121483379878045,
+     "regime": 0.1362503895062966,
+     "combinacao": 0.08775195083095141
+    },
+    "baixa/alta": {
+     "dias": 207,
+     "tendencia": -0.027915109801678824,
+     "momentum": -0.05232619555317954,
+     "reversao": 0.05229895788527448,
+     "rompimento": -0.02194427499256293,
+     "volatilidade": -0.02082856461191316,
+     "volume": -0.03736621365433314,
+     "regime": 0.02189580641879555,
+     "combinacao": 0.0
+    },
+    "baixa/baixa": {
+     "dias": 456,
+     "tendencia": -0.024940121110637127,
+     "momentum": -0.0019135505069747874,
+     "reversao": -0.003718746054042104,
+     "rompimento": -0.00508141041133263,
+     "volatilidade": 0.047674224006105145,
+     "volume": 0.022713466930062386,
+     "regime": 0.045663125274141854,
+     "combinacao": -0.02696952947424375
+    },
+    "lateral/alta": {
+     "dias": 27,
+     "tendencia": -0.34999688845484733,
+     "momentum": -0.3817902274760475,
+     "reversao": -0.25579995513923187,
+     "rompimento": -0.17004916374450718,
+     "volatilidade": -0.1193092231033791,
+     "volume": -0.31330451656310554,
+     "regime": -0.26261521289888545,
+     "combinacao": 0.013620957363028026
+    },
+    "lateral/baixa": {
+     "dias": 439,
+     "tendencia": -0.019373103748689793,
+     "momentum": 0.038987973755579254,
+     "reversao": -0.08875759658952165,
+     "rompimento": 0.026380539031461432,
+     "volatilidade": -0.013792324909118123,
+     "volume": 0.06765075143479905,
+     "regime": 0.0114764184693776,
+     "combinacao": 0.08628949401028461
+    }
+   },
+   "eventos_de_regime_no_desenvolvimento": {
+    "liquidez_reduzida": 257,
+    "choque": 18,
+    "mudanca_de_regime": 156
+   }
+  },
+  "ETHUSDT": {
+   "metricas": {
+    "logistica": {
+     "dias": 1076,
+     "retorno_liquido_pct": -34.63671383872685,
+     "retorno_bruto_pct": -7.6811113561549575,
+     "custos_pct_do_capital": 34.51166481077958,
+     "rotatividade": 228.0,
+     "operacoes": 114,
+     "acerto_pct": 51.75438596491229,
+     "expectativa_pct": -0.014396713725062897,
+     "fator_de_lucro": 0.9944120768479147,
+     "drawdown_max_pct": 64.72857696321996,
+     "sharpe": -0.03282307045143449,
+     "sortino": -0.0492651605782848,
+     "exposicao_pct": 50.8364312267658
+    },
+    "floresta": {
+     "dias": 1076,
+     "retorno_liquido_pct": -66.95012208571968,
+     "retorno_bruto_pct": -48.67055540131035,
+     "custos_pct_do_capital": 43.922197247386684,
+     "rotatividade": 290.0,
+     "operacoes": 145,
+     "acerto_pct": 50.3448275862069,
+     "expectativa_pct": -0.5408172813915377,
+     "fator_de_lucro": 0.7606725147355867,
+     "drawdown_max_pct": 73.4586649755585,
+     "sharpe": -0.4584056271023478,
+     "sortino": -0.6565248388886902,
+     "exposicao_pct": 49.53531598513011
+    },
+    "boosting": {
+     "dias": 1076,
+     "retorno_liquido_pct": -34.758907289030084,
+     "retorno_bruto_pct": 8.905539526456451,
+     "custos_pct_do_capital": 51.19096763650444,
+     "rotatividade": 338.0,
+     "operacoes": 169,
+     "acerto_pct": 52.662721893491124,
+     "expectativa_pct": -0.05552077063983139,
+     "fator_de_lucro": 0.9708470049658889,
+     "drawdown_max_pct": 58.61754069479239,
+     "sharpe": -0.01846127510461123,
+     "sortino": -0.02765528218095671,
+     "exposicao_pct": 45.353159851301115
+    },
+    "hmm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -69.45524637738768,
+     "retorno_bruto_pct": -52.124789199342956,
+     "custos_pct_do_capital": 44.808947377248096,
+     "rotatividade": 296.0,
+     "operacoes": 148,
+     "acerto_pct": 41.21621621621622,
+     "expectativa_pct": -0.5159479526680957,
+     "fator_de_lucro": 0.8384654374610496,
+     "drawdown_max_pct": 84.70006233908136,
+     "sharpe": -0.5292460631661134,
+     "sortino": -0.754328708550953,
+     "exposicao_pct": 63.38289962825279
+    },
+    "ensemble": {
+     "dias": 1076,
+     "retorno_liquido_pct": -43.669958335284065,
+     "retorno_bruto_pct": -10.728142842316302,
+     "custos_pct_do_capital": 46.03335477143716,
+     "rotatividade": 304.0,
+     "operacoes": 152,
+     "acerto_pct": 48.68421052631579,
+     "expectativa_pct": -0.19946325404670145,
+     "fator_de_lucro": 0.8982279564545674,
+     "drawdown_max_pct": 62.53816998530463,
+     "sharpe": -0.11872468718688937,
+     "sortino": -0.17963927082937337,
+     "exposicao_pct": 49.07063197026022,
+     "controle_aleatorio_mesma_exposicao_pct": -39.74420745922869
+    },
+    "ensemble_anomalia": {
+     "dias": 1076,
+     "retorno_liquido_pct": -54.28014466939399,
+     "retorno_bruto_pct": -26.889316136378994,
+     "custos_pct_do_capital": 46.94263743000316,
+     "rotatividade": 310.0,
+     "operacoes": 155,
+     "acerto_pct": 48.38709677419355,
+     "expectativa_pct": -0.28589272571776997,
+     "fator_de_lucro": 0.8646742174124993,
+     "drawdown_max_pct": 66.64074712106098,
+     "sharpe": -0.29394665683366467,
+     "sortino": -0.4413896055001667,
+     "exposicao_pct": 44.70260223048327,
+     "controle_aleatorio_mesma_exposicao_pct": -16.305212375249976
+    },
+    "por_regime": {
+     "dias": 1076,
+     "retorno_liquido_pct": -23.1348422610164,
+     "retorno_bruto_pct": -10.27187836859379,
+     "custos_pct_do_capital": 15.460835176382007,
+     "rotatividade": 102.0,
+     "operacoes": 51,
+     "acerto_pct": 43.13725490196079,
+     "expectativa_pct": 0.28226751271293954,
+     "fator_de_lucro": 1.0793665059371156,
+     "drawdown_max_pct": 52.04554217857533,
+     "sharpe": -0.036431923215206705,
+     "sortino": -0.0539559666959248,
+     "exposicao_pct": 28.25278810408922,
+     "controle_aleatorio_mesma_exposicao_pct": 5.7098741914822515
+    },
+    "melhor_unica": {
+     "dias": 1076,
+     "retorno_liquido_pct": 18.185632744139802,
+     "retorno_bruto_pct": 25.559481055849087,
+     "custos_pct_do_capital": 6.059454298068428,
+     "rotatividade": 40.0,
+     "operacoes": 20,
+     "acerto_pct": 40.0,
+     "expectativa_pct": 1.7374864646602761,
+     "fator_de_lucro": 1.4290532828881777,
+     "drawdown_max_pct": 32.587902625836605,
+     "sharpe": 0.3345638857549863,
+     "sortino": 0.524384462471781,
+     "exposicao_pct": 30.111524163568777
+    },
+    "regra_simples": {
+     "dias": 1076,
+     "retorno_liquido_pct": 75.67581596219455,
+     "retorno_bruto_pct": 80.81525884163854,
+     "custos_pct_do_capital": 2.8797821257954452,
+     "rotatividade": 20.0,
+     "operacoes": 10,
+     "acerto_pct": 60.0,
+     "expectativa_pct": 8.180254041225318,
+     "fator_de_lucro": 2.461155268046341,
+     "drawdown_max_pct": 47.20598991707767,
+     "sharpe": 0.6581456256069187,
+     "sortino": 1.0487536030971116,
+     "exposicao_pct": 48.51301115241636
+    },
+    "comprar_e_manter": {
+     "dias": 1076,
+     "retorno_liquido_pct": -36.57625475104946,
+     "retorno_bruto_pct": -36.48279700421148,
+     "custos_pct_do_capital": 0.15166298241346518,
+     "rotatividade": 1.0,
+     "operacoes": 1,
+     "acerto_pct": 0.0,
+     "expectativa_pct": -36.57625475104946,
+     "fator_de_lucro": 0.0,
+     "drawdown_max_pct": 72.48011721684495,
+     "sharpe": 0.10679110665564326,
+     "sortino": 0.15884989721918116,
+     "exposicao_pct": 100.0
+    },
+    "caixa": {
+     "retorno_liquido_pct": 0.0,
+     "sharpe": null,
+     "drawdown_max_pct": 0.0,
+     "operacoes": 0
+    },
+    "referencia_tendencia_10_30_1h": {
+     "dias": 1076,
+     "retorno_liquido_pct": -78.62075788913448,
+     "retorno_bruto_pct": 1.306564441239444,
+     "custos_pct_do_capital": 155.45075392664893,
+     "rotatividade": 1026.0,
+     "operacoes": 513,
+     "acerto_pct": 29.434697855750485,
+     "expectativa_pct": -0.23281623924127204,
+     "fator_de_lucro": 0.8173976008483714,
+     "drawdown_max_pct": 81.979726488592,
+     "sharpe": -0.8172796800862389,
+     "sortino": -1.307473971425199,
+     "exposicao_pct": 50.98745353159851
+    }
+   },
+   "testes": [
+    {
+     "hipotese": "H-M1",
+     "candidato": "logistica",
+     "contra": "regra_simples",
+     "media": -0.0008145076179860977,
+     "ic95": [
+      -0.0024246657676134774,
+      0.0007483007083855044
+     ],
+     "p_unilateral": 0.8397160283971603,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "floresta",
+     "contra": "regra_simples",
+     "media": -0.0014251348006515,
+     "ic95": [
+      -0.002852102860375479,
+      -4.1224791387428026e-05
+     ],
+     "p_unilateral": 0.9749025097490251,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "boosting",
+     "contra": "regra_simples",
+     "media": -0.0007952800188128157,
+     "ic95": [
+      -0.002465767944422551,
+      0.0008100440799895274
+     ],
+     "p_unilateral": 0.8296170382961704,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "hmm",
+     "contra": "regra_simples",
+     "media": -0.0015120066304059713,
+     "ic95": [
+      -0.002947811470435289,
+      -4.310323500942174e-05
+     ],
+     "p_unilateral": 0.9803019698030196,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "ensemble",
+     "contra": "regra_simples",
+     "media": -0.0009378302436958176,
+     "ic95": [
+      -0.002528306564067228,
+      0.0005779700992750989
+     ],
+     "p_unilateral": 0.8813118688131187,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-M1",
+     "candidato": "ensemble_anomalia",
+     "contra": "regra_simples",
+     "media": -0.0011666457712836689,
+     "ic95": [
+      -0.002767949848505186,
+      0.0003479258422278792
+     ],
+     "p_unilateral": 0.924007599240076,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "H-R1",
+     "candidato": "por_regime",
+     "contra": "melhor_unica",
+     "media": -0.000377287748318483,
+     "ic95": [
+      -0.0013965689359103192,
+      0.0006229640755789516
+     ],
+     "p_unilateral": 0.7715228477152285,
+     "p_holm": 1.0
+    }
+   ],
+   "escolhas": [
+    {
+     "teste_de": "2024-01-01",
+     "melhor_unica": "reversao:25",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "reversao:35",
+      "baixa/alta": "tendencia:(10, 30)",
+      "baixa/baixa": "volume:50",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "regime:200"
+     }
+    },
+    {
+     "teste_de": "2024-07-01",
+     "melhor_unica": "reversao:35",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "tendencia:(50, 200)",
+      "baixa/alta": "tendencia:(10, 30)",
+      "baixa/baixa": "volatilidade:0.7",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "regime:200"
+     }
+    },
+    {
+     "teste_de": "2025-01-01",
+     "melhor_unica": "volatilidade:0.5",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "momentum:60",
+      "baixa/alta": "caixa",
+      "baixa/baixa": "volatilidade:0.5",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "volume:20"
+     }
+    },
+    {
+     "teste_de": "2025-07-01",
+     "melhor_unica": "volume:50",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "momentum:60",
+      "baixa/alta": "volume:20",
+      "baixa/baixa": "reversao:25",
+      "lateral/alta": "caixa",
+      "lateral/baixa": "volume:20"
+     }
+    },
+    {
+     "teste_de": "2026-01-01",
+     "melhor_unica": "momentum:60",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "reversao:35",
+      "baixa/alta": "volume:20",
+      "baixa/baixa": "reversao:25",
+      "lateral/alta": "tendencia:(10, 30)",
+      "lateral/baixa": "reversao:30"
+     }
+    },
+    {
+     "teste_de": "2026-07-01",
+     "melhor_unica": "combinacao:3",
+     "por_regime": {
+      "alta/alta": "caixa",
+      "alta/baixa": "reversao:35",
+      "baixa/alta": "tendencia:(20, 50)",
+      "baixa/baixa": "rompimento:100",
+      "lateral/alta": "tendencia:(10, 30)",
+      "lateral/baixa": "volume:100"
+     }
+    }
+   ],
+   "tempo_treino_s": {
+    "logistica": 0.242079496383667,
+    "floresta": 17.223013162612915,
+    "boosting": 25.607311487197876,
+    "hmm": 6.69763970375061
+   },
+   "familias_por_regime_retorno_diario_medio_pct": {
+    "alta/alta": {
+     "dias": 56,
+     "tendencia": -0.36473368263024586,
+     "momentum": -0.620542751975688,
+     "reversao": -0.077347573994647,
+     "rompimento": -0.5636438302063795,
+     "volatilidade": -0.24288672671831613,
+     "volume": -0.46577596179735603,
+     "regime": -0.5575334381455727,
+     "combinacao": -0.35532290750618356
+    },
+    "alta/baixa": {
+     "dias": 643,
+     "tendencia": 0.1151319907339217,
+     "momentum": 0.12442533755429921,
+     "reversao": 0.017383478437703256,
+     "rompimento": 0.08997398953549635,
+     "volatilidade": 0.06656833000397495,
+     "volume": 0.08631923446893902,
+     "regime": 0.14164483653672938,
+     "combinacao": 0.12527051328794625
+    },
+    "baixa/alta": {
+     "dias": 261,
+     "tendencia": 0.15342542497029352,
+     "momentum": 0.06283696388378106,
+     "reversao": 0.05472952297854906,
+     "rompimento": 0.09194772600036247,
+     "volatilidade": 0.020596003028026208,
+     "volume": 0.12281961815365694,
+     "regime": 0.04179962578090988,
+     "combinacao": 0.0940897759060702
+    },
+    "baixa/baixa": {
+     "dias": 502,
+     "tendencia": -0.03282497619468239,
+     "momentum": 0.0065746227371877896,
+     "reversao": -0.085062948768651,
+     "rompimento": -0.021990351225538888,
+     "volatilidade": 0.07515401632748567,
+     "volume": 0.06298248865227464,
+     "regime": -0.019814984141164133,
+     "combinacao": 0.015210740287171723
+    },
+    "lateral/alta": {
+     "dias": 41,
+     "tendencia": -0.019757818736789064,
+     "momentum": -0.020983700226750394,
+     "reversao": -0.2028500799297559,
+     "rompimento": -0.019755604384921657,
+     "volatilidade": -0.23076669525125015,
+     "volume": 0.05452206061252147,
+     "regime": -0.14105181635722816,
+     "combinacao": 0.057490105695338974
+    },
+    "lateral/baixa": {
+     "dias": 302,
+     "tendencia": -0.10664061145607164,
+     "momentum": -0.0069957664143921235,
+     "reversao": -0.049825016952635186,
+     "rompimento": -0.07538358487847639,
+     "volatilidade": -0.14751894109252645,
+     "volume": 0.002878974041733843,
+     "regime": -0.04692960255974197,
+     "combinacao": -0.028936219389735247
+    }
+   },
+   "eventos_de_regime_no_desenvolvimento": {
+    "liquidez_reduzida": 225,
+    "choque": 15,
+    "mudanca_de_regime": 165
+   }
+  }
+ },
+ "vereditos": {
+  "por_regime": "rejeitado",
+  "hmm": "rejeitado",
+  "logistica": "rejeitado",
+  "floresta": "rejeitado",
+  "ensemble": "rejeitado",
+  "boosting": "rejeitado",
+  "ensemble_anomalia": "rejeitado"
+ }
+}
