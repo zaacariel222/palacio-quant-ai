@@ -29,8 +29,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent.parent / "fase061"))
 import lab  # noqa: E402
+from forward import Forward  # noqa: E402
 
+VERSION = "?"
 RUNTIME = Path(os.environ.get("PALACIO_PESQUISA_DIR", HERE.parent / "runtime"))
 CONFIGS = Path(os.environ.get("PALACIO_PESQUISA_CONFIGS", HERE / "configs.json"))
 API = "https://data-api.binance.vision/api/v3/klines"
@@ -130,7 +133,37 @@ def verify_audit_log(path: Path) -> bool:
     return True
 
 
-def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict) -> None:
+def version() -> str:
+    v = os.environ.get("PALACIO_VERSAO")
+    if v:
+        return v
+    import subprocess
+    out = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    return out.stdout.strip() or "desconhecida"
+
+
+def forward_step(fw: Forward, cfg: dict, key: str, b: lab.Bars, target: np.ndarray, now_ms: int) -> None:
+    """Registra a previsão ANTES do resultado e liquida as previsões cujo período já terminou.
+    A previsão vale para o primeiro candle que ainda não começou (latência de 1 candle, conservador):
+    decidida no fechamento de t, aplicada de abertura(t+2) a abertura(t+3)."""
+    step_ms = lab.TF_HOURS[b.tf] * HOUR
+    start = int(b.t[-1]) + 2 * step_ms
+    if now_ms < start:
+        fw.predict(now_ms=now_ms, config=key, version=VERSION, hypothesis=cfg.get("hipotese", "observacao_prospectiva"),
+                   target_start_ms=start, target_end_ms=start + step_ms, position=float(target[-1]), probability=None,
+                   evidence={"decidido_no_fechamento_de": int(b.t[-1]), "familia": cfg["familia"], "parametro": cfg["parametro"]})
+    idx = {int(t): i for i, t in enumerate(b.t)}
+    cpu = lab.cost_per_unit(b, "normal")
+    prev_pos = 0.0
+    for pid, config, a0, a1, pos in fw.db.execute(
+            "SELECT p.id, p.config, p.alvo_inicio_ms, p.alvo_fim_ms, p.posicao FROM previsoes p WHERE p.config = ? ORDER BY p.alvo_inicio_ms", (key,)).fetchall():
+        i, j = idx.get(a0), idx.get(a1)
+        if i is not None and j is not None and a1 <= now_ms:
+            fw.settle(now_ms=now_ms, prediction_id=pid, gross_return=float(b.o[j] / b.o[i] - 1), cost=float(abs(pos - prev_pos) * cpu[i]))
+        prev_pos = pos
+
+
+def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict, fw: Forward | None = None) -> None:
     by_symbol: dict[str, lab.Bars] = {}
     for cfg in configs:
         sym = cfg["ativo"]
@@ -149,15 +182,21 @@ def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict
             wallet["patrimonio"] *= 1 + float(res.net[i])
             con.execute("INSERT OR IGNORE INTO passos VALUES (?,?,?,?,?)", (key, int(b.t[i]), float(res.pos[i]), float(res.net[i]), wallet["patrimonio"]))
             wallet["ultimo_t"] = int(b.t[i])
+        if fw is not None:
+            forward_step(fw, cfg, key, b, target, int(time.time() * 1000))
     con.commit()
 
 
 def main() -> None:
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
+    global VERSION
+    VERSION = version()
     con = db()
     configs = json.loads(CONFIGS.read_text("utf-8"))["configuracoes"] if CONFIGS.exists() else []
     state = load_checkpoint()
+    fw = Forward(RUNTIME / "prospectivo_previsoes.sqlite")
+    fw.start(int(time.time() * 1000))
     heartbeat("iniciado", {"configuracoes": len(configs)})
     audit_log("inicio", configuracoes=len(configs), checkpoint_carteiras=len(state["carteiras"]))
     while not STOP:
@@ -167,7 +206,7 @@ def main() -> None:
         con.commit()
         for (h,) in con.execute("SELECT hora FROM fila WHERE estado != 'feito' AND tentativas < 5 ORDER BY hora").fetchall():
             try:
-                step(con, h, configs, state)
+                step(con, h, configs, state, fw)
                 save_checkpoint(state)
                 con.execute("UPDATE fila SET estado = 'feito' WHERE hora = ?", (h,))
                 audit_log("hora_processada", hora=h, carteiras={k: round(w["patrimonio"], 2) for k, w in state["carteiras"].items()})
@@ -175,6 +214,8 @@ def main() -> None:
                 con.execute("UPDATE fila SET estado = 'erro', tentativas = tentativas + 1, erro = ? WHERE hora = ?", (repr(exc)[:500], h))
                 audit_log("erro", hora=h, erro=repr(exc)[:500])
             con.commit()
+        (RUNTIME / "relatorios_prospectivos.json").write_text(
+            json.dumps(fw.reports(int(time.time() * 1000)), ensure_ascii=False, indent=1), "utf-8")
         heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs)})
         if "--uma-vez" in sys.argv:
             break

@@ -273,6 +273,134 @@
      "p_holm": 1.0
     }
    ],
+   "champion_vs_challenger": {
+    "campeao": "referencia_tendencia_10_30_1h",
+    "dias": 1076,
+    "sharpe_campeao": -1.1905416158657631,
+    "retorno_campeao_pct": -75.39913204952167,
+    "desafiantes": [
+     {
+      "desafiante": "melhor_unica",
+      "sharpe": 0.8757114198068474,
+      "retorno_liquido_pct": 101.88933635877136,
+      "diferenca_diaria_media_pct": 0.19443371301873383,
+      "p_unilateral": 0.00019998000199980003,
+      "p_holm": 0.0023997600239976003,
+      "resultado": "superou_o_campeao",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "regra_simples",
+      "sharpe": 0.6550031315696248,
+      "retorno_liquido_pct": 62.486702494859344,
+      "diferenca_diaria_media_pct": 0.17439849204820415,
+      "p_unilateral": 0.0004999500049995,
+      "p_holm": 0.005499450054994501,
+      "resultado": "superou_o_campeao",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "por_regime",
+      "sharpe": 0.333333688061069,
+      "retorno_liquido_pct": 16.875737999535943,
+      "diferenca_diaria_media_pct": 0.1371057461662319,
+      "p_unilateral": 0.007099290070992901,
+      "p_holm": 0.06389361063893612,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "comprar_e_manter",
+      "sharpe": 0.3135537277360086,
+      "retorno_liquido_pct": 10.806877139574889,
+      "diferenca_diaria_media_pct": 0.1553392019503283,
+      "p_unilateral": 0.0026997300269973002,
+      "p_holm": 0.026997300269973004,
+      "resultado": "superou_o_campeao",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "ensemble",
+      "sharpe": 0.024942362770838212,
+      "retorno_liquido_pct": -13.668409579266715,
+      "diferenca_diaria_media_pct": 0.11614427437272547,
+      "p_unilateral": 0.022797720227977204,
+      "p_holm": 0.16718328167183283,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "logistica",
+      "sharpe": -0.015264373711703461,
+      "retorno_liquido_pct": -17.275010343180462,
+      "diferenca_diaria_media_pct": 0.11236556579645109,
+      "p_unilateral": 0.023797620237976203,
+      "p_holm": 0.16718328167183283,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "ensemble_anomalia",
+      "sharpe": -0.11818173693004375,
+      "retorno_liquido_pct": -23.920357973180394,
+      "diferenca_diaria_media_pct": 0.10316967296010002,
+      "p_unilateral": 0.039696030396960305,
+      "p_holm": 0.1984801519848015,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "floresta",
+      "sharpe": -0.2843946516580195,
+      "retorno_liquido_pct": -36.957738310704926,
+      "diferenca_diaria_media_pct": 0.08706429240229167,
+      "p_unilateral": 0.061693830616938304,
+      "p_holm": 0.24677532246775322,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "controle_aleatorio",
+      "sharpe": -0.3551872611274276,
+      "retorno_liquido_pct": -45.10973667136291,
+      "diferenca_diaria_media_pct": 0.07732472696224141,
+      "p_unilateral": 0.09069093090690931,
+      "p_holm": 0.27207279272072793,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "hmm",
+      "sharpe": -0.5431634024089698,
+      "retorno_liquido_pct": -50.40889473938901,
+      "diferenca_diaria_media_pct": 0.06394233721365529,
+      "p_unilateral": 0.10218978102189781,
+      "p_holm": 0.27207279272072793,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "boosting",
+      "sharpe": -0.5498055634352834,
+      "retorno_liquido_pct": -53.272760582123226,
+      "diferenca_diaria_media_pct": 0.06040392658566869,
+      "p_unilateral": 0.16528347165283472,
+      "p_holm": 0.27207279272072793,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "caixa",
+      "sharpe": null,
+      "retorno_liquido_pct": 0.0,
+      "diferenca_diaria_media_pct": 0.11380468270679336,
+      "p_unilateral": 0.020897910208979104,
+      "p_holm": 0.16718328167183283,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     }
+    ]
+   },
    "escolhas": [
     {
      "teste_de": "2024-01-01",
@@ -348,10 +476,10 @@
     }
    ],
    "tempo_treino_s": {
-    "logistica": 0.22460174560546875,
-    "floresta": 17.7054922580719,
-    "boosting": 25.099910497665405,
-    "hmm": 6.333225965499878
+    "logistica": 0.21233487129211426,
+    "floresta": 16.649641513824463,
+    "boosting": 23.917747735977173,
+    "hmm": 6.1996166706085205
    },
    "familias_por_regime_retorno_diario_medio_pct": {
     "alta/alta": {
@@ -690,6 +818,134 @@
      "p_holm": 1.0
     }
    ],
+   "champion_vs_challenger": {
+    "campeao": "referencia_tendencia_10_30_1h",
+    "dias": 1076,
+    "sharpe_campeao": -0.8172796800862389,
+    "retorno_campeao_pct": -78.62075788913448,
+    "desafiantes": [
+     {
+      "desafiante": "regra_simples",
+      "sharpe": 0.6581456256069187,
+      "retorno_liquido_pct": 75.67581596219455,
+      "diferenca_diaria_media_pct": 0.18748440874354394,
+      "p_unilateral": 0.005699430056994301,
+      "p_holm": 0.06839316068393161,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "melhor_unica",
+      "sharpe": 0.3345638857549863,
+      "retorno_liquido_pct": 18.185632744139802,
+      "diferenca_diaria_media_pct": 0.1444406010893879,
+      "p_unilateral": 0.022797720227977204,
+      "p_holm": 0.25077492250774924,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "comprar_e_manter",
+      "sharpe": 0.10679110665564326,
+      "retorno_liquido_pct": -36.57625475104946,
+      "diferenca_diaria_media_pct": 0.13040213406792364,
+      "p_unilateral": 0.037896210378962104,
+      "p_holm": 0.37896210378962103,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "boosting",
+      "sharpe": -0.01846127510461123,
+      "retorno_liquido_pct": -34.758907289030084,
+      "diferenca_diaria_media_pct": 0.10795640686226238,
+      "p_unilateral": 0.101989801019898,
+      "p_holm": 0.7139286071392861,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "logistica",
+      "sharpe": -0.03282307045143449,
+      "retorno_liquido_pct": -34.63671383872685,
+      "diferenca_diaria_media_pct": 0.10603364694493417,
+      "p_unilateral": 0.1121887811218878,
+      "p_holm": 0.7139286071392861,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "por_regime",
+      "sharpe": -0.036431923215206705,
+      "retorno_liquido_pct": -23.1348422610164,
+      "diferenca_diaria_media_pct": 0.10671182625753961,
+      "p_unilateral": 0.07549245075492451,
+      "p_holm": 0.6794320567943206,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "ensemble",
+      "sharpe": -0.11872468718688937,
+      "retorno_liquido_pct": -43.669958335284065,
+      "diferenca_diaria_media_pct": 0.09370138437396217,
+      "p_unilateral": 0.13258674132586742,
+      "p_holm": 0.7139286071392861,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "ensemble_anomalia",
+      "sharpe": -0.29394665683366467,
+      "retorno_liquido_pct": -54.28014466939399,
+      "diferenca_diaria_media_pct": 0.07081983161517706,
+      "p_unilateral": 0.2084791520847915,
+      "p_holm": 0.833916608339166,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "floresta",
+      "sharpe": -0.4584056271023478,
+      "retorno_liquido_pct": -66.95012208571968,
+      "diferenca_diaria_media_pct": 0.04497092867839392,
+      "p_unilateral": 0.29127087291270876,
+      "p_holm": 0.833916608339166,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "controle_aleatorio",
+      "sharpe": -0.4862535303694701,
+      "retorno_liquido_pct": -63.6731214911498,
+      "diferenca_diaria_media_pct": 0.0472759287717293,
+      "p_unilateral": 0.27507249275072493,
+      "p_holm": 0.833916608339166,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "hmm",
+      "sharpe": -0.5292460631661134,
+      "retorno_liquido_pct": -69.45524637738768,
+      "diferenca_diaria_media_pct": 0.0362837457029468,
+      "p_unilateral": 0.31616838316168383,
+      "p_holm": 0.833916608339166,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     },
+     {
+      "desafiante": "caixa",
+      "sharpe": null,
+      "retorno_liquido_pct": 0.0,
+      "diferenca_diaria_media_pct": 0.11060213620181769,
+      "p_unilateral": 0.07789221077892211,
+      "p_holm": 0.6794320567943206,
+      "resultado": "nao_superou",
+      "promocao": "decisao_do_proprietario"
+     }
+    ]
+   },
    "escolhas": [
     {
      "teste_de": "2024-01-01",
@@ -765,10 +1021,10 @@
     }
    ],
    "tempo_treino_s": {
-    "logistica": 0.242079496383667,
-    "floresta": 17.223013162612915,
-    "boosting": 25.607311487197876,
-    "hmm": 6.69763970375061
+    "logistica": 0.2266402244567871,
+    "floresta": 16.2904212474823,
+    "boosting": 23.56979274749756,
+    "hmm": 6.200234651565552
    },
    "familias_por_regime_retorno_diario_medio_pct": {
     "alta/alta": {
@@ -846,12 +1102,12 @@
   }
  },
  "vereditos": {
-  "por_regime": "rejeitado",
+  "ensemble_anomalia": "rejeitado",
   "hmm": "rejeitado",
-  "logistica": "rejeitado",
   "floresta": "rejeitado",
   "ensemble": "rejeitado",
+  "logistica": "rejeitado",
   "boosting": "rejeitado",
-  "ensemble_anomalia": "rejeitado"
+  "por_regime": "rejeitado"
  }
 }

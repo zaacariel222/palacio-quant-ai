@@ -1,0 +1,447 @@
+{
+ "CentralAprendizado": {
+  "$defs": {
+   "EstrategiaEmAvaliacao": {
+    "properties": {
+     "configuracao": {
+      "title": "Configuracao",
+      "type": "string"
+     },
+     "situacao": {
+      "enum": [
+       "observacao_prospectiva",
+       "rejeitada_no_historico"
+      ],
+      "title": "Situacao",
+      "type": "string"
+     },
+     "criterios_que_falharam": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Criterios Que Falharam",
+      "type": "array"
+     },
+     "fonte": {
+      "$ref": "#/$defs/Fonte"
+     }
+    },
+    "required": [
+     "configuracao",
+     "situacao",
+     "fonte"
+    ],
+    "title": "EstrategiaEmAvaliacao",
+    "type": "object"
+   },
+   "Fonte": {
+    "properties": {
+     "arquivo": {
+      "title": "Arquivo",
+      "type": "string"
+     },
+     "chave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chave"
+     }
+    },
+    "required": [
+     "arquivo"
+    ],
+    "title": "Fonte",
+    "type": "object"
+   },
+   "Hipotese": {
+    "properties": {
+     "codigo": {
+      "title": "Codigo",
+      "type": "string"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "criterio": {
+      "title": "Criterio",
+      "type": "string"
+     },
+     "estado": {
+      "enum": [
+       "em_avaliacao",
+       "rejeitada",
+       "nao_rejeitada",
+       "inconclusiva"
+      ],
+      "title": "Estado",
+      "type": "string"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Motivo"
+     },
+     "evidencia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Evidencia"
+     },
+     "fonte": {
+      "$ref": "#/$defs/Fonte"
+     }
+    },
+    "required": [
+     "codigo",
+     "texto",
+     "criterio",
+     "estado",
+     "fonte"
+    ],
+    "title": "Hipotese",
+    "type": "object"
+   },
+   "QualidadeEvidencia": {
+    "properties": {
+     "nivel": {
+      "enum": [
+       "confirmatoria",
+       "exploratoria",
+       "prospectiva_em_andamento",
+       "insuficiente"
+      ],
+      "title": "Nivel",
+      "type": "string"
+     },
+     "explicacao": {
+      "title": "Explicacao",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nivel",
+     "explicacao"
+    ],
+    "title": "QualidadeEvidencia",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "pesquisando_agora": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Pesquisando Agora",
+    "type": "array"
+   },
+   "aprendizados": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Aprendizados",
+    "type": "array"
+   },
+   "hipoteses_rejeitadas": {
+    "items": {
+     "$ref": "#/$defs/Hipotese"
+    },
+    "title": "Hipoteses Rejeitadas",
+    "type": "array"
+   },
+   "estrategias_em_avaliacao": {
+    "items": {
+     "$ref": "#/$defs/EstrategiaEmAvaliacao"
+    },
+    "title": "Estrategias Em Avaliacao",
+    "type": "array"
+   },
+   "porque_da_decisao_atual": {
+    "title": "Porque Da Decisao Atual",
+    "type": "string"
+   },
+   "qualidade_das_evidencias": {
+    "$ref": "#/$defs/QualidadeEvidencia"
+   },
+   "informacoes_faltando": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Informacoes Faltando",
+    "type": "array"
+   },
+   "gerado_de": {
+    "items": {
+     "$ref": "#/$defs/Fonte"
+    },
+    "title": "Gerado De",
+    "type": "array"
+   }
+  },
+  "required": [
+   "pesquisando_agora",
+   "aprendizados",
+   "hipoteses_rejeitadas",
+   "estrategias_em_avaliacao",
+   "porque_da_decisao_atual",
+   "qualidade_das_evidencias",
+   "informacoes_faltando",
+   "gerado_de"
+  ],
+  "title": "CentralAprendizado",
+  "type": "object"
+ },
+ "FichaAgente": {
+  "$defs": {
+   "Fonte": {
+    "properties": {
+     "arquivo": {
+      "title": "Arquivo",
+      "type": "string"
+     },
+     "chave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chave"
+     }
+    },
+    "required": [
+     "arquivo"
+    ],
+    "title": "Fonte",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "agente": {
+    "title": "Agente",
+    "type": "string"
+   },
+   "especialidade": {
+    "title": "Especialidade",
+    "type": "string"
+   },
+   "estado": {
+    "enum": [
+     "funcionando",
+     "indisponivel",
+     "sem_dados"
+    ],
+    "title": "Estado",
+    "type": "string"
+   },
+   "dados_utilizados": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Dados Utilizados",
+    "type": "array"
+   },
+   "analises_registradas": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Analises Registradas"
+   },
+   "poder_preditivo": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "resultado do teste com p de Holm; nunca uma nota arbitrária",
+    "title": "Poder Preditivo"
+   },
+   "contribuicao_incremental": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Contribuicao Incremental"
+   },
+   "redundancia": {
+    "default": [],
+    "items": {
+     "type": "string"
+    },
+    "title": "Redundancia",
+    "type": "array"
+   },
+   "latencia_mediana_ms": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Latencia Mediana Ms"
+   },
+   "erros_recorrentes": {
+    "default": [],
+    "items": {
+     "type": "string"
+    },
+    "title": "Erros Recorrentes",
+    "type": "array"
+   },
+   "o_que_falta": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "O Que Falta"
+   },
+   "fonte": {
+    "$ref": "#/$defs/Fonte"
+   }
+  },
+  "required": [
+   "agente",
+   "especialidade",
+   "estado",
+   "dados_utilizados",
+   "fonte"
+  ],
+  "title": "FichaAgente",
+  "type": "object"
+ },
+ "Hipotese": {
+  "$defs": {
+   "Fonte": {
+    "properties": {
+     "arquivo": {
+      "title": "Arquivo",
+      "type": "string"
+     },
+     "chave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chave"
+     }
+    },
+    "required": [
+     "arquivo"
+    ],
+    "title": "Fonte",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "codigo": {
+    "title": "Codigo",
+    "type": "string"
+   },
+   "texto": {
+    "title": "Texto",
+    "type": "string"
+   },
+   "criterio": {
+    "title": "Criterio",
+    "type": "string"
+   },
+   "estado": {
+    "enum": [
+     "em_avaliacao",
+     "rejeitada",
+     "nao_rejeitada",
+     "inconclusiva"
+    ],
+    "title": "Estado",
+    "type": "string"
+   },
+   "motivo": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Motivo"
+   },
+   "evidencia": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Evidencia"
+   },
+   "fonte": {
+    "$ref": "#/$defs/Fonte"
+   }
+  },
+  "required": [
+   "codigo",
+   "texto",
+   "criterio",
+   "estado",
+   "fonte"
+  ],
+  "title": "Hipotese",
+  "type": "object"
+ }
+}

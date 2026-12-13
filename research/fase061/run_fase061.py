@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent / "fase06"))
 import lab  # noqa: E402
 import models as M  # noqa: E402
 import regime as RG  # noqa: E402
+import arena  # noqa: E402
 import validate as v  # noqa: E402
 
 DEV = (v.ms("2022-01-01"), v.ms("2026-12-12"))
@@ -123,7 +124,12 @@ def run_symbol(sym: str) -> dict:
     rows["caixa"] = {"retorno_liquido_pct": 0.0, "sharpe": None, "drawdown_max_pct": 0.0, "operacoes": 0}
     # referência: tendência 10/30 em 1 h (aproxima o modo de regras do backend)
     h1 = lab.resample(raw, "1h")
-    rows["referencia_tendencia_10_30_1h"] = lab.metrics(lab.simulate(h1, lab.signal("tendencia", h1, (10, 30))), start, end)
+    ref_res = lab.simulate(h1, lab.signal("tendencia", h1, (10, 30)))
+    rows["referencia_tendencia_10_30_1h"] = lab.metrics(ref_res, start, end)
+    series = dict(base)
+    series["referencia_tendencia_10_30_1h"] = lab.daily(ref_res.t, ref_res.net, start, end)[1]
+    series["comprar_e_manter"] = lab.daily(bh.t, bh.net, start, end)[1]
+    series["caixa"] = np.zeros(len(series["comprar_e_manter"]))
     # controle aleatório com a mesma exposição e rotatividade do candidato
     def rnd_control(p):
         m = (b.t >= start) & (b.t < end)
@@ -143,6 +149,9 @@ def run_symbol(sym: str) -> dict:
         return float(np.mean(out))
     for name in ("por_regime", "ensemble", "ensemble_anomalia"):
         rows[name]["controle_aleatorio_mesma_exposicao_pct"] = rnd_control(pos[name])
+    rng = np.random.default_rng(v.SEED)
+    rnd_pos = (rng.random(len(b)) < pos["regra_simples"][(b.t >= start) & (b.t < end)].mean()).astype(float)
+    series["controle_aleatorio"] = lab.daily(*(lambda r_: (r_.t, r_.net))(lab.simulate(b, rnd_pos)), start, end)[1]
     tests = []
     for name in ("logistica", "floresta", "boosting", "hmm", "ensemble", "ensemble_anomalia"):
         tests.append({"hipotese": "H-M1", "candidato": name, "contra": "regra_simples", **v.mean_test(base[name] - base["regra_simples"])})
@@ -155,7 +164,8 @@ def run_symbol(sym: str) -> dict:
         by_regime[lab_] = {"dias": int(days.sum()), **{fam: float(np.mean([sims[f"{fam}:{p}"].net[days].mean() for p in grid]) * 100)
                                                          for fam, grid in lab.GRIDS.items()}}
     regime_stats = {k: int(reg[k][dm].sum()) for k in ("liquidez_reduzida", "choque", "mudanca_de_regime")}
-    return {"metricas": rows, "testes": tests, "escolhas": chosen, "tempo_treino_s": times,
+    champion_challenger = arena.compete(series, "referencia_tendencia_10_30_1h")
+    return {"metricas": rows, "testes": tests, "champion_vs_challenger": champion_challenger, "escolhas": chosen, "tempo_treino_s": times,
             "familias_por_regime_retorno_diario_medio_pct": by_regime, "eventos_de_regime_no_desenvolvimento": regime_stats}
 
 
