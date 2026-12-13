@@ -3,6 +3,16 @@
 Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
 
+## Implantação preparada (13/12/2026) — branch `integration/implantacao`
+- Um servidor Ubuntu 24.04 com Docker: site (código do Lovable, em Node), API, trabalhador, PostgreSQL, Redis,
+  backups e Caddy (HTTPS/WSS) para `quant.` e `api.quant.palaciododigital.com.br`.
+- Login: Supabase próprio (`oixtjkcognixmnlqncrr`). Domínio no Lovable exigiria plano pago; não foi contratado.
+- Verificado aqui: build do site igual ao da imagem (bun.lock, Node), com o logotipo e os 16 arquivos do Lovable
+  copiados e servidos; o site montado aponta só para o Supabase próprio, sem nenhuma chave secreta.
+- **Não verificado:** a imagem Docker do site (não há Docker nesta máquina e o CI não tem acesso ao repositório
+  privado). Também não verificados: os scripts `deploy/` num Ubuntu real e o login real no Supabase próprio.
+- Guia: `docs/IMPLANTACAO.md`. SQL do proprietário: `deploy/proprietario.sql` (testado no PostgreSQL do CI).
+
 ## Integração com o frontend do Lovable (13/12/2026)
 Teste conjunto local (frontend `b61448e` + este backend, login por servidor de autenticação de teste): agentes, eventos
 ao vivo, chat, parada de emergência, reconexão e persistência funcionaram. Incompatibilidades do frontend e o prompt

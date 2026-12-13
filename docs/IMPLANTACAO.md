@@ -1,42 +1,106 @@
 # Guia de implantação (para quem está começando)
 
-Este guia coloca o PALÁCIO QUANT AI no ar em `https://api.quant.palaciododigital.com.br`.
+Este guia coloca no ar, num único servidor:
+
+- o **site**: `https://quant.palaciododigital.com.br`;
+- a **API** e o tempo real: `https://api.quant.palaciododigital.com.br` e `wss://api.quant.palaciododigital.com.br/ws/events`.
+
 Tudo continua **só em simulação**: o sistema não tem como enviar ordens reais.
 
-Você vai precisar de: um servidor (pago, cerca de 1 hora de configuração), acesso ao DNS do domínio
-`palaciododigital.com.br`, um projeto Supabase (há plano gratuito) e, se quiser IA, uma chave de API.
-
-Os comandos `bash` deste guia são digitados **no servidor**, depois de entrar nele por SSH (passo 2).
+Os comandos com fundo cinza são digitados **no servidor** (depois do passo 4), a não ser que o texto diga "no seu
+computador". Copie e cole um por vez.
 
 ---
 
-## 1. Qual servidor contratar
+## 0. Como fica
 
-Um **VPS Linux** (servidor virtual) com **Ubuntu 24.04 LTS**. Qualquer provedor sério serve, por exemplo
-Hetzner, DigitalOcean ou Hostinger. Compare preço, forma de pagamento e suporte em português.
+```
+Navegador ──https──> quant.palaciododigital.com.br ──┐
+          ──https/wss──> api.quant...com.br ─────────┤
+                                                      ▼
+                    Servidor Ubuntu (Docker): Caddy (HTTPS automático)
+                      ├─ site (Node, código do Lovable)
+                      ├─ API + trabalhador (os 24 agentes)
+                      ├─ PostgreSQL (dados) + backups diários
+                      └─ Redis (avisos entre processos)
+Login: Supabase (seu projeto). Dados de mercado: Binance pública. IA (opcional): APIs externas.
+```
+
+Decisões já tomadas, e por quê:
+
+- **Login no seu projeto Supabase** (`oixtjkcognixmnlqncrr`), e não no Lovable Cloud. Foi o seu pedido de 13/12. Você
+  tem acesso total a ele (SQL, 2FA, usuários), e o backend aceita **só** esse projeto. Assim, não existem dois
+  cadastros: uma conta criada em outro lugar não entra.
+- **Site no seu próprio servidor**. Ligar um domínio próprio no Lovable exige plano pago. No servidor, o mesmo
+  código do Lovable roda sem custo extra. O logotipo e os modelos 3D guardados pelo Lovable são copiados na
+  montagem do site.
+
+## 1. Servidor: o que contratar
+
+Um **VPS Linux** com **Ubuntu 24.04 LTS** (Hetzner, DigitalOcean, Hostinger, Contabo etc.). **A contratação é sua
+decisão e tem custo**: nada foi contratado.
 
 | | Mínimo | Recomendado |
 |---|---|---|
 | CPU | 2 vCPU | 2 a 4 vCPU |
-| Memória | 2 GB | 4 GB |
+| Memória | 2 GB (+ 4 GB de swap, criado pelo instalador) | 4 GB |
 | Disco | 40 GB SSD | 80 GB SSD |
 | Sistema | Ubuntu 24.04 LTS | Ubuntu 24.04 LTS |
 | Local | Europa ou Brasil | Europa ou Brasil |
 
-Por que estes números (medidos em 12/12/2026, 2 ativos, candles de 1 h):
-- **Memória:** cada processo Python (API e trabalhador) chegou a cerca de 100 MB. PostgreSQL, Redis e proxy somam
-  algumas centenas de MB, e o Prometheus mais uns 200 MB. Com 1 GB a montagem da imagem pode falhar; 2 GB funcionam e
-  4 GB deixam folga.
-- **CPU:** cada reunião dos 24 agentes usa poucos segundos de processador, uma vez por hora por ativo. Os
-  agentes de IA rodam nos servidores do provedor de IA, não no seu.
-- **Disco:** cerca de 135 KB por reunião, ou uns 6,5 MB por dia, o que dá 2 a 5 GB por ano somando o banco e os
-  backups. Os 40 GB sobram por anos.
-- **Local:** evite servidores nos Estados Unidos, onde a Binance restringe acessos. Depois de instalar, o
-  passo 9 confirma se a Binance responde.
+Por que estes números (medidos em 12 e 13/12/2026, com 2 ativos e candles de 1 h):
 
-Ao contratar, escolha **autenticação por chave SSH** e não por senha, se o provedor oferecer. Anote o **IP público**.
+- **A IA não roda no seu servidor.** Os modelos ficam nos provedores (Anthropic, OpenAI etc.). Aqui só chegam o
+  texto da pergunta e o da resposta.
+- **Memória em uso:** API e trabalhador, ~100 MB cada; site, ~80 MB; PostgreSQL, Redis, Caddy e backup, algumas
+  centenas de MB. Total abaixo de 1 GB.
+  - O pico é na **montagem do site** (atualizações), por isso o swap.
+  - Com 4 GB não há aperto.
+- **CPU:** cada reunião dos 24 agentes usa poucos segundos de processador, uma vez por hora por ativo.
+- **Disco:** ~135 KB por reunião, uns 6,5 MB por dia, o que dá 2 a 5 GB por ano com os backups.
+- **Local:** evite os Estados Unidos, onde a Binance restringe o acesso. O passo 9 confere se ela responde.
 
-## 2. Primeiro acesso e segurança básica
+Ao contratar, escolha **chave SSH** em vez de senha, se o provedor oferecer. Anote o **IP público** do servidor.
+
+## 2. Supabase (login) — no navegador, antes do servidor
+
+Em <https://supabase.com/dashboard>, abra o projeto **palacio-quant-ai**.
+
+1. **Authentication → Sign In / Providers:** "Email" ligado.
+   - Desligue **"Allow new users to sign up"**: as contas são criadas só por você (passo 8).
+2. **Authentication → Multi-Factor:** **TOTP** (aplicativo autenticador) habilitado.
+3. **Authentication → URL Configuration:**
+   - **Site URL:** `https://quant.palaciododigital.com.br`
+   - **Redirect URLs:** acrescente `https://quant.palaciododigital.com.br/nova-senha` (link de nova senha).
+4. **Project Settings → API Keys:** copie a **Publishable key** (começa com `sb_publishable_`).
+   - **Nunca** copie a "secret key" nem a `service_role`: não são necessárias em lugar nenhum.
+5. **Project URL:** `https://oixtjkcognixmnlqncrr.supabase.co`.
+
+Atenção: projetos **gratuitos** do Supabase são pausados depois de um período sem uso, e aí o login para. Se
+acontecer, entre no painel do Supabase e clique em "Restore project" (gratuito). Para não ter esse risco, o plano
+pago do Supabase não pausa, mas é decisão sua.
+
+## 3. Domínio (DNS)
+
+No painel onde o DNS de `palaciododigital.com.br` é administrado (Registro.br, Cloudflare ou a sua hospedagem),
+crie **dois** registros:
+
+| Tipo | Nome | Valor |
+|---|---|---|
+| A | `quant` | IP público do servidor |
+| A | `api.quant` | o mesmo IP |
+
+- Se já existir outro registro com esses nomes (A, AAAA ou CNAME), apague-o.
+- Na Cloudflare, deixe a nuvem **cinza** ("DNS only").
+
+Pode levar de minutos a algumas horas. Para conferir, no seu computador:
+
+```bash
+nslookup quant.palaciododigital.com.br
+nslookup api.quant.palaciododigital.com.br     # os dois devem mostrar o IP do servidor
+```
+
+## 4. Entrar no servidor
 
 No seu computador (Windows: PowerShell; Mac/Linux: Terminal):
 
@@ -44,104 +108,109 @@ No seu computador (Windows: PowerShell; Mac/Linux: Terminal):
 ssh root@IP_DO_SERVIDOR
 ```
 
-No servidor:
+## 5. Baixar os dois códigos
+
+**Backend** (repositório público):
 
 ```bash
-apt update && apt upgrade -y
-apt install -y git ufw unattended-upgrades
-ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable   # libera só SSH e o site
-curl -fsSL https://get.docker.com | sh                                       # instala o Docker
+git clone https://github.com/zaacariel222/palacio-quant-ai.git /opt/palacio
 ```
 
-## 3. Domínio (DNS)
+**Site** (repositório privado). O servidor recebe uma chave **só de leitura**, que não consegue alterar nada.
 
-No painel onde o DNS de `palaciododigital.com.br` é administrado (Registro.br, Cloudflare ou a sua hospedagem),
-crie:
-
-| Tipo | Nome | Valor |
-|---|---|---|
-| A | `api.quant` | IP público do servidor |
-
-Se usar Cloudflare, deixe a nuvem **cinza** ("DNS only") até o certificado HTTPS ser emitido.
-A propagação leva de minutos a algumas horas. Para conferir, no seu computador:
+1. No servidor:
 
 ```bash
-nslookup api.quant.palaciododigital.com.br     # deve mostrar o IP do servidor
+ssh-keygen -t ed25519 -N "" -C "servidor-palacio" -f ~/.ssh/palacio_site
+cat ~/.ssh/palacio_site.pub      # copie a linha inteira que aparecer
 ```
 
-## 4. Supabase (login)
-
-1. Em <https://supabase.com>, crie um projeto (ou use o mesmo que o Lovable já usa).
-2. **Authentication → Providers:** deixe "Email" ativo.
-3. **Authentication → Multi-Factor:** confirme que TOTP (aplicativo autenticador) está habilitado.
-4. **Authentication → URL Configuration:** em "Site URL" e "Redirect URLs" coloque o endereço do app no Lovable.
-   É para onde vai o link de recuperação de senha.
-5. **Project Settings → JWT Keys:** o ideal é usar chaves assimétricas (ES256 ou RS256). Se o projeto tiver só a
-   chave antiga compartilhada ("Legacy JWT secret"), copie-a para `SUPABASE_JWT_SECRET` no passo 6.
-6. Anote a **Project URL** (`https://xxxx.supabase.co`).
-
-Nunca copie a chave `service_role` (ou "secret") para o Lovable nem para este servidor: ela não é necessária.
-
-## 5. Baixar o sistema
+2. No GitHub, abra o repositório do frontend (`palacio-quant-ai-9174984f`) e vá em **Settings → Deploy keys → Add
+   deploy key**:
+   - **Title:** `servidor`.
+   - **Key:** cole a linha copiada.
+   - Deixe **desmarcado** "Allow write access" e salve.
+3. No servidor:
 
 ```bash
-cd /opt
-git clone https://github.com/zaacariel222/palacio-quant-ai.git palacio
-cd palacio
-git checkout main          # depois que o PR for aprovado; antes disso: integration/palacio-quant-official
-cp .env.example .env
+printf 'Host github-site\n  HostName github.com\n  User git\n  IdentityFile ~/.ssh/palacio_site\n  IdentitiesOnly yes\n' >> ~/.ssh/config
+git clone git@github-site:zaacariel222/palacio-quant-ai-9174984f.git /opt/palacio-quant-ai-frontend
 ```
 
-## 6. Configurar o `.env`
+Na primeira vez, o `git clone` pergunta se confia no GitHub: digite `yes`.
+
+## 6. Instalar
 
 ```bash
-openssl rand -hex 24       # rode duas vezes: uma senha para o banco e um token para o painel
-nano .env                  # editar; Ctrl+O salva, Ctrl+X sai
+cd /opt/palacio
+bash deploy/instalar.sh
 ```
 
-Preencha:
+O instalador faz, sozinho:
+- atualiza o Ubuntu e liga as atualizações automáticas de segurança;
+- instala o Docker (pacotes oficiais do Ubuntu);
+- deixa o firewall aberto só para SSH, HTTP e HTTPS;
+- cria 4 GB de swap;
+- cria o arquivo `.env` com uma senha de banco gerada na hora.
+
+Ele termina dizendo o que falta preencher.
+
+## 7. Configurar o `.env`
+
+```bash
+nano .env        # Ctrl+O e Enter salvam; Ctrl+X sai
+```
+
+Preencha só estas três linhas; as outras já vêm prontas:
 
 | Variável | Valor |
 |---|---|
-| `POSTGRES_PASSWORD` | o primeiro valor gerado |
-| `PALACIO_API_TOKEN` | o segundo valor gerado. É a chave mestra do painel: guarde num gerenciador de senhas |
-| `SUPABASE_URL` | a Project URL do passo 4 |
-| `SUPABASE_JWT_SECRET` | só se o projeto usar a chave antiga |
-| `PALACIO_CORS_ORIGINS` | endereço exato do app no Lovable, ex.: `https://meuapp.lovable.app` (mais de um: separe por vírgula) |
-| `PALACIO_DOMAIN` | `api.quant.palaciododigital.com.br` |
-| `PALACIO_AI_MAX_DAILY_USD` | `0` por enquanto (sem IA, sem gasto) |
+| `SUPABASE_URL` | `https://oixtjkcognixmnlqncrr.supabase.co` |
+| `VITE_SUPABASE_URL` | o mesmo endereço |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | a Publishable key do passo 2 |
 
-Proteja o arquivo: `chmod 600 .env`. Ele nunca vai para o GitHub.
-
-## 7. Ligar
+Cada variável do arquivo tem uma explicação e diz onde obter o valor. Depois, confira:
 
 ```bash
-docker compose --profile publico up -d --build
-docker compose ps                      # todos devem ficar "running" ou "healthy"
+bash deploy/conferir-env.sh      # deve terminar com "ok: .env conferido"
 ```
 
-Em até um minuto o HTTPS é emitido. No navegador, `https://api.quant.palaciododigital.com.br/health` deve mostrar
-`"real_money":false`. Se não aparecer, veja `docker compose logs proxy`: quase sempre é DNS ainda propagando ou
-portas 80/443 fechadas no painel do provedor.
+## 8. Ligar
 
-## 8. Sua conta de proprietário
-
-1. Crie sua conta pelo app do Lovable (ou em Supabase → Authentication → Users → "Add user").
-2. No Supabase, abra o **SQL Editor** e rode, trocando o e-mail:
-
-```sql
-update auth.users
-set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"palacio_role":"proprietario"}'
-where email = 'seu-email@exemplo.com';
+```bash
+docker compose up -d --build     # a primeira vez leva de 5 a 15 minutos (monta o site e o backend)
+docker compose ps                # tudo "running" ou "healthy"
 ```
 
-3. Saia e entre de novo no app, e ative o **2FA**. Comandos, configuração de IA e autorização de gasto exigem 2FA.
-4. Para outras pessoas, use o mesmo comando com `visualizador`, `operador` ou `administrador`.
+Em até um minuto os certificados HTTPS são emitidos. Confira no navegador:
 
-Se alguém sair da equipe: troque o papel (ou apague o usuário no Supabase) e encerre as sessões da pessoa pelo app
-(`DELETE /api/auth/sessions/{id}`).
+- `https://api.quant.palaciododigital.com.br/health` mostra `"real_money":false`;
+- `https://quant.palaciododigital.com.br` mostra a portaria do prédio.
 
-## 9. Conferir
+Se não abrir, veja `docker compose logs proxy`. Quase sempre é o DNS ainda propagando, ou as portas 80/443
+fechadas no painel do provedor.
+
+## 9. Sua conta de proprietário
+
+1. **Criar a conta.** Supabase → **Authentication → Users → Add user → Create new user**: seu e-mail, uma senha
+   forte e **"Auto Confirm User"** marcado.
+2. **Ativar o 2FA.** Entre no site com essa conta e abra **Conta e acesso** (`/administracao`). Em
+   "Autenticação em dois fatores", leia o QR code com um aplicativo autenticador (Google Authenticator, Authy,
+   1Password...) e confirme o código.
+   - Nesse momento o site ainda diz "aguardando liberação": é esperado.
+3. **Dar o papel.** Supabase → **SQL Editor**. Abra o arquivo
+   [`deploy/proprietario.sql`](../deploy/proprietario.sql), troque `SEU-EMAIL@exemplo.com` pelo seu e-mail nos três
+   lugares e rode **um passo de cada vez**:
+   - **Passo 1** confere: uma linha, com `email_confirmado` e `tem_2fa` = `true`.
+   - **Passo 2** aplica. Ele **recusa** se o e-mail não estiver confirmado, se faltar o 2FA, se a conta estiver
+     bloqueada ou se já existir outro proprietário. Nesses casos, explica o motivo e não muda nada.
+   - **Passo 3** mostra quem tem papel: deve haver exatamente um proprietário.
+4. **Entrar de novo.** Saia do site e entre de novo. A tela **Conta e acesso** passa a mostrar "proprietário".
+
+Para outras pessoas: crie a conta do mesmo jeito e use o papel `visualizador`, `operador` ou `administrador`
+(instruções no fim do arquivo SQL). Se alguém sair da equipe, tire o papel e encerre as sessões da pessoa no site.
+
+## 10. Conferir
 
 ```bash
 docker compose exec worker python -m palacio validate-binance    # "ok": true
@@ -149,87 +218,112 @@ docker compose exec worker python -m palacio healthcheck
 docker compose logs -f worker                                     # Ctrl+C para sair; uma decisão por hora por ativo
 ```
 
-## 10. Conectar o Lovable
+No site, o topo deve mostrar **"Backend conectado"** e os 24 funcionários.
 
-Siga o [LOVABLE_CONNECTION_GUIDE.md](../LOVABLE_CONNECTION_GUIDE.md). Em resumo:
-1. No Lovable: `VITE_PALACIO_API_URL=https://api.quant.palaciododigital.com.br`, além da URL e da chave
-   **publicável** do Supabase.
-2. O app envia o token do usuário logado em `Authorization: Bearer …`, e no WebSocket como primeira mensagem.
-3. Se o navegador acusar erro de CORS, o endereço em `PALACIO_CORS_ORIGINS` não bate exatamente com o do app.
-   Corrija e rode `docker compose up -d`.
+---
 
-## 11. Conectar IA (opcional, tem custo)
+## Backups
 
-Sem IA o sistema funciona: 18 agentes calculam e o Conselho decide **WAIT** (aguardar).
+**Automáticos:**
+- um por dia em `/opt/palacio/backups`, guardando os 14 mais recentes (`BACKUP_HOURS` e `BACKUP_KEEP` no `.env`);
+- para fazer um na hora: `bash deploy/backup.sh`.
 
-1. Crie uma chave no console do provedor, por exemplo <https://console.anthropic.com>, e **defina lá também um
-   limite de gasto mensal**.
-2. No `.env`: `ANTHROPIC_API_KEY=...` e `PALACIO_AI_MAX_DAILY_USD=2` (teto diário em dólares que o servidor nunca passa).
-3. `docker compose up -d`.
-4. Abra `https://api.quant.palaciododigital.com.br/painel`, entre com o `PALACIO_API_TOKEN`, marque
-   **"Autorizo chamadas pagas"**, defina o limite e salve. No painel também se escolhe o modelo de cada agente.
-
-Para desligar a IA na hora: desmarque a autorização no painel, ou ponha `PALACIO_AI_MAX_DAILY_USD=0` e rode
-`docker compose up -d`. Outros provedores: `OPENAI_API_KEY`, `GROK_API_KEY`, `GEMINI_API_KEY` e, para usá-los, a
-rota do agente no painel (ex.: `openai:nome-do-modelo`). Um modelo sem preço cadastrado fica bloqueado; cadastre
-o preço no painel.
-
-## 12. Backups
-
-Já estão ligados: um por dia em `/opt/palacio/backups`, guardando os 14 mais recentes (`BACKUP_HOURS`,
-`BACKUP_KEEP` no `.env`). **Eles ficam no mesmo servidor**: se o servidor for perdido, eles vão junto. Copie para
-fora, por exemplo para o seu computador, uma vez por semana:
+**Eles ficam no mesmo servidor**: se o servidor for perdido, vão junto. Uma vez por semana, copie para fora. No
+**seu computador**:
 
 ```bash
-scp -r root@IP_DO_SERVIDOR:/opt/palacio/backups ./backups-palacio     # no SEU computador
+scp -r root@IP_DO_SERVIDOR:/opt/palacio/backups ./backups-palacio
 ```
 
-Alternativas: snapshots automáticos do provedor (geralmente pagos) ou `rclone` para um armazenamento na nuvem.
+O login (contas e 2FA) fica no Supabase, não nestes backups.
 
-Restaurar (substitui os dados atuais):
-
-```bash
-docker compose exec -T backup sh /backup.sh once                       # antes, faz um backup do estado atual
-sh infra/restore.sh backups/palacio-AAAAMMDDTHHMMSSZ.dump
-```
-
-Teste uma restauração ao menos uma vez, para saber que funciona.
-
-## 13. Atualizar sem perder dados
-
-Os dados ficam em volumes do Docker e na pasta `backups`. Atualizar o código não apaga nada.
+## Recuperação (restaurar um backup)
 
 ```bash
 cd /opt/palacio
-docker compose exec -T backup sh /backup.sh once      # 1. backup antes
-git pull                                              # 2. código novo (só da main, depois de aprovado)
-docker compose --profile publico up -d --build        # 3. reconstrói e reinicia
-docker compose ps && docker compose logs --tail 50 worker
+bash deploy/restaurar.sh                                         # lista os backups
+bash deploy/restaurar.sh backups/palacio-AAAAMMDDTHHMMSSZ.dump   # pede para digitar RESTAURAR
 ```
 
-O banco se ajusta sozinho às versões novas. Se algo der errado, volte a versão (`git checkout <commit anterior>`,
-reconstrua) e, se preciso, restaure o backup.
+Antes de restaurar, ele guarda o estado atual num backup novo. A carteira simulada e o histórico voltam ao momento
+do backup. Teste uma restauração ao menos uma vez, para saber que funciona.
 
-**Nunca rode** `docker compose down -v` (o `-v` apaga o banco) nem `docker volume rm`. Para parar sem apagar nada:
-`docker compose stop`. Antes de mudar a versão do PostgreSQL na imagem (`postgres:17`), peça ajuda: troca de
-versão principal exige migração.
+**Servidor perdido por completo:**
+1. Contrate outro servidor e refaça os passos 3 a 7. Mude o IP no DNS e use o mesmo `.env`, se você o guardou num
+   gerenciador de senhas.
+2. Copie a pasta de backups de volta para `/opt/palacio/backups`.
+3. Rode `docker compose up -d --build` e depois `bash deploy/restaurar.sh backups/<o mais recente>.dump`.
 
-## 14. Comandos do dia a dia
+## Atualização (sem perder dados)
+
+```bash
+cd /opt/palacio
+bash deploy/atualizar.sh
+```
+
+O script, na ordem:
+1. confere o `.env`;
+2. faz um backup;
+3. baixa o código novo da `main` dos **dois** repositórios (backend e site);
+4. remonta e reinicia;
+5. confere se a API voltou.
+
+Os dados ficam em volumes do Docker e não são apagados. O script mostra a versão anterior de cada código.
+
+**Voltar a versão anterior**, se algo der errado:
+
+```bash
+git checkout <versão anterior mostrada pelo script>                                    # backend
+git -C /opt/palacio-quant-ai-frontend checkout <versão anterior do site>               # site, se mudou
+docker compose up -d --build
+```
+
+Se os dados também tiverem sido afetados, restaure o backup feito pelo script. Para voltar a seguir a `main` depois
+(`git checkout main`, e o mesmo no site), rode `bash deploy/atualizar.sh` de novo.
+
+**Nunca rode** `docker compose down -v` (o `-v` apaga o banco) nem `docker volume rm`. Para parar sem apagar nada,
+use `docker compose stop`. Antes de mudar a versão do PostgreSQL (`postgres:17`), peça ajuda: trocar a versão
+principal exige migração.
+
+## Comandos do dia a dia
 
 | O que | Comando |
 |---|---|
 | Ver estado | `docker compose ps` |
-| Ver o trabalho | `docker compose logs -f worker` |
+| Ver o trabalho dos agentes | `docker compose logs -f worker` |
 | Parar operações (emergência) | `docker compose exec worker python -m palacio halt` |
 | Parar e fechar posições simuladas | `docker compose exec worker python -m palacio halt --liquidate` |
 | Retomar | `docker compose exec worker python -m palacio resume` |
-| Reiniciar tudo | `docker compose --profile publico restart` |
-| Métricas (Prometheus) | `docker compose --profile publico --profile monitor up -d` e túnel `ssh -L 9090:127.0.0.1:9090 root@IP` → <http://localhost:9090> |
+| Reiniciar tudo | `docker compose restart` |
+| Métricas (Prometheus) | `docker compose --profile monitor up -d` e túnel `ssh -L 9090:127.0.0.1:9090 root@IP` → <http://localhost:9090> |
 
-Atualizações de segurança do Ubuntu: `unattended-upgrades` (instalado no passo 2) aplica sozinho. Reinicie o
-servidor de vez em quando (`reboot`); tudo volta sozinho.
+O Ubuntu instala sozinho as atualizações de segurança. Reinicie o servidor de vez em quando com `reboot`: tudo
+volta sozinho.
 
 ---
+
+## IA (opcional, tem custo)
+
+Sem IA o sistema funciona: 18 agentes calculam e o Conselho decide **WAIT** (aguardar).
+
+1. Crie uma chave no console do provedor, por exemplo <https://console.anthropic.com>.
+   - **Defina lá também um limite de gasto mensal.**
+2. No `.env`, preencha:
+   - `ANTHROPIC_API_KEY=...`
+   - `PALACIO_AI_MAX_DAILY_USD=2` (teto diário em dólares, que o servidor nunca ultrapassa).
+3. Rode `docker compose up -d`.
+4. No site, como proprietário com 2FA, abra a tela **Inteligências**:
+   - marque **"Autorizo chamadas pagas"**;
+   - defina o limite e salve;
+   - escolha também o modelo de cada agente nessa tela.
+
+Para desligar a IA na hora: desmarque a autorização, ou ponha `PALACIO_AI_MAX_DAILY_USD=0` e rode
+`docker compose up -d`.
+
+Outros provedores:
+- variáveis: `OPENAI_API_KEY`, `GROK_API_KEY`, `GEMINI_API_KEY`;
+- para usá-los, escolha a rota do agente (ex.: `openai:nome-do-modelo`);
+- um modelo sem preço cadastrado fica bloqueado até você cadastrar o preço.
 
 ## Consumo estimado dos 24 agentes
 
@@ -256,10 +350,19 @@ Base: 2 ativos e candles de 1 h, ou seja, **48 reuniões por dia**.
 | **Total** | **400 a 495 mil** | **0,80 a 1,40** | **24 a 42** |
 | Conversa com IA (por 100 perguntas ao MAGNUS) | ~190 mil | ~0,70 | — |
 
-Preços usados: os de `config/models.yaml` (por milhão de tokens: Haiku 5.5 US$ 0,10 de entrada e 0,50 de saída;
-Sonnet 5.5 US$ 2 e 10). **Confirme na página de preços do provedor antes de autorizar**, porque eles mudam.
-A conta é uma estimativa: o gasto real aparece em `/api/costs` e no painel.
+Preços usados: os de `config/models.yaml`, por milhão de tokens:
+- Haiku 5.5: US$ 0,10 de entrada e 0,50 de saída;
+- Sonnet 5.5: US$ 2 de entrada e 10 de saída.
 
-O gasto nunca passa do **menor** entre: `PALACIO_AI_MAX_DAILY_USD`, o limite autorizado no painel e o limite de
-cada agente. Usar Haiku nos 6 agentes custaria uns US$ 2 a 4 por mês; trocar Sonnet por Opus, uns US$ 45 a 80.
-Mais ativos ou candles mais curtos multiplicam o custo na mesma proporção (15 min = 4×).
+**Confirme na página de preços do provedor antes de autorizar**, porque eles mudam. A conta é uma estimativa: o
+gasto real aparece em `/api/costs` e na tela de custos.
+
+O gasto nunca passa do **menor** destes valores:
+- `PALACIO_AI_MAX_DAILY_USD`;
+- o limite autorizado no site;
+- o limite de cada agente.
+
+Outras combinações:
+- Haiku nos 6 agentes: uns US$ 2 a 4 por mês.
+- Opus no lugar do Sonnet: uns US$ 45 a 80.
+- Mais ativos ou candles mais curtos multiplicam o custo na mesma proporção (15 min = 4×).

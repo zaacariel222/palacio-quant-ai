@@ -10,7 +10,7 @@ foi alterado.
 
 ```
 Navegador (quant.palaciododigital.com.br)
-  ├─ Lovable Cloud Auth (e-mail, senha, 2FA) ──> access_token (JWT ES256)
+  ├─ Supabase Auth do proprietário (e-mail, senha, 2FA) ──> access_token (JWT ES256)
   ├─ REST  https://api.quant.palaciododigital.com.br/api/...   Authorization: Bearer <access_token>
   └─ WSS   wss://api.quant.palaciododigital.com.br/ws/events   1ª mensagem: {"token","after"}
 Backend: confere o token pelas chaves públicas (JWKS) do MESMO projeto; o papel vem de app_metadata.palacio_role.
@@ -20,45 +20,52 @@ Nenhum token permanente vai para o frontend. O `PALACIO_API_TOKEN` fica só no s
 
 ## 2. Variáveis
 
-### Frontend (públicas, já existem em `.env.frontend.example`)
+Atualizado em 13/12/2026 (implantação). O site roda no próprio servidor e o login usa o **Supabase do proprietário**.
+Todos os valores ficam no `.env` do servidor; o modelo explicado está em `.env.example`.
+
+### Site (públicas: ficam visíveis no navegador)
 | Variável | Produção |
 |---|---|
 | `VITE_PALACIO_API_URL` | `https://api.quant.palaciododigital.com.br` |
-| `VITE_PALACIO_WS_URL` | vazio (o frontend deriva `wss://…`) ou `wss://api.quant.palaciododigital.com.br` |
-| `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` | gerenciadas pelo Lovable Cloud (não mexer) |
+| `VITE_PALACIO_WS_URL` | não usar (o site deriva `wss://…` do endereço da API) |
+| `VITE_SUPABASE_URL` | `https://oixtjkcognixmnlqncrr.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | a chave **publicável** desse projeto (`sb_publishable_…`) |
 
-### Backend (`.env` no servidor, nunca no Git)
+Na montagem da imagem (`infra/frontend/Dockerfile`), esses valores têm prioridade sobre o `.env` do repositório do
+Lovable, que continua apontando para o Lovable Cloud. A prévia dentro do Lovable segue usando o Lovable Cloud.
+Contas criadas lá não acessam o backend.
+
+### Backend
 | Variável | Valor |
 |---|---|
-| `SUPABASE_URL` | o mesmo `VITE_SUPABASE_URL` do frontend (endereço `*.lovable.cloud`) |
-| `SUPABASE_JWT_ISSUERS` | `https://<project_id>.supabase.co` (o `project_id` de `supabase/config.toml`) |
-| `PALACIO_CORS_ORIGINS` | `https://quant.palaciododigital.com.br` e, se quiser usar a prévia, o domínio `*.lovable.app` exato |
-| `PALACIO_DOMAIN` | `api.quant.palaciododigital.com.br` |
+| `SUPABASE_URL` | `https://oixtjkcognixmnlqncrr.supabase.co` |
+| `SUPABASE_JWT_ISSUERS` | vazio |
+| `PALACIO_CORS_ORIGINS` | `https://quant.palaciododigital.com.br` (a prévia do Lovable só se quiser, e ela não conseguirá entrar) |
+| `PALACIO_DOMAIN` / `PALACIO_FRONTEND_DOMAIN` | `api.quant.palaciododigital.com.br` / `quant.palaciododigital.com.br` |
 | `PALACIO_REQUIRE_MFA` | `1` |
 
-`SUPABASE_JWT_ISSUERS` é novo nesta branch. O Lovable Cloud responde pelos dois endereços com as mesmas chaves
-(conferido em 13/12/2026: duas chaves EC ES256, iguais nos dois). O token pode trazer qualquer um deles como emissor;
-o backend aceita só os endereços listados, e só `https://`.
+`SUPABASE_JWT_ISSUERS` continua disponível caso um dia o login volte para o Lovable Cloud, que responde por dois
+endereços com as mesmas chaves (conferido em 13/12/2026: duas chaves EC ES256).
 
-## 3. Projeto de login: decisão do proprietário
+## 3. Projeto de login: decisão
 
 Há dois projetos:
-- **Lovable Cloud** (`rsckkvgxhnfmmvincyaf`): é o que o frontend já usa para entrar, com 2FA.
-- **Supabase próprio** (`oixtjkcognixmnlqncrr`): vazio (0 usuários, 0 tabelas).
+- **Lovable Cloud** (`rsckkvgxhnfmmvincyaf`): usado pela prévia do Lovable.
+- **Supabase próprio** (`oixtjkcognixmnlqncrr`): vazio, com chaves ES256.
 
-Recomendação: **usar o Lovable Cloud** e configurar o backend como na tabela acima. Usar o projeto próprio exigiria
-trocar o login do frontend, e esse arquivo é gerado pelo Lovable.
+**Decisão: o Supabase próprio.** É o pedido do proprietário registrado pelo Lovable em 13/12 (`roadmap.md`). O
+frontend já foi preparado para isso: desde `b953acb`, `src/services/supabase.ts` lê `VITE_SUPABASE_*` e funciona com
+qualquer projeto. O proprietário tem acesso total ao projeto (SQL, usuários, 2FA). Como o backend aceita só esse
+projeto, não há cadastro duplicado.
 
-Papel do proprietário: depois de criar sua conta e ativar o 2FA pela tela do app, rode no SQL do projeto, trocando
-o e-mail:
+Papel do proprietário: use `deploy/proprietario.sql`. Ele confere antes de aplicar e só aplica com:
+- exatamente uma conta com o e-mail;
+- e-mail confirmado;
+- 2FA ativo;
+- conta não bloqueada;
+- nenhum outro proprietário.
 
-```sql
-update auth.users
-   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"palacio_role":"proprietario"}'
- where email = 'SEU-EMAIL';
-```
-
-Saia e entre de novo para o token novo trazer o papel. O usuário não consegue alterar `app_metadata` sozinho.
+O passo a passo está em `docs/IMPLANTACAO.md`, passo 9. O usuário não consegue alterar `app_metadata` sozinho.
 
 ## 4. Contratos usados pelo frontend (todos existem no backend)
 
@@ -156,9 +163,15 @@ Rode os testes (vitest) e acrescente testes para os itens 2, 4 e 5.
 
 ## 8. Depende do proprietário
 
-1. Confirmar o projeto de login (recomendado: Lovable Cloud), criar sua conta com 2FA e rodar o SQL do papel (seção 3).
-2. Servidor e DNS: `api.quant` aponta para o servidor do backend; `quant` aponta para a publicação do Lovable
-   (domínio próprio nas configurações do Lovable). Custos só com sua aprovação.
-3. `.env` do servidor com as variáveis da seção 2.
-4. Colar o prompt da seção 7 no Lovable e revisar o resultado.
-5. Chaves de IA e orçamento (opcional; sem elas o MAGNUS decide WAIT).
+Passo a passo completo em `docs/IMPLANTACAO.md`.
+
+1. **Supabase próprio:** desligar o cadastro público, conferir o TOTP, configurar o Site URL e o redirect
+   `/nova-senha`, e copiar a chave publicável (passo 2).
+2. **Servidor:** contratar um Ubuntu 24.04 (mínimo 2 vCPU, 2 GB e 40 GB; custo só com sua aprovação). DNS: registros
+   A `quant` e `api.quant` para o IP do servidor (passo 3).
+3. **Deploy key só de leitura** do repositório do site, depois `deploy/instalar.sh` e as três linhas do `.env`
+   (passos 5 a 7).
+4. **Conta de proprietário:** criar a conta, ativar o 2FA no site e rodar `deploy/proprietario.sql` (passo 9).
+5. **Ajustes do frontend** da seção 7: colar o prompt no Lovable quando houver créditos, ou pedir a outra sessão do
+   Claude que os faça direto no repositório.
+6. **Chaves de IA e orçamento:** opcional; sem elas o MAGNUS decide WAIT.
