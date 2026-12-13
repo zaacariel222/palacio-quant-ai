@@ -1,0 +1,463 @@
+{
+ "version": "1.0.0",
+ "count": 24,
+ "note": "Identidade individual dos 24 funcionários (corpos/cabelos CC0 Quaternius; tom de pele e cores de roupa via materiais). Animações: assets/animations/ual1-office.gltf e ual2-office.gltf, rig universal compartilhado.",
+ "employees": [
+  {
+   "agent": "ATLAS",
+   "agent_id": "01_atlas",
+   "role": "Diretor de Monitoramento de Mercado",
+   "department": "01_inteligencia_de_mercado",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#e8b08a",
+   "hair": "curto-preto",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "headset",
+   "prop": "tablet",
+   "home": {
+    "floor": 1,
+    "zone": "mesas-mercado",
+    "desk": "mesas-mercado-1",
+    "department_color": "#2E7CF6"
+   }
+  },
+  {
+   "agent": "ORACLE",
+   "agent_id": "02_oracle",
+   "role": "Analista de Notícias Internacionais",
+   "department": "01_inteligencia_de_mercado",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#8d5a33",
+   "hair": "longo-castanho",
+   "hair_file": "assets/characters/hair/hair_long.gltf",
+   "accessory": "oculos",
+   "prop": "jornal",
+   "home": {
+    "floor": 1,
+    "zone": "mesas-mercado",
+    "desk": "mesas-mercado-2",
+    "department_color": "#2E7CF6"
+   }
+  },
+  {
+   "agent": "PULSE",
+   "agent_id": "03_pulse",
+   "role": "Analista de Sentimento Social",
+   "department": "01_inteligencia_de_mercado",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#f2c9a4",
+   "hair": "cacheado-loiro",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "headset",
+   "prop": "celular",
+   "home": {
+    "floor": 1,
+    "zone": "mesas-mercado",
+    "desk": "mesas-mercado-3",
+    "department_color": "#2E7CF6"
+   }
+  },
+  {
+   "agent": "LEVIATHAN",
+   "agent_id": "04_leviathan",
+   "role": "Analista On-Chain",
+   "department": "01_inteligencia_de_mercado",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#6b4226",
+   "hair": "careca-barba",
+   "hair_file": "assets/characters/hair/hair_beard.gltf",
+   "accessory": "oculos",
+   "prop": "tablet",
+   "home": {
+    "floor": 1,
+    "zone": "mesas-mercado",
+    "desk": "mesas-mercado-4",
+    "department_color": "#2E7CF6"
+   }
+  },
+  {
+   "agent": "MACRO",
+   "agent_id": "05_macro",
+   "role": "Analista Macroeconômico",
+   "department": "01_inteligencia_de_mercado",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#d19a6b",
+   "hair": "grisalho-curto",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "relogio",
+   "prop": "pasta",
+   "home": {
+    "floor": 1,
+    "zone": "mesas-mercado",
+    "desk": "mesas-mercado-5",
+    "department_color": "#2E7CF6"
+   }
+  },
+  {
+   "agent": "VISION",
+   "agent_id": "06_vision",
+   "role": "Analista de Estrutura de Mercado",
+   "department": "02_analise_tecnica",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#f2c9a4",
+   "hair": "preso-preto",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "oculos",
+   "prop": "tablet",
+   "home": {
+    "floor": 2,
+    "zone": "mesas-tecnica",
+    "desk": "mesas-tecnica-1",
+    "department_color": "#8B5CF6"
+   }
+  },
+  {
+   "agent": "TREND",
+   "agent_id": "07_trend",
+   "role": "Analista de Tendências",
+   "department": "02_analise_tecnica",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#b57a4e",
+   "hair": "curto-castanho",
+   "hair_file": "assets/characters/hair/hair_simple-parted.gltf",
+   "accessory": "cracha",
+   "prop": "caneta",
+   "home": {
+    "floor": 2,
+    "zone": "mesas-tecnica",
+    "desk": "mesas-tecnica-2",
+    "department_color": "#8B5CF6"
+   }
+  },
+  {
+   "agent": "VOLUME",
+   "agent_id": "08_volume",
+   "role": "Analista de Volume",
+   "department": "02_analise_tecnica",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#e8b08a",
+   "hair": "longo-preto",
+   "hair_file": "assets/characters/hair/hair_long.gltf",
+   "accessory": "headset",
+   "prop": "tablet",
+   "home": {
+    "floor": 2,
+    "zone": "mesas-tecnica",
+    "desk": "mesas-tecnica-3",
+    "department_color": "#8B5CF6"
+   }
+  },
+  {
+   "agent": "FLOW",
+   "agent_id": "09_flow",
+   "role": "Analista de Fluxo de Ordens",
+   "department": "02_analise_tecnica",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#8d5a33",
+   "hair": "curto-preto",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "relogio",
+   "prop": "celular",
+   "home": {
+    "floor": 2,
+    "zone": "mesas-tecnica",
+    "desk": "mesas-tecnica-4",
+    "department_color": "#8B5CF6"
+   }
+  },
+  {
+   "agent": "LEVELS",
+   "agent_id": "10_levels",
+   "role": "Analista de Suportes e Resistências",
+   "department": "02_analise_tecnica",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#d19a6b",
+   "hair": "cacheado-castanho",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "oculos",
+   "prop": "regua",
+   "home": {
+    "floor": 2,
+    "zone": "mesas-tecnica",
+    "desk": "mesas-tecnica-5",
+    "department_color": "#8B5CF6"
+   }
+  },
+  {
+   "agent": "EINSTEIN",
+   "agent_id": "11_einstein",
+   "role": "Cientista de Dados Estatísticos",
+   "department": "03_inteligencia_quantitativa",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#f2c9a4",
+   "hair": "desgrenhado-grisalho",
+   "hair_file": "assets/characters/hair/hair_simple-parted.gltf",
+   "accessory": "oculos",
+   "prop": "quadro",
+   "home": {
+    "floor": 3,
+    "zone": "laboratorio-quant",
+    "desk": "laboratorio-quant-1",
+    "department_color": "#06B6D4"
+   }
+  },
+  {
+   "agent": "CHRONOS",
+   "agent_id": "12_chronos",
+   "role": "Especialista em Backtesting",
+   "department": "03_inteligencia_quantitativa",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#b57a4e",
+   "hair": "longo-castanho",
+   "hair_file": "assets/characters/hair/hair_long.gltf",
+   "accessory": "relogio",
+   "prop": "tablet",
+   "home": {
+    "floor": 3,
+    "zone": "laboratorio-quant",
+    "desk": "laboratorio-quant-2",
+    "department_color": "#06B6D4"
+   }
+  },
+  {
+   "agent": "MULTIVERSE",
+   "agent_id": "13_multiverse",
+   "role": "Especialista em Monte Carlo",
+   "department": "03_inteligencia_quantitativa",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#6b4226",
+   "hair": "curto-preto",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "cracha",
+   "prop": "dado",
+   "home": {
+    "floor": 3,
+    "zone": "laboratorio-quant",
+    "desk": "laboratorio-quant-3",
+    "department_color": "#06B6D4"
+   }
+  },
+  {
+   "agent": "NEURAL",
+   "agent_id": "14_neural",
+   "role": "Engenheira de Machine Learning",
+   "department": "03_inteligencia_quantitativa",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#e8b08a",
+   "hair": "preso-ruivo",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "headset",
+   "prop": "laptop",
+   "home": {
+    "floor": 3,
+    "zone": "laboratorio-quant",
+    "desk": "laboratorio-quant-4",
+    "department_color": "#06B6D4"
+   }
+  },
+  {
+   "agent": "GUARDIAN",
+   "agent_id": "15_guardian",
+   "role": "Diretor de Risco",
+   "department": "04_protecao_patrimonial",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#8d5a33",
+   "hair": "curto-grisalho",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "cracha",
+   "prop": "pasta",
+   "home": {
+    "floor": 4,
+    "zone": "sala-de-risco",
+    "desk": "sala-de-risco-1",
+    "department_color": "#EF4444"
+   }
+  },
+  {
+   "agent": "CAPITAL",
+   "agent_id": "16_capital",
+   "role": "Gestora de Capital",
+   "department": "04_protecao_patrimonial",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#d19a6b",
+   "hair": "preso-castanho",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "relogio",
+   "prop": "tablet",
+   "home": {
+    "floor": 4,
+    "zone": "sala-de-risco",
+    "desk": "sala-de-risco-2",
+    "department_color": "#EF4444"
+   }
+  },
+  {
+   "agent": "SHIELD",
+   "agent_id": "17_shield",
+   "role": "Analista de Proteção Patrimonial",
+   "department": "04_protecao_patrimonial",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#f2c9a4",
+   "hair": "curto-loiro",
+   "hair_file": "assets/characters/hair/hair_buzzed-female.gltf",
+   "accessory": "oculos",
+   "prop": "escudo-decorativo",
+   "home": {
+    "floor": 4,
+    "zone": "sala-de-risco",
+    "desk": "sala-de-risco-3",
+    "department_color": "#EF4444"
+   }
+  },
+  {
+   "agent": "SENTINEL",
+   "agent_id": "18_sentinel",
+   "role": "Engenheiro de Confiabilidade",
+   "department": "04_protecao_patrimonial",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#b57a4e",
+   "hair": "cacheado-preto",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "headset",
+   "prop": "laptop",
+   "home": {
+    "floor": 4,
+    "zone": "sala-de-risco",
+    "desk": "sala-de-risco-4",
+    "department_color": "#EF4444"
+   }
+  },
+  {
+   "agent": "SUPERVISOR",
+   "agent_id": "19_supervisor",
+   "role": "Coordenador do Conselho",
+   "department": "05_conselho_executivo",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#e8b08a",
+   "hair": "grisalho-penteado",
+   "hair_file": "assets/characters/hair/hair_simple-parted.gltf",
+   "accessory": "cracha",
+   "prop": "prancheta",
+   "home": {
+    "floor": 5,
+    "zone": "sala-executiva",
+    "desk": "sala-executiva-1",
+    "department_color": "#F59E0B"
+   }
+  },
+  {
+   "agent": "CHALLENGER",
+   "agent_id": "20_challenger",
+   "role": "Crítico Independente",
+   "department": "05_conselho_executivo",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#6b4226",
+   "hair": "longo-preto",
+   "hair_file": "assets/characters/hair/hair_long.gltf",
+   "accessory": "oculos",
+   "prop": "lupa",
+   "home": {
+    "floor": 5,
+    "zone": "sala-executiva",
+    "desk": "sala-executiva-2",
+    "department_color": "#F59E0B"
+   }
+  },
+  {
+   "agent": "STRATEGIST",
+   "agent_id": "21_strategist",
+   "role": "Estrategista-Chefe",
+   "department": "05_conselho_executivo",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#d19a6b",
+   "hair": "preso-preto",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "relogio",
+   "prop": "mapa",
+   "home": {
+    "floor": 5,
+    "zone": "sala-executiva",
+    "desk": "sala-executiva-3",
+    "department_color": "#F59E0B"
+   }
+  },
+  {
+   "agent": "MAGNUS",
+   "agent_id": "22_magnus",
+   "role": "Diretor Executivo (CEO)",
+   "department": "05_conselho_executivo",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#f2c9a4",
+   "hair": "penteado-castanho",
+   "hair_file": "assets/characters/hair/hair_simple-parted.gltf",
+   "accessory": "terno-executivo",
+   "prop": "tablet",
+   "home": {
+    "floor": 5,
+    "zone": "sala-executiva",
+    "desk": "sala-executiva-4",
+    "department_color": "#F59E0B"
+   }
+  },
+  {
+   "agent": "EXECUTOR",
+   "agent_id": "23_executor",
+   "role": "Operador de Execução Simulada",
+   "department": "06_execucao_e_auditoria",
+   "body_file": "assets/characters/body-male.gltf",
+   "body_lod1": "assets/characters/lod/body-male-lod1.gltf",
+   "skin_tone": "#8d5a33",
+   "hair": "curto-preto",
+   "hair_file": "assets/characters/hair/hair_buzzed.gltf",
+   "accessory": "headset",
+   "prop": "teclado",
+   "home": {
+    "floor": 6,
+    "zone": "mesa-de-operacoes",
+    "desk": "mesa-de-operacoes-1",
+    "department_color": "#10B981"
+   }
+  },
+  {
+   "agent": "AUDITOR",
+   "agent_id": "24_auditor",
+   "role": "Auditora-Chefe",
+   "department": "06_execucao_e_auditoria",
+   "body_file": "assets/characters/body-female.gltf",
+   "body_lod1": "assets/characters/lod/body-female-lod1.gltf",
+   "skin_tone": "#e8b08a",
+   "hair": "preso-grisalho",
+   "hair_file": "assets/characters/hair/hair_buns.gltf",
+   "accessory": "oculos",
+   "prop": "prancheta",
+   "home": {
+    "floor": 6,
+    "zone": "mesa-de-operacoes",
+    "desk": "mesa-de-operacoes-2",
+    "department_color": "#10B981"
+   }
+  }
+ ]
+}

@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PALÁCIO QUANT AI — Prévia dos Ativos 3D</title>
+<title>PALÁCIO QUANT AI — Prévia dos 24 Funcionários</title>
 <style>
   body { margin: 0; font-family: system-ui, sans-serif; background: #10141c; color: #e8ecf4; }
-  header { padding: 16px 20px; }
+  header { padding: 16px 20px 4px; }
   header h1 { font-size: 18px; margin: 0 0 4px; }
   header p { margin: 0; color: #9fb0c9; font-size: 13px; }
-  #scene { width: 100%; height: 62vh; display: block; }
+  #scene { width: 100%; height: 66vh; display: block; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
   button { background: #1d2739; color: #e8ecf4; border: 1px solid #33415e; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
   button:hover { background: #27334d; }
-  #catalog { padding: 0 20px 24px; font-size: 13px; color: #9fb0c9; }
-  #catalog code { color: #d7e3f5; }
+  #info { padding: 0 20px 24px; font-size: 13px; color: #9fb0c9; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -25,12 +24,17 @@
 </head>
 <body>
 <header>
-  <h1>PALÁCIO QUANT AI — Prévia dos Ativos 3D</h1>
-  <p>Personagem-base rigged (Quaternius, CC0) com animações de escritório e mobiliário Kenney (CC0). Use os botões para trocar a animação.</p>
+  <h1>PALÁCIO QUANT AI — Os 24 Funcionários</h1>
+  <p>Corpos e cabelos CC0 (Quaternius) com animações corporativas. Use os botões para simular eventos do escritório.</p>
 </header>
 <canvas id="scene"></canvas>
-<div class="controls" id="controls"></div>
-<div id="catalog">Carregando catálogo…</div>
+<div class="controls">
+  <button id="btn-work">Trabalhar nas mesas</button>
+  <button id="btn-meeting">Reunião (meeting_started)</button>
+  <button id="btn-return">Retornar às mesas</button>
+  <button id="btn-halt">Parada geral (system_halted)</button>
+</div>
+<div id="info">Carregando funcionários…</div>
 
 <script type="module">
 import * as THREE from 'three'
@@ -44,15 +48,15 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x141a26)
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
-camera.position.set(3.2, 2.1, 4.2)
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200)
+camera.position.set(9, 7, 11)
 const controls = new OrbitControls(camera, canvas)
 controls.target.set(0, 1, 0)
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0x2a2f3a, 1.2))
 const sun = new THREE.DirectionalLight(0xffffff, 2)
-sun.position.set(4, 6, 3)
+sun.position.set(6, 9, 4)
 scene.add(sun)
-const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0x232c3f }))
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), new THREE.MeshStandardMaterial({ color: 0x232c3f }))
 floor.rotation.x = -Math.PI / 2
 scene.add(floor)
 
@@ -62,55 +66,86 @@ const loader = new GLTFLoader()
 loader.setDRACOLoader(draco)
 const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
 
-const [base, ual1, ual2, desk, chair, screen, keyboard, tree, car] = await Promise.all([
-  load('../assets/characters/mannequin-universal.gltf'),
+const data = await (await fetch('../assets/characters/employees.json')).json()
+const [male, female, ual1, ual2, desk, chair] = await Promise.all([
+  load('../assets/characters/body-male.gltf'),
+  load('../assets/characters/body-female.gltf'),
   load('../assets/animations/ual1-office.gltf'),
   load('../assets/animations/ual2-office.gltf'),
   load('../assets/furniture/desk.gltf'),
   load('../assets/furniture/chair-desk.gltf'),
-  load('../assets/furniture/computer-screen.gltf'),
-  load('../assets/furniture/computer-keyboard.gltf'),
-  load('../assets/environment/tree_detailed.gltf'),
-  load('../assets/vehicles/sedan.gltf'),
 ])
+const hairCache = {}
+async function hairFor(file) {
+  if (!hairCache[file]) hairCache[file] = await load('../' + file)
+  return hairCache[file]
+}
 
-const employee = SkeletonUtils.clone(base.scene)
-scene.add(employee)
-const mixer = new THREE.AnimationMixer(employee)
 const clips = [...ual1.animations, ...ual2.animations]
-const actions = {}
-for (const clip of clips) actions[clip.name] = mixer.clipAction(clip)
-let current = null
-function play(name) {
-  if (current) current.fadeOut(0.3)
-  current = actions[name]
-  current.reset().fadeIn(0.3).play()
+const employees = []
+const deptRows = {}
+data.employees.forEach((e, i) => {
+  const dept = e.department
+  deptRows[dept] = deptRows[dept] || Object.keys(deptRows).length
+})
+for (const e of data.employees) {
+  const base = e.body_file.includes('female') ? female : male
+  const model = SkeletonUtils.clone(base.scene)
+  // tom de pele
+  model.traverse((o) => {
+    if (o.isMesh && o.material && /skin|body/i.test(o.material.name || '')) {
+      o.material = o.material.clone()
+      o.material.color = new THREE.Color(e.skin_tone)
+    }
+  })
+  // cabelo anexado ao osso da cabeça
+  const hair = await hairFor(e.hair_file)
+  const hairClone = SkeletonUtils.clone(hair.scene)
+  let head = null
+  model.traverse((o) => { if (o.isBone && /head/i.test(o.name) && !head) head = o })
+  if (head) head.add(hairClone)
+  // mesa na grade do departamento
+  const row = deptRows[e.department]
+  const col = data.employees.filter((x) => x.department === e.department).indexOf(e)
+  const home = new THREE.Vector3(-7.5 + col * 3, 0, -6 + row * 2.6)
+  model.position.copy(home)
+  model.rotation.y = Math.PI
+  scene.add(model)
+  const d = desk.scene.clone(); d.position.set(home.x, 0, home.z - 0.7); scene.add(d)
+  const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.1); scene.add(c)
+  const mixer = new THREE.AnimationMixer(model)
+  const actions = {}
+  for (const clip of clips) actions[clip.name] = mixer.clipAction(clip)
+  const emp = { data: e, model, mixer, actions, current: null, home, target: home.clone(), state: 'work' }
+  employees.push(emp)
+  play(emp, 'Sitting_Idle_Loop')
 }
-const controlsEl = document.getElementById('controls')
-for (const name of Object.keys(actions)) {
-  const b = document.createElement('button')
-  b.textContent = name
-  b.onclick = () => play(name)
-  controlsEl.appendChild(b)
+function play(emp, name, loop = true) {
+  const next = emp.actions[name]
+  if (!next) return
+  if (emp.current) emp.current.fadeOut(0.3)
+  next.reset().setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce).fadeIn(0.3).play()
+  emp.current = next
 }
-play('Walk_Formal_Loop')
+document.getElementById('info').textContent =
+  `${employees.length} funcionários carregados em 6 departamentos. Clique em um botão para simular um evento.`
 
-const place = (gltf, x, z, ry = 0, s = 1) => {
-  const o = gltf.scene.clone()
-  o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(s)
-  scene.add(o)
+document.getElementById('btn-work').onclick = () => {
+  for (const emp of employees) { emp.state = 'work'; emp.target.copy(emp.home) }
 }
-place(desk, 1.6, -1.2, Math.PI)
-place(chair, 1.6, -0.55, Math.PI)
-place(screen, 1.6, -1.35, Math.PI, 0.9)
-place(keyboard, 1.6, -1.05, Math.PI, 0.9)
-place(tree, -2.4, -1.8)
-place(car, -3.4, 1.6, 0.6)
-
-const manifest = await (await fetch('../assets/manifest.json')).json()
-document.getElementById('catalog').innerHTML =
-  `<strong>${manifest.total_assets} ativos</strong> (${(manifest.total_bytes / 1048576).toFixed(2)} MB) — licença ${manifest.license}. ` +
-  manifest.assets.slice(0, 12).map(a => `<code>${a.file}</code>`).join(' · ') + ' …'
+document.getElementById('btn-meeting').onclick = () => {
+  employees.forEach((emp, i) => {
+    const a = (i / employees.length) * Math.PI * 2
+    emp.target.set(Math.cos(a) * 2.6, 0, Math.sin(a) * 2.6)
+    emp.state = 'meeting'
+  })
+}
+document.getElementById('btn-return').onclick = () => {
+  for (const emp of employees) { emp.state = 'work'; emp.target.copy(emp.home) }
+}
+document.getElementById('btn-halt').onclick = () => {
+  for (const emp of employees) { emp.state = 'halt'; play(emp, 'Idle_Loop') }
+}
 
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight
@@ -122,7 +157,23 @@ addEventListener('resize', resize)
 resize()
 const clock = new THREE.Clock()
 renderer.setAnimationLoop(() => {
-  mixer.update(clock.getDelta())
+  const dt = clock.getDelta()
+  for (const emp of employees) {
+    emp.mixer.update(dt)
+    const dist = emp.model.position.distanceTo(emp.target)
+    if (emp.state !== 'halt' && dist > 0.25) {
+      if (emp.current !== emp.actions['Walk_Formal_Loop']) play(emp, 'Walk_Formal_Loop')
+      const dir = emp.target.clone().sub(emp.model.position).setY(0).normalize()
+      emp.model.position.addScaledVector(dir, 1.3 * dt)
+      emp.model.rotation.y = Math.atan2(dir.x, dir.z)
+    } else if (emp.state === 'work' && emp.current !== emp.actions['Sitting_Idle_Loop']) {
+      emp.model.rotation.y = Math.PI
+      play(emp, 'Sitting_Idle_Loop')
+    } else if (emp.state === 'meeting' && emp.current !== emp.actions['Idle_Talking_Loop']) {
+      emp.model.lookAt(0, 0, 0)
+      play(emp, 'Idle_Talking_Loop')
+    }
+  }
   controls.update()
   renderer.render(scene, camera)
 })

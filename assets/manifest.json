@@ -99,6 +99,86 @@
    "bytes": 91704
   },
   {
+   "file": "assets/characters/lod/body-female-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 250464
+  },
+  {
+   "file": "assets/characters/lod/body-male-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 235207
+  },
+  {
+   "file": "assets/characters/lod/eyebrows_female-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 105393
+  },
+  {
+   "file": "assets/characters/lod/eyebrows_regular-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 86454
+  },
+  {
+   "file": "assets/characters/lod/hair_beard-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 88201
+  },
+  {
+   "file": "assets/characters/lod/hair_buns-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 130986
+  },
+  {
+   "file": "assets/characters/lod/hair_buzzed-female-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 87523
+  },
+  {
+   "file": "assets/characters/lod/hair_buzzed-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 87017
+  },
+  {
+   "file": "assets/characters/lod/hair_long-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 126846
+  },
+  {
+   "file": "assets/characters/lod/hair_simple-parted-lod1.gltf",
+   "category": "lod",
+   "pack": "Quaternius Universal Base Characters (LOD1 celular)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 91300
+  },
+  {
    "file": "assets/characters/mannequin-universal.gltf",
    "category": "characters",
    "pack": "Quaternius Universal Base Characters + UAL (manequim)",
@@ -563,6 +643,6 @@
    "bytes": 118666
   }
  ],
- "total_assets": 70,
- "total_bytes": 5734895
+ "total_assets": 80,
+ "total_bytes": 7024286
 }
