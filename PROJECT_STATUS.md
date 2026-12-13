@@ -85,3 +85,17 @@ menor valor entre `PALACIO_AI_MAX_DAILY_USD` e o orçamento do painel. Servidor 
   - instalar o trabalhador na VPS e escolher as configurações em `configs.json`;
   - autorizar (ou não) a instalação de scikit-learn, XGBoost e LightGBM;
   - autorizar orçamento para o experimento de IA B/C.
+
+## Fase 06.2 — reengenharia quantitativa (13/12/2026, branch `research/fase-06-2`)
+
+- **Resultado:** nenhuma estratégia ou modelo aprovado.
+  - 10 modelos de ML (bibliotecas reais, ambiente isolado `venv-pesquisa`) perderam para uma regra simples de tendência diária; nenhum teve calibração melhor que a taxa-base.
+  - 6 famílias de fontes públicas novas: nenhuma melhora (Holm 1,0).
+- **Forense:** o prejuízo do sistema de agentes se explica por:
+  - exposição média de 1,7% do capital (o bruto equivale ao de comprar e manter com essa exposição);
+  - custos maiores que o bruto;
+  - 31% das horas em HALT por lacunas antigas na janela do SENTINEL.
+- **MULTIVERSE:** é um filtro de momento de cerca de 21 dias, classificado como redundante.
+- **Agentes:** classificação dos 24 em `research/fase062/results/classificacao_agentes.json` (nada removido).
+- **Limitação:** não existe processo persistente para o teste prospectivo; depende da instalação na VPS.
+- **Relatório:** `research/fase062/RELATORIO_FASE062.md`; ranking em `research/fase062/RANKING.md`.
