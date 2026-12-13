@@ -20,6 +20,8 @@ class RiskLimits(Frozen):
     max_volatility_pct: Decimal = Field(gt=0)
     max_data_age_seconds: int = Field(gt=0)
     max_price_deviation_pct: Decimal = Field(ge=0)
+    stop_loss_pct: Decimal = Field(gt=0, lt=100)
+    take_profit_pct: Decimal = Field(gt=0)
 
 
 def load_limits(path: str | Path) -> RiskLimits:

@@ -1,6 +1,7 @@
 """Contratos de dados compartilhados entre agentes, risco e simulador."""
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime, timezone
 from decimal import Decimal
 from enum import StrEnum
@@ -54,6 +55,7 @@ class AgentReport(Frozen):
     signal: Action = Action.WAIT
     status: str = "ok"  # ok | sem_dados | desconectado | nao_implementado | erro
     mode: str = "calculo"  # calculo | ia | regras
+    model: str | None = None  # "provedor:modelo" quando mode == "ia"
     created_at: AwareDatetime = Field(default_factory=utcnow)
 
 
@@ -70,6 +72,12 @@ class Decision(Frozen):
     uncertainties: tuple[str, ...] = ()
     created_at: AwareDatetime = Field(default_factory=utcnow)
     valid_until: AwareDatetime
+    # Duas decisões com a mesma chave (ex.: mesmo candle) só podem executar uma vez.
+    dedupe_key: str | None = None
+
+    def fingerprint(self) -> str:
+        """Identifica o conteúdo aprovado: mudar qualquer campo invalida a aprovação."""
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()
 
     @model_validator(mode="after")
     def _orders_are_complete(self) -> "Decision":
@@ -94,3 +102,4 @@ class RiskResult(Frozen):
     approved: bool
     reasons: tuple[str, ...] = ()
     checked_at: AwareDatetime
+    fingerprint: str = ""

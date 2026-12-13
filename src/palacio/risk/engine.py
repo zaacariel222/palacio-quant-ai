@@ -24,6 +24,8 @@ class Portfolio:
     consecutive_losses: int = 0
     last_loss_at: datetime | None = None
     last_buy_at: dict[str, datetime] = field(default_factory=dict)
+    protection: dict[str, dict[str, Decimal]] = field(default_factory=dict)  # {"stop", "take"}
+    entry_id: dict[str, str] = field(default_factory=dict)  # decisão que abriu a posição
 
 
 class RiskEngine:
@@ -53,14 +55,17 @@ class RiskEngine:
         portfolio: Portfolio,
         quotes: Mapping[str, Quote],
         now: datetime,
+        cost_pct: Decimal = Decimal(0),
     ) -> RiskResult:
-        reasons = self._reasons(decision, portfolio, quotes, now)
+        """cost_pct: taxa + slippage esperados, para avaliar a carteira depois da ordem."""
+        reasons = self._reasons(decision, portfolio, quotes, now, cost_pct)
         return RiskResult(
             decision_id=decision.id, approved=not reasons,
             reasons=tuple(reasons), checked_at=now,
+            fingerprint=decision.fingerprint(),
         )
 
-    def _reasons(self, d, p, quotes, now) -> list[str]:
+    def _reasons(self, d, p, quotes, now, cost_pct) -> list[str]:
         lim = self._limits
         if d.action not in ORDER_ACTIONS:
             return [f"{d.action} não gera ordem"]
@@ -69,8 +74,10 @@ class RiskEngine:
         if d.symbol not in lim.allowed_symbols:
             return ["símbolo não autorizado"]
 
-        # Todas as posições precisam de cotação para calcular o patrimônio.
-        needed = {d.symbol, *p.positions}
+        # Para comprar, todas as posições precisam de cotação (patrimônio). Para sair, basta a do ativo:
+        # a falha de um ativo não pode impedir o stop-loss de outro.
+        reducing = d.action in (Action.SELL, Action.CLOSE)
+        needed = {d.symbol} if reducing else {d.symbol, *p.positions}
         for symbol in needed:
             quote = quotes.get(symbol)
             if quote is None or quote.symbol != symbol:
@@ -85,7 +92,7 @@ class RiskEngine:
             return ["preço da decisão distante da cotação atual"]
 
         held = p.positions.get(d.symbol, Decimal(0))
-        if d.action in (Action.SELL, Action.CLOSE):
+        if reducing:
             return [] if d.quantity <= held else ["venda maior que a posição (sem venda a descoberto)"]
 
         equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items())
@@ -94,14 +101,16 @@ class RiskEngine:
 
         reasons = []
         order_value = d.quantity * quote.price
+        costs = order_value * cost_pct / 100
+        projected = equity - costs  # patrimônio depois da ordem
         exposure = sum(q * quotes[s].price for s, q in p.positions.items())
         if self._halted:
             reasons.append("sistema em HALT")
-        if order_value > p.cash:
+        if order_value + costs > p.cash:
             reasons.append("saldo insuficiente")
-        if (held * quote.price + order_value) / equity * 100 > lim.max_position_pct:
+        if (held * quote.price + order_value) / projected * 100 > lim.max_position_pct:
             reasons.append("exposição por ativo acima do limite")
-        if (exposure + order_value) / equity * 100 > lim.max_total_exposure_pct:
+        if (exposure + order_value) / projected * 100 > lim.max_total_exposure_pct:
             reasons.append("exposição total acima do limite")
         if not held and len(p.positions) >= lim.max_open_positions:
             reasons.append("máximo de posições atingido")

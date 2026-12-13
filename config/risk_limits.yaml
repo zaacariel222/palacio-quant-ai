@@ -12,3 +12,5 @@ min_seconds_between_buys: 300
 max_volatility_pct: 8      # ATR / preço, em %
 max_data_age_seconds: 60
 max_price_deviation_pct: 0.5
+stop_loss_pct: 3           # saída automática, em % abaixo do custo médio (com taxas)
+take_profit_pct: 6         # saída automática, em % acima do custo médio (com taxas)
