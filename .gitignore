@@ -8,3 +8,5 @@ build/
 *.db
 /data/
 /backups/
+research/fase06/data/*.csv
+research/fase06/runtime/

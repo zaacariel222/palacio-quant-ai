@@ -1,0 +1,99 @@
+# Fase 06 — Pré-registro de hipóteses e critérios de aprovação
+
+Escrito e publicado **antes** de qualquer download de dados novos ou execução de estratégia desta fase. Qualquer mudança depois disto será registrada como emenda datada, com o motivo, sem apagar o texto original.
+
+Branch: `research/fase-06` (backend). Somente simulação. Sem dinheiro real, sem API paga, sem alteração da `main`, sem redução de proteção.
+
+## 1. Pergunta
+
+Existe alguma estratégia com **vantagem estatística sustentável depois dos custos** em criptoativos à vista da Binance?
+
+"Não existe" é uma resposta aceitável e esperada como hipótese nula.
+
+## 2. Dados e segmentos
+
+- **Fonte:** API pública `data-api.binance.vision`, klines de 1 h. Os candles de 4 h e 1 dia são agregados a partir dos de 1 h, com fronteiras em UTC.
+- **Ativos:** BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, ADAUSDT e SOLUSDT, cada um desde o primeiro candle disponível.
+- **Integridade:** hashes SHA-256, primeiro e último candle, lacunas, duplicidades, timestamps no futuro e preços inconsistentes vão no manifesto (`research/fase06/data/MANIFEST.json`).
+
+| Segmento | Período (UTC) | Uso | Situação |
+|---|---|---|---|
+| Desenvolvimento | 2022-01-01 → 2026-12-11 | Escolha de parâmetros, walk-forward, estudos de custo | **Já consultado** na auditoria anterior; não é inédito |
+| **Holdout retroativo** | 2018-07-01 → 2021-12-31 | Teste único das configurações congeladas | **Nunca usado** em nenhum teste de estratégia deste projeto |
+| Prospectivo | de 2026-12-14 em diante | Simulação contínua das configurações aprovadas | Dados que ainda não existem |
+
+- **Contaminação declarada:** o holdout é anterior ao desenvolvimento. Quem escreveu as estratégias (eu) conhece a história geral do mercado de 2018–2021 (inverno cripto de 2018, alta de 2021). Por isso as estratégias e as grades abaixo são clássicas e fixadas aqui, antes de ver os números.
+- **Aquecimento:** os indicadores usam o histórico anterior ao início de cada segmento. Um ativo só entra no holdout quando tem pelo menos 200 dias de histórico.
+- O conjunto "teste final" da auditoria anterior (2025-07 → 2026-12) **não é tratado como inédito**: faz parte do desenvolvimento.
+
+## 3. Estratégias e grades (congeladas)
+
+As estratégias só compram (sem venda a descoberto, sem alavancagem). A posição vai de 0 a 1 do capital do experimento. O sinal do candle `t` é executado no **preço de abertura de `t+1`**.
+
+| Família | Regra | Grade |
+|---|---|---|
+| tendencia | média curta acima da longa | (10,30), (20,50), (50,200) |
+| momentum | retorno dos últimos L candles > 0 | L = 20, 60, 120 |
+| reversao | entra com RSI(14) < x, sai com RSI(14) > 55 | x = 25, 30, 35 |
+| rompimento | entra na máxima de N candles, sai na mínima de N/2 | N = 20, 55, 100 |
+| volatilidade | comprado quando a volatilidade de 20 candles está abaixo do percentil q dos últimos 250 | q = 0,3; 0,5; 0,7 |
+| volume | fechamento > média de N **e** volume > média de 20; sai quando o fechamento < média de N | N = 20, 50, 100 |
+| regime | comprado quando o fechamento > média de N | N = 100, 200, 300 |
+| combinacao | votos de tendencia(20,50), momentum(60) e rompimento(55); comprado com ≥ k votos | k = 2, 3 |
+| forca_relativa | só no diário: a cada 7 dias, os k ativos de maior retorno em 60 dias, se positivo, com pesos iguais | k = 1, 2, 3 |
+
+- **Tempos gráficos:** 1 h, 4 h e 1 dia (forca_relativa só no diário).
+- **Referências:** caixa (0%), comprar e manter, e um **controle aleatório** (posição sorteada com semente fixa e a mesma rotatividade média da estratégia comparada), ideia da branch `muse/quant-research-lab`.
+
+## 4. Custos (nunca zero)
+
+| Cenário | Taxa por lado | Deslizamento + meio spread por lado | Impacto por liquidez |
+|---|---|---|---|
+| Normal | 0,10% | 5 bps | + 10 bps × √(ordem / volume médio da hora) |
+| Elevado | 0,10% | 15 bps | idem × 2 |
+| Extremo | 0,10% | 50 bps | idem × 4 |
+
+- A ordem de referência para o impacto é de 10.000 USDT.
+- A rotatividade (soma das mudanças de posição) é registrada.
+- **Estudos de redução de custo**, só no desenvolvimento: tempo gráfico maior e período mínimo de permanência (faixa de histerese).
+
+## 5. Validação
+
+1. **Walk-forward no desenvolvimento:** 24 meses de treino e 6 meses de teste, avançando de 6 em 6 meses. Em cada janela, o parâmetro da grade com maior Sharpe líquido no treino é aplicado no teste seguinte.
+2. **Configuração congelada para o holdout:** o parâmetro escolhido mais vezes no walk-forward; em caso de empate, o do meio da grade.
+3. **Estabilidade de parâmetros:** a mediana do Sharpe líquido da grade inteira no desenvolvimento, e a fração de janelas que escolheram o mesmo parâmetro.
+4. **Bootstrap em blocos:** 7 dias, 10.000 reamostragens, semente fixa.
+5. **Monte Carlo:** 10.000 cenários de 365 dias por bootstrap em blocos dos retornos diários líquidos do holdout, com distribuição do retorno e do drawdown.
+6. **Múltiplas comparações:** correção de Holm sobre **todos** os testes de holdout (família × tempo gráfico × ativo), com α = 5% unilateral. O número total de configurações testadas é informado.
+7. **Regimes:** os resultados são separados por regime (alta, baixa ou lateral pelo retorno de 90 dias de ±10%; volatilidade alta ou baixa pela mediana).
+
+## 6. Critérios de aprovação (todos obrigatórios)
+
+Uma configuração (família, tempo gráfico, ativo) é **aprovada para teste prospectivo em simulação** somente se:
+
+- **C1:** o retorno líquido fora da amostra do walk-forward no desenvolvimento é > 0, e ≥ 60% das janelas são positivas.
+- **C2:** a mediana do Sharpe líquido da grade no desenvolvimento é > 0 (não depende de um único parâmetro).
+- **C3:** no holdout, a média do retorno diário líquido é > 0, com p ajustado por Holm < 0,05 (bootstrap em blocos, unilateral).
+- **C4:** no holdout, o Sharpe líquido é maior que o de comprar e manter o mesmo ativo.
+- **C5:** no holdout, o resultado líquido continua > 0 no cenário de custo **elevado**.
+- **C6:** no holdout, o drawdown máximo é ≤ o de comprar e manter.
+- **C7:** no Monte Carlo de 10.000 cenários, a probabilidade de perda em 1 ano é < 50%.
+
+Aprovação aqui **não** é promoção. Uma estratégia aprovada:
+- passa apenas a rodar no teste prospectivo em simulação;
+- continua subordinada ao motor de risco independente;
+- só chega à produção por decisão do proprietário.
+
+**Se nenhuma for aprovada, o sistema permanece em pesquisa.**
+
+## 7. Hipóteses sobre os agentes (holdout 2018-07 → 2021-12, BTC e ETH, 1 h)
+
+- **H-A1:** o sinal de cada agente técnico do frontend (VISION, TREND, VOLUME, LEVELS, CHRONOS, MULTIVERSE) tem correlação positiva com o retorno das 24 h seguintes. O teste usa bootstrap em blocos e Holm sobre os 6 agentes × 2 ativos.
+- **H-A2:** o CHRONOS, especificamente, mantém o efeito em períodos independentes (pedido explícito).
+- **H-A3 (redundância):** pares de agentes com correlação de sinais > 0,7 são redundantes.
+- **ATLAS:** examinado pelo código (o sinal é fixo em 0), sem teste estatístico.
+
+## 8. Fora de escopo nesta fase
+
+- Chamadas de IA: o experimento A/B/C/D fica **preparado**, mas não é executado sem orçamento autorizado. Nenhum resultado de IA será inventado.
+- Venda a descoberto, alavancagem, derivativos e qualquer execução real.
