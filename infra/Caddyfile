@@ -1,16 +1,36 @@
-# HTTPS e WSS automáticos (Let's Encrypt). O domínio precisa apontar para este servidor, com 80 e 443 abertas.
+# HTTPS e WSS automáticos (Let's Encrypt). Os domínios precisam apontar para este servidor, com 80 e 443 abertas.
+(seguranca) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}
+
+# API e WebSocket
 {$PALACIO_DOMAIN} {
+	import seguranca
 	encode zstd gzip
 	request_body {
 		max_size 64KB
 	}
-	header {
-		Strict-Transport-Security "max-age=31536000"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "no-referrer"
-		-Server
-	}
+	header Referrer-Policy "no-referrer"
 	@interno path /metrics
 	respond @interno 404
 	reverse_proxy api:8000
+}
+
+# Site (serviço "frontend", perfil "site"). Sem ele ligado, este endereço responde 502.
+{$PALACIO_FRONTEND_DOMAIN} {
+	import seguranca
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+	header {
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	reverse_proxy frontend:3000
 }

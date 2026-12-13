@@ -18,7 +18,9 @@ wait_for "HTTPS pelo proxy" "curl -fsSk https://localhost/health"
 [ "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/metrics)" = 404 ]
 [ "$(curl -sk --http1.1 -m 5 -o /dev/null -w '%{http_code}' -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
   -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' https://localhost/ws/events || true)" = 101 ]
-echo "ok: WSS pelo proxy; /metrics fechado"
+site=$(curl -sk -o /dev/null -w '%{http_code}' --resolve frontend.localhost:443:127.0.0.1 https://frontend.localhost/ || true)
+[ "$site" = 502 ] || [ "$site" = 200 ]   # endereço do site atendido pelo proxy (502 sem o perfil "site")
+echo "ok: WSS pelo proxy; /metrics fechado; endereço do site configurado"
 
 # Dado gravado antes da queda precisa existir depois.
 curl -fsS -X POST -H "authorization: Bearer $token" -H 'content-type: application/json' \

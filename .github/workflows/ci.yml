@@ -37,7 +37,7 @@ jobs:
           echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
           echo "PALACIO_API_TOKEN=$(openssl rand -hex 24)" >> .env
           echo "PALACIO_DOMAIN=localhost" >> .env
-          docker compose --profile publico --profile monitor config -q
+          docker compose --profile publico --profile site --profile monitor config -q
       - run: docker compose --profile publico up -d --build
       - name: API, trabalhador, PostgreSQL e Redis em conjunto
         run: bash infra/check.sh

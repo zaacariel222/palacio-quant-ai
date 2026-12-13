@@ -1,5 +1,7 @@
 # Básico:      docker compose up -d --build
 # Publicação:  docker compose --profile publico up -d --build      (HTTPS automático pelo Caddy)
+# Com o site:  docker compose --profile publico --profile site up -d --build
+#              (no servidor, COMPOSE_PROFILES=publico,site no .env faz isso com "docker compose up -d --build")
 # Métricas:    docker compose --profile monitor up -d
 x-app: &app
   build: .
@@ -80,12 +82,30 @@ services:
       postgres: {condition: service_healthy}
     logging: *logging
 
+  frontend:  # site (código do repositório do Lovable em FRONTEND_DIR); só endereços públicos entram na imagem
+    profiles: [site]
+    build:
+      context: ./infra/frontend
+      additional_contexts:
+        frontend: ${FRONTEND_DIR:-../palacio-quant-ai-frontend}
+      args:
+        VITE_PALACIO_API_URL: ${VITE_PALACIO_API_URL:-}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+        LOVABLE_ASSETS_ORIGIN: ${LOVABLE_ASSETS_ORIGIN:-https://palacio-quant-ai.lovable.app}
+    image: palacio-quant-frontend
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
   proxy:
     image: caddy:2-alpine
     profiles: [publico]
     restart: unless-stopped
     environment:
       PALACIO_DOMAIN: ${PALACIO_DOMAIN:-localhost}
+      PALACIO_FRONTEND_DOMAIN: ${PALACIO_FRONTEND_DOMAIN:-frontend.localhost}
     ports: ["80:80", "443:443"]
     volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data", "caddy-config:/config"]
     depends_on: [api]
