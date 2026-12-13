@@ -1,0 +1,202 @@
+﻿{
+ "desenvolvimento BTCUSDT": {
+  "operacoes": 387,
+  "bruto": 94.20940339353211,
+  "taxas": 377.2879404082518,
+  "deslizamento": 188.6439937564768,
+  "liquido": -471.7225307711965,
+  "custos_sobre_prejuizo_pct": 119.97135969730206,
+  "media_bruta_pct_por_operacao": 0.052138644965314805,
+  "ic95_media_bruta_pct": [
+   -0.21249769486199285,
+   0.3225172809982394
+  ],
+  "media_liquida_pct_por_operacao": -0.24756806105719442,
+  "ic95_media_liquida_pct": [
+   -0.5114116813406956,
+   0.02200065435352504
+  ],
+  "categorias": {
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 252,
+    "resultado_liquido": -2150.762737673646
+   },
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 20,
+    "resultado_liquido": -15.330252710314275
+   },
+   "lucro": {
+    "operacoes": 115,
+    "resultado_liquido": 1694.370459612764
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2022-04-10T18:00",
+   "preco_entrada_ref": 43103.62,
+   "preco_entrada_exec": 43125.17181,
+   "quantidade": 0.011651,
+   "valor": 502.20027662,
+   "taxa_entrada": 0.50245137675831,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2022-04-10T22:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 41873.2480723557,
+   "preco_saida_exec": 41852.311448319524,
+   "bruto": -14.33506332898374,
+   "taxas": 0.9900726574426808,
+   "liquido": -15.820168731381928,
+   "liquido_pct": -3.1454515
+  }
+ },
+ "desenvolvimento ETHUSDT": {
+  "operacoes": 410,
+  "bruto": -28.944544140477106,
+  "taxas": 397.0529389899916,
+  "deslizamento": 198.52646225885974,
+  "liquido": -624.5239453893284,
+  "custos_sobre_prejuizo_pct": 95.36534277762031,
+  "media_bruta_pct_por_operacao": -0.012472352130982191,
+  "ic95_media_bruta_pct": [
+   -0.2905687643068922,
+   0.28053522982367946
+  ],
+  "media_liquida_pct_por_operacao": -0.31198551557284476,
+  "ic95_media_liquida_pct": [
+   -0.5892488884876383,
+   -0.019855639366571674
+  ],
+  "categorias": {
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 16,
+    "resultado_liquido": -15.037105358555026
+   },
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 271,
+    "resultado_liquido": -2625.5566259779052
+   },
+   "lucro": {
+    "operacoes": 123,
+    "resultado_liquido": 2016.0697859471331
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2022-03-31T11:00",
+   "preco_entrada_ref": 3416.99,
+   "preco_entrada_exec": 3418.698495,
+   "quantidade": 0.14719,
+   "valor": 502.9467581,
+   "taxa_entrada": 0.50319823147905,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2022-03-31T16:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 3319.45367769015,
+   "preco_saida_exec": 3317.793950851305,
+   "bruto": -14.35637128078682,
+   "taxas": 0.9915443231048535,
+   "liquido": -15.843684176351282,
+   "liquido_pct": -3.1454515
+  }
+ },
+ "validacao BTCUSDT": {
+  "operacoes": 142,
+  "bruto": 161.25762634272266,
+  "taxas": 142.24347778286955,
+  "deslizamento": 71.12177920584136,
+  "liquido": -52.107630645988245,
+  "custos_sobre_prejuizo_pct": 409.4702720956241,
+  "media_bruta_pct_por_operacao": 0.22824851237885835,
+  "ic95_media_bruta_pct": [
+   -0.16628304993467624,
+   0.6275606948580431
+  ],
+  "media_liquida_pct_por_operacao": -0.07198573167507538,
+  "ic95_media_liquida_pct": [
+   -0.465335472624626,
+   0.32613030906734786
+  ],
+  "categorias": {
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 8,
+    "resultado_liquido": -7.77279959583558
+   },
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 82,
+    "resultado_liquido": -679.933133193663
+   },
+   "lucro": {
+    "operacoes": 52,
+    "resultado_liquido": 635.5983021435106
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2024-12-05T04:00",
+   "preco_entrada_ref": 102964.0,
+   "preco_entrada_exec": 103015.482,
+   "quantidade": 0.004928,
+   "valor": 507.406592,
+   "taxa_entrada": 0.507660295296,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2024-12-05T19:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 100024.94255754,
+   "preco_saida_exec": 99974.93008626123,
+   "bruto": -14.48367507644288,
+   "taxas": 1.0003367507610954,
+   "liquido": -15.984176581665754,
+   "liquido_pct": -3.1454515
+  }
+ },
+ "validacao ETHUSDT": {
+  "operacoes": 178,
+  "bruto": -143.13126956332306,
+  "taxas": 174.89985045987146,
+  "deslizamento": 87.44988944711838,
+  "liquido": -405.48100947031287,
+  "custos_sobre_prejuizo_pct": 64.70086977678733,
+  "media_bruta_pct_por_operacao": -0.1631765013725344,
+  "ic95_media_bruta_pct": [
+   -0.5838194990002175,
+   0.2700650068408613
+  ],
+  "media_liquida_pct_por_operacao": -0.46223822974499396,
+  "ic95_media_liquida_pct": [
+   -0.8816211890672712,
+   -0.030294498741534975
+  ],
+  "categorias": {
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 8,
+    "resultado_liquido": -7.7222107726159495
+   },
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 116,
+    "resultado_liquido": -1231.233401055856
+   },
+   "lucro": {
+    "operacoes": 54,
+    "resultado_liquido": 833.4746023581589
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2024-11-10T05:00",
+   "preco_entrada_ref": 3181.02,
+   "preco_entrada_exec": 3182.61051,
+   "quantidade": 0.157516,
+   "valor": 501.06154632,
+   "taxa_entrada": 0.50131207709316,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2024-11-10T21:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 3090.2193268947,
+   "preco_saida_exec": 3088.6742172312524,
+   "bruto": -14.302558824854435,
+   "taxas": 0.987827685094558,
+   "liquido": -15.784296776856566,
+   "liquido_pct": -3.1454515
+  }
+ }
+}
