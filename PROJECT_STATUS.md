@@ -3,6 +3,14 @@
 Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
 
+## Auditoria de rentabilidade (13/12/2026, branch `research/profitability-audit`)
+Replay do código de produção sobre 5 anos de candles reais de 1 h (BTCUSDT e ETHUSDT), com protocolo e teste final
+reservados antes dos dados. Relatórios em `docs/auditoria/`. Nenhum código de produção alterado.
+- Modo padrão (sem IA): WAIT em todas as sessões; nunca opera, nunca perdeu.
+- Modo regras (`PALACIO_RULES_FALLBACK=1`): 1.521 operações, bruto +135,7, taxas 1.493,2, deslizamento 746,5,
+  líquido **−2.104,3 USDT**. Sem vantagem demonstrada; os custos explicam o prejuízo. Não ativar o modo regras.
+- Motor de risco e stop funcionaram: maior perda individual = stop + custos (−3,15%).
+
 ## Integração com o frontend do Lovable (13/12/2026)
 Teste conjunto local (frontend `b61448e` + este backend, login por servidor de autenticação de teste): agentes, eventos
 ao vivo, chat, parada de emergência, reconexão e persistência funcionaram. Incompatibilidades do frontend e o prompt

@@ -192,6 +192,7 @@ def summary(trades, equity):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     btc, eth, out = sys.argv[1:4]
     segs = FINAL if "--teste-final" in sys.argv else SEGMENTS
     limits = load_limits(ROOT / "config" / "risk_limits.yaml")

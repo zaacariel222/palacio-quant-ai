@@ -27,6 +27,7 @@ def category(t):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     data = json.loads(Path(sys.argv[1]).read_text("utf-8"))
     out = {}
     for seg, assets in data["segmentos"].items():

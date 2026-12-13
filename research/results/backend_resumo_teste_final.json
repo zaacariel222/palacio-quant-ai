@@ -1,0 +1,102 @@
+{
+ "teste_final BTCUSDT": {
+  "operacoes": 181,
+  "bruto": -91.4434389767279,
+  "taxas": 178.10217272348277,
+  "deslizamento": 89.05106350088164,
+  "liquido": -358.5966752010923,
+  "custos_sobre_prejuizo_pct": 74.49964115661456,
+  "media_bruta_pct_por_operacao": -0.10260452205672892,
+  "ic95_media_bruta_pct": [
+   -0.395817022625204,
+   0.21442718329524077
+  ],
+  "media_liquida_pct_por_operacao": -0.40184769411089144,
+  "ic95_media_liquida_pct": [
+   -0.6941818750961957,
+   -0.08576565889493863
+  ],
+  "categorias": {
+   "lucro": {
+    "operacoes": 51,
+    "resultado_liquido": 547.3063485821052
+   },
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 119,
+    "resultado_liquido": -896.779285229615
+   },
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 11,
+    "resultado_liquido": -9.12373855358253
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2025-10-21T19:00",
+   "preco_entrada_ref": 111990.55,
+   "preco_entrada_exec": 112046.545275,
+   "quantidade": 0.004439,
+   "valor": 497.12605145,
+   "taxa_entrada": 0.497374614475725,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2025-10-21T22:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 108793.83406566676,
+   "preco_saida_exec": 108739.43714863392,
+   "bruto": -14.190222032505297,
+   "taxas": 0.980068975978511,
+   "liquido": -15.660321948917556,
+   "liquido_pct": -3.1454515
+  }
+ },
+ "teste_final ETHUSDT": {
+  "operacoes": 223,
+  "bruto": 143.60825066904454,
+  "taxas": 223.6491367633437,
+  "deslizamento": 111.82460428373452,
+  "liquido": -191.86549037803368,
+  "custos_sobre_prejuizo_pct": 174.84840050500605,
+  "media_bruta_pct_por_operacao": 0.12871118937153833,
+  "ic95_media_bruta_pct": [
+   -0.25025660350045703,
+   0.534867014081159
+  ],
+  "media_liquida_pct_por_operacao": -0.17122489010931535,
+  "ic95_media_liquida_pct": [
+   -0.5490574829703112,
+   0.23371429269735183
+  ],
+  "categorias": {
+   "lucro": {
+    "operacoes": 71,
+    "resultado_liquido": 1248.9802003838129
+   },
+   "7/8. Movimento contrário do mercado": {
+    "operacoes": 141,
+    "resultado_liquido": -1434.323577639198
+   },
+   "5. Custos operacionais (bruto não negativo, líquido negativo)": {
+    "operacoes": 11,
+    "resultado_liquido": -6.522113122648605
+   }
+  },
+  "pior_operacao": {
+   "entrada": "2025-08-13T05:00",
+   "preco_entrada_ref": 4673.8,
+   "preco_entrada_exec": 4676.1369,
+   "quantidade": 0.109336,
+   "valor": 511.0145968,
+   "taxa_entrada": 0.5112701040984,
+   "tendencia_sma10_30": "alta",
+   "objecoes_na_entrada": [],
+   "saida": "2025-08-14T12:30",
+   "motivo_saida": "stop",
+   "preco_saida_ref": 4540.388645793,
+   "preco_saida_exec": 4538.1184514701035,
+   "bruto": -14.586663823576552,
+   "taxas": 1.0074498231083353,
+   "liquido": -16.0978349115731,
+   "liquido_pct": -3.1454515
+  }
+ }
+}
