@@ -117,3 +117,39 @@ Aprovação aqui **não** é promoção. Uma estratégia aprovada:
 - **Critério para entrar no teste prospectivo:** p de Holm < 0,05 **e** diferença positiva nos 2 ativos.
   - Mesmo aprovada, a estratégia só é observada em simulação. Sem promoção.
 - **Controles iguais para todas:** caixa, comprar e manter, controle aleatório com a mesma exposição e rotatividade, e a referência (tendência 10/30 em 1 h, a mais próxima do modo de regras do backend).
+
+## Emenda 3 — Fase 06.2 (reengenharia), 13/12/2026, escrita antes de qualquer teste desta fase
+
+- **Natureza:** tudo é **exploratório**. Todo o histórico já foi consultado; nada desta fase é confirmatório. A confirmação só virá do registro prospectivo, que é preservado.
+- **Forense (F62-F):** decompor o resultado do sistema de agentes no período 2018-07 → 2021-12 (replay já executado) em:
+  - retorno bruto e custos;
+  - tempo investido e exposição média;
+  - oportunidades recusadas;
+  - qualidade das entradas e das saídas (retorno nas 24 h seguintes);
+  - efeito dos stops e efeito dos períodos em caixa;
+  - ablação por agente.
+  - **Comparação com comprar e manter na mesma exposição média.** Descritivo, sem teste de hipótese.
+- **MULTIVERSE (F62-MV):** acerto contra a taxa-base ingênua (sempre "alta" e sinal aleatório com a mesma frequência).
+  - Teste binomial e bootstrap em blocos.
+  - Autocorrelação dos acertos, estabilidade por regime e resultado líquido de seguir só o sinal.
+  - Holm sobre 2 ativos × 2 períodos.
+- **Aprendizado de máquina (F62-M):** a lista é congelada aqui.
+  - **Modelos:** logística, floresta aleatória, extra trees, XGBoost, LightGBM, CatBoost, HMM (hmmlearn), ensemble (média) e empilhamento logístico.
+  - **Controles:** regra simples de tendência 20/50, sempre comprado, aleatório com a mesma exposição e caixa.
+  - **Protocolo:** o mesmo walk-forward da emenda 2 (BTC e ETH, diário, custo normal).
+  - **Hiperparâmetros:** padrões fixos; o Optuna só ajusta usando os últimos 6 meses de cada janela de treino como validação interna, com 25 tentativas, e a variante ajustada é relatada separadamente.
+  - **Métricas:** calibração por Brier, log-loss e curva de confiabilidade, junto do resultado econômico líquido. **Nunca só a taxa de acerto.**
+  - **Teste:** p pareado contra a regra simples, com Holm sobre todos os testes F62-M.
+- **Fontes novas (F62-D):** avaliar o valor incremental de famílias de atributos no mesmo walk-forward, com LightGBM base + família, Holm sobre as famílias. **Todos os atributos são defasados para o que existia no instante da decisão.**
+
+| Família | Atributo | Defasagem |
+|---|---|---|
+| Microestrutura | fração de volume comprador agressor (klines) | 0 dia (fechado em t) |
+| Liquidez e volatilidade | volume, volatilidade realizada e amplitude | 0 dia |
+| Correlação entre ativos | retorno e correlação BTC↔ETH | 0 dia |
+| Derivativos | taxa de financiamento perpétuo (Binance, pública) | 0 dia (liquidada até t) |
+| Macro | juros dos EUA de 10 anos (FRED DGS10) | **1 dia útil** |
+| On-chain | volume de transações estimado (blockchain.info) | **1 dia** |
+
+- **Notícias:** sem histórico com horário verificável obtido gratuitamente nesta sessão (o GDELT limita a 1 requisição a cada 5 s). **Não serão avaliadas**, apenas registradas como lacuna.
+- **Critério para observação prospectiva (o mesmo da emenda 2):** Holm < 0,05 e diferença positiva nos 2 ativos.
