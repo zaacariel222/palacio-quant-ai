@@ -299,3 +299,37 @@ Melhora o desempenho líquido? **Não há evidência:**
 - **Manter o sistema em pesquisa**, com o motor de risco intacto.
 - **Se quiser continuar**, a única via cientificamente válida é o teste prospectivo das configurações diárias mais próximas da aprovação, que só reduziram drawdown. Observar por ≥ 90 dias, decidir só com os relatórios de 30/60/90 dias e manter a promoção como decisão do proprietário.
 - **Não aumentar a complexidade (ML, regimes)** enquanto ela não superar uma regra simples em dados novos.
+
+## 11. Arquitetura anterior × nova: o que teve evidência de benefício
+
+| Mudança | Evidência de benefício? |
+|---|---|
+| Correção do CAPITAL | **Sim (funcional):** o sistema volta a operar (de 1–3 para 119/125 operações na validação). Não tornou o sistema lucrativo. |
+| Fontes indisponíveis tratadas por criticidade | Proteção igual à anterior (ORACLE e MACRO mantêm a contestação); o estado ficou verdadeiro. Sem efeito financeiro medido. |
+| Motor de regimes + estratégia por regime | **Não:** perdeu para a melhor estratégia única nos 2 ativos. |
+| Regressão logística, floresta, boosting, HMM, ensemble, filtro de anomalias | **Não:** todos perderam para a regra simples. |
+| Índice de medo e ganância (PULSE) | **Não:** sem poder preditivo. |
+| Operar em diário em vez de 1 h | **Sugestivo, não comprovado:** custos de 4,6% contra 96% do capital e Sharpe médio maior no holdout, mas nenhum teste corrigido significativo. |
+| Guardião de perdas, Champion vs Challenger, previsões prospectivas, memória, operação 24/7 | Infraestrutura testada; benefício só mensurável com o teste prospectivo. |
+
+## 12. Commits e branches (nenhum na `main`, nenhum force-push)
+
+| Repositório | Branch | Commits principais |
+|---|---|---|
+| backend `palacio-quant-ai` | `research/fase-06` (a partir de `research/profitability-audit`) | 562f1c8 pré-registro · c86f3fb laboratório · f08e525 manifesto e código congelado · 50499eb holdout · f25b7f1 emenda 1 · ae2f989 retomada, memória, auditoria · dd409da descritivo · 64f6190 emenda 2 · 94da998 Fase 06.1 · 792254d arena, prospectivo, contratos · 9d24335 relatório |
+| site `palacio-quant-ai-9174984f` | `claude/corrige-arredondamento-capital` (a partir da `main` 8518a55) | 4743880 correção · 99f9882 limite de tempo do teste |
+| site | `research/fase-06` (a partir de `research/profitability-audit`) | 3bd45cf correção (cherry-pick) · 81fef6b fontes por criticidade · 5d24176 replay independente · 879d8f7 latência · 0832beb agentes por regime · 19c94a8 resultado do replay · d86e9c5 limite de tempo |
+
+## 13. Testes efetivamente executados
+
+| Conjunto | Resultado |
+|---|---|
+| Backend `pytest` (repositório) | 93 passaram, 11 ignorados |
+| Testes da pesquisa (fase06 + fase061) | 26/26 |
+| Site, branch de correção (`vitest`) | 47/48 |
+| Site, branch Fase 06 (`vitest`) | 59/60 |
+| `tsc` (site e pesquisa) | sem erros |
+
+- **Única falha do site:** `world.test.ts` (3D), preexistente na `main` 8518a55 e corrigida em `claude/escritorio-3d-v2`.
+- **Replays executados:** validação com o código corrigido, e período independente para BTC e ETH.
+- **Ciclo real do trabalhador:** 2 vezes, incluindo a recuperação pelo checkpoint.

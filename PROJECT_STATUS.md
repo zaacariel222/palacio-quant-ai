@@ -71,3 +71,17 @@ Saída suposta: 300–700 tokens por chamada. 2 ativos, candles de 1h (48 ciclos
 Preços em <https://platform.claude.com/docs/en/about-claude/pricing>, consultados em 12/12/2026.
 Outros provedores não foram estimados. A configuração atual mistura Haiku e Sonnet; o gasto fica limitado pelo
 menor valor entre `PALACIO_AI_MAX_DAILY_USD` e o orçamento do painel. Servidor não incluído.
+
+
+## Fases 06 e 06.1 — pesquisa quantitativa (13/12/2026, branch `research/fase-06`)
+
+- **Resultado:** nenhuma estratégia aprovada.
+  - Fase 06: 0 de 145 configurações passou o holdout pré-registrado de 2018–2021 (menor p de Holm 0,159).
+  - Fase 06.1: todos os 14 testes de regimes e aprendizado de máquina foram rejeitados.
+- **Situação do sistema:** permanece em pesquisa e simulação; motor de risco inalterado.
+- **Histórico esgotado:** todo o histórico já foi consultado; só o teste prospectivo (`research/fase06/ops`, `research/fase061/forward.py`) pode confirmar algo.
+- **Relatório:** `research/fase06/RELATORIO_EXECUTIVO.md`.
+- **Pendências do proprietário:**
+  - instalar o trabalhador na VPS e escolher as configurações em `configs.json`;
+  - autorizar (ou não) a instalação de scikit-learn, XGBoost e LightGBM;
+  - autorizar orçamento para o experimento de IA B/C.
