@@ -1,0 +1,92 @@
+"""Serviço contínuo da PALÁCIO QUANT AI (independente do navegador).
+
+- Consome o WebSocket da Binance (bookTicker + kline 15m).
+- Dispara ciclos por evento: fechamento de candle de 15m, movimento
+  relevante de preço (>1,5% desde o último ciclo) ou heartbeat horário.
+  Agentes não processam sem necessidade.
+- Monitora integridade: WebSocket caído ou dados velhos bloqueiam
+  operações via trava do orquestrador.
+- Estado persiste em SQLite (carteira, mercado, memória, auditoria):
+  reiniciar não perde histórico.
+
+Uso:  python -m service.runner [--symbol BTCUSDT] [--once]
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data.binance_ws import BinanceWSClient
+from events.catalog import EventType
+from orchestrator.cycle import Orchestrator
+
+PRICE_MOVE_TRIGGER_PCT = 1.5
+HEARTBEAT = timedelta(hours=1)
+
+
+class ContinuousService:
+    def __init__(self, symbol: str = "BTCUSDT") -> None:
+        self.symbol = symbol
+        self.orch = Orchestrator(data_source="binance")
+        self.ws = BinanceWSClient(on_message=self._on_message)
+        self.orch.ws = self.ws
+        self.last_cycle_at: datetime | None = None
+        self.last_cycle_price: float | None = None
+        self._cycle_lock = asyncio.Lock()
+
+    async def _on_message(self, msg: dict) -> None:
+        self.orch.store.update_tick(msg)
+        if msg["type"] == "kline" and msg.get("closed") and msg["symbol"] == self.symbol:
+            await self._maybe_cycle("fechamento de candle 15m")
+        elif msg["type"] == "book_ticker" and msg["symbol"] == self.symbol:
+            mid = (msg["bid"] + msg["ask"]) / 2
+            if self.last_cycle_price:
+                move = abs(mid / self.last_cycle_price - 1) * 100
+                if move >= PRICE_MOVE_TRIGGER_PCT:
+                    await self._maybe_cycle(f"movimento de {move:.2f}%")
+            if self.last_cycle_at and datetime.now(timezone.utc) - self.last_cycle_at >= HEARTBEAT:
+                await self._maybe_cycle("heartbeat horário")
+
+    async def _maybe_cycle(self, trigger: str) -> None:
+        if self._cycle_lock.locked():
+            return
+        async with self._cycle_lock:
+            meeting = await asyncio.to_thread(self.orch.run_cycle, self.symbol, trigger)
+            self.last_cycle_at = datetime.now(timezone.utc)
+            prices = self.orch.store.latest_tick.get(self.symbol)
+            if prices and prices.get("bid"):
+                self.last_cycle_price = (prices["bid"] + prices["ask"]) / 2
+            print(f"[{self.last_cycle_at.isoformat()}] ciclo ({trigger}): "
+                  f"{meeting.final_decision.decision.value if meeting.final_decision else 'sem decisão'}", flush=True)
+
+    async def run(self) -> None:
+        print("PALÁCIO QUANT AI — serviço contínuo iniciado (simulação, dados reais Binance).", flush=True)
+        await self._maybe_cycle("inicialização")
+        await self.ws.run()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--symbol", default="BTCUSDT")
+    parser.add_argument("--once", action="store_true", help="executa um único ciclo e sai")
+    args = parser.parse_args()
+    if args.once:
+        orch = Orchestrator(data_source="binance")
+        meeting = orch.run_cycle(args.symbol, trigger="manual")
+        print(f"Decisão: {meeting.final_decision.decision.value if meeting.final_decision else '—'}")
+        print(f"Justificativa: {meeting.final_decision.rationale if meeting.final_decision else '—'}")
+        return
+    service = ContinuousService(args.symbol)
+    try:
+        asyncio.run(service.run())
+    except KeyboardInterrupt:
+        print("Serviço encerrado.")
+
+
+if __name__ == "__main__":
+    main()

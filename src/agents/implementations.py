@@ -34,6 +34,7 @@ def _ind(ctx: AgentContext) -> dict:
 class AtlasAgent(AgentBase):
     def analyze(self, context: AgentContext):
         watchlist: dict = context.data.get("watchlist", {})
+        tickers: dict = context.data.get("tickers", {})
         if not watchlist:
             return self.report(context, "Sem watchlist no ciclo; nenhum ativo para ranquear.",
                                missing_data=["watchlist de ativos"], confidence=ConfidenceLevel.LOW)
@@ -41,16 +42,19 @@ class AtlasAgent(AgentBase):
         for symbol, ind in watchlist.items():
             vol = ind.get("volatility_pct") or 0.0
             rsi_v = ind.get("rsi_14") or 50.0
-            score = min(vol / 5.0, 1.0) * 0.5 + abs(rsi_v - 50) / 50 * 0.5
+            change = abs(tickers.get(symbol, {}).get("price_change_pct_24h", 0.0))
+            score = min(vol / 5.0, 1.0) * 0.4 + abs(rsi_v - 50) / 50 * 0.3 + min(change / 10.0, 1.0) * 0.3
             ranked.append({"symbol": symbol, "attention_score": round(score, 3),
-                           "volatility_pct": vol, "rsi_14": rsi_v})
+                           "volatility_pct": vol, "rsi_14": rsi_v,
+                           "price_change_pct_24h": tickers.get(symbol, {}).get("price_change_pct_24h"),
+                           "quote_volume_24h": tickers.get(symbol, {}).get("quote_volume_24h")})
         ranked.sort(key=lambda x: x["attention_score"], reverse=True)
         top = ranked[0]
         return self.report(
             context,
             f"{len(ranked)} ativos monitorados; maior atenção: {top['symbol']} (score {top['attention_score']}).",
-            evidences=[self.evidence(f"Ranking de atenção calculado a partir de volatilidade e RSI de {len(ranked)} ativos.",
-                                     source_name="indicadores determinísticos", reliability=0.9)],
+            evidences=[self.evidence(f"Ranking calculado de volatilidade, RSI e variação 24h de {len(ranked)} ativos.",
+                                     source_name="binance_rest", reliability=0.9)],
             findings={"ranking": ranked, "regime": regime_by_volatility(_frame(context)["close"]) if _frame(context) is not None else "desconhecido"},
             recommendation=f"Investigar {top['symbol']} nos departamentos de análise.",
         )
@@ -164,6 +168,28 @@ class VisionAgent(AgentBase):
 
 class TrendAgent(AgentBase):
     def analyze(self, context: AgentContext):
+        timeframes = context.data.get("timeframes") or {}
+        if len(timeframes) >= 3:
+            # Períodos gráficos reais (1m..1d): direção por EMA9 vs EMA21 de cada período.
+            directions = {}
+            for tf, ind in timeframes.items():
+                e9, e21 = ind.get("ema_9"), ind.get("ema_21")
+                if e9 is not None and e21 is not None:
+                    directions[tf] = "alta" if e9 > e21 else "baixa"
+            if directions:
+                main_dirs = [directions[tf] for tf in ("15m", "1h", "4h", "1d") if tf in directions]
+                aligned = len(set(main_dirs)) == 1 and bool(main_dirs)
+                aligned_up = aligned and main_dirs[0] == "alta"
+                return self.report(
+                    context,
+                    f"Tendências por período gráfico real: {directions}. "
+                    f"{'Períodos principais alinhados.' if aligned else 'Divergência entre períodos registrada.'}",
+                    evidences=[self.evidence(f"Direção EMA9/EMA21 por período: {directions}.",
+                                             source_name="binance_rest", reliability=0.95)],
+                    findings={"directions": directions, "aligned": aligned, "aligned_up": aligned_up,
+                              "timeframes": list(timeframes.keys())},
+                    divergences=[] if aligned else ["Períodos gráficos divergem entre si."],
+                )
         df = _frame(context)
         if df is None or len(df) < 60:
             return self.report(context, "Histórico insuficiente para análise multiperíodo.",
@@ -180,7 +206,8 @@ class TrendAgent(AgentBase):
             f"Tendências: {directions}. {'Períodos alinhados.' if aligned else 'Divergência entre períodos registrada.'}",
             evidences=[self.evidence(f"Inclinações EMA por horizonte: {slopes}.",
                                      source_name="indicadores determinísticos", reliability=0.95)],
-            findings={"slopes": slopes, "directions": directions, "aligned": aligned},
+            findings={"slopes": slopes, "directions": directions, "aligned": aligned,
+                      "aligned_up": aligned and directions["curto"] == "alta"},
             divergences=[] if aligned else ["Horizontes de tendência divergem entre si."],
         )
 
@@ -416,7 +443,7 @@ class SentinelAgent(AgentBase):
         elif not market.candles:
             issues.append("snapshot de mercado sem candles")
         for name, ok in health.items():
-            if not ok:
+            if ok is False:
                 issues.append(f"serviço indisponível: {name}")
         errors = [r for r in context.reports if r.error]
         if errors:
@@ -492,7 +519,7 @@ class StrategistAgent(AgentBase):
         blocked = bool(guardian and guardian.recommendation == "BLOCK")
         ind = _ind(context)
         trend = reports.get("07_trend")
-        aligned_up = bool(trend and trend.findings.get("aligned") and trend.findings.get("directions", {}).get("curto") == "alta")
+        aligned_up = bool(trend and trend.findings.get("aligned_up"))
         rsi_v = ind.get("rsi_14")
         if blocked:
             rec = "WAIT"
@@ -531,7 +558,8 @@ class MagnusAgent(AgentBase):
             uncertainties = []
             if challenger and challenger.divergences:
                 uncertainties.extend(challenger.divergences)
-            quantity = round((context.data.get("portfolio").cash * 0.05) / price, 6) if context.data.get("portfolio") else None
+            portfolio = context.data.get("portfolio")
+            quantity = round((portfolio.equity * 0.05) / price, 6) if portfolio else None
             return {"decision": "BUY", "symbol": context.symbol,
                     "rationale": "Tendência alinhada, RSI fora de sobrecompra e sem bloqueio de risco; tamanho conservador de 5% do caixa, sujeito ao motor de risco.",
                     "uncertainties": uncertainties or ["Mercado pode mudar de regime."],
@@ -556,8 +584,8 @@ class MagnusAgent(AgentBase):
 class ExecutorAgent(AgentBase):
     def analyze(self, context: AgentContext):
         decision = context.data.get("approved_decision")
-        exchange = context.data.get("exchange")
-        if decision is None or exchange is None:
+        wallet = context.data.get("wallet")
+        if decision is None or wallet is None:
             return self.report(context, "Nenhuma decisão aprovada pelo risco para executar neste ciclo.",
                                findings={"executed": False})
         from core.schemas import DecisionType
@@ -568,20 +596,22 @@ class ExecutorAgent(AgentBase):
         quantity = decision.proposed_quantity
         price = decision.proposed_price or _ind(context).get("last_price")
         if decision.decision == DecisionType.CLOSE:
-            pos = exchange.positions.get(decision.symbol)
-            quantity = pos.quantity if pos else 0
+            positions = {p.symbol: p for p in wallet.positions()}
+            quantity = positions[decision.symbol].quantity if decision.symbol in positions else 0
         if not quantity or not price:
             return self.report(context, "Quantidade ou preço ausentes; ordem não executada.",
                                missing_data=["quantidade/preço"], confidence=ConfidenceLevel.LOW)
-        order = exchange.execute(decision.symbol, side, float(quantity), float(price),
-                                 client_order_id=f"{context.cycle_id}:{decision.decision_id}")
+        trade = wallet.execute(decision.symbol, side, float(quantity), float(price),
+                               strategy="conselho_executivo", cycle_id=context.cycle_id,
+                               client_order_id=f"{context.cycle_id}:{decision.decision_id}")
         return self.report(
             context,
-            f"Ordem simulada executada: {side} {quantity} {decision.symbol} @ {order.price:.2f} (taxa {order.fee:.2f}).",
-            evidences=[self.evidence(f"Ordem {order.order_id} preenchida no simulador.",
-                                     source_name="paper_exchange", reliability=1.0)],
-            findings={"executed": True, "order_id": order.order_id, "side": side,
-                      "quantity": quantity, "price": order.price, "fee": order.fee},
+            f"Ordem simulada executada na carteira virtual: {side} {quantity} {decision.symbol} @ {trade['fill_price']:.2f} (taxa {trade['fee']:.2f} USDT).",
+            evidences=[self.evidence(f"Operação {trade['trade_id']} registrada no ledger da carteira virtual.",
+                                     source_name="carteira virtual", reliability=1.0)],
+            findings={"executed": True, "trade_id": trade["trade_id"], "side": side,
+                      "quantity": quantity, "price": trade["fill_price"], "fee": trade["fee"],
+                      "realized_pnl": trade["realized_pnl"]},
         )
 
 
@@ -590,8 +620,8 @@ class AuditorAgent(AgentBase):
         reports = context.reports
         errors = [r.agent_name for r in reports if r.error]
         decision = context.data.get("approved_decision")
-        exchange = context.data.get("exchange")
-        orders = len(exchange.orders) if exchange else 0
+        wallet = context.data.get("wallet")
+        orders = wallet.summary()["trades"] if wallet else 0
         return self.report(
             context,
             f"Auditoria do ciclo: {len(reports)} relatórios, erros em {errors or 'nenhum agente'}, "

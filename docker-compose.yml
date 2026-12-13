@@ -13,6 +13,16 @@ services:
       - db
       - redis
 
+  worker:
+    build: .
+    command: ["python", "-m", "service.runner", "--symbol", "BTCUSDT"]
+    environment:
+      PQ_ENV: simulation
+      PYTHONPATH: /app/src
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
   db:
     image: postgres:16-alpine
     environment:

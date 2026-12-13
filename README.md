@@ -72,15 +72,31 @@ tests/             testes unitários e de integração
 docs/              arquitetura, agentes, risco, segurança, instalação, custos, implantação
 ```
 
+## Fase 02 — Inteligência de mercado em tempo real (branch `muse/market-intelligence`)
+
+- **Dados reais da Binance** (REST + WebSocket, sem chaves): 10 ativos × 7 períodos, orderbook, liquidez, spread, volatilidade e variação 24h, com rate limit, cache, validação e reconexão automática.
+- **Carteira virtual de 10.000 USDT** com ledger completo e persistência (taxas, slippage, drawdown, desempenho por ativo/estratégia, custos de IA).
+- **Serviço contínuo orientado a eventos**: ciclos por fechamento de candle de 15m, movimento relevante ou heartbeat horário; trava de integridade bloqueia operações com dados velhos.
+- **Central de eventos** para o escritório 3D: 14 tipos de evento com agente, departamento, origem dos dados e ambiente.
+- **Avaliação automática** de 1h/24h/7d/30d contra referências simples, líquido de custos.
+
+```bash
+PYTHONPATH=src python -m service.runner --symbol BTCUSDT   # serviço contínuo
+PYTHONPATH=src python -m service.runner --once             # um ciclo
+```
+
 ## Documentação
 
+- [Dados de mercado](docs/MARKET_DATA.md)
+- [Eventos em tempo real](docs/REALTIME_EVENTS.md)
+- [Motor de simulação](docs/SIMULATION_ENGINE.md)
+- [Implantação](docs/DEPLOYMENT.md)
 - [Arquitetura](docs/architecture.md)
 - [Os 24 agentes](docs/agents.md)
 - [Motor de risco](docs/risk_engine.md)
 - [Segurança](docs/security.md)
 - [Instalação](docs/installation.md)
 - [Custos operacionais](docs/costs.md)
-- [Implantação](docs/deployment.md)
 
 ## Avisos
 
