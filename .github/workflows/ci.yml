@@ -38,9 +38,23 @@ jobs:
           echo "PALACIO_API_TOKEN=$(openssl rand -hex 24)" >> .env
           echo "PALACIO_DOMAIN=localhost" >> .env
           docker compose --profile publico --profile site --profile monitor config -q
-      - run: docker compose --profile publico up -d --build
+      # Falha intermitente (13/12/2026: mesmo código passou e falhou): baixar imagens e pacotes depende da rede.
+      # Tenta de novo uma vez; se ainda falhar, o motivo vai para as anotações (visíveis sem login).
+      - name: Montar e subir
+        run: |
+          for t in 1 2; do
+            if docker compose --profile publico up -d --build 2>&1 | tee /tmp/up.log; [ "${PIPESTATUS[0]}" = 0 ]; then exit 0; fi
+            echo "::warning::tentativa $t de subir falhou"; sleep 20
+          done
+          tail -n 15 /tmp/up.log | sed 's/^/::error title=docker compose up::/'
+          exit 1
       - name: API, trabalhador, PostgreSQL e Redis em conjunto
         run: bash infra/check.sh
       - name: Diagnóstico
         if: failure()
-        run: docker compose --profile publico ps -a; docker compose --profile publico logs --tail 150
+        run: |
+          docker compose --profile publico ps -a; docker compose --profile publico logs --tail 150
+          docker compose --profile publico ps -a --format '{{.Service}} {{.State}} {{.Status}}' | sed 's/^/::notice title=estado::/'
+          for s in api worker postgres redis proxy; do
+            docker compose --profile publico logs --no-color --tail 5 "$s" 2>/dev/null | sed "s/^/::notice title=$s::/"
+          done
