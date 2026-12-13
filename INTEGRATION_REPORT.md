@@ -32,3 +32,13 @@ cenários de teste.
 Não há código do Lovable neste repositório, então a compatibilidade com o escritório 3D **não foi
 testada**. A branch `muse/market-intelligence` estava igual à `main` na última conferência. Se o Muse
 for publicar um coletor da Binance, deve partir desta branch e usar `src/palacio/data/binance.py`.
+
+## Atualização: `muse/market-intelligence` (`c692b14`, 12/12 22:36) — NÃO integrado
+Publicado durante esta integração e identificado pelo autor como "Fase 02 (1/2)".
+Traz `binance_rest.py`, `binance_ws.py` (fluxo em tempo real, que aqui não existe), `market_store.py`,
+`simulation/wallet.py` e `events/catalog.py`. Parte sobrepõe o que já há nesta branch.
+
+- Testes: aqui a coleta falha por falta de `httpx`; com um substituto vazio de `httpx`, 21 aprovados.
+  O commit não altera testes, portanto **os módulos novos não têm cobertura**.
+- Não passou por auditoria de código. Revisar quando a fase for concluída; o candidato natural a
+  portar é o WebSocket da Binance.
