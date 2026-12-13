@@ -1,0 +1,122 @@
+{
+ "01_atlas": {
+  "name": "ATLAS",
+  "type": "matemática/dados reais",
+  "emits_signal": false
+ },
+ "02_oracle": {
+  "name": "ORACLE",
+  "type": "dados reais (RSS) + camada LLM opcional",
+  "emits_signal": false
+ },
+ "03_pulse": {
+  "name": "PULSE",
+  "type": "dados reais (Fear&Greed) + LLM opcional",
+  "emits_signal": true
+ },
+ "04_leviathan": {
+  "name": "LEVIATHAN",
+  "type": "dados reais (on-chain)",
+  "emits_signal": false
+ },
+ "05_macro": {
+  "name": "MACRO",
+  "type": "dados reais (BLS/Treasury)",
+  "emits_signal": false
+ },
+ "06_vision": {
+  "name": "VISION",
+  "type": "matemática (EMA/MACD/RSI)",
+  "emits_signal": true
+ },
+ "07_trend": {
+  "name": "TREND",
+  "type": "matemática (EMA multiperíodo) — porta de decisão",
+  "emits_signal": true
+ },
+ "08_volume": {
+  "name": "VOLUME",
+  "type": "matemática",
+  "emits_signal": false
+ },
+ "09_flow": {
+  "name": "FLOW",
+  "type": "matemática",
+  "emits_signal": false
+ },
+ "10_levels": {
+  "name": "LEVELS",
+  "type": "matemática",
+  "emits_signal": false
+ },
+ "11_einstein": {
+  "name": "EINSTEIN",
+  "type": "matemática/estatística",
+  "emits_signal": false
+ },
+ "12_chronos": {
+  "name": "CHRONOS",
+  "type": "matemática (backtest)",
+  "emits_signal": false
+ },
+ "13_multiverse": {
+  "name": "MULTIVERSE",
+  "type": "matemática (Monte Carlo)",
+  "emits_signal": true
+ },
+ "14_neural": {
+  "name": "NEURAL",
+  "type": "ML real (regressão logística NumPy)",
+  "emits_signal": true
+ },
+ "15_guardian": {
+  "name": "GUARDIAN",
+  "type": "regras de risco (veto)",
+  "emits_signal": false
+ },
+ "16_capital": {
+  "name": "CAPITAL",
+  "type": "regras/matemática",
+  "emits_signal": false
+ },
+ "17_shield": {
+  "name": "SHIELD",
+  "type": "regras/matemática",
+  "emits_signal": false
+ },
+ "18_sentinel": {
+  "name": "SENTINEL",
+  "type": "monitoramento (regras)",
+  "emits_signal": false
+ },
+ "19_supervisor": {
+  "name": "SUPERVISOR",
+  "type": "síntese + LLM opcional",
+  "emits_signal": false
+ },
+ "20_challenger": {
+  "name": "CHALLENGER",
+  "type": "auditoria adversarial + LLM opcional",
+  "emits_signal": false
+ },
+ "21_strategist": {
+  "name": "STRATEGIST",
+  "type": "regras (porta TREND+RSI) + LLM opcional",
+  "emits_signal": false
+ },
+ "22_magnus": {
+  "name": "MAGNUS",
+  "type": "regras de decisão + LLM opcional",
+  "emits_signal": false
+ },
+ "23_executor": {
+  "name": "EXECUTOR",
+  "type": "execução simulada (carteira virtual)",
+  "emits_signal": false
+ },
+ "24_auditor": {
+  "name": "AUDITOR",
+  "type": "relatórios + LLM opcional",
+  "emits_signal": false
+ }
+}

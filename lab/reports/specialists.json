@@ -1,0 +1,396 @@
+{
+ "argus": {
+  "specialist": "27_ARGUS",
+  "summary": "Todos os conjuntos íntegros.",
+  "findings": {
+   "BTCUSDT": [],
+   "ETHUSDT": [],
+   "SOLUSDT": []
+  },
+  "limitations": [
+   "Validação estrutural; não detecta erros semânticos da fonte."
+  ]
+ },
+ "regime_btc": {
+  "specialist": "29_REGIME",
+  "summary": "Regimes na janela: {'baixa_calmo': 0.372, 'baixa_volatil': 0.226, 'alta_volatil': 0.19, 'indefinido': 0.168, 'alta_calmo': 0.044}",
+  "findings": {
+   "regime_share": {
+    "baixa_calmo": 0.372,
+    "baixa_volatil": 0.226,
+    "alta_volatil": 0.19,
+    "indefinido": 0.168,
+    "alta_calmo": 0.044
+   }
+  },
+  "limitations": [
+   "Classificação simples por EMA e volatilidade; regimes reais são mais nuançados."
+  ]
+ },
+ "tempest_btc": {
+  "specialist": "28_TEMPEST",
+  "summary": "Choques instantâneos aplicados no meio da série para medir sensibilidade.",
+  "findings": {
+   "historical_max_drawdown_pct": 48.8,
+   "shocks": {
+    "-10%": {
+     "resulting_drawdown_pct": 53.92,
+     "final_change_pct": -44.62
+    },
+    "-20%": {
+     "resulting_drawdown_pct": 59.04,
+     "final_change_pct": -50.77
+    },
+    "-35%": {
+     "resulting_drawdown_pct": 66.72,
+     "final_change_pct": -60.0
+    }
+   }
+  },
+  "limitations": [
+   "Choques sintéticos não representam crises reais com liquidez reduzida."
+  ]
+ },
+ "darwin_btc": {
+  "specialist": "26_DARWIN",
+  "summary": "Ranking por escore composto (Sharpe, consistência, drawdown, holdout). Sobreajuste suspeito em: nenhuma estratégia.",
+  "findings": {
+   "ranking": [
+    [
+     "ema_crossover",
+     -2.4623
+    ],
+    [
+     "trend_gate_replica",
+     -2.5956
+    ],
+    [
+     "rsi_mean_reversion",
+     -4.0565
+    ],
+    [
+     "buy_and_hold",
+     -4.5916
+    ],
+    [
+     "trend_gate_relaxed",
+     -5.3888
+    ],
+    [
+     "macd_trend",
+     -5.7337
+    ],
+    [
+     "random_baseline",
+     -11.8436
+    ]
+   ],
+   "overfit_flags": []
+  },
+  "limitations": [
+   "Evolução aqui é seleção experimental; nenhuma estratégia é promovida automaticamente."
+  ]
+ },
+ "validator_btc": {
+  "specialist": "30_VALIDATOR",
+  "summary": "Significância após correção de Bonferroni e consistência treino×holdout calculadas; estratégias sem significância não devem ser promovidas.",
+  "findings": {
+   "bonferroni_significant": {
+    "ema_crossover": true,
+    "trend_gate_replica": false,
+    "rsi_mean_reversion": false,
+    "buy_and_hold": true,
+    "trend_gate_relaxed": false,
+    "macd_trend": true,
+    "random_baseline": true
+   },
+   "holdout_consistent": {
+    "ema_crossover": false,
+    "trend_gate_replica": false,
+    "rsi_mean_reversion": true,
+    "buy_and_hold": true,
+    "trend_gate_relaxed": true,
+    "macd_trend": true,
+    "random_baseline": true
+   }
+  },
+  "limitations": [
+   "Amostra pequena limita o poder estatístico; ausência de significância não prova ausência de efeito."
+  ]
+ },
+ "cost_btc": {
+  "specialist": "31_COST",
+  "summary": "Custos de 0,15% por mudança de posição aplicados. Maior custo: random_baseline (US$ 4122.45). Estratégias com muitas operações pagam pedágio relevante.",
+  "findings": {
+   "ema_crossover": {
+    "trades": 17,
+    "costs_usd": 466.281905,
+    "net_pct": -18.499498
+   },
+   "trend_gate_replica": {
+    "trades": 2,
+    "costs_usd": 59.451616,
+    "net_pct": -3.19753
+   },
+   "rsi_mean_reversion": {
+    "trades": 6,
+    "costs_usd": 170.943166,
+    "net_pct": -9.038389
+   },
+   "buy_and_hold": {
+    "trades": 1,
+    "costs_usd": 14.9775,
+    "net_pct": -23.814335
+   },
+   "trend_gate_relaxed": {
+    "trades": 8,
+    "costs_usd": 229.872094,
+    "net_pct": -12.842442
+   },
+   "macd_trend": {
+    "trades": 28,
+    "costs_usd": 753.904303,
+    "net_pct": -21.01274
+   },
+   "random_baseline": {
+    "trades": 184,
+    "costs_usd": 4122.452782,
+    "net_pct": -41.935003
+   }
+  },
+  "limitations": [
+   "Slippage fixo de 0,05%; em crises o custo real pode ser maior."
+  ]
+ },
+ "sherlock": {
+  "specialist": "25_SHERLOCK",
+  "summary": "55 ciclos analisados; 75.1% dos registros não trazem sinal direcional; decisões WAIT = 100%. A porta de decisão depende de um único caminho (alinhamento de tendência + RSI), sem caminho de venda — causa estrutural do WAIT excessivo.",
+  "findings": {
+   "cycles": 55,
+   "records": 1320,
+   "records_without_signal_pct": 75.1,
+   "wait_fraction": 1.0,
+   "agent_accuracy": {
+    "01_atlas": null,
+    "02_oracle": null,
+    "03_pulse": 0.455,
+    "04_leviathan": null,
+    "05_macro": null,
+    "06_vision": 0.352,
+    "07_trend": 0.0,
+    "08_volume": null,
+    "09_flow": null,
+    "10_levels": null,
+    "11_einstein": null,
+    "12_chronos": null,
+    "13_multiverse": 0.222,
+    "14_neural": 0.722,
+    "15_guardian": null,
+    "16_capital": null,
+    "17_shield": null,
+    "18_sentinel": null,
+    "19_supervisor": null,
+    "20_challenger": null,
+    "21_strategist": null,
+    "22_magnus": null,
+    "23_executor": null,
+    "24_auditor": null
+   }
+  },
+  "limitations": [
+   "Janela histórica curta (poucos dias); conclusões valem para o regime observado."
+  ]
+ },
+ "judge": {
+  "specialist": "32_JUDGE",
+  "summary": "6 de 24 agentes emitem sinal direcional; pares redundantes (|corr|>0,9): [('03_pulse', '06_vision', -1.0), ('03_pulse', '07_trend', -1.0), ('06_vision', '07_trend', 1.0)].",
+  "findings": {
+   "agents": {
+    "01_atlas": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "02_oracle": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "03_pulse": {
+     "resolved_signals": 33,
+     "accuracy": 0.455,
+     "pvalue": 0.7283,
+     "emits_signal": true
+    },
+    "04_leviathan": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "05_macro": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "06_vision": {
+     "resolved_signals": 54,
+     "accuracy": 0.352,
+     "pvalue": 0.0402,
+     "emits_signal": true
+    },
+    "07_trend": {
+     "resolved_signals": 20,
+     "accuracy": 0.0,
+     "pvalue": 0.0,
+     "emits_signal": true
+    },
+    "08_volume": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "09_flow": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "10_levels": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "11_einstein": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "12_chronos": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "13_multiverse": {
+     "resolved_signals": 54,
+     "accuracy": 0.222,
+     "pvalue": 0.0001,
+     "emits_signal": true
+    },
+    "14_neural": {
+     "resolved_signals": 54,
+     "accuracy": 0.722,
+     "pvalue": 0.0015,
+     "emits_signal": true
+    },
+    "15_guardian": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "16_capital": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "17_shield": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "18_sentinel": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "19_supervisor": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "20_challenger": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "21_strategist": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": true
+    },
+    "22_magnus": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "23_executor": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    },
+    "24_auditor": {
+     "resolved_signals": 0,
+     "accuracy": null,
+     "pvalue": null,
+     "emits_signal": false
+    }
+   },
+   "redundant_pairs_abs_corr_gt_0.9": [
+    [
+     "03_pulse",
+     "06_vision",
+     -1.0
+    ],
+    [
+     "03_pulse",
+     "07_trend",
+     -1.0
+    ],
+    [
+     "06_vision",
+     "07_trend",
+     1.0
+    ]
+   ],
+   "agents_without_signal": [
+    "01_atlas",
+    "02_oracle",
+    "04_leviathan",
+    "05_macro",
+    "08_volume",
+    "09_flow",
+    "10_levels",
+    "11_einstein",
+    "12_chronos",
+    "15_guardian",
+    "16_capital",
+    "17_shield",
+    "18_sentinel",
+    "19_supervisor",
+    "20_challenger",
+    "22_magnus",
+    "23_executor",
+    "24_auditor"
+   ]
+  },
+  "limitations": [
+   "Acurácia medida contra o próximo preço resolvido pelo sistema; horizonte curto e janela pequena."
+  ]
+ }
+}

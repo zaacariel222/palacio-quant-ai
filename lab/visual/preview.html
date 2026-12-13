@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QUANT RESEARCH LAB — prévia (simulação)</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; background:#0b1220; color:#e2e8f0; }
+  #info { position:fixed; top:12px; left:12px; background:rgba(10,15,30,.85); padding:12px 16px; border-radius:10px; max-width:420px; }
+  #info h1 { font-size:17px; margin:0 0 6px; }
+  #info p { font-size:13px; margin:0; color:#94a3b8; }
+  button { margin:4px 4px 0 0; padding:6px 10px; border-radius:6px; border:1px solid #334155; background:#1e293b; color:#e2e8f0; cursor:pointer; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="info">
+  <h1>QUANT RESEARCH LAB</h1>
+  <p id="status">Carregando laboratório…</p>
+  <p>Ambiente de pesquisa e simulação. Telões: Arena, Ranking, Sherlock e Regime — superfícies prontas para dados reais do laboratório.</p>
+  <button id="btn-tour">Tour do laboratório</button>
+  <button id="btn-reset">Vista geral</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1220);
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 200);
+camera.position.set(9, 6, 11);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.2, 0);
+scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(8, 14, 6); sun.castShadow = true; scene.add(sun);
+
+const draco = new DRACOLoader();
+draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+loader.load('lab-room.gltf', (gltf) => {
+  gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  scene.add(gltf.scene);
+  document.getElementById('status').textContent = 'Laboratório carregado: 8 estações de especialistas, servidores, mesa da Arena e 4 telões dinâmicos.';
+}, undefined, (e) => { document.getElementById('status').textContent = 'Erro ao carregar: ' + e.message; });
+
+const views = [[9,6,11],[-7,3,-6],[0,2.5,5],[5,2,-2],[0,8,0]];
+let vi = 0;
+document.getElementById('btn-tour').onclick = () => { vi = (vi+1) % views.length; camera.position.set(...views[vi]); };
+document.getElementById('btn-reset').onclick = () => { camera.position.set(9,6,11); controls.target.set(0,1.2,0); };
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

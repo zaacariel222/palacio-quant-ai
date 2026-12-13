@@ -1,0 +1,188 @@
+{
+ "BTCUSDT": [
+  {
+   "variant": "porta_completa",
+   "buy_candles": 14,
+   "buy_share_pct": 1.4,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -3.198,
+   "n_trades": 2,
+   "sharpe": -4.397,
+   "max_drawdown_pct": 3.198
+  },
+  {
+   "variant": "sem_trend",
+   "buy_candles": 963,
+   "buy_share_pct": 96.3,
+   "decisions_changed_vs_base": 949,
+   "net_return_pct": -38.824,
+   "n_trades": 8,
+   "sharpe": -5.676,
+   "max_drawdown_pct": 48.36
+  },
+  {
+   "variant": "sem_rsi",
+   "buy_candles": 16,
+   "buy_share_pct": 1.6,
+   "decisions_changed_vs_base": 2,
+   "net_return_pct": -3.312,
+   "n_trades": 1,
+   "sharpe": -4.51,
+   "max_drawdown_pct": 3.312
+  },
+  {
+   "variant": "sem_guardian",
+   "buy_candles": 14,
+   "buy_share_pct": 1.4,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -3.198,
+   "n_trades": 2,
+   "sharpe": -4.397,
+   "max_drawdown_pct": 3.198
+  },
+  {
+   "variant": "trend_maioria",
+   "buy_candles": 86,
+   "buy_share_pct": 8.6,
+   "decisions_changed_vs_base": 72,
+   "net_return_pct": -15.525,
+   "n_trades": 10,
+   "sharpe": -7.334,
+   "max_drawdown_pct": 16.926
+  },
+  {
+   "variant": "sem_trend_sem_rsi",
+   "buy_candles": 1000,
+   "buy_share_pct": 100.0,
+   "decisions_changed_vs_base": 986,
+   "net_return_pct": -38.559,
+   "n_trades": 1,
+   "sharpe": -5.52,
+   "max_drawdown_pct": 48.804
+  }
+ ],
+ "ETHUSDT": [
+  {
+   "variant": "porta_completa",
+   "buy_candles": 27,
+   "buy_share_pct": 2.7,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -2.903,
+   "n_trades": 3,
+   "sharpe": -2.181,
+   "max_drawdown_pct": 3.677
+  },
+  {
+   "variant": "sem_trend",
+   "buy_candles": 964,
+   "buy_share_pct": 96.4,
+   "decisions_changed_vs_base": 937,
+   "net_return_pct": -34.091,
+   "n_trades": 8,
+   "sharpe": -4.291,
+   "max_drawdown_pct": 46.427
+  },
+  {
+   "variant": "sem_rsi",
+   "buy_candles": 36,
+   "buy_share_pct": 3.6,
+   "decisions_changed_vs_base": 9,
+   "net_return_pct": -0.75,
+   "n_trades": 2,
+   "sharpe": -0.409,
+   "max_drawdown_pct": 3.925
+  },
+  {
+   "variant": "sem_guardian",
+   "buy_candles": 27,
+   "buy_share_pct": 2.7,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -2.903,
+   "n_trades": 3,
+   "sharpe": -2.181,
+   "max_drawdown_pct": 3.677
+  },
+  {
+   "variant": "trend_maioria",
+   "buy_candles": 135,
+   "buy_share_pct": 13.5,
+   "decisions_changed_vs_base": 108,
+   "net_return_pct": -18.745,
+   "n_trades": 13,
+   "sharpe": -6.961,
+   "max_drawdown_pct": 22.356
+  },
+  {
+   "variant": "sem_trend_sem_rsi",
+   "buy_candles": 1000,
+   "buy_share_pct": 100.0,
+   "decisions_changed_vs_base": 973,
+   "net_return_pct": -34.593,
+   "n_trades": 1,
+   "sharpe": -4.29,
+   "max_drawdown_pct": 47.39
+  }
+ ],
+ "SOLUSDT": [
+  {
+   "variant": "porta_completa",
+   "buy_candles": 16,
+   "buy_share_pct": 1.6,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -3.408,
+   "n_trades": 1,
+   "sharpe": -3.155,
+   "max_drawdown_pct": 4.102
+  },
+  {
+   "variant": "sem_trend",
+   "buy_candles": 964,
+   "buy_share_pct": 96.4,
+   "decisions_changed_vs_base": 948,
+   "net_return_pct": -34.67,
+   "n_trades": 8,
+   "sharpe": -4.222,
+   "max_drawdown_pct": 41.68
+  },
+  {
+   "variant": "sem_rsi",
+   "buy_candles": 16,
+   "buy_share_pct": 1.6,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -3.408,
+   "n_trades": 1,
+   "sharpe": -3.155,
+   "max_drawdown_pct": 4.102
+  },
+  {
+   "variant": "sem_guardian",
+   "buy_candles": 16,
+   "buy_share_pct": 1.6,
+   "decisions_changed_vs_base": 0,
+   "net_return_pct": -3.408,
+   "n_trades": 1,
+   "sharpe": -3.155,
+   "max_drawdown_pct": 4.102
+  },
+  {
+   "variant": "trend_maioria",
+   "buy_candles": 120,
+   "buy_share_pct": 12.0,
+   "decisions_changed_vs_base": 104,
+   "net_return_pct": -15.831,
+   "n_trades": 11,
+   "sharpe": -6.04,
+   "max_drawdown_pct": 18.064
+  },
+  {
+   "variant": "sem_trend_sem_rsi",
+   "buy_candles": 1000,
+   "buy_share_pct": 100.0,
+   "decisions_changed_vs_base": 984,
+   "net_return_pct": -38.869,
+   "n_trades": 1,
+   "sharpe": -4.836,
+   "max_drawdown_pct": 44.316
+  }
+ ]
+}
