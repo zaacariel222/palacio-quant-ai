@@ -1,0 +1,175 @@
+{
+ "natureza": "exploratória (período já consultado)",
+ "de": "2018-07-01 00:00",
+ "ate": "2022-01-01 00:00",
+ "ativos": {
+  "BTCUSDT": {
+   "periodo_horas": 30644,
+   "operacoes": 338,
+   "operacoes_por_ano": 96.68803028325284,
+   "duracao_mediana_h": 10.5,
+   "retorno_bruto_usdt": 520.7631301703406,
+   "custos_usdt": {
+    "taxas": 663.6629879900005,
+    "deslizamento": 331.83162417791175,
+    "total": 995.4946121679122,
+    "percentual_do_bruto": 191.16073210526406,
+    "por_operacao_pct_do_valor": 0.3002355102672854
+   },
+   "resultado_liquido_usdt": -474.73148201000004,
+   "tempo_investido_pct": 17.987207936300745,
+   "exposicao_media_de_capital_pct": 1.7177001503908427,
+   "decisoes": {
+    "BUY": 338,
+    "SELL": 0,
+    "HOLD": 5059,
+    "WAIT": 15596,
+    "CLOSE": 47,
+    "CANCEL": 0,
+    "HALT": 9604
+   },
+   "horas_em_halt": 9604,
+   "horas_com_lacuna_na_janela_de_499": 9621,
+   "mercado_durante_halt_por_lacuna_pct": 140.8836114593699,
+   "mercado_enquanto_posicionado_pct": 76.53735041398038,
+   "mercado_enquanto_em_caixa_pct": 309.6933115353446,
+   "comprar_e_manter_100pct": 623.147417963787,
+   "comprar_e_manter_mesma_exposicao_media_usdt": 520.7780581031485,
+   "qualidade_entradas": {
+    "retorno_24h_medio_apos_entrada_pct": -0.07682321710737057,
+    "retorno_24h_incondicional_pct": 0.23132535140224733
+   },
+   "qualidade_saidas_por_motivo": {
+    "stop": {
+     "operacoes": 183,
+     "liquido_usdt": -4045.81358945568,
+     "bruto_usdt": -3511.1747404426305,
+     "retorno_24h_apos_saida_pct": 0.20256843166676558,
+     "fracao_em_que_o_preco_subiu_depois_pct": 62.295081967213115
+    },
+    "decisao_close": {
+     "operacoes": 47,
+     "liquido_usdt": -393.70692504267544,
+     "bruto_usdt": -256.81039232799947,
+     "retorno_24h_apos_saida_pct": -0.26950559221083653,
+     "fracao_em_que_o_preco_subiu_depois_pct": 44.680851063829785
+    },
+    "alvo": {
+     "operacoes": 108,
+     "liquido_usdt": 3964.789032500784,
+     "bruto_usdt": 4288.748262940968,
+     "retorno_24h_apos_saida_pct": 0.24975834446149073,
+     "fracao_em_que_o_preco_subiu_depois_pct": 53.70370370370371
+    }
+   },
+   "controle_aleatorio_mesmas_duracoes_e_custos": {
+    "resultado_mediano_usdt": -472.184827656145,
+    "p5_usdt": -1399.9901567058616,
+    "p95_usdt": 461.1761750306487,
+    "fracao_aleatorio_melhor_que_sistema_pct": 50.2
+   },
+   "ablacao": {
+    "completo": -474.73148201000004,
+    "como_esta": -474.73641877999944,
+    "sem_vision": -193.4211988299994,
+    "sem_trend": -429.2947498100002,
+    "sem_volume": 119.16243414999917,
+    "sem_levels": -579.6442453599993,
+    "sem_chronos": -625.3466459899992,
+    "sem_monte-carlo": -247.8012990900006,
+    "sem_quantum": -404.46519206999983,
+    "sem_sentinel": -580.5296683800007,
+    "sem_atlas": -474.73148201000004,
+    "sem_flow": -474.73148201000004,
+    "sem_objecao_pendentes": -404.46519206999983,
+    "custo_zero": 616.4818359500005,
+    "custo_metade": 33.2288627199996,
+    "custo_dobro": -1007.9021358999998
+   }
+  },
+  "ETHUSDT": {
+   "periodo_horas": 30644,
+   "operacoes": 532,
+   "operacoes_por_ano": 152.18352695470566,
+   "duracao_mediana_h": 6.5,
+   "retorno_bruto_usdt": 1417.104232479998,
+   "custos_usdt": {
+    "taxas": 1078.181275579999,
+    "deslizamento": 539.0909918786843,
+    "total": 1617.2722674586835,
+    "percentual_do_bruto": 114.12514551793993,
+    "por_operacao_pct_do_valor": 0.30039469109411027
+   },
+   "resultado_liquido_usdt": -200.16803489999984,
+   "tempo_investido_pct": 17.977418091632945,
+   "exposicao_media_de_capital_pct": 1.7393066983890784,
+   "decisoes": {
+    "BUY": 532,
+    "SELL": 0,
+    "HOLD": 4965,
+    "WAIT": 15510,
+    "CLOSE": 33,
+    "CANCEL": 0,
+    "HALT": 9604
+   },
+   "horas_em_halt": 9604,
+   "horas_com_lacuna_na_janela_de_499": 9621,
+   "mercado_durante_halt_por_lacuna_pct": 107.79033523561962,
+   "mercado_enquanto_posicionado_pct": 416.8185698306729,
+   "mercado_enquanto_em_caixa_pct": 56.647196564513955,
+   "comprar_e_manter_100pct": 709.3857331571994,
+   "comprar_e_manter_mesma_exposicao_media_usdt": 657.4960308242316,
+   "qualidade_entradas": {
+    "retorno_24h_medio_apos_entrada_pct": 0.5434246327015042,
+    "retorno_24h_incondicional_pct": 0.2882060589490652
+   },
+   "qualidade_saidas_por_motivo": {
+    "stop": {
+     "operacoes": 311,
+     "liquido_usdt": -7079.601517927831,
+     "bruto_usdt": -6144.059154781724,
+     "retorno_24h_apos_saida_pct": 0.4635269335970994,
+     "fracao_em_que_o_preco_subiu_depois_pct": 52.41157556270096
+    },
+    "decisao_close": {
+     "operacoes": 33,
+     "liquido_usdt": -236.58526094163233,
+     "bruto_usdt": -136.29864071939983,
+     "retorno_24h_apos_saida_pct": 1.126562239839277,
+     "fracao_em_que_o_preco_subiu_depois_pct": 57.57575757575758
+    },
+    "alvo": {
+     "operacoes": 188,
+     "liquido_usdt": 7116.018743890768,
+     "bruto_usdt": 7697.462027981118,
+     "retorno_24h_apos_saida_pct": 0.10765874631350923,
+     "fracao_em_que_o_preco_subiu_depois_pct": 47.340425531914896
+    }
+   },
+   "controle_aleatorio_mesmas_duracoes_e_custos": {
+    "resultado_mediano_usdt": -932.4601930738252,
+    "p5_usdt": -2168.3882693909663,
+    "p95_usdt": 364.2442784895473,
+    "fracao_aleatorio_melhor_que_sistema_pct": 17.599999999999998
+   },
+   "ablacao": {
+    "completo": -200.16803489999984,
+    "como_esta": -200.17036627000016,
+    "sem_vision": -278.8814000700004,
+    "sem_trend": 310.6099960400006,
+    "sem_volume": 239.88039777999984,
+    "sem_levels": -166.23308729000019,
+    "sem_chronos": -436.7525638499992,
+    "sem_monte-carlo": -299.0985662000003,
+    "sem_quantum": -140.93289132000064,
+    "sem_sentinel": -719.2619743699997,
+    "sem_atlas": -200.16803489999984,
+    "sem_flow": -200.16803489999984,
+    "sem_objecao_pendentes": -140.93289132000064,
+    "custo_zero": 1486.0535652899998,
+    "custo_metade": 609.53169299,
+    "custo_dobro": -1000.5190203599996
+   }
+  }
+ }
+}
