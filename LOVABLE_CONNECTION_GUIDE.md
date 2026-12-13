@@ -10,7 +10,8 @@ Backend oficial: branch `integration/palacio-quant-official`. Somente simulaçã
 | Autenticação | JWT do Supabase Auth em `Authorization: Bearer …` |
 | Contratos | [tipos TypeScript](docs/contracts/office.ts) · [JSON Schema](docs/contracts/office.schema.json) · `GET /openapi.json` |
 
-Não foi testado com o frontend do Lovable: o código dele não está neste repositório.
+Testado com o frontend do Lovable (commit `b61448e`) em 13/12/2026: resultados, incompatibilidades e o prompt para
+o Lovable em [LOVABLE_FINAL_INTEGRATION.md](LOVABLE_FINAL_INTEGRATION.md).
 
 ## 1. Variáveis de ambiente
 
@@ -24,7 +25,8 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 
 **Nunca** coloque no frontend: `PALACIO_API_TOKEN`, `service_role`/chave secreta do Supabase, chaves de IA ou senha do banco.
 
-No servidor (`.env`, modelo em `.env.example`): `SUPABASE_URL`, `PALACIO_CORS_ORIGINS` (domínio exato do
+No servidor (`.env`, modelo em `.env.example`): `SUPABASE_URL` (o mesmo projeto do frontend), `SUPABASE_JWT_ISSUERS`
+(com Lovable Cloud: `https://<project_id>.supabase.co`), `PALACIO_CORS_ORIGINS` (domínio exato do
 Lovable, sem `*`), `PALACIO_DOMAIN` e `POSTGRES_PASSWORD`.
 
 ## 2. Login
