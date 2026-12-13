@@ -1,0 +1,488 @@
+{
+ "license": "CC0 1.0 Universal",
+ "format": "glTF JSON embutido (Draco + quantização)",
+ "assets": [
+  {
+   "file": "assets/animations/ual1-office.gltf",
+   "category": "animations",
+   "pack": "Quaternius Universal Animation Library 1 e 2",
+   "source": "https://quaternius.itch.io/universal-animation-library",
+   "license": "CC0 1.0",
+   "bytes": 864996
+  },
+  {
+   "file": "assets/animations/ual2-office.gltf",
+   "category": "animations",
+   "pack": "Quaternius Universal Animation Library 1 e 2",
+   "source": "https://quaternius.itch.io/universal-animation-library",
+   "license": "CC0 1.0",
+   "bytes": 376728
+  },
+  {
+   "file": "assets/characters/mannequin-universal.gltf",
+   "category": "characters",
+   "pack": "Quaternius Universal Animation Library (manequim)",
+   "source": "https://quaternius.itch.io/universal-animation-library",
+   "license": "CC0 1.0",
+   "bytes": 119641
+  },
+  {
+   "file": "assets/environment/building-a.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 114480
+  },
+  {
+   "file": "assets/environment/building-b.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 112284
+  },
+  {
+   "file": "assets/environment/building-c.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 108864
+  },
+  {
+   "file": "assets/environment/building-d.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 101828
+  },
+  {
+   "file": "assets/environment/building-e.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 132283
+  },
+  {
+   "file": "assets/environment/building-skyscraper-a.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 116706
+  },
+  {
+   "file": "assets/environment/building-skyscraper-b.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 141635
+  },
+  {
+   "file": "assets/environment/building-skyscraper-c.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 151749
+  },
+  {
+   "file": "assets/environment/low-detail-building-a.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 27427
+  },
+  {
+   "file": "assets/environment/low-detail-building-wide-a.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 25964
+  },
+  {
+   "file": "assets/environment/tree_blocks.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 10043
+  },
+  {
+   "file": "assets/environment/tree_cone.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 10804
+  },
+  {
+   "file": "assets/environment/tree_default.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 9244
+  },
+  {
+   "file": "assets/environment/tree_default_fall.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 17209
+  },
+  {
+   "file": "assets/environment/tree_detailed.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 32175
+  },
+  {
+   "file": "assets/environment/tree_fat.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 5136
+  },
+  {
+   "file": "assets/environment/tree_oak.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 14794
+  },
+  {
+   "file": "assets/environment/tree_palm-bend.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 14974
+  },
+  {
+   "file": "assets/environment/tree_palm.gltf",
+   "category": "environment",
+   "pack": "Kenney Nature Kit / City Kit Commercial",
+   "source": "https://kenney.nl/assets/nature-kit",
+   "license": "CC0 1.0",
+   "bytes": 13715
+  },
+  {
+   "file": "assets/furniture/bookcase-closed-wide.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 24206
+  },
+  {
+   "file": "assets/furniture/bookcase-open.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 18880
+  },
+  {
+   "file": "assets/furniture/books.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 6158
+  },
+  {
+   "file": "assets/furniture/cabinet-television.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 10728
+  },
+  {
+   "file": "assets/furniture/cardboard-box-closed.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 5056
+  },
+  {
+   "file": "assets/furniture/chair-desk.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 40454
+  },
+  {
+   "file": "assets/furniture/chair-modern-cushion.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 7179
+  },
+  {
+   "file": "assets/furniture/chair.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 11041
+  },
+  {
+   "file": "assets/furniture/coat-rack-standing.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 13677
+  },
+  {
+   "file": "assets/furniture/computer-keyboard.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 3037
+  },
+  {
+   "file": "assets/furniture/computer-mouse.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 5756
+  },
+  {
+   "file": "assets/furniture/computer-screen.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 6122
+  },
+  {
+   "file": "assets/furniture/desk-corner.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 18049
+  },
+  {
+   "file": "assets/furniture/desk.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 14939
+  },
+  {
+   "file": "assets/furniture/kitchen-coffee-machine.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 13011
+  },
+  {
+   "file": "assets/furniture/lamp-round-floor.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 6338
+  },
+  {
+   "file": "assets/furniture/lamp-square-table.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 5275
+  },
+  {
+   "file": "assets/furniture/laptop.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 5064
+  },
+  {
+   "file": "assets/furniture/lounge-chair.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 9567
+  },
+  {
+   "file": "assets/furniture/lounge-design-sofa.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 9007
+  },
+  {
+   "file": "assets/furniture/lounge-sofa.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 9565
+  },
+  {
+   "file": "assets/furniture/plant-small1.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 8099
+  },
+  {
+   "file": "assets/furniture/plant-small2.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 13091
+  },
+  {
+   "file": "assets/furniture/plant-small3.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 8292
+  },
+  {
+   "file": "assets/furniture/potted-plant.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 6845
+  },
+  {
+   "file": "assets/furniture/rug-rectangle.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 2721
+  },
+  {
+   "file": "assets/furniture/rug-round.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 10337
+  },
+  {
+   "file": "assets/furniture/side-table.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 8688
+  },
+  {
+   "file": "assets/furniture/table.gltf",
+   "category": "furniture",
+   "pack": "Kenney Furniture Kit 2.0",
+   "source": "https://kenney.nl/assets/furniture-kit",
+   "license": "CC0 1.0",
+   "bytes": 8256
+  },
+  {
+   "file": "assets/vehicles/delivery.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 158106
+  },
+  {
+   "file": "assets/vehicles/police.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 133611
+  },
+  {
+   "file": "assets/vehicles/sedan-sports.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 120060
+  },
+  {
+   "file": "assets/vehicles/sedan.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 115462
+  },
+  {
+   "file": "assets/vehicles/suv-luxury.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 118878
+  },
+  {
+   "file": "assets/vehicles/suv.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 139098
+  },
+  {
+   "file": "assets/vehicles/taxi.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 115837
+  },
+  {
+   "file": "assets/vehicles/truck.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 119249
+  },
+  {
+   "file": "assets/vehicles/van.gltf",
+   "category": "vehicles",
+   "pack": "Kenney Car Kit",
+   "source": "https://kenney.nl/assets/car-kit",
+   "license": "CC0 1.0",
+   "bytes": 118666
+  }
+ ],
+ "total_assets": 60,
+ "total_bytes": 3971084
+}
