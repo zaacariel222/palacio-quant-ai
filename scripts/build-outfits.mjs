@@ -229,7 +229,7 @@ async function buildOutfit(bodyFile, outfitName, spec) {
 
   const node = doc.createNode(`Outfit-${outfitName}`).setMesh(mesh).setSkin(skin);
   bodyNode.getParentNode()?.addChild(node) || doc.getRoot().listScenes()[0].addChild(node);
-  await doc.transform(quantize(), draco());
+  await doc.transform(draco());
   const bytes = await writeEmbedded(doc, join(root, 'repo/assets/characters/outfits', `${outfitName}.gltf`));
   console.log(`${outfitName}.gltf: ${(bytes / 1024).toFixed(0)} KB`);
 }

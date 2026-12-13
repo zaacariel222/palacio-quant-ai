@@ -49,9 +49,9 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x141a26)
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200)
-camera.position.set(5, 3.2, 8)
+camera.position.set(9, 5.5, 13)
 const controls = new OrbitControls(camera, canvas)
-controls.target.set(0, 1, 0)
+controls.target.set(2, 1, 0)
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0x2a2f3a, 1.2))
 const sun = new THREE.DirectionalLight(0xffffff, 2)
 sun.position.set(6, 9, 4)
@@ -67,10 +67,22 @@ loader.setDRACOLoader(draco)
 const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
 
 const data = await (await fetch('../assets/characters/employees.json')).json()
-const [desk, chair] = await Promise.all([
+const [desk, chair, screen, keyboard] = await Promise.all([
   load('../assets/furniture/desk.gltf'),
   load('../assets/furniture/chair-desk.gltf'),
+  load('../assets/furniture/computer-screen.gltf'),
+  load('../assets/furniture/computer-keyboard.gltf'),
 ])
+function centeredClone(gltf) {
+  const obj = gltf.scene.clone()
+  const box = new THREE.Box3().setFromObject(obj)
+  const center = box.getCenter(new THREE.Vector3())
+  const wrap = new THREE.Group()
+  obj.position.set(-center.x, -box.min.y, -center.z)
+  wrap.add(obj)
+  wrap.userData.height = box.max.y - box.min.y
+  return wrap
+}
 const outfitCache = {}
 async function outfitFor(file) {
   if (!outfitCache[file]) outfitCache[file] = await load('../' + file)
@@ -109,6 +121,9 @@ for (const e of data.employees) {
       o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
     }
   })
+  const hairPalette = [0x1a120b, 0x2b1a10, 0x3b2416, 0x120d0a, 0x4a2f1d, 0x201510]
+  const hairColor = hairPalette[data.employees.indexOf(e) % hairPalette.length]
+  hairClone.traverse((o) => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(hairColor) } })
   model.add(hairClone)
   // mesa na grade do departamento
   const row = deptRows[e.department]
@@ -117,12 +132,14 @@ for (const e of data.employees) {
   model.position.copy(home)
   model.rotation.y = Math.PI
   scene.add(model)
-  const d = desk.scene.clone(); d.position.set(home.x, 0, home.z - 0.7); scene.add(d)
-  const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.32); scene.add(c)
+  const d = centeredClone(desk); d.position.set(home.x, 0, home.z - 0.62); scene.add(d)
+  const sc = centeredClone(screen); sc.position.set(home.x, d.userData.height, home.z - 0.78); scene.add(sc)
+  const kb = centeredClone(keyboard); kb.position.set(home.x, d.userData.height + 0.02, home.z - 0.55); scene.add(kb)
+  const c = centeredClone(chair); c.position.set(home.x, 0, home.z + 0.18); c.rotation.y = Math.PI; scene.add(c)
   const mixer = new THREE.AnimationMixer(model)
   const actions = {}
   for (const clip of base.animations) actions[clip.name] = mixer.clipAction(clip)
-  const emp = { data: e, model, mixer, actions, current: null, home, target: home.clone(), state: 'work' }
+  const emp = { data: e, model, mixer, actions, current: null, home, target: home.clone(), state: 'work', chair: c }
   employees.push(emp)
   play(emp, 'Sitting_Idle_Loop')
 }
@@ -163,22 +180,22 @@ document.getElementById('info').textContent =
   `${employees.length} funcionários carregados em 6 departamentos. Clique em um botão para simular um evento.`
 
 document.getElementById('btn-work').onclick = () => {
-  for (const emp of employees) { emp.state = 'work'; emp.target.copy(emp.home) }
+  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'work'; emp.target.copy(emp.home); if (emp.chair) emp.chair.position.z = emp.home.z + 0.18 } }
 }
 const MEETING_CENTER = new THREE.Vector3(10.5, 0, 0)
 document.getElementById('btn-meeting').onclick = () => {
   const team = employees.filter((e) => e.state !== 'reception')
   team.forEach((emp, i) => {
     const a = (i / team.length) * Math.PI * 2
-    emp.target.set(MEETING_CENTER.x + Math.cos(a) * 3.4, 0, MEETING_CENTER.z + Math.sin(a) * 3.4)
+    emp.target.set(MEETING_CENTER.x + Math.cos(a) * 4.4, 0, MEETING_CENTER.z + Math.sin(a) * 4.4)
     emp.state = 'meeting'
   })
 }
 document.getElementById('btn-return').onclick = () => {
-  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'work'; emp.target.copy(emp.home) } }
+  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'work'; emp.target.copy(emp.home); if (emp.chair) emp.chair.position.z = emp.home.z + 0.18 } }
 }
 document.getElementById('btn-halt').onclick = () => {
-  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'halt'; emp.target.copy(emp.home) } }
+  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'halt'; emp.target.copy(emp.home); if (emp.chair) emp.chair.position.z = emp.home.z + 0.62 } }
 }
 
 function resize() {

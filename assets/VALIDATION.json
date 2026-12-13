@@ -2,7 +2,7 @@
  "total": 92,
  "valid": 92,
  "invalid": [],
- "totalBytes": 24835393,
+ "totalBytes": 24809248,
  "totalTriangles": 387973,
  "assets": [
   {
@@ -409,12 +409,12 @@
   },
   {
    "file": "assets/characters/outfits/analista-f.gltf",
-   "bytes": 1527591,
+   "bytes": 1519509,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 23124,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -440,12 +440,12 @@
   },
   {
    "file": "assets/characters/outfits/analista-m.gltf",
-   "bytes": 1490275,
+   "bytes": 1481098,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 22006,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -471,12 +471,12 @@
   },
   {
    "file": "assets/characters/outfits/cientista-f.gltf",
-   "bytes": 1506130,
+   "bytes": 1507118,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 22116,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -502,12 +502,12 @@
   },
   {
    "file": "assets/characters/outfits/cientista-m.gltf",
-   "bytes": 1464915,
+   "bytes": 1464903,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 20310,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -533,12 +533,12 @@
   },
   {
    "file": "assets/characters/outfits/executivo-f.gltf",
-   "bytes": 1513166,
+   "bytes": 1511016,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 22448,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -564,12 +564,12 @@
   },
   {
    "file": "assets/characters/outfits/executivo-m.gltf",
-   "bytes": 1475775,
+   "bytes": 1472610,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 21330,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -595,12 +595,12 @@
   },
   {
    "file": "assets/characters/outfits/magnus.gltf",
-   "bytes": 1475760,
+   "bytes": 1472595,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 21330,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -626,12 +626,12 @@
   },
   {
    "file": "assets/characters/outfits/recepcionista.gltf",
-   "bytes": 1509820,
+   "bytes": 1506858,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 21542,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -657,12 +657,12 @@
   },
   {
    "file": "assets/characters/outfits/risco-f.gltf",
-   "bytes": 1508336,
+   "bytes": 1509427,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 22140,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
@@ -688,12 +688,12 @@
   },
   {
    "file": "assets/characters/outfits/risco-m.gltf",
-   "bytes": 1470525,
+   "bytes": 1471014,
    "ok": true,
    "issues": [],
    "meshes": 4,
    "triangles": 21022,
-   "skins": 4,
+   "skins": 3,
    "joints": 65,
    "animations": [
     "Dance_Loop",
