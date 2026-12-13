@@ -105,3 +105,15 @@ Aprovação aqui **não** é promoção. Uma estratégia aprovada:
 - **H-P1 (exploratória):** o índice prevê o retorno de 7 dias do BTC e do ETH no desenvolvimento (2022-01 → 2026-12).
 - **Teste:** dias de "medo extremo" (índice ≤ 25) contra os demais dias, e dias de "ganância extrema" (≥ 75) contra os demais. A amostra é tomada a cada 7 dias, sem sobreposição. O p é bilateral, por bootstrap em blocos de 4 amostras, com Holm sobre 4 testes (2 sinais × 2 ativos).
 - **Interpretação:** o resultado é **exploratório**. Por não ter holdout próprio, mesmo um p de Holm < 0,05 só autoriza observar o índice no teste prospectivo; não autoriza usá-lo para decidir.
+
+## Emenda 2 — Fase 06.1 (inteligência adaptativa), 13/12/2026, escrita antes de qualquer teste desta fase
+
+- **Situação dos dados:** todo o histórico disponível já foi consultado. O desenvolvimento (2022-01 → 2026-12) foi usado na Fase 06, e o holdout (2018-07 → 2021-12) foi usado uma vez no commit 50499eb. Por isso **nenhum resultado histórico da Fase 06.1 é confirmatório**.
+  - Os testes rodam em walk-forward dentro do desenvolvimento (treino de 24 meses, teste de 6, sem sobreposição) e são relatados como exploratórios.
+  - A única validação possível é o **teste prospectivo**, com as previsões gravadas antes dos resultados.
+- **H-R1:** o motor de regimes (somente informação disponível no momento) + uma estratégia escolhida por regime no treino + caixa quando nenhuma tiver Sharpe líquido > 0 no treino supera a melhor estratégia única da Fase 06 no mesmo walk-forward.
+- **H-M1:** modelos de aprendizado (regressão logística, floresta aleatória, gradient boosting, HMM gaussiano, filtro de anomalias e ensemble), implementados em numpy porque o scikit-learn, o XGBoost e o LightGBM não estão instalados, superam uma regra simples (tendência 20/50 no diário) em Sharpe líquido no walk-forward.
+- **Escopo de H-R1 e H-M1:** diário, BTC e ETH, custo normal. O p vem do teste pareado de diferença de retornos diários com bootstrap em blocos de 7 dias, com Holm sobre **todos** os testes desta emenda.
+- **Critério para entrar no teste prospectivo:** p de Holm < 0,05 **e** diferença positiva nos 2 ativos.
+  - Mesmo aprovada, a estratégia só é observada em simulação. Sem promoção.
+- **Controles iguais para todas:** caixa, comprar e manter, controle aleatório com a mesma exposição e rotatividade, e a referência (tendência 10/30 em 1 h, a mais próxima do modo de regras do backend).
