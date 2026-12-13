@@ -1,0 +1,209 @@
+{
+ "natureza": "exploratória (períodos já consultados)",
+ "holdout": {
+  "periodo": "2018-07-01 → 2022-01-01",
+  "BTCUSDT": {
+   "amostras": 1276,
+   "sinais_emitidos": 745,
+   "sinais_alta": 475,
+   "sinais_baixa": 270,
+   "distribuicao_das_classes": {
+    "fracao_24h_positivas_pct": 54.153605015673975
+   },
+   "acerto_pct": 54.899328859060404,
+   "ingenuo_sempre_alta_mesmas_amostras_pct": 54.36241610738255,
+   "ingenuo_momento_sinal_da_janela_pct": 50.94043887147336,
+   "concordancia_com_sinal_do_retorno_da_janela_pct": 99.19463087248323,
+   "p_binomial_vs_50pct": 0.004149710509332725,
+   "diferenca_vs_sempre_alta_pp": 0.5369127516778524,
+   "ic95_diferenca_pp": [
+    -3.2214765100671143,
+    4.563758389261745
+   ],
+   "p_bootstrap_vs_sempre_alta": 0.437,
+   "independencia": {
+    "duracao_media_do_mesmo_sinal_amostras": 5.962616822429907,
+    "autocorrelacao_lag1_dos_acertos": -0.050433597918500925,
+    "n_efetivo_aproximado": 124
+   },
+   "vazamento_temporal": "nenhum: a janela termina no candle t e o alvo é close(t+24)/close(t); semente fixa (42) no Monte Carlo",
+   "por_regime_90d": {
+    "alta": {
+     "sinais": 382,
+     "acerto_pct": 55.235602094240846,
+     "sempre_alta_mesmas_amostras_pct": 56.282722513089
+    },
+    "baixa": {
+     "sinais": 217,
+     "acerto_pct": 56.68202764976959,
+     "sempre_alta_mesmas_amostras_pct": 50.23041474654379
+    },
+    "lateral": {
+     "sinais": 146,
+     "acerto_pct": 51.369863013698634,
+     "sempre_alta_mesmas_amostras_pct": 55.47945205479452
+    }
+   },
+   "economico_seguindo_so_o_sinal": {
+    "retorno_total_pct": 597.8907316478472,
+    "sempre_comprado_pct": 641.8821174972038,
+    "mudancas_de_posicao": 106,
+    "p_bootstrap_melhor_que_sempre_comprado": 0.7319
+   },
+   "p_holm_vs_sempre_alta": 1.0
+  },
+  "ETHUSDT": {
+   "amostras": 1276,
+   "sinais_emitidos": 776,
+   "sinais_alta": 479,
+   "sinais_baixa": 297,
+   "distribuicao_das_classes": {
+    "fracao_24h_positivas_pct": 54.153605015673975
+   },
+   "acerto_pct": 52.9639175257732,
+   "ingenuo_sempre_alta_mesmas_amostras_pct": 55.154639175257735,
+   "ingenuo_momento_sinal_da_janela_pct": 50.86206896551724,
+   "concordancia_com_sinal_do_retorno_da_janela_pct": 99.74226804123711,
+   "p_binomial_vs_50pct": 0.053081200243206665,
+   "diferenca_vs_sempre_alta_pp": -2.190721649484536,
+   "ic95_diferenca_pp": [
+    -6.185567010309279,
+    1.804123711340206
+   ],
+   "p_bootstrap_vs_sempre_alta": 0.8678,
+   "independencia": {
+    "duracao_media_do_mesmo_sinal_amostras": 6.477157360406092,
+    "autocorrelacao_lag1_dos_acertos": -0.028136633426707452,
+    "n_efetivo_aproximado": 119
+   },
+   "vazamento_temporal": "nenhum: a janela termina no candle t e o alvo é close(t+24)/close(t); semente fixa (42) no Monte Carlo",
+   "por_regime_90d": {
+    "alta": {
+     "sinais": 443,
+     "acerto_pct": 54.401805869074494,
+     "sempre_alta_mesmas_amostras_pct": 55.07900677200903
+    },
+    "baixa": {
+     "sinais": 238,
+     "acerto_pct": 50.84033613445378,
+     "sempre_alta_mesmas_amostras_pct": 53.36134453781513
+    },
+    "lateral": {
+     "sinais": 95,
+     "acerto_pct": 51.578947368421055,
+     "sempre_alta_mesmas_amostras_pct": 60.0
+    }
+   },
+   "economico_seguindo_so_o_sinal": {
+    "retorno_total_pct": 941.1943150786802,
+    "sempre_comprado_pct": 725.3225939332784,
+    "mudancas_de_posicao": 98,
+    "p_bootstrap_melhor_que_sempre_comprado": 0.7018
+   },
+   "p_holm_vs_sempre_alta": 1.0
+  }
+ },
+ "desenvolvimento": {
+  "periodo": "2022-01-01 → 2026-12-12",
+  "BTCUSDT": {
+   "amostras": 1804,
+   "sinais_emitidos": 957,
+   "sinais_alta": 533,
+   "sinais_baixa": 424,
+   "distribuicao_das_classes": {
+    "fracao_24h_positivas_pct": 50.44345898004434
+   },
+   "acerto_pct": 47.33542319749217,
+   "ingenuo_sempre_alta_mesmas_amostras_pct": 50.470219435736674,
+   "ingenuo_momento_sinal_da_janela_pct": 48.447893569844794,
+   "concordancia_com_sinal_do_retorno_da_janela_pct": 100.0,
+   "p_binomial_vs_50pct": 0.9536368560395787,
+   "diferenca_vs_sempre_alta_pp": -3.1347962382445136,
+   "ic95_diferenca_pp": [
+    -6.896551724137931,
+    0.6269592476489028
+   ],
+   "p_bootstrap_vs_sempre_alta": 0.9499,
+   "independencia": {
+    "duracao_media_do_mesmo_sinal_amostras": 5.745222929936306,
+    "autocorrelacao_lag1_dos_acertos": 0.007637156128920624,
+    "n_efetivo_aproximado": 166
+   },
+   "vazamento_temporal": "nenhum: a janela termina no candle t e o alvo é close(t+24)/close(t); semente fixa (42) no Monte Carlo",
+   "por_regime_90d": {
+    "alta": {
+     "sinais": 367,
+     "acerto_pct": 48.77384196185286,
+     "sempre_alta_mesmas_amostras_pct": 49.04632152588556
+    },
+    "baixa": {
+     "sinais": 332,
+     "acerto_pct": 43.373493975903614,
+     "sempre_alta_mesmas_amostras_pct": 49.39759036144578
+    },
+    "lateral": {
+     "sinais": 258,
+     "acerto_pct": 50.3875968992248,
+     "sempre_alta_mesmas_amostras_pct": 53.875968992248055
+    }
+   },
+   "economico_seguindo_so_o_sinal": {
+    "retorno_total_pct": 2.6960496432685006,
+    "sempre_comprado_pct": 4.5778890362813245,
+    "mudancas_de_posicao": 152,
+    "p_bootstrap_melhor_que_sempre_comprado": 0.6987
+   },
+   "p_holm_vs_sempre_alta": 1.0
+  },
+  "ETHUSDT": {
+   "amostras": 1804,
+   "sinais_emitidos": 1014,
+   "sinais_alta": 500,
+   "sinais_baixa": 514,
+   "distribuicao_das_classes": {
+    "fracao_24h_positivas_pct": 50.0
+   },
+   "acerto_pct": 49.5069033530572,
+   "ingenuo_sempre_alta_mesmas_amostras_pct": 49.5069033530572,
+   "ingenuo_momento_sinal_da_janela_pct": 49.05764966740577,
+   "concordancia_com_sinal_do_retorno_da_janela_pct": 100.0,
+   "p_binomial_vs_50pct": 0.6351091068377144,
+   "diferenca_vs_sempre_alta_pp": 0.0,
+   "ic95_diferenca_pp": [
+    -4.240631163708087,
+    3.9447731755424065
+   ],
+   "p_bootstrap_vs_sempre_alta": 0.4889,
+   "independencia": {
+    "duracao_media_do_mesmo_sinal_amostras": 5.533742331288344,
+    "autocorrelacao_lag1_dos_acertos": -0.016879972870501983,
+    "n_efetivo_aproximado": 183
+   },
+   "vazamento_temporal": "nenhum: a janela termina no candle t e o alvo é close(t+24)/close(t); semente fixa (42) no Monte Carlo",
+   "por_regime_90d": {
+    "alta": {
+     "sinais": 371,
+     "acerto_pct": 49.32614555256065,
+     "sempre_alta_mesmas_amostras_pct": 49.32614555256065
+    },
+    "baixa": {
+     "sinais": 431,
+     "acerto_pct": 47.33178654292343,
+     "sempre_alta_mesmas_amostras_pct": 51.508120649651964
+    },
+    "lateral": {
+     "sinais": 212,
+     "acerto_pct": 54.24528301886793,
+     "sempre_alta_mesmas_amostras_pct": 45.75471698113208
+    }
+   },
+   "economico_seguindo_so_o_sinal": {
+    "retorno_total_pct": 27.71086377567124,
+    "sempre_comprado_pct": -60.47552272819361,
+    "mudancas_de_posicao": 144,
+    "p_bootstrap_melhor_que_sempre_comprado": 0.4138
+   },
+   "p_holm_vs_sempre_alta": 1.0
+  }
+ }
+}
