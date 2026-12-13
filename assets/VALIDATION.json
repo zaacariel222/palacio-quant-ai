@@ -2,7 +2,7 @@
  "total": 106,
  "valid": 106,
  "invalid": [],
- "totalBytes": 31622179,
+ "totalBytes": 31622185,
  "totalTriangles": 423375,
  "assets": [
   {
@@ -642,7 +642,7 @@
   },
   {
    "file": "assets/characters/outfits/analista-m.gltf",
-   "bytes": 1481260,
+   "bytes": 1481263,
    "ok": true,
    "issues": [],
    "meshes": 4,
@@ -890,7 +890,7 @@
   },
   {
    "file": "assets/characters/outfits/risco-m.gltf",
-   "bytes": 1471313,
+   "bytes": 1471316,
    "ok": true,
    "issues": [],
    "meshes": 4,
