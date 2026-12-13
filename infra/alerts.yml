@@ -1,0 +1,13 @@
+groups:
+  - name: palacio
+    rules:
+      - alert: ApiForaDoAr
+        expr: up{job="palacio"} == 0
+        for: 2m
+      - alert: ServicoComFalha
+        expr: palacio_service_up == 0
+        for: 5m
+      - alert: SistemaParado
+        expr: palacio_halted == 1
+      - alert: DrawdownAlto
+        expr: palacio_drawdown_pct > 7

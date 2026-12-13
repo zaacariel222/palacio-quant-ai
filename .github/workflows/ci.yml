@@ -8,23 +8,39 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: teste}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      PALACIO_TEST_DATABASE_URL: postgresql://postgres:teste@127.0.0.1:5432/postgres
+      PALACIO_TEST_REDIS_URL: redis://127.0.0.1:6379/0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -e ".[server,dev]"
       - run: pytest -v -rs
-      - run: pip freeze
+      - name: Nenhum teste pode ser pulado aqui
+        run: pytest -q -rs | tee saida.txt; ! grep -qE "[0-9]+ skipped" saida.txt
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose config -q
-      - run: docker compose build
-      - name: Sobe o contêiner sem coletor e testa a saúde
+      - name: Configuração
         run: |
-          echo "PALACIO_WORKER=0" > .env
-          docker compose up -d
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/health && exit 0; sleep 2; done
-          docker compose logs
-          exit 1
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          echo "PALACIO_API_TOKEN=$(openssl rand -hex 24)" >> .env
+          echo "PALACIO_DOMAIN=localhost" >> .env
+          docker compose --profile publico --profile monitor config -q
+      - run: docker compose --profile publico up -d --build
+      - name: API, trabalhador, PostgreSQL e Redis em conjunto
+        run: bash infra/check.sh
+      - name: Diagnóstico
+        if: failure()
+        run: docker compose --profile publico ps -a; docker compose --profile publico logs --tail 150

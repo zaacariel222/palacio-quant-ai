@@ -1,13 +1,110 @@
+# Básico:      docker compose up -d --build
+# Publicação:  docker compose --profile publico up -d --build      (HTTPS automático pelo Caddy)
+# Métricas:    docker compose --profile monitor up -d
+x-app: &app
+  build: .
+  image: palacio-quant-ai
+  restart: unless-stopped
+  init: true
+  env_file:
+    - path: .env
+      required: false
+  volumes: [palacio-data:/app/data]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  logging: &logging
+    options: {max-size: "10m", max-file: "5"}
+
+x-env: &env
+  DATABASE_URL: postgresql://palacio:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@postgres:5432/palacio
+  REDIS_URL: redis://redis:6379/0
+
 services:
-  palacio:
-    build: .
-    restart: unless-stopped
+  api:
+    <<: *app
+    environment: {<<: *env, PALACIO_WORKER: "0", PALACIO_METRICS: "1"}
     ports: ["127.0.0.1:8000:8000"]
-    env_file:
-      - path: .env
-        required: false
-    volumes: [palacio-data:/app/data]
-    logging:
-      options: {max-size: "10m", max-file: "5"}
+
+  worker:  # único que opera a carteira simulada
+    <<: *app
+    command: ["python", "-m", "palacio", "worker"]
+    environment: *env
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-m", "palacio", "healthcheck"]
+      interval: 60s
+      timeout: 20s
+      start_period: 60s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: palacio
+      POSTGRES_DB: palacio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U palacio -d palacio"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  redis:  # só avisos entre processos: nada se perde se ele cair
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logging
+
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ["sh", "/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: palacio
+      PGDATABASE: palacio
+      PGPASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      BACKUP_HOURS: ${BACKUP_HOURS:-24}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    volumes: ["./infra/backup.sh:/backup.sh:ro", "./backups:/backups"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    logging: *logging
+
+  proxy:
+    image: caddy:2-alpine
+    profiles: [publico]
+    restart: unless-stopped
+    environment:
+      PALACIO_DOMAIN: ${PALACIO_DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data", "caddy-config:/config"]
+    depends_on: [api]
+    logging: *logging
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    profiles: [monitor]
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    logging: *logging
+
 volumes:
   palacio-data:
+  postgres-data:
+  caddy-data:
+  caddy-config:
+  prometheus-data:

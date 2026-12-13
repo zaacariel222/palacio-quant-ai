@@ -1,0 +1,16 @@
+# HTTPS e WSS automáticos (Let's Encrypt). O domínio precisa apontar para este servidor, com 80 e 443 abertas.
+{$PALACIO_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 64KB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	@interno path /metrics
+	respond @interno 404
+	reverse_proxy api:8000
+}
