@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PALÁCIO QUANT AI — Prévia dos Ativos 3D</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #10141c; color: #e8ecf4; }
+  header { padding: 16px 20px; }
+  header h1 { font-size: 18px; margin: 0 0 4px; }
+  header p { margin: 0; color: #9fb0c9; font-size: 13px; }
+  #scene { width: 100%; height: 62vh; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+  button { background: #1d2739; color: #e8ecf4; border: 1px solid #33415e; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  button:hover { background: #27334d; }
+  #catalog { padding: 0 20px 24px; font-size: 13px; color: #9fb0c9; }
+  #catalog code { color: #d7e3f5; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>PALÁCIO QUANT AI — Prévia dos Ativos 3D</h1>
+  <p>Personagem-base rigged (Quaternius, CC0) com animações de escritório e mobiliário Kenney (CC0). Use os botões para trocar a animação.</p>
+</header>
+<canvas id="scene"></canvas>
+<div class="controls" id="controls"></div>
+<div id="catalog">Carregando catálogo…</div>
+
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
+
+const canvas = document.getElementById('scene')
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x141a26)
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
+camera.position.set(3.2, 2.1, 4.2)
+const controls = new OrbitControls(camera, canvas)
+controls.target.set(0, 1, 0)
+scene.add(new THREE.HemisphereLight(0xdfeaff, 0x2a2f3a, 1.2))
+const sun = new THREE.DirectionalLight(0xffffff, 2)
+sun.position.set(4, 6, 3)
+scene.add(sun)
+const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0x232c3f }))
+floor.rotation.x = -Math.PI / 2
+scene.add(floor)
+
+const draco = new DRACOLoader()
+draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/')
+const loader = new GLTFLoader()
+loader.setDRACOLoader(draco)
+const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
+
+const [base, ual1, ual2, desk, chair, screen, keyboard, tree, car] = await Promise.all([
+  load('../assets/characters/mannequin-universal.gltf'),
+  load('../assets/animations/ual1-office.gltf'),
+  load('../assets/animations/ual2-office.gltf'),
+  load('../assets/furniture/desk.gltf'),
+  load('../assets/furniture/chair-desk.gltf'),
+  load('../assets/furniture/computer-screen.gltf'),
+  load('../assets/furniture/computer-keyboard.gltf'),
+  load('../assets/environment/tree_detailed.gltf'),
+  load('../assets/vehicles/sedan.gltf'),
+])
+
+const employee = SkeletonUtils.clone(base.scene)
+scene.add(employee)
+const mixer = new THREE.AnimationMixer(employee)
+const clips = [...ual1.animations, ...ual2.animations]
+const actions = {}
+for (const clip of clips) actions[clip.name] = mixer.clipAction(clip)
+let current = null
+function play(name) {
+  if (current) current.fadeOut(0.3)
+  current = actions[name]
+  current.reset().fadeIn(0.3).play()
+}
+const controlsEl = document.getElementById('controls')
+for (const name of Object.keys(actions)) {
+  const b = document.createElement('button')
+  b.textContent = name
+  b.onclick = () => play(name)
+  controlsEl.appendChild(b)
+}
+play('Walk_Formal_Loop')
+
+const place = (gltf, x, z, ry = 0, s = 1) => {
+  const o = gltf.scene.clone()
+  o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(s)
+  scene.add(o)
+}
+place(desk, 1.6, -1.2, Math.PI)
+place(chair, 1.6, -0.55, Math.PI)
+place(screen, 1.6, -1.35, Math.PI, 0.9)
+place(keyboard, 1.6, -1.05, Math.PI, 0.9)
+place(tree, -2.4, -1.8)
+place(car, -3.4, 1.6, 0.6)
+
+const manifest = await (await fetch('../assets/manifest.json')).json()
+document.getElementById('catalog').innerHTML =
+  `<strong>${manifest.total_assets} ativos</strong> (${(manifest.total_bytes / 1048576).toFixed(2)} MB) — licença ${manifest.license}. ` +
+  manifest.assets.slice(0, 12).map(a => `<code>${a.file}</code>`).join(' · ') + ' …'
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight
+  renderer.setSize(w, h, false)
+  camera.aspect = w / h
+  camera.updateProjectionMatrix()
+}
+addEventListener('resize', resize)
+resize()
+const clock = new THREE.Clock()
+renderer.setAnimationLoop(() => {
+  mixer.update(clock.getDelta())
+  controls.update()
+  renderer.render(scene, camera)
+})
+</script>
+</body>
+</html>
