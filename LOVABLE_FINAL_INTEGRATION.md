@@ -152,7 +152,7 @@ conectado. Quando backend.state === "conectado":
 6. "Agentes ativos": conte pelo estado dos agentes vindos de /api/office.
 7. Indicador do topo: mostre também o estado do WebSocket (backend.realtime: reconectando, recusado).
 8. Chat: Enter envia, Shift+Enter quebra linha.
-9. Atualize AGENTS.md e FRONTEND_STATUS.md: o login é pelo Lovable Cloud (e-mail, senha e 2FA), o token de
+9. Atualize AGENTS.md e FRONTEND_STATUS.md: o login é pelo Supabase do proprietário (e-mail, senha e 2FA), o token de
    acesso vai no cabeçalho Authorization e na 1ª mensagem do WebSocket, não existe proxy com PALACIO_API_TOKEN e
    o chat usa /api/agents/{nome}/chat.
 10. Variáveis de produção: VITE_PALACIO_API_URL=https://api.quant.palaciododigital.com.br (WebSocket derivado
