@@ -33,10 +33,11 @@ if [[ ",$(get COMPOSE_PROFILES)," == *",site,"* ]]; then
   dir=$(get FRONTEND_DIR); dir=${dir:-../palacio-quant-ai-frontend}
   [ -f "$dir/package.json" ] || erro "FRONTEND_DIR ($dir) não tem o código do site (git clone do repositório do frontend)"
   case "$(get VITE_PALACIO_API_URL)" in https://*) ;; *) erro "VITE_PALACIO_API_URL deve ser https://api...." ;; esac
-  [ "$(get VITE_SUPABASE_URL)" = "$(get SUPABASE_URL)" ] || erro "VITE_SUPABASE_URL deve ser igual a SUPABASE_URL (mesmo projeto de login)"
-  case "$(get VITE_SUPABASE_PUBLISHABLE_KEY)" in
-    "") erro "VITE_SUPABASE_PUBLISHABLE_KEY vazia" ;;
-    sb_secret_*|*service_role*) erro "VITE_SUPABASE_PUBLISHABLE_KEY é uma chave SECRETA: use a publicável" ;;
+  # O site já usa o Supabase oficial; estas duas só mudam o projeto (testes) e então devem bater com o backend.
+  site_auth=$(get VITE_PALACIO_SUPABASE_URL); site_auth=${site_auth:-https://oixtjkcognixmnlqncrr.supabase.co}
+  [ "$site_auth" = "$(get SUPABASE_URL)" ] || erro "o site faz login em $site_auth, mas SUPABASE_URL é outro projeto"
+  case "$(get VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY)" in
+    sb_secret_*|*service_role*) erro "VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY é uma chave SECRETA: use a publicável" ;;
   esac
   case ",$cors," in *",https://$(get PALACIO_FRONTEND_DOMAIN),"*) ;; *) erro "PALACIO_CORS_ORIGINS precisa conter https://$(get PALACIO_FRONTEND_DOMAIN)" ;; esac
 fi

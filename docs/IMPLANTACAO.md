@@ -72,7 +72,7 @@ Em <https://supabase.com/dashboard>, abra o projeto **palacio-quant-ai**.
 3. **Authentication → URL Configuration:**
    - **Site URL:** `https://quant.palaciododigital.com.br`
    - **Redirect URLs:** acrescente `https://quant.palaciododigital.com.br/nova-senha` (link de nova senha).
-4. **Project Settings → API Keys:** copie a **Publishable key** (começa com `sb_publishable_`).
+4. **Project Settings → API Keys:** a **Publishable key** (`sb_publishable_…`) já está no código do site; não copie nada.
    - **Nunca** copie a "secret key" nem a `service_role`: não são necessárias em lugar nenhum.
 5. **Project URL:** `https://oixtjkcognixmnlqncrr.supabase.co`.
 
@@ -164,13 +164,9 @@ Ele termina dizendo o que falta preencher.
 nano .env        # Ctrl+O e Enter salvam; Ctrl+X sai
 ```
 
-Preencha só estas três linhas; as outras já vêm prontas:
-
-| Variável | Valor |
-|---|---|
-| `SUPABASE_URL` | `https://oixtjkcognixmnlqncrr.supabase.co` |
-| `VITE_SUPABASE_URL` | o mesmo endereço |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | a Publishable key do passo 2 |
+Nada a preencher para o login: `SUPABASE_URL` já vem com o projeto oficial (`https://oixtjkcognixmnlqncrr.supabase.co`),
+e o site já faz login nele. A senha do banco foi gerada pelo instalador. Confira só se `PALACIO_DOMAIN`,
+`PALACIO_FRONTEND_DOMAIN` e `PALACIO_CORS_ORIGINS` estão com os seus domínios.
 
 Cada variável do arquivo tem uma explicação e diz onde obter o valor. Depois, confira:
 

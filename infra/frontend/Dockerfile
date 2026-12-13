@@ -10,12 +10,13 @@ COPY --from=frontend . .
 RUN rm -f .env.local .env.production.local && bun install --frozen-lockfile
 
 ARG VITE_PALACIO_API_URL
-ARG VITE_SUPABASE_URL
-ARG VITE_SUPABASE_PUBLISHABLE_KEY
+# Opcionais: vazias, o site usa o Supabase oficial embutido no código (src/services/supabase.ts).
+ARG VITE_PALACIO_SUPABASE_URL
+ARG VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY
 ARG LOVABLE_ASSETS_ORIGIN=https://palacio-quant-ai.lovable.app
 RUN case "$VITE_PALACIO_API_URL" in https://*) ;; *) echo "VITE_PALACIO_API_URL precisa ser https://..." >&2; exit 1;; esac \
- && case "$VITE_SUPABASE_URL" in https://*) ;; *) echo "VITE_SUPABASE_URL precisa ser https://..." >&2; exit 1;; esac \
- && case "$VITE_SUPABASE_PUBLISHABLE_KEY" in sb_secret_*|*service_role*) echo "use a chave PUBLICÁVEL, nunca a secreta" >&2; exit 1;; "") echo "VITE_SUPABASE_PUBLISHABLE_KEY vazia" >&2; exit 1;; esac
+ && case "$VITE_PALACIO_SUPABASE_URL" in ""|https://*) ;; *) echo "VITE_PALACIO_SUPABASE_URL precisa ser https://..." >&2; exit 1;; esac \
+ && case "$VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY" in sb_secret_*|*service_role*) echo "use a chave PUBLICÁVEL, nunca a secreta" >&2; exit 1;; esac
 # Antes do build: o servidor só entrega arquivos que já estavam em public/ quando o site foi montado.
 COPY fetch-assets.mjs /tmp/fetch-assets.mjs
 RUN node /tmp/fetch-assets.mjs src public "$LOVABLE_ASSETS_ORIGIN"

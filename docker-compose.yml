@@ -90,8 +90,8 @@ services:
         frontend: ${FRONTEND_DIR:-../palacio-quant-ai-frontend}
       args:
         VITE_PALACIO_API_URL: ${VITE_PALACIO_API_URL:-}
-        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
-        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+        VITE_PALACIO_SUPABASE_URL: ${VITE_PALACIO_SUPABASE_URL:-}
+        VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY: ${VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY:-}
         LOVABLE_ASSETS_ORIGIN: ${LOVABLE_ASSETS_ORIGIN:-https://palacio-quant-ai.lovable.app}
     image: palacio-quant-frontend
     restart: unless-stopped

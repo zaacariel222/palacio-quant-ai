@@ -28,12 +28,11 @@ Todos os valores ficam no `.env` do servidor; o modelo explicado está em `.env.
 |---|---|
 | `VITE_PALACIO_API_URL` | `https://api.quant.palaciododigital.com.br` |
 | `VITE_PALACIO_WS_URL` | não usar (o site deriva `wss://…` do endereço da API) |
-| `VITE_SUPABASE_URL` | `https://oixtjkcognixmnlqncrr.supabase.co` |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | a chave **publicável** desse projeto (`sb_publishable_…`) |
+| Login | projeto oficial `oixtjkcognixmnlqncrr`, já no código (`src/services/supabase.ts`, branch `claude/supabase-oficial`) |
+| `VITE_PALACIO_SUPABASE_URL` / `_PUBLISHABLE_KEY` | vazias; só para apontar outro projeto em testes |
 
-Na montagem da imagem (`infra/frontend/Dockerfile`), esses valores têm prioridade sobre o `.env` do repositório do
-Lovable, que continua apontando para o Lovable Cloud. A prévia dentro do Lovable segue usando o Lovable Cloud.
-Contas criadas lá não acessam o backend.
+O `.env` do repositório do Lovable continua apontando para o Lovable Cloud, mas o login não o usa mais: o site, a prévia
+do Lovable e a imagem do servidor entram todos no projeto oficial. Contas antigas do Lovable Cloud não acessam o backend.
 
 ### Backend
 | Variável | Valor |
@@ -54,7 +53,7 @@ Há dois projetos:
 - **Supabase próprio** (`oixtjkcognixmnlqncrr`): vazio, com chaves ES256.
 
 **Decisão: o Supabase próprio.** É o pedido do proprietário registrado pelo Lovable em 13/12 (`roadmap.md`). O
-frontend já foi preparado para isso: desde `b953acb`, `src/services/supabase.ts` lê `VITE_SUPABASE_*` e funciona com
+frontend já foi preparado para isso: desde `b953acb`, `src/services/supabase.ts` cria o próprio cliente e funciona com
 qualquer projeto. O proprietário tem acesso total ao projeto (SQL, usuários, 2FA). Como o backend aceita só esse
 projeto, não há cadastro duplicado.
 

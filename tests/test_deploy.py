@@ -25,7 +25,7 @@ def test_env_example_covers_compose_and_has_no_secret():
         assert var in names, f"{var} usado no docker-compose.yml e ausente do .env.example"
     filled = dict(re.findall(r"^([A-Z_]+)=(.*)$", ENV_EXAMPLE, re.M))
     for secret in ("POSTGRES_PASSWORD", "PALACIO_API_TOKEN", "SUPABASE_JWT_SECRET", "ANTHROPIC_API_KEY",
-                   "OPENAI_API_KEY", "GROK_API_KEY", "GEMINI_API_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY"):
+                   "OPENAI_API_KEY", "GROK_API_KEY", "GEMINI_API_KEY", "VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY"):
         assert filled[secret] == "", f"{secret} precisa vir vazio no exemplo"
     assert filled["PALACIO_AI_MAX_DAILY_USD"] == "0" and filled["PALACIO_REQUIRE_MFA"] == "1"
     assert "*" not in filled["PALACIO_CORS_ORIGINS"]
