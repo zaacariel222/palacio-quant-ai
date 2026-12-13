@@ -145,12 +145,8 @@ def purged_kfold_backtest(
             continue
 
         # Teste: avalia com os parâmetros escolhidos
-        # Usamos a sequência completa, mas o backtest respeita o start
-        # Para simplicidade e correção, rodamos no subconjunto de teste
-        # com warmup a partir do início do treino disponível.
         test_start_global = int(fold.test_idx[0])
-        # Warmup mínimo: usar candles anteriores ao teste
-        warmup = max(0, test_start_global - 200)  # 200 barras de aquecimento
+        warmup = max(0, test_start_global - 200)
         test_window = candles[warmup: int(fold.test_idx[-1]) + 1]
         start_offset = test_start_global - warmup
 
@@ -192,3 +188,42 @@ def summary_purged_kfold(results: list[dict]) -> dict:
         "max_return_pct": float(arr.max()),
         "positive_folds": int((arr > 0).sum()),
     }
+
+
+def embargo_sensitivity(
+    candles: Sequence[Candle],
+    strategy_factory: Callable[..., Strategy],
+    param_grid: list[dict],
+    interval: str,
+    embargo_values: list[float] | None = None,
+    n_splits: int = 5,
+    purge_pct: float = 0.0,
+    costs: Costs = Costs(),
+    capital: float = 10_000.0,
+) -> dict[float, dict]:
+    """Analisa o impacto de diferentes valores de embargo.
+
+    Returns:
+        Dicionário {embargo_pct: summary}.
+    """
+    if embargo_values is None:
+        embargo_values = [0.0, 0.005, 0.01, 0.02, 0.05]
+
+    out: dict[float, dict] = {}
+    for e in embargo_values:
+        try:
+            results = purged_kfold_backtest(
+                candles=candles,
+                strategy_factory=strategy_factory,
+                param_grid=param_grid,
+                interval=interval,
+                n_splits=n_splits,
+                embargo_pct=e,
+                purge_pct=purge_pct,
+                costs=costs,
+                capital=capital,
+            )
+            out[e] = summary_purged_kfold(results)
+        except Exception as exc:
+            out[e] = {"error": str(exc)}
+    return out
