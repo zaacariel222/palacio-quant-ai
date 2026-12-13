@@ -1,38 +1,80 @@
-"""CLI: python -m palacio <sync|backtest|cycle|halt|resume>"""
+"""CLI: python -m palacio <sync|backtest|cycle|worker|healthcheck|validate-binance|halt|resume>"""
 import argparse
 import json
 import logging
+import os
+import signal
+import sys
+import threading
 import time
+from pathlib import Path
 
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
 from palacio.research import GRIDS, evaluate
-from palacio.service import JsonFormatter, Service
+from palacio.service import BEAT_LIMIT, JsonFormatter, Service
+
+HUNG_AFTER = 900  # segundos sem progresso até o processo se encerrar para o Docker reiniciá-lo
 
 
-def main() -> None:
+def run_worker() -> int:
+    service = Service()
+    service.bus.start()
+    for name in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(name, lambda *_: service.stop())
+    thread = threading.Thread(target=service.run_forever, daemon=True, name="worker")
+    thread.start()
+    while thread.is_alive():
+        thread.join(timeout=5)
+        if time.monotonic() - service.last_progress > HUNG_AFTER:
+            logging.critical("trabalhador sem progresso; encerrando para reinício automático")
+            os._exit(1)
+    return 0
+
+
+def healthcheck() -> int:
+    services = Service().services()
+    worker = services.get("worker", {"status": "down"})
+    print(json.dumps(services, ensure_ascii=False))
+    # Erro da corretora não é motivo para reiniciar; silêncio do processo, sim.
+    return 0 if worker["status"] != "down" and worker.get("age_seconds", BEAT_LIMIT) < BEAT_LIMIT else 1
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(prog="palacio", description="PALÁCIO QUANT AI (simulação)")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("sync", "backtest"):
         p = commands.add_parser(name)
         p.add_argument("--symbol", choices=SYMBOLS, default="BTCUSDT")
         p.add_argument("--interval", choices=list(INTERVAL_MS), default="1h")
-        p.add_argument("--db", default="data/market.db")
+        p.add_argument("--db", default=None, help="padrão: DATABASE_URL ou data/market.db")
         if name == "sync":
             p.add_argument("--days", type=int, default=365)
         else:
             p.add_argument("--strategy", choices=list(GRIDS), default="sma_cross")
-    for name in ("cycle", "halt", "resume"):
-        commands.add_parser(name)
+    for name in ("cycle", "worker", "healthcheck", "validate-binance", "halt", "resume"):
+        p = commands.add_parser(name)
+        if name == "halt":
+            p.add_argument("--liquidate", action="store_true", help="encerra também as posições simuladas")
     args = parser.parse_args()
 
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
     logging.basicConfig(level=logging.INFO, handlers=[handler])
 
+    if args.command == "worker":
+        return run_worker()
+    if args.command == "healthcheck":
+        return healthcheck()
+    if args.command == "validate-binance":
+        from palacio.data.validation import validate
+        out = validate()
+        print(json.dumps(out, indent=2, ensure_ascii=False, default=str))
+        return 0 if out["ok"] else 1
     if args.command in ("sync", "backtest"):
-        from pathlib import Path
-        Path(args.db).parent.mkdir(parents=True, exist_ok=True)
-        cache = CandleCache(args.db)
+        target = args.db or os.environ.get("DATABASE_URL") or "data/market.db"
+        if "://" not in target:
+            Path(target).parent.mkdir(parents=True, exist_ok=True)
+        cache = CandleCache(target)
         if args.command == "sync":
             start = int((time.time() - args.days * 86_400) * 1000)
             out = sync(BinanceClient(), cache, args.symbol, args.interval, start).model_dump()
@@ -43,10 +85,14 @@ def main() -> None:
         if args.command == "cycle":
             out = service.run_once() or {"sem_novas_reunioes": True, "erros": service.errors}
         else:
-            service.emergency_stop() if args.command == "halt" else service.resume()
+            if args.command == "halt":
+                service.emergency_stop(liquidate=args.liquidate)
+            else:
+                service.resume()
             out = {"halted": args.command == "halt"}
     print(json.dumps(out, indent=2, ensure_ascii=False, default=str))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

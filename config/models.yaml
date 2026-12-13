@@ -1,17 +1,22 @@
-# Provedores por agente, em ordem de preferência (fallback).
-# O modelo de cada provedor vem de PALACIO_MODEL_<PROVEDOR> no ambiente.
+# IA por agente. O painel (/painel ou PUT /api/ai/agents/{nome}) sobrepõe estes valores.
+# Rota: lista em ordem de preferência, "provedor" (usa PALACIO_MODEL_<PROVEDOR>) ou "provedor:modelo".
+# Só estes 6 agentes podem usar IA; os outros 18 trabalham com cálculo, estatística ou regras.
 default: [claude, openai, grok, gemini, local]
 agents:
-  ORACLE: [grok, claude]
-  PULSE: [grok, claude]
+  ORACLE:     {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 500, daily_tokens: 100000, memory_entries: 3}
+  PULSE:      {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 400, daily_tokens: 60000, memory_entries: 3}
+  SUPERVISOR: {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 700, daily_tokens: 150000, memory_entries: 3}
+  CHALLENGER: {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 150000, memory_entries: 3}
+  STRATEGIST: {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 100000, memory_entries: 3}
+  MAGNUS:     {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 100000, memory_entries: 5}
 limits:
   max_output_tokens: 700
   max_input_chars: 24000
   timeout_seconds: 30
-  daily_token_budget: 500000  # medição: ~235-310 mil/dia com 2 ativos em 1h
+  daily_token_budget: 500000
+  # Valor inicial do painel. Sem PALACIO_AI_MAX_DAILY_USD e autorização do proprietário, nada pago roda.
   daily_cost_budget_usd: 2.00
-# USD por milhão de tokens (entrada, saída). Sem preço aqui, o custo aparece como desconhecido
-# e só o orçamento de tokens protege. Confira os valores antes de usar.
+# USD por milhão de tokens (entrada, saída). Modelo pago sem preço aqui (ou no painel) fica bloqueado.
 prices:
   claude-sonnet-5-5: [2.0, 10.0]
   claude-haiku-5-5: [0.1, 0.5]   # até 100 mil tokens de entrada

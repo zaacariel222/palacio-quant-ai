@@ -1,15 +1,14 @@
-"""Coletor de candles PÚBLICOS da Binance (sem chaves), com cache em SQLite."""
+"""Coletor de candles PÚBLICOS da Binance (sem chaves), com cache no banco."""
 import json
 import math
-import sqlite3
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from contextlib import closing
 from datetime import datetime, timezone
 from typing import Callable
 
+from palacio.db import Database
 from palacio.schemas import Frozen
 
 BASE_URL = "https://data-api.binance.vision"
@@ -93,6 +92,12 @@ class BinanceClient:
         data = self._get("/api/v3/depth", {"symbol": symbol, "limit": limit})
         return {"bids": data["bids"], "asks": data["asks"]}
 
+    def clock_skew(self) -> float:
+        """Relógio local menos o da corretora, em segundos (descontada metade da ida e volta)."""
+        before = time.time()
+        server = self._get("/api/v3/time", {})["serverTime"] / 1000
+        return (before + time.time()) / 2 - server
+
     def price(self, symbol: str) -> float:
         value = float(self._get("/api/v3/ticker/price", {"symbol": symbol})["price"])
         if not (math.isfinite(value) and value > 0):
@@ -101,27 +106,28 @@ class BinanceClient:
 
 
 class CandleCache:
-    def __init__(self, path: str = "data/market.db"):
-        self.db = sqlite3.connect(path, check_same_thread=False, timeout=30)
-        with self.db:
-            self.db.execute("CREATE TABLE IF NOT EXISTS candles(symbol TEXT, interval TEXT, "
-                            "open_time INTEGER, open REAL, high REAL, low REAL, close REAL, "
-                            "volume REAL, source TEXT, fetched_at TEXT, "
-                            "PRIMARY KEY(symbol, interval, open_time))")
+    def __init__(self, target="data/market.db"):
+        self.db = target if isinstance(target, Database) else Database(target)
+        self.db.migrate(("CREATE TABLE IF NOT EXISTS candles(symbol TEXT, interval TEXT, "
+                         "open_time BIGINT, open DOUBLE PRECISION, high DOUBLE PRECISION, "
+                         "low DOUBLE PRECISION, close DOUBLE PRECISION, volume DOUBLE PRECISION, "
+                         "source TEXT, fetched_at TEXT, PRIMARY KEY(symbol, interval, open_time))",))
 
     def save(self, symbol, interval, candles, source) -> None:
         stamp = datetime.now(timezone.utc).isoformat()
-        with self.db:
-            self.db.executemany(
-                "INSERT OR REPLACE INTO candles VALUES (?,?,?,?,?,?,?,?,?,?)",
-                [(symbol, interval, c.open_time, c.open, c.high, c.low, c.close, c.volume,
-                  source, stamp) for c in candles])
+        with self.db.transaction():
+            for c in candles:
+                self.db.execute(
+                    "INSERT INTO candles VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(symbol, interval, open_time) "
+                    "DO UPDATE SET open=excluded.open, high=excluded.high, low=excluded.low, "
+                    "close=excluded.close, volume=excluded.volume, source=excluded.source, "
+                    "fetched_at=excluded.fetched_at",
+                    (symbol, interval, c.open_time, c.open, c.high, c.low, c.close, c.volume, source, stamp))
 
     def load(self, symbol, interval, limit: int | None = None) -> list[Candle]:
-        with closing(self.db.execute(
+        rows = self.db.execute(
             "SELECT open_time,open,high,low,close,volume FROM candles WHERE symbol=? AND interval=? "
-            "ORDER BY open_time DESC LIMIT ?", (symbol, interval, limit or -1))) as cur:
-            rows = cur.fetchall()
+            "ORDER BY open_time DESC LIMIT ?", (symbol, interval, limit or 10_000_000))
         return [Candle(**dict(zip(Candle.model_fields, r))) for r in reversed(rows)]
 
 

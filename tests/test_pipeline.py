@@ -44,7 +44,8 @@ def build(engine, store, post=None, fallback=False, env=None):
     broker = SimulatedBroker(engine, D("10000"), store=store)
     providers = {n: Provider(n, env or {}, post or (lambda *a: pytest.fail("chamou a rede")))
                  for n in PROVIDERS}
-    gateway = Gateway(ROOT / "config/models.yaml", store, providers)
+    store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0}})
+    gateway = Gateway(ROOT / "config/models.yaml", store, providers, max_daily_usd=2.0)
     return Pipeline(load_agents(ROOT / "config"), gateway, broker, store, fallback), broker, gateway
 
 
@@ -96,7 +97,7 @@ def test_ai_failure_means_wait_even_with_rules_mode(engine):
 
 
 def test_provider_fallback_invalid_answer_and_budget(engine):
-    env = {**ENV, "OPENAI_API_KEY": "k", "PALACIO_MODEL_OPENAI": "modelo-x"}
+    env = {**ENV, "PALACIO_LOCAL_URL": "http://localhost:1", "PALACIO_MODEL_LOCAL": "modelo-x"}
     def post(url, headers, body, timeout):
         if "anthropic" in url:
             return {"content": [{"type": "text", "text": "compre!"}],
@@ -105,7 +106,7 @@ def test_provider_fallback_invalid_answer_and_budget(engine):
                 "usage": {"prompt_tokens": 600_000, "completion_tokens": 1}}
     _, _, gateway = build(engine, Store(), post, env=env)
     assert gateway.ask("MAGNUS", "s", {}).signal == "WAIT"
-    assert gateway.usage()["calls_without_price"] == 1
+    assert gateway.usage()["calls"] == 2  # a resposta inválida também conta
     with pytest.raises(AIError, match="orçamento"):
         gateway.ask("MAGNUS", "s", {})
 
@@ -129,4 +130,4 @@ def test_state_survives_restart(engine, tmp_path):
     again = SimulatedBroker(RiskEngine(engine.limits), D("10000"), store=Store(tmp_path / "s.db"))
     assert again.portfolio.positions == broker.portfolio.positions
     assert again.portfolio.cash == broker.portfolio.cash
-    assert decision_id in again._executed
+    assert again._store.is_duplicate(decision_id, None)

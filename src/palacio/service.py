@@ -1,96 +1,230 @@
-"""Serviço contínuo: coleta → 24 agentes → risco → simulação, com estado persistente."""
+"""Serviço contínuo: coleta → 24 agentes → risco → simulação, com estado persistente.
+
+Um único processo escreve a carteira (concessão `carteira` no banco). A vigilância de stop-loss e
+take profit roda em thread própria, para não esperar análises demoradas.
+"""
 import json
 import logging
 import os
 import threading
+import time
+from contextlib import contextmanager
 from dataclasses import asdict
-from datetime import timedelta
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from uuid import uuid4
 
 from palacio.agents.registry import load_agents
 from palacio.ai.gateway import Gateway
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
+from palacio.data.intelligence import Intelligence
+from palacio.data.stream import MarketStream
+from palacio.db import Database, Lease
+from palacio.evaluation import record_signals, resolve_signals
+from palacio.events import EventType, LocalBus, Office, RedisBus
 from palacio.orchestrator.analysts import Context
 from palacio.orchestrator.pipeline import Pipeline
 from palacio.quant.indicators import atr
 from palacio.risk.engine import RiskEngine
 from palacio.risk.limits import load_limits
 from palacio.schemas import Quote, utcnow
-from palacio.simulation.broker import SimulatedBroker
+from palacio.simulation.broker import EXIT_LABELS, SimulatedBroker
 from palacio.store import Store
 
 log = logging.getLogger("palacio")
 
+MAX_CLOCK_SKEW = 10.0
+MAX_CANDLE_JUMP = 0.25
+BEAT_LIMIT = 90  # segundos sem sinal de vida até o serviço ser considerado parado
+
 
 class JsonFormatter(logging.Formatter):
     def format(self, record):
-        return json.dumps({"at": utcnow().isoformat(), "level": record.levelname,
-                           "message": record.getMessage()}, ensure_ascii=False)
+        entry = {"at": utcnow().isoformat(), "level": record.levelname, "message": record.getMessage()}
+        if record.exc_info:
+            entry["error"] = self.formatException(record.exc_info)
+        return json.dumps(entry, ensure_ascii=False)
 
 
 class Service:
-    def __init__(self, env=None, client: BinanceClient | None = None):
+    def __init__(self, env=None, client: BinanceClient | None = None, intelligence: Intelligence | None = None):
         env = os.environ if env is None else env
         config = Path(env.get("PALACIO_CONFIG", "config"))
-        data = Path(env.get("PALACIO_DATA", "data"))
-        data.mkdir(parents=True, exist_ok=True)
         self.interval = env.get("PALACIO_INTERVAL", "1h")
         self.symbols = [s for s in env.get("PALACIO_SYMBOLS", "BTCUSDT,ETHUSDT").split(",") if s]
         self.cycle_seconds = max(10, int(env.get("PALACIO_CYCLE_SECONDS", "60")))
+        self.monitor_seconds = max(1, int(env.get("PALACIO_MONITOR_SECONDS", "5")))
         if self.interval not in INTERVAL_MS or not set(self.symbols) <= set(SYMBOLS):
             raise ValueError("PALACIO_INTERVAL ou PALACIO_SYMBOLS inválido")
-        self.store = Store(data / "palacio.db")
-        self.cache = CandleCache(str(data / "market.db"))
+
+        url = env.get("DATABASE_URL", "")
+        if url:
+            database = Database(url)
+            self.store, self.cache = Store(database), CandleCache(database)
+        else:
+            data = Path(env.get("PALACIO_DATA", "data"))
+            data.mkdir(parents=True, exist_ok=True)
+            self.store, self.cache = Store(data / "palacio.db"), CandleCache(str(data / "market.db"))
+        redis_url = env.get("REDIS_URL", "")
+        self.bus = RedisBus(redis_url) if redis_url else LocalBus()
+
         self.client = client or BinanceClient()
         self.limits = load_limits(config / "risk_limits.yaml")
-        self.broker = SimulatedBroker(RiskEngine(self.limits), Decimal(env.get("PALACIO_CAPITAL", "10000")),
-                                      store=self.store)
         self.agents = load_agents(config)
-        self.gateway = Gateway(config / "models.yaml", self.store)
+        self.gateway = Gateway(config / "models.yaml", self.store,
+                               max_daily_usd=float(env.get("PALACIO_AI_MAX_DAILY_USD") or 0))
+        self.office = Office(self.store, self.agents, self.gateway, self.bus)
+        self.owner = uuid4().hex
+        self.lease = Lease(self.store.db, "carteira", self.owner)
+        self._lease_lock, self._lease_users = threading.Lock(), 0
+        self.broker = SimulatedBroker(RiskEngine(self.limits), Decimal(env.get("PALACIO_CAPITAL", "10000")),
+                                      store=self.store, guard=self._may_write, on_order=self._on_order)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
-                                 env.get("PALACIO_RULES_FALLBACK") == "1")
+                                 env.get("PALACIO_RULES_FALLBACK") == "1", self.office)
         self.graph, self.orchestrator = None, "sequencial"
         try:
             from palacio.orchestrator.graph import build_graph
             self.graph, self.orchestrator = build_graph(self.pipeline), "langgraph"
         except ImportError:
             pass
+
+        self.intelligence = intelligence or (Intelligence() if env.get("PALACIO_PUBLIC_SOURCES") == "1" else None)
+        self._wake = threading.Event()
+        self.stream = (MarketStream(self.symbols, self.interval, lambda symbol: self._wake.set())
+                       if env.get("PALACIO_STREAM") == "1" else None)
+        self.clock_skew: float | None = None
         self.lock = threading.Lock()
-        self.last_cycle: str | None = None
         self.errors: dict[str, str] = {}
         self._stop = threading.Event()
+        self.last_progress = time.monotonic()
+        self._protect_error = ""
 
+    # ---- escritor único ----
+    def _may_write(self) -> bool:
+        # Fora de um período de escrita (ex.: testes e montagem inicial) não há concorrência a checar.
+        return self._lease_users == 0 or self.lease.held()
+
+    @contextmanager
+    def writer(self):
+        """Entrega True se este processo pode operar a carteira agora."""
+        with self._lease_lock:
+            mine, changed = self.lease.acquire()
+            if mine:
+                if changed:
+                    self.broker.reload()  # outro processo pode ter operado antes
+                    self.office.recover()
+                self._lease_users += 1
+        try:
+            yield mine
+        finally:
+            if mine:
+                with self._lease_lock:
+                    self._lease_users -= 1
+                    if self._lease_users == 0:
+                        self.lease.release()
+
+    def _renew_lease(self) -> None:
+        while not self._stop.wait(Lease.TTL / 3):
+            try:
+                if not self.lease.acquire()[0]:
+                    log.error("a carteira passou para outro processo; encerrando este")
+                    self.stop()
+            except Exception:
+                log.exception("falha ao renovar a concessão da carteira")
+
+    # ---- dados ----
     def _candles(self, symbol, now):
         now_ms, step = int(now.timestamp() * 1000), INTERVAL_MS[self.interval]
         sync(self.client, self.cache, symbol, self.interval, now_ms - 300 * step, now_ms)
         candles = self.cache.load(symbol, self.interval, 300)
         if not candles or now_ms - candles[-1].open_time > 2 * step + 60_000:
             raise RuntimeError("candles atrasados")
+        previous = candles[-2].close if len(candles) > 1 else candles[-1].close
+        if abs(candles[-1].close / previous - 1) > MAX_CANDLE_JUMP:
+            raise RuntimeError("salto anormal no último candle: dado sob suspeita")
         return candles
 
-    def _quote(self, symbol, candles) -> Quote:
-        price = Decimal(str(self.client.price(symbol)))
-        closes = [c.close for c in candles]
-        true_range = atr([c.high for c in candles], [c.low for c in candles], closes)
-        volatility = None if true_range is None else Decimal(str(round(true_range / closes[-1] * 100, 4)))
-        return Quote(symbol=symbol, price=price, volatility_pct=volatility, observed_at=utcnow(),
-                     source=self.client.base_url)
+    def check_clock(self) -> None:
+        self.clock_skew = round(self.client.clock_skew(), 3)
+
+    def _price(self, symbol) -> tuple[Decimal, datetime, str]:
+        if self.clock_skew is not None and abs(self.clock_skew) > MAX_CLOCK_SKEW:
+            raise RuntimeError(f"relógio local difere {self.clock_skew}s da corretora")
+        live = self.stream.tick(symbol) if self.stream else None
+        if live:
+            return Decimal(live[0]), live[1], "binance websocket"
+        return Decimal(str(self.client.price(symbol))), utcnow(), self.client.base_url
+
+    def _quote(self, symbol, candles=None) -> Quote:
+        price, at, source = self._price(symbol)
+        volatility = None
+        if candles:
+            closes = [c.close for c in candles]
+            true_range = atr([c.high for c in candles], [c.low for c in candles], closes)
+            if true_range is not None:
+                volatility = Decimal(str(round(true_range / closes[-1] * 100, 4)))
+        return Quote(symbol=symbol, price=price, volatility_pct=volatility, observed_at=at, source=source)
+
+    def _held(self) -> list[str]:
+        return list(self.broker.snapshot().positions)
 
     def _requote(self, symbol, candles):
         quotes = {symbol: self._quote(symbol, candles)}
-        for held in set(self.broker.portfolio.positions) - {symbol}:
-            quotes[held] = self._quote(held, self._candles(held, utcnow()))
+        quotes |= {held: self._quote(held) for held in self._held() if held != symbol}
         return quotes, utcnow()
 
-    def _mark_positions(self, now) -> None:
-        held = list(self.broker.portfolio.positions)
-        if held:
-            quotes = {s: self._quote(s, self._candles(s, now)) for s in held}
-            self.broker.mark(quotes, utcnow())
-            self.store.put("marks", {**self.store.get("marks", {}),
-                                     **{s: str(q.price) for s, q in quotes.items()}})
+    def _save_marks(self, quotes) -> None:
+        self.store.put("marks", {**self.store.get("marks", {}), **{s: str(q.price) for s, q in quotes.items()}})
 
+    # ---- proteção entre ciclos ----
+    def protect(self) -> list:
+        """Reavalia as posições com preço atual e aciona stop-loss, take profit ou liquidação."""
+        held = self._held()
+        if not held:
+            if self.store.get("liquidate", False):
+                self.store.put("liquidate", False)
+            return []
+        quotes, failures = {}, []
+        for symbol in held:
+            try:
+                quotes[symbol] = self._quote(symbol)
+            except Exception as exc:  # sem preço confiável não se opera às cegas; os demais seguem protegidos
+                failures.append(f"{symbol}: {type(exc).__name__}: {exc}")
+        problem = "; ".join(failures)
+        if problem and problem != self._protect_error:
+            log.error("posição sem proteção ativa: %s", problem)
+            self.office.emit(EventType.SYSTEM_HALTED, "SHIELD", status="blocked",
+                             activity="Proteção de posição sem cotação confiável", result=problem)
+        self._protect_error = problem
+        done = self.broker.protect(quotes, utcnow())
+        left = self._held()
+        if set(left) <= set(quotes):
+            equity = self.broker.mark(quotes, utcnow())
+            self._save_marks(quotes)
+            if any(fill for _, _, fill in done):
+                self.store.log("equity", {"at": utcnow().isoformat(), "equity": str(equity)})
+        return done
+
+    def _on_order(self, decision, result, fill, origin) -> None:
+        """Eventos de risco e de ordem, gravados na mesma transação da execução."""
+        cycle, order = self.pipeline.current_cycle, {
+            "decision_id": decision.id, "symbol": decision.symbol, "action": str(decision.action),
+            "quantity": str(decision.quantity), "price": str(decision.price), "origin": origin}
+        kind = EventType.RISK_APPROVED if result.approved else EventType.RISK_REJECTED
+        self.office.emit(kind, "GUARDIAN", cycle_id=cycle, status="ok" if result.approved else "blocked",
+                         activity=f"Motor de risco {'aprovou' if result.approved else 'recusou'} {decision.action}",
+                         result="; ".join(result.reasons) or "todas as verificações passaram", payload=order)
+        if not fill:
+            return
+        order |= {"fill_price": str(fill.price), "fee": str(fill.fee), "realized_pnl": fill.realized_pnl}
+        opening = fill.side == "BUY"
+        self.office.emit(
+            EventType.SIMULATION_ORDER_CREATED if opening else EventType.SIMULATION_ORDER_CLOSED,
+            "EXECUTOR", cycle_id=cycle, result=decision.rationale, payload=order,
+            activity=f"{'Compra' if opening else EXIT_LABELS.get(origin, 'Venda').capitalize()} simulada de {fill.symbol}")
+
+    # ---- ciclo ----
     def _orchestrate(self, context) -> dict:
         if self.graph is None:
             return self.pipeline.run(context)
@@ -107,82 +241,229 @@ class Service:
             log.warning("livro de ofertas %s indisponível: %s", symbol, type(exc).__name__)
             return None
 
+    def _analyse(self, symbol) -> dict | None:
+        now = utcnow()
+        candles = self._candles(symbol, now)
+        key = f"last:{symbol}:{self.interval}"
+        if self.store.get(key) == candles[-1].open_time:
+            return None
+        quotes, now = self._requote(symbol, candles)
+        self.broker.sync_halt()
+        # Marca antes: se o ciclo falhar no meio, o candle não é operado duas vezes.
+        self.store.put(key, candles[-1].open_time)
+        sources = self.intelligence
+        meeting = self._orchestrate(Context(
+            symbol=symbol, interval=self.interval, candles=candles, quotes=quotes, source=self.client.base_url,
+            now=now, portfolio=self.broker.snapshot(), limits=self.limits, peers=self._peers(symbol),
+            book=self._book(symbol), news=sources.news() if sources else [],
+            social=sources.social() if sources else [], onchain=sources.onchain() if sources else None,
+            macro=sources.macro() if sources else None, refresh=lambda: self._requote(symbol, candles)))
+        if meeting.get("reports"):
+            record_signals(self.store, meeting, candles, self.interval)
+        portfolio = self.broker.snapshot()
+        if set(portfolio.positions) <= set(quotes):
+            equity = portfolio.cash + sum(q * quotes[s].price for s, q in portfolio.positions.items())
+            self.store.log("equity", {"at": utcnow().isoformat(), "equity": str(equity)})
+        self._save_marks(quotes)
+        log.info("%s: %s", symbol, meeting["decision"]["action"])
+        return meeting
+
     def run_once(self) -> list[dict]:
         """Uma análise por símbolo a cada NOVO candle fechado (não repete decisões)."""
         meetings = []
-        with self.lock:
+        with self.lock, self.writer() as mine:
+            if not mine:
+                log.info("outro processo opera a carteira; nada a fazer")
+                return []
+            try:
+                self.protect()
+            except Exception:
+                log.exception("falha na proteção das posições")
             for symbol in self.symbols:
+                self.last_progress = time.monotonic()
                 try:
-                    now = utcnow()
-                    candles = self._candles(symbol, now)
-                    key = f"last:{symbol}:{self.interval}"
-                    if self.store.get(key) == candles[-1].open_time:
-                        self._mark_positions(now)  # acompanha perdas entre candles
-                        self.errors.pop(symbol, None)
-                        continue
-                    quotes = {symbol: self._quote(symbol, candles)}
-                    for held in set(self.broker.portfolio.positions) - {symbol}:
-                        quotes[held] = self._quote(held, self._candles(held, now))
-                    self.broker.sync_halt()
-                    # Marca antes: se o ciclo falhar no meio, o candle não é operado duas vezes.
-                    self.store.put(key, candles[-1].open_time)
-                    meeting = self._orchestrate(Context(
-                        symbol=symbol, interval=self.interval, candles=candles, quotes=quotes,
-                        source=self.client.base_url, now=utcnow(),
-                        portfolio=self.broker.portfolio, limits=self.limits,
-                        peers=self._peers(symbol), book=self._book(symbol),
-                        refresh=lambda symbol=symbol, candles=candles: self._requote(symbol, candles)))
-                    meetings.append(meeting)
-                    equity = self.broker.portfolio.cash + sum(
-                        q * quotes[s].price for s, q in self.broker.portfolio.positions.items()
-                        if s in quotes)
-                    self.store.put("marks", {**self.store.get("marks", {}),
-                                             **{s: str(q.price) for s, q in quotes.items()}})
-                    self.store.log("equity", {"at": utcnow().isoformat(), "equity": str(equity)})
+                    meeting = self._analyse(symbol)
+                    if meeting:
+                        meetings.append(meeting)
                     self.errors.pop(symbol, None)
-                    log.info("%s: %s", symbol, meeting["decision"]["action"])
                 except Exception as exc:  # isola a falha de um símbolo e tenta no próximo ciclo
-                    self.errors[symbol] = f"{type(exc).__name__}: {exc}"
-                    self.store.log("cycle_error", {"at": utcnow().isoformat(), "symbol": symbol,
-                                                   "error": self.errors[symbol]})
-                    log.error("%s: %s", symbol, self.errors[symbol])
-            self.last_cycle = utcnow().isoformat()
+                    message = f"{type(exc).__name__}: {exc}"
+                    if self.errors.get(symbol) != message:
+                        self.store.log("cycle_error", {"at": utcnow().isoformat(), "symbol": symbol, "error": message})
+                        self.office.emit(EventType.SYSTEM_HALTED, "SENTINEL", status="blocked", result=message,
+                                         activity=f"Análise de {symbol} suspensa: dados ou serviço indisponíveis",
+                                         payload={"symbol": symbol, "scope": "analysis"})
+                    self.errors[symbol] = message
+                    log.error("%s: %s", symbol, message)
+                    self.office.recover()
+            resolve_signals(self.store, self.cache)
+            self.store.put("worker_errors", self.errors)
+            self.store.put("last_cycle", utcnow().isoformat())
         return meetings
 
-    def run_forever(self) -> None:
-        failures = 0
+    # ---- execução contínua ----
+    def _monitor(self) -> None:
+        last_clock = 0.0
         while not self._stop.is_set():
+            try:
+                if time.monotonic() - last_clock > 600 or self.clock_skew is None:
+                    last_clock = time.monotonic()
+                    self.check_clock()
+            except Exception as exc:
+                log.warning("não foi possível conferir o relógio: %s", exc)
+            try:
+                self.protect()
+                self.store.beat("monitor", "error" if self._protect_error else "ok", self._protect_error)
+                if self.stream:
+                    self.store.beat("stream", "ok" if self.stream.healthy else "error",
+                                    self.stream.last_error or f"reconexões: {self.stream.reconnects}")
+            except Exception:
+                log.exception("falha na vigilância das posições")
+            self._stop.wait(self.monitor_seconds)
+
+    def run_forever(self) -> None:
+        """Trabalhador. Espera a concessão da carteira e a mantém enquanto viver."""
+        while not self._stop.is_set():
+            with self.writer() as mine:
+                if not mine:
+                    self.last_progress = time.monotonic()
+                    self._stop.wait(5)
+                    continue
+                threading.Thread(target=self._renew_lease, daemon=True, name="concessao").start()
+                if self.stream:
+                    self.stream.start()
+                monitor = threading.Thread(target=self._monitor, daemon=True, name="vigilancia")
+                monitor.start()
+                try:
+                    self._loop()
+                finally:
+                    self.stop()
+                    monitor.join(timeout=20)
+
+    def _loop(self) -> None:
+        failures, pruned = 0, 0.0
+        while not self._stop.is_set():
+            self.last_progress = time.monotonic()
             try:
                 self.run_once()
                 failures = failures + 1 if len(self.errors) == len(self.symbols) else 0
+                self.store.beat("worker", "error" if self.errors else "ok", json.dumps(self.errors, ensure_ascii=False))
+                if time.monotonic() - pruned > 86_400:
+                    pruned = time.monotonic()
+                    self.store.prune_events()
             except Exception:
                 failures += 1
                 log.exception("falha no ciclo")
-            self._stop.wait(min(self.cycle_seconds * 2 ** min(failures, 4), 900))
+            self._idle(min(self.cycle_seconds * 2 ** min(failures, 4), 900))
+
+    def _idle(self, seconds: float) -> None:
+        """Dorme até o próximo ciclo; acorda com candle fechado, pedido da API ou parada."""
+        end = time.monotonic() + seconds
+        while not self._stop.is_set() and time.monotonic() < end:
+            self.last_progress = time.monotonic()
+            try:
+                self.store.beat("worker", "error" if self.errors else "ok", json.dumps(self.errors, ensure_ascii=False))
+                if self.store.get("cycle_request"):
+                    self.store.put("cycle_request", None)
+                    return
+            except Exception as exc:
+                log.warning("banco indisponível: %s", type(exc).__name__)
+            if self._wake.wait(1.0):
+                self._wake.clear()
+                self._stop.wait(2)  # dá tempo de o candle fechado aparecer no REST
+                return
+
+    def request_cycle(self, timeout: float = 60.0) -> None:
+        """Roda aqui se a carteira estiver livre; senão pede ao trabalhador e espera terminar."""
+        with self.writer() as mine:
+            if mine:
+                self.run_once()
+                return
+        before = self.store.get("last_cycle")
+        self.store.put("cycle_request", utcnow().isoformat())
+        end = time.monotonic() + timeout
+        while time.monotonic() < end and self.store.get("last_cycle") == before:
+            time.sleep(0.5)
 
     def stop(self) -> None:
         self._stop.set()
+        self._wake.set()
+        if self.stream:
+            self.stream.stop()
+        self.bus.stop()
 
-    def emergency_stop(self) -> None:
-        self.store.put("halt", True)
-        self.store.log("emergency_stop", {"at": utcnow().isoformat()})
+    # ---- comandos ----
+    def emergency_stop(self, by: str = "servidor", liquidate: bool = False) -> None:
+        """Bloqueia compras já. Com `liquidate`, o trabalhador encerra as posições simuladas."""
+        with self.store.db.transaction():
+            self.store.put("halt", True)
+            if liquidate:
+                self.store.put("liquidate", True)
+            self.store.log("emergency_stop", {"at": utcnow().isoformat(), "by": by, "liquidate": liquidate})
+            self.office.emit(EventType.SYSTEM_HALTED, "SENTINEL", status="blocked",
+                             activity="Parada de emergência acionada",
+                             result="compras bloqueadas" + ("; posições serão encerradas" if liquidate else ""),
+                             payload={"scope": "trading", "liquidate": liquidate})
 
     def resume(self) -> None:
+        problem = self.broker.reconcile()
+        if problem:
+            raise RuntimeError(f"não é possível retomar: {problem}")
+        self.store.put("liquidate", False)
         self.store.put("halt", False)
         self.store.log("resume", {"at": utcnow().isoformat()})
 
+    # ---- leitura (qualquer processo) ----
     def portfolio(self) -> dict:
-        # Lê a última cópia persistida para não disputar com o worker.
         saved = self.store.get("broker")
         current = saved["portfolio"] if saved else json.loads(
-            json.dumps(asdict(self.broker.portfolio), default=str))
-        return {**current,
-                "mode": "simulacao", "halted": self.store.get("halt", False)}
+            json.dumps(asdict(self.broker.snapshot()), default=str))
+        return {**current, "mode": "simulacao", "halted": self.store.get("halt", False)}
+
+    def wallet(self) -> dict:
+        p, marks = self.portfolio(), self.store.get("marks", {})
+        positions, initial = [], float(self.store.get("initial_cash", "0"))
+        for s, q in p["positions"].items():
+            cost, price = float(p["avg_cost"][s]), float(marks.get(s, p["avg_cost"][s]))
+            levels = p.get("protection", {}).get(s, {})
+            positions.append({"symbol": s, "quantity": float(q), "entry_price": cost, "current_price": price,
+                              "market_value": float(q) * price, "unrealized_pnl": float(q) * (price - cost),
+                              "stop_loss": float(levels["stop"]) if levels else None,
+                              "take_profit": float(levels["take"]) if levels else None})
+        fills = self.store.fills()
+        equity = float(p["cash"]) + sum(x["market_value"] for x in positions)
+        start, peak = float(p["day_start_equity"]), max(float(p["peak_equity"]), equity)
+        return {"initial_balance": initial, "cash": float(p["cash"]), "equity": equity,
+                "committed_capital": sum(x["market_value"] for x in positions),
+                "realized_pnl": sum(float(f["realized_pnl"] or 0) for f in fills),
+                "unrealized_pnl": sum(x["unrealized_pnl"] for x in positions),
+                "total_pnl": equity - initial, "total_pnl_pct": (equity / initial - 1) * 100 if initial else 0.0,
+                "daily_pnl": equity - start if start else 0.0,
+                "fees_paid": sum(float(f["fee"]) for f in fills),
+                "slippage_paid": sum(float(f["slippage"]) for f in fills),
+                "ai_cost_usd": float(self.store.db.execute("SELECT COALESCE(SUM(cost_usd),0) FROM ai_calls")[0][0]),
+                "drawdown_pct": (peak - equity) / peak * 100 if peak else 0.0, "trades": len(fills),
+                "open_positions": positions, "halted": p["halted"], "mode": "simulacao"}
+
+    def services(self) -> dict:
+        """Sinais de vida gravados por cada componente; silêncio conta como parado."""
+        result = {}
+        for name, item in self.store.services().items():
+            age = (utcnow() - datetime.fromisoformat(item["at"])).total_seconds()
+            result[name] = {**item, "age_seconds": round(age, 1), "status": item["status"] if age < BEAT_LIMIT else "down"}
+        result["database"] = {"status": "ok", "detail": "postgresql" if self.store.db.postgres else "sqlite",
+                              "latency_ms": self.store.ping()}
+        alive = self.bus.ping()
+        result["redis"] = {"status": "disabled" if alive is None else "ok" if alive else "error"}
+        return result
 
     def health(self, verify: bool = True) -> dict:
-        stale = self.last_cycle is None
-        return {"status": "degraded" if self.errors else "starting" if stale else "ok",
-                "mode": "simulacao", "real_money": False, "last_cycle": self.last_cycle,
-                "errors": self.errors, "audit_ok": self.store.verify_audit() if verify else None,
-                "orchestrator": self.orchestrator,
+        errors, last = self.store.get("worker_errors", {}), self.store.get("last_cycle")
+        services = self.services()
+        broken = errors or any(s["status"] in ("error", "down") for s in services.values())
+        return {"status": "degraded" if broken else "starting" if last is None else "ok",
+                "mode": "simulacao", "real_money": False, "last_cycle": last, "errors": errors,
+                "services": services, "clock_skew_seconds": self.clock_skew,
+                "audit_ok": self.store.verify_audit() if verify else None, "orchestrator": self.orchestrator,
                 "halted": self.store.get("halt", False)}
+

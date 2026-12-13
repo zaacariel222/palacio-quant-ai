@@ -28,11 +28,13 @@ class Context:
     social: list[dict] = field(default_factory=list)
     peers: dict[str, dict[int, float]] = field(default_factory=dict)  # símbolo -> {open_time: fechamento}
     book: dict | None = None  # {"bids": [[preço, qtd]], "asks": [...]}
+    onchain: dict | None = None
+    macro: dict | None = None
     refresh: Callable | None = None  # () -> (cotações atuais, agora); usado antes de executar
 
 
-def report(ctx: Context, agent: str, summary: str, signal=Action.WAIT, kind=Kind.FACT, **kw):
-    evidence = Evidence(statement=summary, source=ctx.source, observed_at=ctx.now, kind=kind)
+def report(ctx: Context, agent: str, summary: str, signal=Action.WAIT, kind=Kind.FACT, source=None, **kw):
+    evidence = Evidence(statement=summary, source=source or ctx.source, observed_at=ctx.now, kind=kind)
     return AgentReport(agent=agent, summary=summary, signal=signal, evidence=(evidence,),
                        created_at=ctx.now, **kw)
 
@@ -211,11 +213,25 @@ def sentinel(ctx):
 
 
 def leviathan(ctx):
-    return missing(ctx, "LEVIATHAN", "fonte on-chain não integrada", "nao_implementado")
+    d = ctx.onchain
+    if not d:
+        return missing(ctx, "LEVIATHAN", "fonte on-chain indisponível")
+    return report(ctx, "LEVIATHAN", f"rede Bitcoin em 24h: {d['transactions_24h']} transações, "
+                  f"{d['btc_sent_24h']:.0f} BTC movimentados", source=d["source"], mode="regras",
+                  uncertainties=("fluxo de corretoras exige fonte paga; não estimado",))
 
 
 def macro(ctx):
-    return missing(ctx, "MACRO", "fonte macroeconômica não integrada", "nao_implementado")
+    d = ctx.macro
+    if not d:
+        return missing(ctx, "MACRO", "fonte macroeconômica indisponível")
+    parts = []
+    if "cpi_yoy_pct" in d:
+        parts.append(f"inflação dos EUA em 12 meses {d['cpi_yoy_pct']}% ({d['cpi_month']})")
+    if "bills_avg_pct" in d:
+        parts.append(f"juro médio das Treasury Bills {d['bills_avg_pct']}% ({d['treasury_date']})")
+    return report(ctx, "MACRO", "; ".join(parts) or "indicadores parciais", source=d["source"], mode="regras",
+                  uncertainties=("dado mensal, sem calendário de divulgações",))
 
 
 def flow(ctx):
@@ -241,6 +257,25 @@ def neural(ctx):
                   f"{r['majority_baseline_accuracy']:.1%}), prob. de alta {r['next_up_probability']:.1%}",
                   kind=Kind.PREDICTION, uncertainties=(
                       "não calibrada" if edge else "não supera a referência; não usar",))
+
+
+def oracle(ctx):
+    """Triagem por regras, usada quando há manchetes mas nenhuma IA conectada."""
+    counts: dict[str, int] = {}
+    for item in ctx.news:
+        counts[item["category"]] = counts.get(item["category"], 0) + 1
+    latest = ctx.news[0]
+    text = (f"{len(ctx.news)} manchetes em 24h ({', '.join(f'{k}: {v}' for k, v in counts.items())}); "
+            f"mais recente ({latest['source']}): {latest['title']}")
+    return report(ctx, "ORACLE", text, source=latest["url"], mode="regras",
+                  uncertainties=("triagem por palavras-chave, sem interpretação de conteúdo",))
+
+
+def pulse(ctx):
+    d = ctx.social[0]
+    return report(ctx, "PULSE", f"{d['indicator']}: {d['value']}/100 ({d['classification']})",
+                  source=d["source"], mode="regras",
+                  uncertainties=("um único índice agregado; redes sociais não são lidas",))
 
 
 ANALYSTS = (atlas, leviathan, macro, vision, trend, volume, flow, levels, einstein, chronos,

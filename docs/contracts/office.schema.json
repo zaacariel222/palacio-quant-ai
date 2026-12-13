@@ -1,0 +1,362 @@
+{
+  "$defs": {
+    "AgentState": {
+      "description": "Estado de um funcionário, entregue em /api/office e na conexão do WebSocket.",
+      "properties": {
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "department": {
+          "title": "Department",
+          "type": "string"
+        },
+        "department_name": {
+          "title": "Department Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AgentStatus"
+        },
+        "activity": {
+          "title": "Activity",
+          "type": "string"
+        },
+        "last_analysis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Analysis"
+        },
+        "last_analysis_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Analysis At"
+        },
+        "last_activity_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Activity At"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report"
+        },
+        "in_meeting": {
+          "default": false,
+          "title": "In Meeting",
+          "type": "boolean"
+        },
+        "current_meeting_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Meeting Id"
+        },
+        "meetings_total": {
+          "default": 0,
+          "title": "Meetings Total",
+          "type": "integer"
+        },
+        "intelligence_type": {
+          "enum": [
+            "mathematical",
+            "statistical",
+            "llm_interpretation",
+            "deterministic_rules"
+          ],
+          "title": "Intelligence Type",
+          "type": "string"
+        },
+        "uses_ai": {
+          "title": "Uses Ai",
+          "type": "boolean"
+        },
+        "ai_connected": {
+          "title": "Ai Connected",
+          "type": "boolean"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "last_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Mode"
+        },
+        "ai_usage_today": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Ai Usage Today",
+          "type": "object"
+        },
+        "errors_total": {
+          "default": 0,
+          "title": "Errors Total",
+          "type": "integer"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "last_error_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error At"
+        }
+      },
+      "required": [
+        "agent_id",
+        "number",
+        "name",
+        "role",
+        "department",
+        "department_name",
+        "status",
+        "activity",
+        "intelligence_type",
+        "uses_ai",
+        "ai_connected",
+        "ai_usage_today"
+      ],
+      "title": "AgentState",
+      "type": "object"
+    },
+    "AgentStatus": {
+      "enum": [
+        "idle",
+        "working",
+        "error",
+        "no_data",
+        "disconnected"
+      ],
+      "title": "AgentStatus",
+      "type": "string"
+    },
+    "EventType": {
+      "enum": [
+        "agent_started",
+        "agent_analyzing",
+        "agent_completed",
+        "agent_error",
+        "meeting_started",
+        "meeting_completed",
+        "decision_created",
+        "risk_approved",
+        "risk_rejected",
+        "simulation_order_created",
+        "simulation_order_closed",
+        "portfolio_updated",
+        "market_updated",
+        "system_halted"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "OfficeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Id"
+        },
+        "agent_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Name"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Department"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "activity": {
+          "default": "",
+          "title": "Activity",
+          "type": "string"
+        },
+        "status": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "running",
+            "error",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "data_origin": {
+          "default": "internal",
+          "enum": [
+            "binance_rest",
+            "binance_ws",
+            "public_source",
+            "ai",
+            "internal",
+            "test"
+          ],
+          "title": "Data Origin",
+          "type": "string"
+        },
+        "environment": {
+          "const": "simulation",
+          "default": "simulation",
+          "title": "Environment",
+          "type": "string"
+        },
+        "cycle_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cycle Id"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "OfficeEvent",
+      "type": "object"
+    }
+  },
+  "title": "Palácio Quant AI — contrato do escritório 3D"
+}

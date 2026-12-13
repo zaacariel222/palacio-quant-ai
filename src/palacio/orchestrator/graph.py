@@ -8,6 +8,7 @@ from palacio.orchestrator.pipeline import Pipeline
 
 class CycleState(TypedDict, total=False):
     ctx: Any
+    cycle: str
     reports: list
     started: float
     cost_start: float

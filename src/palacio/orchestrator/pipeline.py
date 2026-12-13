@@ -3,15 +3,18 @@
 Sem IA conectada, o MAGNUS decide WAIT. O modo de regras (rules_fallback) é opcional e
 aparece identificado como "regras" nas atas.
 """
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
+from uuid import uuid4
 
-from palacio.agents.registry import AgentConfig
+from palacio.agents.registry import AI_AGENTS, AgentConfig
 from palacio.ai.gateway import Gateway
 from palacio.ai.providers import AIError
-from palacio.orchestrator.analysts import ANALYSTS, Context, missing
+from palacio.events import EventType, Office
+from palacio.orchestrator.analysts import ANALYSTS, Context, missing, oracle, pulse
 from palacio.schemas import ORDER_ACTIONS, Action, AgentReport, Decision, Kind
 from palacio.simulation.broker import SimulatedBroker
 from palacio.store import SHARED_MEMORY, Store
@@ -27,6 +30,19 @@ HIERARCHY = {
 }
 
 
+PUBLIC_SOURCES = ("ORACLE", "PULSE", "LEVIATHAN", "MACRO")
+INTERNAL = (*RISK_AGENTS, "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "EXECUTOR", "AUDITOR")
+
+
+def origin_of(agent: str, ctx) -> str:
+    """Origem real do que o agente leu (o original marcava notícias simuladas como Binance)."""
+    if agent in PUBLIC_SOURCES:
+        return "public_source"
+    if agent in INTERNAL:
+        return "internal"
+    return "binance_rest" if "binance" in ctx.source else "test"
+
+
 def hierarchy_messages(reports) -> list[dict]:
     """Quem entregou relatório a quem neste ciclo (registro real, para auditoria e interface)."""
     sent = {r.agent for r in reports}
@@ -40,9 +56,11 @@ class Pipeline:
               "execute", "record")
 
     def __init__(self, agents: dict[str, AgentConfig], gateway: Gateway, broker: SimulatedBroker,
-                 store: Store, rules_fallback: bool = False):
+                 store: Store, rules_fallback: bool = False, office: Office | None = None):
         self.agents, self.gateway, self.broker = agents, gateway, broker
         self.store, self.rules_fallback = store, rules_fallback
+        self.office = office or Office(store, agents, gateway)
+        self._cycle = threading.local()
 
     def run(self, ctx: Context) -> dict:
         state = self.initial(ctx)
@@ -52,7 +70,7 @@ class Pipeline:
 
     @staticmethod
     def initial(ctx: Context) -> dict:
-        return {"ctx": ctx, "reports": [], "started": time.monotonic()}
+        return {"ctx": ctx, "reports": [], "started": time.monotonic(), "cycle": uuid4().hex}
 
     # ---- etapas ----
     def validate(self, state):
@@ -62,14 +80,22 @@ class Pipeline:
         if not set(ctx.portfolio.positions) <= set(ctx.quotes):
             raise ValueError("falta cotação de posição aberta")
         self.broker.mark(ctx.quotes, ctx.now)
+        cycle, origin = state["cycle"], origin_of("ATLAS", ctx)
+        self.office.meeting_started(cycle, ctx.symbol, origin)
+        quote = ctx.quotes[ctx.symbol]
+        self.office.emit(EventType.MARKET_UPDATED, activity=f"Dados de {ctx.symbol} atualizados", cycle_id=cycle,
+                         data_origin=origin, payload={
+                             "symbol": ctx.symbol, "price": str(quote.price), "observed_at": quote.observed_at,
+                             "volatility_pct": quote.volatility_pct, "last_candle_open_ms": ctx.candles[-1].open_time})
         return {"cost_start": self.gateway.usage()["cost_usd"]}
 
     def analyze(self, state):
-        ctx = state["ctx"]
+        ctx, cycle = state["ctx"], state["cycle"]
+        tracked = lambda name, work: pool.submit(self._tracked, name, ctx, cycle, work)
         with ThreadPoolExecutor(max_workers=6) as pool:
-            jobs = [pool.submit(self._safe, fn, ctx) for fn in ANALYSTS]
-            jobs += [pool.submit(self._external, "ORACLE", ctx, ctx.news),
-                     pool.submit(self._external, "PULSE", ctx, ctx.social)]
+            jobs = [tracked(fn.__name__.upper(), lambda fn=fn: self._safe(fn, ctx)) for fn in ANALYSTS]
+            jobs += [tracked("ORACLE", lambda: self._external("ORACLE", ctx, ctx.news, oracle)),
+                     tracked("PULSE", lambda: self._external("PULSE", ctx, ctx.social, pulse))]
             return {"reports": [job.result() for job in jobs]}
 
     def consolidate(self, state):
@@ -79,8 +105,9 @@ class Pipeline:
         if self.rules_fallback and not self.gateway.connected("CHALLENGER"):
             ctx = state["ctx"]
             notes = tuple(o for r in state["reports"] for o in r.objections)
-            item = AgentReport(agent="CHALLENGER", summary=f"{len(notes)} objeção(ões) por regras",
-                               objections=notes, mode="regras", created_at=ctx.now)
+            item = self._tracked("CHALLENGER", ctx, state["cycle"], lambda: AgentReport(
+                agent="CHALLENGER", summary=f"{len(notes)} objeção(ões) por regras",
+                objections=notes, mode="regras", created_at=ctx.now))
             return {"reports": [*state["reports"], item]}
         return self._council(state, "CHALLENGER")
 
@@ -91,15 +118,17 @@ class Pipeline:
         ctx = state["ctx"]
         by_name = {r.agent: r for r in state["reports"]}
         held = ctx.portfolio.positions.get(ctx.symbol)
-        magnus = self._council(state, "MAGNUS")["reports"][-1]
-        if magnus.status != "ok" and self.rules_fallback and not self.gateway.connected("MAGNUS"):
+        by_rules = self.rules_fallback and not self.gateway.connected("MAGNUS")
+        magnus = None if by_rules else self._council(state, "MAGNUS")["reports"][-1]
+        if by_rules:
             signal = by_name["TREND"].signal
             objections = by_name["CHALLENGER"].objections
             wanted = (Action.CLOSE if held and signal is Action.SELL
                       else Action.BUY if not held and signal is Action.BUY and not objections
                       else Action.HOLD if held else Action.WAIT)
-            magnus = AgentReport(agent="MAGNUS", summary=f"regras determinísticas: {wanted}",
-                                 signal=wanted, mode="regras", created_at=ctx.now)
+            magnus = self._tracked("MAGNUS", ctx, state["cycle"], lambda: AgentReport(
+                agent="MAGNUS", summary=f"regras determinísticas: {wanted}",
+                signal=wanted, mode="regras", created_at=ctx.now))
 
         action = magnus.signal if magnus.status == "ok" else Action.WAIT
         rationale = magnus.summary
@@ -127,7 +156,13 @@ class Pipeline:
             action=action, symbol=ctx.symbol, quantity=quantity,
             price=price if action in ORDER_ACTIONS else None, rationale=rationale, evidence=facts,
             uncertainties=tuple(dict.fromkeys(u for r in state["reports"] for u in r.uncertainties)),
-            created_at=ctx.now, valid_until=ctx.now + timedelta(seconds=180))
+            created_at=ctx.now, valid_until=ctx.now + timedelta(seconds=180),
+            dedupe_key=(f"{ctx.symbol}:{ctx.interval}:{ctx.candles[-1].open_time}:{action}"
+                        if action in ORDER_ACTIONS else None))
+        self.office.emit(EventType.DECISION_CREATED, "MAGNUS", activity=f"Decisão final: {action}",
+                         result=rationale, cycle_id=state["cycle"], payload={
+                             "decision_id": decision.id, "decision": str(action), "symbol": ctx.symbol,
+                             "mode": magnus.mode, "model": magnus.model, "quantity": quantity, "price": decision.price})
         return {"reports": [*state["reports"], magnus], "decision": decision}
 
     def execute(self, state):
@@ -138,24 +173,26 @@ class Pipeline:
             quotes, now = ctx.quotes, ctx.now
             if ctx.refresh and decision.action is not Action.HALT:
                 quotes, now = ctx.refresh()
-            result, fill = self.broker.execute(decision, quotes, now)
+            with self.office_cycle(state["cycle"]):
+                result, fill = self.broker.execute(decision, quotes, now)
             if decision.action is not Action.HALT:
                 approved, reasons = result.approved, result.reasons
         text = ("ordem simulada executada" if fill else
                 f"vetada: {'; '.join(reasons)}" if approved is False else "nenhuma ordem")
-        executor = AgentReport(agent="EXECUTOR", summary=text, created_at=ctx.now)
+        executor = self._tracked("EXECUTOR", ctx, state["cycle"], lambda: AgentReport(
+            agent="EXECUTOR", summary=text, created_at=ctx.now))
         return {"reports": [*state["reports"], executor], "approved": approved,
                 "reasons": reasons, "fill": fill}
 
     def record(self, state):
         ctx, reports = state["ctx"], state["reports"]
         down = [r.agent for r in reports if r.status != "ok"]
-        auditor = AgentReport(agent="AUDITOR", created_at=ctx.now,
-                              summary=f"{len(reports) - len(down)} relatórios válidos; "
-                                      f"sem contribuição: {', '.join(down) or 'nenhum'}")
+        auditor = self._tracked("AUDITOR", ctx, state["cycle"], lambda: AgentReport(
+            agent="AUDITOR", created_at=ctx.now, summary=f"{len(reports) - len(down)} relatórios válidos; "
+                                                         f"sem contribuição: {', '.join(down) or 'nenhum'}"))
         reports = [*reports, auditor]
         meeting = {
-            "id": state["decision"].id, "symbol": ctx.symbol, "interval": ctx.interval, "source": ctx.source,
+            "id": state["decision"].id, "cycle_id": state["cycle"], "symbol": ctx.symbol, "interval": ctx.interval, "source": ctx.source,
             "ai_cost_usd": round(self.gateway.usage()["cost_usd"] - state["cost_start"], 6),
             "at": ctx.now.isoformat(), "duration_ms": round((time.monotonic() - state["started"]) * 1000),
             "reports": [r.model_dump(mode="json") for r in reports],
@@ -172,9 +209,50 @@ class Pipeline:
         self.store.remember(SHARED_MEMORY, f"{ctx.symbol} {ctx.now:%Y-%m-%d %H:%M}: "
                             f"{decision.action} ({outcome}) - {decision.rationale}"[:400])
         self.store.log("meeting", meeting)
+        portfolio = self.broker.snapshot()
+        value = sum(q * ctx.quotes[s].price for s, q in portfolio.positions.items() if s in ctx.quotes)
+        self.office.emit(EventType.PORTFOLIO_UPDATED, activity="Carteira virtual atualizada", cycle_id=state["cycle"],
+                         payload={"cash": portfolio.cash, "equity": portfolio.cash + value,
+                                  "positions": portfolio.positions, "protection": portfolio.protection})
+        self.office.meeting_finished(state["cycle"], f"Decisão {decision.action} ({outcome})", meeting_id=meeting["id"],
+                                     decision=str(decision.action), duration_ms=meeting["duration_ms"],
+                                     ai_cost_usd=meeting["ai_cost_usd"])
         return {"reports": reports, "meeting": meeting}
 
     # ---- apoio ----
+    def office_cycle(self, cycle: str):
+        """Liga os eventos de ordem ao ciclo em andamento (a corretora não conhece ciclos)."""
+        local = self._cycle
+
+        class Scope:
+            def __enter__(self):
+                local.id = cycle
+
+            def __exit__(self, *exc):
+                local.id = None
+        return Scope()
+
+    @property
+    def current_cycle(self) -> str | None:
+        return getattr(self._cycle, "id", None)
+
+    def _tracked(self, name, ctx, cycle, work):
+        """Anuncia o início só de quem vai trabalhar; o resultado é sempre anunciado."""
+        idle = name in AI_AGENTS and not self.gateway.connected(name) and not (
+            self.rules_fallback and name in ("CHALLENGER", "MAGNUS")
+            or name == "ORACLE" and ctx.news or name == "PULSE" and ctx.social)
+        origin = origin_of(name, ctx)
+        if not idle:
+            self.office.agent_started(name, cycle, f"{name} iniciou a análise de {ctx.symbol}", origin)
+            if self.gateway.connected(name):
+                model = self.gateway.model_for(name)
+                self.office.agent_analyzing(name, cycle, f"Consultando {model}", origin, model=model)
+            elif name not in ("EXECUTOR", "AUDITOR"):
+                self.office.agent_analyzing(name, cycle, f"Calculando sobre {ctx.symbol}", origin)
+        item = work()
+        self.office.agent_finished(item, cycle, origin)
+        return item
+
     def _safe(self, fn, ctx):
         name = fn.__name__.upper()
         try:
@@ -185,18 +263,20 @@ class Pipeline:
 
     def _ai(self, name: str, ctx, data: dict) -> AgentReport:
         if not self.gateway.connected(name):
-            return missing(ctx, name, "agente desconectado: IA não configurada", "desconectado")
+            return missing(ctx, name, f"agente desconectado ({self.gateway.why_disconnected(name)})", "desconectado")
         try:
             answer = self.gateway.ask(name, self.agents[name].system_prompt, data)
         except Exception as exc:  # qualquer falha de IA vira relatório de erro, nunca derruba o ciclo
             self.store.log("agent_error", {"agent": name, "error": str(exc) if isinstance(exc, AIError) else repr(exc)})
             return missing(ctx, name, f"falha de IA: {exc}", "erro")
-        return AgentReport(agent=name, summary=answer.summary, signal=answer.signal, mode="ia",
+        return AgentReport(agent=name, summary=answer.summary, signal=answer.signal, mode="ia", model=answer._model,
                            objections=tuple(answer.objections),
                            uncertainties=tuple(answer.uncertainties), created_at=ctx.now)
 
-    def _external(self, name, ctx, items):
+    def _external(self, name, ctx, items, by_rules):
         if not self.gateway.connected(name):
+            if items:
+                return self._safe(by_rules, ctx)
             return missing(ctx, name, "agente desconectado: IA não configurada", "desconectado")
         if not items:
             return missing(ctx, name, "nenhuma fonte de dados integrada")
@@ -209,4 +289,5 @@ class Pipeline:
                 "shared_memory": self.store.recall(SHARED_MEMORY, 3),
                 "reports": [{k: v for k, v in r.model_dump(mode="json").items() if k in keys}
                             for r in state["reports"] if r.agent in HIERARCHY[name]]}
-        return {"reports": [*state["reports"], self._ai(name, ctx, data)]}
+        return {"reports": [*state["reports"],
+                            self._tracked(name, ctx, state["cycle"], lambda: self._ai(name, ctx, data))]}

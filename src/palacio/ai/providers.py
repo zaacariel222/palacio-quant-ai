@@ -56,14 +56,16 @@ class Provider:
         self.model = env.get(f"PALACIO_MODEL_{name.upper()}", "")
         self._key = env.get(key_var, "") if key_var else ""
         self.url = env.get("PALACIO_LOCAL_URL", "") if name == "local" else url
-        self.connected = bool(self.model and self.url and (self._key or key_var is None))
+        self.configured = bool(self.url and (self._key or key_var is None))  # o modelo pode vir da rota
 
-    def complete(self, system: str, user: str, max_tokens: int, timeout: float) -> Completion:
-        if not self.connected:
+    def complete(self, system: str, user: str, max_tokens: int, timeout: float,
+                 model: str | None = None) -> Completion:
+        model = model or self.model
+        if not (self.configured and model):
             raise AIError(f"{self.name} desconectado")
         if self.style == "anthropic":
             headers = {"x-api-key": self._key, "anthropic-version": "2023-06-01"}
-            body = {"model": self.model, "max_tokens": max_tokens, "system": system,
+            body = {"model": model, "max_tokens": max_tokens, "system": system,
                     "messages": [{"role": "user", "content": user}]}
             url = self.url
         elif self.style == "gemini":
@@ -71,11 +73,11 @@ class Provider:
             body = {"systemInstruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": user}]}],
                     "generationConfig": {"maxOutputTokens": max_tokens}}
-            url = f"{self.url}/{self.model}:generateContent"
+            url = f"{self.url}/{model}:generateContent"
         else:
             headers = {"authorization": f"Bearer {self._key}"} if self._key else {}
             limit = "max_completion_tokens" if self.name == "openai" else "max_tokens"
-            body = {"model": self.model, limit: max_tokens,
+            body = {"model": model, limit: max_tokens,
                     "messages": [{"role": "system", "content": system},
                                  {"role": "user", "content": user}]}
             url = self.url
@@ -92,6 +94,6 @@ class Provider:
                 text = data["choices"][0]["message"]["content"]
                 used = data["usage"]["prompt_tokens"], data["usage"]["completion_tokens"]
             return Completion(text=text, input_tokens=used[0], output_tokens=used[1],
-                              provider=self.name, model=self.model)
+                              provider=self.name, model=model)
         except (KeyError, IndexError, TypeError, ValueError):
             raise AIError(f"{self.name}: formato de resposta inesperado") from None

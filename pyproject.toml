@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "palacio-quant-ai"
-version = "0.3.0"
+version = "0.4.0"
 description = "Sistema multiagente de inteligência financeira (modo simulação)"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3", "PyYAML>=6", "numpy>=1.26,<3"]
@@ -14,11 +14,18 @@ server = [
   "fastapi>=0.115,<1",
   "uvicorn[standard]>=0.30,<1",
   "langgraph>=0.2,<2",
+  "websockets>=13",
+  "psycopg[binary]>=3.1,<4",
+  "redis>=5",
+  "pyjwt[crypto]>=2.8,<3",
 ]
 dev = ["pytest>=8", "httpx>=0.27,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+palacio = ["api/*.html"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -1,6 +1,8 @@
+import os
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal as D
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 
@@ -32,3 +34,28 @@ def engine():
 @pytest.fixture
 def broker(engine):
     return SimulatedBroker(engine, D("10000"))
+
+
+@pytest.fixture(params=["sqlite", "postgres"])
+def target(request, tmp_path):
+    """O mesmo teste nos dois bancos; PostgreSQL só com PALACIO_TEST_DATABASE_URL (o CI define)."""
+    if request.param == "sqlite":
+        yield str(tmp_path / "alvo.db")
+        return
+    url = os.environ.get("PALACIO_TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("PALACIO_TEST_DATABASE_URL ausente")
+    import psycopg
+    schema = f"t_{uuid4().hex}"
+    with psycopg.connect(url, autocommit=True) as admin:
+        admin.execute(f"CREATE SCHEMA {schema}")
+        yield f"{url}?options=-csearch_path%3D{schema}"
+        admin.execute(f"DROP SCHEMA {schema} CASCADE")
+
+
+@pytest.fixture
+def redis_url():
+    url = os.environ.get("PALACIO_TEST_REDIS_URL")
+    if not url:
+        pytest.skip("PALACIO_TEST_REDIS_URL ausente")
+    return url
