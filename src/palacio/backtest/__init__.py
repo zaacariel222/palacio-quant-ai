@@ -11,6 +11,7 @@ from palacio.backtest.engine import (
 )
 from palacio.backtest.purged_kfold import (
     PurgedFold,
+    embargo_sensitivity,
     get_purged_kfold_indices,
     purged_kfold_backtest,
     summary_purged_kfold,
@@ -27,6 +28,7 @@ __all__ = [
     "sma_cross",
     "walk_forward",
     "PurgedFold",
+    "embargo_sensitivity",
     "get_purged_kfold_indices",
     "purged_kfold_backtest",
     "summary_purged_kfold",
