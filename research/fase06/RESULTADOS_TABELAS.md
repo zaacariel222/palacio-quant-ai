@@ -340,3 +340,104 @@
 | tendencia | 18 | 1411,6 | 1265,0 | 18,0 | 58 | 1,49 |
 | volatilidade | 18 | 136,1 | 1265,0 | 61,0 | 196 | 0,58 |
 | volume | 18 | 1129,4 | 1265,0 | 59,4 | 191 | 1,43 |
+
+## Sistema de agentes do site no período independente (2018-07 → 2021-12)
+
+| Ativo | Agente | Amostras | Sinal ≠ 0 | Retorno 24 h seguindo o sinal % | IC 95% | Correlação | p | p Holm |
+|---|---|---|---|---|---|---|---|---|
+| BTCUSDT | vision | 1276 | 24% | 0,009 | [-0,104; 0,118] | 0,004 | 0,431 | 1,000 |
+| BTCUSDT | trend | 1276 | 53% | 0,096 | [-0,057; 0,246] | 0,027 | 0,107 | 0,856 |
+| BTCUSDT | volume | 1276 | 81% | -0,033 | [-0,212; 0,148] | -0,010 | 0,635 | 1,000 |
+| BTCUSDT | levels | 1276 | 4% | 0,065 | [0,016; 0,119] | 0,085 | 0,009 | 0,113 |
+| BTCUSDT | chronos | 1276 | 75% | 0,080 | [-0,083; 0,245] | 0,061 | 0,169 | 0,926 |
+| BTCUSDT | monte-carlo | 1276 | 58% | 0,188 | [0,020; 0,364] | 0,052 | 0,018 | 0,200 |
+| ETHUSDT | vision | 1276 | 21% | 0,034 | [-0,075; 0,143] | 0,015 | 0,280 | 1,000 |
+| ETHUSDT | trend | 1276 | 52% | 0,201 | [0,010; 0,401] | 0,051 | 0,025 | 0,222 |
+| ETHUSDT | volume | 1276 | 83% | 0,007 | [-0,234; 0,245] | 0,002 | 0,480 | 1,000 |
+| ETHUSDT | levels | 1276 | 4% | 0,043 | [-0,029; 0,132] | 0,041 | 0,152 | 0,926 |
+| ETHUSDT | chronos | 1276 | 78% | 0,141 | [-0,107; 0,390] | 0,055 | 0,132 | 0,926 |
+| ETHUSDT | monte-carlo | 1276 | 61% | 0,242 | [0,009; 0,475] | 0,053 | 0,022 | 0,217 |
+
+| Ativo | Pares com correlação de sinais > 0,7 |
+|---|---|
+| BTCUSDT | nenhum |
+| ETHUSDT | nenhum |
+
+| Ativo | Variante | Operações | Líquido USDT | Bruto USDT | Taxas | Deslizamento | DD máx % | Bloqueios do risco |
+|---|---|---|---|---|---|---|---|---|
+| BTCUSDT | completo | 338 | -474,73 | 520,76 | 663,66 | 331,83 | 6,04 | 0 |
+| BTCUSDT | como_esta | 338 | -474,74 | 520,77 | 663,67 | 331,83 | 6,04 | 0 |
+| BTCUSDT | sem_vision | 303 | -193,42 | 722,18 | 610,40 | 305,20 | 5,17 | 0 |
+| BTCUSDT | sem_trend | 250 | -429,29 | 322,63 | 501,28 | 250,64 | 7,42 | 0 |
+| BTCUSDT | sem_volume | 258 | 119,16 | 914,79 | 530,42 | 265,21 | 4,59 | 0 |
+| BTCUSDT | sem_levels | 320 | -579,64 | 359,72 | 626,24 | 313,12 | 7,24 | 0 |
+| BTCUSDT | sem_chronos | 394 | -625,35 | 540,44 | 777,19 | 388,59 | 8,95 | 0 |
+| BTCUSDT | sem_monte-carlo | 306 | -247,80 | 670,02 | 611,88 | 305,94 | 4,79 | 0 |
+| BTCUSDT | sem_quantum | 349 | -404,47 | 623,51 | 685,32 | 342,66 | 5,83 | 0 |
+| BTCUSDT | sem_sentinel | 541 | -580,53 | 1017,01 | 1065,02 | 532,51 | 10,01 | 0 |
+| BTCUSDT | sem_atlas | 338 | -474,73 | 520,76 | 663,66 | 331,83 | 6,04 | 0 |
+| BTCUSDT | sem_flow | 338 | -474,73 | 520,76 | 663,66 | 331,83 | 6,04 | 0 |
+| BTCUSDT | sem_objecao_pendentes | 349 | -404,47 | 623,51 | 685,32 | 342,66 | 5,83 | 0 |
+| BTCUSDT | custo_zero | 334 | 616,48 | 616,48 | 0,00 | 0,00 | 3,37 | 0 |
+| BTCUSDT | custo_metade | 337 | 33,23 | 543,23 | 340,00 | 170,00 | 3,99 | 0 |
+| BTCUSDT | custo_dobro | 230 | -1007,90 | 298,85 | 871,17 | 435,59 | 10,15 | 842 |
+| ETHUSDT | completo | 532 | -200,17 | 1417,10 | 1078,18 | 539,09 | 8,16 | 0 |
+| ETHUSDT | como_esta | 532 | -200,17 | 1417,12 | 1078,19 | 539,10 | 8,16 | 0 |
+| ETHUSDT | sem_vision | 472 | -278,88 | 1142,43 | 947,54 | 473,77 | 8,18 | 0 |
+| ETHUSDT | sem_trend | 424 | 310,61 | 1642,23 | 887,75 | 443,87 | 5,87 | 0 |
+| ETHUSDT | sem_volume | 450 | 239,88 | 1636,97 | 931,39 | 465,70 | 4,39 | 0 |
+| ETHUSDT | sem_levels | 504 | -166,23 | 1381,90 | 1032,09 | 516,04 | 8,61 | 0 |
+| ETHUSDT | sem_chronos | 554 | -436,75 | 1221,37 | 1105,41 | 552,71 | 7,64 | 0 |
+| ETHUSDT | sem_monte-carlo | 504 | -299,10 | 1225,45 | 1016,37 | 508,18 | 8,77 | 0 |
+| ETHUSDT | sem_quantum | 549 | -140,93 | 1528,22 | 1112,77 | 556,38 | 7,48 | 0 |
+| ETHUSDT | sem_sentinel | 668 | -719,26 | 1270,64 | 1326,60 | 663,30 | 10,20 | 965 |
+| ETHUSDT | sem_atlas | 532 | -200,17 | 1417,10 | 1078,18 | 539,09 | 8,16 | 0 |
+| ETHUSDT | sem_flow | 532 | -200,17 | 1417,10 | 1078,18 | 539,09 | 8,16 | 0 |
+| ETHUSDT | sem_objecao_pendentes | 549 | -140,93 | 1528,22 | 1112,77 | 556,38 | 7,48 | 0 |
+| ETHUSDT | custo_zero | 529 | 1486,05 | 1486,05 | 0,00 | 0,00 | 3,69 | 0 |
+| ETHUSDT | custo_metade | 532 | 609,53 | 1451,46 | 561,29 | 280,64 | 5,54 | 0 |
+| ETHUSDT | custo_dobro | 411 | -1000,52 | 1365,26 | 1577,19 | 788,60 | 10,01 | 735 |
+
+| Ativo | Comparação com o sistema completo | Diferença média diária % | p bilateral | p Holm | Idêntica |
+|---|---|---|---|---|---|
+| BTCUSDT | como_esta | -0,0000 | 0,327 | 1,000 | não |
+| BTCUSDT | sem_vision | 0,0023 | 0,056 | 0,564 | não |
+| BTCUSDT | sem_trend | 0,0004 | 0,877 | 1,000 | não |
+| BTCUSDT | sem_volume | 0,0047 | 0,062 | 0,564 | não |
+| BTCUSDT | sem_levels | -0,0009 | 0,428 | 1,000 | não |
+| BTCUSDT | sem_chronos | -0,0012 | 0,552 | 1,000 | não |
+| BTCUSDT | sem_monte-carlo | 0,0018 | 0,247 | 1,000 | não |
+| BTCUSDT | sem_quantum | 0,0006 | 0,415 | 1,000 | não |
+| BTCUSDT | sem_sentinel | -0,0008 | 0,783 | 1,000 | não |
+| BTCUSDT | sem_atlas | 0,0000 | 1,000 | — | sim |
+| BTCUSDT | sem_flow | 0,0000 | 1,000 | — | sim |
+| BTCUSDT | sem_objecao_pendentes | 0,0006 | 0,415 | 1,000 | não |
+| BTCUSDT | custo_zero | 0,0085 | 0,000 | — | não |
+| BTCUSDT | custo_metade | 0,0041 | 0,000 | — | não |
+| BTCUSDT | custo_dobro | -0,0045 | 0,087 | — | não |
+| ETHUSDT | como_esta | -0,0000 | 0,734 | 1,000 | não |
+| ETHUSDT | sem_vision | -0,0006 | 0,701 | 1,000 | não |
+| ETHUSDT | sem_trend | 0,0039 | 0,054 | 0,536 | não |
+| ETHUSDT | sem_volume | 0,0034 | 0,257 | 1,000 | não |
+| ETHUSDT | sem_levels | 0,0003 | 0,793 | 1,000 | não |
+| ETHUSDT | sem_chronos | -0,0019 | 0,466 | 1,000 | não |
+| ETHUSDT | sem_monte-carlo | -0,0008 | 0,702 | 1,000 | não |
+| ETHUSDT | sem_quantum | 0,0005 | 0,722 | 1,000 | não |
+| ETHUSDT | sem_sentinel | -0,0042 | 0,204 | 1,000 | não |
+| ETHUSDT | sem_atlas | 0,0000 | 1,000 | — | sim |
+| ETHUSDT | sem_flow | 0,0000 | 1,000 | — | sim |
+| ETHUSDT | sem_objecao_pendentes | 0,0005 | 0,722 | 1,000 | não |
+| ETHUSDT | custo_zero | 0,0124 | 0,000 | — | não |
+| ETHUSDT | custo_metade | 0,0062 | 0,000 | — | não |
+| ETHUSDT | custo_dobro | -0,0067 | 0,004 | — | não |
+
+| Ativo | Referência | Retorno % | DD % |
+|---|---|---|---|
+| BTCUSDT | sem_operar | 0,00 | 0,00 |
+| BTCUSDT | comprar_e_manter_10pct | 62,10 | 28,92 |
+| BTCUSDT | comprar_e_manter_100pct | 620,98 | 70,41 |
+| BTCUSDT | cruzamento_ema_12_26_100pct | 55,36 | 53,95 |
+| ETHUSDT | sem_operar | 0,00 | 0,00 |
+| ETHUSDT | comprar_e_manter_10pct | 70,70 | 30,93 |
+| ETHUSDT | comprar_e_manter_100pct | 706,96 | 83,81 |
+| ETHUSDT | cruzamento_ema_12_26_100pct | 807,23 | 49,33 |

@@ -1,0 +1,1528 @@
+{
+ "periodo": "2018-07 → 2021-12 (independente)",
+ "fichas": [
+  {
+   "agente": "ATLAS",
+   "id": "atlas",
+   "especialidade": "Scanner de mercado",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "candles, ATR, média de volume"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": 0.0,
+     "drawdown_com_menos_sem_pct": 0.0,
+     "p_holm": null,
+     "identica": true
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 0.0,
+     "drawdown_com_menos_sem_pct": 0.0,
+     "p_holm": null,
+     "identica": true
+    }
+   },
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.5593000000008033,
+    "p95_ms": 1.6710000000002765
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [
+    "sinal fixo em 0 e dados não lidos por decide(): não influencia decisões (por construção)"
+   ],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "ORACLE",
+   "id": "news",
+   "especialidade": "Notícias",
+   "estado": "indisponivel",
+   "dados_utilizados": [
+    "fonte de notícias"
+   ],
+   "criticidade_da_fonte": "alta",
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "nenhum (indisponível)",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "PULSE",
+   "id": "social",
+   "especialidade": "Sentimento",
+   "estado": "indisponivel",
+   "dados_utilizados": [
+    "redes sociais"
+   ],
+   "criticidade_da_fonte": "baixa",
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "nenhum (indisponível)",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "LEVIATHAN",
+   "id": "whale",
+   "especialidade": "On-chain",
+   "estado": "indisponivel",
+   "dados_utilizados": [
+    "dados on-chain"
+   ],
+   "criticidade_da_fonte": "media",
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "nenhum (indisponível)",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "MACRO",
+   "id": "macro",
+   "especialidade": "Macroeconomia",
+   "estado": "indisponivel",
+   "dados_utilizados": [
+    "dados econômicos"
+   ],
+   "criticidade_da_fonte": "alta",
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "nenhum (indisponível)",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "VISION",
+   "id": "vision",
+   "especialidade": "Padrões de candles",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "candles"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 60,
+      "taxa_de_acerto_pct": 48.333333333333336,
+      "falsos_positivos_pct": 50,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.2148565585230054
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 301,
+      "taxa_de_acerto_pct": 50.16611295681063,
+      "falsos_positivos_pct": 47.43589743589743,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.038376262368859666
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 77,
+      "taxa_de_acerto_pct": 51.94805194805194,
+      "falsos_positivos_pct": 46.51162790697674,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.2688353008020595
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 164,
+      "taxa_de_acerto_pct": 50,
+      "falsos_positivos_pct": 47.12643678160919,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.02281908733322257
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 159,
+      "taxa_de_acerto_pct": 50.943396226415096,
+      "falsos_positivos_pct": 39.77272727272727,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.22520781711915402
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 274,
+      "taxa_de_acerto_pct": 47.08029197080292,
+      "falsos_positivos_pct": 47.794117647058826,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.15609546288523143
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 28,
+      "taxa_de_acerto_pct": 42.857142857142854,
+      "falsos_positivos_pct": 58.333333333333336,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.17912106635909117
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 87,
+      "taxa_de_acerto_pct": 41.37931034482759,
+      "falsos_positivos_pct": 63.888888888888886,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.13767245708807435
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.00905270765911188,
+     "p_holm": 1.0
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.03351893168538668,
+     "p_holm": 1.0
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": -281.3102831800006,
+     "drawdown_com_menos_sem_pct": 0.8677888135893959,
+     "p_holm": 0.563887222555489,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 78.71336517000054,
+     "drawdown_com_menos_sem_pct": -0.015374813488950423,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "vision",
+     "b": "levels",
+     "correlacao": 0.06686388807581524
+    },
+    {
+     "a": "vision",
+     "b": "trend",
+     "correlacao": 0.061870147500016376
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 0.08370000000104483,
+    "p95_ms": 0.277299999999741
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "TREND",
+   "id": "trend",
+   "especialidade": "Tendência",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "EMA 20/50/200"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 126,
+      "taxa_de_acerto_pct": 50,
+      "falsos_positivos_pct": 45.23809523809524,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.3107527548082476
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 676,
+      "taxa_de_acerto_pct": 48.81656804733728,
+      "falsos_positivos_pct": 45.012787723785166,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.1810506490087616
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 198,
+      "taxa_de_acerto_pct": 44.94949494949495,
+      "falsos_positivos_pct": 49.275362318840585,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.0042567211751167195
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 352,
+      "taxa_de_acerto_pct": 50.56818181818182,
+      "falsos_positivos_pct": 43.69747899159664,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.238858586411241
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 379,
+      "taxa_de_acerto_pct": 49.86807387862797,
+      "falsos_positivos_pct": 47.808764940239044,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.28806425756030346
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 659,
+      "taxa_de_acerto_pct": 49.77238239757208,
+      "falsos_positivos_pct": 46.94960212201592,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.388389996412872
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 69,
+      "taxa_de_acerto_pct": 49.275362318840585,
+      "falsos_positivos_pct": 44.89795918367347,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.3806822922182119
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 211,
+      "taxa_de_acerto_pct": 49.763033175355446,
+      "falsos_positivos_pct": 45.45454545454545,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.571116473259104
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.09591711499210255,
+     "p_holm": 0.8559144085591441
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.20058699658000206,
+     "p_holm": 0.22227777222277773
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": -45.436732199999824,
+     "drawdown_com_menos_sem_pct": -1.3832011965650768,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": -510.77803094000046,
+     "drawdown_com_menos_sem_pct": 2.2963197587962236,
+     "p_holm": 0.5358928214357129,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "trend",
+     "b": "volume",
+     "correlacao": 0.5134566569333768
+    },
+    {
+     "a": "trend",
+     "b": "volume",
+     "correlacao": 0.504288903421383
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 0.2942000000002736,
+    "p95_ms": 0.9059999999990396
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "VOLUME",
+   "id": "volume",
+   "especialidade": "Volume",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "OBV, VWAP"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 185,
+      "taxa_de_acerto_pct": 49.72972972972973,
+      "falsos_positivos_pct": 44.329896907216494,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.12977995702009243
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 1033,
+      "taxa_de_acerto_pct": 48.88673765730881,
+      "falsos_positivos_pct": 46.83301343570058,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.04072110776038551
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 308,
+      "taxa_de_acerto_pct": 45.77922077922078,
+      "falsos_positivos_pct": 55.223880597014926,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.2955752685763681
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 540,
+      "taxa_de_acerto_pct": 50.37037037037037,
+      "falsos_positivos_pct": 43.79310344827586,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.04622775251171479
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 622,
+      "taxa_de_acerto_pct": 50.64308681672026,
+      "falsos_positivos_pct": 45.151515151515156,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.11218895886616585
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 1062,
+      "taxa_de_acerto_pct": 48.0225988700565,
+      "falsos_positivos_pct": 48.38709677419355,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.008580002335157133
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 108,
+      "taxa_de_acerto_pct": 36.11111111111111,
+      "falsos_positivos_pct": 53.70370370370371,
+      "retorno_24h_medio_seguindo_sinal_pct": -0.8105142122730655
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 332,
+      "taxa_de_acerto_pct": 46.98795180722892,
+      "falsos_positivos_pct": 53.84615384615385,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.08092158129720715
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": -0.03296622595335285,
+     "p_holm": 1.0
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.007141036426282818,
+     "p_holm": 1.0
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": -593.8939161599992,
+     "drawdown_com_menos_sem_pct": 1.4474963712601783,
+     "p_holm": 0.563887222555489,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": -440.0484326799997,
+     "drawdown_com_menos_sem_pct": 3.7746403918898217,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "trend",
+     "b": "volume",
+     "correlacao": 0.5134566569333768
+    },
+    {
+     "a": "trend",
+     "b": "volume",
+     "correlacao": 0.504288903421383
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 0.033800000000155705,
+    "p95_ms": 0.08520000000135042
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "FLOW",
+   "id": "flow",
+   "especialidade": "Fluxo/livro de ofertas",
+   "estado": "sem_dados",
+   "dados_utilizados": [
+    "livro de ofertas público"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": 0.0,
+     "drawdown_com_menos_sem_pct": 0.0,
+     "p_holm": null,
+     "identica": true
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 0.0,
+     "drawdown_com_menos_sem_pct": 0.0,
+     "p_holm": null,
+     "identica": true
+    }
+   },
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.0072999999993044185,
+    "p95_ms": 0.012400000000525324
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [
+    "sem livro de ofertas histórico: no replay fica sempre sem dados; influência real não medida"
+   ],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "LEVELS",
+   "id": "levels",
+   "especialidade": "Suportes e resistências",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "máximas/mínimas, Fibonacci"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 7,
+      "taxa_de_acerto_pct": 42.857142857142854,
+      "falsos_positivos_pct": 50,
+      "retorno_24h_medio_seguindo_sinal_pct": -1.1062702966895963
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 46,
+      "taxa_de_acerto_pct": 58.69565217391305,
+      "falsos_positivos_pct": 34.375,
+      "retorno_24h_medio_seguindo_sinal_pct": 1.8136307445335504
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 12,
+      "taxa_de_acerto_pct": 50,
+      "falsos_positivos_pct": 33.33333333333333,
+      "retorno_24h_medio_seguindo_sinal_pct": 1.8828442130061729
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 27,
+      "taxa_de_acerto_pct": 66.66666666666666,
+      "falsos_positivos_pct": 31.57894736842105,
+      "retorno_24h_medio_seguindo_sinal_pct": 2.5398805840480154
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 35,
+      "taxa_de_acerto_pct": 51.42857142857142,
+      "falsos_positivos_pct": 52.17391304347826,
+      "retorno_24h_medio_seguindo_sinal_pct": 1.3020831857939172
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 49,
+      "taxa_de_acerto_pct": 51.02040816326531,
+      "falsos_positivos_pct": 43.75,
+      "retorno_24h_medio_seguindo_sinal_pct": 1.112507635845094
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 7,
+      "taxa_de_acerto_pct": 42.857142857142854,
+      "falsos_positivos_pct": 40,
+      "retorno_24h_medio_seguindo_sinal_pct": 2.3815155511358426
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 7,
+      "taxa_de_acerto_pct": 57.14285714285714,
+      "falsos_positivos_pct": 0,
+      "retorno_24h_medio_seguindo_sinal_pct": -1.1043780291897707
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.06538167260857627,
+     "p_holm": 0.11278872112788721
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.04272168821035236,
+     "p_holm": 0.9260073992600739
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": 104.9127633499993,
+     "drawdown_com_menos_sem_pct": -1.2042150098099782,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": -33.934947609999654,
+     "drawdown_com_menos_sem_pct": -0.45008428791425814,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "volume",
+     "b": "levels",
+     "correlacao": 0.21121467640435937
+    },
+    {
+     "a": "volume",
+     "b": "levels",
+     "correlacao": 0.21102978810201709
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 0.42599999999947613,
+    "p95_ms": 1.0447000000003754
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "EINSTEIN",
+   "id": "quantum",
+   "especialidade": "Estatística e regime",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "ADX, volatilidade realizada"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": -70.2662899400002,
+     "drawdown_com_menos_sem_pct": 0.21011731793559107,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": -59.2351435799992,
+     "drawdown_com_menos_sem_pct": 0.6877012971731746,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.7109000000000378,
+    "p95_ms": 1.9435999999986961
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "CHRONOS",
+   "id": "chronos",
+   "especialidade": "Backtesting",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "motor de backtest"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 160,
+      "taxa_de_acerto_pct": 46.25,
+      "falsos_positivos_pct": 35.8974358974359,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.19193515780454537
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 957,
+      "taxa_de_acerto_pct": 49.738766980146295,
+      "falsos_positivos_pct": 39.04761904761905,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.10619173667141704
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 296,
+      "taxa_de_acerto_pct": 51.01351351351351,
+      "falsos_positivos_pct": 40,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.015489584668493449
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 501,
+      "taxa_de_acerto_pct": 50.0998003992016,
+      "falsos_positivos_pct": 39.71631205673759,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.13239710515757444
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 570,
+      "taxa_de_acerto_pct": 48.771929824561404,
+      "falsos_positivos_pct": 43.54066985645933,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.18439498591802606
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 995,
+      "taxa_de_acerto_pct": 49.64824120603015,
+      "falsos_positivos_pct": 43.83116883116883,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.180316387813416
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 109,
+      "taxa_de_acerto_pct": 47.706422018348626,
+      "falsos_positivos_pct": 36.11111111111111,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.03499238890498258
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 316,
+      "taxa_de_acerto_pct": 51.89873417721519,
+      "falsos_positivos_pct": 49.2063492063492,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.22308700477984647
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.07964380250356279,
+     "p_holm": 0.9260073992600739
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.1406072146350697,
+     "p_holm": 0.9260073992600739
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": 150.61516397999912,
+     "drawdown_com_menos_sem_pct": -2.9079044222128836,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 236.58452894999937,
+     "drawdown_com_menos_sem_pct": 0.5223465800467366,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "trend",
+     "b": "chronos",
+     "correlacao": 0.4630589714319192
+    },
+    {
+     "a": "trend",
+     "b": "chronos",
+     "correlacao": 0.45049049571578875
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 0.5529999999998836,
+    "p95_ms": 1.6532999999999447
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [
+    "efeito sugerido no desenvolvimento não se repetiu no período independente (p de Holm 0,93)"
+   ],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "MULTIVERSE",
+   "id": "monte-carlo",
+   "especialidade": "Monte Carlo",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "reamostragem de retornos"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 146,
+      "taxa_de_acerto_pct": 51.369863013698634,
+      "falsos_positivos_pct": 44.79166666666667,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.20367943167077038
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 745,
+      "taxa_de_acerto_pct": 54.899328859060404,
+      "falsos_positivos_pct": 42.73684210526316,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.32120647631557964
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 217,
+      "taxa_de_acerto_pct": 56.68202764976959,
+      "falsos_positivos_pct": 36.36363636363637,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.3197799660149707
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 382,
+      "taxa_de_acerto_pct": 55.235602094240846,
+      "falsos_positivos_pct": 43.20987654320987,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.36693553718828753
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 443,
+      "taxa_de_acerto_pct": 54.401805869074494,
+      "falsos_positivos_pct": 44.26229508196721,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.48540601597491845
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 776,
+      "taxa_de_acerto_pct": 52.9639175257732,
+      "falsos_positivos_pct": 43.42379958246347,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.397292902345311
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 95,
+      "taxa_de_acerto_pct": 51.578947368421055,
+      "falsos_positivos_pct": 41.269841269841265,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.4100889355627613
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 238,
+      "taxa_de_acerto_pct": 50.84033613445378,
+      "falsos_positivos_pct": 40,
+      "retorno_24h_medio_seguindo_sinal_pct": 0.22817637926306764
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": {
+    "BTCUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.18753826399303045,
+     "p_holm": 0.20017998200179982
+    },
+    "ETHUSDT": {
+     "retorno_24h_seguindo_sinal_pct": 0.24161386537614524,
+     "p_holm": 0.216978302169783
+    }
+   },
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": -226.93018291999942,
+     "drawdown_com_menos_sem_pct": 1.249916249068547,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 98.93053130000044,
+     "drawdown_com_menos_sem_pct": -0.6042130470769713,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [
+    {
+     "a": "trend",
+     "b": "monte-carlo",
+     "correlacao": 0.4725672243750961
+    },
+    {
+     "a": "trend",
+     "b": "monte-carlo",
+     "correlacao": 0.4540639239594901
+    }
+   ],
+   "latencia": {
+    "mediana_ms": 5.168900000000576,
+    "p95_ms": 9.138600000000224
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "NEURAL",
+   "id": "prediction",
+   "especialidade": "Modelos preditivos",
+   "estado": "indisponivel",
+   "dados_utilizados": [
+    "modelos de ML"
+   ],
+   "criticidade_da_fonte": "baixa",
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "nenhum (indisponível)",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "GUARDIAN",
+   "id": "guardian",
+   "especialidade": "Risco da carteira",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "posições, patrimônio"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.2466999999996915,
+    "p95_ms": 0.6605999999992491
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "CAPITAL",
+   "id": "capital",
+   "especialidade": "Dimensionamento",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "limites de risco"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.01089999999931024,
+    "p95_ms": 0.0385999999998603
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [
+    "arredondava o valor permitido para cima e travava as compras (corrigido em 4743880)"
+   ],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "SHIELD",
+   "id": "shield",
+   "especialidade": "Stop/take",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "monitor de preços"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.1595999999990454,
+    "p95_ms": 0.4569999999994252
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "SENTINEL",
+   "id": "sentinel",
+   "especialidade": "Integridade operacional",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "conexão, candles"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": 2552,
+   "historico_por_regime": {
+    "BTCUSDT": {
+     "lateral": {
+      "analises": 229,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 383,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "alta": {
+      "analises": 664,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    },
+    "ETHUSDT": {
+     "alta": {
+      "analises": 730,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "todos": {
+      "analises": 1276,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "lateral": {
+      "analises": 135,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     },
+     "baixa": {
+      "analises": 411,
+      "sinais_emitidos": 0,
+      "taxa_de_acerto_pct": null,
+      "falsos_positivos_pct": null,
+      "retorno_24h_medio_seguindo_sinal_pct": null
+     }
+    }
+   },
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": {
+    "BTCUSDT": {
+     "liquido_com_menos_sem_usdt": 105.79818637000062,
+     "drawdown_com_menos_sem_pct": -3.96537627190847,
+     "p_holm": 1,
+     "identica": false
+    },
+    "ETHUSDT": {
+     "liquido_com_menos_sem_usdt": 519.0939394699999,
+     "drawdown_com_menos_sem_pct": -2.032549501816593,
+     "p_holm": 1,
+     "identica": false
+    }
+   },
+   "redundancia_maior_correlacao": [],
+   "latencia": {
+    "mediana_ms": 0.1066000000000713,
+    "p95_ms": 0.3536999999996624
+   },
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [
+    "HALT de 498 h na auditoria; não bloqueou nenhum encerramento de posição"
+   ],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "SUPERVISOR",
+   "id": "supervisor",
+   "especialidade": "Supervisão",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "relatórios"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "CHALLENGER",
+   "id": "challenger",
+   "especialidade": "Contestação",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "relatórios"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "STRATEGIST",
+   "id": "director",
+   "especialidade": "Consolidação",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "relatórios validados, custos"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "MAGNUS",
+   "id": "ceo",
+   "especialidade": "Decisão",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "parecer do diretor"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "EXECUTOR",
+   "id": "executor",
+   "especialidade": "Execução no simulador",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "simulador interno"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  },
+  {
+   "agente": "AUDITOR",
+   "id": "auditor",
+   "especialidade": "Auditoria",
+   "estado": "funcionando",
+   "dados_utilizados": [
+    "trilha de auditoria"
+   ],
+   "criticidade_da_fonte": null,
+   "analises_registradas_periodo_independente": null,
+   "historico_por_regime": null,
+   "calibracao_de_confianca": "não aplicável: os agentes emitem sinal −1/0/+1, sem probabilidade",
+   "poder_preditivo_24h": null,
+   "contribuicao_incremental_ablacao": null,
+   "redundancia_maior_correlacao": [],
+   "latencia": null,
+   "consumo_de_recursos": "CPU local; sem chamada paga",
+   "erros_recorrentes": [],
+   "autoridade": "inalterada: nenhuma autoridade adicional por taxa de acerto",
+   "fonte": {
+    "arquivo": "site research/results/holdout_fase06.json, latencia_agentes.json, agentes_por_regime_holdout.json"
+   }
+  }
+ ],
+ "ranking_contribuicao": [
+  {
+   "agente": "SENTINEL",
+   "contribuicao_media_usdt": 312.44606292000026,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "CHRONOS",
+   "contribuicao_media_usdt": 193.59984646499925,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "LEVELS",
+   "contribuicao_media_usdt": 35.48890786999982,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "ATLAS",
+   "contribuicao_media_usdt": 0.0,
+   "significativa": false,
+   "identica_ao_sistema": true
+  },
+  {
+   "agente": "FLOW",
+   "contribuicao_media_usdt": 0.0,
+   "significativa": false,
+   "identica_ao_sistema": true
+  },
+  {
+   "agente": "MULTIVERSE",
+   "contribuicao_media_usdt": -63.99982580999949,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "EINSTEIN",
+   "contribuicao_media_usdt": -64.7507167599997,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "VISION",
+   "contribuicao_media_usdt": -101.29845900500004,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "TREND",
+   "contribuicao_media_usdt": -278.10738157000014,
+   "significativa": false,
+   "identica_ao_sistema": false
+  },
+  {
+   "agente": "VOLUME",
+   "contribuicao_media_usdt": -516.9711744199994,
+   "significativa": false,
+   "identica_ao_sistema": false
+  }
+ ]
+}
