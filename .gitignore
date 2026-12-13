@@ -17,3 +17,5 @@ research/fase06/data/fear_greed.json
 research/fase06/results/ensaio_desenvolvimento.json
 research/fase06/results/descritivo.log
 research/fase061/run.log
+*.sqlite-shm
+*.sqlite-wal
