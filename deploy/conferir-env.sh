@@ -9,8 +9,10 @@ erros=0
 erro() { echo "ERRO: $*"; erros=$((erros + 1)); }
 aviso() { echo "aviso: $*"; }
 
-[ ${#POSTGRES_PASSWORD_CHECK:=$(get POSTGRES_PASSWORD)} -ge 24 ] || erro "POSTGRES_PASSWORD vazia ou curta (gere com: openssl rand -hex 24)"
-[[ "$(get POSTGRES_PASSWORD)" =~ ^[A-Za-z0-9]*$ ]] || erro "POSTGRES_PASSWORD deve ter só letras e números"
+senha=$(get POSTGRES_PASSWORD)
+[ ${#senha} -ge 24 ] || erro "POSTGRES_PASSWORD vazia ou curta (gere com: openssl rand -hex 24)"
+[[ "$senha" =~ ^[A-Za-z0-9]*$ ]] || erro "POSTGRES_PASSWORD deve ter só letras e números"
+unset senha
 
 case "$(get SUPABASE_URL)" in
   https://*.supabase.co|https://*.supabase.co/) ;;
