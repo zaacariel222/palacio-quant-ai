@@ -48,6 +48,11 @@ class Auth:
         self.store, self._get, self._service_token = store, get, service_token
         self.supabase_url = env.get("SUPABASE_URL", "").rstrip("/")
         self._secret = env.get("SUPABASE_JWT_SECRET", "")  # só projetos antigos (HS256)
+        # O Lovable Cloud responde por dois endereços (o próprio e o *.supabase.co); o token traz um deles.
+        extra = [i.strip().rstrip("/") for i in env.get("SUPABASE_JWT_ISSUERS", "").split(",") if i.strip()]
+        self.issuers = list(dict.fromkeys(([f"{self.supabase_url}/auth/v1"] if self.supabase_url else []) + extra))
+        if any(not i.startswith("https://") for i in self.issuers):
+            raise ValueError("SUPABASE_JWT_ISSUERS precisa usar https://")
         self.require_mfa = env.get("PALACIO_REQUIRE_MFA", "1") != "0"
         self.max_hours = float(env.get("PALACIO_SESSION_MAX_HOURS") or 12)
         self.anonymous_read = env.get("PALACIO_ALLOW_ANONYMOUS_READ") == "1"
@@ -102,7 +107,7 @@ class Auth:
             else:
                 raise AuthError(401, "invalid_token", "algoritmo de token não aceito")
             return jwt.decode(token, key, algorithms=[algorithm], audience="authenticated",
-                              issuer=f"{self.supabase_url}/auth/v1", leeway=10,
+                              issuer=self.issuers, leeway=10,
                               options={"require": ["exp", "sub", "aud", "iss"]})
         except jwt.ExpiredSignatureError:
             raise AuthError(401, "token_expired", "sessão expirada; renove o login") from None

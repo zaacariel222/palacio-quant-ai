@@ -1,7 +1,12 @@
-# Estado do projeto — atualizado em 12/12/2026
+# Estado do projeto — atualizado em 13/12/2026
 
-Backend oficial: branch `integration/palacio-quant-official`. `main` segue intocada (v0.1.0 do Muse).
+Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
+
+## Integração com o frontend do Lovable (13/12/2026)
+Teste conjunto local (frontend `b61448e` + este backend, login por servidor de autenticação de teste): agentes, eventos
+ao vivo, chat, parada de emergência, reconexão e persistência funcionaram. Incompatibilidades do frontend e o prompt
+para o Lovable em `LOVABLE_FINAL_INTEGRATION.md`. Novo: `SUPABASE_JWT_ISSUERS` (Lovable Cloud tem dois endereços).
 
 ## Verificado com serviço real (12/12/2026)
 - Binance, dados públicos: REST (relógio, 299 candles de 1 h × 5 ativos sem lacunas, preços, livro) e WebSocket.
