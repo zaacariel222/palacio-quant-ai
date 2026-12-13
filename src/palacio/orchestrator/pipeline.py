@@ -44,7 +44,7 @@ class Pipeline:
         if not set(ctx.portfolio.positions) <= set(ctx.quotes):
             raise ValueError("falta cotação de posição aberta")
         self.broker.mark(ctx.quotes, ctx.now)
-        return {}
+        return {"cost_start": self.gateway.usage()["cost_usd"]}
 
     def analyze(self, state):
         ctx = state["ctx"]
@@ -109,14 +109,18 @@ class Pipeline:
             action=action, symbol=ctx.symbol, quantity=quantity,
             price=price if action in ORDER_ACTIONS else None, rationale=rationale, evidence=facts,
             uncertainties=tuple(dict.fromkeys(u for r in state["reports"] for u in r.uncertainties)),
-            created_at=ctx.now, valid_until=ctx.now + timedelta(seconds=60))
+            created_at=ctx.now, valid_until=ctx.now + timedelta(seconds=180))
         return {"reports": [*state["reports"], magnus], "decision": decision}
 
     def execute(self, state):
         ctx, decision = state["ctx"], state["decision"]
         approved, reasons, fill = None, (), None
         if decision.action in ORDER_ACTIONS or decision.action is Action.HALT:
-            result, fill = self.broker.execute(decision, ctx.quotes, ctx.now)
+            # A análise (sobretudo com IA) leva tempo: valida com cotação e horário ATUAIS.
+            quotes, now = ctx.quotes, ctx.now
+            if ctx.refresh and decision.action is not Action.HALT:
+                quotes, now = ctx.refresh()
+            result, fill = self.broker.execute(decision, quotes, now)
             if decision.action is not Action.HALT:
                 approved, reasons = result.approved, result.reasons
         text = ("ordem simulada executada" if fill else
@@ -133,7 +137,8 @@ class Pipeline:
                                       f"sem contribuição: {', '.join(down) or 'nenhum'}")
         reports = [*reports, auditor]
         meeting = {
-            "symbol": ctx.symbol, "interval": ctx.interval, "source": ctx.source,
+            "id": state["decision"].id, "symbol": ctx.symbol, "interval": ctx.interval, "source": ctx.source,
+            "ai_cost_usd": round(self.gateway.usage()["cost_usd"] - state["cost_start"], 6),
             "at": ctx.now.isoformat(), "duration_ms": round((time.monotonic() - state["started"]) * 1000),
             "reports": [r.model_dump(mode="json") for r in reports],
             "decision": state["decision"].model_dump(mode="json"),

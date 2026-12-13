@@ -71,6 +71,23 @@ class Service:
         return Quote(symbol=symbol, price=price, volatility_pct=volatility, observed_at=utcnow(),
                      source=self.client.base_url)
 
+    def _requote(self, symbol, candles):
+        quotes = {symbol: self._quote(symbol, candles)}
+        for held in set(self.broker.portfolio.positions) - {symbol}:
+            quotes[held] = self._quote(held, self._candles(held, utcnow()))
+        return quotes, utcnow()
+
+    def _peers(self, symbol) -> dict:
+        return {other: {c.open_time: c.close for c in self.cache.load(other, self.interval, 300)}
+                for other in self.symbols if other != symbol}
+
+    def _book(self, symbol) -> dict | None:
+        try:
+            return self.client.depth(symbol)
+        except Exception as exc:  # o FLOW declara falta de dados; o ciclo continua
+            log.warning("livro de ofertas %s indisponível: %s", symbol, type(exc).__name__)
+            return None
+
     def run_once(self) -> list[dict]:
         """Uma análise por símbolo a cada NOVO candle fechado (não repete decisões)."""
         meetings = []
@@ -92,11 +109,15 @@ class Service:
                     meeting = self.pipeline.run(Context(
                         symbol=symbol, interval=self.interval, candles=candles, quotes=quotes,
                         source=self.client.base_url, now=utcnow(),
-                        portfolio=self.broker.portfolio, limits=self.limits))
+                        portfolio=self.broker.portfolio, limits=self.limits,
+                        peers=self._peers(symbol), book=self._book(symbol),
+                        refresh=lambda symbol=symbol, candles=candles: self._requote(symbol, candles)))
                     meetings.append(meeting)
                     equity = self.broker.portfolio.cash + sum(
                         q * quotes[s].price for s, q in self.broker.portfolio.positions.items()
                         if s in quotes)
+                    self.store.put("marks", {**self.store.get("marks", {}),
+                                             **{s: str(q.price) for s, q in quotes.items()}})
                     self.store.log("equity", {"at": utcnow().isoformat(), "equity": str(equity)})
                     self.errors.pop(symbol, None)
                     log.info("%s: %s", symbol, meeting["decision"]["action"])

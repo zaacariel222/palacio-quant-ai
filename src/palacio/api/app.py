@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, W
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from palacio.api.compat import add_compat_routes
 from palacio.data.binance import INTERVAL_MS, SYMBOLS
 from palacio.quant.indicators import atr, ema, rsi, sma
 from palacio.research import GRIDS, evaluate
@@ -35,7 +36,7 @@ def create_app(service: Service | None = None, token: str | None = None,
         yield
         svc.stop()
 
-    app = FastAPI(title="PALÁCIO QUANT AI", version="0.2.0", lifespan=lifespan,
+    app = FastAPI(title="PALÁCIO QUANT AI", version="0.3.0", lifespan=lifespan,
                   description="Somente simulação. Nenhuma ordem real é enviada.")
     origins = [o for o in os.environ.get("PALACIO_CORS_ORIGINS", "").split(",") if o]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
@@ -173,6 +174,7 @@ def create_app(service: Service | None = None, token: str | None = None,
         return {**svc.gateway.usage(), "limits": svc.gateway.limits}
 
     app.include_router(api)
+    add_compat_routes(app, svc, reader, owner, valid, token)
 
     @app.websocket("/ws")
     async def live(socket: WebSocket):

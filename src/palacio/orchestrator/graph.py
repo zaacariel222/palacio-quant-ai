@@ -10,6 +10,7 @@ class CycleState(TypedDict, total=False):
     ctx: Any
     reports: list
     started: float
+    cost_start: float
     decision: Any
     approved: bool | None
     reasons: tuple

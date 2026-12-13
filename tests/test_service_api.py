@@ -77,6 +77,17 @@ def test_api(tmp_path):
         assert ws.receive_json()["type"] == "meeting"
     assert client.post("/api/risk/emergency-stop", headers=auth).json() == {"halted": True}
     assert "/api/meetings" in client.get("/openapi.json").json()["paths"]
+    # formatos herdados da API v0.1.0
+    assert client.get("/agents", headers=auth).json()[0]["agent_id"] == "01_atlas"
+    found = client.get("/meetings", headers=auth).json()
+    assert client.get(f"/meetings/{found[0]['meeting_id']}", headers=auth).json()["participants"]
+    assert set(client.get("/portfolio", headers=auth).json()) >= {"cash", "positions", "equity_peak"}
+    assert client.get("/audit/summary", headers=auth).json()["meetings"] == 1
+    assert client.post("/cycles/run", json={}).status_code == 401
+    assert client.post("/cycles/run", json={}, headers=auth).json()["final_decision"]
+    with client.websocket_connect("/ws/events") as ws:
+        ws.send_text("segredo")
+        assert ws.receive_json()["type"] == "agent.report"
     open_client = TestClient(create_app(service, token="", start_worker=False))
     assert open_client.post("/api/risk/emergency-stop").status_code == 503
 

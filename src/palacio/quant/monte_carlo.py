@@ -52,3 +52,18 @@ def cost_sensitivity(trade_returns_pct, extra_costs=(0.0, 0.1, 0.25, 0.5), **kwa
         out.append({"extra_cost_pct": cost, "median_return_pct": r["final_return_pct"]["p50"],
                     "probability_of_loss": r["probability_of_loss"]})
     return out
+
+
+def market_scenarios(closes, horizon: int = 24, simulations: int = 10_000, seed: int = 0) -> dict:
+    """Cenários do PREÇO (bootstrap dos retornos por candle). Ideia portada do Muse."""
+    close = np.asarray(closes, dtype=float)
+    if close.size < 50 or horizon < 1 or not 1 <= simulations <= MAX_SIMULATIONS:
+        raise ValueError("dados ou parâmetros insuficientes")
+    returns = np.diff(close) / close[:-1]
+    rng = np.random.default_rng(seed)
+    final = (np.prod(1 + rng.choice(returns, (simulations, horizon)), axis=1) - 1) * 100
+    return {"p1": float(np.percentile(final, 1)), "p50": float(np.percentile(final, 50)),
+            "p99": float(np.percentile(final, 99)), "probability_of_loss": float((final < 0).mean()),
+            "assumptions": {"method": "bootstrap independente", "horizon_candles": horizon,
+                            "simulations": simulations, "seed": seed,
+                            "limitations": "ignora dependência temporal e mudança de regime"}}

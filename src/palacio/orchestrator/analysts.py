@@ -2,11 +2,13 @@
 import math
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Callable
 
 from palacio.backtest.engine import run_backtest, sma_cross
 from palacio.data.binance import Candle, find_gaps
-from palacio.quant.indicators import atr, rsi, sma
-from palacio.quant.monte_carlo import monte_carlo
+from palacio.quant.indicators import adx, atr, bollinger, fibonacci, macd, obv, rsi, sma, vwap
+from palacio.quant.monte_carlo import market_scenarios, monte_carlo
+from palacio.quant.neural import MIN_CANDLES, logistic_baseline
 from palacio.risk.engine import Portfolio
 from palacio.risk.limits import RiskLimits
 from palacio.schemas import Action, AgentReport, Evidence, Kind, Quote
@@ -24,6 +26,9 @@ class Context:
     limits: RiskLimits
     news: list[dict] = field(default_factory=list)
     social: list[dict] = field(default_factory=list)
+    peers: dict[str, dict[int, float]] = field(default_factory=dict)  # símbolo -> {open_time: fechamento}
+    book: dict | None = None  # {"bids": [[preço, qtd]], "asks": [...]}
+    refresh: Callable | None = None  # () -> (cotações atuais, agora); usado antes de executar
 
 
 def report(ctx: Context, agent: str, summary: str, signal=Action.WAIT, kind=Kind.FACT, **kw):
@@ -52,8 +57,25 @@ def atlas(ctx):
         return missing(ctx, "ATLAS", "menos de 25 candles")
     change = (closes[-1] / closes[-25] - 1) * 100
     spread = atr([c.high for c in ctx.candles], [c.low for c in ctx.candles], closes)
-    return report(ctx, "ATLAS", f"{ctx.symbol}: preço {closes[-1]}, variação em 24 candles "
-                  f"{change:.2f}%, ATR {spread / closes[-1] * 100:.2f}%")
+    text = (f"{ctx.symbol}: preço {closes[-1]}, variação em 24 candles "
+            f"{change:.2f}%, ATR {spread / closes[-1] * 100:.2f}%")
+    mine = {c.open_time: c.close for c in ctx.candles}
+    for symbol, series in ctx.peers.items():
+        value = _correlation(mine, series)
+        if value is not None:
+            text += f", correlação com {symbol} {value:.2f}"
+    return report(ctx, "ATLAS", text)
+
+
+def _correlation(a: dict, b: dict) -> float | None:
+    times = sorted(set(a) & set(b))
+    pairs = [(a[t] / a[p] - 1, b[t] / b[p] - 1) for p, t in zip(times, times[1:])]
+    if len(pairs) < 30:
+        return None
+    x, y = zip(*pairs)
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    norm = math.sqrt(sum((v - mx) ** 2 for v in x) * sum((v - my) ** 2 for v in y))
+    return sum((i - mx) * (j - my) for i, j in zip(x, y)) / norm if norm else None
 
 
 def vision(ctx):
@@ -65,6 +87,13 @@ def vision(ctx):
         pattern = "engolfo de alta"
     elif prev.close > prev.open and last.close < prev.open and last.open >= prev.close:
         pattern = "engolfo de baixa"
+    closes = _closes(ctx)
+    momentum, strength = macd(closes), rsi(closes)
+    if momentum and strength is not None:
+        pattern += f"; RSI {strength:.1f}; histograma MACD {momentum['histogram']:.4f}"
+    bands = bollinger(closes)
+    if bands:
+        pattern += f"; Bollinger {bands['lower']:.4f}-{bands['upper']:.4f}"
     return report(ctx, "VISION", pattern)
 
 
@@ -77,7 +106,11 @@ def trend(ctx):
     long = sma(closes, 100)
     note = () if long is None or (closes[-1] >= long) == (signal is Action.BUY) else (
         "tendência curta diverge da média de 100",)
-    return report(ctx, "TREND", f"SMA10={fast:.4f} SMA30={slow:.4f}", signal, objections=note)
+    text = f"SMA10={fast:.4f} SMA30={slow:.4f}"
+    strength = adx([c.high for c in ctx.candles], [c.low for c in ctx.candles], closes)
+    if strength is not None:
+        text += f" ADX={strength:.1f}"
+    return report(ctx, "TREND", text, signal, objections=note)
 
 
 def volume(ctx):
@@ -86,7 +119,12 @@ def volume(ctx):
         return missing(ctx, "VOLUME", "sem histórico de volume")
     ratio = ctx.candles[-1].volume / average
     note = ("volume abaixo da média",) if ratio < 1 else ()
-    return report(ctx, "VOLUME", f"volume {ratio:.2f}x a média de 20", objections=note)
+    volumes = [c.volume for c in ctx.candles]
+    text = f"volume {ratio:.2f}x a média de 20; OBV {obv(_closes(ctx), volumes):.2f}"
+    average_price = vwap([c.high for c in ctx.candles], [c.low for c in ctx.candles], _closes(ctx), volumes)
+    if average_price:
+        text += f"; VWAP(24) {average_price:.4f}"
+    return report(ctx, "VOLUME", text, objections=note)
 
 
 def levels(ctx):
@@ -96,7 +134,8 @@ def levels(ctx):
     high, low = max(c.high for c in window), min(c.low for c in window)
     close = ctx.candles[-1].close
     state = "rompimento" if close > high else "perda de suporte" if close < low else "dentro da faixa"
-    return report(ctx, "LEVELS", f"suporte {low}, resistência {high}: {state}")
+    levels_618 = fibonacci(high, low)["0.618"]
+    return report(ctx, "LEVELS", f"suporte {low}, resistência {high}, Fibonacci 61,8% {levels_618:.4f}: {state}")
 
 
 def einstein(ctx):
@@ -124,7 +163,12 @@ def chronos(ctx):
 def multiverse(ctx):
     trades = run_backtest(ctx.candles, sma_cross(10, 30), ctx.interval).trades if len(ctx.candles) >= 100 else []
     if len(trades) < 10:
-        return missing(ctx, "MULTIVERSE", f"apenas {len(trades)} operações; mínimo de 10")
+        if len(ctx.candles) < 50:
+            return missing(ctx, "MULTIVERSE", "histórico insuficiente")
+        s = market_scenarios(_closes(ctx))
+        return report(ctx, "MULTIVERSE", f"cenários de preço em 24 candles: p1 {s['p1']:.2f}%, p99 "
+                      f"{s['p99']:.2f}%, prob. de queda {s['probability_of_loss']:.1%}",
+                      kind=Kind.PREDICTION, uncertainties=(s["assumptions"]["limitations"],))
     r = monte_carlo([t.return_pct for t in trades], simulations=10_000, seed=0)
     return report(ctx, "MULTIVERSE", f"prob. estimada de perda {r['probability_of_loss']:.1%}; "
                   f"p5 {r['final_return_pct']['p5']:.2f}%; drawdown p95 {r['max_drawdown_pct']['p95']:.2f}%",
@@ -175,11 +219,28 @@ def macro(ctx):
 
 
 def flow(ctx):
-    return missing(ctx, "FLOW", "livro de ofertas não integrado", "nao_implementado")
+    if not ctx.book or not ctx.book.get("bids") or not ctx.book.get("asks"):
+        return missing(ctx, "FLOW", "livro de ofertas indisponível")
+    bids = [(float(p), float(q)) for p, q in ctx.book["bids"]]
+    asks = [(float(p), float(q)) for p, q in ctx.book["asks"]]
+    best_bid, best_ask = max(p for p, _ in bids), min(p for p, _ in asks)
+    bid_volume, ask_volume = sum(q for _, q in bids), sum(q for _, q in asks)
+    if best_bid <= 0 or best_ask < best_bid or bid_volume + ask_volume <= 0:
+        return missing(ctx, "FLOW", "livro de ofertas inconsistente")
+    spread = (best_ask - best_bid) / best_bid * 100
+    imbalance = (bid_volume - ask_volume) / (bid_volume + ask_volume)
+    return report(ctx, "FLOW", f"spread {spread:.4f}%, desequilíbrio do livro {imbalance:+.2f}")
 
 
 def neural(ctx):
-    return missing(ctx, "NEURAL", "nenhum modelo preditivo treinado e validado", "nao_implementado")
+    if len(ctx.candles) < MIN_CANDLES:
+        return missing(ctx, "NEURAL", f"menos de {MIN_CANDLES} candles")
+    r = logistic_baseline(_closes(ctx))
+    edge = r["test_accuracy"] > r["majority_baseline_accuracy"]
+    return report(ctx, "NEURAL", f"logística: acerto no teste {r['test_accuracy']:.1%} (base "
+                  f"{r['majority_baseline_accuracy']:.1%}), prob. de alta {r['next_up_probability']:.1%}",
+                  kind=Kind.PREDICTION, uncertainties=(
+                      "não calibrada" if edge else "não supera a referência; não usar",))
 
 
 ANALYSTS = (atlas, leviathan, macro, vision, trend, volume, flow, levels, einstein, chronos,
