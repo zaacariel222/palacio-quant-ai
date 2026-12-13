@@ -15,6 +15,7 @@ Uso: python research/fase06/ops/worker.py [--uma-vez]
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import signal
@@ -100,6 +101,35 @@ def heartbeat(status: str, extra: dict | None = None) -> None:
     os.replace(tmp, RUNTIME / "heartbeat.json")
 
 
+def audit_log(event: str, **data) -> None:
+    """Registro auditável encadeado: cada linha guarda o hash da anterior; adulterar uma linha quebra a cadeia.
+    Também sai no stdout (journald)."""
+    path = RUNTIME / "auditoria.jsonl"
+    prev = "0" * 64
+    if path.exists():
+        with path.open("rb") as f:
+            f.seek(max(0, path.stat().st_size - 4096))
+            last = f.read().splitlines()[-1:] or [b""]
+        if last[0]:
+            prev = json.loads(last[0])["hash"]
+    rec = {"ts": time.time(), "evento": event, **data, "anterior": prev}
+    rec["hash"] = hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(json.dumps({"evento": event, **data}, ensure_ascii=False), flush=True)
+
+
+def verify_audit_log(path: Path) -> bool:
+    prev = "0" * 64
+    for line in path.read_text("utf-8").splitlines():
+        rec = json.loads(line)
+        h = rec.pop("hash")
+        if rec["anterior"] != prev or hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False).encode()).hexdigest() != h:
+            return False
+        prev = h
+    return True
+
+
 def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict) -> None:
     by_symbol: dict[str, lab.Bars] = {}
     for cfg in configs:
@@ -129,6 +159,7 @@ def main() -> None:
     configs = json.loads(CONFIGS.read_text("utf-8"))["configuracoes"] if CONFIGS.exists() else []
     state = load_checkpoint()
     heartbeat("iniciado", {"configuracoes": len(configs)})
+    audit_log("inicio", configuracoes=len(configs), checkpoint_carteiras=len(state["carteiras"]))
     while not STOP:
         now = int(time.time() * 1000)
         hour = now - now % HOUR - HOUR  # último candle de 1 h fechado
@@ -139,8 +170,10 @@ def main() -> None:
                 step(con, h, configs, state)
                 save_checkpoint(state)
                 con.execute("UPDATE fila SET estado = 'feito' WHERE hora = ?", (h,))
+                audit_log("hora_processada", hora=h, carteiras={k: round(w["patrimonio"], 2) for k, w in state["carteiras"].items()})
             except Exception as exc:  # erro registrado e tentado de novo na próxima volta
                 con.execute("UPDATE fila SET estado = 'erro', tentativas = tentativas + 1, erro = ? WHERE hora = ?", (repr(exc)[:500], h))
+                audit_log("erro", hora=h, erro=repr(exc)[:500])
             con.commit()
         heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs)})
         if "--uma-vez" in sys.argv:
@@ -151,6 +184,7 @@ def main() -> None:
                 break
             time.sleep(1)
     heartbeat("parado")
+    audit_log("parada")
 
 
 if __name__ == "__main__":

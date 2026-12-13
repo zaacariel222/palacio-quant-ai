@@ -4,4 +4,5 @@ Description=Palacio Quant AI - verificacao do batimento da pesquisa
 [Service]
 Type=oneshot
 Environment=PALACIO_PESQUISA_DIR=/var/lib/palacio-pesquisa
+EnvironmentFile=-/etc/palacio/alerta.env
 ExecStart=/opt/palacio-quant-ai/research/fase06/ops/saude.sh

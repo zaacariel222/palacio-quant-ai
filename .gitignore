@@ -12,3 +12,5 @@ research/fase06/data/*.csv
 research/fase06/runtime/
 research/fase06/data/fetch.log
 research/fase06/results_ensaio.log
+research/fase06/data/cache/
+research/fase06/data/fear_greed.json

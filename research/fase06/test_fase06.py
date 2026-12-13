@@ -130,3 +130,43 @@ def test_ia_subordinada_e_sem_orcamento_nao_executa(monkeypatch):
     b.charge(0.6)
     with pytest.raises(ai.NotAuthorized):
         b.charge(0.6)
+
+
+def test_download_retoma_do_checkpoint(tmp_path, monkeypatch):
+    import fetch_data as fd
+    H = fd.HOUR
+    full = [[i * H, "1", "1", "1", "1", "1", (i + 1) * H - 1, "1"] for i in range(2500)]
+    calls = {"n": 0, "fail_at": 2}
+
+    def fake(url):
+        calls["n"] += 1
+        if calls["n"] == calls["fail_at"]:
+            raise ConnectionError("queda simulada")
+        start = int(url.split("startTime=")[1].split("&")[0])
+        return [k for k in full if k[0] >= start][:1000]
+    monkeypatch.setattr(fd, "get_page", fake)
+    monkeypatch.setattr(fd.time, "sleep", lambda s: None)
+    with pytest.raises(ConnectionError):
+        fd.fetch("X", 2500 * H, tmp_path)
+    assert len((tmp_path / "X.jsonl").read_text().splitlines()) == 1     # 1 página salva antes da queda
+    with open(tmp_path / "X.jsonl", "a") as f:
+        f.write('[[999')                                                  # linha truncada pela queda
+    calls["fail_at"] = -1
+    rows = fd.fetch("X", 2500 * H, tmp_path)
+    assert [k[0] for k in rows] == [k[0] for k in full]                   # completo, sem duplicar
+    calls["fail_at"] = -1
+    assert [k[0] for k in fd.fetch("X", 2500 * H, tmp_path)] == [k[0] for k in full]  # cache íntegro depois
+
+
+def test_registro_auditavel_detecta_adulteracao(tmp_path, monkeypatch):
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "ops"))
+    import worker
+    monkeypatch.setattr(worker, "RUNTIME", tmp_path)
+    for i in range(3):
+        worker.audit_log("hora_processada", hora=i)
+    log = tmp_path / "auditoria.jsonl"
+    assert worker.verify_audit_log(log)
+    lines = log.read_text("utf-8").splitlines()
+    lines[1] = lines[1].replace('"hora": 1', '"hora": 9')
+    log.write_text("\n".join(lines) + "\n", "utf-8")
+    assert not worker.verify_audit_log(log)

@@ -1,0 +1,49 @@
+{
+ "fonte": "https://api.alternative.me/fng/?limit=0&format=json",
+ "sha256": "db9849f1980c79d68070ea236aaf2682a4d6a4b6e173f6070d481fd8ff0cdefd",
+ "dias": 3234,
+ "primeiro": 1517443200000,
+ "ultimo": 1797120000000,
+ "testes": [
+  {
+   "ativo": "BTCUSDT",
+   "sinal": "medo_extremo<=25",
+   "amostras_sinal": 66,
+   "amostras_resto": 191,
+   "retorno_7d_sinal_pct": -0.6929472856406739,
+   "retorno_7d_resto_pct": 0.5673430628468794,
+   "p_bilateral": 0.24647535246475352,
+   "p_holm": 0.9859014098590141
+  },
+  {
+   "ativo": "BTCUSDT",
+   "sinal": "ganancia_extrema>=75",
+   "amostras_sinal": 14,
+   "amostras_resto": 243,
+   "retorno_7d_sinal_pct": 0.9295534770450833,
+   "retorno_7d_resto_pct": 0.20417389083472565,
+   "p_bilateral": 0.7094290570942906,
+   "p_holm": 1.0
+  },
+  {
+   "ativo": "ETHUSDT",
+   "sinal": "medo_extremo<=25",
+   "amostras_sinal": 66,
+   "amostras_resto": 191,
+   "retorno_7d_sinal_pct": -0.397824000378422,
+   "retorno_7d_resto_pct": 0.2431542895042924,
+   "p_bilateral": 0.6606339366063394,
+   "p_holm": 1.0
+  },
+  {
+   "ativo": "ETHUSDT",
+   "sinal": "ganancia_extrema>=75",
+   "amostras_sinal": 14,
+   "amostras_resto": 243,
+   "retorno_7d_sinal_pct": -0.007072632949089204,
+   "retorno_7d_resto_pct": 0.0834777865499228,
+   "p_bilateral": 0.9749025097490251,
+   "p_holm": 1.0
+  }
+ ]
+}

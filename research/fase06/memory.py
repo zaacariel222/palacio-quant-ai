@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 DEFAULT = Path(__file__).resolve().parent / "runtime" / "memoria.sqlite"
-TABLES = ("hipoteses", "experimentos", "resultados", "decisoes", "erros")
+TABLES = ("hipoteses", "experimentos", "resultados", "decisoes", "erros", "veredito_hipoteses", "contexto_mercado", "versoes")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS hipoteses (
@@ -33,6 +33,13 @@ CREATE TABLE IF NOT EXISTS decisoes (
   requer_proprietario INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS erros (
   id INTEGER PRIMARY KEY, ts REAL NOT NULL, origem TEXT NOT NULL, erro TEXT NOT NULL, licao TEXT);
+CREATE TABLE IF NOT EXISTS veredito_hipoteses (
+  id INTEGER PRIMARY KEY, ts REAL NOT NULL, codigo TEXT NOT NULL,
+  veredito TEXT NOT NULL CHECK (veredito IN ('rejeitada','nao_rejeitada','inconclusiva')), motivo TEXT NOT NULL, evidencia TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS contexto_mercado (
+  id INTEGER PRIMARY KEY, ts REAL NOT NULL, segmento TEXT NOT NULL, ativo TEXT NOT NULL, descricao TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS versoes (
+  id INTEGER PRIMARY KEY, ts REAL NOT NULL, componente TEXT NOT NULL, commit_git TEXT NOT NULL, descricao TEXT NOT NULL);
 """
 
 
@@ -84,6 +91,29 @@ class Memory:
     def error(self, origin: str, error: str, lesson: str | None = None) -> None:
         with self.db:
             self.db.execute("INSERT INTO erros (ts,origem,erro,licao) VALUES (?,?,?,?)", (time.time(), origin, error, lesson))
+
+    def hypothesis_verdict(self, code: str, verdict: str, reason: str, evidence: str) -> None:
+        with self.db:
+            self.db.execute("INSERT INTO veredito_hipoteses (ts,codigo,veredito,motivo,evidencia) VALUES (?,?,?,?,?)",
+                            (time.time(), code, verdict, reason, evidence))
+
+    def market_context(self, segment: str, asset: str, description: str) -> None:
+        with self.db:
+            self.db.execute("INSERT INTO contexto_mercado (ts,segmento,ativo,descricao) VALUES (?,?,?,?)", (time.time(), segment, asset, description))
+
+    def version(self, component: str, commit: str, description: str) -> None:
+        with self.db:
+            self.db.execute("INSERT INTO versoes (ts,componente,commit_git,descricao) VALUES (?,?,?,?)", (time.time(), component, commit, description))
+
+    def winners_and_losers(self) -> dict:
+        """Estratégias por veredito, com os critérios que falharam (motivo da rejeição)."""
+        out = {"aprovadas": [], "rejeitadas": []}
+        for config, verdict, metrics in self.db.execute(
+                "SELECT e.config, r.veredito, r.metricas FROM experimentos e JOIN resultados r ON r.experimento_id = e.id"):
+            c, m = json.loads(config), json.loads(metrics)
+            item = {**c, "falhou_em": [k for k, ok in m.items() if ok is False]}
+            (out["aprovadas"] if verdict.startswith("aprovada") else out["rejeitadas"]).append(item)
+        return out
 
     def promote(self, *_args) -> None:
         raise PermissionError("promoção para produção não é feita pela memória nem pelos pesquisadores: decisão do proprietário")
