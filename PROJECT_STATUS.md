@@ -24,6 +24,10 @@ ORACLE e PULSE (sem fonte de notícias/redes), LEVIATHAN e MACRO (sem fonte). Se
 ficam desconectados SUPERVISOR, CHALLENGER, STRATEGIST e MAGNUS, e o sistema decide WAIT
 (ou usa regras fixas, se `PALACIO_RULES_FALLBACK=1`).
 
+## Trabalho paralelo
+`muse/market-intelligence` (`c692b14`) ainda não foi auditado nem integrado: ver
+`INTEGRATION_REPORT.md`.
+
 ## Pendente, em ordem sugerida
 1. Rodar `sync` + `backtest` com dados reais e revisar resultados.
 2. **Stop-loss determinístico** (hoje só o MAGNUS fecha posições).
