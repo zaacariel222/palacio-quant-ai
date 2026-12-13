@@ -304,8 +304,8 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return svc.store.orders(limit)
 
     @api.get("/history")
-    def history():
-        return svc.store.fills()
+    def history(limit: int = Query(500, ge=1, le=5000)):
+        return svc.store.fills()[-limit:]
 
     @api.get("/evaluation/{window}")
     def evaluate_window(window: str):

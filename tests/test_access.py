@@ -73,6 +73,18 @@ def test_tokens(client, build, status, code):
     assert reply.status_code == status and reply.json().get("code") == code
 
 
+def test_second_issuer_only_when_configured(service):
+    other = "https://c--projeto-prod.lovable.cloud/auth/v1"
+    headers = {"authorization": "Bearer " + token(iss=other)}
+    plain = TestClient(create_app(service, token="", start_worker=False, auth=Auth(service.store, {"SUPABASE_URL": URL}, "", jwks)))
+    assert plain.get("/api/auth/me", headers=headers).json()["code"] == "invalid_token"
+    both = Auth(service.store, {"SUPABASE_URL": URL, "SUPABASE_JWT_ISSUERS": other + "/"}, "", jwks)
+    assert TestClient(create_app(service, token="", start_worker=False, auth=both)).get(
+        "/api/auth/me", headers=headers).json()["role"] == "visualizador"
+    with pytest.raises(ValueError):
+        Auth(service.store, {"SUPABASE_URL": URL, "SUPABASE_JWT_ISSUERS": "http://inseguro"}, "")
+
+
 def test_unsigned_token_is_refused(client):
     body = jwt.encode({"sub": "u"}, None, algorithm="none")
     assert client.get("/api/wallet", headers={"authorization": f"Bearer {body}"}).status_code == 401
@@ -312,6 +324,6 @@ def test_window_report_measures_closed_trades(service):
 
 def test_evaluation_and_muse_routes(client):
     for path in ("/wallet", "/evaluation/24h", "/events", "/api/wallet", "/api/orders", "/api/evaluation/7d",
-                 "/api/ai/performance", "/api/office", "/api/system/services"):
+                 "/api/ai/performance", "/api/office", "/api/system/services", "/api/history?limit=5"):
         assert client.get(path, headers=bearer()).status_code == 200, path
     assert client.get("/metrics").status_code == 404
