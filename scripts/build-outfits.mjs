@@ -260,8 +260,8 @@ async function buildOutfit(bodyFile, outfitName, spec) {
   }
   if (spec.badge) {
     const j = jointIndex(doc, skin, 'spine_03');
-    add(boxPrim(doc, chest[0] + 0.09, chest[1] - 0.02, chest[2] + 0.13, 0.05, 0.07, 0.008, j, C('#E0F2FE')));
-    add(boxPrim(doc, chest[0] + 0.09, chest[1] + 0.06, chest[2] + 0.125, 0.012, 0.09, 0.006, j, C('#2563EB')));
+    add(boxPrim(doc, chest[0] + 0.07, chest[1] - 0.09, chest[2] + 0.125, 0.05, 0.07, 0.008, j, C('#E0F2FE')));
+    add(boxPrim(doc, chest[0] + 0.07, chest[1] - 0.01, chest[2] + 0.12, 0.012, 0.09, 0.006, j, C('#2563EB')));
   }
   if (spec.headset) {
     const j = jointIndex(doc, skin, 'Head');

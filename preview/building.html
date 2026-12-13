@@ -90,16 +90,20 @@ function playOnce(name) {
 }
 const floors = {}
 building.scene.traverse((o) => { if (/^floor-0\d$/.test(o.name)) floors[o.name] = o })
+const floorList = Object.keys(floors).sort().map((k) => floors[k])
 const FH = 3.4
 const slider = document.getElementById('slider')
-slider.addEventListener('input', () => {
-  const t = slider.value / 100
-  Object.entries(floors).forEach(([name, node], i) => { node.position.y = i * FH + i * 2.4 * t })
-})
-document.getElementById('btn-separate').onclick = () => { slider.value = 0; playOnce('separar_andares') }
-document.getElementById('btn-rebuild').onclick = () => { playOnce('reconstruir_edificio') }
-document.getElementById('btn-elevator').onclick = () => playOnce('elevador')
-document.getElementById('btn-doors').onclick = () => playOnce('portas_automaticas')
+let sepT = 0, sepTarget = 0
+function applySeparation(t) {
+  sepT = t
+  floorList.forEach((node, i) => { node.position.y = i * FH + i * 2.4 * t })
+  slider.value = Math.round(t * 100)
+}
+slider.addEventListener('input', () => { sepTarget = slider.value / 100; applySeparation(sepTarget) })
+document.getElementById('btn-separate').onclick = () => { sepTarget = 1; flyTo(new THREE.Vector3(36, 24, 46), new THREE.Vector3(0, 13, 0)) }
+document.getElementById('btn-rebuild').onclick = () => { tour = null; sepTarget = 0; flyTo(new THREE.Vector3(28, 16, 36), new THREE.Vector3(0, 8, 0)) }
+document.getElementById('btn-elevator').onclick = () => { playOnce('elevador'); flyTo(new THREE.Vector3(10, 6, 20), new THREE.Vector3(0, 5, 0)) }
+document.getElementById('btn-doors').onclick = () => { playOnce('portas_automaticas'); flyTo(new THREE.Vector3(6, 2.2, 22), new THREE.Vector3(0, 1.5, 8)) }
 document.getElementById('btn-car').onclick = () => playOnce('veiculo_estacionando')
 
 // funcionários vestidos nas estações de trabalho
@@ -109,7 +113,7 @@ const mixers = []
 const WS = [[-8.5, -4.5], [-5, -4.5], [-8.5, 4.5], [-5, 4.5], [8.5, -4.5], [5, -4.5], [8.5, 4.5], [5, 4.5]]
 const DEPT_FLOOR = { '01_inteligencia_de_mercado': 1, '02_analise_tecnica': 2, '03_inteligencia_quantitativa': 3, '04_protecao_patrimonial': 4, '05_conselho_executivo': 5, '06_execucao_e_auditoria': 6 }
 const deptCount = {}
-async function addPerson(outfitFile, hairFile, skinTone, pos, rotY, clip) {
+async function addPerson(outfitFile, hairFile, skinTone, pos, rotY, clip, parent = scene) {
   if (!outfitCache[outfitFile]) outfitCache[outfitFile] = await load('../' + outfitFile)
   const base = outfitCache[outfitFile]
   const model = SkeletonUtils.clone(base.scene)
@@ -132,7 +136,7 @@ async function addPerson(outfitFile, hairFile, skinTone, pos, rotY, clip) {
   }
   model.position.copy(pos)
   model.rotation.y = rotY
-  scene.add(model)
+  parent.add(model)
   const m = new THREE.AnimationMixer(model)
   const act = {}
   for (const c of base.animations) act[c.name] = m.clipAction(c)
@@ -145,11 +149,11 @@ for (const e of data.employees) {
   const idx = deptCount[e.department] = (deptCount[e.department] || 0)
   deptCount[e.department]++
   const [x, z] = WS[idx % WS.length]
-  const y = (floor - 1) * FH
-  if (z < 0) await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, y, z + 0.62), Math.PI, 'Sitting_Idle_Loop')
-  else await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, y, z - 0.62), 0, 'Sitting_Idle_Loop')
+  const parent = floorList[floor - 1] || scene
+  if (z < 0) await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, 0, z + 0.62), Math.PI, 'Sitting_Idle_Loop', parent)
+  else await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, 0, z - 0.62), 0, 'Sitting_Idle_Loop', parent)
 }
-await addPerson(data.receptionist.outfit_file, data.receptionist.hair_file, '#C68642', new THREE.Vector3(0, 0, 6.6), Math.PI, 'Idle_Talking_Loop')
+await addPerson(data.receptionist.outfit_file, data.receptionist.hair_file, '#C68642', new THREE.Vector3(0, 0, 6.6), Math.PI, 'Idle_Talking_Loop', floorList[0] || scene)
 
 // botões de departamento + tour
 const deptBtns = document.getElementById('dept-buttons')
@@ -165,16 +169,16 @@ DEPT_NAMES.forEach((name, i) => {
   deptBtns.appendChild(b)
 })
 document.getElementById('btn-tour').onclick = async () => {
-  flyTo(new THREE.Vector3(30, 18, 38), new THREE.Vector3(0, 8, 0))
+  flyTo(new THREE.Vector3(36, 24, 46), new THREE.Vector3(0, 13, 0))
   await new Promise((r) => setTimeout(r, 2600))
-  playOnce('separar_andares')
+  sepTarget = 1
   await new Promise((r) => setTimeout(r, 3400))
   for (let i = 0; i < 6; i++) {
     flyTo(new THREE.Vector3(13, i * FH + i * 2.4 + 2.2, 13), new THREE.Vector3(0, i * FH + i * 2.4 + 1.2, 0))
     await new Promise((r) => setTimeout(r, 3000))
   }
-  playOnce('reconstruir_edificio')
-  flyTo(new THREE.Vector3(30, 18, 38), new THREE.Vector3(0, 8, 0))
+  sepTarget = 0
+  flyTo(new THREE.Vector3(28, 16, 36), new THREE.Vector3(0, 8, 0))
 }
 document.getElementById('info').textContent = 'Edifício e 25 pessoas carregados. Use os botões para separar os andares, entrar nos departamentos e iniciar o tour.'
 
@@ -191,6 +195,7 @@ renderer.setAnimationLoop(() => {
   const dt = clock.getDelta()
   mixer.update(dt)
   for (const m of mixers) m.update(dt)
+  if (Math.abs(sepTarget - sepT) > 0.001) applySeparation(sepT + Math.sign(sepTarget - sepT) * Math.min(Math.abs(sepTarget - sepT), dt / 2.5))
   if (tour) {
     tour.t += dt
     const k = Math.min(1, tour.t / tour.dur)
