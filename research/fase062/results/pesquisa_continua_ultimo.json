@@ -1,0 +1,106 @@
+{
+ "executado_em": "2026-12-13T23:23:40+00:00",
+ "versao": "cfa4337",
+ "ativos": {
+  "BTCUSDT": {
+   "qualidade": {
+    "candles": 81564,
+    "ultimo": 1797030000000,
+    "lacunas": 28,
+    "duplicados_ou_fora_de_ordem": 0,
+    "volume_zero": 4,
+    "saltos_acima_25pct": 0,
+    "ohlc_incoerente": 0
+   },
+   "mudancas_na_qualidade": [],
+   "deriva_psi": {
+    "ret1": 0.08360019114057825,
+    "ret5": 0.40477616352909884,
+    "ret20": 1.5920738879531164,
+    "ret60": 0.9442245457268659,
+    "ret90": 3.716567874550366,
+    "vol20": 0.3574015957129445,
+    "vol60": 3.023542865719053,
+    "dist_sma50": 0.4682101451914641,
+    "dist_sma200": 1.6912674959787355,
+    "volume_rel20": 0.09863614491660117,
+    "rsi14": 0.8649752349829828
+   },
+   "atributos_com_deriva_forte": [
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret90",
+    "vol20",
+    "vol60",
+    "dist_sma50",
+    "dist_sma200",
+    "rsi14"
+   ],
+   "regime": "baixa/alta",
+   "mudanca_de_regime_desde_ultima_execucao": false,
+   "choque_hoje": false,
+   "liquidez_reduzida_hoje": false,
+   "redundancias": [
+    {
+     "a": "dist_sma50",
+     "b": "rsi14",
+     "correlacao": 0.9257807464508446
+    }
+   ]
+  },
+  "ETHUSDT": {
+   "qualidade": {
+    "candles": 81564,
+    "ultimo": 1797030000000,
+    "lacunas": 28,
+    "duplicados_ou_fora_de_ordem": 0,
+    "volume_zero": 6,
+    "saltos_acima_25pct": 0,
+    "ohlc_incoerente": 0
+   },
+   "mudancas_na_qualidade": [],
+   "deriva_psi": {
+    "ret1": 0.28742188340950275,
+    "ret5": 0.33753105435141717,
+    "ret20": 1.9715657819524384,
+    "ret60": 2.8152084849218455,
+    "ret90": 0.7524649541883895,
+    "vol20": 1.609347633495916,
+    "vol60": 6.470885712308672,
+    "dist_sma50": 2.885999890964773,
+    "dist_sma200": 2.0090225761578444,
+    "volume_rel20": 0.11079701227655413,
+    "rsi14": 1.160549966001543
+   },
+   "atributos_com_deriva_forte": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret90",
+    "vol20",
+    "vol60",
+    "dist_sma50",
+    "dist_sma200",
+    "rsi14"
+   ],
+   "regime": "baixa/alta",
+   "mudanca_de_regime_desde_ultima_execucao": false,
+   "choque_hoje": false,
+   "liquidez_reduzida_hoje": false,
+   "redundancias": [
+    {
+     "a": "ret90",
+     "b": "dist_sma200",
+     "correlacao": 0.9032600433248921
+    },
+    {
+     "a": "dist_sma50",
+     "b": "rsi14",
+     "correlacao": 0.9281027475711158
+    }
+   ]
+  }
+ }
+}

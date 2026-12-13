@@ -19,3 +19,5 @@ research/fase06/results/descritivo.log
 research/fase061/run.log
 *.sqlite-shm
 *.sqlite-wal
+research/fase062/results/memoria_pesquisa_continua.sqlite
+research/fase062/results/estado_pesquisa_continua.json

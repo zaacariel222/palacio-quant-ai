@@ -1,0 +1,29 @@
+{
+ "gerado_em": "2026-12-13T23:20:14+00:00",
+ "arquivos": {
+  "klines_1d_BTCUSDT.json": {
+   "bytes": 360950,
+   "sha256": "c4685a206efae4928257d470f516a1c42ac32aab2f145b62e121501658ea33cc"
+  },
+  "funding_BTCUSDT.json": {
+   "bytes": 215712,
+   "sha256": "7321ee6f3ed37138577bccfe15922227a1b03b200e0158269211378d7b3a467e"
+  },
+  "klines_1d_ETHUSDT.json": {
+   "bytes": 363993,
+   "sha256": "dfe3c6787e6472d08642ea2beea4390df7e2dbe27a0a863408fe94ba57e0b8ce"
+  },
+  "funding_ETHUSDT.json": {
+   "bytes": 209771,
+   "sha256": "8aebfc0630ca77a4f70ab2fc0ce6ec2df4cbff7890a9b03e488f26ffd8f34e81"
+  },
+  "fred_DGS10.csv": {
+   "bytes": 269707,
+   "sha256": "0df617f5e294491e0570275225e84ae67447dae5661ea7b314b04875ba85b2b7"
+  },
+  "onchain_n_transactions.json": {
+   "bytes": 191775,
+   "sha256": "4056462fcb017c8f8f822418318aca1f78eb63bb61dbc9e22105189484afcd94"
+  }
+ }
+}
