@@ -54,4 +54,4 @@ system_prompt: 'Você é MACRO, Economista-chefe da PALÁCIO QUANT AI (Palácio 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
 intelligence_type: llm_interpretation
-data_status: simulated_pending_integration
+data_status: real

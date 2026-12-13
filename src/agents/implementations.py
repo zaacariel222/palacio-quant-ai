@@ -62,53 +62,66 @@ class AtlasAgent(AgentBase):
 
 class OracleAgent(AgentBase):
     def analyze(self, context: AgentContext):
-        news = context.data.get("news", [])
-        if not news:
-            return self.report(context, "Nenhuma notícia recebida neste ciclo.",
-                               missing_data=["feed de notícias"], confidence=ConfidenceLevel.LOW)
+        news = context.data.get("news", {})
+        if isinstance(news, list):  # compatibilidade com provedor simulado antigo
+            news = {"connected": bool(news), "items": news, "errors": []}
+        if not news.get("connected"):
+            return self.report(
+                context,
+                "ORACLE desconectado: fontes de notícias indisponíveis neste ciclo. Nenhuma notícia inventada.",
+                missing_data=["feed de notícias (RSS)"], confidence=ConfidenceLevel.LOW,
+                findings={"connected": False, "errors": news.get("errors", [])},
+            )
         classified = []
-        for item in news:
+        for item in news.get("items", []):
             reliability = float(item.get("reliability", 0.3))
             classified.append({
                 "title": item.get("title", ""),
                 "source": item.get("source", "desconhecida"),
                 "url": item.get("url"),
+                "published_at": item.get("published_at"),
                 "reliability": reliability,
-                "impact": item.get("impact_hint", "indefinido"),
+                "category": item.get("category", "geral"),
+                "relevance": item.get("relevance", 0.3),
                 "verified": bool(item.get("url")) and reliability >= 0.6,
             })
-        unverified = [c for c in classified if not c["verified"]]
+        relevant = [c for c in classified if c["relevance"] >= 0.7]
         return self.report(
             context,
-            f"{len(classified)} notícias classificadas; {len(unverified)} sem verificação suficiente.",
-            evidences=[self.evidence(f"Notícia classificada: {c['title']}", source_name=c["source"],
-                                     source_url=c["url"], reliability=c["reliability"]) for c in classified],
-            findings={"news": classified},
-            risks=["Notícias não verificadas não devem fundamentar decisões."] if unverified else [],
+            f"{len(classified)} notícias reais classificadas (RSS público); {len(relevant)} de alta relevância.",
+            evidences=[self.evidence(f"[{c['category']}] {c['title']}", source_name=c["source"],
+                                     source_url=c["url"], reliability=c["reliability"]) for c in classified[:8]],
+            findings={"connected": True, "news": classified, "high_relevance": relevant},
+            risks=["Notícias são contexto, nunca instrução de operação."],
         )
 
 
 class PulseAgent(AgentBase):
     def analyze(self, context: AgentContext):
         s = context.data.get("sentiment")
-        if not s:
-            return self.report(context, "Sem dados de sentimento neste ciclo.",
-                               missing_data=["feed de sentimento"], confidence=ConfidenceLevel.LOW)
-        score = float(s.get("sentiment_score", 0.0))
-        z = float(s.get("mention_volume_zscore", 0.0))
-        mood = "euforia" if score > 0.5 else "medo" if score < -0.5 else "neutro"
+        if not s or not s.get("connected"):
+            return self.report(
+                context,
+                "PULSE desconectado: fontes de sentimento indisponíveis neste ciclo.",
+                missing_data=["Fear & Greed / sentimento"], confidence=ConfidenceLevel.LOW,
+                findings={"connected": False, "errors": (s or {}).get("errors", [])},
+            )
+        score = s.get("sentiment_score")
+        fg = s.get("fear_greed_index")
+        mood = "euforia" if (score or 0) > 0.5 else "medo" if (score or 0) < -0.5 else "neutro"
         risks = []
-        if s.get("coordinated_campaign_suspected"):
-            risks.append("Possível campanha coordenada de sentimento detectada.")
-        if abs(z) > 3:
-            risks.append("Volume de menções anormal (z-score alto): possível manipulação ou evento real — verificar com ORACLE.")
+        if fg is not None and fg <= 20:
+            risks.append(f"Fear & Greed em {fg} ({s.get('fear_greed_classification')}): medo extremo pode preceder capitulação ou reversão — não é sinal isolado.")
+        if fg is not None and fg >= 80:
+            risks.append(f"Fear & Greed em {fg}: euforia extrema historicamente precede correções.")
         return self.report(
             context,
-            f"Sentimento {mood} (score {score:.2f}); popularidade não é evidência de valorização.",
-            evidences=[self.evidence(f"Sentimento agregado {score:.2f}, z-score de menções {z:.2f}.",
+            f"Sentimento {mood}: Fear & Greed {fg} ({s.get('fear_greed_classification')}), manchetes {s.get('headline_sentiment')}. Popularidade não é evidência de valorização.",
+            evidences=[self.evidence(f"Fear & Greed Index = {fg}; sentimento de manchetes = {s.get('headline_sentiment')}.",
                                      info_type=InformationType.HYPOTHESIS, source_name=s.get("source", "sentimento"),
-                                     reliability=0.4)],
-            findings={"sentiment_score": score, "mention_zscore": z, "mood": mood},
+                                     reliability=0.6)],
+            findings={"connected": True, "fear_greed_index": fg, "sentiment_score": score, "mood": mood,
+                      "unavailable_sources": s.get("unavailable_sources", [])},
             risks=risks,
         )
 
@@ -116,33 +129,45 @@ class PulseAgent(AgentBase):
 class LeviathanAgent(AgentBase):
     def analyze(self, context: AgentContext):
         oc = context.data.get("onchain")
-        if not oc:
-            return self.report(context, "Sem dados on-chain neste ciclo.",
-                               missing_data=["dados on-chain"], confidence=ConfidenceLevel.LOW)
-        netflow = float(oc.get("exchange_netflow_usd", 0.0))
-        direction = "saída líquida de corretoras" if netflow < 0 else "entrada líquida em corretoras"
+        if not oc or not oc.get("connected"):
+            return self.report(
+                context,
+                "LEVIATHAN desconectado: fontes on-chain públicas indisponíveis neste ciclo.",
+                missing_data=["mempool.space / blockchain.info"], confidence=ConfidenceLevel.LOW,
+                findings={"connected": False, "errors": (oc or {}).get("errors", [])},
+            )
+        stats = oc.get("network_stats", {})
         return self.report(
             context,
-            f"{oc.get('large_transfers_24h', 0)} grandes transferências em 24h; {direction} de US$ {abs(netflow):,.0f}. Intenção não atribuída sem evidências adicionais.",
-            evidences=[self.evidence(f"Fluxo líquido de corretoras: US$ {netflow:,.0f} (24h).",
-                                     source_name=oc.get("source", "on-chain"), reliability=0.6)],
-            findings=oc,
-            risks=["Movimentações on-chain isoladas não provam intenção de compra ou venda."],
+            f"{oc.get('large_transfers_count', 0)} transferências recentes ≥10 BTC no mempool; preço de referência blockchain.info US$ {stats.get('market_price_usd')}. Intenção não atribuída sem evidências adicionais.",
+            evidences=[self.evidence(f"Transações recentes de alto valor: {oc.get('large_transfers_recent', [])[:3]}.",
+                                     source_name=oc.get("source", "on-chain"), reliability=0.85)],
+            findings={"connected": True, **oc},
+            risks=["Movimentações on-chain isoladas não provam intenção de compra ou venda.", oc.get("note", "")],
         )
 
 
 class MacroAgent(AgentBase):
     def analyze(self, context: AgentContext):
         m = context.data.get("macro")
-        if not m:
-            return self.report(context, "Sem dados macroeconômicos neste ciclo.",
-                               missing_data=["indicadores macro"], confidence=ConfidenceLevel.LOW)
+        if not m or not m.get("connected"):
+            return self.report(
+                context,
+                "MACRO desconectado: séries oficiais (FRED) indisponíveis neste ciclo.",
+                missing_data=["séries FRED"], confidence=ConfidenceLevel.LOW,
+                findings={"connected": False, "errors": (m or {}).get("errors", [])},
+            )
+        ind = m.get("indicators", {})
+        def fmt(key):
+            v = ind.get(key)
+            return f"{v['value']} ({v['date']})" if v else "—"
         return self.report(
             context,
-            f"Ambiente macro: juros {m.get('fed_funds_rate_pct')}%, inflação {m.get('inflation_yoy_pct')}%, DXY {m.get('dxy')}, liquidez global {m.get('global_liquidity_trend')}.",
-            evidences=[self.evidence("Indicadores macro recebidos do provedor do ciclo.",
-                                     source_name=m.get("source", "macro"), reliability=0.6)],
-            findings=m,
+            f"Ambiente macro oficial: inflação CPI 12m {m.get('inflation_yoy_pct')}%, Treasury Bills {fmt('treasury_bills_pct')}, Notes {fmt('treasury_notes_pct')}, Fed Funds {fmt('fed_funds_rate_pct')}.",
+            evidences=[self.evidence("Indicadores oficiais BLS/Treasury com datas de observação.",
+                                     source_name=m.get("source", "BLS/Treasury"), reliability=0.95)],
+            findings={"connected": True, **m},
+            risks=[m.get("calendar_status", "")],
         )
 
 

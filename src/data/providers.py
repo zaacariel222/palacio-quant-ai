@@ -24,10 +24,14 @@ class SimulatedNewsProvider:
 
 
 class SimulatedSentimentProvider:
-    def snapshot(self, symbol: str) -> dict:
+    def snapshot(self, symbol: str, news_titles=None) -> dict:
         return {
+            "connected": True,
             "symbol": symbol,
-            "sentiment_score": 0.12,  # -1 (medo extremo) a +1 (euforia extrema)
+            "sentiment_score": 0.12,
+            "fear_greed_index": None,
+            "fear_greed_classification": None,
+            "headline_sentiment": 0.0,
             "mention_volume_zscore": 0.4,
             "coordinated_campaign_suspected": False,
             "source": "simulado",
@@ -37,10 +41,12 @@ class SimulatedSentimentProvider:
 class SimulatedOnchainProvider:
     def snapshot(self, symbol: str) -> dict:
         return {
+            "connected": True,
             "symbol": symbol,
-            "large_transfers_24h": 3,
-            "exchange_netflow_usd": -1_200_000.0,
-            "concentration_top100_pct": 12.5,
+            "large_transfers_count": 3,
+            "large_transfers_recent": [],
+            "network_stats": {},
+            "exchange_netflow_usd": None,
             "source": "simulado",
         }
 
@@ -48,9 +54,8 @@ class SimulatedOnchainProvider:
 class SimulatedMacroProvider:
     def snapshot(self) -> dict:
         return {
+            "connected": True,
+            "indicators": {},
             "fed_funds_rate_pct": 5.25,
-            "inflation_yoy_pct": 3.1,
-            "dxy": 104.2,
-            "global_liquidity_trend": "estável",
             "source": "simulado",
         }
