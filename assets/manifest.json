@@ -19,10 +19,90 @@
    "bytes": 376728
   },
   {
+   "file": "assets/characters/body-female.gltf",
+   "category": "characters",
+   "pack": "Quaternius Universal Base Characters + UAL (manequim)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 493562
+  },
+  {
+   "file": "assets/characters/body-male.gltf",
+   "category": "characters",
+   "pack": "Quaternius Universal Base Characters + UAL (manequim)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 457024
+  },
+  {
+   "file": "assets/characters/hair/eyebrows_female.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 107922
+  },
+  {
+   "file": "assets/characters/hair/eyebrows_regular.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 88630
+  },
+  {
+   "file": "assets/characters/hair/hair_beard.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 89025
+  },
+  {
+   "file": "assets/characters/hair/hair_buns.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 133042
+  },
+  {
+   "file": "assets/characters/hair/hair_buzzed-female.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 87715
+  },
+  {
+   "file": "assets/characters/hair/hair_buzzed.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 87189
+  },
+  {
+   "file": "assets/characters/hair/hair_long.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 127998
+  },
+  {
+   "file": "assets/characters/hair/hair_simple-parted.gltf",
+   "category": "hair",
+   "pack": "Quaternius Universal Base Characters (cabelos)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 91704
+  },
+  {
    "file": "assets/characters/mannequin-universal.gltf",
    "category": "characters",
-   "pack": "Quaternius Universal Animation Library (manequim)",
-   "source": "https://quaternius.itch.io/universal-animation-library",
+   "pack": "Quaternius Universal Base Characters + UAL (manequim)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
    "license": "CC0 1.0",
    "bytes": 119641
   },
@@ -483,6 +563,6 @@
    "bytes": 118666
   }
  ],
- "total_assets": 60,
- "total_bytes": 3971084
+ "total_assets": 70,
+ "total_bytes": 5734895
 }
