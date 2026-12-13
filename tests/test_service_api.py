@@ -14,6 +14,8 @@ H = 3_600_000
 def fake(url, timeout):
     parsed = urlparse(url)
     q = {k: v[0] for k, v in parse_qs(parsed.query).items()}
+    if parsed.path.endswith("time"):
+        return 200, {}, json.dumps({"serverTime": int(time.time() * 1000)}).encode()
     if parsed.path.endswith("price"):
         return 200, {}, b'{"price": "100"}'
     first = (int(q["startTime"]) + H - 1) // H * H
@@ -22,10 +24,13 @@ def fake(url, timeout):
     return 200, {}, json.dumps(rows).encode()
 
 
-def make(tmp_path, transport=fake):
-    env = {"PALACIO_CONFIG": str(ROOT / "config"), "PALACIO_DATA": str(tmp_path),
-           "PALACIO_SYMBOLS": "BTCUSDT"}
-    return Service(env, BinanceClient(transport, sleep=lambda s: None))
+def env_for(tmp_path, url=None):
+    return {"PALACIO_CONFIG": str(ROOT / "config"), "PALACIO_DATA": str(tmp_path), "PALACIO_SYMBOLS": "BTCUSDT",
+            "DATABASE_URL": url if url and "://" in str(url) else ""}
+
+
+def make(tmp_path, transport=fake, url=None):
+    return Service(env_for(tmp_path, url), BinanceClient(transport, sleep=lambda s: None))
 
 
 def test_service_analyses_each_candle_once_even_after_restart(tmp_path):
@@ -76,7 +81,7 @@ def test_api(tmp_path):
     with client.websocket_connect("/ws") as ws:
         ws.send_text("segredo")
         assert ws.receive_json()["type"] == "meeting"
-    assert client.post("/api/risk/emergency-stop", headers=auth).json() == {"halted": True}
+    assert client.post("/api/risk/emergency-stop", headers=auth).json()["halted"] is True
     assert "/api/meetings" in client.get("/openapi.json").json()["paths"]
     # formatos herdados da API v0.1.0
     assert client.get("/agents", headers=auth).json()[0]["agent_id"] == "01_atlas"
@@ -88,7 +93,7 @@ def test_api(tmp_path):
     assert client.post("/cycles/run", json={}, headers=auth).json()["final_decision"]
     with client.websocket_connect("/ws/events") as ws:
         ws.send_text("segredo")
-        assert ws.receive_json()["type"] == "agent.report"
+        assert ws.receive_json()["type"] == "connected"
     open_client = TestClient(create_app(service, token="", start_worker=False))
     assert open_client.post("/api/risk/emergency-stop").status_code == 503
 

@@ -1,14 +1,12 @@
-"""Formatos da API v0.1.0 (implementação do Muse), mantidos para frontends já construídos sobre ela."""
-from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
+"""Rotas sem prefixo, nos formatos da API do Muse (v0.1 e Fase 02), usadas pelo frontend do Lovable."""
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
+from palacio.evaluation import WINDOWS, window_report
 from palacio.service import Service
 
-DEPARTMENTS = {
-    "mercado": "01_inteligencia_de_mercado", "tecnica": "02_analise_tecnica",
-    "quant": "03_inteligencia_quantitativa", "risco": "04_protecao_patrimonial",
-    "executivo": "05_conselho_executivo", "execucao": "06_execucao_e_auditoria",
-}
+# estado do contrato atual -> estado do enum original do Muse
+STATES = {"idle": "IDLE", "working": "ANALYZING", "error": "ERROR", "no_data": "WAITING", "disconnected": "OFFLINE"}
 
 
 class CycleRequest(BaseModel):
@@ -18,7 +16,7 @@ class CycleRequest(BaseModel):
 def meeting_view(m: dict) -> dict:
     reports = m["reports"]
     return {
-        "meeting_id": m["id"], "cycle_id": m["id"], "topic": f"Ciclo de análise de {m['symbol']}",
+        "meeting_id": m["id"], "cycle_id": m.get("cycle_id", m["id"]), "topic": f"Ciclo de análise de {m['symbol']}",
         "participants": [r["agent"] for r in reports], "started_at": m["at"],
         "data_reviewed": [f"candles {m['interval']} de {m['symbol']} ({m['source']})"],
         "conclusions": [r["summary"] for r in reports],
@@ -32,42 +30,51 @@ def meeting_view(m: dict) -> dict:
     }
 
 
-def add_compat_routes(app, svc: Service, reader, owner, valid, token: str) -> None:
-    router = APIRouter(dependencies=[Depends(reader)], tags=["compatibilidade v0.1"])
-
-    def find(meeting_id):
-        for m in svc.store.events("meeting"):
-            if m["id"] == meeting_id:
-                return meeting_view(m)
-        raise HTTPException(404, "Reunião não encontrada")
+def add_compat_routes(app, svc: Service, reader, operator) -> None:
+    router = APIRouter(dependencies=[Depends(reader)], tags=["compatibilidade Muse/Lovable"])
 
     @router.get("/agents")
     def agents():
-        return [{"agent_id": f"{a.number:02d}_{a.codename.lower()}", "name": a.codename,
-                 "role": a.role, "department": DEPARTMENTS[a.department], "state": "IDLE"}
-                for a in sorted(svc.agents.values(), key=lambda a: a.number)]
+        return [{"agent_id": s["agent_id"], "name": s["name"], "role": s["role"], "department": s["department"],
+                 "state": STATES[s["status"]], "intelligence_type": s["intelligence_type"],
+                 "data_status": "pending_integration" if s["status"] in ("no_data", "disconnected") else "real",
+                 "model": s["model"]} for s in svc.office.snapshot()]
 
     @router.get("/meetings")
     def meetings():
-        return [{"meeting_id": m["id"], "cycle_id": m["id"],
+        return [{"meeting_id": m["id"], "cycle_id": m.get("cycle_id", m["id"]),
                  "topic": f"Ciclo de análise de {m['symbol']}", "started_at": m["at"],
                  "decision": m["decision"]["action"]}
                 for m in reversed(svc.store.events("meeting", 200))]
 
     @router.get("/meetings/{meeting_id}")
     def meeting(meeting_id: str):
-        return find(meeting_id)
+        for m in svc.store.events("meeting"):
+            if meeting_id in (m["id"], m.get("cycle_id")):
+                return meeting_view(m)
+        raise HTTPException(404, "Reunião não encontrada")
 
     @router.get("/portfolio")
     def portfolio():
-        p, marks = svc.portfolio(), svc.store.get("marks", {})
-        positions = [{"symbol": s, "quantity": float(q), "entry_price": float(p["avg_cost"][s]),
-                      "current_price": float(marks.get(s, p["avg_cost"][s]))}
-                     for s, q in p["positions"].items()]
-        equity = float(p["cash"]) + sum(x["quantity"] * x["current_price"] for x in positions)
-        start = float(p["day_start_equity"])
-        return {"cash": float(p["cash"]), "positions": positions, "equity_peak": float(p["peak_equity"]),
-                "daily_pnl": equity - start if start else 0.0, "last_trade_at": p["last_buy_at"]}
+        w, p = svc.wallet(), svc.portfolio()
+        return {"cash": w["cash"], "equity_peak": float(p["peak_equity"]), "daily_pnl": w["daily_pnl"],
+                "last_trade_at": p["last_buy_at"],
+                "positions": [{k: x[k] for k in ("symbol", "quantity", "entry_price", "current_price")}
+                              for x in w["open_positions"]]}
+
+    @router.get("/wallet")
+    def wallet():
+        return svc.wallet()
+
+    @router.get("/evaluation/{window}")
+    def evaluation(window: str):
+        if window not in WINDOWS:
+            raise HTTPException(404, f"janela inválida; use {', '.join(WINDOWS)}")
+        return window_report(svc.store, svc.cache, window, svc.symbols, svc.interval)
+
+    @router.get("/events")
+    def events(limit: int = Query(100, ge=1, le=1000)):
+        return svc.store.recent_office_events(limit)
 
     @router.get("/audit/summary")
     def summary():
@@ -79,38 +86,15 @@ def add_compat_routes(app, svc: Service, reader, owner, valid, token: str) -> No
         return {"meetings": len(found), "decisions": decisions,
                 "agent_errors": len(svc.store.events("agent_error"))}
 
-    # Exige token: dispara análise (e, com IA conectada, gasto).
-    @router.post("/cycles/run", dependencies=[Depends(owner)])
+    # Dispara análise (e, com IA conectada e autorizada, gasto).
+    @router.post("/cycles/run", dependencies=[Depends(operator)])
     def run_cycle(request: CycleRequest):
         if request.symbol not in svc.symbols:
             raise HTTPException(404, "símbolo não configurado em PALACIO_SYMBOLS")
-        svc.run_once()
+        svc.request_cycle()
         for m in svc.store.events("meeting", 50):
             if m["symbol"] == request.symbol:
                 return meeting_view(m)
-        raise HTTPException(503, svc.errors.get(request.symbol, "nenhuma reunião disponível"))
+        raise HTTPException(503, svc.store.get("worker_errors", {}).get(request.symbol, "nenhuma reunião disponível"))
 
     app.include_router(router)
-
-    @app.websocket("/ws/events")
-    async def events(socket: WebSocket):
-        import asyncio
-        await socket.accept()
-        try:
-            if token and not valid(await asyncio.wait_for(socket.receive_text(), 10)):
-                await socket.close(code=1008)
-                return
-            sent = {m["id"] for m in svc.store.events("meeting", 20)[1:]}
-            while True:
-                for m in reversed(svc.store.events("meeting", 20)):
-                    if m["id"] in sent:
-                        continue
-                    sent.add(m["id"])
-                    for r in m["reports"]:
-                        await socket.send_json({"type": "agent.report", "at": m["at"], "payload": {
-                            "agent": r["agent"], "cycle": m["id"], "status": r["status"]}})
-                    await socket.send_json({"type": "cycle.finished", "at": m["at"], "payload": {
-                        "cycle": m["id"], "decision": m["decision"]["action"]}})
-                await asyncio.sleep(1)
-        except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError):
-            return

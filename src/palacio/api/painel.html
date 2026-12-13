@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuração de IA — Palácio Quant AI</title>
+<style>
+:root{color-scheme:light dark;--line:#8884;--ok:#15803d;--off:#b45309}
+body{font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:1080px;padding:24px 16px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:32px 0 8px}
+p{margin:4px 0 12px}table{border-collapse:collapse;width:100%}.wrap{overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+input,button{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+input[type=number]{width:7.5em}input.route{width:min(28em,100%)}
+button{cursor:pointer}label{display:inline-block;margin:0 16px 8px 0}
+.ok{color:var(--ok)}.off{color:var(--off)}#message{min-height:1.5em;font-weight:600}
+@media(prefers-color-scheme:dark){:root{--ok:#4ade80;--off:#fbbf24}}
+</style>
+</head>
+<body>
+<h1>Configuração de IA</h1>
+<p>Somente simulação. As chaves dos provedores ficam no servidor e nunca aparecem aqui.</p>
+<form id="login">
+  <label>Token de acesso <input id="token" type="password" autocomplete="off" required></label>
+  <button>Abrir</button>
+</form>
+<p id="message" role="status"></p>
+<main id="main" hidden>
+  <h2>Orçamento diário</h2>
+  <form id="budget">
+    <label><input type="checkbox" name="paid_calls_authorized"> Autorizo chamadas pagas</label>
+    <label>Limite (US$) <input type="number" name="daily_cost_usd" min="0" step="0.01" required></label>
+    <label>Limite de tokens <input type="number" name="daily_tokens" min="0" step="1000" required></label>
+    <button>Salvar orçamento</button>
+  </form>
+  <p id="spent"></p>
+  <h2>Provedores</h2>
+  <p id="providers"></p>
+  <h2>Agentes que podem usar IA</h2>
+  <p>Rota: <code>provedor:modelo</code>, separados por vírgula, em ordem de preferência.</p>
+  <div class="wrap"><table><thead><tr><th>Agente</th><th>Situação</th><th>Rota</th><th>Tokens/dia</th><th>US$/dia</th><th>Saída máx.</th><th>Memória</th><th></th></tr></thead><tbody id="agents"></tbody></table></div>
+  <h2>Agentes sem IA</h2>
+  <p id="others"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let token = "";  // só na memória desta página
+const say = (text, bad) => { $("message").textContent = text; $("message").className = bad ? "off" : "ok"; };
+async function call(path, method = "GET", body) {
+  const r = await fetch("/api" + path, {method, headers: {authorization: "Bearer " + token, "content-type": "application/json"},
+                                        body: body && JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Dados inválidos. Confira os campos.");
+  return data;
+}
+function cell(row, node) { const td = row.insertCell(); td.append(node); return td; }
+function field(type, value, label) {
+  const i = document.createElement("input"); i.type = type; i.value = value; i.ariaLabel = label;
+  if (type === "number") { i.min = 0; i.step = "any"; } return i;
+}
+async function load() {
+  const c = await call("/ai/config"), b = $("budget").elements;
+  b.paid_calls_authorized.checked = c.budget.paid_calls_authorized;
+  b.daily_cost_usd.value = c.budget.daily_cost_usd; b.daily_tokens.value = c.budget.daily_tokens;
+  $("spent").textContent = `Hoje: US$ ${c.usage.cost_usd.toFixed(4)} e ${c.usage.tokens} tokens em ${c.usage.calls} chamadas. ` +
+    `Teto do servidor: US$ ${c.server_ceiling_usd}. Limite em vigor: US$ ${c.effective_ceiling_usd}.`;
+  $("providers").textContent = c.providers.map(p => `${p.name}: ${p.key_present ? "chave presente" : "sem chave"}`).join(" · ");
+  $("others").textContent = c.agents.filter(a => !a.uses_ai).map(a => a.name).join(", ");
+  $("agents").replaceChildren();
+  for (const a of c.agents.filter(a => a.uses_ai)) {
+    const row = $("agents").insertRow(), s = document.createElement("span");
+    s.textContent = a.connected ? `Conectado: ${a.model}` : `Desconectado: ${a.reason}`; s.className = a.connected ? "ok" : "off";
+    const name = document.createElement("strong"); name.textContent = a.name;
+    cell(row, name); cell(row, s);
+    const route = field("text", a.config.route.join(", "), "Rota de " + a.name); route.className = "route"; cell(row, route);
+    const n = ["daily_tokens", "daily_cost_usd", "max_output_tokens", "memory_entries"].map(k => {
+      const i = field("number", a.config[k], k + " de " + a.name); cell(row, i); return [k, i]; });
+    const save = document.createElement("button"); save.textContent = "Salvar"; cell(row, save);
+    save.onclick = () => act(async () => {
+      await call("/ai/agents/" + a.agent_id, "PUT", {enabled: a.config.enabled,
+        route: route.value.split(",").map(x => x.trim()).filter(Boolean), ...Object.fromEntries(n.map(([k, i]) => [k, Number(i.value)]))});
+    }, a.name + " salvo.");
+  }
+  $("main").hidden = false;
+}
+async function act(work, done) {
+  try { await work(); await load(); say(done); } catch (e) { say(e.message, true); }
+}
+$("login").onsubmit = e => { e.preventDefault(); token = $("token").value.trim(); $("token").value = ""; act(async () => {}, "Configuração carregada."); };
+$("budget").onsubmit = e => { e.preventDefault(); const b = e.target.elements;
+  act(() => call("/ai/budget", "PUT", {paid_calls_authorized: b.paid_calls_authorized.checked,
+    daily_cost_usd: Number(b.daily_cost_usd.value), daily_tokens: Number(b.daily_tokens.value)}), "Orçamento salvo."); };
+</script>
+</body>
+</html>

@@ -1,15 +1,23 @@
 """API para o frontend (Lovable). OpenAPI em /docs. Nenhum endpoint opera dinheiro real."""
-import asyncio
-import hmac
 import os
 import threading
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from palacio import evaluation
+from palacio.agents.registry import AI_AGENTS, find_agent
+from palacio.ai.gateway import AgentAI, Budget
 from palacio.api.compat import add_compat_routes
+from palacio.api.live import add_live_routes
+from palacio.auth import Auth, AuthError, Principal
+from palacio.chat import QUESTIONS, answer
 from palacio.data.binance import INTERVAL_MS, SYMBOLS
 from palacio.quant.indicators import atr, ema, rsi, sma
 from palacio.research import GRIDS, evaluate
@@ -23,84 +31,287 @@ class BacktestRequest(BaseModel):
     strategy: str = "sma_cross"
 
 
-def create_app(service: Service | None = None, token: str | None = None,
-               start_worker: bool | None = None) -> FastAPI:
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+
+
+class StopRequest(BaseModel):
+    liquidate: bool = False
+
+
+class PriceRequest(BaseModel):
+    input_usd: float = Field(gt=0, le=1000)
+    output_usd: float = Field(gt=0, le=1000)
+
+
+class RateLimit:
+    def __init__(self, calls: int, seconds: float = 60):
+        self.calls, self.seconds = calls, seconds
+        self._seen: dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def check(self, key: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            seen = self._seen[key]
+            while seen and now - seen[0] > self.seconds:
+                seen.popleft()
+            if len(seen) >= self.calls:
+                raise HTTPException(429, "muitas solicitações; aguarde um minuto",
+                                    headers={"retry-after": str(int(self.seconds))})
+            seen.append(now)
+
+
+def create_app(service: Service | None = None, token: str | None = None, start_worker: bool | None = None,
+               auth: Auth | None = None) -> FastAPI:
     svc = service or Service()
     token = os.environ.get("PALACIO_API_TOKEN", "") if token is None else token
+    auth = auth or Auth(svc.store, os.environ, token)
     if start_worker is None:
         start_worker = os.environ.get("PALACIO_WORKER", "1") == "1"
 
     @asynccontextmanager
     async def lifespan(app):
+        svc.bus.start()
         if start_worker:
             threading.Thread(target=svc.run_forever, daemon=True).start()
+        alive = threading.Event()
+
+        def beat():
+            while not alive.is_set():
+                try:
+                    svc.store.beat("api")
+                except Exception:
+                    pass  # o /health já denuncia o banco fora do ar
+                alive.wait(20)
+        threading.Thread(target=beat, daemon=True).start()
         yield
+        alive.set()
         svc.stop()
 
-    app = FastAPI(title="PALÁCIO QUANT AI", version="0.3.0", lifespan=lifespan,
+    app = FastAPI(title="PALÁCIO QUANT AI", version="0.4.0", lifespan=lifespan,
                   description="Somente simulação. Nenhuma ordem real é enviada.")
-    origins = [o for o in os.environ.get("PALACIO_CORS_ORIGINS", "").split(",") if o]
-    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
-                       allow_headers=["authorization", "content-type"])
+    origins = [o.strip().rstrip("/") for o in os.environ.get("PALACIO_CORS_ORIGINS", "").split(",") if o.strip()]
+    if "*" in origins:
+        raise ValueError("PALACIO_CORS_ORIGINS não aceita *: liste os domínios autorizados")
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST", "PUT", "DELETE"],
+                       allow_headers=["authorization", "content-type"], max_age=600)
 
-    def valid(value: str) -> bool:
-        return hmac.compare_digest(value.encode(), token.encode())
+    @app.exception_handler(AuthError)
+    async def auth_failed(request: Request, exc: AuthError):
+        return JSONResponse({"detail": exc.message, "code": exc.code}, exc.status)
 
-    def reader(authorization: str = Header("")):
-        if token and not valid(authorization.removeprefix("Bearer ")):
-            raise HTTPException(401, "token inválido")
+    def user(authorization: str = Header("")) -> Principal:
+        return auth.authenticate(authorization.removeprefix("Bearer ").strip())
 
-    def owner(authorization: str = Header("")):
-        if not token:
-            raise HTTPException(503, "defina PALACIO_API_TOKEN para habilitar comandos")
-        reader(authorization)
+    def need(role: str, mfa: bool = False):
+        def check(principal: Principal = Depends(user)) -> Principal:
+            auth.require(principal, role, mfa)
+            return principal
+        return check
 
+    reader, operator = need("visualizador"), need("operador", mfa=True)
+    admin, owner = need("administrador", mfa=True), need("proprietario", mfa=True)
+    chat_limit, heavy_limit = RateLimit(20), RateLimit(10)
     api = APIRouter(prefix="/api", dependencies=[Depends(reader)])
-
-    def meetings_list(limit):
-        return svc.store.events("meeting", limit)
-
-    def agent_view(a, last):
-        report = last.get(a.codename, {})
-        uses_ai = a.codename in ("ORACLE", "PULSE", "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS")
-        return {"number": a.number, "codename": a.codename, "department": a.department,
-                "role": a.role, "tools": sorted(a.tools), "uses_ai": uses_ai,
-                "ai_connected": uses_ai and svc.gateway.connected(a.codename),
-                "last_status": report.get("status"), "last_mode": report.get("mode"),
-                "last_summary": report.get("summary")}
-
-    def last_reports():
-        found = meetings_list(1)
-        return {r["agent"]: r for r in found[0]["reports"]} if found else {}
 
     def known(symbol, interval):
         if symbol not in SYMBOLS or interval not in INTERVAL_MS:
             raise HTTPException(404, "símbolo ou intervalo não suportado")
 
+    def agent_or_404(key: str):
+        found = find_agent(svc.agents, key)
+        if not found:
+            raise HTTPException(404, "agente não encontrado")
+        return found
+
+    def agent_view(a, state):
+        report = state["report"] or {}
+        return {**state, "codename": a.codename, "tools": sorted(a.tools), "last_status": report.get("status"),
+                "last_summary": report.get("summary"), "ai_status": None if state["ai_connected"]
+                else svc.gateway.why_disconnected(a.codename)}
+
+    # ---- sistema ----
     @app.get("/health")
     def health():
         state = svc.health(verify=False)
         return {k: state[k] for k in ("status", "mode", "real_money")}
 
+    @app.get("/metrics", include_in_schema=False)
+    def metrics():
+        """Formato Prometheus. Só números agregados; o proxy público bloqueia esta rota."""
+        if os.environ.get("PALACIO_METRICS") != "1":
+            raise HTTPException(404)
+        wallet, usage = svc.wallet(), svc.gateway.usage()
+        lines = [f'palacio_service_up{{service="{n}"}} {int(s["status"] == "ok")}' for n, s in svc.services().items()]
+        lines += [f"palacio_equity_usdt {wallet['equity']}", f"palacio_drawdown_pct {wallet['drawdown_pct']}",
+                  f"palacio_open_positions {len(wallet['open_positions'])}", f"palacio_fills_total {wallet['trades']}",
+                  f"palacio_halted {int(wallet['halted'])}", f"palacio_ai_tokens_today {usage['tokens']}",
+                  f"palacio_ai_cost_today_usd {usage['cost_usd']}", f"palacio_last_event_seq {svc.store.last_seq()}"]
+        return PlainTextResponse("\n".join(lines) + "\n")
+
+    @app.get("/painel", include_in_schema=False)
+    def panel():
+        return FileResponse(Path(__file__).with_name("painel.html"), headers={
+            "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+                                       "connect-src 'self'; frame-ancestors 'none'", "cache-control": "no-store"})
+
     @api.get("/system/health")
     def system_health():
         return svc.health()
 
+    @api.get("/system/services")
+    def system_services():
+        return svc.services()
+
+    # ---- identidade e sessões ----
+    @api.get("/auth/me")
+    def me(principal: Principal = Depends(user)):
+        return {"user_id": principal.user_id, "role": principal.role, "mfa": principal.mfa,
+                "session_id": principal.session_id,
+                "permissions": {"chat": True, "ai_chat": principal.can("operador"), "simulated_commands": principal.can("operador"),
+                                "manage_ai": principal.can("administrador"), "manage_sessions": principal.can("administrador"),
+                                "authorize_paid_ai": principal.can("proprietario")},
+                "mfa_needed_for_commands": auth.require_mfa and not principal.mfa and principal.can("operador")}
+
+    @api.get("/auth/sessions")
+    def sessions(principal: Principal = Depends(user)):
+        return auth.sessions(None if principal.can("administrador") else principal.user_id)
+
+    @api.delete("/auth/sessions/{session_id}")
+    def revoke(session_id: str, principal: Principal = Depends(user)):
+        target = next((s for s in auth.sessions() if s["session_id"] == session_id), None)
+        if not target or (target["user_id"] != principal.user_id and not principal.can("administrador")):
+            raise HTTPException(404, "sessão não encontrada")
+        if target["user_id"] != principal.user_id:
+            auth.require(principal, "administrador", mfa=True)
+            if target["role"] == "proprietario" and not principal.can("proprietario"):
+                raise HTTPException(403, "só o proprietário encerra sessões do proprietário")
+        auth.revoke(session_id, principal.user_id)
+        return {"revoked": session_id}
+
+    @api.post("/auth/logout")
+    def logout(principal: Principal = Depends(user)):
+        if principal.session_id:
+            auth.revoke(principal.session_id, principal.user_id)
+        return {"revoked": principal.session_id}
+
+    # ---- escritório 3D e agentes ----
+    @api.get("/office")
+    def office():
+        """Estado completo dos 24 funcionários + cursor para continuar pelo WebSocket sem perder eventos."""
+        seq = svc.store.last_seq()  # lido antes: repetir um evento é inofensivo, perder não
+        return {"seq": seq, "environment": "simulation", "agents": svc.office.snapshot()}
+
+    @api.get("/office/events")
+    def office_events(after: int = Query(0, ge=0), limit: int = Query(200, ge=1, le=1000)):
+        return svc.store.office_events(after, limit)
+
     @api.get("/agents")
     def agents():
-        last = last_reports()
-        return [agent_view(a, last) for a in sorted(svc.agents.values(), key=lambda a: a.number)]
+        return [agent_view(svc.agents[s["name"]], s) for s in svc.office.snapshot()]
 
-    @api.get("/agents/{codename}")
-    def agent(codename: str):
-        found = svc.agents.get(codename.upper())
-        if not found:
-            raise HTTPException(404, "agente não encontrado")
-        return agent_view(found, last_reports())
+    @api.get("/agents/{agent_id}")
+    def agent(agent_id: str):
+        found = agent_or_404(agent_id)
+        return next(agent_view(found, s) for s in svc.office.snapshot() if s["name"] == found.codename)
 
+    @api.get("/agents/{agent_id}/status")
+    def agent_status(agent_id: str):
+        return agent(agent_id)
+
+    @api.get("/agents/{agent_id}/reports")
+    def agent_reports(agent_id: str, limit: int = Query(20, ge=1, le=200)):
+        name = agent_or_404(agent_id).codename
+        return [{"meeting_id": m["id"], "symbol": m["symbol"], "at": m["at"], "decision": m["decision"]["action"], **r}
+                for m in svc.store.events("meeting", limit) for r in m["reports"] if r["agent"] == name]
+
+    @api.get("/agents/{agent_id}/history")
+    def agent_history(agent_id: str, limit: int = Query(50, ge=1, le=200), principal: Principal = Depends(user)):
+        """Conversa do próprio usuário com este agente."""
+        found = agent_or_404(agent_id)
+        return {"agent_id": found.agent_id, "messages": svc.store.conversation(principal.user_id, found.codename, limit),
+                "suggested_questions": list(QUESTIONS)}
+
+    @api.post("/agents/{agent_id}/chat")
+    def chat(agent_id: str, request: ChatRequest, principal: Principal = Depends(user)):
+        """Responde com dados do sistema. Não executa nem autoriza operações."""
+        found = agent_or_404(agent_id)
+        question = request.message.strip()
+        if not question:
+            raise HTTPException(422, "mensagem vazia")
+        chat_limit.check(principal.user_id)
+        return answer(svc, found, principal.user_id, question, allow_ai=principal.can("operador"))
+
+    # ---- IA ----
+    @api.get("/ai/config")
+    def ai_config(principal: Principal = Depends(admin)):
+        gateway = svc.gateway
+        usage = gateway.usage()
+        return {
+            "budget": gateway.budget().model_dump(), "server_ceiling_usd": gateway.max_daily_usd,
+            "effective_ceiling_usd": gateway.cost_ceiling, "usage": usage, "prices": gateway.prices,
+            "providers": [{"name": p.name, "key_present": p.configured, "default_model": p.model or None}
+                          for p in gateway.providers.values()],
+            "agents": [{"agent_id": a.agent_id, "name": a.codename, "role": a.role, "uses_ai": a.codename in AI_AGENTS,
+                        "connected": gateway.connected(a.codename), "model": gateway.model_for(a.codename),
+                        "reason": None if gateway.connected(a.codename) else gateway.why_disconnected(a.codename),
+                        "config": gateway.agent_config(a.codename).model_dump() if a.codename in AI_AGENTS else None,
+                        "usage": usage["by_agent"].get(a.codename)}
+                       for a in sorted(svc.agents.values(), key=lambda a: a.number)]}
+
+    @api.put("/ai/agents/{agent_id}")
+    def set_agent_ai(agent_id: str, config: AgentAI, principal: Principal = Depends(admin)):
+        found = agent_or_404(agent_id)
+        try:
+            svc.gateway.configure(found.codename, config.model_dump(), principal.user_id)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return {"agent_id": found.agent_id, "connected": svc.gateway.connected(found.codename),
+                "reason": None if svc.gateway.connected(found.codename) else svc.gateway.why_disconnected(found.codename)}
+
+    @api.put("/ai/budget")
+    def set_budget(budget: Budget, principal: Principal = Depends(owner)):
+        """Autoriza (ou revoga) chamadas pagas. O teto do servidor continua valendo."""
+        svc.gateway.configure("budget", budget.model_dump(), principal.user_id)
+        return {"budget": budget.model_dump(), "effective_ceiling_usd": svc.gateway.cost_ceiling}
+
+    @api.put("/ai/prices/{model:path}")
+    def set_price(model: str, price: PriceRequest, principal: Principal = Depends(owner)):
+        prices = {**svc.store.get("ai_config", {}).get("prices", {}), model: [price.input_usd, price.output_usd]}
+        svc.gateway.configure("prices", prices, principal.user_id)
+        return {"model": model, "price": prices[model]}
+
+    @api.get("/ai/performance")
+    def ai_performance():
+        return evaluation.scorecard(svc.store)
+
+    @api.get("/costs")
+    def costs():
+        return {**svc.gateway.usage(), "limits": svc.gateway.limits, "effective_ceiling_usd": svc.gateway.cost_ceiling}
+
+    # ---- carteira e mercado ----
     @api.get("/portfolio")
     def portfolio():
         return svc.portfolio()
+
+    @api.get("/wallet")
+    def wallet():
+        return svc.wallet()
+
+    @api.get("/orders")
+    def orders(limit: int = Query(100, ge=1, le=1000)):
+        return svc.store.orders(limit)
+
+    @api.get("/history")
+    def history():
+        return svc.store.fills()
+
+    @api.get("/evaluation/{window}")
+    def evaluate_window(window: str):
+        if window not in evaluation.WINDOWS:
+            raise HTTPException(404, f"janela inválida; use {', '.join(evaluation.WINDOWS)}")
+        return evaluation.window_report(svc.store, svc.cache, window, svc.symbols, svc.interval)
 
     @api.get("/market/{symbol}")
     def market(symbol: str, interval: str = "1h", limit: int = Query(200, ge=1, le=1000)):
@@ -119,26 +330,23 @@ def create_app(service: Service | None = None, token: str | None = None,
                 "rsi14": rsi(closes), "atr14": atr([c.high for c in candles],
                                                    [c.low for c in candles], closes)}
 
-    @api.get("/history")
-    def history():
-        return [f.model_dump(mode="json") for f in svc.broker.fills]
-
     @api.get("/decisions")
     def decisions(limit: int = Query(50, ge=1, le=500)):
         return [{**m["decision"], "risk_approved": m["risk_approved"],
-                 "risk_reasons": m["risk_reasons"]} for m in meetings_list(limit)]
+                 "risk_reasons": m["risk_reasons"]} for m in svc.store.events("meeting", limit)]
 
     @api.get("/meetings")
     def meetings(limit: int = Query(20, ge=1, le=200)):
-        return meetings_list(limit)
+        return svc.store.events("meeting", limit)
 
     @api.get("/strategies")
     def strategies():
         return [{"name": name, "parameter_grid": grid} for name, grid in GRIDS.items()]
 
     @api.post("/simulations/backtest")
-    def backtest(request: BacktestRequest):
+    def backtest(request: BacktestRequest, principal: Principal = Depends(operator)):
         known(request.symbol, request.interval)
+        heavy_limit.check(principal.user_id)
         candles = svc.cache.load(request.symbol, request.interval, 10_000)
         try:
             result = evaluate(candles, request.interval, request.strategy)
@@ -155,55 +363,32 @@ def create_app(service: Service | None = None, token: str | None = None,
     def performance(limit: int = Query(500, ge=1, le=5000)):
         return list(reversed(svc.store.events("equity", limit)))
 
+    # ---- risco e auditoria ----
     @api.get("/risk")
     def risk():
-        return {"limits": svc.limits.model_dump(mode="json"),
-                "halted": svc.store.get("halt", False)}
+        return {"limits": svc.limits.model_dump(mode="json"), "halted": svc.store.get("halt", False),
+                "liquidating": svc.store.get("liquidate", False)}
 
-    @api.post("/risk/emergency-stop", dependencies=[Depends(owner)])
-    def emergency_stop():
-        """Bloqueia novas compras. A retomada só é possível pela CLI no servidor."""
-        svc.emergency_stop()
-        return {"halted": True}
+    @api.post("/risk/emergency-stop")
+    def emergency_stop(request: StopRequest | None = None, principal: Principal = Depends(need("operador"))):
+        """Bloqueia compras. Não exige 2FA de propósito: parar é sempre seguro. Retomar, só no servidor."""
+        liquidate = bool(request and request.liquidate)
+        if liquidate:
+            auth.require(principal, "operador", mfa=True)
+        svc.emergency_stop(principal.user_id, liquidate)
+        return {"halted": True, "liquidating": liquidate}
 
     @api.get("/audit")
-    def audit(event: str = "meeting", limit: int = Query(50, ge=1, le=500)):
+    def audit(event: str = "meeting", limit: int = Query(50, ge=1, le=500), principal: Principal = Depends(admin)):
         return {"chain_ok": svc.store.verify_audit(), "events": svc.store.events(event, limit)}
 
-    @api.get("/memory/{agent}")
-    def memory(agent: str, limit: int = Query(20, ge=1, le=200)):
-        name = SHARED_MEMORY if agent.lower() == "coletiva" else agent.upper()
-        if name != SHARED_MEMORY and name not in svc.agents:
-            raise HTTPException(404, "agente não encontrado")
-        return {"agent": agent, "entries": svc.store.recall(name, limit)}
-
-    @api.get("/costs")
-    def costs():
-        return {**svc.gateway.usage(), "limits": svc.gateway.limits}
+    @api.get("/memory/{agent_id}")
+    def memory(agent_id: str, limit: int = Query(20, ge=1, le=200)):
+        name = SHARED_MEMORY if agent_id.lower() == "coletiva" else agent_or_404(agent_id).codename
+        return {"agent": agent_id, "entries": svc.store.recall(name, limit)}
 
     app.include_router(api)
-    add_compat_routes(app, svc, reader, owner, valid, token)
-
-    @app.websocket("/ws")
-    async def live(socket: WebSocket):
-        await socket.accept()
-        try:
-            if token:  # token vai na primeira mensagem, nunca na URL
-                first = await asyncio.wait_for(socket.receive_text(), 10)
-                if not valid(first):
-                    await socket.close(code=1008)
-                    return
-            sent = {m["id"] for m in meetings_list(20)[1:]}  # ao conectar, envia só a última
-            while True:
-                new = [m for m in reversed(meetings_list(20)) if m["id"] not in sent]
-                if new:
-                    for m in new:
-                        sent.add(m["id"])
-                        await socket.send_json({"type": "meeting", "data": m})
-                else:
-                    await socket.send_json({"type": "heartbeat", "data": svc.health(verify=False)["status"]})
-                await asyncio.sleep(5)
-        except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError):
-            return
-
+    add_compat_routes(app, svc, reader, operator)
+    add_live_routes(app, svc, auth, origins)
     return app
+
