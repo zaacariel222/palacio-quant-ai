@@ -89,18 +89,23 @@ for (const e of data.employees) {
   const base = e.body_file.includes('female') ? female : male
   const model = SkeletonUtils.clone(base.scene)
   // visual holográfico corporativo (azul neon) sobre o corpo-base
-  model.traverse((o) => {
+  const holo = (rootObj, color, emissive, intensity) => rootObj.traverse((o) => {
     if (o.isMesh && o.material) {
       o.material = o.material.clone()
-      o.material.color = new THREE.Color(0x2b4a73)
+      o.material.map = null
+      o.material.normalMap = null
+      o.material.roughnessMap = null
+      o.material.color = new THREE.Color(color)
       if ('emissive' in o.material) {
-        o.material.emissive = new THREE.Color(0x1d4ed8)
-        o.material.emissiveIntensity = 0.38
+        o.material.emissive = new THREE.Color(emissive)
+        o.material.emissiveIntensity = intensity
       }
       o.material.transparent = true
-      o.material.opacity = 0.96
+      o.material.opacity = 0.95
+      o.material.needsUpdate = true
     }
   })
+  holo(model, 0x3b82f6, 0x2563eb, 0.55)
   // cabelo: remonta o esqueleto do cabelo sobre os ossos do corpo (mesmos nomes)
   const hair = await hairFor(e.hair_file)
   const hairClone = SkeletonUtils.clone(hair.scene)
@@ -112,6 +117,7 @@ for (const e of data.employees) {
       o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
     }
   })
+  holo(hairClone, 0x1e40af, 0x1d4ed8, 0.45)
   model.add(hairClone)
   // mesa na grade do departamento
   const row = deptRows[e.department]
@@ -121,7 +127,7 @@ for (const e of data.employees) {
   model.rotation.y = 0
   scene.add(model)
   const d = desk.scene.clone(); d.position.set(home.x, 0, home.z - 0.7); scene.add(d)
-  const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.1); scene.add(c)
+  const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.32); scene.add(c)
   const mixer = new THREE.AnimationMixer(model)
   const actions = {}
   for (const clip of base.animations) actions[clip.name] = mixer.clipAction(clip)
