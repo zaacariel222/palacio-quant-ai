@@ -52,6 +52,8 @@ class AgentReport(Frozen):
     uncertainties: tuple[str, ...] = ()
     objections: tuple[str, ...] = ()
     signal: Action = Action.WAIT
+    status: str = "ok"  # ok | sem_dados | desconectado | nao_implementado | erro
+    mode: str = "calculo"  # calculo | ia | regras
     created_at: AwareDatetime = Field(default_factory=utcnow)
 
 

@@ -1,0 +1,18 @@
+# Provedores por agente, em ordem de preferência (fallback).
+# O modelo de cada provedor vem de PALACIO_MODEL_<PROVEDOR> no ambiente.
+default: [claude, openai, grok, gemini, local]
+agents:
+  ORACLE: [grok, claude]
+  PULSE: [grok, claude]
+limits:
+  max_output_tokens: 700
+  max_input_chars: 24000
+  timeout_seconds: 30
+  daily_token_budget: 200000
+  daily_cost_budget_usd: 2.00
+# USD por milhão de tokens (entrada, saída). Sem preço aqui, o custo aparece como desconhecido
+# e só o orçamento de tokens protege. Confira os valores antes de usar.
+prices:
+  claude-sonnet-5-5: [2.0, 10.0]
+  claude-haiku-5-5: [0.1, 0.5]   # até 100 mil tokens de entrada
+  claude-opus-5-5: [4.0, 20.0]

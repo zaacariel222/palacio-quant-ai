@@ -43,6 +43,10 @@ class RiskEngine:
         """Trava novas compras. Só o proprietário destrava (reiniciando o processo)."""
         self._halted = True
 
+    def resume(self) -> None:
+        """Somente para o proprietário (CLI); nenhum agente tem essa ferramenta."""
+        self._halted = False
+
     def check(
         self,
         decision: Decision,

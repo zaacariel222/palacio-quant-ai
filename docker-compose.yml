@@ -1,0 +1,13 @@
+services:
+  palacio:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes: [palacio-data:/app/data]
+    logging:
+      options: {max-size: "10m", max-file: "5"}
+volumes:
+  palacio-data:
