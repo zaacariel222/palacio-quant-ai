@@ -1,0 +1,32 @@
+# Qual modelo cada agente usa. "simulated" = cliente determinístico local (sem custo, sem rede).
+# Agentes quantitativos e de risco NÃO dependem de LLM para calcular: usam código determinístico.
+default: simulated
+
+agents:
+  atlas: simulated
+  oracle: simulated
+  pulse: simulated
+  leviathan: simulated
+  macro: simulated
+  vision: simulated
+  trend: simulated
+  volume: simulated
+  flow: simulated
+  levels: simulated
+  einstein: simulated
+  chronos: simulated
+  multiverse: simulated
+  neural: simulated
+  guardian: simulated
+  capital: simulated
+  shield: simulated
+  sentinel: simulated
+  supervisor: simulated
+  challenger: simulated
+  strategist: simulated
+  magnus: simulated
+  executor: simulated
+  auditor: simulated
+
+# Para usar Grok/xAI em agentes de interpretação, troque o valor por "grok" e defina XAI_API_KEY.
+# Cálculos matemáticos continuam determinísticos em qualquer configuração.

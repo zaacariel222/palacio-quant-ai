@@ -1,0 +1,49 @@
+"""Registro e fábrica dos 24 agentes a partir das configurações YAML."""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
+import yaml
+
+from core.agent_base import AgentBase, AgentConfig
+from core.events import EventBus
+from core.llm import build_llm_client
+from core.memory import MemoryStore
+from core.schemas import Department
+
+from .implementations import AGENT_CLASSES
+
+
+def load_agent_configs(config_dir: str | Path = "config/agents") -> list[AgentConfig]:
+    configs = []
+    for path in sorted(Path(config_dir).glob("*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        configs.append(
+            AgentConfig(
+                agent_id=data["agent_id"],
+                name=data["name"],
+                role=data["role"],
+                department=Department(data["department"]),
+                system_prompt=data["system_prompt"],
+                tools=tuple(data.get("tools", [])),
+                permissions=tuple(data.get("permissions", [])),
+                model=data.get("model", "simulated"),
+                max_evidence_age_minutes=int(data.get("max_evidence_age_minutes", 120)),
+            )
+        )
+    return configs
+
+
+def build_agents(
+    config_dir: str | Path = "config/agents",
+    memory: Optional[MemoryStore] = None,
+    events: Optional[EventBus] = None,
+) -> dict[str, AgentBase]:
+    agents: dict[str, AgentBase] = {}
+    for cfg in load_agent_configs(config_dir):
+        cls = AGENT_CLASSES.get(cfg.agent_id)
+        if cls is None:
+            raise KeyError(f"Sem implementação para o agente {cfg.agent_id}")
+        agents[cfg.agent_id] = cls(cfg, memory=memory, events=events, llm=build_llm_client(cfg.model))
+    return agents

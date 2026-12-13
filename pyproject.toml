@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "palacio-quant-ai"
+version = "0.1.0"
+description = "PALÁCIO QUANT AI — sistema multiagente de inteligência financeira quantitativa (Palácio Digital). Simulação primeiro; motor de risco independente."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary — Palácio Digital" }
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "httpx>=0.27",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+langgraph = ["langgraph>=0.2"]
+postgres = ["psycopg[binary]>=3.1"]
+redis = ["redis>=5.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
