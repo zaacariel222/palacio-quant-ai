@@ -16,6 +16,14 @@ from palacio.backtest.purged_kfold import (
     purged_kfold_backtest,
     summary_purged_kfold,
 )
+from palacio.backtest.cpcv import (
+    CPCVConfig,
+    cpcv_backtest,
+    generate_cpcv_splits,
+    n_paths,
+    n_splits,
+    summary_cpcv,
+)
 
 __all__ = [
     "Costs",
@@ -32,4 +40,10 @@ __all__ = [
     "get_purged_kfold_indices",
     "purged_kfold_backtest",
     "summary_purged_kfold",
+    "CPCVConfig",
+    "cpcv_backtest",
+    "generate_cpcv_splits",
+    "n_paths",
+    "n_splits",
+    "summary_cpcv",
 ]
