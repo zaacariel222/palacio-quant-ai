@@ -93,6 +93,26 @@ def create_app(orchestrator: Orchestrator | None = None) -> FastAPI:
     def events(limit: int = 100) -> list[dict]:
         return [e.model_dump(mode="json") for e in orch.office.history[-limit:]]
 
+    @app.get("/agents/scorecard")
+    def scorecard() -> dict:
+        return {
+            "agents": orch.history.scorecard(),
+            "correlations": orch.history.signal_correlations(),
+            "ablation": orch.history.ablation_replay(),
+            "suggestions": orch.history.suggestions(),
+        }
+
+    @app.get("/system/status")
+    def system_status() -> dict:
+        import json
+        from pathlib import Path
+
+        path = Path("data/service_status.json")
+        status = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"running": False}
+        status["wallet_reconciliation"] = orch.wallet.reconcile()
+        status["emergency_stop"] = orch.emergency_stopped()
+        return status
+
     @app.get("/audit/summary")
     def audit_summary() -> dict:
         return orch.audit.daily_summary()

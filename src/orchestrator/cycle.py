@@ -14,6 +14,9 @@ from datetime import timedelta
 from typing import Optional
 from uuid import uuid4
 
+import time
+
+from agents.history import AgentHistoryStore
 from agents.registry import build_agents
 from audit.logger import AuditLogger
 from core.agent_base import AgentContext
@@ -23,6 +26,12 @@ from core.schemas import DecisionType, FinalDecision, MeetingRecord, utcnow
 from data.binance_rest import SYMBOLS, TIMEFRAMES, BinanceRestClient
 from data.market_data import SyntheticMarketData, candles_to_frame
 from data.market_store import MarketStore
+from data.intelligence import (
+    RealMacroProvider,
+    RealNewsProvider,
+    RealOnchainProvider,
+    RealSentimentProvider,
+)
 from data.providers import (
     SimulatedMacroProvider,
     SimulatedNewsProvider,
@@ -71,10 +80,18 @@ class Orchestrator:
         self.rest = rest_client or (BinanceRestClient() if data_source == "binance" else None)
         self.ws = ws_client
         self.synthetic = SyntheticMarketData()
-        self.news = SimulatedNewsProvider()
-        self.sentiment = SimulatedSentimentProvider()
-        self.onchain = SimulatedOnchainProvider()
-        self.macro = SimulatedMacroProvider()
+        self.history = AgentHistoryStore()
+        self._last_regime: Optional[str] = None
+        if data_source == "binance":
+            self.news = RealNewsProvider()
+            self.sentiment = RealSentimentProvider()
+            self.onchain = RealOnchainProvider()
+            self.macro = RealMacroProvider()
+        else:
+            self.news = SimulatedNewsProvider()
+            self.sentiment = SimulatedSentimentProvider()
+            self.onchain = SimulatedOnchainProvider()
+            self.macro = SimulatedMacroProvider()
         self.last_integrity: dict = {"ok": True, "problems": []}
 
     # -- coleta de dados ---------------------------------------------------------
@@ -111,6 +128,7 @@ class Orchestrator:
 
     def _integrity_check(self, symbol: str, fetched: dict) -> dict:
         problems = []
+        verification = None
         if self.data_source == "binance":
             if fetched.get("data_origin") != "binance_rest":
                 problems.append("fonte real indisponível")
@@ -118,7 +136,18 @@ class Orchestrator:
                 problems.append("candles de 15m desatualizados")
             if self.ws is not None and not self.ws.healthy:
                 problems.append("WebSocket desconectado ou sem mensagens recentes")
-        result = {"ok": not problems, "problems": problems}
+            if self.rest is not None and fetched.get("market") is not None:
+                try:
+                    from data.verification import verify_market_data
+
+                    tick = self.store.latest_tick.get(symbol) or {}
+                    ws_mid = (tick["bid"] + tick["ask"]) / 2 if tick.get("bid") and tick.get("ask") else None
+                    ticker_price = fetched.get("tickers", {}).get(symbol, {}).get("last_price")
+                    verification = verify_market_data(self.rest, fetched["market"], "1h", ticker_price, ws_mid)
+                    problems += verification["problems"]
+                except Exception as exc:
+                    problems.append(f"verificação de autenticidade falhou: {exc}")
+        result = {"ok": not problems, "problems": problems, "verification": verification}
         self.last_integrity = result
         return result
 
@@ -144,6 +173,14 @@ class Orchestrator:
         prices = {symbol: snapshot.last_price or 0.0}
         for s, t in fetched.get("tickers", {}).items():
             prices[s] = t["last_price"]
+        news = self.news.latest(symbol)
+        if isinstance(news, list):
+            news = {"connected": bool(news), "items": news, "errors": []}
+        headlines = [i.get("title", "") for i in news.get("items", [])]
+        try:
+            sentiment = self.sentiment.snapshot(symbol, headlines)
+        except TypeError:
+            sentiment = self.sentiment.snapshot(symbol)
         context = AgentContext(
             cycle_id=cycle_id,
             symbol=symbol,
@@ -155,8 +192,8 @@ class Orchestrator:
                 "watchlist": fetched.get("watchlist", {}),
                 "tickers": fetched.get("tickers", {}),
                 "orderbook": fetched.get("orderbook"),
-                "news": self.news.latest(symbol),
-                "sentiment": self.sentiment.snapshot(symbol),
+                "news": news,
+                "sentiment": sentiment,
                 "onchain": self.onchain.snapshot(symbol),
                 "macro": self.macro.snapshot(),
                 "portfolio": self.wallet.snapshot(prices),
@@ -188,16 +225,22 @@ class Orchestrator:
                          cycle_id=cycle_id, data_origin="internal", payload={"trigger": trigger})
         context, integrity = self._build_context(cycle_id, symbol)
         origin = context.data["data_origin"]
+        if self.emergency_stopped():
+            integrity = {"ok": False, "problems": ["parada de emergência ativa"]}
+            self.last_integrity = integrity
         self.office.emit(EventType.MARKET_UPDATED, activity=f"Dados de {symbol} atualizados",
                          cycle_id=cycle_id, data_origin=origin,
                          payload={"last_price": context.data["indicators"].get("last_price")})
         self.events.publish("cycle.started", {"cycle": cycle_id, "symbol": symbol})
 
+        processing_ms: dict[str, float] = {}
         for agent_id in DEPARTMENT_ORDER:
             agent = self.agents[agent_id]
             self.office.agent_event(EventType.AGENT_STARTED, agent, f"{agent.config.name} iniciou a análise",
                                     cycle_id, status="running", data_origin=origin)
+            started = time.time()
             report = agent.run(context)
+            processing_ms[agent_id] = round((time.time() - started) * 1000, 1)
             context.reports.append(report)
             if report.error:
                 self.office.agent_event(EventType.AGENT_ERROR, agent, f"{agent.config.name} encontrou um erro",
@@ -263,6 +306,10 @@ class Orchestrator:
         self.office.emit(EventType.PORTFOLIO_UPDATED, activity="Carteira virtual atualizada",
                          cycle_id=cycle_id, data_origin="internal", payload=equity)
 
+        price_now = context.data["indicators"].get("last_price") or 0.0
+        self.history.resolve_outcomes(price_now)
+        self.history.record_cycle(cycle_id, context.reports, price_now, processing_ms)
+
         meeting.conclusions = [r.summary for r in context.reports]
         meeting.divergences = sorted({d for r in context.reports for d in r.divergences})
         meeting.evidences = evidences
@@ -272,5 +319,49 @@ class Orchestrator:
         self.audit.record_meeting(meeting)
         self.office.emit(EventType.MEETING_COMPLETED, activity="Reunião concluída",
                          cycle_id=cycle_id, result=f"Decisão {final.decision.value}", data_origin="internal")
+        self.last_context_data = {**context.data, "reports": list(context.reports)}
         self.events.publish("cycle.finished", {"cycle": cycle_id, "decision": final.decision.value})
         return meeting
+
+    # -- parada de emergência -----------------------------------------------------
+    EMERGENCY_FILE = "data/EMERGENCY_STOP"
+
+    def emergency_stopped(self) -> bool:
+        from pathlib import Path
+
+        return Path(self.EMERGENCY_FILE).exists()
+
+    def set_emergency_stop(self, active: bool) -> None:
+        from pathlib import Path
+
+        path = Path(self.EMERGENCY_FILE)
+        if active:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("parada de emergência acionada\n", encoding="utf-8")
+            self.office.emit(EventType.SYSTEM_HALTED, activity="Parada de emergência acionada",
+                             status="blocked", data_origin="internal")
+        elif path.exists():
+            path.unlink()
+
+    def evaluate_extraordinary_triggers(self, meeting: MeetingRecord, context_data: dict) -> list[str]:
+        """Gatilhos de reunião extraordinária (Etapa 04)."""
+        triggers: list[str] = []
+        if meeting.divergences:
+            triggers.append("divergência entre departamentos")
+        oracle = next((r for r in getattr(meeting, "_reports", []) if r.agent_id == "02_oracle"), None)
+        reports = context_data.get("reports", [])
+        oracle = next((r for r in reports if r.agent_id == "02_oracle"), oracle)
+        if oracle and oracle.findings.get("high_relevance"):
+            triggers.append("notícia relevante")
+        orderbook = context_data.get("orderbook") or {}
+        if orderbook.get("spread_pct", 0) > 0.1:
+            triggers.append("problema de liquidez (spread elevado)")
+        if not self.last_integrity.get("ok", True):
+            triggers.append("anomalia operacional (integridade)")
+        einstein = next((r for r in reports if r.agent_id == "11_einstein"), None)
+        regime = einstein.findings.get("regime") if einstein else None
+        if regime and self._last_regime and regime != self._last_regime:
+            triggers.append(f"mudança de regime de volatilidade ({self._last_regime} → {regime})")
+        if regime:
+            self._last_regime = regime
+        return triggers

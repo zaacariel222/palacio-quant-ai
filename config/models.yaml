@@ -1,32 +1,32 @@
-# Qual modelo cada agente usa. "simulated" = cliente determinístico local (sem custo, sem rede).
-# Agentes quantitativos e de risco NÃO dependem de LLM para calcular: usam código determinístico.
+# Modelo de IA por agente, no formato "provedor:modelo".
+# Provedores: simulated | claude | grok | openai | gemini | local
+# "simulated" = cliente determinístico local (sem custo, sem rede).
+# Chamadas pagas exigem credencial no ambiente E LLM_DAILY_BUDGET_USD > 0.
+# Agentes matemáticos/estatísticos nunca dependem de LLM para calcular.
 default: simulated
 
 agents:
-  atlas: simulated
-  oracle: simulated
-  pulse: simulated
-  leviathan: simulated
-  macro: simulated
-  vision: simulated
-  trend: simulated
-  volume: simulated
-  flow: simulated
-  levels: simulated
-  einstein: simulated
-  chronos: simulated
-  multiverse: simulated
-  neural: simulated
-  guardian: simulated
-  capital: simulated
-  shield: simulated
-  sentinel: simulated
-  supervisor: simulated
-  challenger: simulated
-  strategist: simulated
-  magnus: simulated
-  executor: simulated
-  auditor: simulated
-
-# Para usar Grok/xAI em agentes de interpretação, troque o valor por "grok" e defina XAI_API_KEY.
-# Cálculos matemáticos continuam determinísticos em qualquer configuração.
+  01_atlas: simulated
+  02_oracle: simulated        # pronto para: claude:claude-sonnet-4-5
+  03_pulse: simulated         # pronto para: claude:claude-sonnet-4-5
+  04_leviathan: simulated
+  05_macro: simulated
+  06_vision: simulated
+  07_trend: simulated
+  08_volume: simulated
+  09_flow: simulated
+  10_levels: simulated
+  11_einstein: simulated
+  12_chronos: simulated
+  13_multiverse: simulated
+  14_neural: simulated
+  15_guardian: simulated
+  16_capital: simulated
+  17_shield: simulated
+  18_sentinel: simulated
+  19_supervisor: simulated    # pronto para: claude:claude-sonnet-4-5
+  20_challenger: simulated    # pronto para: claude:claude-sonnet-4-5
+  21_strategist: simulated    # pronto para: claude:claude-sonnet-4-5
+  22_magnus: simulated        # pronto para: claude:claude-sonnet-4-5
+  23_executor: simulated
+  24_auditor: simulated       # pronto para: claude:claude-sonnet-4-5

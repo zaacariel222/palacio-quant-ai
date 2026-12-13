@@ -16,9 +16,15 @@ from .implementations import AGENT_CLASSES
 
 
 def load_agent_configs(config_dir: str | Path = "config/agents") -> list[AgentConfig]:
+    models_path = Path(config_dir).parent / "models.yaml"
+    model_overrides: dict[str, str] = {}
+    if models_path.exists():
+        model_overrides = (yaml.safe_load(models_path.read_text(encoding="utf-8")) or {}).get("agents", {})
     configs = []
     for path in sorted(Path(config_dir).glob("*.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if data["agent_id"] in model_overrides:
+            data["model"] = model_overrides[data["agent_id"]]
         configs.append(
             AgentConfig(
                 agent_id=data["agent_id"],
@@ -41,11 +47,17 @@ def build_agents(
     config_dir: str | Path = "config/agents",
     memory: Optional[MemoryStore] = None,
     events: Optional[EventBus] = None,
+    gateway=None,
 ) -> dict[str, AgentBase]:
+    from core.llm_providers import LLMGateway
+
+    gateway = gateway or LLMGateway()
     agents: dict[str, AgentBase] = {}
     for cfg in load_agent_configs(config_dir):
         cls = AGENT_CLASSES.get(cfg.agent_id)
         if cls is None:
             raise KeyError(f"Sem implementação para o agente {cfg.agent_id}")
-        agents[cfg.agent_id] = cls(cfg, memory=memory, events=events, llm=build_llm_client(cfg.model))
+        provider = cfg.model.split(":", 1)[0]
+        agents[cfg.agent_id] = cls(cfg, memory=memory, events=events,
+                                   llm=build_llm_client(provider), gateway=gateway)
     return agents

@@ -37,6 +37,9 @@ class ContinuousService:
         self.orch.ws = self.ws
         self.last_cycle_at: datetime | None = None
         self.last_cycle_price: float | None = None
+        self.last_extraordinary_at: datetime | None = None
+        self.started_at: datetime | None = None
+        self.cycles_completed = 0
         self._cycle_lock = asyncio.Lock()
 
     async def _on_message(self, msg: dict) -> None:
@@ -52,22 +55,60 @@ class ContinuousService:
             if self.last_cycle_at and datetime.now(timezone.utc) - self.last_cycle_at >= HEARTBEAT:
                 await self._maybe_cycle("heartbeat horário")
 
+    def _write_status(self) -> None:
+        import json
+        import os
+        from pathlib import Path
+
+        status = {
+            "pid": os.getpid(),
+            "started_at": self.started_at.isoformat() if self.started_at else None,
+            "last_cycle_at": self.last_cycle_at.isoformat() if self.last_cycle_at else None,
+            "cycles_completed": self.cycles_completed,
+            "symbol": self.symbol,
+            "environment": "simulation",
+            "websocket_healthy": self.ws.healthy if self.ws else None,
+            "integrity": self.orch.last_integrity,
+        }
+        path = Path("data/service_status.json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
+
     async def _maybe_cycle(self, trigger: str) -> None:
         if self._cycle_lock.locked():
             return
         async with self._cycle_lock:
             meeting = await asyncio.to_thread(self.orch.run_cycle, self.symbol, trigger)
+            self.cycles_completed += 1
             self.last_cycle_at = datetime.now(timezone.utc)
+            self._write_status()
             prices = self.orch.store.latest_tick.get(self.symbol)
             if prices and prices.get("bid"):
                 self.last_cycle_price = (prices["bid"] + prices["ask"]) / 2
             print(f"[{self.last_cycle_at.isoformat()}] ciclo ({trigger}): "
                   f"{meeting.final_decision.decision.value if meeting.final_decision else 'sem decisão'}", flush=True)
+            # Reunião extraordinária por gatilhos (com cooldown de 30 min).
+            triggers = self.orch.evaluate_extraordinary_triggers(
+                meeting, getattr(self.orch, "last_context_data", {})
+            )
+            now = datetime.now(timezone.utc)
+            if triggers and (self.last_extraordinary_at is None or now - self.last_extraordinary_at >= timedelta(minutes=30)):
+                self.last_extraordinary_at = now
+                print(f"[{now.isoformat()}] reunião extraordinária: {'; '.join(triggers)}", flush=True)
+                meeting = await asyncio.to_thread(
+                    self.orch.run_cycle, self.symbol, f"extraordinária: {'; '.join(triggers)}"
+                )
+                print(f"[{datetime.now(timezone.utc).isoformat()}] extraordinária concluída: "
+                      f"{meeting.final_decision.decision.value if meeting.final_decision else 'sem decisão'}", flush=True)
 
     async def run(self) -> None:
+        self.started_at = datetime.now(timezone.utc)
         print("PALÁCIO QUANT AI — serviço contínuo iniciado (simulação, dados reais Binance).", flush=True)
+        self._write_status()
+        ws_task = asyncio.create_task(self.ws.run())
+        await asyncio.sleep(6)  # dá tempo ao WebSocket de conectar e receber mensagens
         await self._maybe_cycle("inicialização")
-        await self.ws.run()
+        await ws_task
 
 
 def main() -> None:
