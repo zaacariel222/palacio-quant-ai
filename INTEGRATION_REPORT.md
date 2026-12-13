@@ -30,7 +30,7 @@ cenários de teste.
 
 ## Sobre o Lovable e o Muse
 Não há código do Lovable neste repositório, então a compatibilidade com o escritório 3D **não foi
-testada**. A branch `muse/market-intelligence` estava igual à `main` na última conferência. Se o Muse
+testada**. A branch `muse/market-intelligence` avançou depois (ver a última seção). Se o Muse
 for publicar um coletor da Binance, deve partir desta branch e usar `src/palacio/data/binance.py`.
 
 ## Atualização: `muse/market-intelligence` (`c692b14`, 12/12 22:36) — NÃO integrado
