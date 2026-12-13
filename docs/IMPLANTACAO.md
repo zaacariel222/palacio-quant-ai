@@ -82,16 +82,19 @@ pago do Supabase não pausa, mas é decisão sua.
 
 ## 3. Domínio (DNS)
 
-No painel onde o DNS de `palaciododigital.com.br` é administrado (Registro.br, Cloudflare ou a sua hospedagem),
-crie **dois** registros:
+O DNS de `palaciododigital.com.br` está no **Registro.br** (servidores `sec.dns.br`, conferido em 13/12/2026).
+Em <https://registro.br>, entre, abra o domínio e vá em **DNS → Editar zona → Nova entrada**. Crie **dois**
+registros:
 
 | Tipo | Nome | Valor |
 |---|---|---|
 | A | `quant` | IP público do servidor |
 | A | `api.quant` | o mesmo IP |
 
-- Se já existir outro registro com esses nomes (A, AAAA ou CNAME), apague-o.
-- Na Cloudflare, deixe a nuvem **cinza** ("DNS only").
+- Em 13/12/2026 esses dois nomes ainda não existiam. Se já existir outro registro com esses nomes (A, AAAA ou
+  CNAME), apague-o.
+- **Não altere** o registro do domínio principal (`palaciododigital.com.br`, hoje `185.158.133.1`): ele é de outro
+  site.
 
 Pode levar de minutos a algumas horas. Para conferir, no seu computador:
 
