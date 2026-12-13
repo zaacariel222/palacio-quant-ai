@@ -67,12 +67,15 @@ loader.setDRACOLoader(draco)
 const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
 
 const data = await (await fetch('../assets/characters/employees.json')).json()
-const [male, female, desk, chair] = await Promise.all([
-  load('../assets/characters/body-male-anim.gltf'),
-  load('../assets/characters/body-female-anim.gltf'),
+const [desk, chair] = await Promise.all([
   load('../assets/furniture/desk.gltf'),
   load('../assets/furniture/chair-desk.gltf'),
 ])
+const outfitCache = {}
+async function outfitFor(file) {
+  if (!outfitCache[file]) outfitCache[file] = await load('../' + file)
+  return outfitCache[file]
+}
 const hairCache = {}
 async function hairFor(file) {
   if (!hairCache[file]) hairCache[file] = await load('../' + file)
@@ -86,26 +89,15 @@ data.employees.forEach((e, i) => {
   deptRows[dept] = deptRows[dept] || Object.keys(deptRows).length
 })
 for (const e of data.employees) {
-  const base = e.body_file.includes('female') ? female : male
+  const base = await outfitFor(e.outfit_file)
   const model = SkeletonUtils.clone(base.scene)
-  // visual holográfico corporativo (azul neon) sobre o corpo-base
-  const holo = (rootObj, color, emissive, intensity) => rootObj.traverse((o) => {
-    if (o.isMesh && o.material) {
+  // tom de pele do funcionário (materiais do corpo, não das roupas)
+  model.traverse((o) => {
+    if (o.isMesh && o.material && /superhero|skin/i.test(o.material.name || '')) {
       o.material = o.material.clone()
-      o.material.map = null
-      o.material.normalMap = null
-      o.material.roughnessMap = null
-      o.material.color = new THREE.Color(color)
-      if ('emissive' in o.material) {
-        o.material.emissive = new THREE.Color(emissive)
-        o.material.emissiveIntensity = intensity
-      }
-      o.material.transparent = true
-      o.material.opacity = 0.95
-      o.material.needsUpdate = true
+      o.material.color = new THREE.Color(e.skin_tone)
     }
   })
-  holo(model, 0x3b82f6, 0x2563eb, 0.55)
   // cabelo: remonta o esqueleto do cabelo sobre os ossos do corpo (mesmos nomes)
   const hair = await hairFor(e.hair_file)
   const hairClone = SkeletonUtils.clone(hair.scene)
@@ -117,7 +109,6 @@ for (const e of data.employees) {
       o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
     }
   })
-  holo(hairClone, 0x1e40af, 0x1d4ed8, 0.45)
   model.add(hairClone)
   // mesa na grade do departamento
   const row = deptRows[e.department]
@@ -134,6 +125,32 @@ for (const e of data.employees) {
   const emp = { data: e, model, mixer, actions, current: null, home, target: home.clone(), state: 'work' }
   employees.push(emp)
   play(emp, 'Sitting_Idle_Loop')
+}
+// Recepcionista (personagem adicional, fora dos 24 agentes)
+{
+  const base = await outfitFor(data.receptionist.outfit_file)
+  const model = SkeletonUtils.clone(base.scene)
+  const hair = await hairFor(data.receptionist.hair_file)
+  const hairClone = SkeletonUtils.clone(hair.scene)
+  const bodyBones = {}
+  model.traverse((o) => { if (o.isBone) bodyBones[o.name] = o })
+  hairClone.traverse((o) => {
+    if (o.isSkinnedMesh && o.skeleton) {
+      const bones = o.skeleton.bones.map((b) => bodyBones[b.name] || b)
+      o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
+    }
+  })
+  model.add(hairClone)
+  model.position.set(0, 0, 6.5)
+  model.rotation.y = Math.PI
+  scene.add(model)
+  const rd = desk.scene.clone(); rd.position.set(0, 0, 5.8); rd.rotation.y = Math.PI; scene.add(rd)
+  const mixer = new THREE.AnimationMixer(model)
+  const actions = {}
+  for (const clip of base.animations) actions[clip.name] = mixer.clipAction(clip)
+  const emp = { data: data.receptionist, model, mixer, actions, current: null, home: model.position.clone(), target: model.position.clone(), state: 'reception' }
+  employees.push(emp)
+  play(emp, 'Idle_Talking_Loop')
 }
 function play(emp, name, loop = true) {
   const next = emp.actions[name]

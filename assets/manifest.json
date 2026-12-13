@@ -203,6 +203,86 @@
    "bytes": 119641
   },
   {
+   "file": "assets/characters/outfits/analista-f.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1527591
+  },
+  {
+   "file": "assets/characters/outfits/analista-m.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1490275
+  },
+  {
+   "file": "assets/characters/outfits/cientista-f.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1506130
+  },
+  {
+   "file": "assets/characters/outfits/cientista-m.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1464915
+  },
+  {
+   "file": "assets/characters/outfits/executivo-f.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1513166
+  },
+  {
+   "file": "assets/characters/outfits/executivo-m.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1475775
+  },
+  {
+   "file": "assets/characters/outfits/magnus.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1475760
+  },
+  {
+   "file": "assets/characters/outfits/recepcionista.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1509820
+  },
+  {
+   "file": "assets/characters/outfits/risco-f.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1508336
+  },
+  {
+   "file": "assets/characters/outfits/risco-m.gltf",
+   "category": "outfits",
+   "pack": "Roupas e acessórios procedurais Palácio Digital (sobre corpos Quaternius CC0)",
+   "source": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0 1.0",
+   "bytes": 1470525
+  },
+  {
    "file": "assets/environment/building-a.gltf",
    "category": "environment",
    "pack": "Kenney Nature Kit / City Kit Commercial",
@@ -659,6 +739,6 @@
    "bytes": 118666
   }
  ],
- "total_assets": 82,
- "total_bytes": 9893100
+ "total_assets": 92,
+ "total_bytes": 24835393
 }
