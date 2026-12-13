@@ -25,7 +25,7 @@
 <body>
 <header>
   <h1>PALÁCIO QUANT AI — Os 24 Funcionários</h1>
-  <p>Corpos e cabelos CC0 (Quaternius) com animações corporativas. Use os botões para simular eventos do escritório.</p>
+  <p>24 funcionários vestidos (roupas e acessórios 3D) + recepcionista — CC0 (Quaternius) com animações corporativas. Use os botões para simular eventos do escritório.</p>
 </header>
 <canvas id="scene"></canvas>
 <div class="controls">
@@ -49,7 +49,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x141a26)
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200)
-camera.position.set(9, 7, 11)
+camera.position.set(5, 3.2, 8)
 const controls = new OrbitControls(camera, canvas)
 controls.target.set(0, 1, 0)
 scene.add(new THREE.HemisphereLight(0xdfeaff, 0x2a2f3a, 1.2))
@@ -115,7 +115,7 @@ for (const e of data.employees) {
   const col = data.employees.filter((x) => x.department === e.department).indexOf(e)
   const home = new THREE.Vector3(-7.5 + col * 3, 0, -6 + row * 2.6)
   model.position.copy(home)
-  model.rotation.y = 0
+  model.rotation.y = Math.PI
   scene.add(model)
   const d = desk.scene.clone(); d.position.set(home.x, 0, home.z - 0.7); scene.add(d)
   const c = chair.scene.clone(); c.position.set(home.x, 0, home.z + 0.32); scene.add(c)
@@ -165,18 +165,20 @@ document.getElementById('info').textContent =
 document.getElementById('btn-work').onclick = () => {
   for (const emp of employees) { emp.state = 'work'; emp.target.copy(emp.home) }
 }
+const MEETING_CENTER = new THREE.Vector3(10.5, 0, 0)
 document.getElementById('btn-meeting').onclick = () => {
-  employees.forEach((emp, i) => {
-    const a = (i / employees.length) * Math.PI * 2
-    emp.target.set(Math.cos(a) * 2.6, 0, Math.sin(a) * 2.6)
+  const team = employees.filter((e) => e.state !== 'reception')
+  team.forEach((emp, i) => {
+    const a = (i / team.length) * Math.PI * 2
+    emp.target.set(MEETING_CENTER.x + Math.cos(a) * 3.4, 0, MEETING_CENTER.z + Math.sin(a) * 3.4)
     emp.state = 'meeting'
   })
 }
 document.getElementById('btn-return').onclick = () => {
-  for (const emp of employees) { emp.state = 'work'; emp.target.copy(emp.home) }
+  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'work'; emp.target.copy(emp.home) } }
 }
 document.getElementById('btn-halt').onclick = () => {
-  for (const emp of employees) { emp.state = 'halt'; play(emp, 'Idle_Loop') }
+  for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'halt'; emp.target.copy(emp.home) } }
 }
 
 function resize() {
@@ -193,17 +195,20 @@ renderer.setAnimationLoop(() => {
   for (const emp of employees) {
     emp.mixer.update(dt)
     const dist = emp.model.position.distanceTo(emp.target)
-    if (emp.state !== 'halt' && dist > 0.25) {
+    if (emp.state !== 'reception' && dist > 0.25) {
       if (emp.current !== emp.actions['Walk_Formal_Loop']) play(emp, 'Walk_Formal_Loop')
       const dir = emp.target.clone().sub(emp.model.position).setY(0).normalize()
       emp.model.position.addScaledVector(dir, 1.3 * dt)
       emp.model.rotation.y = Math.atan2(dir.x, dir.z)
     } else if (emp.state === 'work' && emp.current !== emp.actions['Sitting_Idle_Loop']) {
-      emp.model.rotation.y = 0
+      emp.model.rotation.y = Math.PI
       play(emp, 'Sitting_Idle_Loop')
     } else if (emp.state === 'meeting' && emp.current !== emp.actions['Idle_Talking_Loop']) {
-      emp.model.lookAt(0, 0, 0)
+      emp.model.lookAt(MEETING_CENTER.x, 0, MEETING_CENTER.z)
       play(emp, 'Idle_Talking_Loop')
+    } else if (emp.state === 'halt' && emp.current !== emp.actions['Idle_Loop']) {
+      emp.model.rotation.y = Math.PI
+      play(emp, 'Idle_Loop')
     }
   }
   controls.update()
