@@ -102,7 +102,7 @@ def test_provider_fallback_invalid_answer_and_budget(engine):
             return {"content": [{"type": "text", "text": "compre!"}],
                     "usage": {"input_tokens": 1, "output_tokens": 1}}
         return {"choices": [{"message": {"content": '{"summary":"ok"}'}}],
-                "usage": {"prompt_tokens": 300_000, "completion_tokens": 1}}
+                "usage": {"prompt_tokens": 600_000, "completion_tokens": 1}}
     _, _, gateway = build(engine, Store(), post, env=env)
     assert gateway.ask("MAGNUS", "s", {}).signal == "WAIT"
     assert gateway.usage()["calls_without_price"] == 1

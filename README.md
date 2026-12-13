@@ -1,40 +1,19 @@
 # PALÁCIO QUANT AI
 
-Sistema multiagente de inteligência financeira quantitativa da **Palácio Digital**.
+Sistema multiagente de inteligência financeira da **Palácio Digital**: 24 agentes, hierarquia,
+motor de risco independente e corretora simulada.
 
-> **Somente simulação.** Não há conexão com corretoras, nenhum modelo de IA é chamado
-> e nada aqui é recomendação de investimento.
-
-## Como rodar
+> **Somente simulação.** Não há envio de ordens reais. Nada aqui é recomendação de investimento.
+> Ainda não foi executado com dados reais da Binance nem com um modelo de IA real.
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-python scripts/run_simulation.py   # dados sintéticos
+pip install -e ".[server,dev]"
+pytest -rs
+python scripts/run_simulation.py                        # dados sintéticos
+cp .env.example .env && docker compose up -d --build    # API em http://127.0.0.1:8000/docs
 ```
 
-## Estado atual
-
-| Item | Situação |
-|---|---|
-| Schemas, motor de risco, corretora simulada | Implementado e testado |
-| Indicadores SMA, EMA, RSI, ATR | Implementado e testado |
-| 24 agentes (prompt, permissões) em `config/` | Somente configuração |
-| Memória por agente e auditoria (SQLite) | Implementado e testado |
-| Ciclo ATLAS → TREND → CHALLENGER → MAGNUS | Regras determinísticas, sem IA |
-| Integração com LLM, LangGraph | Pendente |
-| Dados reais, Binance Spot Testnet | Pendente |
-| Backtesting, Monte Carlo, machine learning | Pendente |
-| FastAPI, WebSockets (frontend Lovable) | Pendente |
-| PostgreSQL/Supabase, Redis, Docker, monitoramento | Pendente |
-| Multiusuário (SaaS) | Pendente |
-
-## Fluxo
-
-```
-agentes → Decision (proposta) → motor de risco → corretora simulada
-                 └──────────── auditoria ────────────┘
-```
-
-Detalhes do risco e limitações conhecidas em [docs/risco.md](docs/risco.md).
+- [Estado, pendências, custos e execução](PROJECT_STATUS.md)
+- [Orientações para quem continuar](CLAUDE.md)
+- [Auditoria técnica](TECHNICAL_AUDIT.md) · [Integração](INTEGRATION_REPORT.md)
+- [Frontend](docs/FRONTEND_INTEGRATION.md) · [Risco](docs/risco.md)

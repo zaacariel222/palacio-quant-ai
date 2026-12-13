@@ -8,7 +8,7 @@ limits:
   max_output_tokens: 700
   max_input_chars: 24000
   timeout_seconds: 30
-  daily_token_budget: 200000
+  daily_token_budget: 500000  # medição: ~235-310 mil/dia com 2 ativos em 1h
   daily_cost_budget_usd: 2.00
 # USD por milhão de tokens (entrada, saída). Sem preço aqui, o custo aparece como desconhecido
 # e só o orçamento de tokens protege. Confira os valores antes de usar.

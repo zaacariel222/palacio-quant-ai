@@ -100,12 +100,12 @@ def add_compat_routes(app, svc: Service, reader, owner, valid, token: str) -> No
             if token and not valid(await asyncio.wait_for(socket.receive_text(), 10)):
                 await socket.close(code=1008)
                 return
-            sent = None
+            sent = {m["id"] for m in svc.store.events("meeting", 20)[1:]}
             while True:
-                found = svc.store.events("meeting", 1)
-                if found and found[0]["id"] != sent:
-                    m = found[0]
-                    sent = m["id"]
+                for m in reversed(svc.store.events("meeting", 20)):
+                    if m["id"] in sent:
+                        continue
+                    sent.add(m["id"])
                     for r in m["reports"]:
                         await socket.send_json({"type": "agent.report", "at": m["at"], "payload": {
                             "agent": r["agent"], "cycle": m["id"], "status": r["status"]}})

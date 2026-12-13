@@ -193,12 +193,13 @@ def create_app(service: Service | None = None, token: str | None = None,
                 if not valid(first):
                     await socket.close(code=1008)
                     return
-            sent = None
+            sent = {m["id"] for m in meetings_list(20)[1:]}  # ao conectar, envia só a última
             while True:
-                found = meetings_list(1)
-                if found and found[0]["at"] != sent:
-                    sent = found[0]["at"]
-                    await socket.send_json({"type": "meeting", "data": found[0]})
+                new = [m for m in reversed(meetings_list(20)) if m["id"] not in sent]
+                if new:
+                    for m in new:
+                        sent.add(m["id"])
+                        await socket.send_json({"type": "meeting", "data": m})
                 else:
                     await socket.send_json({"type": "heartbeat", "data": svc.health(verify=False)["status"]})
                 await asyncio.sleep(5)

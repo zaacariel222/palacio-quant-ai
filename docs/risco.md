@@ -1,18 +1,17 @@
 # Motor de risco
 
-- Determinístico e separado dos agentes; limites em `config/risk_limits.yaml`.
-- A corretora simulada consulta o motor antes de cada ordem. Não existe "token de aprovação" a forjar.
-- Falha fechada: sem cotação recente ou volatilidade, a compra é recusada.
-- Limites de perda, drawdown, circuit breaker e HALT bloqueiam **compras**.
-  Vendas e fechamentos (sem venda a descoberto) continuam permitidos.
+- Determinístico e separado dos agentes; limites em `config/risk_limits.yaml` (provisórios, só simulação).
+- A corretora simulada consulta o motor antes de cada ordem; não existe aprovação a forjar.
+- Cotação e horário são renovados depois da análise. Sem cotação recente ou volatilidade: veto.
+- Perda diária, drawdown, sequência de perdas e HALT bloqueiam **compras**; vender e fechar continua
+  permitido, sem venda a descoberto.
+- Carteira, ordens executadas e parada de emergência sobrevivem a reinícios (SQLite).
 
-## Limitações a resolver antes de qualquer testnet
-
-1. Carteira, HALT, circuit breaker e IDs já executados ficam só em memória: reiniciar apaga tudo.
-2. O isolamento é por convenção dentro do mesmo processo Python. Para execução real,
-   o motor e as chaves precisam rodar em serviço separado.
-3. O dia e o pico só são atualizados quando há ciclo ou ordem; perdas entre ciclos não são vistas.
-4. O ciclo de demonstração cuida de um ativo por carteira.
-5. A auditoria detecta alteração no meio da trilha, mas não o corte dos registros finais.
-6. Não há filtros de corretora (lote mínimo, tick), execução parcial nem latência.
-7. Os valores dos limites são provisórios e precisam ser definidos pelo proprietário.
+## Limitações
+1. **Não há stop-loss**: nenhuma posição é fechada automaticamente por preço.
+2. A exposição é calculada ao preço de cotação; o slippage pode excedê-la em fração de ponto.
+3. Perdas são vistas a cada coleta (padrão 60 s), não entre elas.
+4. Isolamento por convenção no mesmo processo. Execução real exigiria serviço separado.
+5. A auditoria detecta alteração no meio da trilha, não o corte do final.
+6. Sem filtros de corretora (lote, tick) nem execução parcial na simulação ao vivo.
+7. Um processo por banco de dados. Não rode `python -m palacio cycle` com o serviço ligado.
