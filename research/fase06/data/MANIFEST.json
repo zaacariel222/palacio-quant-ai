@@ -1,0 +1,708 @@
+{
+ "fonte": "https://data-api.binance.vision/api/v3/klines",
+ "intervalo": "1h",
+ "corte_exclusivo": "2026-12-12T00:00Z",
+ "baixado_em": "2026-12-13T20:58Z",
+ "arquivos": {
+  "BTCUSDT_1h.csv": {
+   "sha256": "74593fff322866e7a982fa31ceb19e1005db67068ca609d110a4938a8cb90674",
+   "candles": 81564,
+   "primeiro": "2017-08-17T04:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2017-09-06T16:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2018-01-04T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-02-08T00:00Z",
+      "faltam": 33
+     },
+     {
+      "depois_de": "2018-06-26T01:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2018-06-27T12:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-07-04T00:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2018-10-19T05:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2018-11-14T01:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2019-03-12T01:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2019-05-15T02:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2019-08-15T01:00Z",
+      "faltam": 8
+     },
+     {
+      "depois_de": "2019-11-13T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2019-11-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-02-09T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-02-19T11:00Z",
+      "faltam": 5
+     },
+     {
+      "depois_de": "2020-03-04T09:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-04-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-06-28T01:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 128,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 4,
+    "saltos_acima_de_25pct_em_1h": []
+   }
+  },
+  "ETHUSDT_1h.csv": {
+   "sha256": "79c0d74e79f1fcd1645863d2727022fc19034be6a7b2150cccd74c288a485bb1",
+   "candles": 81564,
+   "primeiro": "2017-08-17T04:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2017-09-06T16:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2018-01-04T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-02-08T00:00Z",
+      "faltam": 33
+     },
+     {
+      "depois_de": "2018-06-26T01:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2018-06-27T12:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-07-04T00:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2018-10-19T05:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2018-11-14T01:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2019-03-12T01:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2019-05-15T02:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2019-08-15T01:00Z",
+      "faltam": 8
+     },
+     {
+      "depois_de": "2019-11-13T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2019-11-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-02-09T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-02-19T11:00Z",
+      "faltam": 5
+     },
+     {
+      "depois_de": "2020-03-04T09:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-04-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-06-28T01:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 128,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 6,
+    "saltos_acima_de_25pct_em_1h": []
+   }
+  },
+  "BNBUSDT_1h.csv": {
+   "sha256": "547e37ca22f0c896899f97df63141e8e5cfe738c86b103d9448580afec2936a8",
+   "candles": 79627,
+   "primeiro": "2017-11-06T03:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2018-01-04T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-02-08T00:00Z",
+      "faltam": 33
+     },
+     {
+      "depois_de": "2018-06-26T01:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2018-06-27T12:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-07-04T00:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2018-10-19T05:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2018-11-14T01:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2019-03-12T01:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2019-05-15T02:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2019-08-15T01:00Z",
+      "faltam": 8
+     },
+     {
+      "depois_de": "2019-11-13T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2019-11-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-02-09T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-02-19T11:00Z",
+      "faltam": 5
+     },
+     {
+      "depois_de": "2020-03-04T09:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-04-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-06-28T01:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 122,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 4,
+    "saltos_acima_de_25pct_em_1h": [
+     {
+      "em": "2018-03-13T13:00Z",
+      "variacao_pct": 28.41
+     }
+    ]
+   }
+  },
+  "XRPUSDT_1h.csv": {
+   "sha256": "a4080632e445eae17a9b37a76d774d6039fd27b3cb42364037ca8f08394d41df",
+   "candles": 75360,
+   "primeiro": "2018-05-04T08:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2018-06-26T01:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2018-06-27T12:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-07-04T00:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2018-10-19T05:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2018-11-14T01:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2019-03-12T01:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2019-05-15T02:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2019-08-15T01:00Z",
+      "faltam": 8
+     },
+     {
+      "depois_de": "2019-11-13T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2019-11-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-02-09T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-02-19T11:00Z",
+      "faltam": 5
+     },
+     {
+      "depois_de": "2020-03-04T09:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-04-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-06-28T01:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 88,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 3,
+    "saltos_acima_de_25pct_em_1h": [
+     {
+      "em": "2020-12-29T17:00Z",
+      "variacao_pct": 27.75
+     }
+    ]
+   }
+  },
+  "ADAUSDT_1h.csv": {
+   "sha256": "7047bdb24f0dbfb562d1fa731de7b0a02b8bb7302af007e6d51e513e97749aa1",
+   "candles": 75772,
+   "primeiro": "2018-04-17T04:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2018-06-26T01:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2018-06-27T12:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2018-07-04T00:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2018-10-19T05:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2018-11-14T01:00Z",
+      "faltam": 7
+     },
+     {
+      "depois_de": "2019-03-12T01:00Z",
+      "faltam": 6
+     },
+     {
+      "depois_de": "2019-05-15T02:00Z",
+      "faltam": 10
+     },
+     {
+      "depois_de": "2019-08-15T01:00Z",
+      "faltam": 8
+     },
+     {
+      "depois_de": "2019-11-13T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2019-11-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-02-09T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-02-19T11:00Z",
+      "faltam": 5
+     },
+     {
+      "depois_de": "2020-03-04T09:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-04-25T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2020-06-28T01:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 88,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 3,
+    "saltos_acima_de_25pct_em_1h": [
+     {
+      "em": "2025-03-02T15:00Z",
+      "variacao_pct": 33.71
+     }
+    ]
+   }
+  },
+  "SOLUSDT_1h.csv": {
+   "sha256": "b8b7cd24f97cf0bf4b7ec47b4ffc390c6a8b0e48be7482073bc270226edaa1e8",
+   "candles": 55510,
+   "primeiro": "2020-08-11T06:00Z",
+   "ultimo": "2026-12-11T23:00Z",
+   "integridade": {
+    "duplicados": 0,
+    "fora_de_ordem": 0,
+    "lacunas": [
+     {
+      "depois_de": "2020-11-30T05:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2020-12-21T13:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2020-12-25T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-02-11T03:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-03-06T01:00Z",
+      "faltam": 1
+     },
+     {
+      "depois_de": "2021-04-20T01:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2021-04-25T04:00Z",
+      "faltam": 3
+     },
+     {
+      "depois_de": "2021-08-13T01:00Z",
+      "faltam": 4
+     },
+     {
+      "depois_de": "2021-09-29T06:00Z",
+      "faltam": 2
+     },
+     {
+      "depois_de": "2023-03-24T12:00Z",
+      "faltam": 1
+     }
+    ],
+    "candles_faltantes": 20,
+    "timestamps_no_futuro": 0,
+    "nao_fechados": 0,
+    "ohlc_incoerente": 0,
+    "volume_zero": 2,
+    "saltos_acima_de_25pct_em_1h": [
+     {
+      "em": "2020-09-09T14:00Z",
+      "variacao_pct": 30.65
+     }
+    ]
+   }
+  }
+ }
+}
