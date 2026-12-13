@@ -1,0 +1,124 @@
+"""Motor de risco determinístico. Nenhum modelo de IA participa daqui.
+
+Falha fechada: se faltar um dado necessário, a ordem é recusada.
+Ordens que reduzem risco (SELL/CLOSE) não são barradas por limites de perda,
+mas continuam exigindo cotação recente e posição suficiente.
+"""
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from decimal import Decimal
+from typing import Mapping
+
+from palacio.risk.limits import RiskLimits
+from palacio.schemas import ORDER_ACTIONS, Action, Decision, Quote, RiskResult
+
+
+@dataclass
+class Portfolio:
+    cash: Decimal
+    positions: dict[str, Decimal] = field(default_factory=dict)
+    avg_cost: dict[str, Decimal] = field(default_factory=dict)
+    peak_equity: Decimal = Decimal(0)
+    day_start_equity: Decimal = Decimal(0)
+    day: object = None
+    consecutive_losses: int = 0
+    last_loss_at: datetime | None = None
+    last_buy_at: dict[str, datetime] = field(default_factory=dict)
+
+
+class RiskEngine:
+    def __init__(self, limits: RiskLimits):
+        self._limits = limits
+        self._halted = False
+
+    @property
+    def limits(self) -> RiskLimits:
+        return self._limits
+
+    @property
+    def halted(self) -> bool:
+        return self._halted
+
+    def halt(self) -> None:
+        """Trava novas compras. Só o proprietário destrava (reiniciando o processo)."""
+        self._halted = True
+
+    def check(
+        self,
+        decision: Decision,
+        portfolio: Portfolio,
+        quotes: Mapping[str, Quote],
+        now: datetime,
+    ) -> RiskResult:
+        reasons = self._reasons(decision, portfolio, quotes, now)
+        return RiskResult(
+            decision_id=decision.id, approved=not reasons,
+            reasons=tuple(reasons), checked_at=now,
+        )
+
+    def _reasons(self, d, p, quotes, now) -> list[str]:
+        lim = self._limits
+        if d.action not in ORDER_ACTIONS:
+            return [f"{d.action} não gera ordem"]
+        if now > d.valid_until:
+            return ["decisão expirada"]
+        if d.symbol not in lim.allowed_symbols:
+            return ["símbolo não autorizado"]
+
+        # Todas as posições precisam de cotação para calcular o patrimônio.
+        needed = {d.symbol, *p.positions}
+        for symbol in needed:
+            quote = quotes.get(symbol)
+            if quote is None or quote.symbol != symbol:
+                return [f"sem cotação de {symbol}"]
+            age = (now - quote.observed_at).total_seconds()
+            if age > lim.max_data_age_seconds or age < -5:
+                return [f"cotação de {symbol} desatualizada ou no futuro"]
+
+        quote = quotes[d.symbol]
+        deviation = abs(d.price - quote.price) / quote.price * 100
+        if deviation > lim.max_price_deviation_pct:
+            return ["preço da decisão distante da cotação atual"]
+
+        held = p.positions.get(d.symbol, Decimal(0))
+        if d.action in (Action.SELL, Action.CLOSE):
+            return [] if d.quantity <= held else ["venda maior que a posição (sem venda a descoberto)"]
+
+        equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items())
+        if equity <= 0:
+            return ["patrimônio não positivo"]
+
+        reasons = []
+        order_value = d.quantity * quote.price
+        exposure = sum(q * quotes[s].price for s, q in p.positions.items())
+        if self._halted:
+            reasons.append("sistema em HALT")
+        if order_value > p.cash:
+            reasons.append("saldo insuficiente")
+        if (held * quote.price + order_value) / equity * 100 > lim.max_position_pct:
+            reasons.append("exposição por ativo acima do limite")
+        if (exposure + order_value) / equity * 100 > lim.max_total_exposure_pct:
+            reasons.append("exposição total acima do limite")
+        if not held and len(p.positions) >= lim.max_open_positions:
+            reasons.append("máximo de posições atingido")
+
+        day_start = p.day_start_equity if p.day == now.date() else equity
+        if day_start > 0 and (day_start - equity) / day_start * 100 >= lim.max_daily_loss_pct:
+            reasons.append("perda diária no limite")
+        peak = max(p.peak_equity, equity)
+        if (peak - equity) / peak * 100 >= lim.max_drawdown_pct:
+            reasons.append("drawdown no limite")
+        if (
+            p.consecutive_losses >= lim.max_consecutive_losses
+            and p.last_loss_at
+            and now - p.last_loss_at < timedelta(minutes=lim.cooldown_minutes)
+        ):
+            reasons.append("circuit breaker: perdas consecutivas")
+        last = p.last_buy_at.get(d.symbol)
+        if last and (now - last).total_seconds() < lim.min_seconds_between_buys:
+            reasons.append("intervalo mínimo entre compras")
+        if quote.volatility_pct is None:
+            reasons.append("volatilidade desconhecida")
+        elif quote.volatility_pct > lim.max_volatility_pct:
+            reasons.append("volatilidade acima do limite")
+        return reasons
