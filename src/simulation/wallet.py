@@ -80,11 +80,18 @@ class VirtualWallet:
 
     # -- operações --------------------------------------------------------------
     def execute(self, symbol: str, side: str, quantity: float, reference_price: float,
-                strategy: str = "conselho_executivo", cycle_id: str = "", client_order_id: Optional[str] = None) -> dict:
+                strategy: str = "conselho_executivo", cycle_id: str = "", client_order_id: Optional[str] = None,
+                available_liquidity_usd: Optional[float] = None) -> dict:
         if client_order_id and self._conn.execute(
             "SELECT 1 FROM trades WHERE client_order_id=?", (client_order_id,)
         ).fetchone():
             raise ValueError(f"Ordem duplicada: {client_order_id}")
+        status = "FILLED"
+        if available_liquidity_usd is not None and quantity * reference_price > available_liquidity_usd:
+            quantity = round(available_liquidity_usd / reference_price, 8)
+            status = "PARTIALLY_FILLED"
+            if quantity <= 0:
+                raise ValueError("Liquidez insuficiente para qualquer preenchimento.")
         slip = self.slippage_pct / 100.0
         fill = reference_price * (1 + slip) if side == "BUY" else reference_price * (1 - slip)
         notional = quantity * fill
@@ -120,16 +127,35 @@ class VirtualWallet:
             "quantity": quantity, "reference_price": reference_price, "fill_price": fill,
             "fee": fee, "slippage_usd": slippage_usd, "realized_pnl": realized,
             "strategy": strategy, "cycle_id": cycle_id,
-            "created_at": datetime.now(timezone.utc).isoformat(), "status": "FILLED",
+            "created_at": datetime.now(timezone.utc).isoformat(), "status": status,
         }
         self._conn.execute("UPDATE wallet_state SET cash=? WHERE id=1", (cash,))
         self._conn.execute(
             "INSERT INTO trades VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (trade["trade_id"], client_order_id, symbol, side, quantity, reference_price, fill, fee,
-             slippage_usd, realized, strategy, cycle_id, trade["created_at"], "FILLED"),
+             slippage_usd, realized, strategy, cycle_id, trade["created_at"], status),
         )
         self._conn.commit()
         return trade
+
+    def reconcile(self) -> dict:
+        """Recomputa o caixa a partir do ledger e detecta divergência de saldo."""
+        rows = self._conn.execute(
+            "SELECT side, quantity, fill_price, fee FROM trades ORDER BY created_at"
+        ).fetchall()
+        recomputed = self.initial_balance
+        for side, qty, price, fee in rows:
+            notional = qty * price
+            recomputed += (-notional - fee) if side == "BUY" else (notional - fee)
+        stored = self.cash
+        divergence = round(stored - recomputed, 8)
+        return {
+            "stored_cash": stored,
+            "recomputed_cash": round(recomputed, 8),
+            "divergence": divergence,
+            "consistent": abs(divergence) < 1e-6,
+            "trades_checked": len(rows),
+        }
 
     def add_ai_cost(self, usd: float) -> None:
         self._conn.execute("UPDATE wallet_state SET ai_cost_usd = ai_cost_usd + ? WHERE id=1", (usd,))

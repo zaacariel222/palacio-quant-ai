@@ -85,8 +85,21 @@ PYTHONPATH=src python -m service.runner --symbol BTCUSDT   # serviço contínuo
 PYTHONPATH=src python -m service.runner --once             # um ciclo
 ```
 
+## Fase 03 — Inteligência real e validação operacional
+
+- **Verificação de dados**: relógio do servidor, continuidade, consistência cruzada e frescor a cada ciclo.
+- **Quatro agentes ativados com fontes públicas reais**: ORACLE (RSS CoinDesk/Cointelegraph), PULSE (Fear & Greed + manchetes), LEVIATHAN (mempool.space + blockchain.info), MACRO (BLS + Treasury FiscalData). Fonte fora do ar ⇒ agente se declara desconectado.
+- **Adaptadores de IA**: Claude, Grok, OpenAI, Gemini e local, com validação estruturada, fundamentação numérica, cache, timeout e orçamento diário. Sem credencial e orçamento, nenhuma chamada paga.
+- **Reuniões extraordinárias** por gatilhos e **memória/evolução** com scorecard, ablation e redundância.
+- **Validação operacional**: 12 cenários controlados automatizados (58 testes no total).
+
 ## Documentação
 
+- [Verificação de dados](docs/DATA_VERIFICATION.md)
+- [Integração de IA](docs/AI_INTEGRATION.md)
+- [Memória dos agentes](docs/AGENT_MEMORY.md)
+- [Validação operacional](docs/OPERATIONAL_VALIDATION.md)
+- [Relatório de desempenho](docs/PERFORMANCE_REPORT.md)
 - [Dados de mercado](docs/MARKET_DATA.md)
 - [Eventos em tempo real](docs/REALTIME_EVENTS.md)
 - [Motor de simulação](docs/SIMULATION_ENGINE.md)
