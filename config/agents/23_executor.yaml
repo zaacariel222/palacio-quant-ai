@@ -57,3 +57,5 @@ system_prompt: 'Você é EXECUTOR, Responsável pela execução operacional da P
 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
+intelligence_type: mathematical
+data_status: real

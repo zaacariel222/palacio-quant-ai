@@ -57,3 +57,5 @@ system_prompt: 'Você é MAGNUS, CEO — autoridade máxima de decisão estraté
 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
+intelligence_type: llm_interpretation
+data_status: real

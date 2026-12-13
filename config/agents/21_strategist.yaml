@@ -54,3 +54,5 @@ system_prompt: 'Você é STRATEGIST, Diretor de estratégias da PALÁCIO QUANT A
 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
+intelligence_type: llm_interpretation
+data_status: real

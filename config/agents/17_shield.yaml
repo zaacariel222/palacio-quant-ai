@@ -53,3 +53,5 @@ system_prompt: 'Você é SHIELD, Especialista em proteção de posições da PAL
 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
+intelligence_type: mathematical
+data_status: real

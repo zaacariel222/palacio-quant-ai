@@ -30,6 +30,8 @@ def load_agent_configs(config_dir: str | Path = "config/agents") -> list[AgentCo
                 permissions=tuple(data.get("permissions", [])),
                 model=data.get("model", "simulated"),
                 max_evidence_age_minutes=int(data.get("max_evidence_age_minutes", 120)),
+                intelligence_type=data.get("intelligence_type", "mathematical"),
+                data_status=data.get("data_status", "real"),
             )
         )
     return configs

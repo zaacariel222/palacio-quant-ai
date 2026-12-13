@@ -54,3 +54,5 @@ system_prompt: 'Você é NEURAL, Especialista em machine learning da PALÁCIO QU
 
   Formato de saída: relatório estruturado com resumo, evidências com fonte, achados,
   riscos, divergências, dados ausentes e recomendação quando aplicável.'
+intelligence_type: statistical
+data_status: real

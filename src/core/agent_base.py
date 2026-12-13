@@ -46,6 +46,9 @@ class AgentConfig:
     permissions: tuple[str, ...] = ()
     model: str = "simulated"
     max_evidence_age_minutes: int = 120
+    # mathematical | statistical | llm_interpretation | pending_integration
+    intelligence_type: str = "mathematical"
+    data_status: str = "real"  # real | simulated_pending_integration
 
 
 @dataclass
