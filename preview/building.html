@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PALÁCIO QUANT AI 4.0 — Edifício Interativo</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0b1220; color: #e5edf7; }
+  header { padding: 12px 16px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0; font-size: 13px; color: #9db4d0; }
+  #controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; align-items: center; }
+  button { background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
+  button.secondary { background: #1e293b; }
+  label { font-size: 13px; color: #9db4d0; }
+  #scene { width: 100%; height: calc(100vh - 150px); display: block; touch-action: none; }
+  #info { padding: 0 16px 10px; font-size: 13px; color: #9db4d0; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>PALÁCIO QUANT AI 4.0 — Sede Corporativa Interativa</h1>
+  <p>Edifício modular de seis andares com funcionários vestidos. Gire, aproxime, separe os andares e faça o tour.</p>
+</header>
+<div id="controls">
+  <button id="btn-separate">Separar andares</button>
+  <button id="btn-rebuild">Reconstruir</button>
+  <button id="btn-elevator" class="secondary">Elevador</button>
+  <button id="btn-doors" class="secondary">Portas automáticas</button>
+  <button id="btn-car" class="secondary">Veículo</button>
+  <button id="btn-tour">Tour virtual</button>
+  <label>Separação manual <input id="slider" type="range" min="0" max="100" value="0" /></label>
+  <span id="dept-buttons"></span>
+</div>
+<div id="info">Carregando edifício e funcionários…</div>
+<canvas id="scene"></canvas>
+<script type="module">
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
+
+const canvas = document.getElementById('scene')
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.05
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0xbfd9ee)
+scene.fog = new THREE.Fog(0xbfd9ee, 90, 220)
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400)
+camera.position.set(30, 18, 38)
+const controls = new OrbitControls(camera, canvas)
+controls.target.set(0, 8, 0)
+controls.maxPolarAngle = Math.PI * 0.52
+scene.add(new THREE.HemisphereLight(0xd6ecff, 0x5a6b4a, 1.1))
+const sun = new THREE.DirectionalLight(0xffffff, 2.2)
+sun.position.set(35, 45, 25)
+sun.castShadow = true
+sun.shadow.mapSize.set(2048, 2048)
+sun.shadow.camera.left = -45; sun.shadow.camera.right = 45
+sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45
+scene.add(sun)
+
+const draco = new DRACOLoader()
+draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/')
+const loader = new GLTFLoader()
+loader.setDRACOLoader(draco)
+const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej))
+
+const building = await load('../assets/building/building-completo.gltf')
+building.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true } })
+scene.add(building.scene)
+const mixer = new THREE.AnimationMixer(building.scene)
+const actions = {}
+for (const clip of building.animations) actions[clip.name] = mixer.clipAction(clip)
+function playOnce(name) {
+  const a = actions[name]
+  if (!a) return
+  a.reset().setLoop(THREE.LoopOnce).clampWhenFinished = true
+  a.play()
+}
+const floors = {}
+building.scene.traverse((o) => { if (/^floor-0\d$/.test(o.name)) floors[o.name] = o })
+const FH = 3.4
+const slider = document.getElementById('slider')
+slider.addEventListener('input', () => {
+  const t = slider.value / 100
+  Object.entries(floors).forEach(([name, node], i) => { node.position.y = i * FH + i * 2.4 * t })
+})
+document.getElementById('btn-separate').onclick = () => { slider.value = 0; playOnce('separar_andares') }
+document.getElementById('btn-rebuild').onclick = () => { playOnce('reconstruir_edificio') }
+document.getElementById('btn-elevator').onclick = () => playOnce('elevador')
+document.getElementById('btn-doors').onclick = () => playOnce('portas_automaticas')
+document.getElementById('btn-car').onclick = () => playOnce('veiculo_estacionando')
+
+// funcionários vestidos nas estações de trabalho
+const data = await (await fetch('../assets/characters/employees.json')).json()
+const outfitCache = {}, hairCache = {}
+const mixers = []
+const WS = [[-8.5, -4.5], [-5, -4.5], [-8.5, 4.5], [-5, 4.5], [8.5, -4.5], [5, -4.5], [8.5, 4.5], [5, 4.5]]
+const DEPT_FLOOR = { '01_inteligencia_de_mercado': 1, '02_analise_tecnica': 2, '03_inteligencia_quantitativa': 3, '04_protecao_patrimonial': 4, '05_conselho_executivo': 5, '06_execucao_e_auditoria': 6 }
+const deptCount = {}
+async function addPerson(outfitFile, hairFile, skinTone, pos, rotY, clip) {
+  if (!outfitCache[outfitFile]) outfitCache[outfitFile] = await load('../' + outfitFile)
+  const base = outfitCache[outfitFile]
+  const model = SkeletonUtils.clone(base.scene)
+  model.traverse((o) => {
+    if (o.isMesh) { o.castShadow = true }
+    if (o.isMesh && o.material && /superhero|skin/i.test(o.material.name || '')) {
+      o.material = o.material.clone(); o.material.color = new THREE.Color(skinTone)
+    }
+  })
+  if (hairFile) {
+    if (!hairCache[hairFile]) hairCache[hairFile] = await load('../' + hairFile)
+    const hairClone = SkeletonUtils.clone(hairCache[hairFile].scene)
+    const bones = {}
+    model.traverse((o) => { if (o.isBone) bones[o.name] = o })
+    hairClone.traverse((o) => {
+      if (o.isSkinnedMesh && o.skeleton) o.bind(new THREE.Skeleton(o.skeleton.bones.map((b) => bones[b.name] || b), o.skeleton.boneInverses), o.matrixWorld)
+      if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x241610) }
+    })
+    model.add(hairClone)
+  }
+  model.position.copy(pos)
+  model.rotation.y = rotY
+  scene.add(model)
+  const m = new THREE.AnimationMixer(model)
+  const act = {}
+  for (const c of base.animations) act[c.name] = m.clipAction(c)
+  if (act[clip]) act[clip].play()
+  mixers.push(m)
+  return model
+}
+for (const e of data.employees) {
+  const floor = DEPT_FLOOR[e.department]
+  const idx = deptCount[e.department] = (deptCount[e.department] || 0)
+  deptCount[e.department]++
+  const [x, z] = WS[idx % WS.length]
+  const y = (floor - 1) * FH
+  if (z < 0) await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, y, z + 0.62), Math.PI, 'Sitting_Idle_Loop')
+  else await addPerson(e.outfit_file, e.hair_file, e.skin_tone, new THREE.Vector3(x, y, z - 0.62), 0, 'Sitting_Idle_Loop')
+}
+await addPerson(data.receptionist.outfit_file, data.receptionist.hair_file, '#C68642', new THREE.Vector3(0, 0, 6.6), Math.PI, 'Idle_Talking_Loop')
+
+// botões de departamento + tour
+const deptBtns = document.getElementById('dept-buttons')
+const DEPT_NAMES = ['Recepção e Mercado', 'Análise Técnica', 'Quantitativa', 'Proteção Patrimonial', 'Conselho Executivo', 'Execução e Auditoria']
+let tour = null
+function flyTo(pos, target, dur = 2.2) {
+  tour = { fromP: camera.position.clone(), toP: pos, fromT: controls.target.clone(), toT: target, t: 0, dur }
+}
+DEPT_NAMES.forEach((name, i) => {
+  const b = document.createElement('button')
+  b.className = 'secondary'; b.textContent = `${i + 1}º ${name}`
+  b.onclick = () => flyTo(new THREE.Vector3(13, i * FH + 2.2, 13), new THREE.Vector3(0, i * FH + 1.2, 0))
+  deptBtns.appendChild(b)
+})
+document.getElementById('btn-tour').onclick = async () => {
+  flyTo(new THREE.Vector3(30, 18, 38), new THREE.Vector3(0, 8, 0))
+  await new Promise((r) => setTimeout(r, 2600))
+  playOnce('separar_andares')
+  await new Promise((r) => setTimeout(r, 3400))
+  for (let i = 0; i < 6; i++) {
+    flyTo(new THREE.Vector3(13, i * FH + i * 2.4 + 2.2, 13), new THREE.Vector3(0, i * FH + i * 2.4 + 1.2, 0))
+    await new Promise((r) => setTimeout(r, 3000))
+  }
+  playOnce('reconstruir_edificio')
+  flyTo(new THREE.Vector3(30, 18, 38), new THREE.Vector3(0, 8, 0))
+}
+document.getElementById('info').textContent = 'Edifício e 25 pessoas carregados. Use os botões para separar os andares, entrar nos departamentos e iniciar o tour.'
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight
+  renderer.setSize(w, h, false)
+  camera.aspect = w / h
+  camera.updateProjectionMatrix()
+}
+addEventListener('resize', resize)
+resize()
+const clock = new THREE.Clock()
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta()
+  mixer.update(dt)
+  for (const m of mixers) m.update(dt)
+  if (tour) {
+    tour.t += dt
+    const k = Math.min(1, tour.t / tour.dur)
+    const e = k * k * (3 - 2 * k)
+    camera.position.lerpVectors(tour.fromP, tour.toP, e)
+    controls.target.lerpVectors(tour.fromT, tour.toT, e)
+    if (k >= 1) tour = null
+  }
+  controls.update()
+  renderer.render(scene, camera)
+})
+</script>
+</body>
+</html>

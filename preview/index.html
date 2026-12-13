@@ -123,7 +123,7 @@ for (const e of data.employees) {
   })
   const hairPalette = [0x1a120b, 0x2b1a10, 0x3b2416, 0x120d0a, 0x4a2f1d, 0x201510]
   const hairColor = hairPalette[data.employees.indexOf(e) % hairPalette.length]
-  hairClone.traverse((o) => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(hairColor) } })
+  hairClone.traverse((o) => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(hairColor); o.material.roughness = 0.95; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.25 } })
   model.add(hairClone)
   // mesa na grade do departamento
   const row = deptRows[e.department]
@@ -135,7 +135,7 @@ for (const e of data.employees) {
   const d = centeredClone(desk); d.position.set(home.x, 0, home.z - 0.62); scene.add(d)
   const sc = centeredClone(screen); sc.position.set(home.x, d.userData.height, home.z - 0.78); scene.add(sc)
   const kb = centeredClone(keyboard); kb.position.set(home.x, d.userData.height + 0.02, home.z - 0.55); scene.add(kb)
-  const c = centeredClone(chair); c.position.set(home.x, 0, home.z + 0.18); c.rotation.y = Math.PI; scene.add(c)
+  const c = centeredClone(chair); c.position.set(home.x, 0, home.z + 0.24); c.rotation.y = Math.PI; scene.add(c)
   const mixer = new THREE.AnimationMixer(model)
   const actions = {}
   for (const clip of base.animations) actions[clip.name] = mixer.clipAction(clip)
@@ -157,6 +157,7 @@ for (const e of data.employees) {
       o.bind(new THREE.Skeleton(bones, o.skeleton.boneInverses), o.matrixWorld)
     }
   })
+  hairClone.traverse((o) => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x2b1a10); o.material.roughness = 0.95; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.25 } })
   model.add(hairClone)
   model.position.set(0, 0, 6.5)
   model.rotation.y = Math.PI
@@ -177,7 +178,7 @@ function play(emp, name, loop = true) {
   emp.current = next
 }
 document.getElementById('info').textContent =
-  `${employees.length} funcionários carregados em 6 departamentos. Clique em um botão para simular um evento.`
+  `24 funcionários vestidos + recepcionista carregados em 6 departamentos. Clique em um botão para simular um evento.`
 
 document.getElementById('btn-work').onclick = () => {
   for (const emp of employees) { if (emp.state !== 'reception') { emp.state = 'work'; emp.target.copy(emp.home); if (emp.chair) emp.chair.position.z = emp.home.z + 0.18 } }
