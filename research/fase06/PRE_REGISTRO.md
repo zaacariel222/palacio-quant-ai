@@ -97,3 +97,11 @@ Aprovação aqui **não** é promoção. Uma estratégia aprovada:
 
 - Chamadas de IA: o experimento A/B/C/D fica **preparado**, mas não é executado sem orçamento autorizado. Nenhum resultado de IA será inventado.
 - Venda a descoberto, alavancagem, derivativos e qualquer execução real.
+
+## Emenda 1 — 13/12/2026, escrita antes de baixar os dados do índice
+
+- **Situação do holdout:** já foi usado uma vez (commit 50499eb). Esta emenda não o reutiliza.
+- **Motivo:** procurar fontes gratuitas para os agentes indisponíveis. O índice "Fear and Greed" (api.alternative.me, gratuito, sem chave, histórico diário desde 2018) é um candidato a substituto parcial do PULSE (sentimento).
+- **H-P1 (exploratória):** o índice prevê o retorno de 7 dias do BTC e do ETH no desenvolvimento (2022-01 → 2026-12).
+- **Teste:** dias de "medo extremo" (índice ≤ 25) contra os demais dias, e dias de "ganância extrema" (≥ 75) contra os demais. A amostra é tomada a cada 7 dias, sem sobreposição. O p é bilateral, por bootstrap em blocos de 4 amostras, com Holm sobre 4 testes (2 sinais × 2 ativos).
+- **Interpretação:** o resultado é **exploratório**. Por não ter holdout próprio, mesmo um p de Holm < 0,05 só autoriza observar o índice no teste prospectivo; não autoriza usá-lo para decidir.
