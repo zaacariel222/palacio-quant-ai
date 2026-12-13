@@ -1,0 +1,2108 @@
+{
+ "natureza": "exploratória (desenvolvimento já consultado)",
+ "janelas": 6,
+ "versoes": {
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "optuna": "5.1.0",
+  "shap": "0.54.1",
+  "xgboost": "3.4.1"
+ },
+ "ativos": {
+  "BTCUSDT": {
+   "metricas": {
+    "logistica": {
+     "dias": 1076,
+     "retorno_liquido_pct": -25.19739344841264,
+     "retorno_bruto_pct": 15.657571816857763,
+     "custos_pct_do_capital": 43.52038566411513,
+     "rotatividade": 288.0,
+     "operacoes": 144,
+     "acerto_pct": 54.861111111111114,
+     "expectativa_pct": -0.09771117112464206,
+     "fator_de_lucro": 0.9287674071203755,
+     "drawdown_max_pct": 58.591170031288684,
+     "sharpe": -0.11054263747085108,
+     "sortino": -0.16049879324305197,
+     "exposicao_pct": 48.51301115241636,
+     "capital_inicial": 10000.0,
+     "capital_final": 7480.260655158736,
+     "calmar": -0.16007080027552434,
+     "contra_comprar_e_manter_pp": -36.00427058798753,
+     "percentil_no_controle_aleatorio": 34.0
+    },
+    "floresta_aleatoria": {
+     "dias": 1076,
+     "retorno_liquido_pct": -40.38640281766133,
+     "retorno_bruto_pct": -7.2087430700475625,
+     "custos_pct_do_capital": 44.1352844527241,
+     "rotatividade": 292.0,
+     "operacoes": 146,
+     "acerto_pct": 47.26027397260274,
+     "expectativa_pct": -0.25261568333315937,
+     "fator_de_lucro": 0.8327938363786874,
+     "drawdown_max_pct": 56.54646535525822,
+     "sharpe": -0.28913588692811615,
+     "sortino": -0.41762786366857124,
+     "exposicao_pct": 48.698884758364315,
+     "capital_inicial": 10000.0,
+     "capital_final": 5961.359718233867,
+     "calmar": -0.2846162597640053,
+     "contra_comprar_e_manter_pp": -51.193279957236214,
+     "percentil_no_controle_aleatorio": 18.5
+    },
+    "extra_trees": {
+     "dias": 1076,
+     "retorno_liquido_pct": -34.495343960356514,
+     "retorno_bruto_pct": -4.968224791313158,
+     "custos_pct_do_capital": 37.18284334992295,
+     "rotatividade": 246.0,
+     "operacoes": 123,
+     "acerto_pct": 56.09756097560976,
+     "expectativa_pct": -0.2513771711545308,
+     "fator_de_lucro": 0.8241803044266985,
+     "drawdown_max_pct": 48.786534679449304,
+     "sharpe": -0.23642196399840204,
+     "sortino": -0.3439237690155105,
+     "exposicao_pct": 46.468401486988846,
+     "capital_inicial": 10000.0,
+     "capital_final": 6550.465603964349,
+     "calmar": -0.2740197323423466,
+     "contra_comprar_e_manter_pp": -45.3022210999314,
+     "percentil_no_controle_aleatorio": 23.5
+    },
+    "xgboost": {
+     "dias": 1076,
+     "retorno_liquido_pct": -60.75939800503794,
+     "retorno_bruto_pct": -37.977751356911284,
+     "custos_pct_do_capital": 45.64559703057393,
+     "rotatividade": 302.0,
+     "operacoes": 151,
+     "acerto_pct": 49.00662251655629,
+     "expectativa_pct": -0.507310457669109,
+     "fator_de_lucro": 0.6968094382008408,
+     "drawdown_max_pct": 70.35196852718337,
+     "sharpe": -0.6740519899880486,
+     "sortino": -0.933468242192086,
+     "exposicao_pct": 49.721189591078065,
+     "capital_inicial": 10000.0,
+     "capital_final": 3924.0601994962067,
+     "calmar": -0.38649420835467424,
+     "contra_comprar_e_manter_pp": -71.56627514461283,
+     "percentil_no_controle_aleatorio": 4.0
+    },
+    "lightgbm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -44.11889592558607,
+     "retorno_bruto_pct": -1.9213132222637874,
+     "custos_pct_do_capital": 56.2374905226787,
+     "rotatividade": 372.0,
+     "operacoes": 186,
+     "acerto_pct": 53.2258064516129,
+     "expectativa_pct": -0.2136827022593984,
+     "fator_de_lucro": 0.8447305638721739,
+     "drawdown_max_pct": 51.67609934204195,
+     "sharpe": -0.380965549344694,
+     "sortino": -0.5347914577441358,
+     "exposicao_pct": 51.486988847583646,
+     "capital_inicial": 10000.0,
+     "capital_final": 5588.110407441393,
+     "calmar": -0.3466655033953328,
+     "contra_comprar_e_manter_pp": -54.92577306516095,
+     "percentil_no_controle_aleatorio": 13.5
+    },
+    "catboost": {
+     "dias": 1076,
+     "retorno_liquido_pct": -54.972512469101645,
+     "retorno_bruto_pct": -25.336978361275207,
+     "custos_pct_do_capital": 50.48370638326315,
+     "rotatividade": 334.0,
+     "operacoes": 167,
+     "acerto_pct": 49.700598802395206,
+     "expectativa_pct": -0.37128679207535525,
+     "fator_de_lucro": 0.7588761447868282,
+     "drawdown_max_pct": 64.74032580868324,
+     "sharpe": -0.5654208696967763,
+     "sortino": -0.7703694738561064,
+     "exposicao_pct": 48.97769516728624,
+     "capital_inicial": 10000.0,
+     "capital_final": 4502.748753089836,
+     "calmar": -0.3662721359894062,
+     "contra_comprar_e_manter_pp": -65.77938960867654,
+     "percentil_no_controle_aleatorio": 7.5
+    },
+    "hmm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -45.005492467397325,
+     "retorno_bruto_pct": -44.57463380054949,
+     "custos_pct_do_capital": 0.7565926539530853,
+     "rotatividade": 5.0,
+     "operacoes": 3,
+     "acerto_pct": 0.0,
+     "expectativa_pct": -16.6947206745917,
+     "fator_de_lucro": 0.0,
+     "drawdown_max_pct": 61.63125765960822,
+     "sharpe": -0.4361954354406754,
+     "sortino": -0.59376451934967,
+     "exposicao_pct": 51.57992565055763,
+     "capital_inicial": 10000.0,
+     "capital_final": 5499.450753260267,
+     "calmar": -0.2978754786223854,
+     "contra_comprar_e_manter_pp": -55.81236960697221,
+     "percentil_no_controle_aleatorio": 13.5
+    },
+    "ensemble_media": {
+     "dias": 1076,
+     "retorno_liquido_pct": -43.274902840726234,
+     "retorno_bruto_pct": -8.772560481414404,
+     "custos_pct_do_capital": 47.459833632970074,
+     "rotatividade": 314.0,
+     "operacoes": 157,
+     "acerto_pct": 50.318471337579616,
+     "expectativa_pct": -0.2483768798491731,
+     "fator_de_lucro": 0.8321375623677665,
+     "drawdown_max_pct": 62.11317833957273,
+     "sharpe": -0.3410921260619519,
+     "sortino": -0.4817828858088186,
+     "exposicao_pct": 50.371747211895915,
+     "capital_inicial": 10000.0,
+     "capital_final": 5672.509715927376,
+     "calmar": -0.2816769086669965,
+     "contra_comprar_e_manter_pp": -54.08177998030112,
+     "percentil_no_controle_aleatorio": 15.5
+    },
+    "empilhamento": {
+     "dias": 1076,
+     "retorno_liquido_pct": -1.397834139802423,
+     "retorno_bruto_pct": 41.53120420319703,
+     "custos_pct_do_capital": 36.133708288957024,
+     "rotatividade": 239.0,
+     "operacoes": 120,
+     "acerto_pct": 46.666666666666664,
+     "expectativa_pct": 0.12274269161069794,
+     "fator_de_lucro": 1.0694436923094353,
+     "drawdown_max_pct": 45.44195996360932,
+     "sharpe": 0.17085187947197455,
+     "sortino": 0.2593872667233826,
+     "exposicao_pct": 64.77695167286245,
+     "capital_inicial": 10000.0,
+     "capital_final": 9860.216586019758,
+     "calmar": -0.010483248115017446,
+     "contra_comprar_e_manter_pp": -12.204711279377312,
+     "percentil_no_controle_aleatorio": 62.0
+    },
+    "lightgbm_optuna": {
+     "dias": 1076,
+     "retorno_liquido_pct": -17.068505790729805,
+     "retorno_bruto_pct": 34.85248126234433,
+     "custos_pct_do_capital": 48.51845464956163,
+     "rotatividade": 321.0,
+     "operacoes": 161,
+     "acerto_pct": 53.41614906832298,
+     "expectativa_pct": -0.0437493267633032,
+     "fator_de_lucro": 0.9642678940782201,
+     "drawdown_max_pct": 50.677809075512585,
+     "sharpe": -0.015925615554088366,
+     "sortino": -0.023446023523673136,
+     "exposicao_pct": 47.026022304832715,
+     "capital_inicial": 10000.0,
+     "capital_final": 8293.14942092702,
+     "calmar": -0.121381316083669,
+     "contra_comprar_e_manter_pp": -27.875382930304696,
+     "percentil_no_controle_aleatorio": 41.5
+    },
+    "regra_simples_20_50": {
+     "dias": 1076,
+     "retorno_liquido_pct": 62.486702494859344,
+     "retorno_bruto_pct": 68.74680829954339,
+     "custos_pct_do_capital": 3.7798502439907136,
+     "rotatividade": 26.0,
+     "operacoes": 13,
+     "acerto_pct": 53.84615384615385,
+     "expectativa_pct": 5.477495845642608,
+     "fator_de_lucro": 2.2496607467978014,
+     "drawdown_max_pct": 38.71686157608325,
+     "sharpe": 0.6550031315696248,
+     "sortino": 1.0192765149028864,
+     "exposicao_pct": 55.66914498141264,
+     "capital_inicial": 10000.0,
+     "capital_final": 16248.670249485935,
+     "calmar": 0.4623285940357744,
+     "contra_comprar_e_manter_pp": 51.67982535528446
+    },
+    "sempre_comprado": {
+     "dias": 1076,
+     "retorno_liquido_pct": 10.806877139574889,
+     "retorno_bruto_pct": 10.96747247986103,
+     "custos_pct_do_capital": 0.15121218306679954,
+     "rotatividade": 1.0,
+     "operacoes": 1,
+     "acerto_pct": 100.0,
+     "expectativa_pct": 10.806877139574889,
+     "fator_de_lucro": null,
+     "drawdown_max_pct": 65.44325803912035,
+     "sharpe": 0.3135537277360086,
+     "sortino": 0.45635744352292573,
+     "exposicao_pct": 100.0,
+     "capital_inicial": 10000.0,
+     "capital_final": 11080.687713957488,
+     "calmar": 0.054128110817743894,
+     "contra_comprar_e_manter_pp": 0.0
+    },
+    "caixa": {
+     "capital_inicial": 10000.0,
+     "capital_final": 10000.0,
+     "retorno_liquido_pct": 0.0,
+     "retorno_bruto_pct": 0.0,
+     "operacoes": 0,
+     "exposicao_pct": 0.0,
+     "contra_comprar_e_manter_pp": -10.806877139574889
+    },
+    "controle_aleatorio": {
+     "exposicao_alvo_pct": 50.82713754646841,
+     "retorno_liquido_mediano_pct": -11.32915106203548,
+     "p5_pct": -56.925932101705065,
+     "p95_pct": 58.870934193753634
+    }
+   },
+   "comprar_e_manter": {
+    "dias": 1076,
+    "retorno_liquido_pct": 10.806877139574889,
+    "retorno_bruto_pct": 10.96747247986103,
+    "custos_pct_do_capital": 0.15121218306679954,
+    "rotatividade": 1.0,
+    "operacoes": 1,
+    "acerto_pct": 100.0,
+    "expectativa_pct": 10.806877139574889,
+    "fator_de_lucro": null,
+    "drawdown_max_pct": 65.44325803912035,
+    "sharpe": 0.3135537277360086,
+    "sortino": 0.45635744352292573,
+    "exposicao_pct": 100.0
+   },
+   "calibracao": {
+    "logistica": {
+     "brier": 0.2524421445064191,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.6981265171588735,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 23,
+       "prob_media": 0.3699437765845425,
+       "frequencia_real": 0.43478260869565216
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 979,
+       "prob_media": 0.49679466264994165,
+       "frequencia_real": 0.5005107252298263
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 72,
+       "prob_media": 0.6368695254444867,
+       "frequencia_real": 0.5138888888888888
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 2,
+       "prob_media": 0.8335333668277476,
+       "frequencia_real": 1.0
+      }
+     ],
+     "acerto_pct": 51.02230483271375
+    },
+    "floresta_aleatoria": {
+     "brier": 0.2645078525580999,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.7242342920929228,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 192,
+       "prob_media": 0.3531692646164479,
+       "frequencia_real": 0.53125
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 688,
+       "prob_media": 0.49730886957945786,
+       "frequencia_real": 0.49709302325581395
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 189,
+       "prob_media": 0.6585601318078836,
+       "frequencia_real": 0.48677248677248675
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 7,
+       "prob_media": 0.8239236733154799,
+       "frequencia_real": 0.42857142857142855
+      }
+     ],
+     "acerto_pct": 48.88475836431227
+    },
+    "extra_trees": {
+     "brier": 0.25540453541850205,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.7042259061551683,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 32,
+       "prob_media": 0.38395101535566933,
+       "frequencia_real": 0.625
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 966,
+       "prob_media": 0.4941985864857732,
+       "frequencia_real": 0.5
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 78,
+       "prob_media": 0.6409178321852625,
+       "frequencia_real": 0.46153846153846156
+      }
+     ],
+     "acerto_pct": 49.721189591078065
+    },
+    "xgboost": {
+     "brier": 0.281514972448349,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.7667195200920105,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 10,
+       "prob_media": 0.1438312977552414,
+       "frequencia_real": 0.4
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 250,
+       "prob_media": 0.32825323939323425,
+       "frequencia_real": 0.536
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 510,
+       "prob_media": 0.4933813810348511,
+       "frequencia_real": 0.5
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 250,
+       "prob_media": 0.6868227124214172,
+       "frequencia_real": 0.452
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 56,
+       "prob_media": 0.850167453289032,
+       "frequencia_real": 0.5892857142857143
+      }
+     ],
+     "acerto_pct": 48.42007434944237
+    },
+    "lightgbm": {
+     "brier": 0.3001065052707256,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.8331033447590738,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 89,
+       "prob_media": 0.1405838964896705,
+       "frequencia_real": 0.5955056179775281
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 278,
+       "prob_media": 0.3050206740471882,
+       "frequencia_real": 0.45323741007194246
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 324,
+       "prob_media": 0.5007924373559416,
+       "frequencia_real": 0.5154320987654321
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 251,
+       "prob_media": 0.6909885779788386,
+       "frequencia_real": 0.5099601593625498
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 134,
+       "prob_media": 0.8763536819599583,
+       "frequencia_real": 0.48507462686567165
+      }
+     ],
+     "acerto_pct": 51.11524163568774
+    },
+    "catboost": {
+     "brier": 0.28035806619519194,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.7664125773054716,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 16,
+       "prob_media": 0.15029083866996773,
+       "frequencia_real": 0.5625
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 241,
+       "prob_media": 0.32645295568555605,
+       "frequencia_real": 0.5311203319502075
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 528,
+       "prob_media": 0.49564944400338784,
+       "frequencia_real": 0.4943181818181818
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 238,
+       "prob_media": 0.6840130126958147,
+       "frequencia_real": 0.47058823529411764
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 53,
+       "prob_media": 0.8623190154960696,
+       "frequencia_real": 0.5471698113207547
+      }
+     ],
+     "acerto_pct": 49.721189591078065
+    },
+    "hmm": {
+     "brier": 0.25067531425563655,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.6944987483524023,
+     "confiabilidade": [
+      {
+       "faixa": "0.4-0.6",
+       "n": 1076,
+       "prob_media": 0.5002682778338222,
+       "frequencia_real": 0.5009293680297398
+      }
+     ],
+     "acerto_pct": 48.234200743494426
+    },
+    "ensemble_media": {
+     "brier": 0.26575958838454206,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.7271112421733138,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 194,
+       "prob_media": 0.3502744714279965,
+       "frequencia_real": 0.5360824742268041
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 659,
+       "prob_media": 0.4966372010422037,
+       "frequencia_real": 0.5053110773899848
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 216,
+       "prob_media": 0.6731701326000659,
+       "frequencia_real": 0.4537037037037037
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 7,
+       "prob_media": 0.8229280814584781,
+       "frequencia_real": 0.5714285714285714
+      }
+     ],
+     "acerto_pct": 49.628252788104085
+    },
+    "empilhamento": {
+     "brier": 0.25041430311686175,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.6939804042375871,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 1,
+       "prob_media": 0.3945627042325209,
+       "frequencia_real": 0.0
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 1074,
+       "prob_media": 0.5079619543837777,
+       "frequencia_real": 0.5018621973929237
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 1,
+       "prob_media": 0.6012035496827766,
+       "frequencia_real": 0.0
+      }
+     ],
+     "acerto_pct": 49.814126394052046
+    },
+    "lightgbm_optuna": {
+     "brier": 0.25200103930661666,
+     "brier_constante_taxa_base": 0.24999993545504848,
+     "log_loss": 0.6971877243084401,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 1,
+       "prob_media": 0.39306132792186355,
+       "frequencia_real": 0.0
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 1074,
+       "prob_media": 0.4973435915615521,
+       "frequencia_real": 0.5009310986964618
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 1,
+       "prob_media": 0.600478718474627,
+       "frequencia_real": 1.0
+      }
+     ],
+     "acerto_pct": 49.814126394052046
+    }
+   },
+   "testes": [
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "logistica",
+     "contra": "regra_simples_20_50",
+     "media": -0.0007110569619371404,
+     "ic95": [
+      -0.0017497546024279487,
+      0.0002651671192975869
+     ],
+     "p_unilateral": 0.9094090590940906,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "floresta_aleatoria",
+     "contra": "regra_simples_20_50",
+     "media": -0.0008992251954751259,
+     "ic95": [
+      -0.001953303570259164,
+      0.00013436006144380386
+     ],
+     "p_unilateral": 0.955004499550045,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "extra_trees",
+     "contra": "regra_simples_20_50",
+     "media": -0.0008323438395045423,
+     "ic95": [
+      -0.0018805679168267277,
+      0.00019339401576775808
+     ],
+     "p_unilateral": 0.9388061193880612,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "xgboost",
+     "contra": "regra_simples_20_50",
+     "media": -0.001287638757111547,
+     "ic95": [
+      -0.002309828284919898,
+      -0.00024947808726669525
+     ],
+     "p_unilateral": 0.9927007299270073,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "lightgbm",
+     "contra": "regra_simples_20_50",
+     "media": -0.000975070932968636,
+     "ic95": [
+      -0.002090808071069173,
+      0.00014092109594310176
+     ],
+     "p_unilateral": 0.9555044495550445,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "catboost",
+     "contra": "regra_simples_20_50",
+     "media": -0.0011665683791641402,
+     "ic95": [
+      -0.002293763850486612,
+      -6.607151303950439e-05
+     ],
+     "p_unilateral": 0.9778022197780222,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "hmm",
+     "contra": "regra_simples_20_50",
+     "media": -0.0010064482120500646,
+     "ic95": [
+      -0.002194067544533111,
+      0.00015035177516372364
+     ],
+     "p_unilateral": 0.9543045695430457,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "ensemble_media",
+     "contra": "regra_simples_20_50",
+     "media": -0.0009483420440581004,
+     "ic95": [
+      -0.0020532217324126536,
+      0.00015142784616342946
+     ],
+     "p_unilateral": 0.9507049295070493,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "empilhamento",
+     "contra": "regra_simples_20_50",
+     "media": -0.00043247220746477685,
+     "ic95": [
+      -0.0014316500625327566,
+      0.0005321012534838489
+     ],
+     "p_unilateral": 0.7974202579742026,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "BTCUSDT",
+     "candidato": "lightgbm_optuna",
+     "contra": "regra_simples_20_50",
+     "media": -0.0006208317374373026,
+     "ic95": [
+      -0.001732213456929894,
+      0.00045285777690329845
+     ],
+     "p_unilateral": 0.8676132386761324,
+     "p_holm": 1.0
+    }
+   ],
+   "fontes": {
+    "metricas": {
+     "base": {
+      "dias": 1076,
+      "retorno_liquido_pct": -44.11889592558607,
+      "retorno_bruto_pct": -1.9213132222637874,
+      "custos_pct_do_capital": 56.2374905226787,
+      "rotatividade": 372.0,
+      "operacoes": 186,
+      "acerto_pct": 53.2258064516129,
+      "expectativa_pct": -0.2136827022593984,
+      "fator_de_lucro": 0.8447305638721739,
+      "drawdown_max_pct": 51.67609934204195,
+      "sharpe": -0.380965549344694,
+      "sortino": -0.5347914577441358,
+      "exposicao_pct": 51.486988847583646,
+      "capital_inicial": 10000.0,
+      "capital_final": 5588.110407441393,
+      "calmar": -0.3466655033953328,
+      "contra_comprar_e_manter_pp": -54.92577306516095
+     },
+     "microestrutura": {
+      "dias": 1076,
+      "retorno_liquido_pct": -46.389182546746724,
+      "retorno_bruto_pct": -0.9790865908475554,
+      "custos_pct_do_capital": 61.369944330446934,
+      "rotatividade": 406.0,
+      "operacoes": 203,
+      "acerto_pct": 49.75369458128079,
+      "expectativa_pct": -0.243721072883263,
+      "fator_de_lucro": 0.8134138336576764,
+      "drawdown_max_pct": 61.227080930464716,
+      "sharpe": -0.4569605383870898,
+      "sortino": -0.6538066335731685,
+      "exposicao_pct": 48.141263940520446,
+      "capital_inicial": 10000.0,
+      "capital_final": 5361.081745325327,
+      "calmar": -0.31131845183681495,
+      "contra_comprar_e_manter_pp": -57.19605968632161
+     },
+     "liquidez_volatilidade": {
+      "dias": 1076,
+      "retorno_liquido_pct": -38.33939108840323,
+      "retorno_bruto_pct": 4.375460343579229,
+      "custos_pct_do_capital": 52.60544423299075,
+      "rotatividade": 348.0,
+      "operacoes": 174,
+      "acerto_pct": 52.29885057471264,
+      "expectativa_pct": -0.16742440971686073,
+      "fator_de_lucro": 0.8928930310935891,
+      "drawdown_max_pct": 57.392796169953385,
+      "sharpe": -0.2457602985074868,
+      "sortino": -0.3451817271907561,
+      "exposicao_pct": 49.25650557620818,
+      "capital_inicial": 10000.0,
+      "capital_final": 6166.060891159677,
+      "calmar": -0.26357975620138235,
+      "contra_comprar_e_manter_pp": -49.14626822797812
+     },
+     "correlacao_entre_ativos": {
+      "dias": 1076,
+      "retorno_liquido_pct": -50.10559560669925,
+      "retorno_bruto_pct": -12.414685571191796,
+      "custos_pct_do_capital": 56.23486560107863,
+      "rotatividade": 372.0,
+      "operacoes": 186,
+      "acerto_pct": 49.46236559139785,
+      "expectativa_pct": -0.2825781460484665,
+      "fator_de_lucro": 0.8103669299007309,
+      "drawdown_max_pct": 58.97283704471947,
+      "sharpe": -0.4743347278878116,
+      "sortino": -0.6673205315574805,
+      "exposicao_pct": 50.371747211895915,
+      "capital_inicial": 10000.0,
+      "capital_final": 4989.440439330075,
+      "calmar": -0.3562619090085079,
+      "contra_comprar_e_manter_pp": -60.91247274627413
+     },
+     "derivativos": {
+      "dias": 1076,
+      "retorno_liquido_pct": -44.56491265772872,
+      "retorno_bruto_pct": -7.561492195403718,
+      "custos_pct_do_capital": 51.08985123964025,
+      "rotatividade": 338.0,
+      "operacoes": 169,
+      "acerto_pct": 53.84615384615385,
+      "expectativa_pct": -0.24914722386116056,
+      "fator_de_lucro": 0.8241684042010163,
+      "drawdown_max_pct": 58.87595581996132,
+      "sharpe": -0.389654177422661,
+      "sortino": -0.554086850186363,
+      "exposicao_pct": 51.85873605947955,
+      "capital_inicial": 10000.0,
+      "capital_final": 5543.508734227128,
+      "calmar": -0.30805709252213936,
+      "contra_comprar_e_manter_pp": -55.371789797303606
+     },
+     "macro": {
+      "dias": 1076,
+      "retorno_liquido_pct": -50.43981049909014,
+      "retorno_bruto_pct": -18.33590625099465,
+      "custos_pct_do_capital": 49.87557083907163,
+      "rotatividade": 330.0,
+      "operacoes": 165,
+      "acerto_pct": 51.515151515151516,
+      "expectativa_pct": -0.33376056295615014,
+      "fator_de_lucro": 0.7766194055449134,
+      "drawdown_max_pct": 62.833553704221416,
+      "sharpe": -0.45906717692115745,
+      "sortino": -0.6431745250634395,
+      "exposicao_pct": 50.8364312267658,
+      "capital_inicial": 10000.0,
+      "capital_final": 4956.0189500909855,
+      "calmar": -0.33723477099646915,
+      "contra_comprar_e_manter_pp": -61.24668763866503
+     },
+     "on_chain": {
+      "dias": 1076,
+      "retorno_liquido_pct": -41.3073349248794,
+      "retorno_bruto_pct": 2.053059171890159,
+      "custos_pct_do_capital": 55.326707683030406,
+      "rotatividade": 366.0,
+      "operacoes": 183,
+      "acerto_pct": 50.27322404371585,
+      "expectativa_pct": -0.17701624357257562,
+      "fator_de_lucro": 0.8811212859389498,
+      "drawdown_max_pct": 59.92722106028548,
+      "sharpe": -0.29006315422628426,
+      "sortino": -0.41241037893511484,
+      "exposicao_pct": 51.85873605947955,
+      "capital_inicial": 10000.0,
+      "capital_final": 5869.266507512061,
+      "calmar": -0.27593480871273707,
+      "contra_comprar_e_manter_pp": -52.114212064454286
+     }
+    },
+    "testes": [
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "microestrutura",
+      "contra": "lightgbm_base",
+      "media": -5.412843811573046e-05,
+      "ic95": [
+       -0.0007785948717858117,
+       0.000679405380900241
+      ],
+      "p_unilateral": 0.543945605439456,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "liquidez_volatilidade",
+      "contra": "lightgbm_base",
+      "media": 0.00011529045539109471,
+      "ic95": [
+       -0.0005219953944118566,
+       0.0007412240327279273
+      ],
+      "p_unilateral": 0.35256474352564743,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "correlacao_entre_ativos",
+      "contra": "lightgbm_base",
+      "media": -9.896445646978368e-05,
+      "ic95": [
+       -0.0006786807084750706,
+       0.0004884837433528405
+      ],
+      "p_unilateral": 0.630936906309369,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "derivativos",
+      "contra": "lightgbm_base",
+      "media": -8.050141236313444e-06,
+      "ic95": [
+       -0.0005732790573470093,
+       0.0005595058507346819
+      ],
+      "p_unilateral": 0.5122487751224878,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "macro",
+      "contra": "lightgbm_base",
+      "media": -9.545616455510645e-05,
+      "ic95": [
+       -0.0006296315566316924,
+       0.00042991903923611817
+      ],
+      "p_unilateral": 0.6305369463053695,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "BTCUSDT",
+      "familia": "on_chain",
+      "contra": "lightgbm_base",
+      "media": 6.938340873519604e-05,
+      "ic95": [
+       -0.0005290998939293144,
+       0.0006715084143601838
+      ],
+      "p_unilateral": 0.40385961403859616,
+      "p_holm": 1.0
+     }
+    ]
+   },
+   "tempo_de_processamento_s": {
+    "logistica": 0.15627503395080566,
+    "floresta_aleatoria": 8.094734191894531,
+    "extra_trees": 6.414180517196655,
+    "xgboost": 4.99878716468811,
+    "lightgbm": 1.230839490890503,
+    "catboost": 6.527300119400024,
+    "hmm": 3.141437292098999,
+    "ensemble_media": 0.0,
+    "empilhamento": 25.45889925956726,
+    "lightgbm_optuna": 13.22965693473816
+   },
+   "shap_ultima_janela": [
+    {
+     "atributo": "compra_agressora_5d",
+     "shap_medio_abs": 0.26566311916868074
+    },
+    {
+     "atributo": "ret60",
+     "shap_medio_abs": 0.218273167126854
+    },
+    {
+     "atributo": "ret1",
+     "shap_medio_abs": 0.1983685091911904
+    },
+    {
+     "atributo": "transacoes_rel30",
+     "shap_medio_abs": 0.19539995436116905
+    },
+    {
+     "atributo": "amplitude_5d",
+     "shap_medio_abs": 0.17920654551118967
+    },
+    {
+     "atributo": "amplitude",
+     "shap_medio_abs": 0.16105689154437064
+    },
+    {
+     "atributo": "volume_usdt_z30",
+     "shap_medio_abs": 0.14292909701541073
+    },
+    {
+     "atributo": "vol10_sobre_vol60",
+     "shap_medio_abs": 0.14045541922240642
+    },
+    {
+     "atributo": "outro_ret5",
+     "shap_medio_abs": 0.13525868497526414
+    },
+    {
+     "atributo": "ret90",
+     "shap_medio_abs": 0.12308197914556455
+    },
+    {
+     "atributo": "compra_agressora",
+     "shap_medio_abs": 0.11915768253146194
+    },
+    {
+     "atributo": "volume_rel20",
+     "shap_medio_abs": 0.1167315473506225
+    },
+    {
+     "atributo": "vol60",
+     "shap_medio_abs": 0.10971838365121772
+    },
+    {
+     "atributo": "negocios_rel20",
+     "shap_medio_abs": 0.10463032202972385
+    },
+    {
+     "atributo": "ret20",
+     "shap_medio_abs": 0.10282066533560132
+    },
+    {
+     "atributo": "corr30",
+     "shap_medio_abs": 0.10127390205574228
+    },
+    {
+     "atributo": "financiamento_7d",
+     "shap_medio_abs": 0.09986518047433732
+    },
+    {
+     "atributo": "dist_sma200",
+     "shap_medio_abs": 0.0986120574695739
+    },
+    {
+     "atributo": "outro_ret1",
+     "shap_medio_abs": 0.09633150970204664
+    },
+    {
+     "atributo": "financiamento_dia",
+     "shap_medio_abs": 0.09098936773025118
+    },
+    {
+     "atributo": "rsi14",
+     "shap_medio_abs": 0.08956795243912988
+    },
+    {
+     "atributo": "dist_sma50",
+     "shap_medio_abs": 0.07384271306976935
+    },
+    {
+     "atributo": "vol20",
+     "shap_medio_abs": 0.070393174718892
+    },
+    {
+     "atributo": "ret5",
+     "shap_medio_abs": 0.0699373630380233
+    },
+    {
+     "atributo": "juros10a_var20",
+     "shap_medio_abs": 0.06887620655503385
+    },
+    {
+     "atributo": "juros10a",
+     "shap_medio_abs": 0.054996248158819996
+    }
+   ],
+   "periodo_teste": [
+    1704067200000,
+    1797033600000
+   ]
+  },
+  "ETHUSDT": {
+   "metricas": {
+    "logistica": {
+     "dias": 1076,
+     "retorno_liquido_pct": -22.58820022698066,
+     "retorno_bruto_pct": 6.763767962103673,
+     "custos_pct_do_capital": 32.101650132295255,
+     "rotatividade": 212.0,
+     "operacoes": 106,
+     "acerto_pct": 54.71698113207547,
+     "expectativa_pct": 0.1859519690922881,
+     "fator_de_lucro": 1.069394227074068,
+     "drawdown_max_pct": 61.49906157154143,
+     "sharpe": 0.08140724543427708,
+     "sortino": 0.12499509955661067,
+     "exposicao_pct": 51.39405204460966,
+     "capital_inicial": 10000.0,
+     "capital_final": 7741.179977301934,
+     "calmar": -0.1352638377742328,
+     "contra_comprar_e_manter_pp": 13.9880545240688,
+     "percentil_no_controle_aleatorio": 68.0
+    },
+    "floresta_aleatoria": {
+     "dias": 1076,
+     "retorno_liquido_pct": -33.519947380646606,
+     "retorno_bruto_pct": 1.7979483710771405,
+     "custos_pct_do_capital": 42.57100257459271,
+     "rotatividade": 281.0,
+     "operacoes": 141,
+     "acerto_pct": 53.90070921985816,
+     "expectativa_pct": 0.03885909875549007,
+     "fator_de_lucro": 1.0165534859313212,
+     "drawdown_max_pct": 70.1713743303597,
+     "sharpe": 0.00020772921486411863,
+     "sortino": 0.000315500495403861,
+     "exposicao_pct": 47.11895910780669,
+     "capital_inicial": 10000.0,
+     "capital_final": 6648.005261935339,
+     "calmar": -0.18430621176061665,
+     "contra_comprar_e_manter_pp": 3.0563073704028554,
+     "percentil_no_controle_aleatorio": 55.50000000000001
+    },
+    "extra_trees": {
+     "dias": 1076,
+     "retorno_liquido_pct": -55.0620896756026,
+     "retorno_bruto_pct": -36.96250342282954,
+     "custos_pct_do_capital": 33.784261133078445,
+     "rotatividade": 223.0,
+     "operacoes": 112,
+     "acerto_pct": 57.14285714285714,
+     "expectativa_pct": -0.461524823148395,
+     "fator_de_lucro": 0.79746035320103,
+     "drawdown_max_pct": 64.73984031332695,
+     "sharpe": -0.28919918937595684,
+     "sortino": -0.4168018997708125,
+     "exposicao_pct": 48.605947955390334,
+     "capital_inicial": 10000.0,
+     "capital_final": 4493.79103243974,
+     "calmar": -0.36707061575397754,
+     "contra_comprar_e_manter_pp": -18.48583492455314,
+     "percentil_no_controle_aleatorio": 26.5
+    },
+    "xgboost": {
+     "dias": 1076,
+     "retorno_liquido_pct": -19.45132038820142,
+     "retorno_bruto_pct": 32.389331992915736,
+     "custos_pct_do_capital": 49.69019311631177,
+     "rotatividade": 328.0,
+     "operacoes": 164,
+     "acerto_pct": 53.04878048780488,
+     "expectativa_pct": 0.031191676133453895,
+     "fator_de_lucro": 1.0158948737323068,
+     "drawdown_max_pct": 72.84827365842492,
+     "sharpe": 0.10250588486411273,
+     "sortino": 0.15627852302471104,
+     "exposicao_pct": 46.28252788104089,
+     "capital_inicial": 10000.0,
+     "capital_final": 8054.867961179858,
+     "calmar": -0.09711780888616416,
+     "contra_comprar_e_manter_pp": 17.12493436284804,
+     "percentil_no_controle_aleatorio": 69.5
+    },
+    "lightgbm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -39.41842381077437,
+     "retorno_bruto_pct": -0.3171777796573294,
+     "custos_pct_do_capital": 49.69111923551749,
+     "rotatividade": 328.0,
+     "operacoes": 164,
+     "acerto_pct": 50.609756097560975,
+     "expectativa_pct": -0.12614977373856057,
+     "fator_de_lucro": 0.9363620890534985,
+     "drawdown_max_pct": 69.24223359962116,
+     "sharpe": -0.09540193630517316,
+     "sortino": -0.14334019827718184,
+     "exposicao_pct": 47.026022304832715,
+     "capital_inicial": 10000.0,
+     "capital_final": 6058.1576189225625,
+     "calmar": -0.22579195148911083,
+     "contra_comprar_e_manter_pp": -2.8421690597249096,
+     "percentil_no_controle_aleatorio": 47.5
+    },
+    "catboost": {
+     "dias": 1076,
+     "retorno_liquido_pct": -15.578824746840104,
+     "retorno_bruto_pct": 36.50855296570845,
+     "custos_pct_do_capital": 48.0295224986898,
+     "rotatividade": 317.0,
+     "operacoes": 159,
+     "acerto_pct": 55.34591194968554,
+     "expectativa_pct": 0.148898200390506,
+     "fator_de_lucro": 1.0682117358526606,
+     "drawdown_max_pct": 66.4332962880843,
+     "sharpe": 0.15970302998888866,
+     "sortino": 0.24643340776633146,
+     "exposicao_pct": 49.721189591078065,
+     "capital_inicial": 10000.0,
+     "capital_final": 8442.117525315989,
+     "calmar": -0.08403691287365257,
+     "contra_comprar_e_manter_pp": 20.997430004209356,
+     "percentil_no_controle_aleatorio": 72.5
+    },
+    "hmm": {
+     "dias": 1076,
+     "retorno_liquido_pct": -27.632016112910218,
+     "retorno_bruto_pct": -24.150237926966277,
+     "custos_pct_do_capital": 4.692807620756067,
+     "rotatividade": 31.0,
+     "operacoes": 16,
+     "acerto_pct": 56.25,
+     "expectativa_pct": 0.5582954552360141,
+     "fator_de_lucro": 1.0735442743638364,
+     "drawdown_max_pct": 63.56152112389659,
+     "sharpe": -0.03701964620899206,
+     "sortino": -0.05311104258621413,
+     "exposicao_pct": 39.03345724907063,
+     "capital_inicial": 10000.0,
+     "capital_final": 7236.798388708979,
+     "calmar": -0.16346701648039216,
+     "contra_comprar_e_manter_pp": 8.944238638139243,
+     "percentil_no_controle_aleatorio": 63.5
+    },
+    "ensemble_media": {
+     "dias": 1076,
+     "retorno_liquido_pct": -38.9337207571165,
+     "retorno_bruto_pct": -4.882970946972309,
+     "custos_pct_do_capital": 44.23559329913035,
+     "rotatividade": 292.0,
+     "operacoes": 146,
+     "acerto_pct": 50.68493150684932,
+     "expectativa_pct": -0.09528942633669235,
+     "fator_de_lucro": 0.9570203732917628,
+     "drawdown_max_pct": 72.84163244573827,
+     "sharpe": -0.06656858604170329,
+     "sortino": -0.10150566093649997,
+     "exposicao_pct": 47.39776951672863,
+     "capital_inicial": 10000.0,
+     "capital_final": 6106.62792428835,
+     "calmar": -0.21149951744382536,
+     "contra_comprar_e_manter_pp": -2.3574660060670354,
+     "percentil_no_controle_aleatorio": 48.5
+    },
+    "empilhamento": {
+     "dias": 1076,
+     "retorno_liquido_pct": -21.307161237992556,
+     "retorno_bruto_pct": 1.5010623967209424,
+     "custos_pct_do_capital": 25.436954280964553,
+     "rotatividade": 168.0,
+     "operacoes": 84,
+     "acerto_pct": 52.38095238095239,
+     "expectativa_pct": 0.15609716244113978,
+     "fator_de_lucro": 1.065045690939819,
+     "drawdown_max_pct": 63.22448851768225,
+     "sharpe": 0.11371239951054413,
+     "sortino": 0.1710218550441709,
+     "exposicao_pct": 59.94423791821561,
+     "capital_inicial": 10000.0,
+     "capital_final": 7869.283876200744,
+     "calmar": -0.12347638773395102,
+     "contra_comprar_e_manter_pp": 15.269093513056905,
+     "percentil_no_controle_aleatorio": 68.0
+    },
+    "lightgbm_optuna": {
+     "dias": 1076,
+     "retorno_liquido_pct": -64.33641486399007,
+     "retorno_bruto_pct": -43.428153286301374,
+     "custos_pct_do_capital": 46.04496617023551,
+     "rotatividade": 304.0,
+     "operacoes": 152,
+     "acerto_pct": 45.39473684210527,
+     "expectativa_pct": -0.4399019717092333,
+     "fator_de_lucro": 0.810526423029309,
+     "drawdown_max_pct": 74.84850738880142,
+     "sharpe": -0.37380539826854053,
+     "sortino": -0.5475650488491034,
+     "exposicao_pct": 51.765799256505574,
+     "capital_inicial": 10000.0,
+     "capital_final": 3566.3585136009924,
+     "calmar": -0.39430954531983653,
+     "contra_comprar_e_manter_pp": -27.76016011294061,
+     "percentil_no_controle_aleatorio": 13.0
+    },
+    "regra_simples_20_50": {
+     "dias": 1076,
+     "retorno_liquido_pct": 75.67581596219455,
+     "retorno_bruto_pct": 80.81525884163854,
+     "custos_pct_do_capital": 2.8797821257954452,
+     "rotatividade": 20.0,
+     "operacoes": 10,
+     "acerto_pct": 60.0,
+     "expectativa_pct": 8.180254041225318,
+     "fator_de_lucro": 2.461155268046341,
+     "drawdown_max_pct": 47.20598991707767,
+     "sharpe": 0.6581456256069187,
+     "sortino": 1.0487536030971116,
+     "exposicao_pct": 48.51301115241636,
+     "capital_inicial": 10000.0,
+     "capital_final": 17567.581596219454,
+     "calmar": 0.4461910265225856,
+     "contra_comprar_e_manter_pp": 112.25207071324401
+    },
+    "sempre_comprado": {
+     "dias": 1076,
+     "retorno_liquido_pct": -36.57625475104946,
+     "retorno_bruto_pct": -36.48279700421148,
+     "custos_pct_do_capital": 0.15166298241346518,
+     "rotatividade": 1.0,
+     "operacoes": 1,
+     "acerto_pct": 0.0,
+     "expectativa_pct": -36.57625475104946,
+     "fator_de_lucro": 0.0,
+     "drawdown_max_pct": 72.48011721684495,
+     "sharpe": 0.10679110665564326,
+     "sortino": 0.15884989721918116,
+     "exposicao_pct": 100.0,
+     "capital_inicial": 10000.0,
+     "capital_final": 6342.374524895054,
+     "calmar": -0.1974610217336547,
+     "contra_comprar_e_manter_pp": 0.0
+    },
+    "caixa": {
+     "capital_inicial": 10000.0,
+     "capital_final": 10000.0,
+     "retorno_liquido_pct": 0.0,
+     "retorno_bruto_pct": 0.0,
+     "operacoes": 0,
+     "exposicao_pct": 0.0,
+     "contra_comprar_e_manter_pp": 36.57625475104946
+    },
+    "controle_aleatorio": {
+     "exposicao_alvo_pct": 48.91263940520446,
+     "retorno_liquido_mediano_pct": -38.49131808011312,
+     "p5_pct": -72.31635067638172,
+     "p95_pct": 65.56676363043421
+    }
+   },
+   "comprar_e_manter": {
+    "dias": 1076,
+    "retorno_liquido_pct": -36.57625475104946,
+    "retorno_bruto_pct": -36.48279700421148,
+    "custos_pct_do_capital": 0.15166298241346518,
+    "rotatividade": 1.0,
+    "operacoes": 1,
+    "acerto_pct": 0.0,
+    "expectativa_pct": -36.57625475104946,
+    "fator_de_lucro": 0.0,
+    "drawdown_max_pct": 72.48011721684495,
+    "sharpe": 0.10679110665564326,
+    "sortino": 0.15884989721918116,
+    "exposicao_pct": 100.0
+   },
+   "calibracao": {
+    "logistica": {
+     "brier": 0.2552178923310994,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.7038346712454936,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 87,
+       "prob_media": 0.3615407634052353,
+       "frequencia_real": 0.4827586206896552
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 909,
+       "prob_media": 0.5036355763894547,
+       "frequencia_real": 0.5071507150715071
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 79,
+       "prob_media": 0.6294865879298049,
+       "frequencia_real": 0.5063291139240507
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 1,
+       "prob_media": 0.8595282388580044,
+       "frequencia_real": 1.0
+      }
+     ],
+     "acerto_pct": 48.97769516728624
+    },
+    "floresta_aleatoria": {
+     "brier": 0.26135919663900636,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.7171040657136041,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 235,
+       "prob_media": 0.34670933168996704,
+       "frequencia_real": 0.4978723404255319
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 652,
+       "prob_media": 0.4992743449150377,
+       "frequencia_real": 0.5030674846625767
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 189,
+       "prob_media": 0.6658165948943815,
+       "frequencia_real": 0.5238095238095238
+      }
+     ],
+     "acerto_pct": 48.698884758364315
+    },
+    "extra_trees": {
+     "brier": 0.25464695429921247,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.7026398932088422,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 94,
+       "prob_media": 0.37270811308162854,
+       "frequencia_real": 0.48936170212765956
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 909,
+       "prob_media": 0.4974589746682745,
+       "frequencia_real": 0.5038503850385039
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 73,
+       "prob_media": 0.6347532902034546,
+       "frequencia_real": 0.547945205479452
+      }
+     ],
+     "acerto_pct": 49.44237918215613
+    },
+    "xgboost": {
+     "brier": 0.27729731798171997,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.7594083547592163,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 47,
+       "prob_media": 0.13774527609348297,
+       "frequencia_real": 0.44680851063829785
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 305,
+       "prob_media": 0.3131570816040039,
+       "frequencia_real": 0.5016393442622951
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 450,
+       "prob_media": 0.4996161162853241,
+       "frequencia_real": 0.5088888888888888
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 237,
+       "prob_media": 0.6868119835853577,
+       "frequencia_real": 0.5063291139240507
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 37,
+       "prob_media": 0.8461771011352539,
+       "frequencia_real": 0.5675675675675675
+      }
+     ],
+     "acerto_pct": 50.09293680297397
+    },
+    "lightgbm": {
+     "brier": 0.3044958739769596,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.8438586675036839,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 168,
+       "prob_media": 0.132515193986639,
+       "frequencia_real": 0.5
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 254,
+       "prob_media": 0.30415484569257756,
+       "frequencia_real": 0.5275590551181102
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 283,
+       "prob_media": 0.49970598817025486,
+       "frequencia_real": 0.46996466431095407
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 233,
+       "prob_media": 0.6934508016337192,
+       "frequencia_real": 0.5150214592274678
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 138,
+       "prob_media": 0.8605145611287358,
+       "frequencia_real": 0.5289855072463768
+      }
+     ],
+     "acerto_pct": 50.65055762081785
+    },
+    "catboost": {
+     "brier": 0.2826627976905228,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.7771597207058023,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 74,
+       "prob_media": 0.1411469828683763,
+       "frequencia_real": 0.47297297297297297
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 257,
+       "prob_media": 0.3121241004535494,
+       "frequencia_real": 0.4980544747081712
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 434,
+       "prob_media": 0.5026164259266342,
+       "frequencia_real": 0.511520737327189
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 241,
+       "prob_media": 0.6834868458136184,
+       "frequencia_real": 0.4854771784232365
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 70,
+       "prob_media": 0.8561408189245504,
+       "frequencia_real": 0.6
+      }
+     ],
+     "acerto_pct": 49.25650557620818
+    },
+    "hmm": {
+     "brier": 0.250077839058692,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.6933028985314987,
+     "confiabilidade": [
+      {
+       "faixa": "0.4-0.6",
+       "n": 1076,
+       "prob_media": 0.49770624447125755,
+       "frequencia_real": 0.5055762081784386
+      }
+     ],
+     "acerto_pct": 50.09293680297397
+    },
+    "ensemble_media": {
+     "brier": 0.26530589798353726,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.726290917066897,
+     "confiabilidade": [
+      {
+       "faixa": "0.0-0.2",
+       "n": 5,
+       "prob_media": 0.19203303908923255,
+       "frequencia_real": 0.6
+      },
+      {
+       "faixa": "0.2-0.4",
+       "n": 278,
+       "prob_media": 0.33024730178353334,
+       "frequencia_real": 0.5107913669064749
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 560,
+       "prob_media": 0.501235524301322,
+       "frequencia_real": 0.49107142857142855
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 229,
+       "prob_media": 0.6707964775931811,
+       "frequencia_real": 0.5327510917030568
+      },
+      {
+       "faixa": "0.8-1.0",
+       "n": 4,
+       "prob_media": 0.8090249644444927,
+       "frequencia_real": 0.5
+      }
+     ],
+     "acerto_pct": 48.97769516728624
+    },
+    "empilhamento": {
+     "brier": 0.25224432922702306,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.6976671767421251,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 14,
+       "prob_media": 0.39606605732747413,
+       "frequencia_real": 0.5714285714285714
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 1051,
+       "prob_media": 0.5061049590811469,
+       "frequencia_real": 0.5033301617507137
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 11,
+       "prob_media": 0.6081069097944108,
+       "frequencia_real": 0.6363636363636364
+      }
+     ],
+     "acerto_pct": 49.628252788104085
+    },
+    "lightgbm_optuna": {
+     "brier": 0.251209597576163,
+     "brier_constante_taxa_base": 0.24997570360643567,
+     "log_loss": 0.6958133843914951,
+     "confiabilidade": [
+      {
+       "faixa": "0.2-0.4",
+       "n": 44,
+       "prob_media": 0.34248660675079867,
+       "frequencia_real": 0.4772727272727273
+      },
+      {
+       "faixa": "0.4-0.6",
+       "n": 997,
+       "prob_media": 0.5019152071996797,
+       "frequencia_real": 0.5025075225677031
+      },
+      {
+       "faixa": "0.6-0.8",
+       "n": 35,
+       "prob_media": 0.6594680559179874,
+       "frequencia_real": 0.6285714285714286
+      }
+     ],
+     "acerto_pct": 49.628252788104085
+    }
+   },
+   "testes": [
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "logistica",
+     "contra": "regra_simples_20_50",
+     "media": -0.0006548730191545467,
+     "ic95": [
+      -0.0023182558656167926,
+      0.0008968063299193963
+     ],
+     "p_unilateral": 0.789021097890211,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "floresta_aleatoria",
+     "contra": "regra_simples_20_50",
+     "media": -0.0007685208814362254,
+     "ic95": [
+      -0.002342974351779264,
+      0.0007908472055497667
+     ],
+     "p_unilateral": 0.8308169183081692,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "extra_trees",
+     "contra": "regra_simples_20_50",
+     "media": -0.0011674877403906666,
+     "ic95": [
+      -0.0026404486606571758,
+      0.0002127048666998283
+     ],
+     "p_unilateral": 0.9396060393960604,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "xgboost",
+     "contra": "regra_simples_20_50",
+     "media": -0.0006274797852577328,
+     "ic95": [
+      -0.002072054992387324,
+      0.0007980920933583207
+     ],
+     "p_unilateral": 0.7995200479952005,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "lightgbm",
+     "contra": "regra_simples_20_50",
+     "media": -0.0008989899352036094,
+     "ic95": [
+      -0.0023525609560396533,
+      0.0005266603401052728
+     ],
+     "p_unilateral": 0.8873112688731127,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "catboost",
+     "contra": "regra_simples_20_50",
+     "media": -0.0005322795199613529,
+     "ic95": [
+      -0.0019425446206284272,
+      0.0009039433962242381
+     ],
+     "p_unilateral": 0.7634236576342366,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "hmm",
+     "contra": "regra_simples_20_50",
+     "media": -0.0008128152719225427,
+     "ic95": [
+      -0.002172195524333448,
+      0.0005500772645406771
+     ],
+     "p_unilateral": 0.8779122087791221,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "ensemble_media",
+     "contra": "regra_simples_20_50",
+     "media": -0.0008635387348954777,
+     "ic95": [
+      -0.0023766984586018614,
+      0.0006506016703396865
+     ],
+     "p_unilateral": 0.8724127587241276,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "empilhamento",
+     "contra": "regra_simples_20_50",
+     "media": -0.0006017137378809381,
+     "ic95": [
+      -0.001966254849055876,
+      0.0007222702024387747
+     ],
+     "p_unilateral": 0.8044195580441956,
+     "p_holm": 1.0
+    },
+    {
+     "hipotese": "F62-M",
+     "ativo": "ETHUSDT",
+     "candidato": "lightgbm_optuna",
+     "contra": "regra_simples_20_50",
+     "media": -0.0013256158220107369,
+     "ic95": [
+      -0.0029205752230447206,
+      0.00020870704280330577
+     ],
+     "p_unilateral": 0.9512048795120488,
+     "p_holm": 1.0
+    }
+   ],
+   "fontes": {
+    "metricas": {
+     "base": {
+      "dias": 1076,
+      "retorno_liquido_pct": -39.41842381077437,
+      "retorno_bruto_pct": -0.3171777796573294,
+      "custos_pct_do_capital": 49.69111923551749,
+      "rotatividade": 328.0,
+      "operacoes": 164,
+      "acerto_pct": 50.609756097560975,
+      "expectativa_pct": -0.12614977373856057,
+      "fator_de_lucro": 0.9363620890534985,
+      "drawdown_max_pct": 69.24223359962116,
+      "sharpe": -0.09540193630517316,
+      "sortino": -0.14334019827718184,
+      "exposicao_pct": 47.026022304832715,
+      "capital_inicial": 10000.0,
+      "capital_final": 6058.1576189225625,
+      "calmar": -0.22579195148911083,
+      "contra_comprar_e_manter_pp": -2.8421690597249096
+     },
+     "microestrutura": {
+      "dias": 1076,
+      "retorno_liquido_pct": -11.678632204941897,
+      "retorno_bruto_pct": 50.97397762818061,
+      "custos_pct_do_capital": 53.63701791748503,
+      "rotatividade": 354.0,
+      "operacoes": 177,
+      "acerto_pct": 51.9774011299435,
+      "expectativa_pct": 0.09435796920886591,
+      "fator_de_lucro": 1.04950929544333,
+      "drawdown_max_pct": 60.490644134979064,
+      "sharpe": 0.16418680594270574,
+      "sortino": 0.24849532874154703,
+      "exposicao_pct": 47.76951672862453,
+      "capital_inicial": 10000.0,
+      "capital_final": 8832.13677950581,
+      "calmar": -0.06819566597529357,
+      "contra_comprar_e_manter_pp": 24.897622546107563
+     },
+     "liquidez_volatilidade": {
+      "dias": 1076,
+      "retorno_liquido_pct": -0.25851616886675144,
+      "retorno_bruto_pct": 69.69606795796435,
+      "custos_pct_do_capital": 53.03117743900986,
+      "rotatividade": 350.0,
+      "operacoes": 175,
+      "acerto_pct": 53.142857142857146,
+      "expectativa_pct": 0.16794438874264095,
+      "fator_de_lucro": 1.0879354026278591,
+      "drawdown_max_pct": 64.60472040445524,
+      "sharpe": 0.2527103345285704,
+      "sortino": 0.3912829607401285,
+      "exposicao_pct": 48.79182156133829,
+      "capital_inicial": 10000.0,
+      "capital_final": 9974.148383113325,
+      "calmar": -0.0013585491727144724,
+      "contra_comprar_e_manter_pp": 36.31773858218271
+     },
+     "correlacao_entre_ativos": {
+      "dias": 1076,
+      "retorno_liquido_pct": -6.0293677680066216,
+      "retorno_bruto_pct": 49.44866714505376,
+      "custos_pct_do_capital": 46.34995942988166,
+      "rotatividade": 306.0,
+      "operacoes": 153,
+      "acerto_pct": 50.98039215686274,
+      "expectativa_pct": 0.2105045959125077,
+      "fator_de_lucro": 1.1014783457765933,
+      "drawdown_max_pct": 54.97465519040854,
+      "sharpe": 0.21560222784961633,
+      "sortino": 0.32756751081497587,
+      "exposicao_pct": 49.628252788104085,
+      "capital_inicial": 10000.0,
+      "capital_final": 9397.063223199339,
+      "calmar": -0.0379709147957432,
+      "contra_comprar_e_manter_pp": 30.54688698304284
+     },
+     "derivativos": {
+      "dias": 1076,
+      "retorno_liquido_pct": -39.68281903276498,
+      "retorno_bruto_pct": 3.1068888841778275,
+      "custos_pct_do_capital": 53.628941471572475,
+      "rotatividade": 354.0,
+      "operacoes": 177,
+      "acerto_pct": 48.0225988700565,
+      "expectativa_pct": -0.12081952864906165,
+      "fator_de_lucro": 0.941561001967305,
+      "drawdown_max_pct": 73.06067579942412,
+      "sharpe": -0.09464983668735018,
+      "sortino": -0.14146940358835897,
+      "exposicao_pct": 48.51301115241636,
+      "capital_inicial": 10000.0,
+      "capital_final": 6031.718096723502,
+      "calmar": -0.2157031606556314,
+      "contra_comprar_e_manter_pp": -3.106564281715521
+     },
+     "macro": {
+      "dias": 1076,
+      "retorno_liquido_pct": -46.13746254439833,
+      "retorno_bruto_pct": -19.113915156677752,
+      "custos_pct_do_capital": 40.60303445894766,
+      "rotatividade": 268.0,
+      "operacoes": 134,
+      "acerto_pct": 50.74626865671642,
+      "expectativa_pct": -0.23473877196264434,
+      "fator_de_lucro": 0.8916364950728353,
+      "drawdown_max_pct": 65.92564703822205,
+      "sharpe": -0.18434499014799982,
+      "sortino": -0.2798287528074623,
+      "exposicao_pct": 44.330855018587364,
+      "capital_inicial": 10000.0,
+      "capital_final": 5386.253745560167,
+      "calmar": -0.2871781388987967,
+      "contra_comprar_e_manter_pp": -9.56120779334887
+     },
+     "on_chain": {
+      "dias": 1076,
+      "retorno_liquido_pct": -45.29351903683343,
+      "retorno_bruto_pct": -8.696576634065533,
+      "custos_pct_do_capital": 51.21204257647244,
+      "rotatividade": 338.0,
+      "operacoes": 169,
+      "acerto_pct": 52.071005917159766,
+      "expectativa_pct": -0.16702084929642763,
+      "fator_de_lucro": 0.917036967690819,
+      "drawdown_max_pct": 72.4435800434357,
+      "sharpe": -0.14071168056351555,
+      "sortino": -0.21079034154888804,
+      "exposicao_pct": 47.86245353159851,
+      "capital_inicial": 10000.0,
+      "capital_final": 5470.648096316657,
+      "calmar": -0.255422742275243,
+      "contra_comprar_e_manter_pp": -8.717264285783969
+     }
+    },
+    "testes": [
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "microestrutura",
+      "contra": "lightgbm_base",
+      "media": 0.00035594578194370736,
+      "ic95": [
+       -0.0005215954915415042,
+       0.0011777604938078576
+      ],
+      "p_unilateral": 0.20177982201779823,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "liquidez_volatilidade",
+      "contra": "lightgbm_base",
+      "media": 0.0004883024381177671,
+      "ic95": [
+       -0.0003646380956237949,
+       0.001360578032694545
+      ],
+      "p_unilateral": 0.1316868313168683,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "correlacao_entre_ativos",
+      "contra": "lightgbm_base",
+      "media": 0.00043623087957518094,
+      "ic95": [
+       -0.0003155986032266007,
+       0.001190511850983578
+      ],
+      "p_unilateral": 0.12868713128687131,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "derivativos",
+      "contra": "lightgbm_base",
+      "media": 4.1529466059857433e-07,
+      "ic95": [
+       -0.0008845212564938617,
+       0.0008784218018427028
+      ],
+      "p_unilateral": 0.5007499250074993,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "macro",
+      "contra": "lightgbm_base",
+      "media": -0.0001183623557501389,
+      "ic95": [
+       -0.0009497952895824768,
+       0.0007140522864382842
+      ],
+      "p_unilateral": 0.611038896110389,
+      "p_holm": 1.0
+     },
+     {
+      "hipotese": "F62-D",
+      "ativo": "ETHUSDT",
+      "familia": "on_chain",
+      "contra": "lightgbm_base",
+      "media": -6.90400651186202e-05,
+      "ic95": [
+       -0.0007884432842980698,
+       0.0006554435275197776
+      ],
+      "p_unilateral": 0.5667433256674332,
+      "p_holm": 1.0
+     }
+    ]
+   },
+   "tempo_de_processamento_s": {
+    "logistica": 0.07059836387634277,
+    "floresta_aleatoria": 7.047659397125244,
+    "extra_trees": 6.098485469818115,
+    "xgboost": 4.291344165802002,
+    "lightgbm": 0.8988606929779053,
+    "catboost": 5.858595609664917,
+    "hmm": 3.1138994693756104,
+    "ensemble_media": 0.0,
+    "empilhamento": 25.490862369537354,
+    "lightgbm_optuna": 15.096038103103638
+   },
+   "shap_ultima_janela": [
+    {
+     "atributo": "juros10a",
+     "shap_medio_abs": 0.3505324063514381
+    },
+    {
+     "atributo": "amplitude_5d",
+     "shap_medio_abs": 0.3189270958295676
+    },
+    {
+     "atributo": "vol20",
+     "shap_medio_abs": 0.2154826093125368
+    },
+    {
+     "atributo": "ret1",
+     "shap_medio_abs": 0.20950021880237588
+    },
+    {
+     "atributo": "compra_agressora",
+     "shap_medio_abs": 0.20168240866361117
+    },
+    {
+     "atributo": "ret60",
+     "shap_medio_abs": 0.17439161541012171
+    },
+    {
+     "atributo": "vol10_sobre_vol60",
+     "shap_medio_abs": 0.1706015674497056
+    },
+    {
+     "atributo": "ret5",
+     "shap_medio_abs": 0.14695245985937538
+    },
+    {
+     "atributo": "rsi14",
+     "shap_medio_abs": 0.14462615356785855
+    },
+    {
+     "atributo": "negocios_rel20",
+     "shap_medio_abs": 0.143876628981803
+    },
+    {
+     "atributo": "juros10a_var20",
+     "shap_medio_abs": 0.14024132380656718
+    },
+    {
+     "atributo": "amplitude",
+     "shap_medio_abs": 0.135272463729418
+    },
+    {
+     "atributo": "vol60",
+     "shap_medio_abs": 0.12947611541532536
+    },
+    {
+     "atributo": "ret20",
+     "shap_medio_abs": 0.127894887113545
+    },
+    {
+     "atributo": "outro_ret1",
+     "shap_medio_abs": 0.12667564603426074
+    },
+    {
+     "atributo": "compra_agressora_5d",
+     "shap_medio_abs": 0.11543635120080986
+    },
+    {
+     "atributo": "corr30",
+     "shap_medio_abs": 0.1130923221623408
+    },
+    {
+     "atributo": "volume_usdt_z30",
+     "shap_medio_abs": 0.10244666541660756
+    },
+    {
+     "atributo": "financiamento_dia",
+     "shap_medio_abs": 0.09719082720302559
+    },
+    {
+     "atributo": "outro_ret5",
+     "shap_medio_abs": 0.09641388616329169
+    },
+    {
+     "atributo": "transacoes_rel30",
+     "shap_medio_abs": 0.08323858824220313
+    },
+    {
+     "atributo": "volume_rel20",
+     "shap_medio_abs": 0.08087610373654358
+    },
+    {
+     "atributo": "ret90",
+     "shap_medio_abs": 0.0749929048152939
+    },
+    {
+     "atributo": "financiamento_7d",
+     "shap_medio_abs": 0.07052308893734818
+    },
+    {
+     "atributo": "dist_sma50",
+     "shap_medio_abs": 0.06356061243934238
+    },
+    {
+     "atributo": "dist_sma200",
+     "shap_medio_abs": 0.051970765811907245
+    }
+   ],
+   "periodo_teste": [
+    1704067200000,
+    1797033600000
+   ]
+  }
+ },
+ "tempo_total_s": 174.19862914085388
+}

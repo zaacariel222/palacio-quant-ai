@@ -1,0 +1,70 @@
+Model is not converging.  Current: 4456.467657995295 is not greater than 4456.969696673702. Delta is -0.5020386784071889
+Model is not converging.  Current: 4014.9610865052027 is not greater than 4015.421281773543. Delta is -0.4601952683401578
+Model is not converging.  Current: 4236.617411479382 is not greater than 4236.751562750049. Delta is -0.1341512706667345
+Model is not converging.  Current: 3992.7790566984904 is not greater than 3992.873104464551. Delta is -0.09404776606061205
+BTCUSDT ok 88 s
+ETHUSDT ok 174 s
+== BTCUSDT comprar e manter 10.8
+logistica              liq    -25.2% sharpe -0.11 dd  58.6 oper 144 expo  48.5 brier 0.2524/0.2500
+floresta_aleatoria     liq    -40.4% sharpe -0.29 dd  56.5 oper 146 expo  48.7 brier 0.2645/0.2500
+extra_trees            liq    -34.5% sharpe -0.24 dd  48.8 oper 123 expo  46.5 brier 0.2554/0.2500
+xgboost                liq    -60.8% sharpe -0.67 dd  70.4 oper 151 expo  49.7 brier 0.2815/0.2500
+lightgbm               liq    -44.1% sharpe -0.38 dd  51.7 oper 186 expo  51.5 brier 0.3001/0.2500
+catboost               liq    -55.0% sharpe -0.57 dd  64.7 oper 167 expo  49.0 brier 0.2804/0.2500
+hmm                    liq    -45.0% sharpe -0.44 dd  61.6 oper   3 expo  51.6 brier 0.2507/0.2500
+ensemble_media         liq    -43.3% sharpe -0.34 dd  62.1 oper 157 expo  50.4 brier 0.2658/0.2500
+empilhamento           liq     -1.4% sharpe  0.17 dd  45.4 oper 120 expo  64.8 brier 0.2504/0.2500
+lightgbm_optuna        liq    -17.1% sharpe -0.02 dd  50.7 oper 161 expo  47.0 brier 0.2520/0.2500
+regra_simples_20_50    liq     62.5% sharpe  0.66 dd  38.7 oper  13 expo  55.7 brier nan/nan
+sempre_comprado        liq     10.8% sharpe  0.31 dd  65.4 oper   1 expo 100.0 brier nan/nan
+controle aleatório {'exposicao_alvo_pct': 50.82713754646841, 'retorno_liquido_mediano_pct': -11.32915106203548, 'p5_pct': -56.925932101705065, 'p95_pct': 58.870934193753634}
+  M logistica -0.0711 p 0.909 holm 1.0
+  M floresta_aleatoria -0.0899 p 0.955 holm 1.0
+  M extra_trees -0.0832 p 0.939 holm 1.0
+  M xgboost -0.1288 p 0.993 holm 1.0
+  M lightgbm -0.0975 p 0.956 holm 1.0
+  M catboost -0.1167 p 0.978 holm 1.0
+  M hmm -0.1006 p 0.954 holm 1.0
+  M ensemble_media -0.0948 p 0.951 holm 1.0
+  M empilhamento -0.0432 p 0.797 holm 1.0
+  M lightgbm_optuna -0.0621 p 0.868 holm 1.0
+  D microestrutura -0.0054 p 0.544 holm 1.0
+  D liquidez_volatilidade 0.0115 p 0.353 holm 1.0
+  D correlacao_entre_ativos -0.0099 p 0.631 holm 1.0
+  D derivativos -0.0008 p 0.512 holm 1.0
+  D macro -0.0095 p 0.631 holm 1.0
+  D on_chain 0.0069 p 0.404 holm 1.0
+  tempos {'logistica': 0.2, 'floresta_aleatoria': 8.1, 'extra_trees': 6.4, 'xgboost': 5.0, 'lightgbm': 1.2, 'catboost': 6.5, 'hmm': 3.1, 'ensemble_media': 0.0, 'empilhamento': 25.5, 'lightgbm_optuna': 13.2}
+  shap [('compra_agressora_5d', 0.2657), ('ret60', 0.2183), ('ret1', 0.1984), ('transacoes_rel30', 0.1954), ('amplitude_5d', 0.1792), ('amplitude', 0.1611)]
+== ETHUSDT comprar e manter -36.6
+logistica              liq    -22.6% sharpe  0.08 dd  61.5 oper 106 expo  51.4 brier 0.2552/0.2500
+floresta_aleatoria     liq    -33.5% sharpe  0.00 dd  70.2 oper 141 expo  47.1 brier 0.2614/0.2500
+extra_trees            liq    -55.1% sharpe -0.29 dd  64.7 oper 112 expo  48.6 brier 0.2546/0.2500
+xgboost                liq    -19.5% sharpe  0.10 dd  72.8 oper 164 expo  46.3 brier 0.2773/0.2500
+lightgbm               liq    -39.4% sharpe -0.10 dd  69.2 oper 164 expo  47.0 brier 0.3045/0.2500
+catboost               liq    -15.6% sharpe  0.16 dd  66.4 oper 159 expo  49.7 brier 0.2827/0.2500
+hmm                    liq    -27.6% sharpe -0.04 dd  63.6 oper  16 expo  39.0 brier 0.2501/0.2500
+ensemble_media         liq    -38.9% sharpe -0.07 dd  72.8 oper 146 expo  47.4 brier 0.2653/0.2500
+empilhamento           liq    -21.3% sharpe  0.11 dd  63.2 oper  84 expo  59.9 brier 0.2522/0.2500
+lightgbm_optuna        liq    -64.3% sharpe -0.37 dd  74.8 oper 152 expo  51.8 brier 0.2512/0.2500
+regra_simples_20_50    liq     75.7% sharpe  0.66 dd  47.2 oper  10 expo  48.5 brier nan/nan
+sempre_comprado        liq    -36.6% sharpe  0.11 dd  72.5 oper   1 expo 100.0 brier nan/nan
+controle aleatório {'exposicao_alvo_pct': 48.91263940520446, 'retorno_liquido_mediano_pct': -38.49131808011312, 'p5_pct': -72.31635067638172, 'p95_pct': 65.56676363043421}
+  M logistica -0.0655 p 0.789 holm 1.0
+  M floresta_aleatoria -0.0769 p 0.831 holm 1.0
+  M extra_trees -0.1167 p 0.94 holm 1.0
+  M xgboost -0.0627 p 0.8 holm 1.0
+  M lightgbm -0.0899 p 0.887 holm 1.0
+  M catboost -0.0532 p 0.763 holm 1.0
+  M hmm -0.0813 p 0.878 holm 1.0
+  M ensemble_media -0.0864 p 0.872 holm 1.0
+  M empilhamento -0.0602 p 0.804 holm 1.0
+  M lightgbm_optuna -0.1326 p 0.951 holm 1.0
+  D microestrutura 0.0356 p 0.202 holm 1.0
+  D liquidez_volatilidade 0.0488 p 0.132 holm 1.0
+  D correlacao_entre_ativos 0.0436 p 0.129 holm 1.0
+  D derivativos 0.0 p 0.501 holm 1.0
+  D macro -0.0118 p 0.611 holm 1.0
+  D on_chain -0.0069 p 0.567 holm 1.0
+  tempos {'logistica': 0.1, 'floresta_aleatoria': 7.0, 'extra_trees': 6.1, 'xgboost': 4.3, 'lightgbm': 0.9, 'catboost': 5.9, 'hmm': 3.1, 'ensemble_media': 0.0, 'empilhamento': 25.5, 'lightgbm_optuna': 15.1}
+  shap [('juros10a', 0.3505), ('amplitude_5d', 0.3189), ('vol20', 0.2155), ('ret1', 0.2095), ('compra_agressora', 0.2017), ('ret60', 0.1744)]
