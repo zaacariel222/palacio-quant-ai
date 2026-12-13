@@ -8,6 +8,8 @@ from pathlib import Path
 
 from palacio.schemas import utcnow
 
+SHARED_MEMORY = "_COLETIVA"
+
 
 class Store:
     def __init__(self, path: str | Path = ":memory:"):

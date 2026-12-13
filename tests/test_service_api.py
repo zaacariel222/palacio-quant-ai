@@ -68,7 +68,8 @@ def test_api(tmp_path):
     assert client.get("/api/portfolio").status_code == 401
     for path in ("system/health", "agents", "agents/magnus", "portfolio", "market/BTCUSDT",
                  "indicators/BTCUSDT", "history", "decisions", "meetings", "strategies",
-                 "simulations", "performance", "risk", "audit", "costs"):
+                 "simulations", "performance", "risk", "audit", "costs", "memory/magnus",
+                 "memory/coletiva"):
         assert client.get(f"/api/{path}", headers=auth).status_code == 200, path
     assert len(client.get("/api/agents", headers=auth).json()) == 24
     assert client.post("/api/simulations/backtest", json={}, headers=auth).status_code == 422
@@ -98,7 +99,8 @@ def test_langgraph_matches_pipeline(tmp_path):
 
     service = make(tmp_path)
     captured = []
-    service.pipeline.run = lambda ctx: captured.append(ctx) or {"decision": {"action": "WAIT"}}
+    assert service.orchestrator == "langgraph"  # o serviço usa o grafo quando instalado
+    service._orchestrate = lambda ctx: captured.append(ctx) or {"decision": {"action": "WAIT"}}
     service.run_once()
     meeting = build_graph(service.pipeline).invoke(service.pipeline.initial(captured[0]))["meeting"]
     assert len(meeting["reports"]) == 24 and meeting["decision"]["action"] == "WAIT"

@@ -45,7 +45,13 @@ class Gateway:
     def usage(self, now: datetime | None = None) -> dict:
         day = (now or utcnow()).date().isoformat()
         rows = [r for r in self.store.events("ai_call") if r["at"].startswith(day)]
-        return {"day": day, "calls": len(rows),
+        by_agent: dict[str, dict] = {}
+        for r in rows:
+            item = by_agent.setdefault(r["agent"], {"calls": 0, "tokens": 0, "cost_usd": 0.0})
+            item["calls"] += 1
+            item["tokens"] += r["tokens"]
+            item["cost_usd"] += r["cost_usd"] or 0
+        return {"day": day, "calls": len(rows), "by_agent": by_agent,
                 "tokens": sum(r["tokens"] for r in rows),
                 "cost_usd": sum(r["cost_usd"] or 0 for r in rows),
                 "calls_without_price": sum(r["cost_usd"] is None for r in rows)}

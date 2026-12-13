@@ -14,6 +14,7 @@ from palacio.data.binance import INTERVAL_MS, SYMBOLS
 from palacio.quant.indicators import atr, ema, rsi, sma
 from palacio.research import GRIDS, evaluate
 from palacio.service import Service
+from palacio.store import SHARED_MEMORY
 
 
 class BacktestRequest(BaseModel):
@@ -78,7 +79,7 @@ def create_app(service: Service | None = None, token: str | None = None,
 
     @app.get("/health")
     def health():
-        state = svc.health()
+        state = svc.health(verify=False)
         return {k: state[k] for k in ("status", "mode", "real_money")}
 
     @api.get("/system/health")
@@ -169,6 +170,13 @@ def create_app(service: Service | None = None, token: str | None = None,
     def audit(event: str = "meeting", limit: int = Query(50, ge=1, le=500)):
         return {"chain_ok": svc.store.verify_audit(), "events": svc.store.events(event, limit)}
 
+    @api.get("/memory/{agent}")
+    def memory(agent: str, limit: int = Query(20, ge=1, le=200)):
+        name = SHARED_MEMORY if agent.lower() == "coletiva" else agent.upper()
+        if name != SHARED_MEMORY and name not in svc.agents:
+            raise HTTPException(404, "agente não encontrado")
+        return {"agent": agent, "entries": svc.store.recall(name, limit)}
+
     @api.get("/costs")
     def costs():
         return {**svc.gateway.usage(), "limits": svc.gateway.limits}
@@ -192,7 +200,7 @@ def create_app(service: Service | None = None, token: str | None = None,
                     sent = found[0]["at"]
                     await socket.send_json({"type": "meeting", "data": found[0]})
                 else:
-                    await socket.send_json({"type": "heartbeat", "data": svc.health()["status"]})
+                    await socket.send_json({"type": "heartbeat", "data": svc.health(verify=False)["status"]})
                 await asyncio.sleep(5)
         except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError):
             return

@@ -50,6 +50,12 @@ class Service:
         self.gateway = Gateway(config / "models.yaml", self.store)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1")
+        self.graph, self.orchestrator = None, "sequencial"
+        try:
+            from palacio.orchestrator.graph import build_graph
+            self.graph, self.orchestrator = build_graph(self.pipeline), "langgraph"
+        except ImportError:
+            pass
         self.lock = threading.Lock()
         self.last_cycle: str | None = None
         self.errors: dict[str, str] = {}
@@ -77,6 +83,19 @@ class Service:
             quotes[held] = self._quote(held, self._candles(held, utcnow()))
         return quotes, utcnow()
 
+    def _mark_positions(self, now) -> None:
+        held = list(self.broker.portfolio.positions)
+        if held:
+            quotes = {s: self._quote(s, self._candles(s, now)) for s in held}
+            self.broker.mark(quotes, utcnow())
+            self.store.put("marks", {**self.store.get("marks", {}),
+                                     **{s: str(q.price) for s, q in quotes.items()}})
+
+    def _orchestrate(self, context) -> dict:
+        if self.graph is None:
+            return self.pipeline.run(context)
+        return self.graph.invoke(self.pipeline.initial(context))["meeting"]
+
     def _peers(self, symbol) -> dict:
         return {other: {c.open_time: c.close for c in self.cache.load(other, self.interval, 300)}
                 for other in self.symbols if other != symbol}
@@ -98,6 +117,7 @@ class Service:
                     candles = self._candles(symbol, now)
                     key = f"last:{symbol}:{self.interval}"
                     if self.store.get(key) == candles[-1].open_time:
+                        self._mark_positions(now)  # acompanha perdas entre candles
                         self.errors.pop(symbol, None)
                         continue
                     quotes = {symbol: self._quote(symbol, candles)}
@@ -106,7 +126,7 @@ class Service:
                     self.broker.sync_halt()
                     # Marca antes: se o ciclo falhar no meio, o candle não é operado duas vezes.
                     self.store.put(key, candles[-1].open_time)
-                    meeting = self.pipeline.run(Context(
+                    meeting = self._orchestrate(Context(
                         symbol=symbol, interval=self.interval, candles=candles, quotes=quotes,
                         source=self.client.base_url, now=utcnow(),
                         portfolio=self.broker.portfolio, limits=self.limits,
@@ -159,9 +179,10 @@ class Service:
         return {**current,
                 "mode": "simulacao", "halted": self.store.get("halt", False)}
 
-    def health(self) -> dict:
+    def health(self, verify: bool = True) -> dict:
         stale = self.last_cycle is None
         return {"status": "degraded" if self.errors else "starting" if stale else "ok",
                 "mode": "simulacao", "real_money": False, "last_cycle": self.last_cycle,
-                "errors": self.errors, "audit_ok": self.store.verify_audit(),
+                "errors": self.errors, "audit_ok": self.store.verify_audit() if verify else None,
+                "orchestrator": self.orchestrator,
                 "halted": self.store.get("halt", False)}

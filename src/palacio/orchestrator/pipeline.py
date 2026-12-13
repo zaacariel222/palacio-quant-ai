@@ -14,7 +14,25 @@ from palacio.ai.providers import AIError
 from palacio.orchestrator.analysts import ANALYSTS, Context, missing
 from palacio.schemas import ORDER_ACTIONS, Action, AgentReport, Decision, Kind
 from palacio.simulation.broker import SimulatedBroker
-from palacio.store import Store
+from palacio.store import SHARED_MEMORY, Store
+
+# Quem cada membro do conselho ouve. A ordem das etapas garante que o remetente já falou.
+FIELD_AGENTS = tuple(fn.__name__.upper() for fn in ANALYSTS) + ("ORACLE", "PULSE")
+RISK_AGENTS = ("GUARDIAN", "CAPITAL", "SHIELD", "SENTINEL")
+HIERARCHY = {
+    "SUPERVISOR": FIELD_AGENTS,
+    "CHALLENGER": ("SUPERVISOR", *FIELD_AGENTS),
+    "STRATEGIST": ("SUPERVISOR", "CHALLENGER", *RISK_AGENTS),
+    "MAGNUS": ("SUPERVISOR", "CHALLENGER", "STRATEGIST", *RISK_AGENTS),
+}
+
+
+def hierarchy_messages(reports) -> list[dict]:
+    """Quem entregou relatório a quem neste ciclo (registro real, para auditoria e interface)."""
+    sent = {r.agent for r in reports}
+    routes = {**HIERARCHY, "EXECUTOR": ("MAGNUS",), "AUDITOR": ("EXECUTOR",)}
+    return [{"from": sender, "to": recipient}
+            for recipient, senders in routes.items() for sender in senders if sender in sent]
 
 
 class Pipeline:
@@ -141,6 +159,7 @@ class Pipeline:
             "ai_cost_usd": round(self.gateway.usage()["cost_usd"] - state["cost_start"], 6),
             "at": ctx.now.isoformat(), "duration_ms": round((time.monotonic() - state["started"]) * 1000),
             "reports": [r.model_dump(mode="json") for r in reports],
+            "messages": hierarchy_messages(reports),
             "decision": state["decision"].model_dump(mode="json"),
             "risk_approved": state["approved"], "risk_reasons": list(state["reasons"]),
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
@@ -148,6 +167,10 @@ class Pipeline:
         for r in reports:
             if r.status == "ok":
                 self.store.remember(r.agent, f"{ctx.symbol} {ctx.now:%Y-%m-%d %H:%M}: {r.summary}"[:500])
+        decision = state["decision"]
+        outcome = "executada" if state["fill"] else "vetada" if state["approved"] is False else "sem ordem"
+        self.store.remember(SHARED_MEMORY, f"{ctx.symbol} {ctx.now:%Y-%m-%d %H:%M}: "
+                            f"{decision.action} ({outcome}) - {decision.rationale}"[:400])
         self.store.log("meeting", meeting)
         return {"reports": reports, "meeting": meeting}
 
@@ -165,8 +188,8 @@ class Pipeline:
             return missing(ctx, name, "agente desconectado: IA não configurada", "desconectado")
         try:
             answer = self.gateway.ask(name, self.agents[name].system_prompt, data)
-        except AIError as exc:
-            self.store.log("agent_error", {"agent": name, "error": str(exc)})
+        except Exception as exc:  # qualquer falha de IA vira relatório de erro, nunca derruba o ciclo
+            self.store.log("agent_error", {"agent": name, "error": str(exc) if isinstance(exc, AIError) else repr(exc)})
             return missing(ctx, name, f"falha de IA: {exc}", "erro")
         return AgentReport(agent=name, summary=answer.summary, signal=answer.signal, mode="ia",
                            objections=tuple(answer.objections),
@@ -183,6 +206,7 @@ class Pipeline:
         ctx = state["ctx"]
         keys = ("agent", "status", "mode", "summary", "signal", "objections", "uncertainties")
         data = {"symbol": ctx.symbol, "has_position": ctx.symbol in ctx.portfolio.positions,
+                "shared_memory": self.store.recall(SHARED_MEMORY, 3),
                 "reports": [{k: v for k, v in r.model_dump(mode="json").items() if k in keys}
-                            for r in state["reports"]]}
+                            for r in state["reports"] if r.agent in HIERARCHY[name]]}
         return {"reports": [*state["reports"], self._ai(name, ctx, data)]}
