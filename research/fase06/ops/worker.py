@@ -1,0 +1,158 @@
+"""Fase 06 — trabalhador de teste prospectivo em SIMULAÇÃO (24 h/dia na VPS).
+
+O que faz, a cada hora:
+1. enfileira a tarefa da hora (fila em SQLite; tarefa idempotente pela hora do candle);
+2. baixa da API pública os candles de 1 h fechados que faltam (sem chave, sem custo);
+3. calcula, para cada configuração congelada em configs.json, a posição alvo e atualiza uma carteira
+   de papel (custos do cenário normal), gravando cada passo;
+4. grava checkpoint atômico (arquivo temporário + os.replace) e o batimento (heartbeat.json).
+
+Recuperação: ao reiniciar (systemd Restart=always) relê o checkpoint e processa as horas que faltaram.
+Segurança: não importa nenhum módulo de ordens, não lê credencial, não altera limite de risco nem
+estratégia de produção. As configurações vêm de configs.json, escrito por pessoa; nada é promovido aqui.
+
+Uso: python research/fase06/ops/worker.py [--uma-vez]
+"""
+from __future__ import annotations
+
+import json
+import os
+import signal
+import sqlite3
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import lab  # noqa: E402
+
+RUNTIME = Path(os.environ.get("PALACIO_PESQUISA_DIR", HERE.parent / "runtime"))
+CONFIGS = Path(os.environ.get("PALACIO_PESQUISA_CONFIGS", HERE / "configs.json"))
+API = "https://data-api.binance.vision/api/v3/klines"
+HOUR = 3_600_000
+HISTORY = 400 * 24  # candles de 1 h mantidos por ativo (suficiente para média de 300 dias no diário)
+STOP = False
+
+
+def _stop(*_):
+    global STOP
+    STOP = True
+
+
+def db() -> sqlite3.Connection:
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(str(RUNTIME / "prospectivo.sqlite"))
+    con.execute("PRAGMA journal_mode=WAL")
+    con.executescript("""
+    CREATE TABLE IF NOT EXISTS candles (simbolo TEXT, t INTEGER, o REAL, h REAL, l REAL, c REAL, v REAL, qv REAL,
+                                        PRIMARY KEY (simbolo, t));
+    CREATE TABLE IF NOT EXISTS fila (hora INTEGER PRIMARY KEY, estado TEXT NOT NULL CHECK (estado IN ('pendente','feito','erro')),
+                                     tentativas INTEGER NOT NULL DEFAULT 0, erro TEXT);
+    CREATE TABLE IF NOT EXISTS passos (config TEXT, hora INTEGER, posicao REAL, retorno_liquido REAL, patrimonio REAL,
+                                       PRIMARY KEY (config, hora));
+    """)
+    return con
+
+
+def fetch_missing(con: sqlite3.Connection, symbol: str, now_ms: int) -> int:
+    last = con.execute("SELECT MAX(t) FROM candles WHERE simbolo = ?", (symbol,)).fetchone()[0]
+    start = (last + HOUR) if last else now_ms - HISTORY * HOUR
+    added = 0
+    while start < now_ms - HOUR:
+        url = f"{API}?symbol={symbol}&interval=1h&startTime={start}&limit=1000"
+        with urllib.request.urlopen(url, timeout=30) as r:
+            page = json.loads(r.read())
+        page = [k for k in page if k[6] < now_ms]  # só candles fechados
+        if not page:
+            break
+        con.executemany("INSERT OR IGNORE INTO candles VALUES (?,?,?,?,?,?,?,?)",
+                        [(symbol, k[0], *(float(x) for x in k[1:6]), float(k[7])) for k in page])
+        added += len(page)
+        start = page[-1][0] + HOUR
+    con.execute("DELETE FROM candles WHERE simbolo = ? AND t < ?", (symbol, now_ms - (HISTORY + 48) * HOUR))
+    con.commit()
+    return added
+
+
+def bars(con: sqlite3.Connection, symbol: str) -> lab.Bars:
+    rows = np.array(con.execute("SELECT t,o,h,l,c,v,qv FROM candles WHERE simbolo = ? ORDER BY t", (symbol,)).fetchall(), dtype=float)
+    return lab.Bars(symbol, "1h", rows[:, 0].astype(np.int64), *(rows[:, i] for i in range(1, 7)))
+
+
+def load_checkpoint() -> dict:
+    p = RUNTIME / "checkpoint.json"
+    return json.loads(p.read_text("utf-8")) if p.exists() else {"carteiras": {}}
+
+
+def save_checkpoint(state: dict) -> None:
+    tmp = RUNTIME / "checkpoint.json.tmp"
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1), "utf-8")
+    os.replace(tmp, RUNTIME / "checkpoint.json")  # atômico: nunca fica meio escrito
+
+
+def heartbeat(status: str, extra: dict | None = None) -> None:
+    tmp = RUNTIME / "heartbeat.json.tmp"
+    tmp.write_text(json.dumps({"ts": time.time(), "estado": status, **(extra or {})}, ensure_ascii=False), "utf-8")
+    os.replace(tmp, RUNTIME / "heartbeat.json")
+
+
+def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict) -> None:
+    by_symbol: dict[str, lab.Bars] = {}
+    for cfg in configs:
+        sym = cfg["ativo"]
+        if sym not in by_symbol:
+            fetch_missing(con, sym, hour_ms + HOUR)
+            by_symbol[sym] = bars(con, sym)
+        b = lab.resample(by_symbol[sym], cfg["tf"])
+        param = tuple(cfg["parametro"]) if isinstance(cfg["parametro"], list) else cfg["parametro"]
+        target = lab.signal(cfg["familia"], b, param)
+        res = lab.simulate(b, target, "normal")
+        key = f'{cfg["familia"]}/{cfg["tf"]}/{sym}/{json.dumps(cfg["parametro"])}'
+        wallet = state["carteiras"].setdefault(key, {"patrimonio": 10_000.0, "ultimo_t": int(b.t[-2]) if len(b) > 1 else 0})
+        new = np.flatnonzero(b.t > wallet["ultimo_t"])
+        new = new[new < len(b) - 1]  # o retorno do último candle só existe quando o próximo abrir
+        for i in new:
+            wallet["patrimonio"] *= 1 + float(res.net[i])
+            con.execute("INSERT OR IGNORE INTO passos VALUES (?,?,?,?,?)", (key, int(b.t[i]), float(res.pos[i]), float(res.net[i]), wallet["patrimonio"]))
+            wallet["ultimo_t"] = int(b.t[i])
+    con.commit()
+
+
+def main() -> None:
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+    con = db()
+    configs = json.loads(CONFIGS.read_text("utf-8"))["configuracoes"] if CONFIGS.exists() else []
+    state = load_checkpoint()
+    heartbeat("iniciado", {"configuracoes": len(configs)})
+    while not STOP:
+        now = int(time.time() * 1000)
+        hour = now - now % HOUR - HOUR  # último candle de 1 h fechado
+        con.execute("INSERT OR IGNORE INTO fila (hora, estado) VALUES (?, 'pendente')", (hour,))
+        con.commit()
+        for (h,) in con.execute("SELECT hora FROM fila WHERE estado != 'feito' AND tentativas < 5 ORDER BY hora").fetchall():
+            try:
+                step(con, h, configs, state)
+                save_checkpoint(state)
+                con.execute("UPDATE fila SET estado = 'feito' WHERE hora = ?", (h,))
+            except Exception as exc:  # erro registrado e tentado de novo na próxima volta
+                con.execute("UPDATE fila SET estado = 'erro', tentativas = tentativas + 1, erro = ? WHERE hora = ?", (repr(exc)[:500], h))
+            con.commit()
+        heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs)})
+        if "--uma-vez" in sys.argv:
+            break
+        wait = HOUR - (time.time() * 1000 % HOUR) + 120_000  # 2 min depois do fechamento
+        for _ in range(int(wait / 1000)):
+            if STOP:
+                break
+            time.sleep(1)
+    heartbeat("parado")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

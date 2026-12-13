@@ -1,0 +1,25 @@
+# Fase 06 — trabalhador de teste prospectivo (SOMENTE SIMULAÇÃO). Instalar em /etc/systemd/system/.
+[Unit]
+Description=Palacio Quant AI - pesquisa prospectiva em simulacao
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=palacio
+WorkingDirectory=/opt/palacio-quant-ai
+Environment=PALACIO_PESQUISA_DIR=/var/lib/palacio-pesquisa
+ExecStart=/opt/palacio-quant-ai/.venv/bin/python research/fase06/ops/worker.py
+Restart=always
+RestartSec=30
+# Isolamento: sem acesso de escrita ao sistema além do diretório de estado; sem novos privilégios.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/palacio-pesquisa
+PrivateTmp=true
+MemoryMax=2G
+CPUQuota=150%
+
+[Install]
+WantedBy=multi-user.target

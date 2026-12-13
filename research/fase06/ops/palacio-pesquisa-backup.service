@@ -1,0 +1,9 @@
+[Unit]
+Description=Palacio Quant AI - backup da pesquisa
+
+[Service]
+Type=oneshot
+User=palacio
+Environment=PALACIO_PESQUISA_DIR=/var/lib/palacio-pesquisa
+EnvironmentFile=-/etc/palacio/backup.env
+ExecStart=/opt/palacio-quant-ai/research/fase06/ops/backup.sh
