@@ -4,16 +4,16 @@
 default: [claude, openai, grok, gemini, local]
 agents:
   ORACLE:     {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 500, daily_tokens: 100000, memory_entries: 3}
-  PULSE:      {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 400, daily_tokens: 60000, memory_entries: 3}
+  PULSE:      {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 400, daily_tokens: 80000, memory_entries: 3}
   SUPERVISOR: {route: ["claude:claude-haiku-5-5", local], max_output_tokens: 700, daily_tokens: 150000, memory_entries: 3}
   CHALLENGER: {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 150000, memory_entries: 3}
   STRATEGIST: {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 100000, memory_entries: 3}
-  MAGNUS:     {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 100000, memory_entries: 5}
+  MAGNUS:     {route: ["claude:claude-sonnet-5-5", local], max_output_tokens: 700, daily_tokens: 120000, memory_entries: 5}
 limits:
   max_output_tokens: 700
   max_input_chars: 24000
   timeout_seconds: 30
-  daily_token_budget: 500000
+  daily_token_budget: 700000   # 48 reuniões/dia usam até ~495 mil; o resto fica para a conversa
   # Valor inicial do painel. Sem PALACIO_AI_MAX_DAILY_USD e autorização do proprietário, nada pago roda.
   daily_cost_budget_usd: 2.00
 # USD por milhão de tokens (entrada, saída). Modelo pago sem preço aqui (ou no painel) fica bloqueado.

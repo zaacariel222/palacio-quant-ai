@@ -212,6 +212,8 @@ Pelo WebSocket chegam os mesmos códigos, mais `origin_not_allowed`.
 
 ## 6. Publicar o backend
 
+Passo a passo detalhado: [docs/IMPLANTACAO.md](docs/IMPLANTACAO.md).
+
 1. Servidor Linux com Docker e portas 80/443 abertas (custo a ser aprovado pelo proprietário).
 2. DNS: registro `A` de `api.quant.palaciododigital.com.br` para o IP do servidor.
 3. No Supabase, ative chaves JWT assimétricas (ES256). Projeto antigo com HS256: preencha `SUPABASE_JWT_SECRET`.

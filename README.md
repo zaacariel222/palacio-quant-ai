@@ -15,6 +15,7 @@ cp .env.example .env                    # preencha POSTGRES_PASSWORD e SUPABASE_
 docker compose up -d --build            # API em http://127.0.0.1:8000/docs · painel de IA em /painel
 ```
 
+- [Implantação passo a passo e consumo estimado](docs/IMPLANTACAO.md)
 - [Conectar o Lovable](LOVABLE_CONNECTION_GUIDE.md)
 - [Estado, pendências, custos e execução](PROJECT_STATUS.md)
 - [Orientações para quem continuar](CLAUDE.md) · [Risco](docs/risco.md)

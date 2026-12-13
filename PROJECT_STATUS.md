@@ -25,7 +25,7 @@ Backend oficial: branch `integration/palacio-quant-official`. `main` segue intoc
 Sem IA, ORACLE e PULSE usam regras sobre fontes públicas; os do Conselho ficam desconectados e a decisão é WAIT
 (ou regras fixas, com `PALACIO_RULES_FALLBACK=1`).
 
-## Depende do proprietário
+## Depende do proprietário (passo a passo em `docs/IMPLANTACAO.md`)
 1. Servidor e DNS para `api.quant.palaciododigital.com.br` (custo a aprovar).
 2. Projeto Supabase: URL e papel `proprietario` na primeira conta.
 3. Domínio do Lovable para `PALACIO_CORS_ORIGINS`, e teste com o frontend real.
