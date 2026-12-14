@@ -1,0 +1,2 @@
+parada local: 2026-12-14T14:20:55Z
+84fca687e893e760771763edb1f1fa674b396dbb025408201e554b2095dd1e3d *evidencia064/handover/palacio-preservacao-20261214T142124Z.tar.gz

@@ -1,0 +1,52 @@
+2026-12-14T14:05:27 BTCUSDT 69535c3c6ea94a659370dd410697837b WAIT | WAIT: MAGNUS sem decisão válida (desconectado): agente desconectado (claude: chave ausente no servid
+   ATLAS       ok            BTCUSDT: preço 46888.01, variação em 24 candles -2.08%, ATR 0.75%. Qualidade: 0 lacuna(s),
+   LEVIATHAN   ok            rede Bitcoin em 24h: 12984 transações, 5128 BTC movimentados; taxa para 1 h 1 sat/vB (rápi
+   MACRO       ok            inflação dos EUA em 12 meses 3.68% (2026-11); juro médio das Treasury Bills 4.101% (2026-1
+   VISION      ok            sem padrão reconhecido; RSI 36.7; histograma MACD -62.7373; Bollinger 46579.3843-48237.488
+   TREND       ok            SMA10=47097.7430 SMA30=47571.6740 ADX=22.9
+   VOLUME      ok            volume 1.41x a média de 20; OBV -107148.10; VWAP(24) 47488.7428
+   FLOW        ok            spread 0.0000%, desequilíbrio do livro +0.17
+   LEVELS      ok            suporte 46691.23, resistência 48164.16, Fibonacci 61,8% 47253.8893: dentro da faixa
+   EINSTEIN    ok            retorno médio -0.0764%, t=-1.26: não significativo
+   CHRONOS     ok            SMA 10/30 na janela: retorno 7.16% vs comprar e manter -21.83%, 4 operações
+   MULTIVERSE  ok            cenários de preço em 24 candles: p1 -13.44%, p99 9.76%, prob. de queda 65.1%
+   NEURAL      ok            logística: acerto no teste 59.3% (base 46.9%), prob. de alta 43.4%
+   GUARDIAN    ok            patrimônio 10000.00, drawdown 0.00%
+   CAPITAL     ok            exposição 0.00% em 0 ativo(s)
+   SHIELD      ok            sem posição em BTCUSDT
+   SENTINEL    ok            dados íntegros
+   ORACLE      ok            11 manchetes em 24h (mercado: 9, geral: 2); mais recente (Cointelegraph): Strategy buys 50
+   PULSE       ok            Fear & Greed Index: 6/100 (Extreme Fear)
+   SUPERVISOR  desconectado  agente desconectado (claude: chave ausente no servidor)
+   CHALLENGER  desconectado  agente desconectado (claude: chave ausente no servidor)
+   STRATEGIST  desconectado  agente desconectado (claude: chave ausente no servidor)
+   MAGNUS      desconectado  agente desconectado (claude: chave ausente no servidor)
+   EXECUTOR    ok            nenhuma ordem
+   AUDITOR     ok            19 relatórios válidos; sem contribuição: SUPERVISOR, CHALLENGER, STRATEGIST, MAGNUS
+   ok: 20 de 24
+2026-12-14T14:05:33 ETHUSDT eddaa523a97c4f9eb31ab88df53e5287 WAIT | WAIT: MAGNUS sem decisão válida (desconectado): agente desconectado (claude: chave ausente no servid
+   ATLAS       ok            ETHUSDT: preço 1452.75, variação em 24 candles -1.90%, ATR 0.82%, correlação com BTCUSDT 0
+   LEVIATHAN   ok            rede Bitcoin em 24h: 12984 transações, 5128 BTC movimentados; taxa para 1 h 1 sat/vB (rápi
+   MACRO       ok            inflação dos EUA em 12 meses 3.68% (2026-11); juro médio das Treasury Bills 4.101% (2026-1
+   VISION      ok            sem padrão reconhecido; RSI 39.4; histograma MACD -3.1129; Bollinger 1448.4365-1492.7025
+   TREND       ok            SMA10=1466.8930 SMA30=1473.1647 ADX=14.3
+   VOLUME      ok            volume 1.01x a média de 20; OBV -149337.55; VWAP(24) 1472.1662
+   FLOW        ok            spread 0.0007%, desequilíbrio do livro +0.19
+   LEVELS      ok            suporte 1447.55, resistência 1490.31, Fibonacci 61,8% 1463.8843: dentro da faixa
+   EINSTEIN    ok            retorno médio -0.0404%, t=-0.67: não significativo
+   CHRONOS     ok            SMA 10/30 na janela: retorno -0.74% vs comprar e manter -12.94%, 4 operações
+   MULTIVERSE  ok            cenários de preço em 24 candles: p1 -13.43%, p99 10.13%, prob. de queda 57.6%
+   NEURAL      ok            logística: acerto no teste 42.0% (base 43.2%), prob. de alta 46.4%
+   GUARDIAN    ok            patrimônio 10000.00, drawdown 0.00%
+   CAPITAL     ok            exposição 0.00% em 0 ativo(s)
+   SHIELD      ok            sem posição em ETHUSDT
+   SENTINEL    ok            dados íntegros
+   ORACLE      ok            11 manchetes em 24h (mercado: 9, geral: 2); mais recente (Cointelegraph): Strategy buys 50
+   PULSE       ok            Fear & Greed Index: 6/100 (Extreme Fear)
+   SUPERVISOR  desconectado  agente desconectado (claude: chave ausente no servidor)
+   CHALLENGER  desconectado  agente desconectado (claude: chave ausente no servidor)
+   STRATEGIST  desconectado  agente desconectado (claude: chave ausente no servidor)
+   MAGNUS      desconectado  agente desconectado (claude: chave ausente no servidor)
+   EXECUTOR    ok            nenhuma ordem
+   AUDITOR     ok            19 relatórios válidos; sem contribuição: SUPERVISOR, CHALLENGER, STRATEGIST, MAGNUS
+   ok: 20 de 24

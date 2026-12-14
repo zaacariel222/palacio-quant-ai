@@ -1,0 +1,11 @@
+em: 2026-12-14T14:24:08Z  commit: 0503b32
+reunioes=2 ciclos_distintos=2 repetidas_ativo_hora=0
+checkpoint last:BTCUSDT:1h=1797253200000
+checkpoint last:ETHUSDT:1h=1797253200000
+ordens=0 fills=0 memoria=42
+por_ativo_hora BTCUSDT 2026-12-14T14 1
+por_ativo_hora ETHUSDT 2026-12-14T14 1
+pesquisa fila=12 fila_feita=12 passos=5 previsoes=6 resultados=2 repetidos_passos=0
+pesquisa repetidos_fila=0 ultima_feita=1797253200000
+pesquisa checkpoint {"carteiras": {"tendencia/1d/BTCUSDT/[20, 50]": {"patrimonio": 10000.0, "ultimo_t": 1797033600000}, "regime/4h/ETHUSDT/200": {"patrimonio": 10000.0, "ultimo_t": 1797220800000}}}
+pesquisa heartbeat ultima_hora=1797253200000 versao=0503b32 estado=ok

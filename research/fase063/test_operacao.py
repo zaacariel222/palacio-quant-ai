@@ -148,6 +148,8 @@ def test_relatorios_incluem_72h_e_nao_mostram_periodo_incompleto(tmp_path):
     cmp = cfg["comparacao"]                                   # Fase 06.4: caixa e comprar e manter com custos
     assert cmp["caixa_pct"] == 0.0 and abs(cmp["comprar_e_manter_liquido_pct"] - (1.02 * 0.9985 ** 2 - 1) * 100) < 1e-9
     assert cmp["exposicao_pct"] == 100.0 and cmp["drawdown_max_regra_pct"] == 0.0
+    # 100% exposta: a referência de exposição equivalente é o próprio comprar e manter líquido
+    assert abs(cmp["comprar_e_manter_exposicao_equivalente_pct"] - cmp["comprar_e_manter_liquido_pct"]) < 1e-12
     assert cfg["amostra"] == {"suficiente_para_conclusao": False, "minimo": 30, "leitura": "inconclusivo"}
 
 
@@ -337,3 +339,16 @@ def test_espera_usa_relogio_de_parede_e_sobrevive_a_suspensao(tmp_path, monkeypa
 
     worker._esperar_ate(worker.proximo_ciclo_ms(int(relogio["t"] * 1000)), agora=lambda: relogio["t"], dormir=dormir)
     assert len(chamadas) == 1            # acordou, viu que o horário passou e saiu na hora
+
+
+def test_exposicao_equivalente_usa_a_fracao_comprada(tmp_path):
+    """Regra em caixa metade do tempo: a referência justa fica metade no ativo, com os mesmos custos."""
+    fw, pid = forward_com_previsao(tmp_path)
+    pid2 = fw.predict(now_ms=D + 1, config="tendencia/1d/BTCUSDT/[20, 50]", version="v1", hypothesis="h",
+                      target_start_ms=2 * D, target_end_ms=3 * D, position=0.0, probability=None, evidence={})
+    fw.settle(now_ms=2 * D, prediction_id=pid, gross_return=0.02, cost=0.0015)
+    fw.settle(now_ms=3 * D, prediction_id=pid2, gross_return=-0.01, cost=0.0)
+    cmp = rp.relatorios(fw.db, 3 * D + 1)["horizontes"]["72h"]["por_configuracao"]["tendencia/1d/BTCUSDT/[20, 50]"]["comparacao"]
+    assert cmp["exposicao_pct"] == 50.0
+    esperado = 0.5 * (1.02 * 0.99 * 0.9985 ** 2 - 1) * 100
+    assert abs(cmp["comprar_e_manter_exposicao_equivalente_pct"] - esperado) < 1e-9

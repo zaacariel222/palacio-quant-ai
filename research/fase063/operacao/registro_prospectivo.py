@@ -142,7 +142,9 @@ def relatorios(con, agora_ms: int) -> dict:
                 "caixa_pct": 0.0,
                 "comprar_e_manter_liquido_pct": (ativo * (1 - CUSTO_LADO_REF) ** 2 - 1) * 100,
                 "regra_liquido_pct": d["retorno_liquido_pct"],
-                "exposicao_pct": 100 * d.pop("_exposto") / n,
+                "exposicao_pct": 100 * (e := d.pop("_exposto") / n),
+                # Mesma exposição média da regra: fração e no ativo (com entrada e saída) e o resto em caixa.
+                "comprar_e_manter_exposicao_equivalente_pct": e * (ativo * (1 - CUSTO_LADO_REF) ** 2 - 1) * 100,
                 "drawdown_max_regra_pct": 100 * d.pop("_dd"), "drawdown_max_comprar_e_manter_pct": 100 * d.pop("_dd_bh"),
                 "custos": "regra: taxa 0,10% + deslizamento 0,05% por lado + impacto (cenário normal), por mudança de posição; "
                           "comprar e manter: 0,15% na entrada e 0,15% na saída (sem impacto). Spread não é medido à parte: "
