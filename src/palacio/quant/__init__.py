@@ -1,3 +1,4 @@
+from palacio.quant.cointegration import engle_granger, estimate_hedge_ratio, johansen
 from palacio.quant.deflated_sharpe import (
     deflated_sharpe_from_returns,
     deflated_sharpe_ratio,
@@ -26,6 +27,9 @@ from palacio.quant.unit_root import (
 )
 
 __all__ = [
+    "engle_granger",
+    "estimate_hedge_ratio",
+    "johansen",
     "deflated_sharpe_from_returns",
     "deflated_sharpe_ratio",
     "expected_max_sharpe",
