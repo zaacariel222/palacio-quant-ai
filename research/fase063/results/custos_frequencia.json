@@ -1,0 +1,1399 @@
+{
+ "natureza": "exploratória (todos os períodos já foram consultados)",
+ "cenario_de_custo": {
+  "normal": [
+   0.001,
+   0.0005,
+   1.0
+  ],
+  "elevado": [
+   0.001,
+   0.0015,
+   2.0
+  ],
+  "extremo": [
+   0.001,
+   0.005,
+   4.0
+  ]
+ },
+ "padronizacao": "- capital: posição 0 ou 100% do capital, sem alavancagem, só compra;\n- execução: sinal no fechamento, execução na abertura seguinte (lab.simulate);\n- custos: cenário \"normal\" do laboratório (taxa 0,10% + deslizamento 0,05% por lado + impacto) e \"elevado\";\n- datas: mesmo segmento para todas as estratégias; períodos já consultados → exploratório;\n- risco: Sharpe, Calmar, drawdown e retorno por unidade de exposição; nada é ordenado por retorno absoluto.",
+ "ativos": {
+  "BTCUSDT": {
+   "holdout_ja_consultado": {
+    "de": "2018-07-01",
+    "ate": "2022-01-01",
+    "linhas": {
+     "caixa": {
+      "descricao": "sem posição",
+      "retorno_liquido_pct": 0.0,
+      "cagr_pct": 0.0,
+      "sharpe": null,
+      "drawdown_max_pct": 0.0,
+      "calmar": null,
+      "exposicao_pct": 0.0,
+      "operacoes": 0,
+      "custos_pct_do_capital": 0.0
+     },
+     "comprar_e_manter": {
+      "descricao": "100% do capital do início ao fim",
+      "retorno_liquido_pct": 623.1474179637873,
+      "cagr_pct": 75.79798932411825,
+      "sharpe": 1.1425974642230112,
+      "drawdown_max_pct": 63.35417051574319,
+      "calmar": 1.196416726903288,
+      "exposicao_pct": 100.0,
+      "operacoes": 1,
+      "custos_pct_do_capital": 0.0
+     },
+     "atual_aprox_1h_10_30": {
+      "descricao": "aproximação da regra do site: cruzamento rápido em 1 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 73.83332205745054,
+      "cagr_pct": 17.078037570488135,
+      "sharpe": 0.5562153325791876,
+      "drawdown_max_pct": 55.13957141555482,
+      "calmar": 0.3097237996606995,
+      "retorno_bruto_pct": 1104.1892523401132,
+      "custos_pct_do_capital": 193.44529955997535,
+      "custos_pct_do_bruto": 17.51921594509328,
+      "retorno_liquido_custo_elevado_pct": -52.68594766041102,
+      "operacoes": 636,
+      "operacoes_por_ano": 181.359375,
+      "rotatividade": 1272.0,
+      "exposicao_pct": 53.1784362354784,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 138.84071680955537,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 267.04293996516964,
+       "timing_medio_diario_pct": 0.10651080639016192,
+       "timing_ic95_pct": [
+        0.01841140664874759,
+        0.1969993186603542
+       ],
+       "timing_p_unilateral": 0.010298970102989701,
+       "timing_p_holm": 0.08239176082391761
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -57.06381588511581,
+       "p5_p95_pct": [
+        -86.41551798397794,
+        21.929676059599945
+       ],
+       "fracao_aleatoria_melhor_pct": 0.6666666666666667
+      }
+     },
+     "1h_10_30_min24h": {
+      "descricao": "mesma regra, permanência mínima de 24 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 24,
+      "retorno_liquido_pct": -19.453583426893683,
+      "cagr_pct": -5.9825444320051435,
+      "sharpe": 0.14094843355320974,
+      "drawdown_max_pct": 63.49034169774388,
+      "calmar": -0.09422763009350338,
+      "retorno_bruto_pct": 222.51581253932437,
+      "custos_pct_do_capital": 138.63672938423676,
+      "custos_pct_do_bruto": 62.304214609348726,
+      "retorno_liquido_custo_elevado_pct": -68.30559226179889,
+      "operacoes": 456,
+      "operacoes_por_ano": 130.03125,
+      "rotatividade": 912.0,
+      "exposicao_pct": 52.70526040986816,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -36.91013624752214,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 263.70743831575714,
+       "timing_medio_diario_pct": 0.006194919008740164,
+       "timing_ic95_pct": [
+        -0.09568896487449431,
+        0.11052680477625432
+       ],
+       "timing_p_unilateral": 0.45125487451254875,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -28.507778770608706,
+       "p5_p95_pct": [
+        -75.54306139573123,
+        129.096146809402
+       ],
+       "fracao_aleatoria_melhor_pct": 44.666666666666664
+      }
+     },
+     "1h_10_30_min72h": {
+      "descricao": "mesma regra, permanência mínima de 72 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 72,
+      "retorno_liquido_pct": 90.73860389933716,
+      "cagr_pct": 20.21781199379211,
+      "sharpe": 0.6212732491313656,
+      "drawdown_max_pct": 55.644713750351585,
+      "calmar": 0.36333751458402225,
+      "retorno_bruto_pct": 236.59475336099916,
+      "custos_pct_do_capital": 56.763623563968935,
+      "custos_pct_do_bruto": 23.991919836598534,
+      "retorno_liquido_custo_elevado_pct": 30.1976600242821,
+      "operacoes": 187,
+      "operacoes_por_ano": 53.32421875,
+      "rotatividade": 373.0,
+      "exposicao_pct": 50.936561806552675,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 178.1404175726368,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 251.36731429395175,
+       "timing_medio_diario_pct": 0.022112783008711608,
+       "timing_ic95_pct": [
+        -0.075986980726614,
+        0.1206552594412365
+       ],
+       "timing_p_unilateral": 0.33136686331366866,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 51.29836045802541,
+       "p5_p95_pct": [
+        -54.35612139864495,
+        461.88180341033416
+       ],
+       "fracao_aleatoria_melhor_pct": 34.333333333333336
+      }
+     },
+     "1h_10_30_min7d": {
+      "descricao": "mesma regra, permanência mínima de 7 dias",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 168,
+      "retorno_liquido_pct": -23.318330144130172,
+      "cagr_pct": -7.291601657251167,
+      "sharpe": 0.14856464931663657,
+      "drawdown_max_pct": 64.03760497143784,
+      "calmar": -0.11386437173131911,
+      "retorno_bruto_pct": -0.21289433468990593,
+      "custos_pct_do_capital": 26.328530284529016,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -35.762248680873086,
+      "operacoes": 87,
+      "operacoes_por_ano": 24.80859375,
+      "rotatividade": 174.0,
+      "exposicao_pct": 49.771570291084714,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -46.850702133275966,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 243.35237584652987,
+       "timing_medio_diario_pct": -0.07230105038312083,
+       "timing_ic95_pct": [
+        -0.1781458408643558,
+        0.029688963407812758
+       ],
+       "timing_p_unilateral": 0.9068093190680931,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 103.57722329137127,
+       "p5_p95_pct": [
+        -36.868711828739016,
+        593.7666887030305
+       ],
+       "fracao_aleatoria_melhor_pct": 88.33333333333333
+      }
+     },
+     "4h_20_50": {
+      "descricao": "cruzamento 20/50 em 4 h",
+      "timeframe": "4h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 245.27940621688683,
+      "cagr_pct": 42.384505692309894,
+      "sharpe": 0.9398653130783822,
+      "drawdown_max_pct": 49.47141381210549,
+      "calmar": 0.8567474108035001,
+      "retorno_bruto_pct": 352.80544919877406,
+      "custos_pct_do_capital": 27.09452963263375,
+      "custos_pct_do_bruto": 7.679736720100496,
+      "retorno_liquido_custo_elevado_pct": 187.74278377800613,
+      "operacoes": 89,
+      "operacoes_por_ano": 25.37890625,
+      "rotatividade": 178.0,
+      "exposicao_pct": 55.06320865372084,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 445.45062340879826,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 280.4671308782886,
+       "timing_medio_diario_pct": 0.02676114754002978,
+       "timing_ic95_pct": [
+        -0.07731045315361036,
+        0.130374552526405
+       ],
+       "timing_p_unilateral": 0.3023697630236976,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 130.03337307409873,
+       "p5_p95_pct": [
+        -21.861197801417298,
+        765.5709141115893
+       ],
+       "fracao_aleatoria_melhor_pct": 29.333333333333332
+      }
+     },
+     "1d_20_50": {
+      "descricao": "regra de tendência diária 20/50 (referência da Fase 06.2)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 778.755137537623,
+      "cagr_pct": 85.844547709049,
+      "sharpe": 1.434773973990744,
+      "drawdown_max_pct": 50.74905777257067,
+      "calmar": 1.6915495868663606,
+      "retorno_bruto_pct": 811.6236650980438,
+      "custos_pct_do_capital": 3.658758508008311,
+      "custos_pct_do_bruto": 0.45079495156986765,
+      "retorno_liquido_custo_elevado_pct": 757.3085305532919,
+      "operacoes": 12,
+      "operacoes_por_ano": 3.421875,
+      "rotatividade": 24.0,
+      "exposicao_pct": 55.3125,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 1407.9188927233863,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 282.25882112231534,
+       "timing_medio_diario_pct": 0.08279543290488825,
+       "timing_ic95_pct": [
+        -0.02469613608057172,
+        0.18955385596139612
+       ],
+       "timing_p_unilateral": 0.06579342065793421,
+       "timing_p_holm": 0.4605539446055395
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 232.4338659751306,
+       "p5_p95_pct": [
+        -4.70759676360745,
+        1019.807522099758
+       ],
+       "fracao_aleatoria_melhor_pct": 11.333333333333332
+      }
+     },
+     "1d_20_50_min7d": {
+      "descricao": "20/50 diária com permanência mínima de 7 dias",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 7,
+      "retorno_liquido_pct": 778.755137537623,
+      "cagr_pct": 85.844547709049,
+      "sharpe": 1.434773973990744,
+      "drawdown_max_pct": 50.74905777257067,
+      "calmar": 1.6915495868663606,
+      "retorno_bruto_pct": 811.6236650980438,
+      "custos_pct_do_capital": 3.658758508008311,
+      "custos_pct_do_bruto": 0.45079495156986765,
+      "retorno_liquido_custo_elevado_pct": 757.3085305532919,
+      "operacoes": 12,
+      "operacoes_por_ano": 3.421875,
+      "rotatividade": 24.0,
+      "exposicao_pct": 55.3125,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 1407.9188927233863,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 282.25882112231534,
+       "timing_medio_diario_pct": 0.08279543290488825,
+       "timing_ic95_pct": [
+        -0.02469613608057172,
+        0.18955385596139612
+       ],
+       "timing_p_unilateral": 0.06579342065793421,
+       "timing_p_holm": 0.4605539446055395
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 217.14774134317446,
+       "p5_p95_pct": [
+        -1.2697224796311797,
+        1142.1088857781838
+       ],
+       "fracao_aleatoria_melhor_pct": 11.0
+      }
+     },
+     "1d_50_200": {
+      "descricao": "50/200 diária (baixa rotatividade)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 316.3251474020659,
+      "cagr_pct": 50.187950216767476,
+      "sharpe": 0.9804715137062905,
+      "drawdown_max_pct": 66.82858215620615,
+      "calmar": 0.7509952867091717,
+      "retorno_bruto_pct": 320.840851296978,
+      "custos_pct_do_capital": 1.0636979749857325,
+      "custos_pct_do_bruto": 0.33153445725062863,
+      "retorno_liquido_custo_elevado_pct": 313.3185278379629,
+      "operacoes": 4,
+      "operacoes_por_ano": 1.140625,
+      "rotatividade": 7.0,
+      "exposicao_pct": 56.40625,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 560.7980452557401,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 290.1628360157752,
+       "timing_medio_diario_pct": 0.0354548849539759,
+       "timing_ic95_pct": [
+        -0.06639846745683993,
+        0.13438485790646346
+       ],
+       "timing_p_unilateral": 0.24287571242875713,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 243.32666631894156,
+       "p5_p95_pct": [
+        6.475006703471077,
+        987.8782076327807
+       ],
+       "fracao_aleatoria_melhor_pct": 41.66666666666667
+      }
+     }
+    },
+    "ordem_por_sharpe": [
+     "1d_20_50",
+     "1d_20_50_min7d",
+     "comprar_e_manter",
+     "1d_50_200",
+     "4h_20_50",
+     "1h_10_30_min72h",
+     "atual_aprox_1h_10_30",
+     "1h_10_30_min7d",
+     "1h_10_30_min24h"
+    ]
+   },
+   "desenvolvimento": {
+    "de": "2022-01-01",
+    "ate": "2026-12-12",
+    "linhas": {
+     "caixa": {
+      "descricao": "sem posição",
+      "retorno_liquido_pct": 0.0,
+      "cagr_pct": 0.0,
+      "sharpe": null,
+      "drawdown_max_pct": 0.0,
+      "calmar": null,
+      "exposicao_pct": 0.0,
+      "operacoes": 0,
+      "custos_pct_do_capital": 0.0
+     },
+     "comprar_e_manter": {
+      "descricao": "100% do capital do início ao fim",
+      "retorno_liquido_pct": 1.5234460618649859,
+      "cagr_pct": 0.30604028733842714,
+      "sharpe": 0.2619861904322319,
+      "drawdown_max_pct": 66.9312439834661,
+      "calmar": 0.004572457780913614,
+      "exposicao_pct": 100.0,
+      "operacoes": 1,
+      "custos_pct_do_capital": 0.0
+     },
+     "atual_aprox_1h_10_30": {
+      "descricao": "aproximação da regra do site: cruzamento rápido em 1 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": -84.60228294873619,
+      "cagr_pct": -31.485641482040382,
+      "sharpe": -0.8636743566557127,
+      "drawdown_max_pct": 85.75674573867248,
+      "calmar": -0.36715060967899765,
+      "retorno_bruto_pct": 108.22346806221557,
+      "custos_pct_do_capital": 260.2640837890582,
+      "custos_pct_do_bruto": 240.48765803682932,
+      "retorno_liquido_custo_elevado_pct": -97.3109079153056,
+      "operacoes": 861,
+      "operacoes_por_ano": 174.01162790697674,
+      "rotatividade": 1722.0,
+      "exposicao_pct": 50.928638995916295,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -166.11926926914344,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.507079034886065,
+       "timing_medio_diario_pct": 0.03885783851624221,
+       "timing_ic95_pct": [
+        -0.02219556961551429,
+        0.1013408500369278
+       ],
+       "timing_p_unilateral": 0.11298870112988701,
+       "timing_p_holm": 0.9039096090390961
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -92.677490016816,
+       "p5_p95_pct": [
+        -97.0433534171141,
+        -81.01951506097568
+       ],
+       "fracao_aleatoria_melhor_pct": 12.333333333333334
+      }
+     },
+     "1h_10_30_min24h": {
+      "descricao": "mesma regra, permanência mínima de 24 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 24,
+      "retorno_liquido_pct": -74.9105053649888,
+      "cagr_pct": -24.380316523597735,
+      "sharpe": -0.6288616699715661,
+      "drawdown_max_pct": 78.24925713381361,
+      "calmar": -0.3115724981504309,
+      "retorno_bruto_pct": 71.25822979148737,
+      "custos_pct_do_capital": 191.9402566663452,
+      "custos_pct_do_bruto": 269.35872141083513,
+      "retorno_liquido_custo_elevado_pct": -93.07222368767341,
+      "operacoes": 635,
+      "operacoes_por_ano": 128.33610188261352,
+      "rotatividade": 1270.0,
+      "exposicao_pct": 50.32185127933,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -148.86277722409378,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.501476864344045,
+       "timing_medio_diario_pct": 0.027364232449331335,
+       "timing_ic95_pct": [
+        -0.035025022388453654,
+        0.0911105125773423
+       ],
+       "timing_p_unilateral": 0.20417958204179582,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -85.66063328525748,
+       "p5_p95_pct": [
+        -93.9768467223081,
+        -64.82622628373595
+       ],
+       "fracao_aleatoria_melhor_pct": 17.333333333333336
+      }
+     },
+     "1h_10_30_min72h": {
+      "descricao": "mesma regra, permanência mínima de 72 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 72,
+      "retorno_liquido_pct": -74.21243390992669,
+      "cagr_pct": -23.95973515428218,
+      "sharpe": -0.5865301495886254,
+      "drawdown_max_pct": 77.95958899857456,
+      "calmar": -0.3073353190038017,
+      "retorno_bruto_pct": -42.78686721381695,
+      "custos_pct_do_capital": 79.64633256241052,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -84.88074338371221,
+      "operacoes": 264,
+      "operacoes_por_ano": 53.355481727574755,
+      "rotatividade": 528.0,
+      "exposicao_pct": 50.34723023325566,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -147.4012245879366,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.5018245110792,
+       "timing_medio_diario_pct": -0.032133643688134914,
+       "timing_ic95_pct": [
+        -0.09588201210893037,
+        0.03246342777843657
+       ],
+       "timing_p_unilateral": 0.8336166383361664,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -52.68553957011982,
+       "p5_p95_pct": [
+        -80.71321585251704,
+        26.89506869171321
+       ],
+       "fracao_aleatoria_melhor_pct": 85.66666666666667
+      }
+     },
+     "1h_10_30_min7d": {
+      "descricao": "mesma regra, permanência mínima de 7 dias",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 168,
+      "retorno_liquido_pct": -61.22303138930001,
+      "cagr_pct": -17.424903419771866,
+      "sharpe": -0.3297434864956858,
+      "drawdown_max_pct": 64.82142292847442,
+      "calmar": -0.26881396045561884,
+      "retorno_bruto_pct": -43.91068100932366,
+      "custos_pct_do_capital": 36.877135140502645,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -69.7193075764244,
+      "operacoes": 122,
+      "operacoes_por_ano": 24.65669988925803,
+      "rotatividade": 244.0,
+      "exposicao_pct": 50.227256996516154,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -121.89204637144836,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.5000939306877,
+       "timing_medio_diario_pct": -0.03157526948730977,
+       "timing_ic95_pct": [
+        -0.09310415122253346,
+        0.02745997082203722
+       ],
+       "timing_p_unilateral": 0.8479152084791521,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -29.547494126300865,
+       "p5_p95_pct": [
+        -74.37087666633406,
+        89.29910583443363
+       ],
+       "fracao_aleatoria_melhor_pct": 84.0
+      }
+     },
+     "4h_20_50": {
+      "descricao": "cruzamento 20/50 em 4 h",
+      "timeframe": "4h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 16.2210235127247,
+      "cagr_pct": 3.084722110150895,
+      "sharpe": 0.2544527649325859,
+      "drawdown_max_pct": 51.48844495373015,
+      "calmar": 0.059910958913654624,
+      "retorno_bruto_pct": 68.35125546873655,
+      "custos_pct_do_capital": 37.025355320476294,
+      "custos_pct_do_bruto": 54.169239564899385,
+      "retorno_liquido_custo_elevado_pct": -9.330373384870683,
+      "operacoes": 123,
+      "operacoes_por_ano": 24.858803986710964,
+      "rotatividade": 245.0,
+      "exposicao_pct": 49.898486526393505,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 32.50804712111796,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.494218526240978,
+       "timing_medio_diario_pct": 0.02487059978825626,
+       "timing_ic95_pct": [
+        -0.03320297122695184,
+        0.08598490156246866
+       ],
+       "timing_p_unilateral": 0.2176782321767823,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -30.565504860652286,
+       "p5_p95_pct": [
+        -74.01603359061042,
+        78.41959272576379
+       ],
+       "fracao_aleatoria_melhor_pct": 19.666666666666664
+      }
+     },
+     "1d_20_50": {
+      "descricao": "regra de tendência diária 20/50 (referência da Fase 06.2)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 29.83790157204309,
+      "cagr_pct": 5.419003192294447,
+      "sharpe": 0.324431871682242,
+      "drawdown_max_pct": 54.301028195265474,
+      "calmar": 0.09979559084604832,
+      "retorno_bruto_pct": 38.77640172376684,
+      "custos_pct_do_capital": 6.649290265610808,
+      "custos_pct_do_bruto": 17.147775373740583,
+      "retorno_liquido_custo_elevado_pct": 24.17365700251304,
+      "operacoes": 22,
+      "operacoes_por_ano": 4.446290143964562,
+      "rotatividade": 44.0,
+      "exposicao_pct": 51.71650055370986,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 57.69512873566362,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.505912146304503,
+       "timing_medio_diario_pct": 0.015138882808481734,
+       "timing_ic95_pct": [
+        -0.04721134758572582,
+        0.0779916029440525
+       ],
+       "timing_p_unilateral": 0.3183681631836816,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 23.634893889155727,
+       "p5_p95_pct": [
+        -51.68822876133227,
+        233.22338267958705
+       ],
+       "fracao_aleatoria_melhor_pct": 46.666666666666664
+      }
+     },
+     "1d_20_50_min7d": {
+      "descricao": "20/50 diária com permanência mínima de 7 dias",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 7,
+      "retorno_liquido_pct": 40.533033627209434,
+      "cagr_pct": 7.1190283040118985,
+      "sharpe": 0.3712630254466648,
+      "drawdown_max_pct": 49.60783835121252,
+      "calmar": 0.14350611799713492,
+      "retorno_bruto_pct": 50.19983027757095,
+      "custos_pct_do_capital": 6.649313091083695,
+      "custos_pct_do_bruto": 13.245688390413893,
+      "retorno_liquido_custo_elevado_pct": 34.40699999281955,
+      "operacoes": 22,
+      "operacoes_por_ano": 4.446290143964562,
+      "rotatividade": 44.0,
+      "exposicao_pct": 51.60575858250277,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 78.54362524757536,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.506652241838893,
+       "timing_medio_diario_pct": 0.019468681195595163,
+       "timing_ic95_pct": [
+        -0.042457145223500824,
+        0.08118712084701096
+       ],
+       "timing_p_unilateral": 0.27187281271872815,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 11.43388171542874,
+       "p5_p95_pct": [
+        -55.3281104323855,
+        209.8182644733611
+       ],
+       "fracao_aleatoria_melhor_pct": 37.0
+      }
+     },
+     "1d_50_200": {
+      "descricao": "50/200 diária (baixa rotatividade)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": -0.30451267966241646,
+      "cagr_pct": -0.06161816267138409,
+      "sharpe": 0.1721849561004259,
+      "drawdown_max_pct": 63.77585095838134,
+      "calmar": -0.000966167628427172,
+      "retorno_bruto_pct": 1.370435687152538,
+      "custos_pct_do_capital": 1.6630450277703879,
+      "custos_pct_do_bruto": 121.35155581257719,
+      "retorno_liquido_custo_elevado_pct": -1.4114231204193417,
+      "operacoes": 6,
+      "operacoes_por_ano": 1.212624584717608,
+      "rotatividade": 12.0,
+      "exposicao_pct": 52.159468438538205,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -0.5838109336203017,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 18.501067429157935,
+       "timing_medio_diario_pct": -0.001760684613402816,
+       "timing_ic95_pct": [
+        -0.06556632720169775,
+        0.0624482580741603
+       ],
+       "timing_p_unilateral": 0.5201479852014799,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -6.305698937662157,
+       "p5_p95_pct": [
+        -66.77231002141649,
+        194.27991085117264
+       ],
+       "fracao_aleatoria_melhor_pct": 46.33333333333333
+      }
+     }
+    },
+    "ordem_por_sharpe": [
+     "1d_20_50_min7d",
+     "1d_20_50",
+     "comprar_e_manter",
+     "4h_20_50",
+     "1d_50_200",
+     "1h_10_30_min7d",
+     "1h_10_30_min72h",
+     "1h_10_30_min24h",
+     "atual_aprox_1h_10_30"
+    ]
+   }
+  },
+  "ETHUSDT": {
+   "holdout_ja_consultado": {
+    "de": "2018-07-01",
+    "ate": "2022-01-01",
+    "linhas": {
+     "caixa": {
+      "descricao": "sem posição",
+      "retorno_liquido_pct": 0.0,
+      "cagr_pct": 0.0,
+      "sharpe": null,
+      "drawdown_max_pct": 0.0,
+      "calmar": null,
+      "exposicao_pct": 0.0,
+      "operacoes": 0,
+      "custos_pct_do_capital": 0.0
+     },
+     "comprar_e_manter": {
+      "descricao": "100% do capital do início ao fim",
+      "retorno_liquido_pct": 709.3835314839292,
+      "cagr_pct": 81.53730870641833,
+      "sharpe": 1.1124793165968847,
+      "drawdown_max_pct": 83.2127322656297,
+      "calmar": 0.979865778786555,
+      "exposicao_pct": 100.0,
+      "operacoes": 1,
+      "custos_pct_do_capital": 0.0
+     },
+     "atual_aprox_1h_10_30": {
+      "descricao": "aproximação da regra do site: cruzamento rápido em 1 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 134.68348021414977,
+      "cagr_pct": 27.539704395915177,
+      "sharpe": 0.6877107349638618,
+      "drawdown_max_pct": 57.45927945300093,
+      "calmar": 0.47929080660402984,
+      "retorno_bruto_pct": 1392.0803513174028,
+      "custos_pct_do_capital": 184.87193821325377,
+      "custos_pct_do_bruto": 13.280263458808195,
+      "retorno_liquido_custo_elevado_pct": -32.794907001385674,
+      "operacoes": 601,
+      "operacoes_por_ano": 171.37890625,
+      "rotatividade": 1202.0,
+      "exposicao_pct": 52.48009398250881,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 256.6372694740956,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 363.2006637158672,
+       "timing_medio_diario_pct": 0.11407900103149536,
+       "timing_ic95_pct": [
+        -0.0026916842260617767,
+        0.23204556905469048
+       ],
+       "timing_p_unilateral": 0.029897010298970104,
+       "timing_p_holm": 0.23917608239176083
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -55.81715341469177,
+       "p5_p95_pct": [
+        -89.4250072649052,
+        90.94287609499932
+       ],
+       "fracao_aleatoria_melhor_pct": 3.3333333333333335
+      }
+     },
+     "1h_10_30_min24h": {
+      "descricao": "mesma regra, permanência mínima de 24 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 24,
+      "retorno_liquido_pct": -44.50696656679492,
+      "cagr_pct": -15.458879445221585,
+      "sharpe": 0.07347847567873284,
+      "drawdown_max_pct": 76.23974922454155,
+      "calmar": -0.20276666178022235,
+      "retorno_bruto_pct": 125.13202878097181,
+      "custos_pct_do_capital": 139.96341920336187,
+      "custos_pct_do_bruto": 111.8525932703853,
+      "retorno_liquido_custo_elevado_pct": -78.47179924029236,
+      "operacoes": 455,
+      "operacoes_por_ano": 129.74609375,
+      "rotatividade": 910.0,
+      "exposicao_pct": 52.21250489492233,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -85.24196771705398,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 360.6930690928961,
+       "timing_medio_diario_pct": -0.03335932794975726,
+       "timing_ic95_pct": [
+        -0.16191519189378334,
+        0.09632914217005414
+       ],
+       "timing_p_unilateral": 0.6996300369963003,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -20.883170015788615,
+       "p5_p95_pct": [
+        -83.93050183973303,
+        222.26329448075788
+       ],
+       "fracao_aleatoria_melhor_pct": 65.0
+      }
+     },
+     "1h_10_30_min72h": {
+      "descricao": "mesma regra, permanência mínima de 72 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 72,
+      "retorno_liquido_pct": -30.504730003599423,
+      "cagr_pct": -9.856887236002343,
+      "sharpe": 0.22030595530486155,
+      "drawdown_max_pct": 80.02595157514747,
+      "calmar": -0.12317113438815337,
+      "retorno_bruto_pct": 23.979717335149697,
+      "custos_pct_do_capital": 57.86594254741838,
+      "custos_pct_do_bruto": 241.31202940660992,
+      "retorno_liquido_custo_elevado_pct": -53.008838756002575,
+      "operacoes": 189,
+      "operacoes_por_ano": 53.89453125,
+      "rotatividade": 377.0,
+      "exposicao_pct": 51.256363399034065,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -59.51403490356534,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 351.75149870773186,
+       "timing_medio_diario_pct": -0.06512863004847536,
+       "timing_ic95_pct": [
+        -0.19715576320001132,
+        0.06274548688439409
+       ],
+       "timing_p_unilateral": 0.8332166783321668,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 60.3893549515988,
+       "p5_p95_pct": [
+        -55.15939693572513,
+        448.0871934729814
+       ],
+       "fracao_aleatoria_melhor_pct": 83.0
+      }
+     },
+     "1h_10_30_min7d": {
+      "descricao": "mesma regra, permanência mínima de 7 dias",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 168,
+      "retorno_liquido_pct": -32.22965473066495,
+      "cagr_pct": -10.50064325253427,
+      "sharpe": 0.23942300139653996,
+      "drawdown_max_pct": 82.11673653754472,
+      "calmar": -0.1278745806920037,
+      "retorno_bruto_pct": -11.647801249833634,
+      "custos_pct_do_capital": 26.48084361513947,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -43.35429784128549,
+      "operacoes": 87,
+      "operacoes_por_ano": 24.80859375,
+      "rotatividade": 173.0,
+      "exposicao_pct": 50.60370708784754,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -63.69030370584231,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 345.6666073378129,
+       "timing_medio_diario_pct": -0.081276550833386,
+       "timing_ic95_pct": [
+        -0.21307367566614682,
+        0.04755134590523299
+       ],
+       "timing_p_unilateral": 0.8918108189181082,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 124.5634420785577,
+       "p5_p95_pct": [
+        -46.88907302298795,
+        874.4827854166905
+       ],
+       "fracao_aleatoria_melhor_pct": 92.0
+      }
+     },
+     "4h_20_50": {
+      "descricao": "cruzamento 20/50 em 4 h",
+      "timeframe": "4h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 623.1311149432064,
+      "cagr_pct": 75.7968591599476,
+      "sharpe": 1.1571241170154434,
+      "drawdown_max_pct": 52.676830207030044,
+      "calmar": 1.4389031925810913,
+      "retorno_bruto_pct": 839.4305524501949,
+      "custos_pct_do_capital": 26.146564206815842,
+      "custos_pct_do_bruto": 3.114797779339485,
+      "retorno_liquido_custo_elevado_pct": 505.9210536636069,
+      "operacoes": 85,
+      "operacoes_por_ano": 24.23828125,
+      "rotatividade": 170.0,
+      "exposicao_pct": 55.20656848690212,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 1128.7264034370214,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 388.8462794399823,
+       "timing_medio_diario_pct": 0.07608796396729339,
+       "timing_ic95_pct": [
+        -0.05443276872776437,
+        0.2107849990859651
+       ],
+       "timing_p_unilateral": 0.12718728127187282,
+       "timing_p_holm": 0.5087491250874913
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 142.1972890539468,
+       "p5_p95_pct": [
+        -31.64878917348354,
+        1092.9039272927087
+       ],
+       "fracao_aleatoria_melhor_pct": 12.0
+      }
+     },
+     "1d_20_50": {
+      "descricao": "regra de tendência diária 20/50 (referência da Fase 06.2)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 1204.0714306641044,
+      "cagr_pct": 107.9865060532526,
+      "sharpe": 1.3426958457830664,
+      "drawdown_max_pct": 63.74521081156911,
+      "calmar": 1.6940332407474623,
+      "retorno_bruto_pct": 1244.4729460817155,
+      "custos_pct_do_capital": 3.0797765440446248,
+      "custos_pct_do_bruto": 0.24747637574134926,
+      "retorno_liquido_custo_elevado_pct": 1177.445424816753,
+      "operacoes": 10,
+      "operacoes_por_ano": 2.8515625,
+      "rotatividade": 20.0,
+      "exposicao_pct": 56.484375,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 2131.689393153601,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 400.9020457860015,
+       "timing_medio_diario_pct": 0.12272607574399196,
+       "timing_ic95_pct": [
+        -0.009165798120328323,
+        0.25379302519294944
+       ],
+       "timing_p_unilateral": 0.031796820317968204,
+       "timing_p_holm": 0.23917608239176083
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 202.00782369333123,
+       "p5_p95_pct": [
+        -36.84728853719955,
+        1670.0330508717932
+       ],
+       "fracao_aleatoria_melhor_pct": 9.0
+      }
+     },
+     "1d_20_50_min7d": {
+      "descricao": "20/50 diária com permanência mínima de 7 dias",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 7,
+      "retorno_liquido_pct": 1204.0714306641044,
+      "cagr_pct": 107.9865060532526,
+      "sharpe": 1.3426958457830664,
+      "drawdown_max_pct": 63.74521081156911,
+      "calmar": 1.6940332407474623,
+      "retorno_bruto_pct": 1244.4729460817155,
+      "custos_pct_do_capital": 3.0797765440446248,
+      "custos_pct_do_bruto": 0.24747637574134926,
+      "retorno_liquido_custo_elevado_pct": 1177.445424816753,
+      "operacoes": 10,
+      "operacoes_por_ano": 2.8515625,
+      "rotatividade": 20.0,
+      "exposicao_pct": 56.484375,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 2131.689393153601,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 400.9020457860015,
+       "timing_medio_diario_pct": 0.12272607574399196,
+       "timing_ic95_pct": [
+        -0.009165798120328323,
+        0.25379302519294944
+       ],
+       "timing_p_unilateral": 0.031796820317968204,
+       "timing_p_holm": 0.23917608239176083
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 282.00772953364907,
+       "p5_p95_pct": [
+        -27.012164917247,
+        1673.1627566812558
+       ],
+       "fracao_aleatoria_melhor_pct": 9.666666666666666
+      }
+     },
+     "1d_50_200": {
+      "descricao": "50/200 diária (baixa rotatividade)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 851.6591969768007,
+      "cagr_pct": 90.11662706717351,
+      "sharpe": 1.2169861564357134,
+      "drawdown_max_pct": 78.78380306400275,
+      "calmar": 1.1438471305322002,
+      "retorno_bruto_pct": 861.9647625797178,
+      "custos_pct_do_capital": 1.0779494966453698,
+      "custos_pct_do_bruto": 0.1250572579578828,
+      "retorno_liquido_custo_elevado_pct": 844.7529445133224,
+      "operacoes": 4,
+      "operacoes_por_ano": 1.140625,
+      "rotatividade": 7.0,
+      "exposicao_pct": 61.171875,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 1392.2398111498146,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": 445.0524561747171,
+       "timing_medio_diario_pct": 0.08660517133058564,
+       "timing_ic95_pct": [
+        -0.04517487994125115,
+        0.2143128942697448
+       ],
+       "timing_p_unilateral": 0.09119088091190881,
+       "timing_p_holm": 0.45595440455954406
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": 263.14574521883685,
+       "p5_p95_pct": [
+        -37.41896021925945,
+        2235.9131384431785
+       ],
+       "fracao_aleatoria_melhor_pct": 21.0
+      }
+     }
+    },
+    "ordem_por_sharpe": [
+     "1d_20_50",
+     "1d_20_50_min7d",
+     "1d_50_200",
+     "4h_20_50",
+     "comprar_e_manter",
+     "atual_aprox_1h_10_30",
+     "1h_10_30_min7d",
+     "1h_10_30_min72h",
+     "1h_10_30_min24h"
+    ]
+   },
+   "desenvolvimento": {
+    "de": "2022-01-01",
+    "ate": "2026-12-12",
+    "linhas": {
+     "caixa": {
+      "descricao": "sem posição",
+      "retorno_liquido_pct": 0.0,
+      "cagr_pct": 0.0,
+      "sharpe": null,
+      "drawdown_max_pct": 0.0,
+      "calmar": null,
+      "exposicao_pct": 0.0,
+      "operacoes": 0,
+      "custos_pct_do_capital": 0.0
+     },
+     "comprar_e_manter": {
+      "descricao": "100% do capital do início ao fim",
+      "retorno_liquido_pct": -60.57417673588623,
+      "cagr_pct": -17.147496165691546,
+      "sharpe": 0.06690352809530437,
+      "drawdown_max_pct": 74.00492671318224,
+      "calmar": -0.23170749472057947,
+      "exposicao_pct": 100.0,
+      "operacoes": 1,
+      "custos_pct_do_capital": 0.0
+     },
+     "atual_aprox_1h_10_30": {
+      "descricao": "aproximação da regra do site: cruzamento rápido em 1 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": -91.37955744774396,
+      "cagr_pct": -39.065091565512375,
+      "sharpe": -0.7925346524912511,
+      "drawdown_max_pct": 91.87963220790817,
+      "calmar": -0.42517683872650514,
+      "retorno_bruto_pct": 16.838583471242565,
+      "custos_pct_do_capital": 260.46893899460804,
+      "custos_pct_do_bruto": 1546.8577831350522,
+      "retorno_liquido_custo_elevado_pct": -98.50082946551323,
+      "operacoes": 859,
+      "operacoes_por_ano": 173.60741971207088,
+      "rotatividade": 1718.0,
+      "exposicao_pct": 50.38414507532934,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -181.3657000850612,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -16.442299553133168,
+       "timing_medio_diario_pct": 0.03236485704171386,
+       "timing_ic95_pct": [
+        -0.0446006387863855,
+        0.10926191075462156
+       ],
+       "timing_p_unilateral": 0.2101789821017898,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -95.63126856605037,
+       "p5_p95_pct": [
+        -98.56740529254,
+        -85.14990783941549
+       ],
+       "fracao_aleatoria_melhor_pct": 19.666666666666664
+      }
+     },
+     "1h_10_30_min24h": {
+      "descricao": "mesma regra, permanência mínima de 24 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 24,
+      "retorno_liquido_pct": -87.0911272022326,
+      "cagr_pct": -33.883951945460645,
+      "sharpe": -0.6284614229901155,
+      "drawdown_max_pct": 88.35626189641519,
+      "calmar": -0.3834923662250971,
+      "retorno_bruto_pct": -12.139276412500255,
+      "custos_pct_do_capital": 191.62357134024904,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -96.43567459545324,
+      "operacoes": 632,
+      "operacoes_por_ano": 127.72978959025471,
+      "rotatividade": 1264.0,
+      "exposicao_pct": 50.16727037814641,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -173.60148667799703,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -16.27240499065723,
+       "timing_medio_diario_pct": 0.016851059123439056,
+       "timing_ic95_pct": [
+        -0.06226304472787725,
+        0.0974782607780976
+       ],
+       "timing_p_unilateral": 0.3438656134386561,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -90.75847396586694,
+       "p5_p95_pct": [
+        -97.69135216333945,
+        -67.96663070918466
+       ],
+       "fracao_aleatoria_melhor_pct": 29.666666666666668
+      }
+     },
+     "1h_10_30_min72h": {
+      "descricao": "mesma regra, permanência mínima de 72 h",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 72,
+      "retorno_liquido_pct": -77.33780238795372,
+      "cagr_pct": -25.9195013379933,
+      "sharpe": -0.4127470749813252,
+      "drawdown_max_pct": 81.05874676032929,
+      "calmar": -0.31976193037663003,
+      "retorno_bruto_pct": -49.73611207927362,
+      "custos_pct_do_capital": 79.58359971955173,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -86.72104299394299,
+      "operacoes": 263,
+      "operacoes_por_ano": 53.15337763012182,
+      "rotatividade": 526.0,
+      "exposicao_pct": 50.517961377846476,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -153.08971359613986,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -16.54740882783303,
+       "timing_medio_diario_pct": -0.015191157749588794,
+       "timing_ic95_pct": [
+        -0.0940982956817837,
+        0.06755188045869687
+       ],
+       "timing_p_unilateral": 0.6384361563843616,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -73.38945069903997,
+       "p5_p95_pct": [
+        -91.75571533747664,
+        -0.8429872756761804
+       ],
+       "fracao_aleatoria_melhor_pct": 58.333333333333336
+      }
+     },
+     "1h_10_30_min7d": {
+      "descricao": "mesma regra, permanência mínima de 7 dias",
+      "timeframe": "1h",
+      "permanencia_minima_candles": 168,
+      "retorno_liquido_pct": -67.48431815283446,
+      "cagr_pct": -20.3121758089159,
+      "sharpe": -0.24177693817249768,
+      "drawdown_max_pct": 78.78981224350898,
+      "calmar": -0.25780205880093715,
+      "retorno_bruto_pct": -52.99310516834306,
+      "custos_pct_do_capital": 36.83576467088475,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -74.60866354324351,
+      "operacoes": 122,
+      "operacoes_por_ano": 24.65669988925803,
+      "rotatividade": 244.0,
+      "exposicao_pct": 50.33107998984841,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -134.080806862173,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -16.400677481505642,
+       "timing_medio_diario_pct": -0.017339341072766246,
+       "timing_ic95_pct": [
+        -0.09968648744929261,
+        0.06539600015460949
+       ],
+       "timing_p_unilateral": 0.6576342365763423,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -54.92129525264209,
+       "p5_p95_pct": [
+        -85.56455326561058,
+        21.04351575137296
+       ],
+       "fracao_aleatoria_melhor_pct": 66.33333333333333
+      }
+     },
+     "4h_20_50": {
+      "descricao": "cruzamento 20/50 em 4 h",
+      "timeframe": "4h",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": -50.61308169050434,
+      "cagr_pct": -13.288297124691118,
+      "sharpe": -0.0926977113851552,
+      "drawdown_max_pct": 63.84315106865947,
+      "calmar": -0.20813974407999303,
+      "retorno_bruto_pct": -27.40467947370322,
+      "custos_pct_do_capital": 38.50073611264262,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -61.861981388137565,
+      "operacoes": 127,
+      "operacoes_por_ano": 25.667220376522703,
+      "rotatividade": 254.0,
+      "exposicao_pct": 48.88335179032853,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -103.53848465136964,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -15.278387502765412,
+       "timing_medio_diario_pct": 0.00360052505188025,
+       "timing_ic95_pct": [
+        -0.0770177588862139,
+        0.08627988121244284
+       ],
+       "timing_p_unilateral": 0.4570542945705429,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -55.90587373666119,
+       "p5_p95_pct": [
+        -88.83048095785324,
+        49.32920789407266
+       ],
+       "fracao_aleatoria_melhor_pct": 44.333333333333336
+      }
+     },
+     "1d_20_50": {
+      "descricao": "regra de tendência diária 20/50 (referência da Fase 06.2)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": 31.494026080260085,
+      "cagr_pct": 5.6893907536810895,
+      "sharpe": 0.34195706537048487,
+      "drawdown_max_pct": 47.20598991707771,
+      "calmar": 0.12052264476764715,
+      "retorno_bruto_pct": 38.91805128852095,
+      "custos_pct_do_capital": 5.460874191241379,
+      "custos_pct_do_bruto": 14.031725665699216,
+      "retorno_liquido_custo_elevado_pct": 26.734620066157323,
+      "operacoes": 18,
+      "operacoes_por_ano": 3.637873754152824,
+      "rotatividade": 36.0,
+      "exposicao_pct": 45.51495016611295,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 69.1949040157539,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -12.772245584536623,
+       "timing_medio_diario_pct": 0.037436799125241935,
+       "timing_ic95_pct": [
+        -0.040196619740470195,
+        0.1162620239125693
+       ],
+       "timing_p_unilateral": 0.17248275172482752,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -28.13207697489374,
+       "p5_p95_pct": [
+        -79.5752334200422,
+        134.71425834404002
+       ],
+       "fracao_aleatoria_melhor_pct": 21.666666666666668
+      }
+     },
+     "1d_20_50_min7d": {
+      "descricao": "20/50 diária com permanência mínima de 7 dias",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 7,
+      "retorno_liquido_pct": 30.17236769812479,
+      "cagr_pct": 5.473830738559671,
+      "sharpe": 0.3388790635272545,
+      "drawdown_max_pct": 47.20598991707769,
+      "calmar": 0.11595627479002206,
+      "retorno_bruto_pct": 37.5217843886831,
+      "custos_pct_do_capital": 5.4608822002762,
+      "custos_pct_do_bruto": 14.553897926888707,
+      "retorno_liquido_custo_elevado_pct": 25.460788815794544,
+      "operacoes": 18,
+      "operacoes_por_ano": 3.637873754152824,
+      "rotatividade": 36.0,
+      "exposicao_pct": 46.34551495016611,
+      "retorno_liquido_por_unidade_de_exposicao_pct": 65.10310162821192,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -13.375899312673223,
+       "timing_medio_diario_pct": 0.037784734120943506,
+       "timing_ic95_pct": [
+        -0.041524792583513416,
+        0.11652521028695133
+       ],
+       "timing_p_unilateral": 0.1735826417358264,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -32.36983044057498,
+       "p5_p95_pct": [
+        -79.53304244835904,
+        149.54707193077732
+       ],
+       "fracao_aleatoria_melhor_pct": 19.666666666666664
+      }
+     },
+     "1d_50_200": {
+      "descricao": "50/200 diária (baixa rotatividade)",
+      "timeframe": "1d",
+      "permanencia_minima_candles": 0,
+      "retorno_liquido_pct": -51.067191535174786,
+      "cagr_pct": -13.450030941442703,
+      "sharpe": -0.14603145597321426,
+      "drawdown_max_pct": 68.65478251394312,
+      "calmar": -0.19590814286988867,
+      "retorno_bruto_pct": -50.25433784664944,
+      "custos_pct_do_capital": 1.6673447784794353,
+      "custos_pct_do_bruto": null,
+      "retorno_liquido_custo_elevado_pct": -51.6051433700295,
+      "operacoes": 6,
+      "operacoes_por_ano": 1.212624584717608,
+      "rotatividade": 12.0,
+      "exposicao_pct": 45.570321151716506,
+      "retorno_liquido_por_unidade_de_exposicao_pct": -112.06239114523166,
+      "decomposicao": {
+       "valorizacao_do_ativo_pct": -12.812187174607503,
+       "timing_medio_diario_pct": -0.02125311178715254,
+       "timing_ic95_pct": [
+        -0.10283545090164715,
+        0.05940164396172821
+       ],
+       "timing_p_unilateral": 0.7019298070192981,
+       "timing_p_holm": 1.0
+      },
+      "controle_aleatorio": {
+       "execucoes": 300,
+       "mediana_liquido_pct": -32.37619204084138,
+       "p5_p95_pct": [
+        -81.61594596452086,
+        137.8429576484459
+       ],
+       "fracao_aleatoria_melhor_pct": 68.33333333333333
+      }
+     }
+    },
+    "ordem_por_sharpe": [
+     "1d_20_50",
+     "1d_20_50_min7d",
+     "comprar_e_manter",
+     "4h_20_50",
+     "1d_50_200",
+     "1h_10_30_min7d",
+     "1h_10_30_min72h",
+     "1h_10_30_min24h",
+     "atual_aprox_1h_10_30"
+    ]
+   }
+  }
+ }
+}
