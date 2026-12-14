@@ -1,0 +1,25 @@
+# Frontend na própria VPS (Fase 08). Escuta só em 127.0.0.1; o acesso público passa pelo proxy (perfil "publico").
+# Uso: docker compose -f docker-compose.yml -f infra/docker-compose.vps.yml -f infra/docker-compose.frontend.yml up -d frontend
+services:
+  frontend:
+    build:
+      context: ./frontend-build
+      dockerfile: ../infra/frontend/Dockerfile
+      args:
+        VITE_PALACIO_INFRA: EXTERNAL_API
+        VITE_PALACIO_API_URL: ${FRONT_API_URL:?defina FRONT_API_URL}
+        VITE_PALACIO_SUPABASE_URL: ${SUPABASE_URL:?defina SUPABASE_URL}
+        VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY: ${FRONT_SUPABASE_PUBLISHABLE_KEY:?defina FRONT_SUPABASE_PUBLISHABLE_KEY}
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 384m
+    cpus: 0.5
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+  proxy:
+    environment:
+      PALACIO_FRONT_DOMAIN: ${PALACIO_FRONT_DOMAIN:-front.localhost}
+    depends_on: [api, frontend]

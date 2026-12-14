@@ -100,6 +100,7 @@ services:
     restart: unless-stopped
     environment:
       PALACIO_DOMAIN: ${PALACIO_DOMAIN:-localhost}
+      PALACIO_FRONT_DOMAIN: ${PALACIO_FRONT_DOMAIN:-front.localhost}
     ports: ["80:80", "443:443"]
     volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data", "caddy-config:/config"]
     depends_on: [api]

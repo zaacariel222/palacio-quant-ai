@@ -14,3 +14,15 @@
 	respond @interno 404
 	reverse_proxy api:8000
 }
+
+# Frontend (Fase 08): mesmo cabeçalho de segurança; os modelos 3D saem do próprio contêiner.
+{$PALACIO_FRONT_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy frontend:3000
+}
