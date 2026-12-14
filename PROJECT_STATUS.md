@@ -111,3 +111,25 @@ Documentos em `docs/fase-06-3/`: relatório executivo, SENTINEL, agentes, trabal
 - **Custos:** a regra diária 20/50 corta custos para 3–7% do capital. O timing não é significativo.
 - **Trabalhador 24/7:** endurecido e testado (22 testes). Compose e guia da VPS **não implantados**. Hoje roda só quando alguém o inicia neste computador.
 - Nenhuma estratégia aprovada. Nada mesclado na `main`.
+
+## Fase 06.3b — continuação (14/12/2026)
+
+Somente simulação. `main` intacta nos dois repositórios. Nenhuma implantação externa.
+
+- **Backup.**
+  - Pacote completo mais recente: SHA-256 `30c40c1c7c51d67a76b3530871317cc097747b9d0d814e500ca14808f119158c`, íntegro e restaurado.
+  - A ferramenta `preservacao.py conferir-copia` só confirma a cópia externa com o hash completo igual.
+  - **Cópia externa: pendente.** Ver `docs/fase-06-3/BACKUP_VERIFICATION.md`.
+- **SENTINEL proporcional em modo sombra** (site `87b9fa3` e `acf925d`):
+  - a versão atual decide;
+  - no replay, as decisões ficaram inalteradas nos 4 casos;
+  - a proporcional liberaria 18 a 192 entradas e 0 saídas, e não bloquearia nenhuma ordem executada.
+
+  Ver `docs/fase-06-3/SENTINEL_SHADOW.md`.
+- **Regras em observação.** Registro versionado em `research/fase063/observacao/regras_em_observacao.json`. As quatro previsões estão preservadas; nenhum horizonte venceu.
+- **Agentes.** Mantidos os 24. Adendo ao handoff na branch `research/handoff-063` (`ec20cc8`): os seis já funcionavam no backend, e a pendência do site é integração.
+- **Docker Compose.** Testado na CI do GitHub (run `49193527494`). Os 7 testes passaram com evidência: inicialização, health check, reinício, persistência, retomada sem duplicação, backup e vigia. Ver `docs/fase-06-3/DOCKER_COMPOSE_TEST.md`.
+- **Lovable.**
+  - Pedido e contrato em `claude/integracao-backend-063`, no site (`a727a97`, sobre a main `c95cc1a`; 66/66 testes).
+  - A falha do `world.test.ts` já foi corrigida na main do site por `85bf96a`.
+- **PRs.** Sete PRs ordenados por dependência em `REPOSITORY_INTEGRATION_PLAN.md`. Caminho da beta: 1 → 2 → 3.

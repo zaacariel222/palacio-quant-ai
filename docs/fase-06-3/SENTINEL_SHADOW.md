@@ -53,4 +53,4 @@ Os números de HALT são iguais nos dois ativos porque as lacunas da corretora c
 
 **Decisão pendente do proprietário:** a troca da decisora é uma decisão separada, que deve se basear nos registros da sombra em uso real. Nada foi promovido.
 
-**Detalhe técnico:** no replay, o relatório compacto do SENTINEL não guarda o texto do motivo. Por isso, nos exemplos gravados, `atual.motivo` está vazio. O código agora usa um texto de reserva explícito (commit seguinte a `87b9fa3`). Os números não mudam.
+**Detalhe técnico:** no replay, o relatório compacto do SENTINEL não guarda o texto do motivo. Por isso, nos exemplos gravados, `atual.motivo` está vazio. O código agora usa um texto de reserva explícito (commit `acf925d`). Os números não mudam.
