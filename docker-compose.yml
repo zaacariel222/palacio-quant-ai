@@ -22,6 +22,8 @@ x-env: &env
   REDIS_URL: redis://redis:6379/0
   # Carteira virtual por conta (Fase 06.4): um SQLite por conta no volume que API e trabalhador compartilham.
   PALACIO_CONTAS_DIR: /app/data/contas
+  # Fase 10: commit implantado, gravado em cada reunião (implante com PALACIO_COMMIT=$(git rev-parse --short HEAD)).
+  PALACIO_COMMIT: ${PALACIO_COMMIT:-desconhecido}
 
 services:
   api:

@@ -22,3 +22,7 @@ research/fase061/run.log
 research/fase062/results/memoria_pesquisa_continua.sqlite
 research/fase062/results/estado_pesquisa_continua.json
 frontend-build/
+
+# Fase 10: exportações de sinais ficam só na VPS
+exportacoes/
+sinais_*/

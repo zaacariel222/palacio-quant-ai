@@ -62,6 +62,11 @@ class Pipeline:
                  agent_timeout_s: float = 30.0, por_evento: bool = False, saida_por_regra: bool = False,
                  sombra=None):
         self.agents, self.gateway, self.broker = agents, gateway, broker
+        # Fase 10: versão registrada em cada reunião (exportação de sinais reproduzível).
+        import hashlib, os
+        self.versoes = {"codigo": os.environ.get("PALACIO_COMMIT") or "desconhecido",
+                        "agentes": {n: hashlib.sha256(c.model_dump_json().encode()).hexdigest()[:12]
+                                    for n, c in sorted(agents.items())}}
         # Fase 09: IA do conselho só em hora com evento relevante (economia medida no cenário C da Fase 07).
         self.por_evento, self.sombra = por_evento, sombra
         # Fase 09: com o MAGNUS indisponível e posição aberta, a saída por tendência (TREND SELL) ainda acontece.
@@ -252,6 +257,7 @@ class Pipeline:
             "tipo_wait": state.get("tipo_wait"), "evento": state.get("evento"),
             "has_position": ctx.symbol in ctx.portfolio.positions,
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
+            "versoes": self.versoes,
         }
         for r in reports:
             if r.status == "ok":
