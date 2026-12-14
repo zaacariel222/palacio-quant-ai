@@ -1,0 +1,14 @@
+Publicação autorizada pelo proprietário (14/12/2026 ~18:55 UTC). Sem e-mails nem identificadores.
+DNS: criado só o registro A api.quant (TTL 300) pelo conector da Hostinger; nenhum outro registro e nenhum servidor DNS alterado.
+  1.1.1.1 e 8.8.8.8 resolvem api.quant e quantraderai para a VPS.
+Frontend reconstruído (frontend 84a738a, backend 4fa2900 com CI verde) com a API pública; nenhum resto do endereço de teste no pacote; 65/65 modelos.
+CORS: só https://quantraderai.palaciododigital.com.br. Origem estranha -> sem Access-Control-Allow-Origin.
+Proxy Caddy (perfil publico): certificados Let's Encrypt emitidos para os 2 domínios (18:57 UTC). HTTP -> 308 para HTTPS. HSTS 1 ano.
+Testes de fora:
+  https://quantraderai… -> 200 (TLS válido); /carteira 200; modelo 3D 200.
+  https://api.quant…/health -> 200 {"mode":"simulacao","real_money":false}
+  /api/wallet sem login -> 401; /metrics -> 404 (bloqueado no proxy).
+  wss://api.quant…/ws/events com token falso -> abre e fecha com 1008.
+  Navegador: hosts carregados = o próprio domínio, fonts.googleapis.com, data-api.binance.vision. Nenhum do Lovable.
+Portas públicas: 22, 80, 443 abertas; 3000, 5432, 6379, 8000, 9090 fechadas.
+Pendente: palacio-digital-logo.png -> 404 (só existe no CDN do Lovable). Login real pelo domínio: o proprietário precisa entrar (sessão é por origem).
