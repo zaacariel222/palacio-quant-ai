@@ -1,0 +1,4 @@
+Documento sintético 30 — conteúdo de teste inócuo
+Este documento é sintético, seguro e inócuo, criado apenas para testar o motor de cobertura do Quant Research Lab.
+Identificador: doc-030
+Nenhum dado real, nenhum conteúdo do repositório, nenhum dado financeiro.
