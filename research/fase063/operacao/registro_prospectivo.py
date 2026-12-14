@@ -103,6 +103,31 @@ CUSTO_LADO_REF = 0.0015   # taxa 0,10% + deslizamento 0,05% por lado (cenário n
 AMOSTRA_MIN = 30          # previsões liquidadas por configuração antes de qualquer leitura além de "inconclusivo"
 
 
+SORTEIOS_ALEATORIOS = 1000
+
+
+def aleatorio_custos_equivalentes(posicoes: list[float], retornos: list[float], semente: str, regra_pct: float) -> dict:
+    """Referência aleatória justa: as MESMAS posições da regra embaralhadas entre os mesmos períodos (mesma exposição),
+    pagando CUSTO_LADO_REF a cada mudança de posição. Semente fixa por configuração: o resultado é reproduzível."""
+    import random
+    rng = random.Random(semente)
+    finais = []
+    for _ in range(SORTEIOS_ALEATORIOS):
+        pos = posicoes[:]
+        rng.shuffle(pos)
+        acc, anterior = 1.0, 0.0
+        for p, g in zip(pos, retornos):
+            acc *= 1 + p * g - abs(p - anterior) * CUSTO_LADO_REF
+            anterior = p
+        acc *= 1 - abs(anterior) * CUSTO_LADO_REF          # sai da posição no fim, como a regra encerraria
+        finais.append((acc - 1) * 100)
+    finais.sort()
+    q = lambda f: finais[min(len(finais) - 1, int(f * len(finais)))]
+    return {"sorteios": SORTEIOS_ALEATORIOS, "regra_acima_de_pct_dos_sorteios": 100 * sum(f < regra_pct for f in finais) / len(finais),
+            "media_pct": sum(finais) / len(finais), "p5_pct": q(0.05), "p50_pct": q(0.5), "p95_pct": q(0.95),
+            "metodo": "posições da regra embaralhadas (mesma exposição), custo de 0,15% por lado a cada mudança, semente = configuração"}
+
+
 def relatorios(con, agora_ms: int) -> dict:
     row = con.execute("SELECT inicio_ms FROM inicio").fetchone()
     if not row:
@@ -122,9 +147,10 @@ def relatorios(con, agora_ms: int) -> dict:
         for config, pos, g, c in con.execute(
                 "SELECT p.config, p.posicao, r.retorno_bruto, r.custo FROM previsoes p JOIN resultados r ON r.previsao_id = p.id "
                 "WHERE p.alvo_inicio_ms >= ? AND p.alvo_fim_ms <= ? ORDER BY p.alvo_inicio_ms", (inicio, fim)):
-            d = por.setdefault(config, {"previsoes": 0, "acumulado": 1.0, "ativo": 1.0, "custos_pct": 0.0, "acertos_direcao": 0,
+            d = por.setdefault(config, {"previsoes": 0, "acumulado": 1.0, "ativo": 1.0, "custos_pct": 0.0, "acertos_direcao": 0, "_pos": [], "_ret": [],
                                         "_pico": 1.0, "_dd": 0.0, "_pico_bh": 1.0, "_dd_bh": 0.0, "_exposto": 0})
             d["previsoes"] += 1
+            d["_pos"].append(pos); d["_ret"].append(g)
             d["acumulado"] *= 1 + pos * g - c
             d["ativo"] *= 1 + g
             d["custos_pct"] += c * 100
@@ -132,9 +158,10 @@ def relatorios(con, agora_ms: int) -> dict:
             d["_exposto"] += pos > 0
             d["_pico"] = max(d["_pico"], d["acumulado"]); d["_dd"] = max(d["_dd"], 1 - d["acumulado"] / d["_pico"])
             d["_pico_bh"] = max(d["_pico_bh"], d["ativo"]); d["_dd_bh"] = max(d["_dd_bh"], 1 - d["ativo"] / d["_pico_bh"])
-        for d in por.values():
+        for cfg_nome, d in por.items():
             n = d["previsoes"]
             d["retorno_liquido_pct"] = (d.pop("acumulado") - 1) * 100
+            alea = aleatorio_custos_equivalentes(d.pop("_pos"), d.pop("_ret"), cfg_nome, d["retorno_liquido_pct"])
             ativo = d.pop("ativo")
             d["comprar_e_manter_mesmo_periodo_pct"] = (ativo - 1) * 100  # bruto (mantido por compatibilidade)
             # Comparação justa (Fase 06.4): comprar e manter também paga entrada e saída.
@@ -146,6 +173,7 @@ def relatorios(con, agora_ms: int) -> dict:
                 # Mesma exposição média da regra: fração e no ativo (com entrada e saída) e o resto em caixa.
                 "comprar_e_manter_exposicao_equivalente_pct": e * (ativo * (1 - CUSTO_LADO_REF) ** 2 - 1) * 100,
                 "drawdown_max_regra_pct": 100 * d.pop("_dd"), "drawdown_max_comprar_e_manter_pct": 100 * d.pop("_dd_bh"),
+                "aleatorio_custos_equivalentes": alea,
                 "custos": "regra: taxa 0,10% + deslizamento 0,05% por lado + impacto (cenário normal), por mudança de posição; "
                           "comprar e manter: 0,15% na entrada e 0,15% na saída (sem impacto). Spread não é medido à parte: "
                           "o deslizamento de 0,05% por lado o representa (sem histórico de livro de ofertas).",

@@ -150,6 +150,7 @@ def test_relatorios_incluem_72h_e_nao_mostram_periodo_incompleto(tmp_path):
     assert cmp["exposicao_pct"] == 100.0 and cmp["drawdown_max_regra_pct"] == 0.0
     # 100% exposta: a referência de exposição equivalente é o próprio comprar e manter líquido
     assert abs(cmp["comprar_e_manter_exposicao_equivalente_pct"] - cmp["comprar_e_manter_liquido_pct"]) < 1e-12
+    assert cmp["aleatorio_custos_equivalentes"]["sorteios"] == 1000
     assert cfg["amostra"] == {"suficiente_para_conclusao": False, "minimo": 30, "leitura": "inconclusivo"}
 
 
@@ -352,3 +353,17 @@ def test_exposicao_equivalente_usa_a_fracao_comprada(tmp_path):
     assert cmp["exposicao_pct"] == 50.0
     esperado = 0.5 * (1.02 * 0.99 * 0.9985 ** 2 - 1) * 100
     assert abs(cmp["comprar_e_manter_exposicao_equivalente_pct"] - esperado) < 1e-9
+
+
+def test_referencia_aleatoria_tem_mesma_exposicao_custos_e_e_reproduzivel():
+    pos, ret = [1.0, 0.0, 1.0, 0.0], [0.02, -0.01, 0.01, 0.03]
+    a = rp.aleatorio_custos_equivalentes(pos, ret, "cfg", regra_pct=1.0)
+    assert a == rp.aleatorio_custos_equivalentes(pos, ret, "cfg", regra_pct=1.0)        # semente fixa
+    assert a["sorteios"] == 1000 and a["p5_pct"] <= a["p50_pct"] <= a["p95_pct"]
+    assert 0 <= a["regra_acima_de_pct_dos_sorteios"] <= 100
+    # sempre comprado: todo sorteio é igual ao comprar e manter com entrada e saída
+    b = rp.aleatorio_custos_equivalentes([1.0] * 3, [0.01, 0.01, 0.01], "x", regra_pct=0.0)
+    esperado = ((1 + 0.01 - 0.0015) * 1.01 * 1.01 * (1 - 0.0015) - 1) * 100   # mesma contabilidade da regra
+    assert abs(b["p5_pct"] - esperado) < 1e-9 and b["p5_pct"] == b["p95_pct"]
+    # sempre em caixa: zero, sem custo
+    assert rp.aleatorio_custos_equivalentes([0.0] * 3, [0.05, -0.05, 0.0], "y", regra_pct=0.0)["p95_pct"] == 0.0
