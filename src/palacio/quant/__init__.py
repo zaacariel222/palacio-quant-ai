@@ -18,6 +18,12 @@ from palacio.quant.newey_west import (
     sample_autocorrelations,
 )
 from palacio.quant.pbo import probability_of_backtest_overfitting, sharpe_column
+from palacio.quant.unit_root import (
+    adf_test,
+    kpss_test,
+    phillips_perron_test,
+    stationarity_summary,
+)
 
 __all__ = [
     "deflated_sharpe_from_returns",
@@ -37,4 +43,8 @@ __all__ = [
     "sample_autocorrelations",
     "probability_of_backtest_overfitting",
     "sharpe_column",
+    "adf_test",
+    "kpss_test",
+    "phillips_perron_test",
+    "stationarity_summary",
 ]
