@@ -1,0 +1,79 @@
+"""Fase 11: carteiras comparativas em modo sombra (motor oficial, parâmetros congelados, idempotência)."""
+import sys
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal as D
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "fase11"))
+import carteiras as cart  # noqa: E402
+from palacio.risk.limits import load_limits  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+LIM = load_limits(ROOT / "config" / "risk_limits.yaml")
+H = 3_600_000
+
+
+def ks(fim_ms, n, preco=100.0, passo=0.0, intervalo=H):
+    inicio = fim_ms - n * intervalo
+    out = []
+    for i in range(n):
+        p = preco * (1 + passo) ** i
+        out.append([inicio + i * intervalo, str(p), str(p * 1.01), str(p * 0.99), str(p), "10", inicio + (i + 1) * intervalo - 1])
+    return out
+
+
+def reuniao(i, hora, sinal, objecoes=(), sentinel=()):
+    return (i, {"at": hora.isoformat(), "symbol": "BTCUSDT", "interval": "1h", "reports": [
+        {"agent": "TREND", "status": "ok", "signal": sinal, "summary": "SMA", "objections": list(objecoes)},
+        {"agent": "SENTINEL", "status": "ok", "signal": "WAIT", "objections": list(sentinel)},
+        {"agent": "MAGNUS", "status": "desconectado", "signal": "WAIT", "objections": []}]})
+
+
+def test_regra_igual_ao_pipeline():
+    r = lambda s, ob=(): {"TREND": {"status": "ok", "signal": s, "objections": list(ob)}}
+    assert cart.decisao_por_regras(r("BUY"), False)[0] == "BUY"
+    assert cart.decisao_por_regras(r("BUY", ["volume abaixo da média"]), False)[0] == "WAIT"
+    assert cart.decisao_por_regras(r("SELL"), True)[0] == "CLOSE"
+    assert cart.decisao_por_regras(r("SELL"), False)[0] == "WAIT"
+    assert cart.decisao_por_regras(r("BUY"), True)[0] == "HOLD"
+    assert cart.decisao_por_regras({"TREND": {"status": "erro"}}, False)[0] == "WAIT"
+
+
+def test_regras_sem_ia_opera_com_motor_oficial_e_nao_repete(tmp_path, monkeypatch):
+    monkeypatch.setattr(cart.Carteira, "__init__", _init_com_limites(cart.Carteira.__init__))
+    t0 = datetime(2026, 12, 14, 14, tzinfo=timezone.utc)
+    fake = lambda s, iv, fim, lim=1000: ks(fim, 48)
+    reun = [reuniao(1, t0, "BUY"), reuniao(2, t0 + timedelta(hours=1), "BUY"), reuniao(3, t0 + timedelta(hours=2), "SELL")]
+    r = cart.rodar_regras(tmp_path, reun, fake)
+    assert [o["acao"] for o in r["operacoes"]] == ["BUY", "CLOSE"]
+    assert all(o["aprovada"] for o in r["operacoes"])
+    assert cart.rodar_regras(tmp_path, reun, fake)["processadas"] == 0          # idempotente
+    c = cart.Carteira(tmp_path, cart.REGRAS)
+    d = c.store.events("diario", 1)[0]
+    assert d["operacoes"] == 2 and D(d["custos"]) > 0 and d["resultado_liquido_pct"] < 0   # custos reais, sem maquiagem
+
+
+def test_parametros_congelados(tmp_path, monkeypatch):
+    monkeypatch.setattr(cart.Carteira, "__init__", _init_com_limites(cart.Carteira.__init__))
+    cart.Carteira(tmp_path, cart.ADAPTATIVA)
+    with pytest.raises(SystemExit):
+        cart.Carteira(tmp_path, {**cart.ADAPTATIVA, "vol_max": 0.05})
+
+
+def test_adaptativa_diaria_idempotente(tmp_path, monkeypatch):
+    monkeypatch.setattr(cart.Carteira, "__init__", _init_com_limites(cart.Carteira.__init__))
+    agora = datetime(2026, 12, 15, 0, 15, tzinfo=timezone.utc)
+    fake = lambda s, iv, fim, lim=1000: ks(int(agora.timestamp() * 1000) // 86_400_000 * 86_400_000, 60, 100, 0.003, 86_400_000)
+    l = cart.rodar_adaptativa(tmp_path, agora, fake)
+    assert l["sinais"]["BTCUSDT"]["sinal"] == "comprado" and l["ordens"][0]["aprovada"]
+    assert cart.rodar_adaptativa(tmp_path, agora, fake)["situacao"] == "já registrado hoje"
+    md = cart.comparacao(tmp_path, agora, [{"equity": "10000"}], {"BTCUSDT": D("110"), "ETHUSDT": D("90")}).read_text(encoding="utf-8")
+    assert "2. Sistema com IA | não simulada" in md and "4. Adaptativa (Grok) | 9," in md or "4. Adaptativa (Grok) | 10," in md
+
+
+def _init_com_limites(orig):
+    def init(self, pasta, params, limites=None):
+        orig(self, pasta, params, LIM)
+    return init
