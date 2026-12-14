@@ -129,6 +129,7 @@ def test_sombra_registra_sem_decidir_e_recusa_quando_ocupada(engine):
     assert item["situacao"] == "concluida" and item["sinal_magnus_sombra"] == "BUY" and item["validas"] == 4
     assert item["decisao_oficial"] == "WAIT"
     sombra._ocupada.acquire()
+    sombra._ocupada.acquire()
     assert sombra.submeter(meeting, HIERARCHY) is None
     item = json.loads(registro.db.execute("SELECT payload FROM audit WHERE event='sombra'")[-1][0])
     assert item["situacao"] == "ignorada"

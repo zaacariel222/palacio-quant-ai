@@ -38,19 +38,25 @@ class Sombra:
         self.modelo, self.agents, self.registro = modelo, agents, registro
         self.store = Store(banco)
         self.gateway = Gateway(tmp, self.store, providers={"local": provider})
-        self._ocupada = threading.Lock()
+        # Uma em execução e uma esperando (BTC e ETH da mesma hora); a terceira é recusada e registrada.
+        self._ocupada = threading.BoundedSemaphore(2)
+        self._executando = threading.Lock()
 
     def submeter(self, meeting: dict, hierarquia: dict, esperar: bool = False) -> threading.Thread | None:
         """Agenda a sombra de uma reunião oficial já gravada. Devolve a thread (para testes) ou None se ocupada."""
         if not self._ocupada.acquire(blocking=False):
             self.registro.log("sombra", {"meeting_id": meeting["id"], "symbol": meeting["symbol"], "at": meeting["at"],
-                                         "situacao": "ignorada", "motivo": "reunião anterior da sombra ainda em andamento"})
+                                         "situacao": "ignorada", "motivo": "fila da sombra cheia (duas reuniões pendentes)"})
             return None
-        t = threading.Thread(target=self._rodar, args=(meeting, hierarquia), name="sombra", daemon=True)
+        t = threading.Thread(target=self._em_fila, args=(meeting, hierarquia), name="sombra", daemon=True)
         t.start()
         if esperar:
             t.join()
         return t
+
+    def _em_fila(self, meeting: dict, hierarquia: dict) -> None:
+        with self._executando:
+            self._rodar(meeting, hierarquia)
 
     def _rodar(self, meeting: dict, hierarquia: dict) -> None:
         try:
