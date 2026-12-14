@@ -1,0 +1,96 @@
+{
+ "modelo": "qwen2.5:1.5b",
+ "reunioes": 2,
+ "chamadas": 8,
+ "validas": 5,
+ "taxa_validas": 0.625,
+ "numeros_inventados": 0,
+ "segundos_media": 54.1,
+ "segundos_max": 81.6,
+ "tokens_total": 13649,
+ "sinais_magnus": [
+  "WAIT",
+  null
+ ],
+ "linhas": [
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "SUPERVISOR",
+   "ok": true,
+   "sinal": "BUY",
+   "resumo": "Investimento em BTCUSDT: O valor atual do contrato é Bitcoin está acima da média recente e há sinais positivos em varias análises realizadas. Porém, houveram falhas de dados nos últimos operações, levando ao 'WAIT' como signal.",
+   "objecoes": 1,
+   "numeros_inventados": false,
+   "segundos": 77.4
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "CHALLENGER",
+   "ok": true,
+   "sinal": "CANCEL",
+   "resumo": "O risco predominante é embaçar a avaliação da conclusão do mercado, especialmente por falhas dados recentes.",
+   "objecoes": 2,
+   "numeros_inventados": false,
+   "segundos": 73.0
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "STRATEGIST",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 25.1
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "MAGNUS",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Com base nos indicadores e no histórico de negociação, há razões favoráveis para um investimento em BTCUSDT como uma oportunidade. No entanto, houve falhas de dados recentes na última análise, levando a este 'WAIT' como signal.",
+   "objecoes": 2,
+   "numeros_inventados": false,
+   "segundos": 28.4
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "SUPERVISOR",
+   "ok": true,
+   "sinal": "CLOSE",
+   "resumo": "ETHUSDT: 1453.92 preço; -1.86% +12984 transações, +5128 BTC movimentados na rede Bitcoin no último dia. FOMC próxima reunião em quatro meses e inflação nos EUA em alta (3.68%). Inflação mensal e dados criptográficos são inconsistentes.",
+   "objecoes": 1,
+   "numeros_inventados": false,
+   "segundos": 73.0
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "CHALLENGER",
+   "ok": true,
+   "sinal": "SELL",
+   "resumo": "Ações na plataforma estão dentro de seus limites e tendem para opções sensíveis com correção previsível ou manutenção do atual comportamento.",
+   "objecoes": 2,
+   "numeros_inventados": false,
+   "segundos": 81.6
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "STRATEGIST",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 36.8
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "MAGNUS",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 37.8
+  }
+ ]
+}

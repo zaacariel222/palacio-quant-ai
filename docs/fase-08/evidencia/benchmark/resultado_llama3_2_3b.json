@@ -1,0 +1,81 @@
+{
+ "modelo": "llama3.2:3b",
+ "reunioes": 2,
+ "chamadas": 8,
+ "validas": 0,
+ "taxa_validas": 0.0,
+ "numeros_inventados": 0,
+ "segundos_media": 90.8,
+ "segundos_max": 148.7,
+ "tokens_total": 11463,
+ "sinais_magnus": [
+  null,
+  null
+ ],
+ "linhas": [
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "SUPERVISOR",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 144.4
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "CHALLENGER",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 148.7
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "STRATEGIST",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 34.4
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "MAGNUS",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 41.3
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "SUPERVISOR",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 132.0
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "CHALLENGER",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 142.0
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "STRATEGIST",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 42.3
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "MAGNUS",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 41.5
+  }
+ ]
+}

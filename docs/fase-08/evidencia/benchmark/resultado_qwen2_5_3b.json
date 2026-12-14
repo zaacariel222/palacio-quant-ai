@@ -1,0 +1,102 @@
+{
+ "modelo": "qwen2.5:3b",
+ "reunioes": 2,
+ "chamadas": 8,
+ "validas": 7,
+ "taxa_validas": 0.875,
+ "numeros_inventados": 0,
+ "segundos_media": 127.2,
+ "segundos_max": 200.0,
+ "tokens_total": 14896,
+ "sinais_magnus": [
+  "WAIT",
+  "WAIT"
+ ],
+ "linhas": [
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "SUPERVISOR",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Todos os agentes recomendam aguardar com relatórios sem erros observados. Os principais fatores sugerem ativos em baixa (gratificando o SELL da TREND) com pouca volatilidade recente e a recuperação do BTCUSDT parecendo incerta.",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 171.9
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "CHALLENGER",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Todos os agentes recomendam aguardar. Ativos em baixa com pouca volatilidade recente sugerem ativos que não devem ser comprados neste momento. Os relatórios sem erros fazem o SELL da TREND a opção principal, mas falta evidência para avaliar a recuperação potencial do BTCUSDT.",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 176.9
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "STRATEGIST",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Todos os agentes recomendam aguardar com relatórios sem erros observados. Os fatores principais incluem ativos em baixa, pouco indicativo de volatilidade recente e incerteza quanto à recuperação do BTCUSDT. Entretanto, a falta de dados temporais que provêm da base financeira subjacente limita essas decisões sem confirmações suficientes.",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 87.6
+  },
+  {
+   "reuniao": "2f1e1b199ca546e799e6d822c89bbfdd",
+   "ativo": "BTCUSDT",
+   "agente": "MAGNUS",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Os agentes GUARDIAN, CAPITAL, SHIELD, SENTINEL, SUPERVISOR, CHALLENGER e STRATEGIST todos recomendaram aguardar com relatórios sem erros observados. Os principais fatores sugerem ativos em baixa (gravando a opção de SELL do TREND) com pouco indicativo de volatilidade recente e incerteza quanto à recuperação do BTCUSDT. Faltam dados temporais que provêm da base financeira subjacente, limitando as d",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 112.3
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "SUPERVISOR",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Todos os analistas concordam em manter a posição atual ('WAIT') baseados nas várias fontes de dados e análises diferentes: calibragem do preço com variações históricas, estatísticas de movimento da bolsa de futuros (TREND), comportamento do volume (VOLUME), e uma análise histórica detalhada (GUARDIAN). Há um consenso de que não há dados suficientes para prever tendências imediatas. A única instruç",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 150.0
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "CHALLENGER",
+   "ok": false,
+   "erro": "local: resposta fora do formato",
+   "segundos": 200.0
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "STRATEGIST",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "O agente SUPERVISOR informou 'WAIT' baseado em várias análises consistentes de consenso. Os agentes GUARDIAN, CAPITAL e SHIELD concordam com a manutenção da posição atual ('WAIT') baseados em seus respectivos dados. A única discordância é do agente CHALLENGER que relatou um erro de resposta fora do formato. O SUPERVISOR também destacou o risco de falta de dados suficientes para prever tendências i",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 54.9
+  },
+  {
+   "reuniao": "6beb15d3957d4291a1063f5dd6078837",
+   "ativo": "ETHUSDT",
+   "agente": "MAGNUS",
+   "ok": true,
+   "sinal": "WAIT",
+   "resumo": "Todos os analistas concordam em manter a posição atual ('WAIT') baseados nas várias fontes de dados e análises diferentes. O consenso é que não há dados suficientes para prever tendências imediatas. A única discordância é do agente CHALLENGER, que relatou um erro de resposta fora do formato.",
+   "objecoes": 0,
+   "numeros_inventados": false,
+   "segundos": 64.4
+  }
+ ]
+}
