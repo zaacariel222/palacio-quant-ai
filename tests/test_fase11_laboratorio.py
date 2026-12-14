@@ -1,0 +1,142 @@
+"""Fase 11: laboratório — alinhamento temporal, congelamento, checkpoint idêntico e walk-forward sem vazamento."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "fase11"))
+import dados  # noqa: E402
+import estatistica as est  # noqa: E402
+import laboratorio as lab  # noqa: E402
+from estrategias import CANDIDATAS, adaptativa, sma  # noqa: E402
+from motor import CUSTO_OFICIAL, metricas, retornos_liquidos  # noqa: E402
+from registro import Registro  # noqa: E402
+
+
+def precos(n=900, semente=1):
+    r = np.random.default_rng(semente).normal(0.0005, 0.03, n - 1)
+    return 100 * np.concatenate([[1.0], np.cumprod(1 + r)])
+
+
+@pytest.mark.parametrize("nome", list(CANDIDATAS))
+def test_sinais_sao_causais(nome):
+    """Mudar o futuro não muda nenhuma decisão passada."""
+    f = precos()
+    a = CANDIDATAS[nome](f)
+    g = f.copy()
+    g[600:] *= np.linspace(0.3, 3.0, len(g) - 600)
+    b = CANDIDATAS[nome](g)
+    assert np.array_equal(a[:600], b[:600])
+
+
+def test_custo_e_alinhamento():
+    f = np.array([100.0, 110.0, 99.0, 99.0])
+    pos = np.array([1.0, 1.0, 0.0, 0.0])                  # compra no fechamento 0, vende no fechamento 2
+    g = retornos_liquidos(f, pos, 0.0015)
+    assert g[0] == pytest.approx(0.10 - 0.0015)          # entra no fechamento 0 e ganha o dia 1
+    assert g[1] == pytest.approx(-0.10)                  # segue comprado no dia 2
+    assert g[2] == pytest.approx(-0.0015)                # vendeu no fechamento 2: só o custo
+    m = metricas(g, pos)
+    assert m.trocas == 2 and m.drawdown_max < 0
+
+
+def test_sma_igual_a_definicao():
+    f = precos(300)
+    p = sma(20, 50)(f)
+    t = 120
+    assert p[t] == float(f[t - 19:t + 1].mean() > f[t - 49:t + 1].mean())
+    assert p[:49].sum() == 0
+
+
+def test_adaptativa_fica_em_caixa_com_volatilidade_alta():
+    f = precos(400, 3)
+    f[200:260] *= np.where(np.arange(60) % 2, 1.1, 0.9)
+    assert adaptativa()(f)[220:260].sum() == 0
+
+
+def test_retrato_imutavel_e_conferido(tmp_path):
+    def falso(simbolo):
+        return [[86_400_000 * i, "1", "1", "1", str(100 + i), "1", 86_400_000 * (i + 1) - 1] for i in range(60)]
+    man = dados.congelar(tmp_path / "r", ("BTCUSDT",), falso)
+    assert man["ativos"]["BTCUSDT"]["candles"] == 60
+    with pytest.raises(FileExistsError):
+        dados.congelar(tmp_path / "r", ("BTCUSDT",), falso)
+    f, d, _ = dados.carregar(tmp_path / "r", "BTCUSDT")
+    assert f[-1] == 159 and d[0] == "1970-01-01"
+    p = tmp_path / "r" / "BTCUSDT_1d.csv"
+    p.write_bytes(p.read_bytes().replace(b",159,", b",160,"))
+    with pytest.raises(ValueError):
+        dados.carregar(tmp_path / "r", "BTCUSDT")
+
+
+def test_baixar_descarta_candle_aberto():
+    class R:
+        def __init__(self, corpo): self.corpo = corpo
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return json.dumps(self.corpo).encode()
+    lote = [[0, "1", "1", "1", "1", "1", 999], [1000, "1", "1", "1", "2", "1", 5000]]
+    linhas = dados.baixar("BTCUSDT", agora_ms=2000, abrir=lambda *a, **k: R(lote))
+    assert [l[0] for l in linhas] == [0]
+
+
+def test_amostras_deterministicas_por_indice():
+    """Lote 0..99 + lote 100..199 == 0..199 de uma vez: retomar não muda resultado."""
+    f = precos(500)
+    e = CANDIDATAS["sma_20_50"]
+    assert est.montecarlo_nulo(f, e, 0, 100, 11) + est.montecarlo_nulo(f, e, 100, 100, 11) == est.montecarlo_nulo(f, e, 0, 200, 11)
+    g1 = retornos_liquidos(f, e(f))
+    g2 = retornos_liquidos(f, np.ones(len(f)))
+    assert est.bootstrap_pareado(g1, g2, 0, 30, 7) + est.bootstrap_pareado(g1, g2, 30, 30, 7) == est.bootstrap_pareado(g1, g2, 0, 60, 7)
+
+
+def test_montecarlo_preserva_retorno_do_mercado():
+    f = precos(400)
+    nulos = est.montecarlo_nulo(f, CANDIDATAS["comprar_manter"], 0, 20, 1)
+    assert np.allclose(nulos, nulos[0], rtol=1e-3)        # mesmo produto de retornos; só o custo de entrada varia
+
+
+def test_holm():
+    a = est.holm({"a": 0.01, "b": 0.02, "c": 0.04})
+    assert a == pytest.approx({"a": 0.03, "b": 0.04, "c": 0.04})
+
+
+def test_walk_forward_escolhe_so_com_o_treino():
+    f = precos(1200, 5)
+    r1 = est.walk_forward(f, CANDIDATAS, 730, 90)
+    g = f.copy()
+    g[731 + 90:] *= 5                                    # muda só depois da 1ª janela de teste
+    r2 = est.walk_forward(g, CANDIDATAS, 730, 90)
+    assert r1["dobras"][0]["escolhida"] == r2["dobras"][0]["escolhida"]
+    assert len(r1["dobras"]) == (len(f) - 1 - 730) // 90
+
+
+def test_registro_retoma_e_nao_repete(tmp_path, monkeypatch):
+    reg = Registro(tmp_path / "lab.db")
+    spec = {"tipo": "montecarlo", "x": 1}
+    k, estado = reg.abrir(spec, "sha")
+    assert estado == "em_andamento"
+    reg.gravar_lote(k, 0, [1.0, 2.0])
+    reg.gravar_lote(k, 2, [3.0])
+    assert reg.feitos(k) == 3 and reg.valores(k) == [1.0, 2.0, 3.0]
+    reg.concluir(k, {"ok": 1}, "rejeitada")
+    assert Registro(tmp_path / "lab.db").abrir(spec, "sha") == (k, "concluido")
+    assert reg.chave(spec, "outro_retrato") != k          # outro retrato = outro experimento
+
+
+def test_execucao_ponta_a_ponta_pequena(tmp_path, monkeypatch):
+    def falso(simbolo):
+        f = precos(1000, hash(simbolo) % 100)
+        return [[86_400_000 * i, "1", "1", "1", f"{x:.6f}", "1", 86_400_000 * (i + 1) - 1] for i, x in enumerate(f)]
+    dados.congelar(tmp_path / "r", dados.SIMBOLOS, falso)
+    monkeypatch.setattr(lab, "LOTE", 40)
+    args = ["executar", "--retrato", str(tmp_path / "r"), "--dados", str(tmp_path / "d"), "--n", "100", "--uma-vez"]
+    lab.main(args)
+    md = next((tmp_path / "d" / "relatorios").glob("*.md")).read_text(encoding="utf-8")
+    assert "Experimentos concluídos: 36 de 36" in md and "| Veredito |" in md
+    antes = (tmp_path / "d" / "laboratorio.db").stat().st_size
+    lab.main(args)                                        # segunda execução: nada repetido
+    reg = Registro(tmp_path / "d" / "laboratorio.db")
+    assert sum(reg.resumo().values()) == 36

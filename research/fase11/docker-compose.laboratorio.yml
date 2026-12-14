@@ -1,0 +1,31 @@
+# Serviço isolado do laboratório. Rede própria sem acesso ao banco, à API ou ao worker; sem variáveis
+# de ambiente da plataforma; volumes só do laboratório. Prioridade baixa (nice 15 + cpu_shares 128).
+name: palacio-laboratorio
+services:
+  laboratorio:
+    build: .
+    image: palacio-laboratorio:fase11
+    command: ["executar", "--retrato", "/retrato", "--dados", "/dados"]
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpu_shares: 128
+    pids_limit: 64
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      LAB_COTA_MB: "1024"
+      LAB_CARGA_MAX: "0.85"
+      LAB_MEM_MIN_MB: "500"
+    volumes:
+      - /var/lib/palacio-laboratorio/retrato:/retrato:ro
+      - /var/lib/palacio-laboratorio/dados:/dados
+    networks: [isolada]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  isolada:
+    internal: true          # sem saída para a internet nem para a rede da plataforma
