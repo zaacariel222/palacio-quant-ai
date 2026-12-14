@@ -1,4 +1,4 @@
-# AGENT_SIGNALS_EXPORT — contrato de dados (esquema 1.0)
+# AGENT_SIGNALS_EXPORT — contrato de dados (esquema 1.1)
 
 Exportação dos sinais individuais dos 24 agentes do PALÁCIO QUANT AI. É só para pesquisa: a auditoria de contribuição feita pelo Grok.
 Gerador: `research/fase10/exportar_sinais.py`. Testes: `tests/test_fase10_exportacao.py`.
@@ -17,6 +17,7 @@ Gerador: `research/fase10/exportar_sinais.py`. Testes: `tests/test_fase10_export
 
 - `sinais.jsonl`: uma linha JSON por agente por reunião, com chaves ordenadas.
 - `sinais.csv`: o mesmo conteúdo. As listas aparecem como texto JSON.
+- `grok/<AGENTE>_<ATIVO>_<INTERVALO>.json`: formato do contrato do laboratório (`research/grok/phase09/agent_signal_contract.md`, branch `grok/global-quant-research`): `{agent, symbol, interval, signals:[{open_time, signal, confidence}], sha256}`. `signal` vale 1 (BUY), -1 (SELL) ou 0 (WAIT) e é causal: `open_time` é o candle fechado ANTES da decisão. Há duas extensões compatíveis. Primeira: `signal: null` com `status` quando o agente não produziu sinal (`desconectado`, `ciclo_falhou`, `sem_dados`, `sem_evento`), para que a falta de sinal nunca vire 0. Segunda: `origin`, que vale `registrado` (sistema real) ou `replay_deterministico`. `confidence` é nulo porque o sistema não a produz.
 - `manifesto.json`: janela, corte dos resultados, número de reuniões e de linhas, agentes presentes, faixa de ids de `audit` e os SHA-256.
 
 ## Campos (uma linha = um agente numa reunião)
@@ -29,6 +30,7 @@ Gerador: `research/fase10/exportar_sinais.py`. Testes: `tests/test_fase10_export
 | `agente`, `modo`, `modelo` | texto | Codinome. Modo: `calculo`, `ia`, `regra` ou similar. Modelo de IA, se houve um. |
 | `ativo`, `intervalo` | texto | Por exemplo `BTCUSDT` e `1h`. |
 | `ts_utc` | ISO-8601 | Momento da reunião. |
+| `open_time_ms` | inteiro | Abertura do último candle fechado usado na decisão (ms UTC). |
 | `status` | texto | `ok`, `desconectado`, `sem_evento`, `com erro` etc. Um agente sem `ok` não contribuiu. |
 | `sinal` | texto | `BUY`, `SELL` ou `WAIT`. Nos analistas factuais, `WAIT` significa "sem voto direcional" (eles entregam evidência, não direção). |
 | `confianca` | número/nulo | O sistema ainda não produz confiança por agente, por isso fica nulo. Não é preenchido por estimativa. |
@@ -58,6 +60,12 @@ docker run --rm --network palacio-quant-ai_default \
   -v "$PWD":/repo:ro -v /var/lib/palacio-exportacoes:/exportacoes -w /repo palacio-quant-ai:latest \
   python -m research.fase10.exportar_sinais --inicio 2026-12-13T00:00 --fim 2026-12-15T00:00 --saida /exportacoes
 ```
+
+## Registro automático de tudo, inclusive WAIT e falhas
+
+- Cada reunião grava os 24 relatórios: `ok`, `desconectado`, `sem_evento`, `sem_dados` e a decisão, inclusive WAIT com `tipo_wait`.
+- Quando o ciclo de um ativo falha numa hora, o worker grava `cycle_failed_hour`, uma vez por ativo e hora. Na exportação, isso vira uma linha por agente com `status=ciclo_falhou` e sinal nulo.
+- Horas sem reunião e sem falha registrada (por exemplo, serviço parado) aparecem em `manifesto.horas_sem_registro`. Elas não são preenchidas.
 
 ## Limites conhecidos (leia antes de concluir algo)
 

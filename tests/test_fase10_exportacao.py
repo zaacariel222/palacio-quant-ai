@@ -50,3 +50,33 @@ def test_reprodutivel_mesmos_bytes():
 def test_sanitizar_remove_tokens_chaves_e_ip():
     t = sanitizar("Bearer abc.def eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc 10.0.0.1 " + "a" * 64)
     assert "eyJ" not in t and "10.0.0.1" not in t and "a" * 64 not in t and "abc.def" not in t
+
+
+def test_formato_grok_um_arquivo_por_agente_ativo_intervalo_e_sinal_nulo_sem_producao():
+    import json
+    from research.fase10.exportar_sinais import formato_grok, linhas_de_falha
+    m = _reuniao("SELL")
+    m["reports"].append({"agent": "MAGNUS", "signal": "WAIT", "status": "desconectado", "summary": "sem chave"})
+    rows = linhas([m], {"BTCUSDT": _candles()}, {"TREND": 7, "MAGNUS": 23}, T0 + 40 * HORA_MS)
+    rows += linhas_de_falha([{"at": "2026-12-14T03:00:00+00:00", "symbol": "BTCUSDT", "interval": "1h",
+                              "error": "candles atrasados"}], {"TREND": 7, "MAGNUS": 23})
+    arqs = formato_grok(rows)
+    assert set(arqs) == {"grok/TREND_BTCUSDT_1h.json", "grok/MAGNUS_BTCUSDT_1h.json"}
+    trend = json.loads(arqs["grok/TREND_BTCUSDT_1h.json"])
+    assert [s["signal"] for s in trend["signals"]] == [None, -1] or [s["signal"] for s in trend["signals"]] == [-1, None]
+    assert all(s["open_time"] % HORA_MS == 0 for s in trend["signals"]) and len(trend["sha256"]) == 64
+    magnus = json.loads(arqs["grok/MAGNUS_BTCUSDT_1h.json"])
+    assert {s["status"] for s in magnus["signals"]} == {"desconectado", "ciclo_falhou"}
+    assert all(s["signal"] is None for s in magnus["signals"])
+
+
+def test_falha_de_ciclo_registra_uma_vez_por_ativo_e_hora(tmp_path):
+    from test_resilience import make
+    service = make(tmp_path)
+    service._orchestrate = lambda ctx: (_ for _ in ()).throw(RuntimeError("queda"))
+    service.run_once()
+    service.store.put("last:BTCUSDT:1h", None)
+    service.store.put("last:ETHUSDT:1h", None)
+    service.run_once()
+    falhas = service.store.events("cycle_failed_hour", 50)
+    assert sorted(f["symbol"] for f in falhas) == sorted(service.symbols)

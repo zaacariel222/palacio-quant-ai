@@ -345,6 +345,13 @@ class Service:
                                          activity=f"Análise de {symbol} suspensa: dados ou serviço indisponíveis",
                                          payload={"symbol": symbol, "scope": "analysis"})
                     self.errors[symbol] = message
+                    # Fase 10: uma linha por ativo e hora em que o ciclo falhou, para a exportação de sinais registrar
+                    # indisponibilidade (em vez de a hora simplesmente sumir). Repetições na mesma hora não gravam.
+                    hora = utcnow().replace(minute=0, second=0, microsecond=0).isoformat()
+                    if self.store.get(f"falha_hora:{symbol}") != hora:
+                        self.store.log("cycle_failed_hour", {"at": hora, "symbol": symbol, "interval": self.interval,
+                                                             "error": message[:300]})
+                        self.store.put(f"falha_hora:{symbol}", hora)
                     log.error("%s: %s", symbol, message)
                     self.office.recover()
             resolve_signals(self.store, self.cache)
