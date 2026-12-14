@@ -66,7 +66,20 @@ def atlas(ctx):
         value = _correlation(mine, series)
         if value is not None:
             text += f", correlação com {symbol} {value:.2f}"
-    return report(ctx, "ATLAS", text)
+    quality = data_quality(ctx)
+    text += (f". Qualidade: {quality['lacunas']} lacuna(s), {quality['volume_zero']} candle(s) sem volume, "
+             f"{quality['ohlc_incoerente']} incoerente(s)")
+    problems = tuple(f"{k}: {v}" for k, v in quality.items() if v and k != "candles")
+    return report(ctx, "ATLAS", text, uncertainties=problems)
+
+
+def data_quality(ctx) -> dict:
+    """Consolidação e qualidade dos dados de mercado recebidos (ATLAS). Só conta; quem protege é o SENTINEL."""
+    candles = ctx.candles
+    return {"candles": len(candles), "lacunas": len(find_gaps(candles, ctx.interval)),
+            "volume_zero": sum(1 for c in candles if c.volume == 0),
+            "ohlc_incoerente": sum(1 for c in candles if c.high < max(c.open, c.close) or c.low > min(c.open, c.close)
+                                   or c.low <= 0)}
 
 
 def _correlation(a: dict, b: dict) -> float | None:
@@ -216,9 +229,14 @@ def leviathan(ctx):
     d = ctx.onchain
     if not d:
         return missing(ctx, "LEVIATHAN", "fonte on-chain indisponível")
-    return report(ctx, "LEVIATHAN", f"rede Bitcoin em 24h: {d['transactions_24h']} transações, "
-                  f"{d['btc_sent_24h']:.0f} BTC movimentados", source=d["source"], mode="regras",
-                  uncertainties=("fluxo de corretoras exige fonte paga; não estimado",))
+    parts = []
+    if "transactions_24h" in d:
+        parts.append(f"rede Bitcoin em 24h: {d['transactions_24h']} transações, {d['btc_sent_24h']:.0f} BTC movimentados")
+    if "taxa_1h_sat_vb" in d:
+        parts.append(f"taxa para 1 h {d['taxa_1h_sat_vb']:.0f} sat/vB (rápida {d['taxa_rapida_sat_vb']:.0f})")
+    return report(ctx, "LEVIATHAN", "; ".join(parts), source=d["source"], mode="regras",
+                  uncertainties=("fluxo de corretoras exige fonte paga; não estimado",
+                                 "dado descritivo: transações on-chain não melhoraram previsões na Fase 06.2"))
 
 
 def macro(ctx):
@@ -230,8 +248,11 @@ def macro(ctx):
         parts.append(f"inflação dos EUA em 12 meses {d['cpi_yoy_pct']}% ({d['cpi_month']})")
     if "bills_avg_pct" in d:
         parts.append(f"juro médio das Treasury Bills {d['bills_avg_pct']}% ({d['treasury_date']})")
+    if "fomc_proxima_inicio" in d:
+        parts.append(f"próxima reunião do FOMC {d['fomc_proxima_inicio']} a {d['fomc_proxima_fim']} "
+                     f"(em {d['fomc_dias_ate']} dia(s){', com projeções' if d['fomc_com_projecoes'] else ''})")
     return report(ctx, "MACRO", "; ".join(parts) or "indicadores parciais", source=d["source"], mode="regras",
-                  uncertainties=("dado mensal, sem calendário de divulgações",))
+                  uncertainties=("inflação mensal; calendário cobre só o FOMC (sem CPI/emprego)",))
 
 
 def flow(ctx):
@@ -256,7 +277,8 @@ def neural(ctx):
     return report(ctx, "NEURAL", f"logística: acerto no teste {r['test_accuracy']:.1%} (base "
                   f"{r['majority_baseline_accuracy']:.1%}), prob. de alta {r['next_up_probability']:.1%}",
                   kind=Kind.PREDICTION, uncertainties=(
-                      "não calibrada" if edge else "não supera a referência; não usar",))
+                      "não calibrada" if edge else "não supera a referência; não usar",
+                      "modelos experimentais da Fase 06.2 rejeitados (Holm 1,0); sem autoridade na decisão"))
 
 
 def oracle(ctx):
@@ -275,7 +297,8 @@ def pulse(ctx):
     d = ctx.social[0]
     return report(ctx, "PULSE", f"{d['indicator']}: {d['value']}/100 ({d['classification']})",
                   source=d["source"], mode="regras",
-                  uncertainties=("um único índice agregado; redes sociais não são lidas",))
+                  uncertainties=("um único índice agregado; redes sociais não são lidas",
+                                 "sem poder preditivo para 7 dias em 2018–2026 (Fase 06, p de Holm 0,986)"))
 
 
 ANALYSTS = (atlas, leviathan, macro, vision, trend, volume, flow, levels, einstein, chronos,

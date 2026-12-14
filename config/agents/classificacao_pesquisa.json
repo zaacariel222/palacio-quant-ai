@@ -1,0 +1,174 @@
+{
+ "origem": "research/fase062/results/classificacao_agentes.json (Fase 06.2, branch research/fase-06-2)",
+ "observacao": "recomendação de pesquisa; nada foi removido do site nem do escritório 3D",
+ "agentes": [
+  {
+   "agente": "ATLAS",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sinal fixo em 0, fora de TECH e não lido por decide(); retirá-lo dá resultado idêntico (BTC e ETH)",
+   "recomendacao": "transformar em painel informativo ou dar-lhe uma função testável",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "ORACLE",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sem fonte de notícias integrada; notícias com horário verificável não obtidas gratuitamente em volume",
+   "recomendacao": "integrar RSS com carimbo de horário e testar prospectivamente",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "PULSE",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sem fonte; substituto testado (medo e ganância) sem poder preditivo (Holm 0,986)",
+   "recomendacao": "manter desligado",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "LEVIATHAN",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sem fonte; on-chain gratuito avaliado em F62-D (ver ml_lab.json)",
+   "recomendacao": "só integrar se F62-D mostrar valor",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "MACRO",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sem fonte; juros de 10 anos avaliados em F62-D",
+   "recomendacao": "só integrar se F62-D mostrar valor",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "NEURAL",
+   "classificacao": "sem_implementacao_funcional",
+   "evidencia": "sem modelo; modelos de ML da Fase 06.2 não superaram a regra simples",
+   "recomendacao": "manter desligado",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "VISION",
+   "classificacao": "inconclusivo",
+   "evidencia": "acerto 50%, retorno seguindo o sinal ~0 (Holm 1,0); ablação −101 USDT sem significância",
+   "recomendacao": "observar prospectivamente",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "TREND",
+   "classificacao": "inconclusivo",
+   "evidencia": "acerto ~49%; ablação −278 USDT (sem ele o sistema perdeu menos), Holm ≥ 0,54",
+   "recomendacao": "observar prospectivamente",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "VOLUME",
+   "classificacao": "necessita_reformulacao",
+   "evidencia": "pior contribuição e com o mesmo sinal nos 2 ativos: sem ele +594 (BTC) e +440 USDT (ETH); Holm 0,56/1,0 — não significativo, mas consistente",
+   "recomendacao": "revisar a regra de OBV/VWAP; não retirar sem teste prospectivo",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "FLOW",
+   "classificacao": "inconclusivo",
+   "evidencia": "sem livro de ofertas histórico: impossível medir; ablação idêntica no replay",
+   "recomendacao": "medir só com dados prospectivos do livro",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "LEVELS",
+   "classificacao": "inconclusivo",
+   "evidencia": "emite sinal em só 4% das análises; menor p de Holm entre os agentes (0,113), ainda não significativo",
+   "recomendacao": "observar prospectivamente",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "EINSTEIN",
+   "classificacao": "necessita_reformulacao",
+   "evidencia": "não emite sinal direcional (0 sinais em 2018-2021), mas retirá-lo muda o resultado (influência indireta)",
+   "recomendacao": "documentar a influência e torná-la explícita",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "CHRONOS",
+   "classificacao": "inconclusivo",
+   "evidencia": "efeito do desenvolvimento não se repetiu no período independente (Holm 0,926)",
+   "recomendacao": "observar prospectivamente",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "MULTIVERSE",
+   "classificacao": "redundante",
+   "evidencia": "concorda com o sinal do retorno dos últimos 499 candles em 99-100% das vezes; acerto de 55% = taxa-base de altas (Holm 1,0)",
+   "recomendacao": "substituir por um cálculo de momento explícito ou retirar do voto",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "GUARDIAN",
+   "classificacao": "necessario",
+   "evidencia": "proteção da carteira (exposição e drawdown); estrutural, não ablado",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "CAPITAL",
+   "classificacao": "necessario",
+   "evidencia": "dimensionamento; o erro de arredondamento foi corrigido (4743880)",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "SHIELD",
+   "classificacao": "necessario",
+   "evidencia": "stop e alvo; 183/311 stops no período (62%/52% com o preço subindo nas 24 h seguintes)",
+   "recomendacao": "manter a proteção; estudar a distância do stop prospectivamente, sem afrouxar por resultado histórico",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "SENTINEL",
+   "classificacao": "necessita_reformulacao",
+   "evidencia": "necessário como proteção, mas 31% das horas em HALT foram causadas por lacunas antigas da corretora dentro da janela de 499 candles (9.604 de 9.621 horas explicadas)",
+   "recomendacao": "limitar a verificação de lacunas às velas recentes; mudança de proteção exige revisão do proprietário",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "classificacao": "complementar",
+   "evidencia": "governança dos relatórios; estrutural",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "classificacao": "complementar",
+   "evidencia": "contestação; mantém objeção por fontes críticas indisponíveis",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "classificacao": "necessario",
+   "evidencia": "consolida o parecer; caminho de decisão",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "MAGNUS",
+   "classificacao": "necessario",
+   "evidencia": "decisão final subordinada ao motor de risco",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "EXECUTOR",
+   "classificacao": "necessario",
+   "evidencia": "execução no simulador",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  },
+  {
+   "agente": "AUDITOR",
+   "classificacao": "necessario",
+   "evidencia": "trilha de auditoria",
+   "recomendacao": "manter",
+   "origem": "Fase 06.2 — replay 2018-2021, ablação, poder preditivo"
+  }
+ ]
+}

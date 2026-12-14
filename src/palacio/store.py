@@ -34,6 +34,9 @@ SCHEMA = (
     "last_seen TEXT, revoked_at TEXT)",
     "CREATE TABLE IF NOT EXISTS services(name TEXT PRIMARY KEY, status TEXT, detail TEXT, at TEXT)",
     "CREATE TABLE IF NOT EXISTS leases(name TEXT PRIMARY KEY, owner TEXT, expires_at DOUBLE PRECISION)",
+    "CREATE TABLE IF NOT EXISTS source_checks(id {ID}, source TEXT, agent TEXT, url TEXT, at TEXT, ok INTEGER, "
+    "latency_ms DOUBLE PRECISION, bytes BIGINT, sha256 TEXT, error TEXT)",
+    "CREATE INDEX IF NOT EXISTS source_checks_at ON source_checks(at)",
 )
 
 
@@ -175,6 +178,17 @@ class Store:
     def services(self) -> dict[str, dict]:
         return {n: {"status": s, "detail": d, "at": at} for n, s, d, at in self.db.execute(
             "SELECT name,status,detail,at FROM services ORDER BY name")}
+
+    # ---- fontes públicas (evidência de cada consulta) ----
+    def add_source_check(self, row: dict) -> None:
+        self.db.execute("INSERT INTO source_checks(source,agent,url,at,ok,latency_ms,bytes,sha256,error) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)", (row["source"], row["agent"], row["url"], row["at"], int(row["ok"]),
+                                                       row["latency_ms"], row["bytes"], row["sha256"], row["error"]))
+
+    def source_checks(self, limit: int = 5000) -> list[dict]:
+        keys = ("source", "agent", "url", "at", "ok", "latency_ms", "bytes", "sha256", "error")
+        rows = self.db.execute(f"SELECT {','.join(keys)} FROM source_checks ORDER BY id DESC LIMIT ?", (limit,))
+        return [{**dict(zip(keys, r)), "ok": bool(r[4])} for r in rows]
 
     def prune_events(self, keep: int = 50_000) -> None:
         """Só os eventos de animação são podados; auditoria, ordens e conversas ficam."""

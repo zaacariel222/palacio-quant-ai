@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from palacio.painel_operacional import agent_card, operational_health
 from palacio import evaluation
 from palacio.agents.registry import AI_AGENTS, find_agent
 from palacio.ai.gateway import AgentAI, Budget
@@ -381,6 +382,19 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     @api.get("/audit")
     def audit(event: str = "meeting", limit: int = Query(50, ge=1, le=500), principal: Principal = Depends(admin)):
         return {"chain_ok": svc.store.verify_audit(), "events": svc.store.events(event, limit)}
+
+    # ---- Fase 06.3: fontes, ficha do funcionário e painel operacional (dados rastreáveis) ----
+    @api.get("/sources")
+    def sources():
+        return svc.source_monitor.status()
+
+    @api.get("/agents/{agent_id}/card")
+    def agent_card_route(agent_id: str):
+        return agent_card(svc, agent_or_404(agent_id).codename)
+
+    @api.get("/operations/health")
+    def operations_health(principal: Principal = Depends(admin)):
+        return operational_health(svc)
 
     @api.get("/memory/{agent_id}")
     def memory(agent_id: str, limit: int = Query(20, ge=1, le=200)):

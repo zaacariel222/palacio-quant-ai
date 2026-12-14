@@ -18,7 +18,8 @@ from uuid import uuid4
 from palacio.agents.registry import load_agents
 from palacio.ai.gateway import Gateway
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
-from palacio.data.intelligence import Intelligence
+from palacio.data.fontes import SourceMonitor
+from palacio.data.intelligence import Intelligence, fetch
 from palacio.data.stream import MarketStream
 from palacio.db import Database, Lease
 from palacio.evaluation import record_signals, resolve_signals
@@ -89,7 +90,10 @@ class Service:
         except ImportError:
             pass
 
-        self.intelligence = intelligence or (Intelligence() if env.get("PALACIO_PUBLIC_SOURCES") == "1" else None)
+        # Toda consulta às fontes públicas passa pelo monitor (latência, sucesso, SHA-256 da resposta).
+        self.source_monitor = SourceMonitor(fetch, self.store)
+        self.intelligence = intelligence or (Intelligence(self.source_monitor.get)
+                                             if env.get("PALACIO_PUBLIC_SOURCES") == "1" else None)
         self._wake = threading.Event()
         self.stream = (MarketStream(self.symbols, self.interval, lambda symbol: self._wake.set())
                        if env.get("PALACIO_STREAM") == "1" else None)

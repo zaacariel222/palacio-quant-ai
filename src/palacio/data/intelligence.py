@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Callable
 
+from palacio.data.fontes import next_meeting, parse_fees, parse_fomc
+
 log = logging.getLogger("palacio")
 
 MAX_BYTES = 3_000_000
@@ -29,6 +31,8 @@ KEYWORDS = {
     "corretora": ("binance", "coinbase", "kraken", "exchange", "withdrawals"),
     "mercado": ("bitcoin", "btc", "ethereum", "ether", "eth", "crypto", "liquidation"),
 }
+FOMC_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+FEES_URL = "https://mempool.space/api/v1/fees/recommended"
 
 
 class SourceError(RuntimeError):
@@ -118,7 +122,12 @@ class Intelligence:
             d = self._json("https://api.blockchain.info/stats")
             return {"transactions_24h": int(d["n_tx"]), "btc_sent_24h": round(d["total_btc_sent"] / 1e8, 2),
                     "hash_rate_ghs": round(float(d["hash_rate"]), 2), "source": "blockchain.info"}
-        return self._cached("blockchain", load)
+        stats = self._cached("blockchain", load)
+        fees = self._cached("mempool", lambda: parse_fees(self._get(FEES_URL)))
+        if not stats and not fees:
+            return None
+        sources = [s for s, v in (("blockchain.info", stats), ("mempool.space", fees)) if v]
+        return {**(stats or {}), **(fees or {}), "source": " + ".join(sources)}
 
     def macro(self) -> dict | None:
         def inflation():
@@ -143,5 +152,15 @@ class Intelligence:
             if not found:
                 raise SourceError("sem títulos reconhecidos")
             return found
-        merged = {**(self._cached("bls", inflation) or {}), **(self._cached("treasury", treasury) or {})}
-        return {**merged, "source": "BLS + Treasury FiscalData"} if merged else None
+        def calendar():
+            today = datetime.fromtimestamp(self._clock(), timezone.utc).date()
+            found = next_meeting(parse_fomc(self._get(FOMC_URL)), today)
+            if not found:
+                raise SourceError("calendário sem reunião futura reconhecida")
+            return {"fomc_proxima_inicio": found["inicio"], "fomc_proxima_fim": found["fim"],
+                    "fomc_dias_ate": found["dias_ate"], "fomc_com_projecoes": found["com_projecoes"]}
+        parts = (("BLS", self._cached("bls", inflation)), ("Treasury FiscalData", self._cached("treasury", treasury)),
+                 ("Federal Reserve", self._cached("fomc", calendar)))
+        merged = {k: v for _, d in parts if d for k, v in d.items()}
+        names = [n for n, d in parts if d]
+        return {**merged, "source": " + ".join(names)} if merged else None
