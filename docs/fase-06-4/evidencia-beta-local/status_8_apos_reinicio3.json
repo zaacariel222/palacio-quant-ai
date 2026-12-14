@@ -1,0 +1,36 @@
+{
+ "gerado_em_ms": 1797245424750,
+ "estado_batimento": "ok",
+ "idade_batimento_s": 105,
+ "processo_ativo": true,
+ "pronto_para_analisar": true,
+ "motivo_nao_pronto": null,
+ "ultimo_ciclo_concluido": {
+  "hora_do_candle_ms": 1797238800000,
+  "hora_do_candle_utc": "2026-12-14T09:00+00:00"
+ },
+ "proxima_execucao_ms": 1797246120000,
+ "erros": {
+  "horas_com_erro_pendente": 0,
+  "ultimo_erro": null,
+  "falhas_24h": 0
+ },
+ "idade_dos_dados_s": {
+  "BTCUSDT": 3025,
+  "ETHUSDT": 3025
+ },
+ "duplicacoes": {
+  "ciclos_por_hora": 0,
+  "passos_por_config_hora": 0,
+  "previsoes_por_config_alvo": 0
+ },
+ "previsoes": {
+  "registradas": 5,
+  "liquidadas": 1,
+  "vencidas_sem_resultado": 0
+ },
+ "ordens_simuladas": "o trabalhador de pesquisa não emite ordens; registra só posições-alvo e passos de carteira de papel",
+ "passos": 4,
+ "ciclos_concluidos": 8,
+ "proxima_execucao_utc": "2026-12-14T11:02+00:00"
+}

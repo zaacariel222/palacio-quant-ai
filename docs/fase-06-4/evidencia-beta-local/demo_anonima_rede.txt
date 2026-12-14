@@ -1,0 +1,7 @@
+Demonstração anônima — http://127.0.0.1:5173 com VITE_PALACIO_API_URL=http://127.0.0.1:8000 (frontend a36340e, backend 93022e2)
+Antes da correção (9c61588): GET /health 200, GET /health 200, GET /api/office 401  <- rota privada chamada sem login
+Depois da correção (a36340e), recarregado, demonstração aberta, ficha do ATLAS aberta:
+  GET http://127.0.0.1:8000/health -> 200 OK
+  GET http://127.0.0.1:8000/health -> 200 OK
+  (nenhuma outra requisição à API)
+Ficha: data-testid=ficha-sem-login "Entre com sua conta para ver a ficha deste funcionário no backend."
