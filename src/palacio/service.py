@@ -82,7 +82,9 @@ class Service:
         self.broker = SimulatedBroker(RiskEngine(self.limits), Decimal(env.get("PALACIO_CAPITAL", "10000")),
                                       store=self.store, guard=self._may_write, on_order=self._on_order)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
-                                 env.get("PALACIO_RULES_FALLBACK") == "1", self.office)
+                                 env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
+                                 agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30))
+        self.sources_deadline_s = float(env.get("PALACIO_SOURCES_DEADLINE_S") or 20)
         self.graph, self.orchestrator = None, "sequencial"
         try:
             from palacio.orchestrator.graph import build_graph
@@ -259,13 +261,13 @@ class Service:
         self.broker.sync_halt()
         # Marca antes: se o ciclo falhar no meio, o candle não é operado duas vezes.
         self.store.put(key, candles[-1].open_time)
-        sources = self.intelligence
+        sources = self.intelligence.gather(self.sources_deadline_s) if self.intelligence else {}
         meeting = self._orchestrate(Context(
             symbol=symbol, interval=self.interval, candles=candles, quotes=quotes, source=self.client.base_url,
             now=now, portfolio=self.broker.snapshot(), limits=self.limits, peers=self._peers(symbol),
-            book=self._book(symbol), news=sources.news() if sources else [],
-            social=sources.social() if sources else [], onchain=sources.onchain() if sources else None,
-            macro=sources.macro() if sources else None, refresh=lambda: self._requote(symbol, candles)))
+            book=self._book(symbol), news=sources.get("news") or [],
+            social=sources.get("social") or [], onchain=sources.get("onchain"),
+            macro=sources.get("macro"), refresh=lambda: self._requote(symbol, candles)))
         if meeting.get("reports"):
             record_signals(self.store, meeting, candles, self.interval)
         portfolio = self.broker.snapshot()

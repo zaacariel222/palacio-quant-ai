@@ -77,25 +77,60 @@ class Intelligence:
     def __init__(self, get: Callable[[str], bytes] = fetch, ttl: float = 1800, clock=time.time):
         self._get, self._ttl, self._clock = get, ttl, clock
         self._cache: dict[str, tuple[float, object]] = {}
-        self._lock = threading.Lock()
+        self._lock = threading.Lock()          # protege só os dicionários
+        self._locks: dict[str, threading.Lock] = {}  # um por fonte: fonte lenta não bloqueia as outras
         self.errors: dict[str, str] = {}
 
     def _cached(self, name: str, load: Callable):
         with self._lock:
-            found = self._cache.get(name)
+            per_source = self._locks.setdefault(name, threading.Lock())
+        with per_source:
+            with self._lock:
+                found = self._cache.get(name)
             if found and self._clock() - found[0] < self._ttl:
                 return found[1]
             try:
                 value = load()
-                self.errors.pop(name, None)
+                with self._lock:
+                    self.errors.pop(name, None)
             except Exception as exc:
-                self.errors[name] = f"{type(exc).__name__}: {exc}"[:200]
+                with self._lock:
+                    self.errors[name] = f"{type(exc).__name__}: {exc}"[:200]
                 log.warning("fonte %s indisponível: %s", name, self.errors[name])
                 value = None
             # Falha também fica em cache, por pouco tempo, para não insistir a cada ciclo.
             at = self._clock() - (0 if value is not None else self._ttl * 0.9)
-            self._cache[name] = (at, value)
+            with self._lock:
+                self._cache[name] = (at, value)
             return value
+
+    def gather(self, deadline_s: float = 20.0) -> dict:
+        """Fase 06.4: as quatro fontes secundárias em paralelo, com prazo TOTAL.
+        Fonte que não respondeu no prazo entra vazia (registrada em errors) e o ciclo segue; ela continua
+        carregando em segundo plano e fica no cache para o próximo ciclo. Nada é estimado no lugar."""
+        from concurrent.futures import ThreadPoolExecutor, TimeoutError as Late
+        empty = {"news": [], "social": [], "onchain": None, "macro": None}
+        pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="fonte")
+        jobs = {name: pool.submit(getattr(self, name)) for name in empty}
+        end, out = time.monotonic() + deadline_s, {}
+        for name, job in jobs.items():
+            try:
+                out[name] = job.result(timeout=max(0.0, end - time.monotonic()))
+            except Late:
+                out[name] = empty[name]
+                with self._lock:
+                    self.errors[f"prazo:{name}"] = f"sem resposta em {deadline_s:g} s; ciclo seguiu sem esta fonte"
+                log.warning("fonte %s sem resposta em %ss; ciclo segue sem ela", name, deadline_s)
+            except Exception as exc:  # noqa: BLE001
+                out[name] = empty[name]
+                with self._lock:
+                    self.errors[f"falha:{name}"] = f"{type(exc).__name__}: {exc}"[:200]
+            else:
+                with self._lock:
+                    self.errors.pop(f"prazo:{name}", None)
+                    self.errors.pop(f"falha:{name}", None)
+        pool.shutdown(wait=False, cancel_futures=True)
+        return out
 
     def _json(self, url: str):
         return json.loads(self._get(url))

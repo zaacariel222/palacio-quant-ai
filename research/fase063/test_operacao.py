@@ -247,3 +247,72 @@ def test_registro_das_regras_nao_muda_a_chave_das_previsoes():
         for campo in ("nome", "versao", "parametro", "custos", "referencias", "inicio_observacao_utc"):
             assert c[campo], campo
         assert c["estado"].startswith("observacao")
+
+
+# ---------------------------------------------------------------- Fase 06.4: retomada e prontidão
+def _sintetico(con, simbolo, ate_ms, inicio_ms):
+    rows = []
+    for t in range(inicio_ms, ate_ms - H + 1, H):
+        p = 100 + 10 * np.sin(t / H / 90)
+        rows.append((simbolo, t, p, p + 1, p - 1, p * 1.001, 10.0, 1e6))
+    con.executemany("INSERT OR IGNORE INTO candles VALUES (?,?,?,?,?,?,?,?)", rows)
+    con.commit()
+
+
+def _rodar(pasta, monkeypatch, horas, cair_depois_de=None):
+    """Roda o laço do trabalhador hora a hora; cair_depois_de simula queda entre gravar passos e gravar o checkpoint."""
+    import importlib
+    import worker
+    importlib.reload(worker)
+    monkeypatch.setattr(worker, "RUNTIME", pasta)
+    inicio = horas[0] - 400 * H
+    monkeypatch.setattr(worker, "fetch_missing", lambda con, s, now: _sintetico(con, s, now, inicio))
+    con = worker.db()
+    state = worker.load_checkpoint()
+    cfgs = [{"familia": "tendencia", "tf": "4h", "ativo": "BTCUSDT", "parametro": [5, 20]}]
+    for h in horas:
+        con.execute("INSERT OR IGNORE INTO fila (hora, estado) VALUES (?, 'pendente')", (h,))
+        for (hh,) in con.execute("SELECT hora FROM fila WHERE estado != 'feito' ORDER BY hora").fetchall():
+            worker.step(con, hh, cfgs, state, None)
+            if cair_depois_de == hh:
+                con.close()
+                return None  # queda: passos gravados, checkpoint e fila NÃO
+            worker.save_checkpoint(state)
+            con.execute("UPDATE fila SET estado='feito' WHERE hora=?", (hh,))
+            con.commit()
+    passos = con.execute("SELECT config, hora, posicao, retorno_liquido, patrimonio FROM passos ORDER BY 1,2").fetchall()
+    fila = con.execute("SELECT hora, estado FROM fila ORDER BY hora").fetchall()
+    con.close()
+    return state, passos, fila
+
+
+def test_reinicio_retoma_do_checkpoint_sem_duplicar(tmp_path, monkeypatch):
+    base = 1_790_000_000_000 - 1_790_000_000_000 % (4 * H)
+    horas = [base + i * H for i in range(30)]
+    ref_state, ref_passos, ref_fila = _rodar(tmp_path / "continuo", monkeypatch, horas)
+    assert len(ref_passos) >= 5 and ref_state["carteiras"]  # houve passos de carteira de fato
+    pasta = tmp_path / "com_queda"
+    assert _rodar(pasta, monkeypatch, horas[:20], cair_depois_de=horas[12]) is None   # cai no meio
+    state, passos, fila = _rodar(pasta, monkeypatch, horas)                            # reinicia do checkpoint
+    assert passos == ref_passos                       # nenhum passo duplicado nem diferente
+    assert state == ref_state                         # carteira de papel idêntica à execução sem queda
+    assert fila == ref_fila and all(e == "feito" for _, e in fila) and len(fila) == len(set(h for h, _ in fila))
+
+
+def test_status_distingue_iniciado_de_pronto(tmp_path, monkeypatch):
+    agora = 1_790_000_000_000
+    (tmp_path / "heartbeat.json").write_text(json.dumps({"ts": agora / 1000, "estado": "iniciado"}), "utf-8")
+    st = sv.status(tmp_path, agora)
+    assert st["processo_ativo"] and not st["pronto_para_analisar"] and "banco" in st["motivo_nao_pronto"]
+    horas = [agora - agora % H - (5 - i) * H for i in range(5)]
+    _rodar(tmp_path, monkeypatch, horas)
+    st = sv.status(tmp_path, agora)
+    assert st["processo_ativo"] and not st["pronto_para_analisar"]
+    assert st["motivo_nao_pronto"].startswith("processo iniciado")
+    (tmp_path / "heartbeat.json").write_text(json.dumps({"ts": agora / 1000, "estado": "ok"}), "utf-8")
+    st = sv.status(tmp_path, agora)
+    assert st["pronto_para_analisar"] and st["ultimo_ciclo_concluido"]["hora_do_candle_ms"] == horas[-1]
+    assert st["proxima_execucao_ms"] > agora and st["duplicacoes"] == {"ciclos_por_hora": 0, "passos_por_config_hora": 0}
+    assert 0 <= st["idade_dos_dados_s"]["BTCUSDT"] <= 7200
+    st = sv.status(tmp_path, agora + 5 * H)                       # dados velhos: processo vivo, mas não pronto
+    assert not st["pronto_para_analisar"]

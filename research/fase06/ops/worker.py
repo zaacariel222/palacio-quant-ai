@@ -14,7 +14,7 @@ estratégia de produção. As configurações vêm de configs.json, escrito por 
 Fase 06.3: instância única (trava de arquivo), limite diário de consumo, falhas.jsonl, alertas, log rotativo,
 `--saude` para Docker/systemd e registro prospectivo completo (research/fase063/operacao).
 
-Uso: python research/fase06/ops/worker.py [--uma-vez | --saude]
+Uso: python research/fase06/ops/worker.py [--uma-vez | --saude | --status | --pronto]
 """
 from __future__ import annotations
 
@@ -208,10 +208,14 @@ def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict
 
 
 def main() -> None:
-    if "--saude" in sys.argv:
+    if "--saude" in sys.argv:  # vivacidade: o processo está de pé (Docker reinicia se falhar)
         ok, info = sv.saude(RUNTIME)
         print(json.dumps({"saudavel": ok, **info}, ensure_ascii=False))
         sys.exit(0 if ok else 1)
+    if "--status" in sys.argv or "--pronto" in sys.argv:  # prontidão: já analisa com dados frescos (somente leitura)
+        st = sv.status(RUNTIME)
+        print(json.dumps(st, ensure_ascii=False, indent=1 if "--status" in sys.argv else None))
+        sys.exit(0 if st["pronto_para_analisar"] or "--status" in sys.argv else 1)
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
     RUNTIME.mkdir(parents=True, exist_ok=True)

@@ -6,6 +6,7 @@ aparece identificado como "regras" nas atas.
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as Late
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 from uuid import uuid4
@@ -56,8 +57,10 @@ class Pipeline:
               "execute", "record")
 
     def __init__(self, agents: dict[str, AgentConfig], gateway: Gateway, broker: SimulatedBroker,
-                 store: Store, rules_fallback: bool = False, office: Office | None = None):
+                 store: Store, rules_fallback: bool = False, office: Office | None = None,
+                 agent_timeout_s: float = 30.0):
         self.agents, self.gateway, self.broker = agents, gateway, broker
+        self.agent_timeout_s = agent_timeout_s
         self.store, self.rules_fallback = store, rules_fallback
         self.office = office or Office(store, agents, gateway)
         self._cycle = threading.local()
@@ -90,13 +93,27 @@ class Pipeline:
         return {"cost_start": self.gateway.usage()["cost_usd"]}
 
     def analyze(self, state):
+        """Análise paralela com prazo único: agente que não termina no prazo vira relatório de erro e o
+        ciclo segue com os demais (antes, um agente travado travava o ciclo inteiro)."""
         ctx, cycle = state["ctx"], state["cycle"]
-        tracked = lambda name, work: pool.submit(self._tracked, name, ctx, cycle, work)
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        pool = ThreadPoolExecutor(max_workers=6, thread_name_prefix="agente")
+        tracked = lambda name, work: (name, pool.submit(self._tracked, name, ctx, cycle, work))
+        try:
             jobs = [tracked(fn.__name__.upper(), lambda fn=fn: self._safe(fn, ctx)) for fn in ANALYSTS]
             jobs += [tracked("ORACLE", lambda: self._external("ORACLE", ctx, ctx.news, oracle)),
                      tracked("PULSE", lambda: self._external("PULSE", ctx, ctx.social, pulse))]
-            return {"reports": [job.result() for job in jobs]}
+            end, reports = time.monotonic() + self.agent_timeout_s, []
+            for name, job in jobs:
+                try:
+                    reports.append(job.result(timeout=max(0.0, end - time.monotonic())))
+                except Late:
+                    self.store.log("agent_error", {"agent": name, "error": f"prazo de {self.agent_timeout_s:g} s esgotado"})
+                    late = missing(ctx, name, f"prazo de {self.agent_timeout_s:g} s esgotado; ciclo seguiu sem este agente", "erro")
+                    self.office.agent_finished(late, cycle, origin_of(name, ctx))
+                    reports.append(late)
+            return {"reports": reports}
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def consolidate(self, state):
         return self._council(state, "SUPERVISOR")
@@ -127,20 +144,27 @@ class Pipeline:
                       else Action.BUY if not held and signal is Action.BUY and not objections
                       else Action.HOLD if held else Action.WAIT)
             magnus = self._tracked("MAGNUS", ctx, state["cycle"], lambda: AgentReport(
-                agent="MAGNUS", summary=f"regras determinísticas: {wanted}",
+                agent="MAGNUS", summary=f"regras determinísticas: {wanted} (TREND {signal}, objeções do CHALLENGER: {len(objections)}, posição aberta: {'sim' if held else 'não'})",
                 signal=wanted, mode="regras", created_at=ctx.now))
 
         action = magnus.signal if magnus.status == "ok" else Action.WAIT
         rationale = magnus.summary
-        # Travas de código sobre a resposta da IA.
+        if magnus.status != "ok":
+            rationale = f"WAIT: MAGNUS sem decisão válida ({magnus.status}): {magnus.summary}"
+        # Travas de código sobre a resposta da IA. Toda mudança de ação registra o próprio motivo.
         if action is Action.BUY and held:
-            action = Action.HOLD
+            action, rationale = Action.HOLD, f"HOLD: já existe posição em {ctx.symbol}; nova compra não acumula ({magnus.summary})"
         elif action in (Action.SELL, Action.CLOSE):
-            action = Action.CLOSE if held else Action.WAIT
+            if held:
+                action = Action.CLOSE
+            else:
+                action, rationale = Action.WAIT, "WAIT: pedido de venda sem posição aberta (a carteira virtual não vende a descoberto)"
         if action is Action.BUY:
-            challenger = by_name["CHALLENGER"]
-            if challenger.status != "ok" or by_name["SENTINEL"].objections:
-                action, rationale = Action.WAIT, "compra sem contestação válida ou com falha de dados"
+            challenger, sentinel = by_name["CHALLENGER"], by_name["SENTINEL"]
+            if sentinel.objections:
+                action, rationale = Action.WAIT, "WAIT: entrada bloqueada por dados insuficientes ou com falha (SENTINEL: " + "; ".join(sentinel.objections) + ")"
+            elif challenger.status != "ok":
+                action, rationale = Action.WAIT, f"WAIT: entrada sem contestação válida (CHALLENGER {challenger.status}: {challenger.summary})"
 
         price = ctx.quotes[ctx.symbol].price
         quantity = None
@@ -149,6 +173,7 @@ class Pipeline:
             quantity = (budget / price).quantize(Decimal("0.000001"), rounding=ROUND_DOWN)
             if not quantity:
                 action, quantity = Action.WAIT, None
+                rationale = f"WAIT: tamanho calculado abaixo do mínimo (caixa {ctx.portfolio.cash}, preço {price})"
         elif action is Action.CLOSE:
             quantity = held
         facts = tuple(e for r in state["reports"] for e in r.evidence if e.kind is Kind.FACT)
@@ -199,6 +224,7 @@ class Pipeline:
             "messages": hierarchy_messages(reports),
             "decision": state["decision"].model_dump(mode="json"),
             "risk_approved": state["approved"], "risk_reasons": list(state["reasons"]),
+            "motivo_wait": state["decision"].rationale if state["decision"].action is Action.WAIT else None,
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
         }
         for r in reports:

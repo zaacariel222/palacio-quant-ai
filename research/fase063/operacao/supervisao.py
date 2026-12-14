@@ -177,3 +177,82 @@ def saude(pasta: Path, max_idade_s: int = 7200, agora=time.time) -> tuple[bool, 
     if not ok:
         info["motivo"] = "batimento atrasado ou estado inválido"
     return ok, info
+
+
+# ---- Fase 06.4: estado operacional detalhado (somente leitura) ----
+HORA_MS = 3_600_000
+
+
+def _ro(caminho: Path):
+    import sqlite3
+    if not caminho.exists():
+        return None
+    # Leitura sem trava de escrita: não interfere no trabalhador em execução.
+    return sqlite3.connect(f"file:{caminho.as_posix()}?mode=ro", uri=True, timeout=5)
+
+
+def status(pasta: Path, agora_ms: int | None = None) -> dict:
+    """Diferencia PROCESSO INICIADO de TRABALHADOR PRONTO e mostra último ciclo, próxima execução, erros e idade dos dados.
+
+    - processo_ativo: batimento recente (estado iniciado/ok e idade < 2 h).
+    - pronto_para_analisar: além disso, já concluiu ao menos um ciclo com candles e o último candle tem idade < 2 h.
+    - duplicacoes: contagens que devem ser zero (ciclo por hora, passo por configuração/hora, previsão por configuração/alvo).
+    """
+    pasta = Path(pasta)
+    agora_ms = int(time.time() * 1000) if agora_ms is None else agora_ms
+    ok_vivo, saude_info = saude(pasta, agora=lambda: agora_ms / 1000)
+    try:
+        hb = json.loads((pasta / "heartbeat.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        hb = {}
+    out: dict = {"gerado_em_ms": agora_ms, "estado_batimento": hb.get("estado"), "idade_batimento_s": saude_info.get("idade_s"),
+                 "processo_ativo": ok_vivo, "pronto_para_analisar": False, "motivo_nao_pronto": None,
+                 "ultimo_ciclo_concluido": None, "proxima_execucao_ms": None, "erros": {}, "idade_dos_dados_s": {},
+                 "duplicacoes": {}, "previsoes": {}, "ordens_simuladas": "o trabalhador de pesquisa não emite ordens; registra só posições-alvo e passos de carteira de papel"}
+    w = _ro(pasta / "prospectivo.sqlite")
+    if w is None:
+        out["motivo_nao_pronto"] = "banco do trabalhador ainda não existe"
+        return out
+    try:
+        feito = w.execute("SELECT MAX(hora) FROM fila WHERE estado='feito'").fetchone()[0]
+        out["erros"] = {
+            "horas_com_erro_pendente": w.execute("SELECT COUNT(*) FROM fila WHERE estado='erro'").fetchone()[0],
+            "ultimo_erro": (lambda r: {"hora": r[0], "erro": r[1], "tentativas": r[2]} if r else None)(
+                w.execute("SELECT hora, erro, tentativas FROM fila WHERE erro IS NOT NULL ORDER BY hora DESC LIMIT 1").fetchone()),
+            "falhas_24h": saude_info.get("falhas_24h", 0),
+        }
+        for sym, t in w.execute("SELECT simbolo, MAX(t) FROM candles GROUP BY simbolo"):
+            out["idade_dos_dados_s"][sym] = round((agora_ms - (t + HORA_MS)) / 1000)  # desde o FECHAMENTO do último candle
+        out["duplicacoes"]["ciclos_por_hora"] = w.execute("SELECT COUNT(*) FROM (SELECT hora FROM fila GROUP BY hora HAVING COUNT(*)>1)").fetchone()[0]
+        out["duplicacoes"]["passos_por_config_hora"] = w.execute("SELECT COUNT(*) FROM (SELECT config, hora FROM passos GROUP BY 1,2 HAVING COUNT(*)>1)").fetchone()[0]
+        out["passos"] = w.execute("SELECT COUNT(*) FROM passos").fetchone()[0]
+        out["ciclos_concluidos"] = w.execute("SELECT COUNT(*) FROM fila WHERE estado='feito'").fetchone()[0]
+    finally:
+        w.close()
+    if feito is not None:
+        out["ultimo_ciclo_concluido"] = {"hora_do_candle_ms": feito, "hora_do_candle_utc": datetime.fromtimestamp(feito / 1000, timezone.utc).isoformat(timespec="minutes")}
+        # o laço acorda 2 min depois do fechamento de cada hora
+        proxima = agora_ms - agora_ms % HORA_MS + HORA_MS + 120_000
+        out["proxima_execucao_ms"] = proxima
+        out["proxima_execucao_utc"] = datetime.fromtimestamp(proxima / 1000, timezone.utc).isoformat(timespec="minutes")
+    p = _ro(pasta / "prospectivo_previsoes.sqlite")
+    if p is not None:
+        try:
+            out["previsoes"] = {"registradas": p.execute("SELECT COUNT(*) FROM previsoes").fetchone()[0],
+                                "liquidadas": p.execute("SELECT COUNT(*) FROM resultados").fetchone()[0],
+                                "vencidas_sem_resultado": p.execute("SELECT COUNT(*) FROM previsoes WHERE alvo_fim_ms <= ? AND id NOT IN (SELECT previsao_id FROM resultados)", (agora_ms - 3 * HORA_MS,)).fetchone()[0]}
+            out["duplicacoes"]["previsoes_por_config_alvo"] = p.execute("SELECT COUNT(*) FROM (SELECT config, alvo_inicio_ms FROM previsoes GROUP BY 1,2 HAVING COUNT(*)>1)").fetchone()[0]
+        finally:
+            p.close()
+    idades = list(out["idade_dos_dados_s"].values())
+    if not ok_vivo:
+        out["motivo_nao_pronto"] = "processo sem batimento recente"
+    elif hb.get("estado") != "ok":
+        out["motivo_nao_pronto"] = "processo iniciado, ainda carregando dados (primeiro ciclo não concluído)"
+    elif feito is None:
+        out["motivo_nao_pronto"] = "nenhum ciclo concluído"
+    elif not idades or max(idades) > 7200:
+        out["motivo_nao_pronto"] = "dados desatualizados (último candle fechado há mais de 2 h)"
+    else:
+        out["pronto_para_analisar"] = True
+    return out
