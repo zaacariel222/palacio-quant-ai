@@ -30,6 +30,10 @@ done
 ultima=$(docker compose exec -T postgres psql -U palacio -d palacio -tAc \
   "select extract(epoch from now() - max(created_at::timestamptz))::int from audit where event='meeting'" 2>/dev/null | tr -d ' ')
 [ -n "$ultima" ] && [ "$ultima" -lt 4800 ] || problemas+=("nenhuma reunião há mais de 80 min (${ultima:-?} s)")
+# Fase 10: reconciliação da Binance Spot Testnet (status gravado pelo trabalhador; só existe com a Testnet habilitada)
+tn=$(docker compose exec -T postgres psql -U palacio -d palacio -tAc \
+  "select status from services where name='testnet'" 2>/dev/null | tr -d ' ')
+[ "$tn" != "error" ] || problemas+=("Testnet: divergência na reconciliação de alguma conta (conta parada)")
 disco=$(df --output=pcent / | tail -1 | tr -dc 0-9)
 [ "$disco" -lt 85 ] || problemas+=("disco em ${disco}%")
 livre=$(free -m | awk '/Mem/{print $7}')

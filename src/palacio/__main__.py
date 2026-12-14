@@ -1,4 +1,4 @@
-"""CLI: python -m palacio <sync|backtest|cycle|worker|healthcheck|validate-binance|halt|resume>"""
+"""CLI: python -m palacio <sync|backtest|cycle|worker|healthcheck|validate-binance|halt|resume|testnet-*>"""
 import argparse
 import json
 import logging
@@ -55,12 +55,17 @@ def main() -> int:
         p = commands.add_parser(name)
         if name == "halt":
             p.add_argument("--liquidate", action="store_true", help="encerra também as posições simuladas")
+    from palacio.exchange.cli import adicionar_comandos
+    adicionar_comandos(commands)
     args = parser.parse_args()
 
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
     logging.basicConfig(level=logging.INFO, handlers=[handler])
 
+    if args.command.startswith("testnet-"):
+        from palacio.exchange.cli import executar
+        return executar(args)
     if args.command == "worker":
         return run_worker()
     if args.command == "healthcheck":
