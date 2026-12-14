@@ -1,0 +1,158 @@
+# docker-compose.yml — EXEMPLO, NÃO EXECUTADO, NÃO APLICADO A NENHUMA VPS
+# Quant Research Lab, Fase 05.2 (P09). Palácio Quant AI.
+# Este ficheiro é apenas documentação/configuração de exemplo para a
+# arquitetura proposta em INFRA_05_2.md. Nada aqui foi executado,
+# instalado, contratado ou aplicado a nenhum servidor.
+# Antes de qualquer uso real: rever segredos (nunca commitar .env),
+# rever portas, volumes e limites, e obter aprovação do proprietário.
+# Serviços: api, worker, postgres, redis. Logs estruturados (JSON),
+# restart policies, limites de memória, healthchecks, filas persistentes.
+
+services:
+  api:
+    image: palacio-quant-ai:exemplo  # IMAGEM DE EXEMPLO — não existe / não foi construída
+    container_name: palacio-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://palacio:${POSTGRES_PASSWORD:?defina no .env do servidor}@postgres:5432/palacio
+      REDIS_URL: redis://redis:6379/0
+      LOG_FORMAT: json
+      # Sem chaves de IA por omissão; sem dinheiro real; só simulação.
+    ports:
+      - "127.0.0.1:8000:8000"  # nunca expor directamente; atrás de proxy reverso com TLS
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+        reservations:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - palacio
+
+  worker:
+    image: palacio-quant-ai:exemplo
+    container_name: palacio-worker
+    restart: unless-stopped
+    command: ["python", "-m", "worker"]  # comando de exemplo
+    environment:
+      DATABASE_URL: postgres://palacio:${POSTGRES_PASSWORD:?defina no .env do servidor}@postgres:5432/palacio
+      REDIS_URL: redis://redis:6379/0
+      LOG_FORMAT: json
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+        reservations:
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - palacio
+
+  postgres:
+    image: postgres:16-alpine  # versão de exemplo; fixar a versão real na revisão final
+    container_name: palacio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: palacio
+      POSTGRES_USER: palacio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env do servidor}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"  # só local; nunca expor à internet
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U palacio -d palacio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - palacio
+
+  redis:
+    image: redis:7-alpine  # versão de exemplo
+    container_name: palacio-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - redis-data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf:ro
+    ports:
+      - "127.0.0.1:6379:6379"  # só local; nunca expor à internet
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - palacio
+
+  # Monitorização (exemplo; perfil opcional, não arranca por omissão):
+  # prometheus:
+  #   image: prom/prometheus:v2.53.0
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #     - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+  #   ports:
+  #     - "127.0.0.1:9090:9090"
+  #   profiles: ["monitoring"]
+  #   networks: [palacio]
+
+volumes:
+  postgres-data:
+    name: palacio-postgres-data
+  redis-data:
+    name: palacio-redis-data
+
+networks:
+  palacio:
+    name: palacio-net
+    driver: bridge

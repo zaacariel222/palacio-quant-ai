@@ -1,0 +1,39 @@
+# monitoring/prometheus.yml — EXEMPLO, NÃO EXECUTADO
+# Quant Research Lab, Fase 05.2 (P09). Palácio Quant AI.
+# Configuração de exemplo do Prometheus. Os alvos abaixo são nomes de
+# exemplo; antes de qualquer uso real, confirmar que cada serviço expõe
+# /metrics e ajustar intervalos, retenção e alertas.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: palacio-api
+    static_configs:
+      - targets: ["api:8000"]
+    metrics_path: /metrics
+
+  - job_name: palacio-worker
+    static_configs:
+      - targets: ["worker:8001"]
+    metrics_path: /metrics
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]

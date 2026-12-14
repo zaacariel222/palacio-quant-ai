@@ -1,0 +1,66 @@
+# monitoring/alerts.yml — EXEMPLO, NÃO EXECUTADO
+# Quant Research Lab, Fase 05.2 (P09). Palácio Quant AI.
+# Regras de alerta de exemplo. Limiares a calibrar com medições reais
+# antes de qualquer uso em produção. O envio (Alertmanager) não está
+# configurado aqui — ver INFRA_05_2.md §7: hoje os alertas só aparecem
+# no Prometheus, o envio é pendência do proprietário.
+
+groups:
+  - name: palacio
+    rules:
+      - alert: ApiEmBaixo
+        expr: up{job="palacio-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API do Palácio em baixo há mais de 2 minutos"
+
+      - alert: WorkerEmBaixo
+        expr: up{job="palacio-worker"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Worker do Palácio em baixo há mais de 2 minutos"
+
+      - alert: PostgresEmBaixo
+        expr: up{job="postgres"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL em baixo há mais de 2 minutos"
+
+      - alert: MemoriaAlta
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memória do servidor acima de 85% há 5 minutos"
+
+      - alert: DiscoQuaseCheio
+        expr: (1 - node_filesystem_avail_bytes / node_filesystem_size_bytes) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disco acima de 85% de ocupação"
+
+      - alert: FilaRedisCrescendo
+        # Exemplo: profundidade da fila (métrica a confirmar no exporter real).
+        expr: redis_keyspace_keys > 10000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Muitas chaves no Redis — verificar fila/worker"
+
+      - alert: ReiniciosFrequentes
+        expr: rate(container_start_time_seconds[10m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Contentor reiniciado — verificar logs (exemplo, calibrar)"
