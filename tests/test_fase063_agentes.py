@@ -181,6 +181,14 @@ def test_painel_operacional_com_evidencias(tmp_path):
     assert h["custos"]["fontes_de_dados_usd"] == 0.0
     sem = operational_health(svc, env={})
     assert sem["trabalhador_pesquisa"]["estado"] == "desconhecido" and sem["backups"]["ultimo"] is None
+    # Fase 06.4: com status.json o painel distingue processo iniciado de pronto para analisar
+    (rt / "status.json").write_text(json.dumps({"pronto_para_analisar": False, "motivo_nao_pronto": "processo iniciado, ainda carregando dados"}), "utf-8")
+    w = operational_health(svc, env={"PALACIO_PESQUISA_DIR": str(rt)})["trabalhador_pesquisa"]
+    assert w["estado"] == "iniciado_sem_dados_prontos" and w["motivo_nao_pronto"].startswith("processo iniciado")
+    (rt / "status.json").write_text(json.dumps({"pronto_para_analisar": True, "proxima_execucao_utc": "2026-12-14T04:02+00:00",
+                                                "idade_dos_dados_s": {"BTCUSDT": 300}, "duplicacoes": {"ciclos_por_hora": 0}}), "utf-8")
+    w = operational_health(svc, env={"PALACIO_PESQUISA_DIR": str(rt)})["trabalhador_pesquisa"]
+    assert w["estado"] == "pronto" and w["idade_dos_dados_s"] == {"BTCUSDT": 300} and w["proxima_execucao_utc"]
 
 
 def test_rotas_novas_exigem_login_e_painel_exige_admin(tmp_path):

@@ -30,7 +30,7 @@ def meeting_view(m: dict) -> dict:
     }
 
 
-def add_compat_routes(app, svc: Service, reader, operator) -> None:
+def add_compat_routes(app, svc: Service, reader, operator, carteira=lambda: None) -> None:
     router = APIRouter(dependencies=[Depends(reader)], tags=["compatibilidade Muse/Lovable"])
 
     @router.get("/agents")
@@ -55,16 +55,16 @@ def add_compat_routes(app, svc: Service, reader, operator) -> None:
         raise HTTPException(404, "Reunião não encontrada")
 
     @router.get("/portfolio")
-    def portfolio():
-        w, p = svc.wallet(), svc.portfolio()
+    def portfolio(c=Depends(carteira)):
+        w, p = svc.wallet(c), svc.portfolio(c)
         return {"cash": w["cash"], "equity_peak": float(p["peak_equity"]), "daily_pnl": w["daily_pnl"],
                 "last_trade_at": p["last_buy_at"],
                 "positions": [{k: x[k] for k in ("symbol", "quantity", "entry_price", "current_price")}
                               for x in w["open_positions"]]}
 
     @router.get("/wallet")
-    def wallet():
-        return svc.wallet()
+    def wallet(c=Depends(carteira)):
+        return svc.wallet(c)
 
     @router.get("/evaluation/{window}")
     def evaluation(window: str):

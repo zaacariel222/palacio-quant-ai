@@ -29,7 +29,8 @@ from palacio.orchestrator.pipeline import Pipeline
 from palacio.quant.indicators import atr
 from palacio.risk.engine import RiskEngine
 from palacio.risk.limits import load_limits
-from palacio.schemas import Quote, utcnow
+from palacio.contas import Contas
+from palacio.schemas import Action, Decision, Quote, utcnow
 from palacio.simulation.broker import EXIT_LABELS, SimulatedBroker
 from palacio.store import Store
 
@@ -60,6 +61,7 @@ class Service:
             raise ValueError("PALACIO_INTERVAL ou PALACIO_SYMBOLS inválido")
 
         url = env.get("DATABASE_URL", "")
+        data = None
         if url:
             database = Database(url)
             self.store, self.cache = Store(database), CandleCache(database)
@@ -81,6 +83,9 @@ class Service:
         self._lease_lock, self._lease_users = threading.Lock(), 0
         self.broker = SimulatedBroker(RiskEngine(self.limits), Decimal(env.get("PALACIO_CAPITAL", "10000")),
                                       store=self.store, guard=self._may_write, on_order=self._on_order)
+        # Fase 06.4: carteira virtual por conta (só com banco local; com PostgreSQL fica indisponível = fechado).
+        self.contas = (Contas(data / "contas", self.limits, Decimal(env.get("PALACIO_CAPITAL", "10000")), self._may_write)
+                       if data is not None else None)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
                                  agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30))
@@ -204,6 +209,8 @@ class Service:
                              activity="Proteção de posição sem cotação confiável", result=problem)
         self._protect_error = problem
         done = self.broker.protect(quotes, utcnow())
+        if self.contas:
+            self.contas.proteger(self._quote)
         left = self._held()
         if set(left) <= set(quotes):
             equity = self.broker.mark(quotes, utcnow())
@@ -215,6 +222,21 @@ class Service:
                                  payload={"cash": after.cash, "equity": equity, "positions": after.positions,
                                           "protection": after.protection})
         return done
+
+    def _replicar(self, meeting, symbol, candles, quotes, now) -> None:
+        """Replica a decisão do conselho nas carteiras de conta; o motor de risco de cada uma decide de novo."""
+        if not self.contas or not meeting.get("decision"):
+            return
+        decision = Decision.model_validate(meeting["decision"])
+        if decision.action not in (Action.BUY, Action.SELL, Action.CLOSE, Action.HALT):
+            return
+        try:
+            quotes, now = self._requote(symbol, candles)
+        except Exception:
+            log.warning("sem cotação nova para replicar nas contas; usando a do ciclo")
+        p = self.broker.snapshot()
+        equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items() if s in quotes)
+        self.contas.replicar(decision, quotes, now, equity)
 
     def _on_order(self, decision, result, fill, origin) -> None:
         """Eventos de risco e de ordem, gravados na mesma transação da execução."""
@@ -270,6 +292,7 @@ class Service:
             macro=sources.get("macro"), refresh=lambda: self._requote(symbol, candles)))
         if meeting.get("reports"):
             record_signals(self.store, meeting, candles, self.interval)
+        self._replicar(meeting, symbol, candles, quotes, now)
         portfolio = self.broker.snapshot()
         if set(portfolio.positions) <= set(quotes):
             equity = portfolio.cash + sum(q * quotes[s].price for s, q in portfolio.positions.items())
@@ -424,15 +447,17 @@ class Service:
         self.store.log("resume", {"at": utcnow().isoformat()})
 
     # ---- leitura (qualquer processo) ----
-    def portfolio(self) -> dict:
-        saved = self.store.get("broker")
+    def portfolio(self, conta=None) -> dict:
+        store, broker = (conta.store, conta.broker) if conta else (self.store, self.broker)
+        saved = store.get("broker")
         current = saved["portfolio"] if saved else json.loads(
-            json.dumps(asdict(self.broker.snapshot()), default=str))
-        return {**current, "mode": "simulacao", "halted": self.store.get("halt", False)}
+            json.dumps(asdict(broker.snapshot()), default=str))
+        return {**current, "mode": "simulacao", "halted": store.get("halt", False)}
 
-    def wallet(self) -> dict:
-        p, marks = self.portfolio(), self.store.get("marks", {})
-        positions, initial = [], float(self.store.get("initial_cash", "0"))
+    def wallet(self, conta=None) -> dict:
+        store = conta.store if conta else self.store
+        p, marks = self.portfolio(conta), self.store.get("marks", {})   # cotações são de mercado (comuns)
+        positions, initial = [], float(store.get("initial_cash", "0"))
         for s, q in p["positions"].items():
             cost, price = float(p["avg_cost"][s]), float(marks.get(s, p["avg_cost"][s]))
             levels = p.get("protection", {}).get(s, {})
@@ -440,7 +465,7 @@ class Service:
                               "market_value": float(q) * price, "unrealized_pnl": float(q) * (price - cost),
                               "stop_loss": float(levels["stop"]) if levels else None,
                               "take_profit": float(levels["take"]) if levels else None})
-        fills = self.store.fills()
+        fills = store.fills()
         equity = float(p["cash"]) + sum(x["market_value"] for x in positions)
         start, peak = float(p["day_start_equity"]), max(float(p["peak_equity"]), equity)
         return {"initial_balance": initial, "cash": float(p["cash"]), "equity": equity,
@@ -453,7 +478,17 @@ class Service:
                 "slippage_paid": sum(float(f["slippage"]) for f in fills),
                 "ai_cost_usd": float(self.store.db.execute("SELECT COALESCE(SUM(cost_usd),0) FROM ai_calls")[0][0]),
                 "drawdown_pct": (peak - equity) / peak * 100 if peak else 0.0, "trades": len(fills),
-                "open_positions": positions, "halted": p["halted"], "mode": "simulacao"}
+                "open_positions": positions, "halted": p["halted"], "mode": "simulacao",
+                "carteira": "conta" if conta else "sistema"}
+
+    def conta_de(self, user_id: str):
+        """Carteira da pessoa. Token de serviço e leitura anônima local veem a carteira do sistema (None).
+        Sem carteira por conta disponível (PostgreSQL), recusa: nunca mostra a carteira de todos a uma pessoa."""
+        if user_id in ("servico", "anonimo"):
+            return None
+        if not self.contas:
+            raise PermissionError("carteira por conta indisponível neste modo de banco; acesso de contas fechado")
+        return self.contas.de(user_id)
 
     def services(self) -> dict:
         """Sinais de vida gravados por cada componente; silêncio conta como parado."""

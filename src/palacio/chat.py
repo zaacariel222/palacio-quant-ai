@@ -30,14 +30,15 @@ def is_command(question: str) -> bool:
     return bool(_COMMAND.search(normalize(question)))
 
 
-def facts(svc, codename: str) -> dict:
+def facts(svc, codename: str, user_id: str = "servico") -> dict:
     """Tudo que a resposta pode usar. Nada aqui vem de fora do banco."""
     today = utcnow().date().isoformat()
     meetings = svc.store.events("meeting", 500, since=today)
     latest = meetings[0] if meetings else next(iter(svc.store.events("meeting", 1)), None)
     mine = next((r for r in latest["reports"] if r["agent"] == codename), None) if latest else None
-    orders = [o for o in svc.store.orders(200) if o["created_at"] >= today]
-    wallet = svc.wallet()
+    conta = svc.conta_de(user_id)  # Fase 06.4: a conversa só vê a carteira de quem pergunta
+    orders = [o for o in (conta.store if conta else svc.store).orders(200) if o["created_at"] >= today]
+    wallet = svc.wallet(conta)
     return {
         "agora": utcnow().isoformat(timespec="seconds"), "ambiente": "simulação", "reunioes_hoje": len(meetings),
         "decisoes_hoje": [{"hora": m["at"], "ativo": m["symbol"], "decisao": m["decision"]["action"],
@@ -156,7 +157,7 @@ def from_data(question: str, f: dict) -> str:
 
 
 def answer(svc, agent, user: str, question: str, allow_ai: bool) -> dict:
-    f, name = facts(svc, agent.codename), agent.codename
+    f, name = facts(svc, agent.codename, user), agent.codename
     connected, notice, model = svc.gateway.connected(name), None, None
     if is_command(question):
         mode, text = "dados", REFUSAL

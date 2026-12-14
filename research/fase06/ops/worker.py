@@ -269,6 +269,10 @@ def _run() -> None:
         heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs), "versao": VERSION,
                          "consumo": CONSUMO.estado(), "fila_pendente": con.execute(
                              "SELECT COUNT(*) FROM fila WHERE estado != 'feito'").fetchone()[0]})
+        try:  # Fase 06.4: estado detalhado para o painel (prontidão, último ciclo, próxima execução, erros, idade)
+            _gravar_json("status.json", sv.status(RUNTIME))
+        except Exception as exc:  # noqa: BLE001 — o painel fica sem detalhe, o ciclo não para
+            log.warning("status.json não gravado: %r", exc)
         log.info("ciclo ok hora=%s", hour)
         if "--uma-vez" in sys.argv:
             break

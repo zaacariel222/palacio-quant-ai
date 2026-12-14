@@ -50,7 +50,7 @@ def service(tmp_path):
 @pytest.fixture
 def client(service):
     return TestClient(create_app(service, token="segredo", start_worker=False,
-                                 auth=Auth(service.store, {"SUPABASE_URL": URL}, "segredo", jwks)))
+                                 auth=Auth(service.store, {"SUPABASE_URL": URL, "PALACIO_ACESSO_CLIENTES": "aberto"}, "segredo", jwks)))
 
 
 # ---- token ----
@@ -76,13 +76,13 @@ def test_tokens(client, build, status, code):
 def test_second_issuer_only_when_configured(service):
     other = "https://c--projeto-prod.lovable.cloud/auth/v1"
     headers = {"authorization": "Bearer " + token(iss=other)}
-    plain = TestClient(create_app(service, token="", start_worker=False, auth=Auth(service.store, {"SUPABASE_URL": URL}, "", jwks)))
+    plain = TestClient(create_app(service, token="", start_worker=False, auth=Auth(service.store, {"SUPABASE_URL": URL, "PALACIO_ACESSO_CLIENTES": "aberto"}, "", jwks)))
     assert plain.get("/api/auth/me", headers=headers).json()["code"] == "invalid_token"
-    both = Auth(service.store, {"SUPABASE_URL": URL, "SUPABASE_JWT_ISSUERS": other + "/"}, "", jwks)
+    both = Auth(service.store, {"SUPABASE_URL": URL, "PALACIO_ACESSO_CLIENTES": "aberto", "SUPABASE_JWT_ISSUERS": other + "/"}, "", jwks)
     assert TestClient(create_app(service, token="", start_worker=False, auth=both)).get(
         "/api/auth/me", headers=headers).json()["role"] == "visualizador"
     with pytest.raises(ValueError):
-        Auth(service.store, {"SUPABASE_URL": URL, "SUPABASE_JWT_ISSUERS": "http://inseguro"}, "")
+        Auth(service.store, {"SUPABASE_URL": URL, "PALACIO_ACESSO_CLIENTES": "aberto", "SUPABASE_JWT_ISSUERS": "http://inseguro"}, "")
 
 
 def test_unsigned_token_is_refused(client):

@@ -56,6 +56,9 @@ class Auth:
         self.require_mfa = env.get("PALACIO_REQUIRE_MFA", "1") != "0"
         self.max_hours = float(env.get("PALACIO_SESSION_MAX_HOURS") or 12)
         self.anonymous_read = env.get("PALACIO_ALLOW_ANONYMOUS_READ") == "1"
+        # Fase 06.4: acesso de clientes (papel visualizador) FECHADO por padrão até a validação multiusuário com
+        # contas reais. O proprietário abre com PALACIO_ACESSO_CLIENTES=aberto depois do teste com duas contas.
+        self.clients_open = env.get("PALACIO_ACESSO_CLIENTES") == "aberto"
         self._keys: dict[str, object] = {}
         self._keys_at = 0.0
         self._lock = threading.Lock()
@@ -81,6 +84,8 @@ class Auth:
         role = (claims.get("app_metadata") or {}).get(ROLE_CLAIM)
         if claims.get("is_anonymous") or role not in ROLES:
             raise AuthError(403, "no_role", "sua conta ainda não tem permissão; fale com o proprietário")
+        if role == "visualizador" and not self.clients_open:
+            raise AuthError(403, "clientes_fechado", "acesso de clientes fechado até a validação das carteiras por conta")
         session = claims.get("session_id")
         if not session:
             raise AuthError(401, "invalid_token", "token sem sessão")

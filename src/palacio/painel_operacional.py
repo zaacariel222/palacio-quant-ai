@@ -170,8 +170,21 @@ def operational_health(svc, env=None, now: datetime | None = None) -> dict:
                     if last_backup else {"ultimo": None, "evidencia": "PALACIO_BACKUP_DIR não configurado ou vazio"}),
         "falhas": {"servico": health.get("errors"), "fontes": [s for s in sources if s["estado"] in ("indisponivel", "instavel")],
                    "agentes": [{"agente": a["name"], "erro": a["last_error"], "em": a["last_error_at"]} for a in agents if a["last_error"]]},
-        "trabalhador_pesquisa": ({"heartbeat": heartbeat, "idade_s": hb_age,
-                                  "estado": "desconhecido" if hb_age is None else "ativo" if hb_age < 3 * 3600 else "parado"}
-                                 if heartbeat else {"estado": "desconhecido", "motivo": "sem heartbeat em PALACIO_PESQUISA_DIR"}),
+        "trabalhador_pesquisa": _worker_state(heartbeat, hb_age, _read_json(research_dir / "status.json") if research_dir else None),
         "parado_pelo_sistema": health.get("halted"),
     }
+
+
+def _worker_state(heartbeat, hb_age, status) -> dict:
+    """Fase 06.4: distingue processo iniciado de trabalhador pronto para analisar (status.json do próprio trabalhador)."""
+    if not heartbeat:
+        return {"estado": "desconhecido", "motivo": "sem heartbeat em PALACIO_PESQUISA_DIR"}
+    out = {"heartbeat": heartbeat, "idade_s": hb_age}
+    if hb_age is None or hb_age >= 3 * 3600:
+        return {**out, "estado": "desconhecido" if hb_age is None else "parado"}
+    if not status:
+        return {**out, "estado": "ativo", "pronto_para_analisar": None, "motivo": "trabalhador sem status.json (versão anterior à 06.4)"}
+    keys = ("pronto_para_analisar", "motivo_nao_pronto", "ultimo_ciclo_concluido", "proxima_execucao_utc", "erros",
+            "idade_dos_dados_s", "duplicacoes", "previsoes", "ciclos_concluidos")
+    return {**out, **{k: status.get(k) for k in keys},
+            "estado": "pronto" if status.get("pronto_para_analisar") else "iniciado_sem_dados_prontos"}

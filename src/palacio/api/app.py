@@ -112,6 +112,16 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return check
 
     reader, operator = need("visualizador"), need("operador", mfa=True)
+
+    def carteira(principal: Principal = Depends(user), conta: str | None = Query(None)):
+        """Carteira de quem pede. ?conta=sistema mostra a carteira do conselho (só administrador, com 2FA)."""
+        if conta == "sistema":
+            auth.require(principal, "administrador", mfa=True)
+            return None
+        try:
+            return svc.conta_de(principal.user_id)
+        except PermissionError as exc:
+            raise HTTPException(503, str(exc)) from exc
     admin, owner = need("administrador", mfa=True), need("proprietario", mfa=True)
     chat_limit, heavy_limit = RateLimit(20), RateLimit(10)
     api = APIRouter(prefix="/api", dependencies=[Depends(reader)])
@@ -292,21 +302,22 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return {**svc.gateway.usage(), "limits": svc.gateway.limits, "effective_ceiling_usd": svc.gateway.cost_ceiling}
 
     # ---- carteira e mercado ----
+    # Fase 06.4: cada conta vê só a própria carteira, ordens e histórico.
     @api.get("/portfolio")
-    def portfolio():
-        return svc.portfolio()
+    def portfolio(c=Depends(carteira)):
+        return svc.portfolio(c)
 
     @api.get("/wallet")
-    def wallet():
-        return svc.wallet()
+    def wallet(c=Depends(carteira)):
+        return svc.wallet(c)
 
     @api.get("/orders")
-    def orders(limit: int = Query(100, ge=1, le=1000)):
-        return svc.store.orders(limit)
+    def orders(limit: int = Query(100, ge=1, le=1000), c=Depends(carteira)):
+        return (c.store if c else svc.store).orders(limit)
 
     @api.get("/history")
-    def history(limit: int = Query(500, ge=1, le=5000)):
-        return svc.store.fills()[-limit:]
+    def history(limit: int = Query(500, ge=1, le=5000), c=Depends(carteira)):
+        return (c.store if c else svc.store).fills()[-limit:]
 
     @api.get("/evaluation/{window}")
     def evaluate_window(window: str):
@@ -402,7 +413,7 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return {"agent": agent_id, "entries": svc.store.recall(name, limit)}
 
     app.include_router(api)
-    add_compat_routes(app, svc, reader, operator)
+    add_compat_routes(app, svc, reader, operator, carteira)
     add_live_routes(app, svc, auth, origins)
     return app
 
