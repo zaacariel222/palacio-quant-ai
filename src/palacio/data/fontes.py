@@ -37,25 +37,46 @@ def source_of(url: str) -> str:
     return "outra"
 
 
+def transient(exc: Exception) -> bool:
+    """Falha que costuma passar sozinha: rede recusada/reiniciada, limite de requisições (429) ou erro 5xx."""
+    import urllib.error
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code == 429 or exc.code >= 500
+    return isinstance(exc, (urllib.error.URLError, ConnectionError))
+
+
 class SourceMonitor:
     """Embrulha a função de download e registra cada consulta (memória + Store, se houver)."""
 
     def __init__(self, get: Callable[[str], bytes], store=None, clock: Callable[[], float] = time.time,
                  perf: Callable[[], float] = time.perf_counter, keep: int = 5000):
         self._inner, self.store, self._clock, self._perf = get, store, clock, perf
+        self._sleep = time.sleep
         self._checks: deque[dict] = deque(maxlen=keep)
         self._lock = threading.Lock()
 
+    # Fase 09: reconexão automática. Só repete falhas RÁPIDAS e transitórias (conexão recusada, 429, 5xx):
+    # uma falha lenta (prazo esgotado) não é repetida, para o ciclo não passar do próprio prazo.
+    RETRIES, FAST_S = 2, 5.0
+
     def get(self, url: str) -> bytes:
         name = source_of(url)
-        started = self._perf()
-        try:
-            body = self._inner(url)
-        except Exception as exc:
-            self._record(name, url, False, self._perf() - started, 0, None, f"{type(exc).__name__}: {exc}"[:200])
-            raise
-        self._record(name, url, True, self._perf() - started, len(body), hashlib.sha256(body).hexdigest(), None)
-        return body
+        for attempt in range(self.RETRIES + 1):
+            started = self._perf()
+            try:
+                body = self._inner(url)
+            except Exception as exc:
+                seconds = self._perf() - started
+                last = attempt == self.RETRIES or seconds > self.FAST_S or not transient(exc)
+                self._record(name, url, False, seconds, 0, None,
+                             f"{type(exc).__name__}: {exc}"[:180] + ("" if last else f" (nova tentativa {attempt + 1})"))
+                if last:
+                    raise
+                self._sleep(1.0 * (attempt + 1))
+                continue
+            self._record(name, url, True, self._perf() - started, len(body), hashlib.sha256(body).hexdigest(), None)
+            return body
+        raise AssertionError("inalcançável")
 
     def _record(self, name, url, ok, seconds, size, digest, error):
         row = {"source": name, "agent": AGENT_OF.get(name), "url": url,

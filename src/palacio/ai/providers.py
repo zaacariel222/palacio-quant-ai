@@ -26,16 +26,31 @@ class Completion(Frozen):
 Post = Callable[[str, dict, dict, float], dict]
 
 
-def http_post(url: str, headers: dict, body: dict, timeout: float) -> dict:
+def http_post(url: str, headers: dict, body: dict, timeout: float, sleep=None) -> dict:
+    """Fase 09: uma nova tentativa só para falhas que NÃO geram cobrança e passam sozinhas: conexão recusada
+    antes da resposta, 429 (limite), 500/502/503/529 (sobrecarga). Prazo esgotado não é repetido (pode ter sido
+    cobrado e estouraria o prazo do ciclo)."""
+    import time
+    sleep = sleep or time.sleep
     request = urllib.request.Request(url, json.dumps(body).encode(),
                                      {"content-type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise AIError(f"HTTP {e.code}") from None
-    except (OSError, ValueError) as e:
-        raise AIError(f"falha de rede ou resposta inválida: {type(e).__name__}") from None
+    for attempt in (0, 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if attempt == 0 and e.code in (429, 500, 502, 503, 529):
+                sleep(2.0)
+                continue
+            raise AIError(f"HTTP {e.code}") from None
+        except urllib.error.URLError as e:
+            if attempt == 0 and not isinstance(e.reason, TimeoutError) and "timed out" not in str(e.reason):
+                sleep(2.0)
+                continue
+            raise AIError(f"falha de rede ou resposta inválida: {type(e).__name__}") from None
+        except (OSError, ValueError) as e:
+            raise AIError(f"falha de rede ou resposta inválida: {type(e).__name__}") from None
+    raise AIError("falha de rede")
 
 
 # nome: (variável da chave, formato, URL padrão)

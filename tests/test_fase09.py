@@ -132,3 +132,58 @@ def test_sombra_registra_sem_decidir_e_recusa_quando_ocupada(engine):
     assert sombra.submeter(meeting, HIERARCHY) is None
     item = json.loads(registro.db.execute("SELECT payload FROM audit WHERE event='sombra'")[-1][0])
     assert item["situacao"] == "ignorada"
+
+
+def test_fonte_publica_reconecta_em_falha_rapida_e_nao_repete_falha_lenta():
+    import urllib.error
+    from palacio.data.fontes import SourceMonitor
+    chamadas = []
+
+    def instavel(url):
+        chamadas.append(url)
+        if len(chamadas) < 3:
+            raise urllib.error.URLError("conexão recusada")
+        return b"ok"
+    m = SourceMonitor(instavel)
+    m._sleep = lambda s: None
+    assert m.get("https://api.alternative.me/fng/") == b"ok" and len(chamadas) == 3
+    # falha permanente (404) não é repetida
+    chamadas.clear()
+    def nao_existe(url):
+        chamadas.append(url)
+        raise urllib.error.HTTPError(url, 404, "nao", {}, None)
+    m = SourceMonitor(nao_existe)
+    m._sleep = lambda s: None
+    with pytest.raises(urllib.error.HTTPError):
+        m.get("https://api.alternative.me/fng/")
+    assert len(chamadas) == 1
+    # falha lenta (prazo) não é repetida
+    relogio = iter([0.0, 9.0])
+    m = SourceMonitor(lambda u: (_ for _ in ()).throw(urllib.error.URLError("lento")), perf=lambda: next(relogio))
+    m._sleep = lambda s: None
+    with pytest.raises(urllib.error.URLError):
+        m.get("https://api.alternative.me/fng/")
+
+
+def test_ia_repete_uma_vez_so_falhas_sem_cobranca(monkeypatch):
+    import io
+    import urllib.error
+    import urllib.request
+    from palacio.ai import providers
+    respostas = [urllib.error.HTTPError("u", 529, "sobrecarga", {}, None), io.BytesIO(b'{"ok": 1}')]
+
+    class R:
+        def __init__(self, b): self.b = b
+        def __enter__(self): return self.b
+        def __exit__(self, *a): return False
+
+    def abrir(req, timeout):
+        r = respostas.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return R(r)
+    monkeypatch.setattr(urllib.request, "urlopen", abrir)
+    assert providers.http_post("http://x", {}, {}, 5, sleep=lambda s: None) == {"ok": 1}
+    respostas[:] = [urllib.error.HTTPError("u", 400, "ruim", {}, None)]
+    with pytest.raises(AIError, match="HTTP 400"):
+        providers.http_post("http://x", {}, {}, 5, sleep=lambda s: None)
