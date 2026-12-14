@@ -1,60 +1,69 @@
-# Ajuste Newey-West para o Deflated Sharpe Ratio
+# Ajuste Newey-West (HAC) para o Deflated Sharpe Ratio
 
 **Implementação:** `src/palacio/quant/newey_west.py`  
-**Commit:** `0953f2d`
+**Commit:** `93704a2`
 
-## Por que ajustar?
+## Problema
 
-O DSR clássico assume observações aproximadamente independentes ao usar \(\sqrt{T-1}\).  
-Retornos financeiros frequentemente têm autocorrelação positiva, o que **infla** o Sharpe e o DSR.
+O DSR clássico de Bailey & López de Prado assume observações aproximadamente independentes ao usar \(\sqrt{T-1}\). Retornos financeiros frequentemente exibem autocorrelação positiva (estratégias de momentum, holding periods longos, etc.), o que **infla** o Sharpe clássico e, portanto, o DSR.
 
-## Dois métodos implementados
+## Solução implementada
 
-### 1. Correção de Lo (2002) — AR(1)
+### 1. Newey-West (Bartlett kernel)
 
-```python
-from palacio.quant.newey_west import lo_ar1_correction
+Estima a variância de longo prazo da média:
 
-result = lo_ar1_correction(returns)
-print(result["sr_corrected"])  # SR * sqrt((1-ρ)/(1+ρ))
-```
+\[
+\widehat{\mathrm{Var}}(\bar{r}) = \frac{1}{n}\left(\hat{\gamma}_0 + 2\sum_{k=1}^{L}w_k\hat{\gamma}_k\right), \quad w_k = 1 - \frac{k}{L+1}
+\]
 
-Simples e rápido. Adequado quando a dependência é predominantemente de lag 1.
+- **SR_HAC** = \(\bar{r} / \sqrt{\widehat{\mathrm{Var}}(\bar{r})}\)
+- **T_eff** = \(\sigma^2_{\mathrm{cl\'assica}} / (n \cdot \widehat{\mathrm{Var}}(\bar{r}))\)
 
-### 2. Newey-West (HAC) — número efetivo de observações
+### 2. Correção de Lo (2002) — AR(1)
+
+\[
+\widehat{\mathrm{SR}}_{\mathrm{Lo}} = \widehat{\mathrm{SR}} \sqrt{\frac{1-\rho}{1+\rho}}
+\]
+
+## Uso
 
 ```python
 from palacio.quant.newey_west import deflated_sharpe_newey_west
+import numpy as np
+
+# Série com autocorrelação
+returns = np.random.normal(0.0005, 0.01, 1000)
+returns = 0.3 * returns + 0.7 * np.roll(returns, 1)  # AR(1) artificial
 
 result = deflated_sharpe_newey_west(
     returns=returns,
     n_trials=100,
     sr_variance=0.002,
 )
-print(result["dsr"], result["n_eff"])
+print(f"DSR clássico aprox.: {result['dsr']:.3f}")
+print(f"T bruto: {result['n_raw']}, T_eff: {result['n_eff']:.1f}")
+print(f"SR clássico: {result['sr_classical']:.4f}, SR_HAC: {result['sr_hac']:.4f}")
 ```
-
-Usa a variância de longo prazo da média (kernel de Bartlett) para estimar \(T_{eff}\) e substitui \(T\) no DSR.
-
-## Bandwidth
-
-Padrão: \(L = \lfloor 4 \cdot (n/100)^{2/9} \rfloor\) (regra de Newey-West).
 
 ## Interpretação
 
-| Situação | Efeito no DSR |
-|-----------|---------------|
-| Autocorrelação positiva | \(T_{eff} < T\) → DSR menor (mais conservador) |
-| Retornos iid | \(T_{eff} \approx T\) → DSR quase inalterado |
-| Autocorrelação negativa | \(T_{eff} > T\) (raro em finanças) |
+| Situação                  | Efeito no DSR                  |
+|---------------------------|--------------------------------|
+| Autocorrelação positiva  | T_eff < T → DSR menor (mais conservador) |
+| Retornos aproximadamente iid | T_eff ≈ T → DSR quase inalterado |
+| Autocorrelação negativa  | T_eff > T (raro em finanças) |
+
+## Recomendação prática
+
+Reporte **sempre** os dois valores:
+- DSR clássico (transparência)
+- DSR Newey-West (robustez)
+
+Se a diferença for material (> 5 pontos percentuais), prefira o valor com ajuste e documente a autocorrelação observada.
 
 ## Limitações
 
-- O método de \(T_{eff}\) é uma aproximação prática, não a solução analítica completa de Ledoit-Wolf.
-- Não corrige a dependência entre trials (isso continua sendo responsabilidade do N efetivo).
-- Bandwidth muito alto pode tornar a estimativa instável em amostras pequenas.
-
-## Recomendação
-
-Para relatórios finais, reporte **ambos** o DSR clássico e o DSR-Newey-West.  
-Se a diferença for material (>5 pontos percentuais), prefira o valor com ajuste.
+- Bandwidth automático é heurístico; faça análise de sensibilidade em séries curtas.
+- Não corrige dependência entre trials (isso continua sendo responsabilidade do N efetivo / clustering).
+- Em amostras muito pequenas (T < 50), o estimador HAC pode ser instável.
