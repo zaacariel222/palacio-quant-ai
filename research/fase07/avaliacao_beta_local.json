@@ -1,0 +1,267 @@
+{
+ "aviso": "amostra pequena não permite conclusão; WAIT por falta de IA não é decisão de mercado",
+ "decisoes": 14,
+ "resumo_por_regime": {
+  "1h": {
+   "lateral": {
+    "protecao": 3,
+    "neutra": 8,
+    "pendente": 1
+   },
+   "baixa": {
+    "neutra": 1,
+    "pendente": 1
+   }
+  },
+  "4h": {
+   "lateral": {
+    "protecao": 2,
+    "neutra": 2,
+    "oportunidade_perdida": 1,
+    "pendente": 7
+   },
+   "baixa": {
+    "neutra": 1,
+    "pendente": 1
+   }
+  }
+ },
+ "linhas": [
+  {
+   "cycle_id": "2d308c43e8104c8fb1a80df54b2cc602",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797217200000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.6802,
+    "classe": "protecao",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.4579,
+    "classe": "protecao",
+    "motivo": null
+   }
+  },
+  {
+   "cycle_id": "f05766033c2840eb98f25171c504bbb4",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797217200000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.6782,
+    "classe": "protecao",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.139,
+    "classe": "neutra",
+    "motivo": null
+   }
+  },
+  {
+   "cycle_id": "3231c60a268d490798df374b15e8f34a",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797220800000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.1331,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.0547,
+    "classe": "neutra",
+    "motivo": null
+   }
+  },
+  {
+   "cycle_id": "4c1233dde0fd4801b5c8992d5e2f3e60",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797220800000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.1121,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.9961,
+    "classe": "oportunidade_perdida",
+    "motivo": "regras determinísticas: WAIT (TREND SELL, objeções do CHALLENGER: 1, posição aberta: não)"
+   }
+  },
+  {
+   "cycle_id": "42f5296a59b744ae87471fa5acbfb814",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797242400000,
+   "acao": "WAIT",
+   "regime": "baixa",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.0725,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.0698,
+    "classe": "neutra",
+    "motivo": null
+   }
+  },
+  {
+   "cycle_id": "0140edc9c2064c83a4fe5f71ead09609",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797242400000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.3776,
+    "classe": "protecao",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.6109,
+    "classe": "protecao",
+    "motivo": null
+   }
+  },
+  {
+   "cycle_id": "d9373e49549a42c2ad11f7b41796d92e",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797246000000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.0077,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "493d4b5e045d45a99d4705d1a490ebf7",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797246000000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.217,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "1dfc610f607f47aa91006b8586d8c4b4",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797249600000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.1418,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "4d37468a7ccb45e687a194f2bf24683a",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797249600000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": -0.1638,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "6c60e7f8998442bc9bcd9ee28a8eb781",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797253200000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.1315,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "a79d9adf46f4452db094a98ff249bb94",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797253200000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "avaliada",
+    "retorno_pct": 0.1468,
+    "classe": "neutra",
+    "motivo": null
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "e7c9569a18e24b5b9200925ccf1bf30c",
+   "ativo": "BTCUSDT",
+   "hora_decisao_ms": 1797256800000,
+   "acao": "WAIT",
+   "regime": "baixa",
+   "1h": {
+    "estado": "pendente"
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  },
+  {
+   "cycle_id": "8f99e8e29a5a447399f911a810e70884",
+   "ativo": "ETHUSDT",
+   "hora_decisao_ms": 1797256800000,
+   "acao": "WAIT",
+   "regime": "lateral",
+   "1h": {
+    "estado": "pendente"
+   },
+   "4h": {
+    "estado": "pendente"
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "aviso": "estimativa sem chamadas reais; tokens por caractere aproximados; medir em ai_calls ao ativar",
+ "precos_usd_por_milhao": {
+  "claude-sonnet-5-5": [
+   2.0,
+   10.0
+  ],
+  "claude-haiku-5-5": [
+   0.1,
+   0.5
+  ]
+ },
+ "frequencia_de_eventos": [
+  {
+   "simbolo": "BTCUSDT",
+   "horas": 9587,
+   "fracao_com_evento": 0.3770731198497966
+  },
+  {
+   "simbolo": "ETHUSDT",
+   "horas": 9587,
+   "fracao_com_evento": 0.36956294982789195
+  }
+ ],
+ "A_atual": {
+  "SUPERVISOR": {
+   "modelo": "claude-haiku-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 321600,
+   "cabe_no_teto_diario": false,
+   "teto_diario": 150000,
+   "usd_24h": 0.0456,
+   "usd_7d": 0.319,
+   "usd_30d": 1.37
+  },
+  "CHALLENGER": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 321600,
+   "cabe_no_teto_diario": false,
+   "teto_diario": 150000,
+   "usd_24h": 0.912,
+   "usd_7d": 6.384,
+   "usd_30d": 27.36
+  },
+  "STRATEGIST": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 321600,
+   "cabe_no_teto_diario": false,
+   "teto_diario": 100000,
+   "usd_24h": 0.912,
+   "usd_7d": 6.384,
+   "usd_30d": 27.36
+  },
+  "MAGNUS": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 321600,
+   "cabe_no_teto_diario": false,
+   "teto_diario": 120000,
+   "usd_24h": 0.912,
+   "usd_7d": 6.384,
+   "usd_30d": 27.36
+  },
+  "TOTAL": {
+   "usd_24h": 2.782,
+   "usd_7d": 19.471,
+   "usd_30d": 83.45,
+   "teto_painel_usd_dia": 2.0,
+   "cabe_no_teto_do_painel": false
+  }
+ },
+ "B_contexto_resumido": {
+  "SUPERVISOR": {
+   "modelo": "claude-haiku-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 105600,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 150000,
+   "usd_24h": 0.024,
+   "usd_7d": 0.168,
+   "usd_30d": 0.72
+  },
+  "CHALLENGER": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 105600,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 150000,
+   "usd_24h": 0.48,
+   "usd_7d": 3.36,
+   "usd_30d": 14.4
+  },
+  "STRATEGIST": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 105600,
+   "cabe_no_teto_diario": false,
+   "teto_diario": 100000,
+   "usd_24h": 0.48,
+   "usd_7d": 3.36,
+   "usd_30d": 14.4
+  },
+  "MAGNUS": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 48,
+   "tokens_dia": 105600,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 120000,
+   "usd_24h": 0.48,
+   "usd_7d": 3.36,
+   "usd_30d": 14.4
+  },
+  "TOTAL": {
+   "usd_24h": 1.464,
+   "usd_7d": 10.248,
+   "usd_30d": 43.92,
+   "teto_painel_usd_dia": 2.0,
+   "cabe_no_teto_do_painel": true
+  }
+ },
+ "C_por_evento_e_resumo": {
+  "SUPERVISOR": {
+   "modelo": "claude-haiku-5-5",
+   "chamadas_dia": 18.1,
+   "tokens_dia": 39819,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 150000,
+   "usd_24h": 0.009,
+   "usd_7d": 0.063,
+   "usd_30d": 0.27
+  },
+  "CHALLENGER": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 18.1,
+   "tokens_dia": 39819,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 150000,
+   "usd_24h": 0.181,
+   "usd_7d": 1.267,
+   "usd_30d": 5.43
+  },
+  "STRATEGIST": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 18.1,
+   "tokens_dia": 39819,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 100000,
+   "usd_24h": 0.181,
+   "usd_7d": 1.267,
+   "usd_30d": 5.43
+  },
+  "MAGNUS": {
+   "modelo": "claude-sonnet-5-5",
+   "chamadas_dia": 18.1,
+   "tokens_dia": 39819,
+   "cabe_no_teto_diario": true,
+   "teto_diario": 120000,
+   "usd_24h": 0.181,
+   "usd_7d": 1.267,
+   "usd_30d": 5.43
+  },
+  "TOTAL": {
+   "usd_24h": 0.552,
+   "usd_7d": 3.864,
+   "usd_30d": 16.56,
+   "teto_painel_usd_dia": 2.0,
+   "cabe_no_teto_do_painel": true
+  }
+ }
+}
