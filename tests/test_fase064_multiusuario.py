@@ -95,3 +95,28 @@ def test_acesso_de_clientes_fechado_por_padrao(service):
     r = fechado.get("/api/auth/me", headers=bearer(sub="cliente", session="s1"))
     assert r.status_code == 403 and r.json()["code"] == "clientes_fechado"
     assert fechado.get("/api/auth/me", headers=bearer(role="operador", sub="op", session="s2")).status_code == 200
+
+
+def test_carteira_por_conta_tambem_com_postgresql(tmp_path, target):
+    """Implantação (VPS): banco principal PostgreSQL + carteiras por conta no volume compartilhado."""
+    from palacio.service import Service
+    from palacio.data.binance import BinanceClient
+    from test_service_api import env_for, fake
+    sem = Service(env_for(tmp_path, target), BinanceClient(fake, sleep=lambda s: None))
+    if "://" in target:
+        assert sem.contas is None                      # sem diretório: falha fechada, nunca a carteira de todos
+    com = Service({**env_for(tmp_path, target), "PALACIO_CONTAS_DIR": str(tmp_path / "contas")},
+                  BinanceClient(fake, sleep=lambda s: None))
+    assert com.contas is not None
+    com.contas.de("conta-a")
+    assert com.contas.replicar(order(qty="1", price="100"), quote("100"), NOW, D("10000")) == 1
+    assert com.wallet(com.conta_de("conta-a"))["trades"] == 1
+    assert com.wallet(com.conta_de("conta-b"))["trades"] == 0
+    assert com.wallet()["carteira"] == "sistema" and com.wallet()["trades"] == 0
+
+
+def test_compose_compartilha_e_faz_backup_das_carteiras_por_conta():
+    from conftest import ROOT
+    compose = (ROOT / "docker-compose.yml").read_text("utf-8")
+    assert "PALACIO_CONTAS_DIR: /app/data/contas" in compose and "palacio-data:/app-data:ro" in compose
+    assert "contas.tar.gz" in (ROOT / "infra/backup.sh").read_text("utf-8")

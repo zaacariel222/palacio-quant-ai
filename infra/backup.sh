@@ -8,6 +8,14 @@ backup() {
   mv "$name.parcial" "$name"
   echo "backup gravado: $name"
   ls -1t /backups/palacio-*.dump | tail -n +"$((BACKUP_KEEP + 1))" | xargs -r rm -f
+  # Carteiras por conta (SQLite, com os arquivos -wal juntos para não perder o que ainda não foi consolidado).
+  if [ -d /app-data/contas ]; then
+    tar -czf "$name.contas.tar.gz.parcial" -C /app-data contas
+    tar -tzf "$name.contas.tar.gz.parcial" > /dev/null
+    mv "$name.contas.tar.gz.parcial" "$name.contas.tar.gz"
+    echo "backup gravado: $name.contas.tar.gz"
+    ls -1t /backups/palacio-*.contas.tar.gz | tail -n +"$((BACKUP_KEEP + 1))" | xargs -r rm -f
+  fi
 }
 if [ "${1:-}" = "once" ]; then backup; exit; fi
 while true; do

@@ -20,6 +20,8 @@ x-app: &app
 x-env: &env
   DATABASE_URL: postgresql://palacio:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@postgres:5432/palacio
   REDIS_URL: redis://redis:6379/0
+  # Carteira virtual por conta (Fase 06.4): um SQLite por conta no volume que API e trabalhador compartilham.
+  PALACIO_CONTAS_DIR: /app/data/contas
 
 services:
   api:
@@ -75,7 +77,7 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
       BACKUP_HOURS: ${BACKUP_HOURS:-24}
       BACKUP_KEEP: ${BACKUP_KEEP:-14}
-    volumes: ["./infra/backup.sh:/backup.sh:ro", "./backups:/backups"]
+    volumes: ["./infra/backup.sh:/backup.sh:ro", "./backups:/backups", "palacio-data:/app-data:ro"]
     depends_on:
       postgres: {condition: service_healthy}
     logging: *logging

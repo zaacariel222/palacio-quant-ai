@@ -83,9 +83,12 @@ class Service:
         self._lease_lock, self._lease_users = threading.Lock(), 0
         self.broker = SimulatedBroker(RiskEngine(self.limits), Decimal(env.get("PALACIO_CAPITAL", "10000")),
                                       store=self.store, guard=self._may_write, on_order=self._on_order)
-        # Fase 06.4: carteira virtual por conta (só com banco local; com PostgreSQL fica indisponível = fechado).
-        self.contas = (Contas(data / "contas", self.limits, Decimal(env.get("PALACIO_CAPITAL", "10000")), self._may_write)
-                       if data is not None else None)
+        # Fase 06.4: carteira virtual por conta. Cada conta tem um arquivo SQLite próprio. Com PostgreSQL como banco
+        # principal, o diretório vem de PALACIO_CONTAS_DIR (volume compartilhado por API e trabalhador); sem ele, a
+        # carteira por conta fica indisponível e as rotas recusam contas de pessoas (falha fechada).
+        contas_dir = Path(env["PALACIO_CONTAS_DIR"]) if env.get("PALACIO_CONTAS_DIR") else (data / "contas" if data else None)
+        self.contas = (Contas(contas_dir, self.limits, Decimal(env.get("PALACIO_CAPITAL", "10000")), self._may_write)
+                       if contas_dir is not None else None)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
                                  agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30))
