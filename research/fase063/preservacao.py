@@ -181,6 +181,36 @@ def restaurar(pacote: Path, destino: Path) -> dict:
     return man
 
 
+def conferir_copia(copia: Path, sha_esperado: str, registro: Path | None = None) -> dict:
+    """Confirma uma cópia externa: existe, SHA-256 igual ao registrado e pacote íntegro por dentro.
+    Só devolve estado "confirmada" quando as três condições valem; o resultado é acrescentado ao registro."""
+    copia = Path(copia)
+    sha_esperado = sha_esperado.strip().lower()
+    out = {"em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "copia": str(copia), "sha256_esperado": sha_esperado,
+           "existe": copia.is_file(), "sha256_encontrado": None, "hash_confere": False, "integro": False, "estado": "nao_confirmada"}
+    if len(sha_esperado) != 64 or any(c not in "0123456789abcdef" for c in sha_esperado):
+        out["motivo"] = "SHA-256 esperado inválido (precisa dos 64 caracteres completos)"
+    elif not out["existe"]:
+        out["motivo"] = "cópia não encontrada"
+    else:
+        out["sha256_encontrado"] = sha256(copia)
+        out["hash_confere"] = out["sha256_encontrado"] == sha_esperado
+        if not out["hash_confere"]:
+            out["motivo"] = "hash diferente do registrado"
+        else:
+            try:
+                man = verificar(copia)
+                out["integro"], out["arquivos"] = True, len(man["arquivos"])
+                out["estado"] = "confirmada"
+            except PreservacaoErro as exc:
+                out["motivo"] = f"pacote não íntegro: {exc}"
+    if registro is not None:
+        Path(registro).parent.mkdir(parents=True, exist_ok=True)
+        with Path(registro).open("a", encoding="utf-8") as f:
+            f.write(json.dumps(out, ensure_ascii=False) + "\n")
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -193,7 +223,15 @@ def main():
     r = sub.add_parser("restaurar")
     r.add_argument("pacote")
     r.add_argument("--destino", required=True)
+    c = sub.add_parser("conferir-copia", help="confirma cópia externa: existe + hash confere + íntegra")
+    c.add_argument("copia")
+    c.add_argument("--sha256", required=True, help="hash completo registrado no momento da exportação")
+    c.add_argument("--registro", help="arquivo .jsonl onde a conferência é acrescentada")
     a = ap.parse_args()
+    if a.cmd == "conferir-copia":
+        res = conferir_copia(Path(a.copia), a.sha256, Path(a.registro) if a.registro else None)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        sys.exit(0 if res["estado"] == "confirmada" else 1)
     try:
         if a.cmd == "exportar":
             p = exportar({k: Path(v) for k, v in (x.split("=", 1) for x in a.origem)}, Path(a.destino))

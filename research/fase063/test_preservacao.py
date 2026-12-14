@@ -84,3 +84,23 @@ def test_sqlite_em_modo_wal_vira_arquivo_unico(tmp_path):
     man = P.verificar(pac)
     assert set(man["arquivos"]) == {"w/m.sqlite"}
     assert man["arquivos"]["w/m.sqlite"]["sqlite"]["tabelas"] == {"t": 1}
+
+
+def test_copia_externa_so_confirma_com_hash_completo_e_integra(tmp_path):
+    origem = tmp_path / "o"
+    origem.mkdir()
+    (origem / "a.json").write_text('{"x": 1}', "utf-8")
+    pacote = P.exportar({"dados": origem}, tmp_path / "pk")
+    sha = P.sha256(pacote)
+    reg = tmp_path / "registro.jsonl"
+    assert P.conferir_copia(tmp_path / "nao-existe.tar.gz", sha, reg)["estado"] == "nao_confirmada"
+    assert P.conferir_copia(pacote, sha[:16], reg)["motivo"].startswith("SHA-256 esperado inválido")
+    copia = tmp_path / "externo" / pacote.name
+    copia.parent.mkdir()
+    copia.write_bytes(pacote.read_bytes())
+    ok = P.conferir_copia(copia, sha.upper(), reg)
+    assert ok["estado"] == "confirmada" and ok["hash_confere"] and ok["integro"]
+    copia.write_bytes(pacote.read_bytes()[:-10])  # cópia truncada
+    assert P.conferir_copia(copia, sha, reg)["motivo"] == "hash diferente do registrado"
+    linhas = reg.read_text("utf-8").splitlines()
+    assert len(linhas) == 4 and [__import__("json").loads(l)["estado"] for l in linhas].count("confirmada") == 1

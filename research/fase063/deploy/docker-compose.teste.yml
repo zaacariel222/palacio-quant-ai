@@ -1,0 +1,14 @@
+# Sobreposição SÓ para o teste automatizado (CI): intervalos curtos para caber em poucos minutos.
+# Uso: docker compose -f docker-compose.pesquisa.yml -f docker-compose.teste.yml ...
+services:
+  trabalhador:
+    healthcheck:
+      test: ["CMD", "python", "research/fase06/ops/worker.py", "--saude"]
+      interval: 5s
+      timeout: 10s
+      start_period: 0s
+      retries: 3
+  backup:
+    command: ["python", "research/fase063/operacao/backup_pesquisa.py", "--a-cada-horas", "0.01"]
+  vigia:
+    command: ["python", "research/fase063/operacao/vigia.py", "--a-cada-minutos", "0.1"]

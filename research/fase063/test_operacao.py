@@ -237,3 +237,13 @@ def test_arquivos_de_implantacao_sao_coerentes():
             for origem in linha.split()[1:-1]:
                 assert (raiz / origem).exists(), origem
     assert "--saude" in docker and json.loads((dep / "configs.json").read_text("utf-8")) == {"configuracoes": []}
+
+
+def test_registro_das_regras_nao_muda_a_chave_das_previsoes():
+    reg = json.loads((HERE / "observacao" / "regras_em_observacao.json").read_text("utf-8"))
+    chaves = [f'{c["familia"]}/{c["tf"]}/{c["ativo"]}/{json.dumps(c["parametro"])}' for c in reg["configuracoes"]]
+    assert chaves == ["tendencia/1d/BTCUSDT/[20, 50]", "regime/4h/ETHUSDT/200"]  # chaves das 4 previsões gravadas
+    for c in reg["configuracoes"]:
+        for campo in ("nome", "versao", "parametro", "custos", "referencias", "inicio_observacao_utc"):
+            assert c[campo], campo
+        assert c["estado"].startswith("observacao")

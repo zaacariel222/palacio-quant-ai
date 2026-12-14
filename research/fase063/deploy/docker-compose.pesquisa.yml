@@ -22,7 +22,7 @@ services:
       PALACIO_ALERTA_WEBHOOK: "${PALACIO_ALERTA_WEBHOOK:-}"      # opcional, definido pelo proprietário
     volumes:
       - pesquisa:/dados/pesquisa
-      - ./configs.json:/config/configs.json:ro                     # escrito por pessoa; nada é promovido automaticamente
+      - ${PALACIO_CONFIGS_ARQUIVO:-./configs.json}:/config/configs.json:ro   # escrito por pessoa; nada é promovido automaticamente
     security_opt: ["no-new-privileges:true"]
     read_only: true
     tmpfs: [/tmp]
@@ -40,7 +40,8 @@ services:
       PALACIO_ALERTA_WEBHOOK: "${PALACIO_ALERTA_WEBHOOK:-}"
     volumes:
       - pesquisa:/dados/pesquisa      # leitura pela API de backup do SQLite (precisa abrir o WAL)
-      - ./backups:/dados/backups      # pasta no host: copiar para fora da VPS é tarefa do proprietário
+      - backups:/dados/backups        # volume nomeado (o usuário sem privilégio da imagem consegue gravar)
+                                      # copiar para fora: docker compose ... cp backup:/dados/backups ./copia-backups
     security_opt: ["no-new-privileges:true"]
     read_only: true
     tmpfs: [/tmp]
@@ -64,3 +65,4 @@ services:
 
 volumes:
   pesquisa:
+  backups:

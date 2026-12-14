@@ -167,7 +167,8 @@ def forward_step(fw: Forward, cfg: dict, key: str, b: lab.Bars, target: np.ndarr
             rp.detalhar(fw.db, pid, dados={
                 "fonte": "Binance data-api (público)", "candles_considerados": int(len(b)), "timeframe": b.tf,
                 "primeiro_candle_utc": rp._utc(int(b.t[0])), "ultimo_candle_fechado_utc": rp._utc(int(b.t[-1])),
-                "sha256_fechamentos": hashlib.sha256(closes).hexdigest()},
+                "sha256_fechamentos": hashlib.sha256(closes).hexdigest(),
+                "regra": {k: cfg[k] for k in ("nome", "versao", "inicio_observacao_utc") if k in cfg}},
                 motivo=f"regra congelada {cfg['familia']} {cfg['parametro']} em {b.tf}: posição {float(target[-1]):.0f} "
                        f"no fechamento de {rp._utc(int(b.t[-1]))}",
                 agentes=cfg.get("agentes", []))

@@ -65,7 +65,7 @@ O que o Compose sobe:
 
 - `docker compose ... logs -f trabalhador`: a primeira linha deve ser `inicio` e, na hora seguinte, `hora_processada`.
 - Em até 2 h, `--saude` deve devolver `"saudavel": true`.
-- Copie `research/fase063/deploy/backups/` para fora da VPS (rclone, storage próprio etc.). Ver o checklist.
+- Os backups ficam no volume `backups`. Para tirar uma cópia: `docker compose -f research/fase063/deploy/docker-compose.pesquisa.yml cp backup:/dados/backups ./copia-backups` e depois leve para fora da VPS (rclone, storage próprio etc.). Ver o checklist.
 
 ## Recursos estimados (não medidos em VPS)
 

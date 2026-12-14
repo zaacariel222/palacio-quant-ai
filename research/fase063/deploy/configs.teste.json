@@ -1,0 +1,4 @@
+{"configuracoes": [
+ {"nome": "Tendência 20/50 diária — BTC", "versao": "1", "familia": "tendencia", "tf": "1d", "ativo": "BTCUSDT", "parametro": [20, 50]},
+ {"nome": "Regime 200 em 4 h — ETH", "versao": "1", "familia": "regime", "tf": "4h", "ativo": "ETHUSDT", "parametro": 200}
+]}

@@ -1,0 +1,72 @@
+{
+ "descricao": "Regras em observação prospectiva (Fase 06.3). Escritas por pessoa; nenhuma promoção automática. A chave de cada previsão continua família/tf/ativo/parâmetro, então os campos descritivos não alteram previsões já gravadas.",
+ "horizontes_de_relatorio": [
+  "24h",
+  "48h",
+  "72h",
+  "7d",
+  "15d",
+  "30d",
+  "60d",
+  "90d"
+ ],
+ "regra_de_relatorio": "horizonte só é reportado depois do vencimento",
+ "previsoes_preservadas": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "configuracoes": [
+  {
+   "nome": "Tendência 20/50 diária — BTC",
+   "versao": "1",
+   "familia": "tendencia",
+   "tf": "1d",
+   "ativo": "BTCUSDT",
+   "parametro": [
+    20,
+    50
+   ],
+   "parametros_legiveis": "comprado quando a média simples de 20 dias está acima da de 50; senão em caixa; só compra, sem alavancagem",
+   "custos": {
+    "cenario": "normal (research/fase06/lab.py COSTS)",
+    "taxa_por_lado_pct": 0.1,
+    "deslizamento_e_meio_spread_por_lado_pct": 0.05,
+    "impacto": "0,10% × √(10.000 USDT ÷ volume médio por hora dos 30 dias anteriores)",
+    "aplicado": "a cada mudança de posição, na abertura seguinte"
+   },
+   "inicio_observacao_utc": "2026-12-13T22:52:35.440Z",
+   "versao_codigo_no_inicio": "94da998",
+   "referencias": [
+    "research/fase06/PRE_REGISTRO.md (família tendencia, grade (10,30),(20,50),(50,200))",
+    "research/fase062/RANKING.md e results/ranking.json (referência 1d 20/50; rejeitada para promoção)",
+    "research/fase063/results/custos_frequencia.json (maior Sharpe nos 4 casos; timing não significativo)"
+   ],
+   "estado": "observacao — não aprovada, não promovida"
+  },
+  {
+   "nome": "Regime 200 em 4 h — ETH",
+   "versao": "1",
+   "familia": "regime",
+   "tf": "4h",
+   "ativo": "ETHUSDT",
+   "parametro": 200,
+   "parametros_legiveis": "comprado quando o fechamento de 4 h está acima da média simples de 200 candles de 4 h; senão em caixa",
+   "custos": {
+    "cenario": "normal (research/fase06/lab.py COSTS)",
+    "taxa_por_lado_pct": 0.1,
+    "deslizamento_e_meio_spread_por_lado_pct": 0.05,
+    "impacto": "0,10% × √(10.000 USDT ÷ volume médio por hora dos 30 dias anteriores)",
+    "aplicado": "a cada mudança de posição, na abertura seguinte"
+   },
+   "inicio_observacao_utc": "2026-12-13T22:52:35.440Z",
+   "versao_codigo_no_inicio": "94da998",
+   "referencias": [
+    "research/fase06/PRE_REGISTRO.md (família regime, N = 100, 200, 300)",
+    "research/fase062/RANKING.md (regime 200 4h rejeitada em SOL e BNB; ETH não testado ali)"
+   ],
+   "estado": "observacao — não aprovada, não promovida"
+  }
+ ]
+}
