@@ -17,7 +17,7 @@ from palacio.chat import facts  # noqa: E402
 from palacio.schemas import Action, utcnow  # noqa: E402
 from test_access import URL, bearer, client, jwks, service  # noqa: E402,F401
 
-ROTAS = ("wallet", "orders", "history", "portfolio")
+ROTAS = ("wallet", "orders", "history", "portfolio", "performance", "portfolio/returns")
 
 
 def _como(client, sub, session, role="visualizador", **q):
@@ -141,3 +141,17 @@ def test_fase09_duas_contas_operando_ao_mesmo_tempo_ficam_isoladas(client, servi
     assert a["wallet"]["cash"] != b["wallet"]["cash"]          # cada caixa reflete só a própria compra
     # parâmetro de outra conta na URL não muda nada: a conta vem só do token
     assert _como(client, "conta-a", "sa", conta="conta-b", user_id="conta-b") == a
+
+
+def test_fase094_curva_e_rentabilidade_por_conta(client, service):
+    """Cada conta tem a própria curva de patrimônio e rentabilidade; períodos sem histórico ficam nulos."""
+    _como(client, "conta-a", "sa"), _como(client, "conta-b", "sb")
+    service.contas.de("conta-a").broker.execute(order(qty="2", price="100"), quote("100"), NOW)
+    service._patrimonio_contas()
+    a, b = _como(client, "conta-a", "sa"), _como(client, "conta-b", "sb")
+    assert len(a["performance"]) == len(b["performance"]) == 1
+    assert a["performance"][0]["equity"] != b["performance"][0]["equity"] or a["performance"][0]["cash"] != b["performance"][0]["cash"]
+    r = a["portfolio/returns"]
+    assert r["carteira"] == "conta" and r["pontos_na_curva"] == 1 and r["acumulada_pct"] is not None
+    assert r["semana_pct"] is None and r["mes_pct"] is None      # sem ponto há 7/30 dias: nulo, nunca estimado
+    assert r["taxas_pagas"] > 0 and b["portfolio/returns"]["taxas_pagas"] == 0

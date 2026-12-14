@@ -372,8 +372,13 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return svc.store.events("simulation", limit)
 
     @api.get("/performance")
-    def performance(limit: int = Query(500, ge=1, le=5000)):
-        return list(reversed(svc.store.events("equity", limit)))
+    def performance(limit: int = Query(500, ge=1, le=5000), c=Depends(carteira)):
+        """Curva de patrimônio da carteira de quem pede (Fase 09.4; antes era sempre a do sistema)."""
+        return list(reversed((c.store if c else svc.store).events("equity", limit)))
+
+    @api.get("/portfolio/returns")
+    def portfolio_returns(c=Depends(carteira)):
+        return svc.rentabilidade(c)
 
     # ---- risco e auditoria ----
     @api.get("/risk")

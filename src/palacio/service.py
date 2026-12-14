@@ -10,7 +10,7 @@ import threading
 import time
 from contextlib import contextmanager
 from dataclasses import asdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
@@ -355,6 +355,8 @@ class Service:
                     log.error("%s: %s", symbol, message)
                     self.office.recover()
             resolve_signals(self.store, self.cache)
+            if meetings:
+                self._patrimonio_contas()
             self.store.put("worker_errors", self.errors)
             self.store.put("last_cycle", utcnow().isoformat())
         return meetings
@@ -478,6 +480,41 @@ class Service:
         current = saved["portfolio"] if saved else json.loads(
             json.dumps(asdict(broker.snapshot()), default=str))
         return {**current, "mode": "simulacao", "halted": store.get("halt", False)}
+
+    def _patrimonio_contas(self) -> None:
+        """Fase 09.4: curva de patrimônio de CADA conta (antes só a carteira do sistema tinha), uma vez por ciclo."""
+        if not self.contas:
+            return
+        at = utcnow().isoformat()
+        for conta in self.contas.todas():
+            try:
+                w = self.wallet(conta)
+                conta.store.log("equity", {"at": at, "equity": str(w["equity"]), "cash": str(w["cash"]),
+                                           "fees": str(w["fees_paid"])})
+            except Exception:
+                log.exception("falha ao registrar o patrimônio de uma conta")
+
+    def rentabilidade(self, conta=None, now=None) -> dict:
+        """Retorno acumulado, do dia, de 7 e de 30 dias a partir da curva gravada. Sem ponto antes do início do
+        período, o valor é nulo (nunca estimado)."""
+        store = conta.store if conta else self.store
+        now = now or utcnow()
+        w = self.wallet(conta)
+        atual, inicial = float(w["equity"]), float(w["initial_balance"])
+        pontos = [(datetime.fromisoformat(e["at"]), float(e["equity"])) for e in reversed(store.events("equity", 5000))]
+
+        def desde(limite):
+            antes = [v for t, v in pontos if t <= limite]
+            return None if not antes else round((atual / antes[-1] - 1) * 100, 4)
+        inicio_dia = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        return {"patrimonio": atual, "inicial": inicial,
+                "acumulada_pct": round((atual / inicial - 1) * 100, 4) if inicial else None,
+                "dia_pct": desde(inicio_dia), "semana_pct": desde(now - timedelta(days=7)),
+                "mes_pct": desde(now - timedelta(days=30)),
+                "pontos_na_curva": len(pontos), "primeiro_ponto": pontos[0][0].isoformat() if pontos else None,
+                "taxas_pagas": w["fees_paid"], "derrapagem_paga": w["slippage_paid"], "custo_ia_usd": w["ai_cost_usd"],
+                "carteira": w["carteira"],
+                "nota": "período sem ponto anterior na curva fica nulo; a curva por conta é gravada desde a Fase 09.4"}
 
     def wallet(self, conta=None) -> dict:
         store = conta.store if conta else self.store
