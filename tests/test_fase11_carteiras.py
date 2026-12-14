@@ -77,3 +77,17 @@ def _init_com_limites(orig):
     def init(self, pasta, params, limites=None):
         orig(self, pasta, params, LIM)
     return init
+
+
+def test_memoria_de_acertos_nao_usa_informacao_futura(tmp_path):
+    from palacio.store import Store
+    st = Store(tmp_path / "m.db")
+    for i, (due, ok, ret) in enumerate([(1_000, 1, -0.5), (2_000, 0, 0.4), (9_000, 1, -2.0)]):
+        st.db.execute("INSERT INTO predictions(meeting_id,agent,mode,model,symbol,interval,signal,price,created_ms,due_ms,"
+                      "return_pct,correct) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                      (f"m{i}", "TREND", "regras", "", "BTCUSDT", "1h", "SELL", 100.0, due - 500, due, ret, ok))
+    agora = 5_000
+    assert [r["acertou"] for r in st.resultados_ate("BTCUSDT", agora)] == [False, True]   # o de 9_000 ainda é futuro
+    s = st.semelhantes_ate("BTCUSDT", "TREND", "SELL", agora)
+    assert s["casos"] == 2 and s["taxa_de_acerto"] == 0.5
+    assert st.semelhantes_ate("BTCUSDT", "TREND", "BUY", agora)["casos"] == 0

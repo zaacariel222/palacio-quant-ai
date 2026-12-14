@@ -54,6 +54,22 @@ class Store:
         self.db.execute("INSERT INTO memory(agent, content, created_at) VALUES (?,?,?)",
                         (agent, content, utcnow().isoformat()))
 
+    def resultados_ate(self, symbol: str, ate_ms: int, limit: int = 10) -> list[dict]:
+        """Acertos e erros JÁ CONHECIDOS em ate_ms (vencimento <= ate_ms): nenhuma informação futura."""
+        return [{"agente": a, "sinal": s, "retorno_24h_pct": round(float(r), 4), "acertou": bool(c)}
+                for a, s, r, c in self.db.execute(
+                    "SELECT agent, signal, return_pct, correct FROM predictions WHERE symbol=? AND correct IS NOT NULL "
+                    "AND due_ms<=? ORDER BY due_ms DESC LIMIT ?", (symbol, ate_ms, limit))]
+
+    def semelhantes_ate(self, symbol: str, agent: str, signal: str, ate_ms: int) -> dict:
+        """Situações semelhantes: mesmas condições (ativo, agente, sinal) já resolvidas até ate_ms."""
+        n, hits, media = self.db.execute(
+            "SELECT COUNT(*), COALESCE(SUM(correct),0), AVG(return_pct) FROM predictions WHERE symbol=? AND agent=? "
+            "AND signal=? AND correct IS NOT NULL AND due_ms<=?", (symbol, agent, signal, ate_ms))[0]
+        return {"condicao": f"{agent} {signal} em {symbol}", "casos": int(n),
+                "taxa_de_acerto": round(int(hits) / int(n), 4) if n else None,
+                "retorno_medio_24h_pct": round(float(media), 4) if n else None}
+
     def recall(self, agent: str, limit: int = 10) -> list[str]:
         """Cada agente só recebe a própria memória, da mais nova para a mais antiga."""
         return [r[0] for r in self.db.execute(

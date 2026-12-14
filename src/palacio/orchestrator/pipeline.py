@@ -349,8 +349,14 @@ class Pipeline:
             self.office.agent_finished(skip, state["cycle"], origin_of(name, ctx))
             return {"reports": [*state["reports"], skip]}
         keys = ("agent", "status", "mode", "summary", "signal", "objections", "uncertainties")
+        agora_ms = int(ctx.now.timestamp() * 1000)
+        trend = next((r for r in state["reports"] if r.agent == "TREND" and r.status == "ok"), None)
         data = {"symbol": ctx.symbol, "has_position": ctx.symbol in ctx.portfolio.positions,
                 "shared_memory": self.store.recall(SHARED_MEMORY, 3),
+                # Fase 11: aprendizado com o passado, só com resultados já conhecidos neste instante.
+                "acertos_e_erros_recentes": self.store.resultados_ate(ctx.symbol, agora_ms, 10),
+                "situacoes_semelhantes": (self.store.semelhantes_ate(ctx.symbol, "TREND", str(trend.signal), agora_ms)
+                                          if trend else None),
                 "reports": [{k: v for k, v in r.model_dump(mode="json").items() if k in keys}
                             for r in state["reports"] if r.agent in HIERARCHY[name]]}
         return {"reports": [*state["reports"],
