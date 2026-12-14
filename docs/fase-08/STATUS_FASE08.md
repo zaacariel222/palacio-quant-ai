@@ -9,7 +9,7 @@
 | # | Funcionalidade | Status | Evidência | Pendências / impedimentos |
 |---|---|---|---|---|
 | 1 | Frontend na VPS | ✅ público (HTTPS) | Contêiner `frontend` (Node/Nitro), healthy, 35 MiB, só em 127.0.0.1:3000. Commits `00b563f`/`eaffbce`, CI verde | — |
-| 2 | Dependências do Lovable Cloud | ✅ quase total | O navegador não faz nenhuma requisição a domínios do Lovable. Login, API e WebSocket vão direto ao Supabase oficial e à VPS. O pacote não leva o `.env` do Lovable Cloud | **Logo `palacio-digital-logo.png` (1,3 MB) só existe no CDN do Lovable: 404 na VPS.** Precisa do arquivo. Fontes do Google: dependência externa gratuita mantida |
+| 2 | Dependências do Lovable Cloud | ✅ | O navegador não faz nenhuma requisição a domínios do Lovable. Login, API e WebSocket vão direto ao Supabase oficial e à VPS. O pacote não leva o `.env` do Lovable Cloud | Logo copiado do Lovable com autorização e servido pela VPS (sha256 conferido). Fontes do Google: dependência externa gratuita mantida |
 | 3 | Modelos 3D locais | ✅ | 65/65 servidos pela VPS com HTTP 200, a partir da branch `muse/3d-assets`, com tamanho conferido | — |
 | 4 | Autenticação | ✅ | Supabase oficial; conta 1 e conta 2 com papel operador; rotas privadas 200; sem token → 401 | MFA inativo nas duas contas: decisão sua |
 | 5 | Carteira por usuário | ✅ estrutural | 2 arquivos SQLite distintos na VPS, um por conta. A API resolve a carteira pelo token. Telas sem duplicidade com o simulador local (frontend `4885c0b`) | Isolamento com ordens reais não demonstrável: 0 ordens, porque sem IA a decisão é WAIT |

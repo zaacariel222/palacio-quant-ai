@@ -12,3 +12,11 @@ Testes de fora:
   Navegador: hosts carregados = o próprio domínio, fonts.googleapis.com, data-api.binance.vision. Nenhum do Lovable.
 Portas públicas: 22, 80, 443 abertas; 3000, 5432, 6379, 8000, 9090 fechadas.
 Pendente: palacio-digital-logo.png -> 404 (só existe no CDN do Lovable). Login real pelo domínio: o proprietário precisa entrar (sessão é por origem).
+
+Logo (14/12 ~19:20 UTC, download autorizado pelo proprietário): palacio-digital-logo.png baixado da prévia do Lovable
+  (3 endereços de prévia deram o mesmo arquivo: PNG 1254x1254, 1.328.691 bytes = tamanho do .asset.json,
+  sha256 1e0138ff1d68ae23b8eb9dc41042dd806d6812b128cb15931df676ee6701e062). Guardado na VPS fora do repositório
+  (/root/frontend-extras) e incluído no build (commit 11a7e52). Domínio público: logo 200, mesmo sha256;
+  navegador: 0 recursos com erro.
+Observação: o site palacio-quant-ai.lovable.app já redireciona (301) para quantraderai.palaciododigital.com.br,
+  ou seja, o domínio próprio também está cadastrado no projeto do Lovable.
