@@ -1,0 +1,13 @@
+# Limites para o VPS de 8 GB (Fase 06.4). Uso, na raiz do repositório:
+#   docker compose -f docker-compose.yml -f infra/docker-compose.vps.yml up -d --build
+# Soma dos limites da pilha principal ≈ 4,1 GB (+1 GB do trabalhador de pesquisa, compose próprio).
+services:
+  api:      {mem_limit: 1g, cpus: 1.0}
+  worker:   {mem_limit: 1g, cpus: 1.0}
+  postgres:
+    mem_limit: 1536m
+    command: ["postgres", "-c", "shared_buffers=384MB", "-c", "max_connections=50", "-c", "effective_cache_size=1GB"]
+  redis:    {mem_limit: 128m}
+  backup:   {mem_limit: 256m}
+  proxy:    {mem_limit: 256m}
+  prometheus: {mem_limit: 512m}

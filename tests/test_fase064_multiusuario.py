@@ -120,3 +120,11 @@ def test_compose_compartilha_e_faz_backup_das_carteiras_por_conta():
     compose = (ROOT / "docker-compose.yml").read_text("utf-8")
     assert "PALACIO_CONTAS_DIR: /app/data/contas" in compose and "palacio-data:/app-data:ro" in compose
     assert "contas.tar.gz" in (ROOT / "infra/backup.sh").read_text("utf-8")
+
+
+def test_limites_do_vps_cobrem_todos_os_servicos():
+    import yaml
+    from conftest import ROOT
+    base = yaml.safe_load((ROOT / "docker-compose.yml").read_text("utf-8"))["services"]
+    vps = yaml.safe_load((ROOT / "infra/docker-compose.vps.yml").read_text("utf-8"))["services"]
+    assert set(vps) == set(base) and all("mem_limit" in s for s in vps.values())
