@@ -1,0 +1,293 @@
+{
+ "natureza": "exploratória (períodos já consultados)",
+ "holdout": {
+  "periodo": "2018-07-01 → 2022-01-01",
+  "BTCUSDT": {
+   "multiverse": {
+    "correlacao_de_postos_prob_perda_vs_retorno_da_janela": -0.9496175271339871,
+    "informacao_alem_do_momento": {
+     "correlacao_residual": -0.09571699694787839,
+     "ic95": [
+      -0.17023801862177199,
+      -0.028054319897653657
+     ],
+     "p_bilateral": 0.0092,
+     "r2_so_momento": 0.005628680358952698,
+     "r2_momento_mais_multiverse": 0.014738855338918722,
+     "p_holm": 0.0368
+    },
+    "intervalo_de_risco_5_95": {
+     "cobertura_pct": 89.65517241379311,
+     "alvo_pct": 90.0,
+     "violacoes_abaixo_p5_pct": 5.2507836990595615,
+     "p_kupiec_p5": 0.6833867165280338,
+     "largura_mediana_pct": 10.850870675605307,
+     "ingenuo_volatilidade_exponencial": {
+      "cobertura_pct": 89.64705882352942,
+      "violacoes_abaixo_pct": 4.470588235294118,
+      "p_kupiec": 0.37747655419994425,
+      "largura_mediana_pct": 11.124542971531044
+     }
+    }
+   },
+   "volume": {
+    "frequencia_de_sinal_pct": 80.95611285266457,
+    "concorda_com_trend": {
+     "amostras": 491,
+     "retorno_24h_seguindo_pct": 0.2396457819550043,
+     "acerto_pct": 49.287169042769854
+    },
+    "discorda_da_trend": {
+     "amostras": 64,
+     "retorno_24h_seguindo_pct": -0.77137789906783,
+     "acerto_pct": 45.3125
+    },
+    "sozinho_trend_neutra": {
+     "amostras": 478,
+     "retorno_24h_seguindo_pct": -0.23088451405030172,
+     "acerto_pct": 48.95397489539749
+    },
+    "trend_sem_confirmacao_do_volume": {
+     "amostras": 121,
+     "retorno_24h_seguindo_pct": -0.36895889049855674,
+     "acerto_pct": 43.80165289256198
+    },
+    "trend_com_confirmacao_do_volume": {
+     "amostras": 491,
+     "retorno_24h_seguindo_pct": 0.2396457819550043,
+     "acerto_pct": 49.287169042769854
+    },
+    "p_confirmacao_melhora_trend": 0.7364
+   },
+   "einstein": {
+    "lateral": {
+     "amostras": 622,
+     "retorno_24h_medio_pct": 0.23519816778151034,
+     "volatilidade_24h_pct": 3.976050762047898
+    },
+    "tendência": {
+     "amostras": 654,
+     "retorno_24h_medio_pct": 0.23297528142102886,
+     "volatilidade_24h_pct": 3.7768868906217237
+    },
+    "p_lateral_vs_resto_retorno": 0.9954
+   }
+  },
+  "ETHUSDT": {
+   "multiverse": {
+    "correlacao_de_postos_prob_perda_vs_retorno_da_janela": -0.9642439154210056,
+    "informacao_alem_do_momento": {
+     "correlacao_residual": -0.053894492038092094,
+     "ic95": [
+      -0.11505324968483432,
+      0.003690516471026249
+     ],
+     "p_bilateral": 0.0744,
+     "r2_so_momento": 0.004371820063165166,
+     "r2_momento_mais_multiverse": 0.007263737875796261,
+     "p_holm": 0.0744
+    },
+    "intervalo_de_risco_5_95": {
+     "cobertura_pct": 88.24451410658307,
+     "alvo_pct": 90.0,
+     "violacoes_abaixo_p5_pct": 6.347962382445141,
+     "p_kupiec_p5": 0.03361930129992934,
+     "largura_mediana_pct": 14.441558260607012,
+     "ingenuo_volatilidade_exponencial": {
+      "cobertura_pct": 89.01960784313725,
+      "violacoes_abaixo_pct": 5.098039215686274,
+      "p_kupiec": 0.8727787231645026,
+      "largura_mediana_pct": 14.127701745064696
+     }
+    }
+   },
+   "volume": {
+    "frequencia_de_sinal_pct": 83.22884012539184,
+    "concorda_com_trend": {
+     "amostras": 489,
+     "retorno_24h_seguindo_pct": 0.1856925048674935,
+     "acerto_pct": 48.261758691206545
+    },
+    "discorda_da_trend": {
+     "amostras": 70,
+     "retorno_24h_seguindo_pct": -0.7239136345046238,
+     "acerto_pct": 51.42857142857142
+    },
+    "sozinho_trend_neutra": {
+     "amostras": 503,
+     "retorno_24h_seguindo_pct": -0.0616654433100274,
+     "acerto_pct": 47.31610337972167
+    },
+    "trend_sem_confirmacao_do_volume": {
+     "amostras": 100,
+     "retorno_24h_seguindo_pct": 1.1447141834055445,
+     "acerto_pct": 57.99999999999999
+    },
+    "trend_com_confirmacao_do_volume": {
+     "amostras": 489,
+     "retorno_24h_seguindo_pct": 0.1856925048674935,
+     "acerto_pct": 48.261758691206545
+    },
+    "p_confirmacao_melhora_trend": 0.314
+   },
+   "einstein": {
+    "lateral": {
+     "amostras": 629,
+     "retorno_24h_medio_pct": 0.11837391307096179,
+     "volatilidade_24h_pct": 4.9527704163590185
+    },
+    "tendência": {
+     "amostras": 647,
+     "retorno_24h_medio_pct": 0.4565303828465957,
+     "volatilidade_24h_pct": 4.900681074232698
+    },
+    "p_lateral_vs_resto_retorno": 0.4228
+   }
+  }
+ },
+ "desenvolvimento": {
+  "periodo": "2022-01-01 → 2026-12-12",
+  "BTCUSDT": {
+   "multiverse": {
+    "correlacao_de_postos_prob_perda_vs_retorno_da_janela": -0.9746589706094398,
+    "informacao_alem_do_momento": {
+     "correlacao_residual": -0.0524617326251554,
+     "ic95": [
+      -0.09422282548427674,
+      -0.0046639238278706665
+     ],
+     "p_bilateral": 0.022,
+     "r2_so_momento": 0.0005704721215660236,
+     "r2_momento_mais_multiverse": 0.003321135439604772,
+     "p_holm": 0.061200000000000004
+    },
+    "intervalo_de_risco_5_95": {
+     "cobertura_pct": 88.74722838137473,
+     "alvo_pct": 90.0,
+     "violacoes_abaixo_p5_pct": 5.709534368070954,
+     "p_kupiec_p5": 0.1758975223212987,
+     "largura_mediana_pct": 7.826212787003439,
+     "ingenuo_volatilidade_exponencial": {
+      "cobertura_pct": 89.4065446478092,
+      "violacoes_abaixo_pct": 5.0471436494731,
+      "p_kupiec": 0.9269262550566885,
+      "largura_mediana_pct": 7.883330308553557
+     }
+    }
+   },
+   "volume": {
+    "frequencia_de_sinal_pct": 80.43237250554324,
+    "concorda_com_trend": {
+     "amostras": 683,
+     "retorno_24h_seguindo_pct": 0.07867784708527632,
+     "acerto_pct": 44.94875549048316
+    },
+    "discorda_da_trend": {
+     "amostras": 59,
+     "retorno_24h_seguindo_pct": -0.45653291537203194,
+     "acerto_pct": 50.847457627118644
+    },
+    "sozinho_trend_neutra": {
+     "amostras": 709,
+     "retorno_24h_seguindo_pct": -0.01462380289432641,
+     "acerto_pct": 46.5444287729196
+    },
+    "trend_sem_confirmacao_do_volume": {
+     "amostras": 128,
+     "retorno_24h_seguindo_pct": -0.11632280231352954,
+     "acerto_pct": 42.96875
+    },
+    "trend_com_confirmacao_do_volume": {
+     "amostras": 683,
+     "retorno_24h_seguindo_pct": 0.07867784708527632,
+     "acerto_pct": 44.94875549048316
+    },
+    "p_confirmacao_melhora_trend": 0.981
+   },
+   "einstein": {
+    "lateral": {
+     "amostras": 880,
+     "retorno_24h_medio_pct": 0.09070921064641381,
+     "volatilidade_24h_pct": 2.4941114604004015
+    },
+    "tendência": {
+     "amostras": 924,
+     "retorno_24h_medio_pct": -0.011935242229627737,
+     "volatilidade_24h_pct": 2.8100026611788627
+    },
+    "p_lateral_vs_resto_retorno": 0.483
+   }
+  },
+  "ETHUSDT": {
+   "multiverse": {
+    "correlacao_de_postos_prob_perda_vs_retorno_da_janela": -0.9681098519846993,
+    "informacao_alem_do_momento": {
+     "correlacao_residual": -0.048114787638551565,
+     "ic95": [
+      -0.08946333592005111,
+      -0.0064092106240456375
+     ],
+     "p_bilateral": 0.0204,
+     "r2_so_momento": 0.0014475849218850145,
+     "r2_momento_mais_multiverse": 0.003759266505129144,
+     "p_holm": 0.061200000000000004
+    },
+    "intervalo_de_risco_5_95": {
+     "cobertura_pct": 87.86031042128603,
+     "alvo_pct": 90.0,
+     "violacoes_abaixo_p5_pct": 5.986696230598669,
+     "p_kupiec_p5": 0.06183360185461743,
+     "largura_mediana_pct": 10.35794388261312,
+     "ingenuo_volatilidade_exponencial": {
+      "cobertura_pct": 89.18469217970049,
+      "violacoes_abaixo_pct": 4.936217415418747,
+      "p_kupiec": 0.9009052299409648,
+      "largura_mediana_pct": 10.912653329107432
+     }
+    }
+   },
+   "volume": {
+    "frequencia_de_sinal_pct": 81.70731707317073,
+    "concorda_com_trend": {
+     "amostras": 648,
+     "retorno_24h_seguindo_pct": -0.020643948597620334,
+     "acerto_pct": 45.06172839506173
+    },
+    "discorda_da_trend": {
+     "amostras": 65,
+     "retorno_24h_seguindo_pct": -0.596419860312719,
+     "acerto_pct": 50.76923076923077
+    },
+    "sozinho_trend_neutra": {
+     "amostras": 761,
+     "retorno_24h_seguindo_pct": -0.01286212035725581,
+     "acerto_pct": 50.06570302233902
+    },
+    "trend_sem_confirmacao_do_volume": {
+     "amostras": 143,
+     "retorno_24h_seguindo_pct": 0.06180474850528537,
+     "acerto_pct": 46.15384615384615
+    },
+    "trend_com_confirmacao_do_volume": {
+     "amostras": 648,
+     "retorno_24h_seguindo_pct": -0.020643948597620334,
+     "acerto_pct": 45.06172839506173
+    },
+    "p_confirmacao_melhora_trend": 0.6826
+   },
+   "einstein": {
+    "lateral": {
+     "amostras": 869,
+     "retorno_24h_medio_pct": 0.011405276493435148,
+     "volatilidade_24h_pct": 3.227682803029746
+    },
+    "tendência": {
+     "amostras": 935,
+     "retorno_24h_medio_pct": 0.015506311028295498,
+     "volatilidade_24h_pct": 3.912133870592259
+    },
+    "p_lateral_vs_resto_retorno": 0.9826
+   }
+  }
+ }
+}
