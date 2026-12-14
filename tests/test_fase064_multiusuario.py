@@ -118,8 +118,7 @@ def test_carteira_por_conta_tambem_com_postgresql(tmp_path, target):
 def test_compose_compartilha_e_faz_backup_das_carteiras_por_conta():
     from conftest import ROOT
     compose = (ROOT / "docker-compose.yml").read_text("utf-8")
-    assert "PALACIO_CONTAS_DIR: /app/data/contas" in compose and "palacio-data:/app-data:ro" in compose
-    assert "contas.tar.gz" in (ROOT / "infra/backup.sh").read_text("utf-8")
+    assert "PALACIO_CONTAS_DIR: /app/data/contas" in compose and "palacio.backup_contas" in compose
 
 
 def test_limites_do_vps_cobrem_todos_os_servicos():

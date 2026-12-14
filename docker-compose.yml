@@ -77,10 +77,22 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
       BACKUP_HOURS: ${BACKUP_HOURS:-24}
       BACKUP_KEEP: ${BACKUP_KEEP:-14}
-    volumes: ["./infra/backup.sh:/backup.sh:ro", "./backups:/backups", "palacio-data:/app-data:ro"]
+    volumes: ["./infra/backup.sh:/backup.sh:ro", "./backups:/backups"]
     depends_on:
       postgres: {condition: service_healthy}
     logging: *logging
+
+  backup-contas:  # carteiras por conta (SQLite): cópia consistente pela API de backup do SQLite
+    <<: *app
+    command: ["python", "-m", "palacio.backup_contas", "laco"]
+    environment:
+      PALACIO_CONTAS_DIR: /app/data/contas
+      PALACIO_BACKUP_DIR: /backups
+      PALACIO_BACKUP_HORAS: ${BACKUP_HOURS:-24}
+      PALACIO_BACKUP_MANTER: ${BACKUP_KEEP:-14}
+    volumes: [palacio-data:/app/data, ./backups/contas:/backups]   # no host: chown 1000 ./backups/contas
+    depends_on: []
+    healthcheck: {disable: true}
 
   proxy:
     image: caddy:2-alpine
