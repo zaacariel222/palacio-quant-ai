@@ -83,3 +83,35 @@ Localmente, na `research/fase-06-3`: 78 testes, **77 passam e 1 falha**. A falha
 | 5 | Site: `claude/integracao-backend-063` ← `research/fase-06-3` (`src/services/agent-card.ts` e o teste) | Contrato da ficha e do painel | Depois do passo 2, para a rota existir. A Lovable liga a UI do clique 3D |
 | 6 | Site: SENTINEL v2 | `sentinel-integrity.ts` no pipeline local | Decisão do proprietário com base em `SENTINEL_REVIEW.md`. Não ativado por padrão |
 | 7 | `muse/3d-assets` | Assets 3D | A Muse rebaseia na main atual (26 commits atrás); conferir `world.test.ts` |
+
+---
+
+## Atualização 06.3b (14/12/2026): os sete PRs por dependência
+
+Nenhum PR foi aberto por mim: o proprietário os abre e revisa. Nada foi mesclado na `main`.
+
+| # | Repositório | PR (base ← origem) | Depende de | Libera a beta? |
+|---|---|---|---|---|
+| 1 | backend | `integration/implantacao` ← `research/fase-06-3` (só `src/palacio`, `tests/test_fase063_agentes.py`, `config/agents/classificacao_pesquisa.json`, `.github/workflows/ci.yml`) | — | **Sim**: as rotas da ficha e do painel |
+| 2 | backend | `main` ← `integration/implantacao` | 1 | **Sim**: o backend que a beta chama |
+| 3 | site | `main` ← `claude/integracao-backend-063` (`a727a97`: `agent-card.ts`, teste e pedido à Lovable; 66/66 testes) | 2 (para a rota existir em produção) | **Sim**: o contrato no site. A Lovable liga o clique 3D depois |
+| 4 | backend | `research/integracao-pesquisa` ← `research/fase-06-3` (`research/**`, `docs/fase-06-3`) | — | Não: pesquisa e trabalhador prospectivo, fora da main |
+| 5 | backend | `grok/global-quant-research` ← `research/handoff-063` (`ec20cc8`: só o adendo do handoff) | — | Não |
+| 6 | backend | branch de revisão ← `grok/global-quant-research` (módulos estatísticos do proprietário, com a CI ligada) | 5 (opcional) | Não |
+| 7 | site | SENTINEL proporcional: hoje em **modo sombra** em `research/fase-06-3` (`87b9fa3`); a troca da decisora é decisão separada | dados da sombra | Não |
+
+**Caminho crítico da beta:** 1 → 2 → 3, depois a integração da UI pela Lovable. Os PRs 4 a 7 são independentes da beta.
+
+Além disso, o pedido à Lovable depende de uma decisão do proprietário sobre login: o backend precisa aceitar as contas do Lovable Cloud (ver `docs/cloud/CLAUDE_HANDOFF.md` no site).
+
+Os assets da Muse (`muse/3d-assets`) continuam fora desta lista. A Muse precisa rebasear na main atual.
+
+### Falha do `world.test.ts`: registro e confirmação
+
+- **Onde falhava.** Na `research/fase-06-3` do site, cuja base é a `main` antiga `8518a55`:
+  - 77 de 78 testes passavam;
+  - `rotas dos funcionários › entre andares passam pelo elevador uma única vez` esperava `z = −1,35` no fim do trajeto e recebia `{x: 5,4, z: −1,1}`.
+- **Causa.** O commit `0cd28a7`, da Lovable, fez os chefes de departamento sentarem à mesa de reunião: `MEET_SEATS.atlas = [5,4; −1,1]`. Antes eles ficavam em pé em `z = −1,35`. O teste não acompanhou a mudança.
+- **Correção.** Já está na `main` do site, no commit `85bf96a` da Lovable ("Conferiu plano e DB vazios"). A expectativa passou a ser `z: −1,1`. Não precisei mudar o teste.
+- **Confirmação.** A branch de integração `claude/integracao-backend-063` (main `c95cc1a` + contrato) dá **66/66 testes** e `tsc --noEmit` limpo, rodados localmente em 14/12.
+- A `research/fase-06-3` do site continua com a falha, porque é anterior a `85bf96a`. Ela não será mesclada diretamente: o que vai para a main passa pelo PR 3.
