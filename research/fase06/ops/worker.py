@@ -11,7 +11,10 @@ Recuperação: ao reiniciar (systemd Restart=always) relê o checkpoint e proces
 Segurança: não importa nenhum módulo de ordens, não lê credencial, não altera limite de risco nem
 estratégia de produção. As configurações vêm de configs.json, escrito por pessoa; nada é promovido aqui.
 
-Uso: python research/fase06/ops/worker.py [--uma-vez]
+Fase 06.3: instância única (trava de arquivo), limite diário de consumo, falhas.jsonl, alertas, log rotativo,
+`--saude` para Docker/systemd e registro prospectivo completo (research/fase063/operacao).
+
+Uso: python research/fase06/ops/worker.py [--uma-vez | --saude]
 """
 from __future__ import annotations
 
@@ -30,7 +33,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent.parent / "fase061"))
+sys.path.insert(0, str(HERE.parent.parent / "fase063" / "operacao"))
 import lab  # noqa: E402
+import registro_prospectivo as rp  # noqa: E402
+import supervisao as sv  # noqa: E402
 from forward import Forward  # noqa: E402
 
 VERSION = "?"
@@ -40,6 +46,7 @@ API = "https://data-api.binance.vision/api/v3/klines"
 HOUR = 3_600_000
 HISTORY = 400 * 24  # candles de 1 h mantidos por ativo (suficiente para média de 300 dias no diário)
 STOP = False
+CONSUMO: sv.Consumo | None = None
 
 
 def _stop(*_):
@@ -66,10 +73,13 @@ def fetch_missing(con: sqlite3.Connection, symbol: str, now_ms: int) -> int:
     last = con.execute("SELECT MAX(t) FROM candles WHERE simbolo = ?", (symbol,)).fetchone()[0]
     start = (last + HOUR) if last else now_ms - HISTORY * HOUR
     added = 0
-    while start < now_ms - HOUR:
+    while start <= now_ms - HOUR:  # candle que começa em start fecha em start + 1 h
         url = f"{API}?symbol={symbol}&interval=1h&startTime={start}&limit=1000"
-        with urllib.request.urlopen(url, timeout=30) as r:
-            page = json.loads(r.read())
+        if CONSUMO is not None:
+            page = json.loads(CONSUMO.baixar(url))
+        else:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                page = json.loads(r.read())
         page = [k for k in page if k[6] < now_ms]  # só candles fechados
         if not page:
             break
@@ -149,9 +159,18 @@ def forward_step(fw: Forward, cfg: dict, key: str, b: lab.Bars, target: np.ndarr
     step_ms = lab.TF_HOURS[b.tf] * HOUR
     start = int(b.t[-1]) + 2 * step_ms
     if now_ms < start:
-        fw.predict(now_ms=now_ms, config=key, version=VERSION, hypothesis=cfg.get("hipotese", "observacao_prospectiva"),
-                   target_start_ms=start, target_end_ms=start + step_ms, position=float(target[-1]), probability=None,
-                   evidence={"decidido_no_fechamento_de": int(b.t[-1]), "familia": cfg["familia"], "parametro": cfg["parametro"]})
+        pid = fw.predict(now_ms=now_ms, config=key, version=VERSION, hypothesis=cfg.get("hipotese", "observacao_prospectiva"),
+                         target_start_ms=start, target_end_ms=start + step_ms, position=float(target[-1]), probability=None,
+                         evidence={"decidido_no_fechamento_de": int(b.t[-1]), "familia": cfg["familia"], "parametro": cfg["parametro"]})
+        if pid is not None:
+            closes = np.ascontiguousarray(b.c, dtype=np.float64).tobytes()
+            rp.detalhar(fw.db, pid, dados={
+                "fonte": "Binance data-api (público)", "candles_considerados": int(len(b)), "timeframe": b.tf,
+                "primeiro_candle_utc": rp._utc(int(b.t[0])), "ultimo_candle_fechado_utc": rp._utc(int(b.t[-1])),
+                "sha256_fechamentos": hashlib.sha256(closes).hexdigest()},
+                motivo=f"regra congelada {cfg['familia']} {cfg['parametro']} em {b.tf}: posição {float(target[-1]):.0f} "
+                       f"no fechamento de {rp._utc(int(b.t[-1]))}",
+                agentes=cfg.get("agentes", []))
     idx = {int(t): i for i, t in enumerate(b.t)}
     cpu = lab.cost_per_unit(b, "normal")
     prev_pos = 0.0
@@ -188,15 +207,35 @@ def step(con: sqlite3.Connection, hour_ms: int, configs: list[dict], state: dict
 
 
 def main() -> None:
+    if "--saude" in sys.argv:
+        ok, info = sv.saude(RUNTIME)
+        print(json.dumps({"saudavel": ok, **info}, ensure_ascii=False))
+        sys.exit(0 if ok else 1)
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
-    global VERSION
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    try:
+        with sv.InstanciaUnica(RUNTIME):
+            _run()
+    except sv.InstanciaJaAtiva as exc:
+        print(json.dumps({"evento": "instancia_ja_ativa", "detalhe": str(exc)}, ensure_ascii=False), flush=True)
+        sys.exit(3)
+
+
+def _run() -> None:
+    global VERSION, CONSUMO
     VERSION = version()
+    CONSUMO = sv.Consumo(RUNTIME)
+    log = sv.log_rotativo(RUNTIME)
     con = db()
     configs = json.loads(CONFIGS.read_text("utf-8"))["configuracoes"] if CONFIGS.exists() else []
     state = load_checkpoint()
     fw = Forward(RUNTIME / "prospectivo_previsoes.sqlite")
     fw.start(int(time.time() * 1000))
+    derivadas = rp.completar_antigas(fw.db)
+    if derivadas:
+        audit_log("detalhe_derivado", previsoes=derivadas)
+    log.info("inicio versao=%s configuracoes=%d", VERSION, len(configs))
     heartbeat("iniciado", {"configuracoes": len(configs)})
     audit_log("inicio", configuracoes=len(configs), checkpoint_carteiras=len(state["carteiras"]))
     while not STOP:
@@ -213,10 +252,19 @@ def main() -> None:
             except Exception as exc:  # erro registrado e tentado de novo na próxima volta
                 con.execute("UPDATE fila SET estado = 'erro', tentativas = tentativas + 1, erro = ? WHERE hora = ?", (repr(exc)[:500], h))
                 audit_log("erro", hora=h, erro=repr(exc)[:500])
+                sv.registrar_falha(RUNTIME, "hora", repr(exc), hora=h)
+                log.error("hora %s falhou: %r", h, exc)
+                tent = con.execute("SELECT tentativas FROM fila WHERE hora = ?", (h,)).fetchone()[0]
+                if isinstance(exc, sv.LimiteDeConsumo) or tent >= 5:
+                    sv.alertar(RUNTIME, f"hora {rp._utc(h)} falhou {tent}x: {repr(exc)[:200]}")
             con.commit()
-        (RUNTIME / "relatorios_prospectivos.json").write_text(
-            json.dumps(fw.reports(int(time.time() * 1000)), ensure_ascii=False, indent=1), "utf-8")
-        heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs)})
+        agora = int(time.time() * 1000)
+        _gravar_json("relatorios_prospectivos.json", rp.relatorios(fw.db, agora))
+        _gravar_json("historico_previsoes.json", rp.linhas(fw.db))
+        heartbeat("ok", {"ultima_hora": hour, "configuracoes": len(configs), "versao": VERSION,
+                         "consumo": CONSUMO.estado(), "fila_pendente": con.execute(
+                             "SELECT COUNT(*) FROM fila WHERE estado != 'feito'").fetchone()[0]})
+        log.info("ciclo ok hora=%s", hour)
         if "--uma-vez" in sys.argv:
             break
         wait = HOUR - (time.time() * 1000 % HOUR) + 120_000  # 2 min depois do fechamento
@@ -226,6 +274,12 @@ def main() -> None:
             time.sleep(1)
     heartbeat("parado")
     audit_log("parada")
+
+
+def _gravar_json(nome: str, dados) -> None:
+    tmp = RUNTIME / (nome + ".tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), "utf-8")
+    os.replace(tmp, RUNTIME / nome)
 
 
 if __name__ == "__main__":

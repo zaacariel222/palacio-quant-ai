@@ -1,0 +1,66 @@
+# Fase 06.3 — operação contínua da pesquisa prospectiva (SOMENTE SIMULAÇÃO). Preparado, NÃO implantado.
+# Na VPS, a partir da raiz do repositório:
+#   PALACIO_VERSAO=$(git rev-parse --short HEAD) docker compose -f research/fase063/deploy/docker-compose.pesquisa.yml up -d --build
+# Restaurar o estado preservado antes do primeiro "up": ver research/fase063/deploy/restaurar_na_vps.sh
+x-log: &log
+  driver: json-file
+  options: {max-size: "10m", max-file: "5"}   # rotação de logs do Docker
+
+services:
+  trabalhador:
+    build:
+      context: ../../..
+      dockerfile: research/fase063/deploy/Dockerfile.pesquisa
+      args: {PALACIO_VERSAO: "${PALACIO_VERSAO:-desconhecida}"}
+    image: palacio-pesquisa
+    restart: unless-stopped          # reinício automático após falha ou reboot
+    init: true
+    stop_grace_period: 30s           # SIGTERM: termina a hora em curso e grava checkpoint
+    environment:
+      PALACIO_PESQUISA_CONFIGS: /config/configs.json
+      PALACIO_MAX_REQUISICOES_DIA: "${PALACIO_MAX_REQUISICOES_DIA:-2000}"
+      PALACIO_ALERTA_WEBHOOK: "${PALACIO_ALERTA_WEBHOOK:-}"      # opcional, definido pelo proprietário
+    volumes:
+      - pesquisa:/dados/pesquisa
+      - ./configs.json:/config/configs.json:ro                     # escrito por pessoa; nada é promovido automaticamente
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    cpus: 1.0
+    logging: *log
+
+  backup:
+    image: palacio-pesquisa
+    depends_on: [trabalhador]
+    restart: unless-stopped
+    command: ["python", "research/fase063/operacao/backup_pesquisa.py", "--a-cada-horas", "24"]
+    environment:
+      PALACIO_BACKUP_MANTER: "${PALACIO_BACKUP_MANTER:-14}"
+      PALACIO_ALERTA_WEBHOOK: "${PALACIO_ALERTA_WEBHOOK:-}"
+    volumes:
+      - pesquisa:/dados/pesquisa      # leitura pela API de backup do SQLite (precisa abrir o WAL)
+      - ./backups:/dados/backups      # pasta no host: copiar para fora da VPS é tarefa do proprietário
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 512m
+    logging: *log
+
+  vigia:   # alerta de indisponibilidade: o healthcheck do Docker não avisa ninguém sozinho
+    image: palacio-pesquisa
+    depends_on: [trabalhador]
+    restart: unless-stopped
+    command: ["python", "research/fase063/operacao/vigia.py", "--a-cada-minutos", "10"]
+    environment:
+      PALACIO_ALERTA_WEBHOOK: "${PALACIO_ALERTA_WEBHOOK:-}"
+    volumes:
+      - pesquisa:/dados/pesquisa
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 128m
+    logging: *log
+
+volumes:
+  pesquisa:

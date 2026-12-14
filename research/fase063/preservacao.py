@@ -106,7 +106,7 @@ def exportar(origens: dict[str, Path], destino: Path, agora: datetime | None = N
                 raise PreservacaoErro(f"origem inexistente: {rotulo}={origem}")
             itens = [origem] if origem.is_file() else sorted(x for x in origem.rglob("*") if x.is_file())
             for f in itens:
-                if f.name.endswith(("-wal", "-shm", "-journal")):
+                if f.name.endswith(("-wal", "-shm", "-journal", ".lock", ".tmp")):
                     continue                       # incorporados pela API de backup
                 scan(f)
                 rel = Path(rotulo) / (f.name if origem.is_file() else f.relative_to(origem))
