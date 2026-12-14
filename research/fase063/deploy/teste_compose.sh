@@ -9,9 +9,17 @@ export PALACIO_CONFIGS_ARQUIVO=./configs.teste.json PALACIO_VERSAO="${GITHUB_SHA
 DC="docker compose -p palacio-teste -f docker-compose.pesquisa.yml -f docker-compose.teste.yml"
 EVID="${EVID:-$PWD/evidencia_compose.jsonl}"; : > "$EVID"
 FALHAS=0
-registrar() {  # nome estado detalhe(JSON)
-  printf '{"teste":"%s","estado":"%s","em":"%s","evidencia":%s}\n' "$1" "$2" "$(date -u +%FT%TZ)" "$3" | tee -a "$EVID"
-  [ "$2" = "passou" ] || FALHAS=$((FALHAS+1))
+registrar() {  # nome estado detalhe(JSON) — evidência vazia ou inválida reprova o teste
+  local est="$2" ev="$3"
+  if ! printf '%s' "$ev" | python3 -c 'import json,sys; v=json.load(sys.stdin); sys.exit(0 if v not in (None, "", {}, []) else 1)' 2>/dev/null; then
+    est=falhou; ev=$(printf '%s' "evidência vazia ou inválida: $ev" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))')
+  fi
+  local linha; linha=$(printf '{"teste":"%s","estado":"%s","em":"%s","evidencia":%s}' "$1" "$est" "$(date -u +%FT%TZ)" "$ev")
+  echo "$linha" >> "$EVID"
+  # anotação pública da CI (legível sem login pela API de check-runs)
+  if [ "$est" = passou ]; then echo "::notice title=compose $1 passou::$(printf '%s' "$linha" | cut -c1-3500)"
+  else echo "::error title=compose $1 falhou::$(printf '%s' "$linha" | cut -c1-3500)"; fi
+  [ "$est" = "passou" ] || FALHAS=$((FALHAS+1))
 }
 cid() { $DC ps -q "$1"; }
 saude() { docker inspect --format '{{.State.Health.Status}}' "$(cid trabalhador)" 2>/dev/null; }
@@ -30,7 +38,7 @@ print(json.dumps({
   "previsoes_duplicadas": p.execute("SELECT COUNT(*) FROM (SELECT config, alvo_inicio_ms FROM previsoes GROUP BY 1,2 HAVING COUNT(*)>1)").fetchone()[0],
   "detalhes": p.execute("SELECT COUNT(*) FROM previsoes_detalhe").fetchone()[0],
   "ids_previsoes": [r[0] for r in p.execute("SELECT id FROM previsoes ORDER BY id")],
-  "hash_previsoes": [r[0] for r in p.execute("SELECT hash FROM previsoes ORDER BY id")],
+  "hash_previsoes": [r[0][:12] for r in p.execute("SELECT hash FROM previsoes ORDER BY id")],
   "candles": w.execute("SELECT COUNT(*) FROM candles").fetchone()[0],
   "passos": w.execute("SELECT COUNT(*) FROM passos").fetchone()[0],
   "fila_feita": w.execute("SELECT COUNT(*) FROM fila WHERE estado='feito'").fetchone()[0],
@@ -45,7 +53,9 @@ $DC build -q || { registrar build falhou '"docker compose build falhou"'; exit 1
 # 1) inicialização
 $DC up -d
 if esperar_saudavel 80; then
-  E1=$(estado_json); registrar inicializacao passou "$E1"
+  E1=$(estado_json)
+  printf '%s' "$E1" | python3 -c 'import json,sys;e=json.load(sys.stdin);sys.exit(0 if e["previsoes"]>=1 and e["candles"]>0 and e["inicio_ms"] else 1)' \
+    && registrar inicializacao passou "$E1" || registrar inicializacao falhou "${E1:-null}"
 else
   registrar inicializacao falhou "$(printf '%s' "$($DC logs --tail 40 trabalhador 2>&1)" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))')"
   $DC down -v; exit 1
