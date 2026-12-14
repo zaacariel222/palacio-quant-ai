@@ -154,3 +154,10 @@ A versão `9c61588` chamava `/api/office`, que respondia 401. Isso foi corrigido
 - **Sem mudança na bateria:** um descarregamento total desligaria o PC. **O PC precisa ficar ligado na tomada.** No momento da mudança ele estava na bateria (49%).
 - **Ainda suspende:** com a tampa fechada ou ao escolher "Suspender".
 - **Para desfazer:** `powercfg /change standby-timeout-ac 5`.
+
+### Depois da decisão (conferido às 12:50 UTC)
+
+- PC na tomada, com 74% de bateria.
+- Trabalhador: ciclos dos candles das 10:00 (às 11:02) e das 11:00 (às 12:07). Pronto, 0 erros, 0 duplicações, 10 ciclos concluídos.
+- A previsão #4 (ETH 04:00–08:00) foi liquidada: posição 0 (caixa); ETH bruto +0,997%. Leitura: inconclusiva.
+- API da beta: ciclos `1dfc610f607f47aa91006b8586d8c4b4` (BTCUSDT) e `4d37468a7ccb45e687a194f2bf24683a` (ETHUSDT), às 12:07 UTC.

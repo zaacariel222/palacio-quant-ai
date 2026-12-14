@@ -1,4 +1,4 @@
-# Estado do projeto — atualizado em 13/12/2026
+# Estado do projeto — atualizado em 14/12/2026
 
 Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
@@ -133,3 +133,43 @@ Somente simulação. `main` intacta nos dois repositórios. Nenhuma implantaçã
   - Pedido e contrato em `claude/integracao-backend-063`, no site (`a727a97`, sobre a main `c95cc1a`; 66/66 testes).
   - A falha do `world.test.ts` já foi corrigida na main do site por `85bf96a`.
 - **PRs.** Sete PRs ordenados por dependência em `REPOSITORY_INTEGRATION_PLAN.md`. Caminho da beta: 1 → 2 → 3.
+
+## Fase 06.4 — funcionalidade, beta local e carteira por conta (14/12/2026, branch `research/fase-06-4`)
+
+Somente simulação. A `main` não foi alterada. Detalhes em `docs/fase-06-4/`.
+
+### Trabalhador
+- Relata prontidão, último ciclo, próxima execução, erros, idade dos dados e duplicações (`--status`, `--pronto`, `status.json`).
+- A espera passou a usar o relógio de parede (`bb02c62`). Antes, a suspensão do PC impediu o ciclo das 04:02.
+
+### Agentes
+- Auditoria dos 24 sobre 300 candles reais, sem rede e sem IA (`AGENTS_AUDIT.md`).
+- Prazos que impedem travamento: agentes 30 s, fontes 20 s, fontes em paralelo.
+- Todo WAIT tem motivo gravado.
+
+### Medição
+- O relatório prospectivo compara com caixa e com comprar e manter líquido de custos, e inclui exposição e drawdown.
+- Abaixo de 30 previsões por regra, a leitura é **inconclusiva**.
+- Estado: 6 previsões, 2 liquidadas, ambas em caixa.
+
+### Carteira por conta (`93022e2`)
+- A carteira global foi corrigida. Cada conta tem banco, corretora simulada e motor de risco próprios, com os mesmos limites oficiais.
+- **Acesso de clientes fechado** até o teste com duas contas reais. O Supabase oficial tem 0 contas.
+
+### Frontend (`claude/integracao-backend-063`, `a36340e`)
+- O clique no funcionário 3D abre a ficha do backend.
+- Sem login, o frontend só chama `/health`.
+
+### Beta local (`BETA_ENVIRONMENT.md`)
+- API, trabalhador e frontend rodam neste PC.
+- O PC suspendeu e deixou 5 h sem análise. A suspensão na tomada foi desativada por decisão do proprietário.
+- O reinício foi conferido: checkpoint recuperado e 0 duplicações.
+
+### CI (`CI_EVIDENCE.md`, separado da beta)
+- Os runs passaram, com uma exceção: o job `docker` de `fbc1dff`, commit só de documentação, falhou no `compose up --build`.
+- O mesmo código passou antes (`bb02c62`) e depois (`9dfd4cf`). Os logs exigem login, então a causa não foi confirmada; é tratada como intermitente.
+
+### Pendente
+- Duas contas confirmadas no Supabase oficial, com papel, para repetir o teste de isolamento pelas rotas.
+- Decisão de abrir o acesso de clientes.
+- Carteira por conta no PostgreSQL.
