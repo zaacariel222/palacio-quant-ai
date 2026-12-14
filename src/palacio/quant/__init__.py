@@ -10,8 +10,11 @@ from palacio.quant.newey_west import (
     effective_sample_size,
     hac_adjusted_sharpe,
     hac_long_run_variance,
+    lo_adjusted_sharpe,
     lo_ar1_correction,
+    lo_eta_factor,
     newey_west_bandwidth,
+    sample_autocorrelations,
 )
 from palacio.quant.pbo import probability_of_backtest_overfitting, sharpe_column
 
@@ -25,8 +28,11 @@ __all__ = [
     "effective_sample_size",
     "hac_adjusted_sharpe",
     "hac_long_run_variance",
+    "lo_adjusted_sharpe",
     "lo_ar1_correction",
+    "lo_eta_factor",
     "newey_west_bandwidth",
+    "sample_autocorrelations",
     "probability_of_backtest_overfitting",
     "sharpe_column",
 ]
