@@ -4,7 +4,7 @@ Data: 14/12/2026.
 
 | Repositório | Branch | Último commit |
 |---|---|---|
-| Backend | `research/fase-06-3` | ver git log |
+| Backend | `research/fase-06-3` | ver `git log` (a partir de b188f0d) |
 | Site | `research/fase-06-3` | `be5c236` |
 
 Somente simulação. Nenhuma operação financeira real, nenhuma contratação, nenhuma API paga, nenhuma alteração da `main`, nenhuma redução de proteção oficial e nenhuma promoção automática de estratégia.
