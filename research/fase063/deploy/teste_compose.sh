@@ -25,6 +25,9 @@ cid() { $DC ps -q "$1"; }
 saude() { docker inspect --format '{{.State.Health.Status}}' "$(cid trabalhador)" 2>/dev/null; }
 esperar_saudavel() { for _ in $(seq 1 ${1:-60}); do [ "$(saude)" = healthy ] && return 0; sleep 3; done; return 1; }
 py() { $DC exec -T trabalhador python - "$@"; }
+campo() { printf '%s' "$1" | python3 -c "import json,sys;print(json.load(sys.stdin)[\"$2\"])" 2>/dev/null || echo 0; }
+esperar_previsoes() {  # o health check fica "healthy" já no início; dados reais só depois do preenchimento dos candles
+  for _ in $(seq 1 ${1:-80}); do E=$(estado_json 2>/dev/null); [ "$(campo "$E" previsoes)" -ge 1 ] 2>/dev/null && [ "$(campo "$E" candles)" -gt 0 ] && return 0; sleep 3; done; return 1; }
 estado_json() { py <<'PY'
 import json, sqlite3, collections
 d = "/dados/pesquisa"
@@ -52,7 +55,7 @@ $DC build -q || { registrar build falhou '"docker compose build falhou"'; exit 1
 
 # 1) inicialização
 $DC up -d
-if esperar_saudavel 80; then
+if esperar_saudavel 80 && esperar_previsoes 80; then
   E1=$(estado_json)
   printf '%s' "$E1" | python3 -c 'import json,sys;e=json.load(sys.stdin);sys.exit(0 if e["previsoes"]>=1 and e["candles"]>0 and e["inicio_ms"] else 1)' \
     && registrar inicializacao passou "$E1" || registrar inicializacao falhou "${E1:-null}"
@@ -68,6 +71,7 @@ CLI=$($DC exec -T trabalhador python research/fase06/ops/worker.py --saude); RC=
 
 # 3) reinício automático: derruba o processo do trabalhador (SIGKILL) e espera o Docker reiniciar
 ANTES_RC=$(docker inspect --format '{{.RestartCount}}' "$(cid trabalhador)")
+E_PRE_KILL=$(estado_json)
 py <<'PY' || true
 import os, signal
 me = os.getpid()
@@ -84,8 +88,14 @@ sleep 5
 if esperar_saudavel 60; then
   DEPOIS_RC=$(docker inspect --format '{{.RestartCount}}' "$(cid trabalhador)")
   E3=$(estado_json)
-  if [ "$DEPOIS_RC" -gt "$ANTES_RC" ]; then registrar reinicio_automatico passou "{\"restart_count_antes\":$ANTES_RC,\"restart_count_depois\":$DEPOIS_RC,\"estado\":$E3}"
-  else registrar reinicio_automatico falhou "{\"restart_count_antes\":$ANTES_RC,\"restart_count_depois\":$DEPOIS_RC}"; fi
+  MESMO=$(python3 - "$E_PRE_KILL" "$E3" <<'PY'
+import json, sys
+a, b = json.loads(sys.argv[1]), json.loads(sys.argv[2])
+print("sim" if a["previsoes"] >= 1 and b["ids_previsoes"][:len(a["ids_previsoes"])] == a["ids_previsoes"] and b["hash_previsoes"][:len(a["hash_previsoes"])] == a["hash_previsoes"] and b["candles"] >= a["candles"] else "nao")
+PY
+)
+  if [ "$DEPOIS_RC" -gt "$ANTES_RC" ] && [ "$MESMO" = sim ]; then registrar reinicio_automatico passou "{\"restart_count_antes\":$ANTES_RC,\"restart_count_depois\":$DEPOIS_RC,\"antes\":$E_PRE_KILL,\"depois\":$E3}"
+  else registrar reinicio_automatico falhou "{\"restart_count_antes\":$ANTES_RC,\"restart_count_depois\":$DEPOIS_RC,\"antes\":${E_PRE_KILL:-null},\"depois\":${E3:-null}}"; fi
 else registrar reinicio_automatico falhou '"não voltou a ficar saudável em 3 min"'; fi
 
 # 4) persistência: down (mantém volumes) + up
@@ -99,7 +109,7 @@ import json, sys
 a, b = json.loads(sys.argv[1]), json.loads(sys.argv[2])
 ok = a["inicio_ms"] == b["inicio_ms"] and b["ids_previsoes"][:len(a["ids_previsoes"])] == a["ids_previsoes"] \
      and b["hash_previsoes"][:len(a["hash_previsoes"])] == a["hash_previsoes"] and b["candles"] >= a["candles"]
-print("sim" if ok else "nao")
+print("sim" if ok and a["previsoes"] >= 1 else "nao")
 PY
 )
   [ "$OK" = sim ] && registrar persistencia passou "{\"antes\":$E_ANTES,\"depois\":$E_DEPOIS}" || registrar persistencia falhou "{\"antes\":$E_ANTES,\"depois\":$E_DEPOIS}"
