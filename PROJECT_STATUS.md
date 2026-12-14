@@ -99,3 +99,15 @@ menor valor entre `PALACIO_AI_MAX_DAILY_USD` e o orçamento do painel. Servidor 
 - **Agentes:** classificação dos 24 em `research/fase062/results/classificacao_agentes.json` (nada removido).
 - **Limitação:** não existe processo persistente para o teste prospectivo; depende da instalação na VPS.
 - **Relatório:** `research/fase062/RELATORIO_FASE062.md`; ranking em `research/fase062/RANKING.md`.
+
+## Fase 06.3 — reestruturação funcional e operação contínua (14/12/2026, branch `research/fase-06-3`)
+
+Documentos em `docs/fase-06-3/`: relatório executivo, SENTINEL, agentes, trabalhador, guia da VPS, backup, teste prospectivo, contratos 3D, plano de integração e checklist do proprietário.
+
+- **Preservação:** estado prospectivo exportado com manifesto e hashes (`research/fase063/preservacao.py`) e restaurado em pasta independente. O pacote está fora da pasta temporária, mas ainda **só nesta máquina**.
+- **Seis agentes no backend:** fontes monitoradas (`source_checks`, estado verdadeiro, SHA-256), FOMC no MACRO, taxas no LEVIATHAN, qualidade no ATLAS. Rotas `/api/sources`, `/api/agents/{id}/card` e `/api/operations/health`. CI verde sem pulos, agora também em `research/**`.
+- **SENTINEL:** classificação proporcional no site (`sentinel-integrity.ts`, 15 testes). Perde menos que a original nos 4 casos e continua negativa. **Não ativada.**
+- **MULTIVERSE** redundante para direção; VOLUME e EINSTEIN sem valor demonstrado.
+- **Custos:** a regra diária 20/50 corta custos para 3–7% do capital. O timing não é significativo.
+- **Trabalhador 24/7:** endurecido e testado (22 testes). Compose e guia da VPS **não implantados**. Hoje roda só quando alguém o inicia neste computador.
+- Nenhuma estratégia aprovada. Nada mesclado na `main`.
