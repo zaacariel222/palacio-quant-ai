@@ -1,0 +1,11 @@
+# Quant Research Lab (Fase 05.2) — artefatos gerados localmente, nunca publicar
+__pycache__/
+*.py[cod]
+
+# Saídas dos testes de backup (geradas por lab/infra/backup/backup.py)
+infra/backup/backups-test/
+infra/backup/restored-test/
+
+# Datasets brutos da Binance: decisão do proprietário em 13/12/2026 foi
+# publicar COM os 25 CSVs (opção B). Linha abaixo permanece comentada.
+# data/datasets/*.csv
