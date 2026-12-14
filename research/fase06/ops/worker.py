@@ -276,13 +276,22 @@ def _run() -> None:
         log.info("ciclo ok hora=%s", hour)
         if "--uma-vez" in sys.argv:
             break
-        wait = HOUR - (time.time() * 1000 % HOUR) + 120_000  # 2 min depois do fechamento
-        for _ in range(int(wait / 1000)):
-            if STOP:
-                break
-            time.sleep(1)
+        _esperar_ate(proximo_ciclo_ms(int(time.time() * 1000)))
     heartbeat("parado")
     audit_log("parada")
+
+
+def proximo_ciclo_ms(agora_ms: int) -> int:
+    """2 min depois do fechamento do próximo candle de 1 h."""
+    return agora_ms - agora_ms % HOUR + HOUR + 120_000
+
+
+def _esperar_ate(alvo_ms: int, agora=time.time, dormir=time.sleep) -> None:
+    """Espera pelo RELÓGIO DE PAREDE (Fase 06.4). Antes contava iterações de sleep(1): com o PC em espera
+    (suspensão) o tempo suspenso não contava e o ciclo das 04:02 de 14/12 não rodou. Agora, ao acordar,
+    o trabalhador vê que o horário passou e roda na hora."""
+    while not STOP and agora() * 1000 < alvo_ms:
+        dormir(min(1.0, max(0.0, alvo_ms / 1000 - agora())))
 
 
 def _gravar_json(nome: str, dados) -> None:

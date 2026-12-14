@@ -320,3 +320,20 @@ def test_status_distingue_iniciado_de_pronto(tmp_path, monkeypatch):
     assert 0 <= st["idade_dos_dados_s"]["BTCUSDT"] <= 7200
     st = sv.status(tmp_path, agora + 5 * H)                       # dados velhos: processo vivo, mas não pronto
     assert not st["pronto_para_analisar"]
+
+
+def test_espera_usa_relogio_de_parede_e_sobrevive_a_suspensao(tmp_path, monkeypatch):
+    """Fase 06.4: com o PC suspenso o tempo suspenso não pode ser perdido (ciclo de 04:02 de 14/12 não rodou)."""
+    monkeypatch.setenv("PALACIO_PESQUISA_DIR", str(tmp_path))
+    import worker
+    H = 3_600_000
+    assert worker.proximo_ciclo_ms(10 * H + 5) == 11 * H + 120_000
+    relogio = {"t": 10 * 3600.0}
+    chamadas = []
+
+    def dormir(s):  # a primeira "soneca" volta 2 h depois: o PC ficou suspenso
+        chamadas.append(s)
+        relogio["t"] += 7200 if len(chamadas) == 1 else s
+
+    worker._esperar_ate(worker.proximo_ciclo_ms(int(relogio["t"] * 1000)), agora=lambda: relogio["t"], dormir=dormir)
+    assert len(chamadas) == 1            # acordou, viu que o horário passou e saiu na hora
