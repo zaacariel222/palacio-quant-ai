@@ -79,3 +79,53 @@ python research/fase06/ops/worker.py
 ```
 
 - O estado continua em pasta temporária. Antes de qualquer limpeza, exporte um novo pacote de preservação.
+
+---
+
+## Atualização 06.3b — 14/12/2026 01:43 UTC
+
+### Registro das duas regras em observação
+
+Registro versionado em `research/fase063/observacao/regras_em_observacao.json`. A cópia viva fica no `configs.json` do trabalhador; a versão anterior foi guardada como `configs.json.antes-063b`.
+
+| Nome | Versão | Família / horizonte / ativo | Parâmetros | Início da observação | Código no início |
+|---|---|---|---|---|---|
+| Tendência 20/50 diária — BTC | 1 | tendencia / 1d / BTCUSDT | médias 20 e 50 | 2026-12-13T22:52:35Z | `94da998` |
+| Regime 200 em 4 h — ETH | 1 | regime / 4h / ETHUSDT | média 200 | 2026-12-13T22:52:35Z | `94da998` |
+
+- **Custos** (cenário normal):
+  - taxa de 0,10% por lado;
+  - deslizamento de 0,05% por lado;
+  - impacto de 0,10% × √(10 000 / volume horário médio dos 30 dias anteriores).
+- **Referências:** pré-registro e ranking da Fase 06.2, e `custos_frequencia.json` da 06.3.
+- **Estado:** em observação. **Não aprovadas e não promovidas.**
+
+O registro não muda a chave de nenhuma previsão. Isso é garantido pelo teste `test_registro_das_regras_nao_muda_a_chave_das_previsoes`. Daqui em diante, cada detalhe gravado leva nome, versão e início da regra.
+
+### As quatro previsões gravadas estão preservadas
+
+Conferência às 01:43 UTC: os mesmos ids e os mesmos hashes de antes, e nenhuma linha alterada.
+
+| # | Regra | Janela-alvo (UTC) | Posição | Hash (início) | Resultado |
+|---|---|---|---|---|---|
+| 1 | Tendência BTC 1d | 14/12 00:00 → 15/12 00:00 | 0 (em caixa) | `d5b73a131bbd` | ainda não venceu |
+| 2 | Regime ETH 4h | 14/12 00:00 → 04:00 | 0 (em caixa) | `6905f5b4362b` | ainda não venceu |
+| 3 | Tendência BTC 1d | 15/12 00:00 → 16/12 00:00 | 0 (em caixa) | `7f9af8eca61c` | ainda não venceu |
+| 4 | Regime ETH 4h | 14/12 04:00 → 08:00 | 0 (em caixa) | `47822e1e0418` | ainda não venceu |
+
+**Nenhum horizonte venceu.** Nenhum resultado é reportado, e o banco tem 0 linhas em `resultados`.
+
+Cada horizonte só será reportado depois do fim da sua janela, pelo próprio trabalhador. Por exemplo, a #2 só depois de 14/12 04:00 UTC.
+
+Os horizontes de relatório da observação, contados a partir de 13/12 22:52 UTC, vencem em:
+
+| Horizonte | Vence em (UTC) |
+|---|---|
+| 24 h | 14/12 22:52 |
+| 48 h | 15/12 22:52 |
+| 72 h | 16/12 22:52 |
+| 7 d | 20/12 22:52 |
+| 15 d | 28/12 22:52 |
+| 30 d | 12/01/2027 22:52 |
+| 60 d | 11/02/2027 22:52 |
+| 90 d | 13/03/2027 22:52 |

@@ -114,3 +114,14 @@ Os outros três foram reavaliados com uma amostra a cada 24 h, em BTC e ETH, em 
 | EINSTEIN | O rótulo de regime separa retornos? | Não. Entre "lateral" e "tendência", p de 0,42 a 0,995. Só a volatilidade difere um pouco. | Mantém o estado "inconclusivo". Se continuar, deve ser como medida de volatilidade, não de direção. |
 
 Nenhum agente foi removido. A interface dos 24 continua como está.
+
+---
+
+## Esclarecimento 06.3b (14/12/2026): conjunto de 24 agentes mantido
+
+- Os seis agentes (ATLAS, ORACLE, PULSE, LEVIATHAN, MACRO e NEURAL) **já funcionavam no backend** antes desta fase.
+- A classificação "sem implementação funcional" valia só para o pipeline próprio do site (`src/lib/agents/pipeline.ts`).
+- A 06.3 não criou agentes. Ela acrescentou fontes monitoradas, o calendário do FOMC, as taxas da rede, a qualidade de dados e os avisos de resultados negativos.
+- O conjunto continua com **24 agentes**.
+- O trabalho pendente no site é de **integração**: consumir `/api/office`, `/ws/events`, `/api/agents/{id}/card` e `/api/operations/health`.
+- O mesmo esclarecimento está registrado como adendo datado no handoff do proprietário, na branch `research/handoff-063` (`ec20cc8`). Ela sai de `grok/global-quant-research`, que **não** foi alterada.
