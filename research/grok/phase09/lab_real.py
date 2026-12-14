@@ -1,8 +1,7 @@
-"""FASE 09.1 — Laboratório com dados reais e métricas corrigidas.
+"""FASE 09.3 — Laboratório integrado com métricas v2 e custos oficiais.
 
-Dados: Binance pública (data-api.binance.vision), sem custo.
-Sintéticos apenas para testes unitários.
-regime_oracle excluído do ranking implementável.
+Usa patrimônio disponível para dimensionar posições.
+regime_oracle excluído do ranking.
 """
 from __future__ import annotations
 
@@ -13,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from metrics import compute_metrics
+from costs import BACKTEST
+from metrics_v2 import compute_metrics_v2
 from regime import regime_adaptive_signal
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -26,7 +26,6 @@ def fetch_klines(symbol: str, interval: str = "1d", limit: int = 1000) -> list:
 
 
 def load_or_fetch(symbol: str) -> tuple[np.ndarray, dict]:
-    """Carrega do cache local ou busca da Binance."""
     DATA_DIR.mkdir(exist_ok=True)
     path = DATA_DIR / f"{symbol}_1d.json"
     if path.exists():
@@ -63,6 +62,16 @@ def strategy_momentum(rets: np.ndarray, lookback: int = 20) -> np.ndarray:
     return s
 
 
+def strategy_sma_cross(rets: np.ndarray, fast: int = 20, slow: int = 50) -> np.ndarray:
+    prices = np.cumprod(1 + rets)
+    s = np.zeros(len(rets))
+    for i in range(slow, len(rets)):
+        sma_f = prices[i - fast : i].mean()
+        sma_s = prices[i - slow : i].mean()
+        s[i] = 1.0 if sma_f > sma_s else 0.0
+    return s
+
+
 def strategy_mean_reversion(rets: np.ndarray, lookback: int = 20) -> np.ndarray:
     s = np.zeros(len(rets))
     for i in range(lookback, len(rets)):
@@ -78,11 +87,12 @@ def run_ranking(symbol: str = "BTCUSDT") -> list:
         "buy_hold": strategy_buy_hold(len(rets)),
         "cash": strategy_cash(len(rets)),
         "momentum_20": strategy_momentum(rets),
+        "sma_20_50": strategy_sma_cross(rets),
         "mean_rev_20": strategy_mean_reversion(rets),
         "regime_causal": regime_adaptive_signal(rets),
     }
     results = []
     for name, sig in strategies.items():
-        m = compute_metrics(rets, sig, periods_per_year=365)
+        m = compute_metrics_v2(rets, sig, scenario=BACKTEST, periods_per_year=365)
         results.append((name, m, meta))
     return results
