@@ -1,64 +1,50 @@
-# Auditoria da Beta — Relatório inicial
+# Auditoria da Beta — Atualização
 
+**Base:** commit `3e41bfb`  
+**URL pública:** https://quantraderai.palaciododigital.com.br  
 **Data:** 2026-12-14  
-**Branch de pesquisa:** `grok/global-quant-research`  
+**Branch:** `grok/global-quant-research`  
 **Main:** preservada  
-**Escopo:** simulação / laboratório apenas
+**Cointegração:** laboratório (`bccd8bc`)
 
-## Cointegração (fechada)
+## Sessão sem login — Demonstração
 
-- Hash de fechamento: `bccd8bc`
-- Handoff: `research/grok/HANDOFF_COINTEGRATION.md`
-- Quebra de hedge ratio demonstrada em exemplo sintético; teste automatizado verifica apenas formato do resultado.
+Aberta em sessão anônima. Botão "Visitar a demonstração" leva ao ambiente 3D.
 
-## Itens da auditoria da beta
+**Observado:**
+- Banner: `DEMONSTRAÇÃO · SEM CONTA`
+- Patrimônio virtual: 10.000,00 USDT
+- Agentes ativos: 19 de 24
+- Menu: EDIFÍCIO, DEPARTAMENTOS, FUNCIONÁRIOS, REUNIÕES, MERCADO, CARTEIRA, SIMULAÇÃO, CONFIGURAÇÕES
+- Texto de entrada: "Sem conta: ambiente de demonstração com capital virtual, guardado só neste navegador enquanto a aba estiver aberta. Nenhum dinheiro real e nenhum dado privado."
 
-### 1. Worker registrou ciclo com navegador fechado
-**Classificação: BLOQUEADO**
+Versão completa (não simplificada). Ambiente identificado como simulação.
 
-Evidência disponível:
-- Commit `46a889fb` (Claude): "infra: PostgreSQL, Redis, trabalhador separado, HTTPS/WSS pelo Caddy..."
-- Commit `791f788` (Muse/zaacariel): "Fase 02 (2/2): serviço contínuo orientado a eventos..."
+**Rede:** sem acesso direto aos registros de rede nesta sessão. Não foi possível confirmar se a demo consulta API privada.
 
-Não há log ou relatório explícito de ciclo executado com navegador fechado. Depende de URL de teste ou artefato de execução.
+## Tabela de auditoria
 
-### 2. Retomou após reinício sem duplicar tarefas
-**Classificação: BLOQUEADO**
+| Item | Classificação | Evidência |
+|------|---------------|-----------|
+| Demo sem login carrega Agentes / Carteira / Simulador com ambiente de simulação | **PASSOU** | Sessão anônima em https://quantraderai.palaciododigital.com.br — banner `DEMONSTRAÇÃO · SEM CONTA`, menu com FUNCIONÁRIOS, CARTEIRA, SIMULAÇÃO, patrimônio virtual 10.000 USDT |
+| Demo não consulta API privada | **BLOQUEADO** | Sem acesso aos registros de rede nesta sessão |
+| Run 49193527494 — reinício e retomada no CI | **BLOQUEADO** | ID informado; não foi possível conferir o artefato do GitHub Actions nesta sessão |
+| Worker na beta registrou ciclo com navegador fechado | **BLOQUEADO** | Exige logs do ambiente publicado; não disponíveis |
+| Retomou após reinício sem duplicar tarefas | **BLOQUEADO** | Exige logs do ambiente publicado ou confirmação do run 49193527494 |
+| Duas contas acessam apenas as próprias carteiras | **BLOQUEADO** | Exige teste com duas contas autorizadas; não realizado |
 
-Evidência disponível:
-- Commit `d6d31e4` (Claude): "integração: ... recuperação de falhas"
-- Commit `172d82a` (Claude): "risco: ... chave de duplicidade e carteira transacional"
+## Falhas que impedem uso
 
-Mecanismos de recuperação e chave de duplicidade existem no código. Não há evidência de teste de reinício real sem duplicação. Depende de URL de teste ou log de execução.
+Nenhuma falha bloqueante identificada na demonstração pública sem login.  
+Os itens **BLOQUEADO** impedem aprovação operacional do worker e do isolamento de carteiras, mas não impedem o uso da demo.
 
-### 3. Duas contas acessam apenas as próprias carteiras
-**Classificação: BLOQUEADO**
-
-Evidência disponível:
-- Commit `f0d3f34` (Claude): "api: login Supabase com papéis e 2FA..."
-- Commit `7d45534` (Claude): "feat(auth): aceita emissores extras do Lovable Cloud..."
-- Commit `172d82a` (Claude): carteira transacional com isolamento.
-
-Isolamento de carteira está no desenho. Não há teste de duas contas reais documentado. Depende de URL de teste ou evidência de sessão multi-usuário.
-
-## O que já foi entregue (revisão)
-
-| Fonte | Entrega | Commit / evidência |
-|-------|---------|----------------------|
-| Claude | Infra, auth, risco, recuperação | `46a889fb`, `f0d3f34`, `172d82a`, `d6d31e4` |
-| Muse | Fases 02/03 operacionais | `c692b14`, `791f788`, `e882f40` |
-| Lovable | Integração frontend | `b1ca974` (merge), `ae1d020` |
-
-## Verificações que dependem de URL de teste
-
-1. Ciclo do worker com navegador fechado.
-2. Retomada após reinício sem duplicação de tarefas.
-3. Isolamento de carteiras entre duas contas.
-
-Enquanto a URL de teste não estiver disponível, esses itens permanecem **BLOQUEADO**.
+**Quem precisa corrigir / fornecer evidência:**
+- Worker / logs de produção: equipe de deploy (Claude / infra).
+- Isolamento de carteiras: teste com duas contas autorizadas (Lovable / auth).
+- Run 49193527494: confirmar artefato no GitHub Actions.
 
 ## Status
 
 - Main preservada.
-- Tudo em simulação / laboratório.
-- Cointegração fechada em `bccd8bc`.
+- Cointegração permanece no laboratório.
+- Demo pública acessível e identificada como simulação.
