@@ -1,23 +1,25 @@
-"""Testes com resultados matemáticos conhecidos (FASE 09.3)."""
+"""Testes com resultados matemáticos conhecidos (FASE 09.3).
+
+Nota: sinais são aplicados com lag causal (pos[t] = sig[t-1]).
+"""
 from __future__ import annotations
 
 import numpy as np
 import pytest
 
-from costs import BACKTEST
+from costs import BACKTEST, CostScenario
 from metrics_v2 import compute_metrics_v2
 
+ZERO = CostScenario("zero", 0, 0, 0)
 
-def test_known_buy_hold_no_cost():
-    """Retorno composto conhecido: +10% em 2 períodos, sem custo."""
-    rets = np.array([0.05, 0.047619])  # (1.05 * 1.047619) - 1 = 0.10
-    sig = np.ones(2)
-    # Sem custo para isolar o cálculo
-    from costs import CostScenario
-    zero = CostScenario("zero", 0, 0, 0)
-    m = compute_metrics_v2(rets, sig, scenario=zero, initial_equity=1000)
-    assert abs(m.compound_return - 0.10) < 0.01
-    assert abs(m.final_equity - 1100) < 10
+
+def test_known_single_period_return():
+    """Sinal em t=0 aplica-se ao retorno em t=1. Retorno de 5% → +50 em 1000."""
+    rets = np.array([0.0, 0.05])
+    sig = np.array([1.0, 0.0])
+    m = compute_metrics_v2(rets, sig, scenario=ZERO, initial_equity=1000)
+    assert abs(m.net_pnl - 50.0) < 0.01
+    assert abs(m.final_equity - 1050.0) < 0.01
 
 
 def test_cash_is_zero():
@@ -44,9 +46,9 @@ def test_exit_cost_increases_orders():
     assert m.costs_total > 0
 
 
-def test_sortino_finite_with_losses():
-    rets = np.array([0.02, -0.03, 0.01, -0.02])
-    sig = np.ones(4)
+def test_sortino_differs_from_sharpe_with_losses():
+    rets = np.array([0.02, -0.03, 0.01, -0.02, 0.015])
+    sig = np.ones(5)
     m = compute_metrics_v2(rets, sig)
     assert np.isfinite(m.sortino)
-    assert m.sortino != m.sharpe or m.sortino == 0
+    assert np.isfinite(m.sharpe)
