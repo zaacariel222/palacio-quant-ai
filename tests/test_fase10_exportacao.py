@@ -80,3 +80,23 @@ def test_falha_de_ciclo_registra_uma_vez_por_ativo_e_hora(tmp_path):
     service.run_once()
     falhas = service.store.events("cycle_failed_hour", 50)
     assert sorted(f["symbol"] for f in falhas) == sorted(service.symbols)
+
+
+def test_monitor_traz_duracao_analises_memorias_proxima_execucao_e_motivo():
+    from palacio.agents.registry import load_agents
+    from palacio.events import Office
+    from palacio.schemas import AgentReport, utcnow
+    from palacio.store import Store
+    store = Store()
+    office = Office(store, load_agents("config"))
+    office.agent_started("TREND", "c1", "calculando", "test")
+    office.agent_finished(AgentReport(agent="TREND", summary="SMA10<SMA30", created_at=utcnow()), "c1", "test")
+    office.agent_finished(AgentReport(agent="MAGNUS", summary="agente desconectado (claude: chave ausente)",
+                                      status="desconectado", created_at=utcnow()), "c1", "test")
+    store.remember("TREND", "a"); store.remember("TREND", "b")
+    by = {a["name"]: a for a in office.snapshot()}
+    t, m = by["TREND"], by["MAGNUS"]
+    assert t["last_duration_ms"] is not None and t["analyses_total"] == 1 and t["memories_total"] == 2
+    assert t["unavailable_reason"] is None and t["next_run_at"] > t["last_run_at"]
+    assert m["analyses_total"] == 0 and m["last_duration_ms"] is None
+    assert "chave ausente" in m["unavailable_reason"]

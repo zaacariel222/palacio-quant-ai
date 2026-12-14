@@ -5,7 +5,7 @@ depois avisado pelo Redis; sem Redis, os leitores consultam o banco em intervalo
 """
 import logging
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import StrEnum
 from typing import Any, Literal
 from uuid import uuid4
@@ -87,6 +87,14 @@ class AgentState(BaseModel):
     errors_total: int = 0
     last_error: str | None = None
     last_error_at: datetime | None = None
+    # Fase 09.4: dados verificáveis para o Monitor dos agentes (nada estimado).
+    last_duration_ms: int | None = None      # início→fim do trabalho do agente na última reunião
+    analyses_total: int = 0                  # relatórios com status ok
+    memories_total: int = 0                  # linhas na tabela memory deste agente (total verdadeiro)
+    last_run_at: datetime | None = None      # última vez que o agente terminou um trabalho (qualquer status)
+    next_run_at: datetime | None = None      # próximo ciclo: fechamento do próximo candle de 1 h
+    next_run_note: str | None = None
+    unavailable_reason: str | None = None    # motivo informado pelo próprio agente quando não está operacional
 
 
 REPORT_STATUS = {"ok": AgentStatus.IDLE, "erro": AgentStatus.ERROR, "desconectado": AgentStatus.DISCONNECTED}
@@ -125,7 +133,8 @@ class Office:
                   payload={"symbol": symbol, "participants": [a.agent_id for a in self._ordered()]})
 
     def agent_started(self, agent: str, cycle: str, activity: str, origin: str) -> None:
-        self._update(agent, status=AgentStatus.WORKING, activity=activity, current_meeting_id=cycle)
+        self._update(agent, status=AgentStatus.WORKING, activity=activity, current_meeting_id=cycle,
+                     started_at=utcnow().isoformat())
         self.emit(EventType.AGENT_STARTED, agent, activity=activity, status="running", cycle_id=cycle,
                   data_origin=origin)
 
@@ -140,8 +149,17 @@ class Office:
         changes = {"status": REPORT_STATUS.get(report.status, AgentStatus.NO_DATA), "report": body,
                    "activity": report.summary[:200], "current_meeting_id": cycle, "last_mode": report.mode,
                    "bump": ["meetings_total"]}
+        now = utcnow()
+        changes["last_run_at"] = now.isoformat()
+        started = self.store.agent_states().get(agent, {}).get("started_at")
+        if started and changes.get("current_meeting_id") == cycle:
+            changes["last_duration_ms"] = max(0, round((now - datetime.fromisoformat(started)).total_seconds() * 1000))
+            changes["started_at"] = None
+        else:
+            changes["last_duration_ms"] = None  # o agente não chegou a trabalhar (ex.: IA não chamada sem evento)
         if report.status == "ok":
-            changes |= {"last_analysis": report.summary, "last_analysis_at": utcnow().isoformat()}
+            changes |= {"last_analysis": report.summary, "last_analysis_at": now.isoformat()}
+            changes["bump"].append("analyses_total")
         if failed:
             changes |= {"last_error": report.summary, "last_error_at": utcnow().isoformat()}
             changes["bump"].append("errors_total")
@@ -178,6 +196,9 @@ class Office:
     def snapshot(self) -> list[dict]:
         saved = self.store.agent_states()
         usage = self.gateway.usage()["by_agent"] if self.gateway else {}
+        memories = dict(self.store.db.execute("SELECT agent, COUNT(*) FROM memory GROUP BY agent"))
+        now = utcnow()
+        next_run = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
         result = []
         for config in self._ordered():
             name, data = config.codename, saved.get(config.codename, {})
@@ -198,6 +219,13 @@ class Office:
                 ai_connected=connected, model=self.gateway.model_for(name) if connected else None,
                 last_mode=data.get("last_mode"), ai_usage_today=spent, errors_total=data.get("errors_total", 0),
                 last_error=data.get("last_error"), last_error_at=data.get("last_error_at"),
+                last_duration_ms=data.get("last_duration_ms"), analyses_total=data.get("analyses_total", 0),
+                memories_total=int(memories.get(name, 0)), last_run_at=data.get("last_run_at"),
+                next_run_at=next_run,
+                next_run_note=("ciclo horário; a IA só é chamada em hora com evento relevante" if uses_ai
+                               else "ciclo horário, a cada candle de 1 h fechado"),
+                unavailable_reason=(None if (data.get("status") in (None, AgentStatus.IDLE, AgentStatus.WORKING))
+                                    else (data.get("report") or {}).get("summary") or data.get("activity")),
             ).model_dump(mode="json"))
         return result
 
