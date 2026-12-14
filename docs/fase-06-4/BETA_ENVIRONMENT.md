@@ -146,3 +146,11 @@ A versão `9c61588` chamava `/api/office`, que respondia 401. Isso foi corrigido
    - (b) autorizar um servidor (VPS). Não contrato nada sem autorização.
 2. **Duas contas de teste** no Supabase oficial, com papel. Ver os passos acima.
 3. **Abrir o acesso de clientes**, só depois do item 2.
+
+### Decisão 1 tomada pelo proprietário (14/12, ~11:00 UTC): impedir a suspensão
+
+- **Antes:** plano "Equilibrado"; suspensão após 300 s na tomada e 180 s na bateria; hibernação nunca na tomada e após 21 600 s na bateria.
+- **Aplicado:** `powercfg /change standby-timeout-ac 0` (na tomada, nunca suspende). Conferido com `powercfg /query`.
+- **Sem mudança na bateria:** um descarregamento total desligaria o PC. **O PC precisa ficar ligado na tomada.** No momento da mudança ele estava na bateria (49%).
+- **Ainda suspende:** com a tampa fechada ou ao escolher "Suspender".
+- **Para desfazer:** `powercfg /change standby-timeout-ac 5`.
