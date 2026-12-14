@@ -20,3 +20,8 @@ def test_proxy_publico_continua_atras_do_perfil_e_conhece_os_dois_dominios():
     assert base["profiles"] == ["publico"]
     caddy = (ROOT / "infra/Caddyfile").read_text("utf-8")
     assert "{$PALACIO_DOMAIN}" in caddy and "{$PALACIO_FRONT_DOMAIN}" in caddy and "reverse_proxy frontend:3000" in caddy
+
+
+def test_modelos_3d_entram_no_public_antes_do_build():
+    df = (ROOT / "infra/frontend/Dockerfile").read_text("utf-8")
+    assert df.index("COPY l5e/ public/__l5e/assets-v1/") < df.index("bun run build")   # o Nitro só serve o que existe no build

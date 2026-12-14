@@ -5,14 +5,15 @@ WORKDIR /app
 COPY fonte/package.json fonte/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY fonte/ ./
+# Os 65 modelos que o Lovable servia em /__l5e/assets-v1/<id>/<arquivo> entram em public/ ANTES do build,
+# para o servidor Nitro conhecê-los (ele só serve arquivos públicos presentes no build).
+COPY l5e/ public/__l5e/assets-v1/
 ARG VITE_PALACIO_INFRA=EXTERNAL_API
 ARG VITE_PALACIO_API_URL
 ARG VITE_PALACIO_SUPABASE_URL
 ARG VITE_PALACIO_SUPABASE_PUBLISHABLE_KEY
 ENV NITRO_PRESET=node-server
 RUN test -n "$VITE_PALACIO_API_URL" && bun run build
-# Os 65 modelos que o Lovable servia em /__l5e/assets-v1/<id>/<arquivo> passam a sair desta imagem.
-COPY l5e/ .output/public/__l5e/assets-v1/
 
 FROM node:22-slim
 WORKDIR /app
