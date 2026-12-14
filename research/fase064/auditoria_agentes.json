@@ -1,0 +1,364 @@
+{
+ "natureza": "auditoria de execução (não é medida de rentabilidade)",
+ "ativo": "BTCUSDT",
+ "intervalo": "1h",
+ "candles": 300,
+ "primeiro_utc": "2026-12-01T14:00:00+00:00",
+ "ultimo_utc": "2026-12-14T01:00:00+00:00",
+ "sem_ia": {
+  "duracao_ms": 171,
+  "decisao": "WAIT",
+  "motivo_wait": "WAIT: MAGNUS sem decisão válida (desconectado): agente desconectado (claude: chave ausente no servidor)",
+  "risco_aprovou": null,
+  "ordem_simulada": false,
+  "custo_ia_usd": 0.0,
+  "agentes": {
+   "ATLAS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "BTCUSDT: preço 47160.76, variação em 24 candles -1.51%, ATR 0.76%. Qualidade: 0 lacuna(s), 0 candle(s) sem volume, 0 incoerente(s)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "LEVIATHAN": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "fonte on-chain indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MACRO": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "fonte macroeconômica indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "VISION": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "engolfo de baixa; RSI 34.9; histograma MACD -78.1369; Bollinger 47279.4989-48534.6371",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "TREND": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "SMA10=47780.7760 SMA30=47923.8447 ADX=12.8",
+    "objecoes": [],
+    "sinal": "SELL"
+   },
+   "VOLUME": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "volume 1.44x a média de 20; OBV -109256.20; VWAP(24) 47948.6455",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "FLOW": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "livro de ofertas indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "LEVELS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "suporte 47440.44, resistência 48745.12, Fibonacci 61,8% 47938.8278: perda de suporte",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "EINSTEIN": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "retorno médio -0.0810%, t=-1.34: não significativo",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CHRONOS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "SMA 10/30 na janela: retorno 7.16% vs comprar e manter -22.49%, 4 operações",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MULTIVERSE": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "cenários de preço em 24 candles: p1 -13.83%, p99 10.01%, prob. de queda 64.5%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "NEURAL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "logística: acerto no teste 61.7% (base 48.1%), prob. de alta 45.7%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "GUARDIAN": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "patrimônio 10000.00, drawdown 0.00%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CAPITAL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "exposição 0.00% em 0 ativo(s)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SHIELD": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "sem posição em BTCUSDT",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SENTINEL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "dados íntegros",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "ORACLE": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado: IA não configurada",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "PULSE": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado: IA não configurada",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SUPERVISOR": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CHALLENGER": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "STRATEGIST": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MAGNUS": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "EXECUTOR": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "nenhuma ordem",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "AUDITOR": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "14 relatórios válidos; sem contribuição: LEVIATHAN, MACRO, FLOW, ORACLE, PULSE, SUPERVISOR, CHALLENGER, STRATEGIST, MAGNUS",
+    "objecoes": [],
+    "sinal": "WAIT"
+   }
+  }
+ },
+ "modo_regras": {
+  "duracao_ms": 110,
+  "decisao": "WAIT",
+  "motivo_wait": "regras determinísticas: WAIT (TREND SELL, objeções do CHALLENGER: 0, posição aberta: não)",
+  "risco_aprovou": null,
+  "ordem_simulada": false,
+  "custo_ia_usd": 0.0,
+  "agentes": {
+   "ATLAS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "BTCUSDT: preço 47160.76, variação em 24 candles -1.51%, ATR 0.76%. Qualidade: 0 lacuna(s), 0 candle(s) sem volume, 0 incoerente(s)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "LEVIATHAN": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "fonte on-chain indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MACRO": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "fonte macroeconômica indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "VISION": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "engolfo de baixa; RSI 34.9; histograma MACD -78.1369; Bollinger 47279.4989-48534.6371",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "TREND": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "SMA10=47780.7760 SMA30=47923.8447 ADX=12.8",
+    "objecoes": [],
+    "sinal": "SELL"
+   },
+   "VOLUME": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "volume 1.44x a média de 20; OBV -109256.20; VWAP(24) 47948.6455",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "FLOW": {
+    "status": "sem_dados",
+    "modo": "calculo",
+    "resumo": "livro de ofertas indisponível",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "LEVELS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "suporte 47440.44, resistência 48745.12, Fibonacci 61,8% 47938.8278: perda de suporte",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "EINSTEIN": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "retorno médio -0.0810%, t=-1.34: não significativo",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CHRONOS": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "SMA 10/30 na janela: retorno 7.16% vs comprar e manter -22.49%, 4 operações",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MULTIVERSE": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "cenários de preço em 24 candles: p1 -13.83%, p99 10.01%, prob. de queda 64.5%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "NEURAL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "logística: acerto no teste 61.7% (base 48.1%), prob. de alta 45.7%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "GUARDIAN": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "patrimônio 10000.00, drawdown 0.00%",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CAPITAL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "exposição 0.00% em 0 ativo(s)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SHIELD": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "sem posição em BTCUSDT",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SENTINEL": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "dados íntegros",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "ORACLE": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado: IA não configurada",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "PULSE": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado: IA não configurada",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "SUPERVISOR": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "CHALLENGER": {
+    "status": "ok",
+    "modo": "regras",
+    "resumo": "0 objeção(ões) por regras",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "STRATEGIST": {
+    "status": "desconectado",
+    "modo": "calculo",
+    "resumo": "agente desconectado (claude: chave ausente no servidor)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "MAGNUS": {
+    "status": "ok",
+    "modo": "regras",
+    "resumo": "regras determinísticas: WAIT (TREND SELL, objeções do CHALLENGER: 0, posição aberta: não)",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "EXECUTOR": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "nenhuma ordem",
+    "objecoes": [],
+    "sinal": "WAIT"
+   },
+   "AUDITOR": {
+    "status": "ok",
+    "modo": "calculo",
+    "resumo": "16 relatórios válidos; sem contribuição: LEVIATHAN, MACRO, FLOW, ORACLE, PULSE, SUPERVISOR, STRATEGIST",
+    "objecoes": [],
+    "sinal": "WAIT"
+   }
+  }
+ }
+}

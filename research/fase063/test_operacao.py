@@ -145,6 +145,10 @@ def test_relatorios_incluem_72h_e_nao_mostram_periodo_incompleto(tmp_path):
     assert r["horizontes"]["48h"]["estado"] == "concluido"
     cfg = r["horizontes"]["48h"]["por_configuracao"]["tendencia/1d/BTCUSDT/[20, 50]"]
     assert abs(cfg["retorno_liquido_pct"] - 1.85) < 1e-9 and abs(cfg["comprar_e_manter_mesmo_periodo_pct"] - 2.0) < 1e-9
+    cmp = cfg["comparacao"]                                   # Fase 06.4: caixa e comprar e manter com custos
+    assert cmp["caixa_pct"] == 0.0 and abs(cmp["comprar_e_manter_liquido_pct"] - (1.02 * 0.9985 ** 2 - 1) * 100) < 1e-9
+    assert cmp["exposicao_pct"] == 100.0 and cmp["drawdown_max_regra_pct"] == 0.0
+    assert cfg["amostra"] == {"suficiente_para_conclusao": False, "minimo": 30, "leitura": "inconclusivo"}
 
 
 def test_previsao_retroativa_e_recusada(tmp_path):

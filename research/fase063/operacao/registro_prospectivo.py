@@ -99,6 +99,10 @@ def linhas(con, limite: int = 200) -> list[dict]:
     return out
 
 
+CUSTO_LADO_REF = 0.0015   # taxa 0,10% + deslizamento 0,05% por lado (cenário normal, sem impacto)
+AMOSTRA_MIN = 30          # previsões liquidadas por configuração antes de qualquer leitura além de "inconclusivo"
+
+
 def relatorios(con, agora_ms: int) -> dict:
     row = con.execute("SELECT inicio_ms FROM inicio").fetchone()
     if not row:
@@ -117,16 +121,36 @@ def relatorios(con, agora_ms: int) -> dict:
                            "WHERE r.previsao_id IS NULL AND p.alvo_inicio_ms >= ? AND p.alvo_fim_ms <= ?", (inicio, fim)).fetchone()[0]
         for config, pos, g, c in con.execute(
                 "SELECT p.config, p.posicao, r.retorno_bruto, r.custo FROM previsoes p JOIN resultados r ON r.previsao_id = p.id "
-                "WHERE p.alvo_inicio_ms >= ? AND p.alvo_fim_ms <= ?", (inicio, fim)):
-            d = por.setdefault(config, {"previsoes": 0, "acumulado": 1.0, "ativo": 1.0, "custos_pct": 0.0, "acertos_direcao": 0})
+                "WHERE p.alvo_inicio_ms >= ? AND p.alvo_fim_ms <= ? ORDER BY p.alvo_inicio_ms", (inicio, fim)):
+            d = por.setdefault(config, {"previsoes": 0, "acumulado": 1.0, "ativo": 1.0, "custos_pct": 0.0, "acertos_direcao": 0,
+                                        "_pico": 1.0, "_dd": 0.0, "_pico_bh": 1.0, "_dd_bh": 0.0, "_exposto": 0})
             d["previsoes"] += 1
             d["acumulado"] *= 1 + pos * g - c
             d["ativo"] *= 1 + g
             d["custos_pct"] += c * 100
             d["acertos_direcao"] += (pos > 0) == (g > 0)
+            d["_exposto"] += pos > 0
+            d["_pico"] = max(d["_pico"], d["acumulado"]); d["_dd"] = max(d["_dd"], 1 - d["acumulado"] / d["_pico"])
+            d["_pico_bh"] = max(d["_pico_bh"], d["ativo"]); d["_dd_bh"] = max(d["_dd_bh"], 1 - d["ativo"] / d["_pico_bh"])
         for d in por.values():
+            n = d["previsoes"]
             d["retorno_liquido_pct"] = (d.pop("acumulado") - 1) * 100
-            d["comprar_e_manter_mesmo_periodo_pct"] = (d.pop("ativo") - 1) * 100
+            ativo = d.pop("ativo")
+            d["comprar_e_manter_mesmo_periodo_pct"] = (ativo - 1) * 100  # bruto (mantido por compatibilidade)
+            # Comparação justa (Fase 06.4): comprar e manter também paga entrada e saída.
+            d["comparacao"] = {
+                "caixa_pct": 0.0,
+                "comprar_e_manter_liquido_pct": (ativo * (1 - CUSTO_LADO_REF) ** 2 - 1) * 100,
+                "regra_liquido_pct": d["retorno_liquido_pct"],
+                "exposicao_pct": 100 * d.pop("_exposto") / n,
+                "drawdown_max_regra_pct": 100 * d.pop("_dd"), "drawdown_max_comprar_e_manter_pct": 100 * d.pop("_dd_bh"),
+                "custos": "regra: taxa 0,10% + deslizamento 0,05% por lado + impacto (cenário normal), por mudança de posição; "
+                          "comprar e manter: 0,15% na entrada e 0,15% na saída (sem impacto). Spread não é medido à parte: "
+                          "o deslizamento de 0,05% por lado o representa (sem histórico de livro de ofertas).",
+            }
+            d.pop("_pico"); d.pop("_pico_bh")
+            d["amostra"] = {"suficiente_para_conclusao": n >= AMOSTRA_MIN,
+                            "minimo": AMOSTRA_MIN, "leitura": "inconclusivo" if n < AMOSTRA_MIN else "avaliar com teste estatístico pré-registrado"}
         out["horizontes"][nome] = {"estado": "concluido" if pend == 0 else "concluido_com_pendencias",
                                    "previsoes_sem_resultado": pend, "por_configuracao": por}
     return out
