@@ -1,17 +1,29 @@
 """Ajustes Newey-West (HAC) e Lo (2002) para o Deflated Sharpe Ratio.
 
-Corrige o viés de autocorrelação serial nos retornos que infla o Sharpe clássico
+Corrige o viés de autocorrelação serial nos retornos que pode inflar o Sharpe clássico
 e, consequentemente, o DSR/PSR.
 
 Métodos:
-1. Newey-West (Bartlett kernel): estimador HAC da variância de longo prazo da média.
-2. Lo (2002): fator η(q) completo para agregação temporal com autocorrelação.
+1. Newey-West (Bartlett kernel): estimador HAC da variância de longo prazo.
+2. Lo (2002): fator η(q) para agregação temporal com autocorrelação.
+
+Unidades e horizontes:
+- Sharpes reportados são no horizonte da série de entrada (per-period), salvo indicação explícita de agregação (q).
+- Ω = variância de longo prazo por observação (mesma unidade de Var(r_t)).
+- Var(μ̂) = Ω / T (variância da média amostral).
+- T_eff = Var_amostral(r) / Ω. Pode exceder T sob autocorrelação negativa forte
+  (quando a variância de longo prazo é menor que a variância contemporânea).
 
 Referências:
 - Newey, W. & West, K. (1987). A simple, positive semi-definite HAC estimator.
 - Lo, A. (2002). The Statistics of Sharpe Ratios. Financial Analysts Journal.
 - Ledoit, O. & Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio.
 - Bailey, D. H. & López de Prado, M. (2014). The Deflated Sharpe Ratio.
+
+AVISO: A combinação SR_HAC + T_eff no DSR é experimental. Não há calibração
+demonstrada da taxa de falsos positivos sob a hipótese nula para essa combinação.
+Por padrão ela está desativada. Prefira DSR clássico + análise de sensibilidade
+via método delta / HAC sobre os momentos.
 """
 from __future__ import annotations
 
@@ -35,16 +47,27 @@ def newey_west_bandwidth(n: int) -> int:
 def hac_long_run_variance(
     returns: Sequence[float],
     lags: int | None = None,
-) -> tuple[float, int]:
-    """Variância de longo prazo (Newey-West / Bartlett) da média amostral.
+) -> dict:
+    """Componentes da variância HAC (Newey-West / Bartlett).
 
     Returns:
-        (lrv_of_mean, lags_used)
+        dict com:
+        - omega: variância de longo prazo por observação (Ω)
+        - var_mean: variância da média (Ω / T)
+        - var_sample: variância amostral dos retornos (ddof=1)
+        - lags: lags utilizados
+        - n: tamanho da amostra
     """
     x = np.asarray(returns, dtype=float)
     n = len(x)
     if n < 2:
-        return 0.0, 0
+        return {
+            "omega": 0.0,
+            "var_mean": 0.0,
+            "var_sample": 0.0,
+            "lags": 0,
+            "n": n,
+        }
 
     if lags is None:
         lags = newey_west_bandwidth(n)
@@ -55,48 +78,57 @@ def hac_long_run_variance(
     for k in range(lags + 1):
         gammas[k] = np.dot(demeaned[k:], demeaned[: n - k]) / n
 
-    lrv = gammas[0]
+    # Ω (long-run variance per observation)
+    omega = gammas[0]
     for k in range(1, lags + 1):
         weight = 1.0 - k / (lags + 1.0)
-        lrv += 2.0 * weight * gammas[k]
+        omega += 2.0 * weight * gammas[k]
 
-    lrv = max(lrv, 1e-16)
-    var_mean = lrv / n
-    return float(var_mean), lags
+    omega = max(omega, 1e-16)
+    var_mean = omega / n
+    var_sample = float(x.var(ddof=1))
+
+    return {
+        "omega": float(omega),
+        "var_mean": float(var_mean),
+        "var_sample": var_sample,
+        "lags": lags,
+        "n": n,
+    }
 
 
 def effective_sample_size(
     returns: Sequence[float],
     lags: int | None = None,
 ) -> dict:
-    """Número efetivo de observações via Newey-West."""
-    x = np.asarray(returns, dtype=float)
-    n = len(x)
-    if n < 2:
-        return {
-            "n": n,
-            "n_eff": float(n),
-            "var_classical": 0.0,
-            "var_hac_mean": 0.0,
-            "lags": 0,
-        }
+    """Número efetivo de observações via Newey-West.
 
-    var_classical = float(x.var(ddof=1))
-    var_hac_mean, lags_used = hac_long_run_variance(x, lags)
-    lrv_per_obs = n * var_hac_mean
+    T_eff = var_sample / omega.
 
-    if lrv_per_obs <= 0 or var_classical <= 0:
+    Nota: T_eff pode exceder T quando omega < var_sample, o que ocorre sob
+    autocorrelação negativa (retornos que se alternam). Nesse caso o estimador
+    clássico é conservador demais.
+    """
+    components = hac_long_run_variance(returns, lags)
+    n = components["n"]
+    var_sample = components["var_sample"]
+    omega = components["omega"]
+
+    if omega <= 0 or var_sample <= 0:
         n_eff = float(n)
     else:
-        n_eff = var_classical / lrv_per_obs
-        n_eff = float(max(1.0, min(n_eff, float(n))))
+        n_eff = var_sample / omega
+        # Permite T_eff > T sob autocorrelação negativa
+        n_eff = float(max(1.0, n_eff))
 
     return {
         "n": n,
         "n_eff": n_eff,
-        "var_classical": var_classical,
-        "var_hac_mean": var_hac_mean,
-        "lags": lags_used,
+        "var_sample": var_sample,
+        "omega": omega,
+        "var_mean": components["var_mean"],
+        "lags": components["lags"],
+        "t_eff_exceeds_t": n_eff > n,
     }
 
 
@@ -104,18 +136,23 @@ def hac_adjusted_sharpe(
     returns: Sequence[float],
     lags: int | None = None,
 ) -> dict:
-    """Sharpe ajustado por Newey-West (SR_HAC)."""
+    """Sharpe ajustado por Newey-West (SR_HAC).
+
+    SR_HAC = μ / sqrt(Var_HAC(μ)) = μ / sqrt(omega / T)
+
+    Unidade: período da série de entrada.
+    """
     x = np.asarray(returns, dtype=float)
     n = len(x)
     if n < 2:
         return {"sr_hac": 0.0, "sr_classical": 0.0, "n": n}
 
+    components = hac_long_run_variance(x, lags)
     mean = float(x.mean())
     std_classical = float(x.std(ddof=1))
     sr_classical = mean / std_classical if std_classical > 0 else 0.0
 
-    var_hac_mean, lags_used = hac_long_run_variance(x, lags)
-    se_hac = math.sqrt(var_hac_mean) if var_hac_mean > 0 else 0.0
+    se_hac = math.sqrt(components["var_mean"]) if components["var_mean"] > 0 else 0.0
     sr_hac = mean / se_hac if se_hac > 0 else 0.0
 
     return {
@@ -123,8 +160,11 @@ def hac_adjusted_sharpe(
         "sr_classical": sr_classical,
         "mean": mean,
         "se_hac": se_hac,
+        "omega": components["omega"],
+        "var_mean": components["var_mean"],
         "n": n,
-        "lags": lags_used,
+        "lags": components["lags"],
+        "horizon": "per_period",
     }
 
 
@@ -156,13 +196,12 @@ def lo_eta_factor(
 
     η(q) = q / sqrt( q + 2 * Σ_{k=1}^{q-1} (q-k) * ρ_k )
 
-    Args:
-        q: Fator de agregação (12 para mensal→anual, 252 para diário→anual).
-        autocorrelations: Lista [ρ_1, ρ_2, ..., ρ_{q-1}]. Se None, usa AR(1) com `rho`.
-        rho: Autocorrelação AR(1) de lag 1 (usado se autocorrelations is None).
+    Para q=1 retorna sempre 1.0 (sem agregação), independentemente das autocorrelações.
 
-    Returns:
-        η(q). Quando todas as autocorrelações são zero, retorna sqrt(q).
+    Args:
+        q: Fator de agregação (1 = sem agregação, 12 = mensal→anual, etc.).
+        autocorrelations: Lista [ρ_1, ρ_2, ..., ρ_{q-1}].
+        rho: Autocorrelação AR(1) de lag 1 (usado se autocorrelations is None).
     """
     if q < 1:
         raise ValueError("q deve ser >= 1")
@@ -185,10 +224,21 @@ def lo_eta_factor(
     for k in range(1, q):
         weighted_sum += (q - k) * rhos[k - 1]
 
-    denominator = math.sqrt(q + 2.0 * weighted_sum)
-    if denominator <= 0:
-        return math.sqrt(q)
+    denominator = math.sqrt(max(q + 2.0 * weighted_sum, 1e-16))
     return q / denominator
+
+
+def lo_ar1_asymptotic_factor(rho: float) -> float:
+    """Fator assintótico de Lo para AR(1) no mesmo horizonte.
+
+    sqrt((1-ρ)/(1+ρ)).
+
+    Este fator NÃO é aplicado por padrão em lo_adjusted_sharpe(q=1).
+    Use explicitamente quando desejar a correção assintótica de longo prazo
+    sob a hipótese AR(1).
+    """
+    rho = float(np.clip(rho, -0.99, 0.99))
+    return math.sqrt((1.0 - rho) / (1.0 + rho))
 
 
 def lo_adjusted_sharpe(
@@ -198,43 +248,46 @@ def lo_adjusted_sharpe(
 ) -> dict:
     """Sharpe ajustado pelo fator η(q) de Lo (2002).
 
+    Para q=1 o Sharpe original é preservado (η(1)=1).
+    O fator assintótico AR(1) sqrt((1-ρ)/(1+ρ)) está disponível em
+    lo_ar1_asymptotic_factor e NÃO é aplicado automaticamente.
+
     Args:
         returns: Série de retornos no horizonte base.
-        q: Fator de agregação (1 = sem agregação, 12 = mensal→anual, etc.).
-        use_ar1: Se True, estima apenas ρ_1 e assume AR(1). Se False, usa ACF empírica.
+        q: Fator de agregação.
+        use_ar1: Se True, usa AR(1); se False, usa ACF empírica.
     """
     x = np.asarray(returns, dtype=float)
     n = len(x)
-    if n < 3:
-        return {"eta": 1.0, "sr_raw": 0.0, "sr_adjusted": 0.0, "n": n, "q": q}
+    if n < 2:
+        return {
+            "eta": 1.0,
+            "sr_raw": 0.0,
+            "sr_adjusted": 0.0,
+            "n": n,
+            "q": q,
+            "horizon": "per_period" if q == 1 else f"aggregated_q{q}",
+        }
 
     mean = float(x.mean())
     std = float(x.std(ddof=1))
     sr_raw = mean / std if std > 0 else 0.0
 
-    if use_ar1:
+    if use_ar1 and n >= 3:
         rho = float(np.corrcoef(x[:-1], x[1:])[0, 1])
         rho = float(np.clip(rho, -0.99, 0.99))
         eta = lo_eta_factor(q, rho=rho)
         method = "ar1"
     else:
-        acf = sample_autocorrelations(x, max_lag=q - 1)
+        acf = sample_autocorrelations(x, max_lag=max(1, q - 1))
         eta = lo_eta_factor(q, autocorrelations=acf)
         rho = float(acf[0]) if len(acf) > 0 else 0.0
         method = "empirical_acf"
 
-    # Quando q=1, η(1)=1; a correção simplificada sqrt((1-ρ)/(1+ρ)) é aplicada opcionalmente
-    if q == 1 and use_ar1:
-        simple_factor = math.sqrt((1.0 - rho) / (1.0 + rho))
-        sr_adjusted = sr_raw * simple_factor
-        eta_reported = simple_factor
-    else:
-        sr_adjusted = sr_raw * eta
-        eta_reported = eta
+    sr_adjusted = sr_raw * eta  # para q=1, eta=1 → preserva o original
 
     return {
-        "eta": eta_reported,
-        "eta_full": eta,
+        "eta": eta,
         "rho": rho,
         "sr_raw": sr_raw,
         "sr_adjusted": sr_adjusted,
@@ -242,15 +295,38 @@ def lo_adjusted_sharpe(
         "n": n,
         "q": q,
         "method": method,
+        "horizon": "per_period" if q == 1 else f"aggregated_q{q}",
     }
 
 
 def lo_ar1_correction(returns: Sequence[float]) -> dict:
-    """Correção simplificada de Lo para AR(1) no mesmo horizonte (q=1).
+    """Correção AR(1) explícita (fator assintótico) no mesmo horizonte.
 
-    Mantida por compatibilidade. Prefira lo_adjusted_sharpe para o fator completo.
+    Aplica sqrt((1-ρ)/(1+ρ)) ao Sharpe período. Diferente de lo_adjusted_sharpe(q=1),
+    que preserva o Sharpe original.
     """
-    return lo_adjusted_sharpe(returns, q=1, use_ar1=True)
+    x = np.asarray(returns, dtype=float)
+    n = len(x)
+    if n < 3:
+        return {"rho": 0.0, "factor": 1.0, "sr_raw": 0.0, "sr_corrected": 0.0, "n": n}
+
+    rho = float(np.corrcoef(x[:-1], x[1:])[0, 1])
+    rho = float(np.clip(rho, -0.99, 0.99))
+    factor = lo_ar1_asymptotic_factor(rho)
+
+    mean = float(x.mean())
+    std = float(x.std(ddof=1))
+    sr_raw = mean / std if std > 0 else 0.0
+    sr_corrected = sr_raw * factor
+
+    return {
+        "rho": rho,
+        "factor": factor,
+        "sr_raw": sr_raw,
+        "sr_corrected": sr_corrected,
+        "n": n,
+        "horizon": "per_period",
+    }
 
 
 def deflated_sharpe_newey_west(
@@ -260,13 +336,23 @@ def deflated_sharpe_newey_west(
     skew: float | None = None,
     kurtosis: float | None = None,
     lags: int | None = None,
-    use_hac_sr: bool = True,
+    use_hac_sr: bool = False,  # desativado por padrão (experimental)
+    use_effective_n: bool = False,  # desativado por padrão
 ) -> dict:
-    """DSR com ajuste Newey-West (SR_HAC + T_eff)."""
+    """DSR com opções Newey-West (experimental).
+
+    Por padrão usa SR clássico e T bruto (equivalente ao DSR clássico).
+    As combinações SR_HAC e/ou T_eff são marcadas como experimentais
+    e devem ser usadas apenas em análise de sensibilidade.
+
+    O benchmark de seleção (SR0) deve estar na mesma escala do Sharpe observado
+    (período da série de entrada).
+    """
     x = np.asarray(returns, dtype=float)
     if len(x) < 2:
         raise ValueError("série muito curta")
 
+    components = hac_long_run_variance(x, lags)
     eff = effective_sample_size(x, lags)
     hac_sr = hac_adjusted_sharpe(x, lags)
 
@@ -275,8 +361,9 @@ def deflated_sharpe_newey_west(
     if kurtosis is None:
         kurtosis = float(stats.kurtosis(x, fisher=False, bias=False))
 
-    sr_used = hac_sr["sr_hac"] if use_hac_sr else hac_sr["sr_classical"]
-    n_obs_used = max(2, int(round(eff["n_eff"])))
+    sr_classical = hac_sr["sr_classical"]
+    sr_used = hac_sr["sr_hac"] if use_hac_sr else sr_classical
+    n_obs_used = max(2, int(round(eff["n_eff"]))) if use_effective_n else len(x)
 
     result = deflated_sharpe_ratio(
         sr=sr_used,
@@ -287,15 +374,28 @@ def deflated_sharpe_newey_west(
         kurtosis=kurtosis,
     )
 
+    experimental = use_hac_sr or use_effective_n
     result.update({
-        "n_raw": eff["n"],
+        "n_raw": len(x),
         "n_eff": eff["n_eff"],
         "lags": eff["lags"],
-        "sr_classical": hac_sr["sr_classical"],
+        "sr_classical": sr_classical,
         "sr_hac": hac_sr["sr_hac"],
         "sr_used": sr_used,
         "use_hac_sr": use_hac_sr,
-        "method": "newey_west_hac",
+        "use_effective_n": use_effective_n,
+        "omega": components["omega"],
+        "var_mean": components["var_mean"],
+        "method": "newey_west_experimental" if experimental else "classical",
+        "experimental": experimental,
+        "horizon": "per_period",
+        "note": (
+            "Combinação SR_HAC + T_eff é experimental. "
+            "Sem calibração demonstrada de taxa de falsos positivos. "
+            "Benchmark SR0 deve estar na mesma escala do SR observado."
+            if experimental
+            else "DSR clássico (SR período + T bruto)."
+        ),
     })
     return result
 
@@ -307,7 +407,7 @@ def compare_dsr_adjustments(
     lags: int | None = None,
     q: int = 1,
 ) -> dict:
-    """Compara DSR clássico, Lo η(q) e Newey-West."""
+    """Compara DSR clássico, Lo η(q) e Newey-West experimental."""
     from palacio.quant.deflated_sharpe import deflated_sharpe_from_returns
 
     classical = deflated_sharpe_from_returns(
@@ -324,14 +424,17 @@ def compare_dsr_adjustments(
     )
 
     lo = lo_adjusted_sharpe(returns, q=q, use_ar1=True)
-    nw = deflated_sharpe_newey_west(returns, n_trials, sr_variance, lags=lags)
+    nw_exp = deflated_sharpe_newey_west(
+        returns, n_trials, sr_variance, lags=lags, use_hac_sr=True, use_effective_n=True
+    )
 
     return {
         "classical": classical,
         "lo": lo,
-        "newey_west": nw,
+        "newey_west_experimental": nw_exp,
         "recommendation": (
-            "Use Newey-West para inferência robusta com estrutura de dependência desconhecida. "
-            "Use Lo η(q) quando o objetivo principal for corrigir a anualização sob AR(1)."
+            "Prefira DSR clássico. Use Lo η(q) para correção de anualização. "
+            "Newey-West (SR_HAC + T_eff) é experimental e deve ser usado apenas "
+            "em análise de sensibilidade."
         ),
     }
