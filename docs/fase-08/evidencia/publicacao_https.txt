@@ -20,3 +20,10 @@ Logo (14/12 ~19:20 UTC, download autorizado pelo proprietário): palacio-digital
   navegador: 0 recursos com erro.
 Observação: o site palacio-quant-ai.lovable.app já redireciona (301) para quantraderai.palaciododigital.com.br,
   ou seja, o domínio próprio também está cadastrado no projeto do Lovable.
+
+Login real pelo domínio público (14/12 ~19:35 UTC), conta 1, Supabase oficial, aal1:
+  /api/auth/me 200 (papel operador, MFA desligado); /api/wallet /api/portfolio /api/orders /api/history /api/office
+  /api/agents /api/meetings /api/risk -> 200; carteira 10.000 / 10.000.
+  wss://api.quant…/ws/events com o token da sessão -> connected com 24 agentes.
+  Telas: Carteira ("Backend conectado", carteira do backend), Sala de decisões (reuniões do backend),
+  Funcionários (estado do backend, 4 desconectados). 0 recursos com erro.
