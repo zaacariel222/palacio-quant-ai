@@ -127,3 +127,17 @@ def test_limites_do_vps_cobrem_todos_os_servicos():
     base = yaml.safe_load((ROOT / "docker-compose.yml").read_text("utf-8"))["services"]
     vps = yaml.safe_load((ROOT / "infra/docker-compose.vps.yml").read_text("utf-8"))["services"]
     assert set(vps) == set(base) and all("mem_limit" in s for s in vps.values())
+
+
+def test_fase09_duas_contas_operando_ao_mesmo_tempo_ficam_isoladas(client, service):
+    """Fase 09: operações sintéticas controladas nas duas contas, com tamanhos diferentes, em ambiente temporário."""
+    _como(client, "conta-a", "sa"), _como(client, "conta-b", "sb")
+    a_store, b_store = service.contas.de("conta-a"), service.contas.de("conta-b")
+    a_store.broker.execute(order(qty="2", price="100"), quote("100"), NOW)
+    b_store.broker.execute(order(qty="5", price="100"), quote("100"), NOW)
+    a, b = _como(client, "conta-a", "sa"), _como(client, "conta-b", "sb")
+    assert [o["quantity"] for o in a["orders"]] != [o["quantity"] for o in b["orders"]]
+    assert len(a["orders"]) == len(b["orders"]) == 1
+    assert a["wallet"]["cash"] != b["wallet"]["cash"]          # cada caixa reflete só a própria compra
+    # parâmetro de outra conta na URL não muda nada: a conta vem só do token
+    assert _como(client, "conta-a", "sa", conta="conta-b", user_id="conta-b") == a
