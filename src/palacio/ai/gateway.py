@@ -1,7 +1,7 @@
 """Única porta de acesso às IAs: autorização, orçamento, modelo por agente, validação e custo.
 
 Chamada paga exige TUDO isto: chave no servidor, preço conhecido, teto em PALACIO_AI_MAX_DAILY_USD
-(definido no servidor) e autorização do proprietário no painel. O custo máximo é reservado no banco
+e, no serviço, também PALACIO_AI_MAX_MONTHLY_USD (definidos no servidor) e autorização do proprietário no painel. O custo máximo é reservado no banco
 antes da chamada, então nem chamadas paralelas nem uma queda ultrapassam o orçamento.
 """
 import json
@@ -69,12 +69,15 @@ def _numbers(text: str) -> set[float]:
 
 class Gateway:
     def __init__(self, config_path: str | Path, store: Store,
-                 providers: dict[str, Provider] | None = None, max_daily_usd: float = 0.0):
+                 providers: dict[str, Provider] | None = None, max_daily_usd: float = 0.0,
+                 max_monthly_usd: float | None = None):
         config = yaml.safe_load(Path(config_path).read_text("utf-8"))
         self._file_agents, self._default_route = config.get("agents", {}), config["default"]
         self.limits, self._file_prices = config["limits"], config.get("prices", {})
         self.providers = providers or {name: Provider(name) for name in PROVIDERS}
         self.store, self.max_daily_usd = store, max_daily_usd
+        # Fase 09: teto mensal do servidor. None = não exigido (uso direto em testes); o serviço sempre passa um valor.
+        self.max_monthly_usd = max_monthly_usd
         self._lock = threading.Lock()
 
     # ---- configuração ----
@@ -137,6 +140,8 @@ class Gateway:
             return f"preço de {model} desconhecido"
         if self.max_daily_usd <= 0:
             return "teto PALACIO_AI_MAX_DAILY_USD não definido no servidor"
+        if self.max_monthly_usd is not None and self.max_monthly_usd <= 0:
+            return "teto PALACIO_AI_MAX_MONTHLY_USD não definido no servidor"
         if not self.budget().paid_calls_authorized:
             return "chamadas pagas não autorizadas pelo proprietário"
         return None if self.cost_ceiling > 0 else "orçamento diário zerado"
@@ -171,6 +176,26 @@ class Gateway:
             calls, tokens, cost = calls + n, tokens + int(t or 0), cost + float(c or 0)
         return {"day": day, "calls": calls, "tokens": tokens, "cost_usd": cost, "by_agent": by_agent}
 
+    def month_cost(self, now: datetime | None = None) -> float:
+        month = (now or utcnow()).date().isoformat()[:7]
+        row = self.store.db.execute("SELECT SUM(cost_usd) FROM ai_calls WHERE day LIKE ?", (month + "%",))
+        return float(row[0][0] or 0) if row else 0.0
+
+    def alerts(self, now: datetime | None = None, threshold: float = 0.8) -> list[str]:
+        """Avisos de consumo a partir de 80% de cada teto (dia, mês, agente). Lista vazia = nada a avisar."""
+        out, spent = [], self.usage(now)
+        ceiling = self.cost_ceiling
+        if ceiling > 0 and spent["cost_usd"] >= threshold * ceiling:
+            out.append(f"IA: US$ {spent['cost_usd']:.4f} de US$ {ceiling:.2f} do teto diário")
+        if self.max_monthly_usd and self.month_cost(now) >= threshold * self.max_monthly_usd:
+            out.append(f"IA: US$ {self.month_cost(now):.4f} de US$ {self.max_monthly_usd:.2f} do teto mensal")
+        for agent, used in spent["by_agent"].items():
+            if agent in AI_AGENTS:
+                cfg = self.agent_config(agent)
+                if cfg.daily_tokens and used["tokens"] >= threshold * cfg.daily_tokens:
+                    out.append(f"{agent}: {used['tokens']} de {cfg.daily_tokens} tokens do dia")
+        return out
+
     def _cost(self, provider: str, model: str, tokens_in: int, tokens_out: int) -> float:
         price = [0, 0] if provider == "local" else self.prices[model]
         return (tokens_in * price[0] + tokens_out * price[1]) / 1_000_000
@@ -189,6 +214,8 @@ class Gateway:
                 raise AIError(f"orçamento diário de tokens de {agent} esgotado")
             if cost and spent["cost_usd"] + cost > self.cost_ceiling:
                 raise AIError("orçamento diário de IA esgotado")
+            if cost and self.max_monthly_usd is not None and self.month_cost(now) + cost > self.max_monthly_usd:
+                raise AIError("orçamento mensal de IA esgotado")
             if cost and mine["cost_usd"] + cost > config.daily_cost_usd:
                 raise AIError(f"orçamento diário de custo de {agent} esgotado")
             return self.store.db.execute(

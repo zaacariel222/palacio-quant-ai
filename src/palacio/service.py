@@ -76,7 +76,8 @@ class Service:
         self.limits = load_limits(config / "risk_limits.yaml")
         self.agents = load_agents(config)
         self.gateway = Gateway(config / "models.yaml", self.store,
-                               max_daily_usd=float(env.get("PALACIO_AI_MAX_DAILY_USD") or 0))
+                               max_daily_usd=float(env.get("PALACIO_AI_MAX_DAILY_USD") or 0),
+                               max_monthly_usd=float(env.get("PALACIO_AI_MAX_MONTHLY_USD") or 0))
         self.office = Office(self.store, self.agents, self.gateway, self.bus)
         self.owner = uuid4().hex
         self.lease = Lease(self.store.db, "carteira", self.owner)
@@ -91,7 +92,10 @@ class Service:
                        if contas_dir is not None else None)
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
-                                 agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30))
+                                 agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30),
+                                 por_evento=env.get("PALACIO_IA_POR_EVENTO", "1") == "1",
+                                 saida_por_regra=env.get("PALACIO_SAIDA_POR_REGRA", "1") == "1",
+                                 sombra=self._sombra(env, config))
         self.sources_deadline_s = float(env.get("PALACIO_SOURCES_DEADLINE_S") or 20)
         self.graph, self.orchestrator = None, "sequencial"
         try:
@@ -115,6 +119,17 @@ class Service:
         self._protect_error = ""
 
     # ---- escritor único ----
+
+    def _sombra(self, env, config):
+        """Fase 09: conselho em modo sombra com modelo local gratuito (só registro; nunca decide)."""
+        url, modelo = env.get("PALACIO_SOMBRA_URL", ""), env.get("PALACIO_SOMBRA_MODELO", "")
+        if not (url and modelo) or env.get("PALACIO_WORKER", "1") != "1" and env.get("PALACIO_SOMBRA_FORCAR") != "1":
+            return None
+        from palacio.orchestrator.sombra import Sombra
+        banco = Path(env.get("PALACIO_SOMBRA_DB") or "data/sombra.db")
+        banco.parent.mkdir(parents=True, exist_ok=True)
+        return Sombra(self.agents, config / "models.yaml", url, modelo, banco, self.store,
+                      timeout_s=int(env.get("PALACIO_SOMBRA_TIMEOUT_S") or 240))
     def _may_write(self) -> bool:
         # Fora de um período de escrita (ex.: testes e montagem inicial) não há concorrência a checar.
         return self._lease_users == 0 or self.lease.held()

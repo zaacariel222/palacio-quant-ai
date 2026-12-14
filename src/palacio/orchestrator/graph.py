@@ -17,6 +17,8 @@ class CycleState(TypedDict, total=False):
     reasons: tuple
     fill: Any
     meeting: dict
+    evento: str | None  # Fase 09
+    tipo_wait: str | None
 
 
 def build_graph(pipeline: Pipeline):

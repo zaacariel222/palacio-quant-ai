@@ -198,6 +198,7 @@ def connect_ai(service, post, **budget):
     providers = {n: Provider(n, ENV, post) for n in PROVIDERS}
     service.store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 1.0, **budget}})
     service.gateway.providers, service.gateway.max_daily_usd = providers, 1.0
+    service.gateway.max_monthly_usd = 30.0
 
 
 def test_chat_uses_ai_only_for_who_may_spend(client, service):

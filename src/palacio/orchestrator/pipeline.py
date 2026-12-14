@@ -16,6 +16,7 @@ from palacio.ai.gateway import Gateway
 from palacio.ai.providers import AIError
 from palacio.events import EventType, Office
 from palacio.orchestrator.analysts import ANALYSTS, Context, missing, oracle, pulse
+from palacio.orchestrator.evento import evento_relevante
 from palacio.schemas import ORDER_ACTIONS, Action, AgentReport, Decision, Kind
 from palacio.simulation.broker import SimulatedBroker
 from palacio.store import SHARED_MEMORY, Store
@@ -58,8 +59,14 @@ class Pipeline:
 
     def __init__(self, agents: dict[str, AgentConfig], gateway: Gateway, broker: SimulatedBroker,
                  store: Store, rules_fallback: bool = False, office: Office | None = None,
-                 agent_timeout_s: float = 30.0):
+                 agent_timeout_s: float = 30.0, por_evento: bool = False, saida_por_regra: bool = False,
+                 sombra=None):
         self.agents, self.gateway, self.broker = agents, gateway, broker
+        # Fase 09: IA do conselho só em hora com evento relevante (economia medida no cenário C da Fase 07).
+        self.por_evento, self.sombra = por_evento, sombra
+        # Fase 09: com o MAGNUS indisponível e posição aberta, a saída por tendência (TREND SELL) ainda acontece.
+        # Só reduz exposição; nunca abre posição. Stop, alvo e liquidação continuam fora do conselho.
+        self.saida_por_regra = saida_por_regra
         self.agent_timeout_s = agent_timeout_s
         self.store, self.rules_fallback = store, rules_fallback
         self.office = office or Office(store, agents, gateway)
@@ -111,7 +118,8 @@ class Pipeline:
                     late = missing(ctx, name, f"prazo de {self.agent_timeout_s:g} s esgotado; ciclo seguiu sem este agente", "erro")
                     self.office.agent_finished(late, cycle, origin_of(name, ctx))
                     reports.append(late)
-            return {"reports": reports}
+            evento = evento_relevante([float(c.close) for c in ctx.candles])
+            return {"reports": reports, "evento": evento}
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
@@ -137,6 +145,7 @@ class Pipeline:
         held = ctx.portfolio.positions.get(ctx.symbol)
         by_rules = self.rules_fallback and not self.gateway.connected("MAGNUS")
         magnus = None if by_rules else self._council(state, "MAGNUS")["reports"][-1]
+        tipo = None
         if by_rules:
             signal = by_name["TREND"].signal
             objections = by_name["CHALLENGER"].objections
@@ -151,6 +160,13 @@ class Pipeline:
         rationale = magnus.summary
         if magnus.status != "ok":
             rationale = f"WAIT: MAGNUS sem decisão válida ({magnus.status}): {magnus.summary}"
+            tipo = "sem_evento" if magnus.status == "sem_evento" else "falha_tecnica"
+            trend = by_name.get("TREND")
+            if self.saida_por_regra and held and trend is not None and trend.status == "ok" and trend.signal is Action.SELL:
+                action = Action.CLOSE
+                rationale = (f"CLOSE por regra de saída: MAGNUS indisponível ({magnus.status}) e TREND SELL com posição "
+                             f"aberta; a regra só reduz exposição ({trend.summary})")
+                tipo = None
         # Travas de código sobre a resposta da IA. Toda mudança de ação registra o próprio motivo.
         if action is Action.BUY and held:
             action, rationale = Action.HOLD, f"HOLD: já existe posição em {ctx.symbol}; nova compra não acumula ({magnus.summary})"
@@ -159,12 +175,15 @@ class Pipeline:
                 action = Action.CLOSE
             else:
                 action, rationale = Action.WAIT, "WAIT: pedido de venda sem posição aberta (a carteira virtual não vende a descoberto)"
+                tipo = "sem_posicao_para_vender"
         if action is Action.BUY:
             challenger, sentinel = by_name["CHALLENGER"], by_name["SENTINEL"]
             if sentinel.objections:
                 action, rationale = Action.WAIT, "WAIT: entrada bloqueada por dados insuficientes ou com falha (SENTINEL: " + "; ".join(sentinel.objections) + ")"
+                tipo = "bloqueio_protecao"
             elif challenger.status != "ok":
                 action, rationale = Action.WAIT, f"WAIT: entrada sem contestação válida (CHALLENGER {challenger.status}: {challenger.summary})"
+                tipo = "bloqueio_protecao"
 
         price = ctx.quotes[ctx.symbol].price
         quantity = None
@@ -174,6 +193,7 @@ class Pipeline:
             if not quantity:
                 action, quantity = Action.WAIT, None
                 rationale = f"WAIT: tamanho calculado abaixo do mínimo (caixa {ctx.portfolio.cash}, preço {price})"
+                tipo = "bloqueio_protecao"
         elif action is Action.CLOSE:
             quantity = held
         facts = tuple(e for r in state["reports"] for e in r.evidence if e.kind is Kind.FACT)
@@ -188,7 +208,10 @@ class Pipeline:
                          result=rationale, cycle_id=state["cycle"], payload={
                              "decision_id": decision.id, "decision": str(action), "symbol": ctx.symbol,
                              "mode": magnus.mode, "model": magnus.model, "quantity": quantity, "price": decision.price})
-        return {"reports": [*state["reports"], magnus], "decision": decision}
+        if action in (Action.WAIT, Action.HOLD) and tipo is None:
+            tipo = "decisao_do_conselho"  # MAGNUS respondeu e escolheu não operar: ausência de oportunidade
+        return {"reports": [*state["reports"], magnus], "decision": decision,
+                "tipo_wait": tipo if action in (Action.WAIT, Action.HOLD) else None}
 
     def execute(self, state):
         ctx, decision = state["ctx"], state["decision"]
@@ -225,6 +248,9 @@ class Pipeline:
             "decision": state["decision"].model_dump(mode="json"),
             "risk_approved": state["approved"], "risk_reasons": list(state["reasons"]),
             "motivo_wait": state["decision"].rationale if state["decision"].action is Action.WAIT else None,
+            # Fase 09: separa falha técnica de ausência de oportunidade.
+            "tipo_wait": state.get("tipo_wait"), "evento": state.get("evento"),
+            "has_position": ctx.symbol in ctx.portfolio.positions,
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
         }
         for r in reports:
@@ -243,6 +269,8 @@ class Pipeline:
         self.office.meeting_finished(state["cycle"], f"Decisão {decision.action} ({outcome})", meeting_id=meeting["id"],
                                      decision=str(decision.action), duration_ms=meeting["duration_ms"],
                                      ai_cost_usd=meeting["ai_cost_usd"])
+        if self.sombra is not None and (state.get("evento") or not self.por_evento):
+            self.sombra.submeter(meeting, HIERARCHY)
         return {"reports": reports, "meeting": meeting}
 
     # ---- apoio ----
@@ -310,6 +338,10 @@ class Pipeline:
 
     def _council(self, state, name):
         ctx = state["ctx"]
+        if self.por_evento and not state.get("evento") and self.gateway.connected(name):
+            skip = missing(ctx, name, "sem evento relevante nesta hora: IA não chamada (economia de custo)", "sem_evento")
+            self.office.agent_finished(skip, state["cycle"], origin_of(name, ctx))
+            return {"reports": [*state["reports"], skip]}
         keys = ("agent", "status", "mode", "summary", "signal", "objections", "uncertainties")
         data = {"symbol": ctx.symbol, "has_position": ctx.symbol in ctx.portfolio.positions,
                 "shared_memory": self.store.recall(SHARED_MEMORY, 3),
