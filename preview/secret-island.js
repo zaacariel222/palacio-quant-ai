@@ -20,6 +20,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 const params = new URLSearchParams(location.search)
 const $ = (id) => document.getElementById(id)
@@ -37,6 +38,32 @@ function canvasTexture(size, draw, rx = 1, ry = 1) {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
   return t
 }
+const leafClusterTex = canvasTexture(256, (g, n) => {
+  g.clearRect(0, 0, n, n)
+  for (let i = 0; i < 1500; i++) {
+    const a = rand() * Math.PI * 2, r = Math.pow(rand(), 0.55) * n * 0.48
+    const x = n / 2 + Math.cos(a) * r, y = n / 2 + Math.sin(a) * r * 0.92
+    const hue = 98 + rand() * 30, li = 13 + rand() * 23
+    g.fillStyle = `hsla(${hue},44%,${li}%,.96)`
+    g.save(); g.translate(x, y); g.rotate(rand() * Math.PI)
+    g.beginPath(); g.ellipse(0, 0, 3.2 + rand() * 5.5, 1.7 + rand() * 2.6, 0, 0, 7); g.fill(); g.restore()
+  }
+})
+const frondTex = canvasTexture(256, (g, n) => {
+  g.clearRect(0, 0, n, n)
+  g.strokeStyle = 'rgba(74,96,44,.95)'; g.lineWidth = 5
+  g.beginPath(); g.moveTo(n / 2, n); g.quadraticCurveTo(n / 2 + 8, n / 2, n / 2, 6); g.stroke()
+  for (let i = 0; i < 64; i++) {
+    const t = i / 64, y = n - t * (n - 14), len = (1 - t * 0.72) * n * 0.46
+    for (const dir of [-1, 1]) {
+      const hue = 102 + rand() * 26, li = 15 + rand() * 20
+      g.strokeStyle = `hsla(${hue},46%,${li}%,.97)`; g.lineWidth = 3.4 - t * 1.6
+      g.beginPath(); g.moveTo(n / 2, y)
+      g.quadraticCurveTo(n / 2 + dir * len * 0.55, y - len * 0.16, n / 2 + dir * len, y + len * 0.24)
+      g.stroke()
+    }
+  }
+})
 const detailTex = canvasTexture(256, (g, n) => {
   g.fillStyle = '#e3e3e3'; g.fillRect(0, 0, n, n)
   for (let i = 0; i < 900; i++) {
@@ -365,25 +392,44 @@ let treeCanopy, palmFronds
   // árvores tropicais: tronco + copa instanciados
   const spots = scatter(950, (x, z, h) => h > 0.9 && h < 19 && !nearRoad(x, z, 6.5) &&
     !(Math.abs(x) < 33 && z > -24 && z < 36) && Math.hypot(x - 50, z - 30) > 13 && Math.hypot(x + 40, z + 24) > 9)
-  const trunkGeo = new THREE.CylinderGeometry(0.14, 0.3, 3.4, 6); trunkGeo.translate(0, 1.7, 0)
+  const trunkParts = []
+  const mainTrunk = new THREE.CylinderGeometry(0.15, 0.34, 3.6, 8); mainTrunk.translate(0, 1.8, 0)
+  trunkParts.push(mainTrunk)
+  for (let b = 0; b < 5; b++) {
+    const branch = new THREE.CylinderGeometry(0.045, 0.11, 1.9, 6)
+    branch.translate(0, 0.95, 0)
+    branch.rotateZ(0.65 + (b % 3) * 0.22); branch.rotateY((b / 5) * Math.PI * 2 + 0.5)
+    branch.translate(0, 2.75 + (b % 2) * 0.45, 0)
+    trunkParts.push(branch)
+  }
+  const trunkGeo = mergeGeometries(trunkParts)
   const trunks = new THREE.InstancedMesh(trunkGeo,
     new THREE.MeshStandardMaterial({ map: barkTex, color: 0xe0c9a8, roughness: 1 }), spots.length)
-  const canopyGeo = new THREE.IcosahedronGeometry(2.15, 1); canopyGeo.translate(0, 4.4, 0); canopyGeo.scale(1, 0.82, 1)
-  treeCanopy = new THREE.InstancedMesh(canopyGeo,
-    addWind(new THREE.MeshStandardMaterial({ color: 0xc9dbc2, map: detailTex, bumpMap: detailTex, bumpScale: 0.8, roughness: 0.95, flatShading: true }), 0.02), spots.length * 3)
+  const cardParts = []
+  for (let k = 0; k < 3; k++) {
+    const card = new THREE.PlaneGeometry(3.6, 3.1)
+    card.rotateY((k / 3) * Math.PI)
+    cardParts.push(card)
+  }
+  const canopyGeo = mergeGeometries(cardParts); canopyGeo.translate(0, 4.55, 0)
+  const canopyMat = addWind(new THREE.MeshStandardMaterial({ map: leafClusterTex, alphaTest: 0.42,
+    side: THREE.DoubleSide, roughness: 0.95 }), 0.03)
+  treeCanopy = new THREE.InstancedMesh(canopyGeo, canopyMat, spots.length * 5)
+  treeCanopy.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking, map: leafClusterTex, alphaTest: 0.42 })
   spots.forEach(([x, h, z], i) => {
     const s = 0.75 + rand() * 1.15
     dummy.position.set(x, h - 0.15, z); dummy.rotation.set((rand() - 0.5) * 0.09, rand() * 6.28, (rand() - 0.5) * 0.09)
     dummy.scale.setScalar(s); dummy.updateMatrix()
     trunks.setMatrixAt(i, dummy.matrix)
-    const baseHue = 0.31 + rand() * 0.06
-    for (let k = 0; k < 3; k++) {
-      const off = k === 0 ? [0, 0, 0] : [(rand() - 0.5) * 2.6, -0.7 - rand() * 0.9, (rand() - 0.5) * 2.6]
+    for (let k = 0; k < 5; k++) {
+      const off = k === 0 ? [0, 0.25, 0] : [(rand() - 0.5) * 3.1, -0.55 - rand() * 1.15, (rand() - 0.5) * 3.1]
       dummy.position.set(x + off[0] * s, h - 0.15 + off[1] * s, z + off[2] * s)
-      dummy.rotation.set(rand() * 3, rand() * 6.28, rand() * 3)
-      dummy.scale.setScalar(s * (k === 0 ? 1 : 0.58 + rand() * 0.3)); dummy.updateMatrix()
-      treeCanopy.setMatrixAt(i * 3 + k, dummy.matrix)
-      treeCanopy.setColorAt(i * 3 + k, col.setHSL(baseHue + rand() * 0.03, 0.44, (k === 0 ? 0.2 : 0.145) + rand() * 0.09))
+      dummy.rotation.set((rand() - 0.5) * 0.55, rand() * 6.28, (rand() - 0.5) * 0.55)
+      dummy.scale.setScalar(s * (k === 0 ? 1.12 : 0.72 + rand() * 0.4)); dummy.updateMatrix()
+      treeCanopy.setMatrixAt(i * 5 + k, dummy.matrix)
+      const tint = 0.78 + rand() * 0.42
+      treeCanopy.setColorAt(i * 5 + k, col.setRGB(tint * 0.92, tint, tint * 0.88))
     }
   })
   trunks.castShadow = treeCanopy.castShadow = true
@@ -397,13 +443,23 @@ let treeCanopy, palmFronds
   const pTrunkGeo = new THREE.CylinderGeometry(0.13, 0.26, 6.4, 7); pTrunkGeo.translate(0, 3.2, 0)
   const pTrunks = new THREE.InstancedMesh(pTrunkGeo,
     new THREE.MeshStandardMaterial({ map: barkTex, color: 0xecd8b4, roughness: 1 }), allPalms.length)
-  const leafShape = new THREE.Shape()
-  leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(0.34, 1.5, 0.05, 3.1); leafShape.quadraticCurveTo(-0.3, 1.5, 0, 0)
-  const leafGeo = new THREE.ShapeGeometry(leafShape, 6)
-  leafGeo.rotateX(-Math.PI / 2)
-  palmFronds = new THREE.InstancedMesh(leafGeo,
-    addWind(new THREE.MeshStandardMaterial({ color: 0x46a354, roughness: 0.9, side: THREE.DoubleSide }), 0.05),
-    allPalms.length * 11)
+  const leafGeo = new THREE.PlaneGeometry(1.65, 3.5, 1, 10)
+  {
+    const pos = leafGeo.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      const t = (pos.getY(i) + 1.75) / 3.5
+      pos.setZ(i, -Math.pow(t, 2) * 1.05) // arco para baixo
+      pos.setX(i, pos.getX(i) * (1 - t * 0.35))
+    }
+    leafGeo.computeVertexNormals()
+    leafGeo.translate(0, 1.75, 0)
+    leafGeo.rotateX(-Math.PI / 2)
+  }
+  const frondMat = addWind(new THREE.MeshStandardMaterial({ map: frondTex, alphaTest: 0.38,
+    side: THREE.DoubleSide, roughness: 0.9 }), 0.05)
+  palmFronds = new THREE.InstancedMesh(leafGeo, frondMat, allPalms.length * 11)
+  palmFronds.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking, map: frondTex, alphaTest: 0.38 })
   let fi = 0
   allPalms.forEach(([x, h, z], i) => {
     const s = 0.8 + rand() * 0.55, tilt = (rand() - 0.5) * 0.24, rot = rand() * 6.28
@@ -413,9 +469,9 @@ let treeCanopy, palmFronds
     for (let k = 0; k < 11; k++) {
       dummy.position.copy(top)
       dummy.rotation.set(-(0.22 + rand() * 0.5), (k / 11) * Math.PI * 2 + rand() * 0.35, 0, 'YXZ')
-      dummy.scale.set(s * 1.5, s, s * (0.95 + rand() * 0.3)); dummy.updateMatrix()
+      dummy.scale.set(s, s, s * (0.95 + rand() * 0.3)); dummy.updateMatrix()
       palmFronds.setMatrixAt(fi, dummy.matrix)
-      palmFronds.setColorAt(fi++, col.setHSL(0.34 + rand() * 0.04, 0.46, 0.22 + rand() * 0.1))
+      palmFronds.setColorAt(fi++, col.setRGB(0.82 + rand() * 0.36, 0.9 + rand() * 0.3, 0.8 + rand() * 0.3))
     }
   })
   pTrunks.castShadow = palmFronds.castShadow = true
@@ -430,7 +486,7 @@ let treeCanopy, palmFronds
   }
   vegGroup.add(coconuts)
   // rochas naturais
-  const rocks = scatter(210, (x, z, h) => (h > -1.4 && h < 1.1) || h > 12)
+  const rocks = scatter(210, (x, z, h) => ((h > -1.4 && h < 1.1) || h > 12) && !(Math.abs(x) < 35 && z > -26 && z < 38) && !nearRoad(x, z, 5))
   const rockMesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0),
     new THREE.MeshStandardMaterial({ color: 0x837d72, roughness: 1, flatShading: true }), rocks.length)
   rocks.forEach(([x, h, z], i) => {
@@ -1009,52 +1065,143 @@ async function buildPeople() {
 /* ---------------------------------------------------------- veículos */
 const vehicles = []
 const CAR_DEFS = [
-  { file: 'sedan-sports', color: 0x8c1420, name: 'Superesportivo' },
-  { file: 'suv-luxury', color: 0x14181f, name: 'SUV premium' },
-  { file: 'sedan', color: 0xd8dde2, name: 'Sedã executivo' },
-  { file: 'suv', color: 0x1d3a5f, name: 'SUV executivo' },
-  { file: 'sedan-sports', color: 0xd4af5f, name: 'Superesportivo dourado' },
-  { file: 'sedan', color: 0x2c2f36, name: 'Sedã elétrico' },
+  { type: 'sports', color: 0x8c1420, name: 'Superesportivo' },
+  { type: 'suv', color: 0x14181f, name: 'SUV premium' },
+  { type: 'sedan', color: 0xd8dde2, name: 'Sedã executivo' },
+  { type: 'suv', color: 0x1d3a5f, name: 'SUV executivo' },
+  { type: 'sports', color: 0xd4af5f, name: 'Superesportivo dourado' },
+  { type: 'sedan', color: 0x2c2f36, name: 'Sedã elétrico' },
 ]
+/* carro procedural detalhado: carroceria extrudada com bevel, cabine de vidro,
+   rodas com raios, grade, espelhos, escapamento e acabamentos cromados */
+function buildCar(def) {
+  const car = new THREE.Group()
+  const paint = new THREE.MeshPhysicalMaterial({ color: def.color, metalness: 0.35, roughness: 0.34,
+    clearcoat: 1, clearcoatRoughness: 0.07, envMapIntensity: 1.7 })
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x1b364c, metalness: 0.25, roughness: 0.05, envMapIntensity: 2.1 })
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xd9dee4, metalness: 1, roughness: 0.16, envMapIntensity: 1.5 })
+  const trim = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.72, metalness: 0.3 })
+  const T = {
+    sports: { L: 2.42, W: 1.94, body: [[-2.42,.3],[-2.44,.62],[-1.9,.76],[-0.6,.8],[0.9,.74],[1.9,.62],[2.44,.42],[2.42,.28]],
+      cabin: [[-1.28,.76],[-0.72,1.1],[0.42,1.13],[1.32,.78]], wheelR: 0.35, wheelZ: 1.58, headY: 0.58 },
+    sedan: { L: 2.38, W: 1.86, body: [[-2.38,.32],[-2.4,.82],[-1.7,.9],[0.55,.86],[1.7,.74],[2.36,.56],[2.38,.3]],
+      cabin: [[-1.42,.86],[-0.92,1.34],[0.42,1.38],[1.22,.88]], wheelR: 0.36, wheelZ: 1.5, headY: 0.72 },
+    suv: { L: 2.36, W: 1.96, body: [[-2.36,.36],[-2.38,1.02],[-1.2,1.06],[1.15,1.02],[2.05,.92],[2.38,.66],[2.36,.34]],
+      cabin: [[-1.82,1.0],[-1.68,1.66],[0.68,1.7],[1.42,1.02]], wheelR: 0.43, wheelZ: 1.52, headY: 0.88 },
+  }[def.type]
+  const extrudeProfile = (pts, width, bevel) => {
+    const shape = new THREE.Shape()
+    shape.moveTo(pts[0][0], pts[0][1])
+    for (let i = 1; i < pts.length; i++) {
+      const [x, y] = pts[i], [px, py] = pts[i - 1]
+      shape.quadraticCurveTo(px + (x - px) * 0.72, py + (y - py) * 0.72, x, y)
+    }
+    shape.lineTo(pts[0][0], pts[0][1] - 0.06)
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: width - bevel * 2, bevelEnabled: true,
+      bevelThickness: bevel, bevelSize: bevel * 0.92, bevelSegments: 4, curveSegments: 10 })
+    geo.translate(0, 0, -(width - bevel * 2) / 2)
+    geo.rotateY(-Math.PI / 2) // comprimento -> +Z (frente), largura -> X
+    return geo
+  }
+  const body = new THREE.Mesh(extrudeProfile(T.body, T.W, 0.14), paint)
+  const cabin = new THREE.Mesh(extrudeProfile(T.cabin, T.W - 0.3, 0.13), glass)
+  car.add(body, cabin)
+  const roofY = Math.max(...T.cabin.map((p) => p[1]))
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(T.W - 0.46, 0.09, def.type === 'suv' ? 2.15 : 1.35), paint)
+  roof.position.set(0, roofY + 0.015, def.type === 'suv' ? -0.5 : -0.22)
+  car.add(roof)
+  for (const sx of [-1, 1]) {
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.045, 3.6), chrome)
+    belt.position.set(sx * (T.W / 2 + 0.01), T.body[2][1] - 0.05, -0.1); car.add(belt)
+    for (const pz of [T.cabin[0][0] + 0.12, T.cabin[2][0] + 0.1]) {
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.07, roofY - T.cabin[0][1] + 0.1, 0.11), paint)
+      pillar.position.set(sx * (T.W / 2 - 0.17), (roofY + T.cabin[0][1]) / 2, pz)
+      pillar.rotation.x = pz < 0 ? 0.42 : -0.5
+      car.add(pillar)
+    }
+  }
+  if (def.type === 'suv') for (const sx of [-0.72, 0.72]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 2.0), chrome)
+    rail.position.set(sx, roofY + 0.09, -0.5); car.add(rail)
+  }
+  if (def.type === 'sports') {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.055, 0.34), trim)
+    wing.position.set(0, 0.94, -2.28); wing.rotation.x = -0.1; car.add(wing)
+    for (const sx of [-0.62, 0.62]) {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.24, 0.07), trim)
+      strut.position.set(sx, 0.8, -2.28); car.add(strut)
+    }
+  }
+  // grade, para-choques, escapamento, placa, espelhos, maçanetas
+  const grille = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.3, 0.07), trim)
+  grille.position.set(0, T.headY - 0.2, T.L - 0.01); car.add(grille)
+  const grilleBar = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.08), chrome)
+  grilleBar.position.set(0, T.headY - 0.08, T.L); car.add(grilleBar)
+  const intake = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.17, 0.06), trim)
+  intake.position.set(0, 0.34, T.L - 0.03); car.add(intake)
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.15, 0.03),
+    new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 }))
+  plate.position.set(0, 0.56, -T.L - 0.015); car.add(plate)
+  for (const sx of [-0.58, 0.58]) {
+    const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.16, 14), chrome)
+    exhaust.rotation.x = Math.PI / 2; exhaust.position.set(sx, 0.3, -T.L - 0.03); car.add(exhaust)
+    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.11, 0.09), paint)
+    mirror.position.set(sx * 1.72, T.cabin[1][1] - 0.16, T.cabin[2][0] + 0.34); car.add(mirror)
+    for (const hz of [-0.72, 0.28]) {
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.035, 0.24), chrome)
+      handle.position.set(sx * 1.62, T.body[2][1] - 0.14, hz); car.add(handle)
+    }
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 2.1), trim)
+    skirt.position.set(sx * 1.6, 0.3, 0); car.add(skirt)
+  }
+  // rodas com pneu, aro e raios + arcos
+  const wheels = []
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.96 })
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xb9c0c8, metalness: 1, roughness: 0.28, envMapIntensity: 1.4 })
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const wheel = new THREE.Group()
+    const tire = new THREE.Mesh(new THREE.CylinderGeometry(T.wheelR, T.wheelR, 0.27, 30), tireMat)
+    tire.rotation.z = Math.PI / 2; wheel.add(tire)
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(T.wheelR * 0.6, T.wheelR * 0.6, 0.285, 24), rimMat)
+    rim.rotation.z = Math.PI / 2; wheel.add(rim)
+    for (let k = 0; k < 5; k++) {
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.3, T.wheelR * 1.02, 0.085), trim)
+      spoke.rotation.x = (k / 5) * Math.PI; wheel.add(spoke)
+    }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.31, 14), chrome)
+    hub.rotation.z = Math.PI / 2; wheel.add(hub)
+    wheel.position.set(sx * (T.W / 2 - 0.1), T.wheelR, sz * T.wheelZ)
+    car.add(wheel); wheels.push(wheel)
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(T.wheelR + 0.09, 0.055, 8, 22, Math.PI), trim)
+    arch.rotation.y = Math.PI / 2
+    arch.position.set(sx * (T.W / 2 + 0.015), T.wheelR + 0.02, sz * T.wheelZ)
+    car.add(arch)
+  }
+  car.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true } })
+  return { car, wheels, headY: T.headY, frontZ: T.L }
+}
 async function buildVehicles() {
   loadStatus('Preparando a frota executiva…', 72)
-  const cache = {}
   for (let i = 0; i < CAR_DEFS.length; i++) {
     const def = CAR_DEFS[i]
-    if (!cache[def.file]) cache[def.file] = await loadGLTF(`../assets/vehicles/${def.file}.gltf`)
-    const car = SkeletonUtils.clone(cache[def.file].scene)
-    car.scale.setScalar(1.72)
-    const wheels = []
-    car.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true
-        if (/wheel/.test(o.name)) wheels.push(o)
-        if (o.name === 'body' && o.material) {
-          o.material = new THREE.MeshPhysicalMaterial({ color: def.color, metalness: 0.35, roughness: 0.34,
-            clearcoat: 1, clearcoatRoughness: 0.07, envMapIntensity: 1.7 })
-        } else if (o.material && o.material.isMeshStandardMaterial) {
-          o.material = o.material.clone()
-          o.material.envMapIntensity = 1.25
-          if (/wheel|tire|pneu/i.test(o.name)) { o.material.color.set(0x17181a); o.material.roughness = 0.96 }
-          else if (o.material.transparent) { o.material.roughness = 0.05; o.material.envMapIntensity = 2 }
-        }
-      }
-    })
+    const { car, wheels, headY, frontZ } = buildCar(def)
     const group = new THREE.Group(); group.add(car)
     // faróis, lanternas e setas funcionais
     const headMat = new THREE.MeshStandardMaterial({ color: 0xfff6da, emissive: 0xffe9b0, emissiveIntensity: 0.4 })
     const tailMat = new THREE.MeshStandardMaterial({ color: 0x7a0d16, emissive: 0xd21f2c, emissiveIntensity: 0.5 })
     const blinkMat = new THREE.MeshStandardMaterial({ color: 0xcc7a1a, emissive: 0xff9a1f, emissiveIntensity: 0 })
-    for (const sx of [-0.62, 0.62]) {
-      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), headMat)
-      hl.scale.set(1.25, 0.62, 0.5); hl.position.set(sx, 0.72, 2.18); group.add(hl)
-      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.11, 0.06), tailMat)
-      tl.position.set(sx, 0.82, -2.2); group.add(tl)
-      const bl = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), blinkMat)
-      bl.position.set(sx * 1.18, 0.68, 2.05); group.add(bl)
+    for (const sx of [-0.64, 0.64]) {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), headMat)
+      hl.scale.set(1.5, 0.55, 0.45); hl.position.set(sx, headY, frontZ - 0.04); group.add(hl)
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.1, 0.05), tailMat)
+      tl.position.set(sx, headY + 0.14, -frontZ - 0.02); group.add(tl)
+      const bl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), blinkMat)
+      bl.position.set(sx * 1.24, headY - 0.04, frontZ - 0.12); group.add(bl)
     }
+    const tailBar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.045, 0.04), tailMat)
+    tailBar.position.set(0, headY + 0.14, -frontZ - 0.02); group.add(tailBar)
     const beam = new THREE.SpotLight(0xffe9b0, 0, 34, 0.46, 0.55, 1.2)
-    beam.position.set(0, 0.8, 2.2)
+    beam.position.set(0, headY, frontZ)
     beam.target.position.set(0, 0, 18)
     group.add(beam, beam.target)
     scene.add(group)
