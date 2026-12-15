@@ -37,8 +37,15 @@ def _info(db: Path) -> dict:
         con.close()
 
 
+def _bancos(raiz: Path) -> list[str]:
+    """Carteiras por conta e, desde a Fase 10, as carteiras da Testnet (subpasta testnet/), em caminho relativo."""
+    if not raiz.is_dir():
+        return []
+    return sorted(p.relative_to(raiz).as_posix() for p in [*raiz.glob("*.db"), *raiz.glob("testnet/**/*.db")])
+
+
 def uma_vez(origem: Path, destino: Path, manter: int = 14, agora: datetime | None = None) -> Path | None:
-    bancos = sorted(origem.glob("*.db")) if origem.is_dir() else []
+    bancos = _bancos(origem)
     if not bancos:
         return None
     destino.mkdir(parents=True, exist_ok=True)
@@ -48,18 +55,20 @@ def uma_vez(origem: Path, destino: Path, manter: int = 14, agora: datetime | Non
         stage = Path(tmp) / "contas"
         stage.mkdir()
         manifesto = {"criado_em": marca, "carteiras": {}}
-        for db in bancos:
+        for nome in bancos:
+            db = origem / nome
+            (stage / nome).parent.mkdir(parents=True, exist_ok=True)
             src = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-            dst = sqlite3.connect(stage / db.name)
+            dst = sqlite3.connect(stage / nome)
             try:
                 src.backup(dst)
             finally:
                 dst.close()
                 src.close()
-            info = _info(stage / db.name)
+            info = _info(stage / nome)
             if info["integridade"] != "ok":
-                raise RuntimeError(f"cópia íntegra falhou: {db.name}: {info['integridade']}")
-            manifesto["carteiras"][db.name] = {**info, "sha256": _sha(stage / db.name)}
+                raise RuntimeError(f"cópia íntegra falhou: {nome}: {info['integridade']}")
+            manifesto["carteiras"][nome] = {**info, "sha256": _sha(stage / nome)}
         (stage / "manifesto.json").write_text(json.dumps(manifesto, indent=2, sort_keys=True), "utf-8")
         parcial = final.with_name(final.name + ".parcial")
         with tarfile.open(parcial, "w:gz") as tar:
@@ -84,7 +93,7 @@ def _abrir(pacote: Path, tmp: Path) -> tuple[Path, dict]:
 def verificar(pacote: Path) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         raiz, man = _abrir(pacote, Path(tmp))
-        presentes = {p.name for p in raiz.glob("*.db")}
+        presentes = set(_bancos(raiz))
         if presentes != set(man["carteiras"]):
             raise RuntimeError("carteiras do pacote não batem com o manifesto")
         for nome, esperado in man["carteiras"].items():
@@ -101,6 +110,7 @@ def restaurar(pacote: Path, destino: Path) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         raiz, _ = _abrir(pacote, Path(tmp))
         for nome in man["carteiras"]:
+            (destino / nome).parent.mkdir(parents=True, exist_ok=True)
             (destino / nome).write_bytes((raiz / nome).read_bytes())
     return man
 

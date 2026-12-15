@@ -78,3 +78,21 @@ def test_sem_carteiras_nao_cria_pacote_e_mantem_so_os_ultimos(tmp_path):
     for i in range(4):
         bc.uma_vez(tmp_path / "contas", tmp_path / "bk", manter=2, agora=base + timedelta(hours=i))
     assert len(list((tmp_path / "bk").glob("contas-*.tar.gz"))) == 2
+
+
+def test_backup_inclui_carteiras_da_testnet(tmp_path):
+    """Fase 10/11: as carteiras da Testnet (subpasta testnet/) entram no pacote e voltam na restauração."""
+    import sqlite3
+    from palacio import backup_contas as b
+    origem = tmp_path / "contas"
+    (origem / "testnet").mkdir(parents=True)
+    for nome in ("a.db", "testnet/a.db"):
+        con = sqlite3.connect(origem / nome)
+        con.execute("CREATE TABLE t(x)")
+        con.execute("INSERT INTO t VALUES (1)")
+        con.commit()
+        con.close()
+    pacote = b.uma_vez(origem, tmp_path / "bk")
+    assert set(b.verificar(pacote)["carteiras"]) == {"a.db", "testnet/a.db"}
+    b.restaurar(pacote, tmp_path / "volta")
+    assert (tmp_path / "volta" / "testnet" / "a.db").exists()
