@@ -76,27 +76,21 @@ def walk_forward(fech, candidatas: dict, treino_min: int = 730, teste: int = 90,
     fech = np.asarray(fech, float)
     sinais = {n: f(fech) for n, f in candidatas.items()}          # causais: pos[t] usa só fech[..t]
     liquidos = {n: retornos_liquidos(fech, p, custo) for n, p in sinais.items()}
-    if treino_min < 2 or teste < 1:
-        raise ValueError("Janelas inválidas")
-    dobras, posicoes = [], []
-    for inicio in range(treino_min, len(fech) - teste, teste):
-        escolhida = max(candidatas, key=lambda n: (_sharpe(liquidos[n][:inicio]), n == "caixa"))
-        posicoes.append(sinais[escolhida][inicio:inicio + teste])
-        dobras.append({"inicio": inicio, "escolhida": escolhida})
-    if not dobras:
+    dobras, oos, pos_oos = [], [], []
+    inicio = treino_min
+    while inicio + teste <= len(fech) - 1:
+        treino = slice(0, inicio)                                  # g[k] = retorno do dia k+1
+        escolhida = max(candidatas, key=lambda n: (_sharpe(liquidos[n][treino]), n == "caixa"))
+        teste_sl = slice(inicio, inicio + teste)
+        g = liquidos[escolhida][teste_sl]
+        oos.append(g)
+        pos_oos.append(sinais[escolhida][inicio:inicio + teste])
+        dobras.append({"inicio": inicio, "escolhida": escolhida, "retorno": float(np.prod(1 + g) - 1),
+                       "comprar_manter": float(np.prod(1 + liquidos["comprar_manter"][teste_sl]) - 1)})
+        inicio += teste
+    if not oos:
         return {"dobras": [], "oos": None}
-
-    # Uma única carteira começa em caixa. A troca de modelo só tem custo
-    # quando muda a exposição. Marcação a mercado no último fechamento.
-    p = np.concatenate(posicoes)
-    precos = fech[treino_min:treino_min + len(p) + 1]
-    pos = np.r_[p, p[-1]]
-    manter = np.ones_like(precos)
-    g = retornos_liquidos(precos, pos, custo)
-    ref = retornos_liquidos(precos, manter, custo)
-    for i, dobra in enumerate(dobras):
-        janela = slice(i * teste, (i + 1) * teste)
-        dobra["retorno"] = float(np.prod(1 + g[janela]) - 1)
-        dobra["comprar_manter"] = float(np.prod(1 + ref[janela]) - 1)
-    return {"dobras": dobras, "oos": metricas(g, pos).dict(),
-            "comprar_manter_oos": metricas(ref, manter).dict(), "treino_min": treino_min, "teste": teste}
+    g = np.concatenate(oos)
+    ref = liquidos["comprar_manter"][treino_min:treino_min + len(g)]
+    return {"dobras": dobras, "oos": metricas(g, np.concatenate(pos_oos + [[0.0]])).dict(),
+            "comprar_manter_oos": metricas(ref).dict(), "treino_min": treino_min, "teste": teste}

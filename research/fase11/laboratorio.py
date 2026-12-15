@@ -25,7 +25,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from dados import SIMBOLOS, carregar, congelar  # noqa: E402
-from estatistica import bootstrap_pareado, holm, montecarlo_nulo, valor_p, walk_forward  # noqa: E402
+from estatistica import bootstrap_pareado, holm, montecarlo_nulo, valor_p  # noqa: E402
+from janelas_oos import VERSAO, walk_forward  # noqa: E402
 from estrategias import CANDIDATAS  # noqa: E402
 from motor import CUSTO_ADVERSO, CUSTO_OFICIAL, metricas, retornos_liquidos  # noqa: E402
 from registro import Registro, agora, versao_codigo  # noqa: E402
@@ -66,7 +67,7 @@ def especificacoes(n: int):
             yield {"tipo": "montecarlo", "simbolo": s, "estrategia": e, "n": n, "semente": 11, "custo": CUSTO_OFICIAL}
             yield {"tipo": "bootstrap", "simbolo": s, "estrategia": e, "n": n, "semente": 7, "bloco": 20,
                    "custo": CUSTO_OFICIAL}
-        yield {"tipo": "walkforward", "simbolo": s, "treino_min": 730, "teste": 90, "custo": CUSTO_OFICIAL}
+        yield {"tipo": "walkforward", "versao_janelas": VERSAO, "simbolo": s, "treino_min": 730, "teste": 90, "custo": CUSTO_OFICIAL}
 
 
 def observado(fech, custo):
@@ -171,7 +172,7 @@ def relatorio(args) -> Path:
                           f"{m['drawdown_max']:.1%} | {m['sharpe']:.2f} | {m['exposicao']:.0%} | {adv[e]['retorno_total']:+.1%} |")
     linhas += ["", "## Walk-forward (escolha só no treino, inclui caixa; testes de 90 dias concatenados)", ""]
     for s in SIMBOLOS:
-        r = reg.resultado(reg.chave({"tipo": "walkforward", "simbolo": s, "treino_min": 730, "teste": 90,
+        r = reg.resultado(reg.chave({"tipo": "walkforward", "versao_janelas": VERSAO, "simbolo": s, "treino_min": 730, "teste": 90,
                                      "custo": CUSTO_OFICIAL}, man["sha256_retrato"]))
         if r and r["oos"]:
             esc = {}

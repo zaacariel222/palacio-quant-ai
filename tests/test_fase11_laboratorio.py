@@ -105,10 +105,10 @@ def test_holm():
 
 def test_walk_forward_escolhe_so_com_o_treino():
     f = precos(1200, 5)
-    r1 = est.walk_forward(f, CANDIDATAS, 730, 90)
+    r1 = lab.walk_forward(f, CANDIDATAS, 730, 90)
     g = f.copy()
     g[731 + 90:] *= 5                                    # muda só depois da 1ª janela de teste
-    r2 = est.walk_forward(g, CANDIDATAS, 730, 90)
+    r2 = lab.walk_forward(g, CANDIDATAS, 730, 90)
     assert r1["dobras"][0]["escolhida"] == r2["dobras"][0]["escolhida"]
     assert len(r1["dobras"]) == (len(f) - 1 - 730) // 90
 
@@ -147,7 +147,7 @@ def test_oos_cobra_entrada_e_trocas_reais(monkeypatch):
     notas = iter([1, 0, 1, 0, 0, 1, 1, 0])
     monkeypatch.setattr(est, "_sharpe", lambda _: next(notas))
     candidatas = {"comprar_manter": np.ones_like, "caixa": np.zeros_like}
-    r = est.walk_forward(np.ones(11), candidatas, treino_min=2, teste=2, custo=.01)
+    r = lab.walk_forward(np.ones(11), candidatas, treino_min=2, teste=2, custo=.01)
     assert [d["retorno"] for d in r["dobras"]] == pytest.approx([-.01, 0, -.01, -.01])
     assert r["oos"]["retorno_total"] == pytest.approx(.99 ** 3 - 1)
     assert r["oos"]["trocas"] == 3
