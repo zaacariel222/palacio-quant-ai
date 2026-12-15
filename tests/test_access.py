@@ -422,3 +422,10 @@ def test_fase122_relatorio_diario(client, service, tmp_path, monkeypatch):
     assert client.get("/api/relatorio-diario?dia=2020-01-01", headers=h).json()["analises"]["reunioes"] == 0
     assert client.get("/api/relatorio-diario", headers=bearer("operador")).status_code == 403
     assert client.get("/api/relatorio-diario?dia=ontem", headers=h).status_code == 422
+
+
+def test_fase15_noticias_e_macro_so_com_login(client):
+    for rota in ("/api/news", "/api/macro"):
+        assert client.get(rota).status_code == 401
+        r = client.get(rota, headers={"authorization": f"Bearer {token()}"})
+        assert r.status_code in (200, 503), r.text          # 503 = fontes públicas desligadas no ambiente de teste

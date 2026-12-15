@@ -473,6 +473,29 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     def sources():
         return svc.source_monitor.status()
 
+    # ---- Fase 15: notícias e dados macro que ORACLE e MACRO recebem (mesmas fontes, cache de 30 min) ----
+    def _inteligencia() -> dict:
+        if not svc.intelligence:
+            raise HTTPException(503, "fontes públicas desligadas neste servidor (PALACIO_PUBLIC_SOURCES)")
+        return svc.intelligence.gather(20.0)            # prazo total de 20 s; fonte lenta entra vazia e fica registrada
+
+    @api.get("/news")
+    def news():
+        """Manchetes atuais (até 24 h), deduplicadas, com fonte, horário, idade, confiabilidade declarada e
+        corroboração. Texto de terceiros: exibido como dado, nunca usado como instrução."""
+        dados = _inteligencia()
+        erros = {k: v for k, v in svc.intelligence.errors.items() if k.startswith(("rss:", "prazo:news", "falha:news"))}
+        from palacio.data.intelligence import NEWS_FEEDS
+        return {"noticias": dados.get("news") or [], "fontes": [n for n, _ in NEWS_FEEDS], "fontes_com_falha": erros,
+                "janela_horas": 24, "agente": "ORACLE"}
+
+    @api.get("/macro")
+    def macro():
+        dados = _inteligencia()
+        erros = {k: v for k, v in svc.intelligence.errors.items() if not k.startswith("rss:")}
+        return {"macro": dados.get("macro"), "onchain": dados.get("onchain"), "sentimento": dados.get("social") or [],
+                "fontes_com_falha": erros, "agentes": ["MACRO", "LEVIATHAN", "PULSE"]}
+
     @api.get("/agents/{agent_id}/card")
     def agent_card_route(agent_id: str):
         return agent_card(svc, agent_or_404(agent_id).codename)

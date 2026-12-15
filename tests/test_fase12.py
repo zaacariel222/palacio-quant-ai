@@ -74,7 +74,7 @@ def test_recusa_ou_corte_do_modelo_registra_o_custo_e_nao_vira_decisao(engine):
     def corte(*a):
         return {"content": [], "stop_reason": "max_tokens", "usage": {"input_tokens": 1000, "output_tokens": 700}}
     _, _, g = build(engine, store, corte, ENV, monthly=20.0)
-    with pytest.raises(AIError, match="formato"):
+    with pytest.raises(AIError, match="formato|teto de saída|recusou"):
         g.ask("MAGNUS", "s", {})
     linha = store.db.execute("SELECT status, tokens, cost_usd FROM ai_calls")[0]
     assert linha[0] == "formato_invalido" and linha[1] == 1700 and linha[2] > 0

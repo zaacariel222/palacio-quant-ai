@@ -153,6 +153,13 @@ class Office:
                    "activity": report.summary[:200], "current_meeting_id": cycle, "last_mode": report.mode,
                    "bump": ["meetings_total"]}
         now = utcnow()
+        # Fase 14.1: na mesma hora há uma reunião por ativo. "Sem evento" no segundo ativo não apaga a falha do
+        # primeiro (às 04:00 de 15/12 a falha do BTC sumia atrás do "aguardando evento" do ETH).
+        anterior = self.store.agent_states().get(agent, {})
+        if (changes["status"] == AgentStatus.WAITING_EVENT and anterior.get("status") == AgentStatus.ERROR
+                and (anterior.get("last_error_at") or "")[:13] == now.isoformat()[:13]):
+            changes.update(status=AgentStatus.ERROR, report=anterior.get("report") or body,
+                           activity=anterior.get("activity") or changes["activity"])
         changes["last_run_at"] = now.isoformat()
         started = self.store.agent_states().get(agent, {}).get("started_at")
         if started and changes.get("current_meeting_id") == cycle:

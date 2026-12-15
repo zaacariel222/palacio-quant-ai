@@ -69,3 +69,42 @@ def test_estados_reais_dos_conselheiros(tmp_path, monkeypatch):
     ag = {a["name"]: a for a in Office(st, load_agents("config"), G(False)).snapshot()}
     assert {ag[n]["status"] for n in ("MAGNUS", "STRATEGIST", "CHALLENGER", "SUPERVISOR")} == {"disconnected"}
     assert "não autorizadas" in ag["CHALLENGER"]["unavailable_reason"]
+
+
+
+def test_claude_55_sem_raciocinio_interno_na_resposta_estruturada_e_motivo_real():
+    """Reunião 04:00 de 15/12: 8 chamadas pararam em max_tokens (raciocínio interno consumiu o teto)."""
+    from palacio.ai.providers import Provider
+    enviados = []
+
+    def post(url, headers, body, timeout):
+        enviados.append(body)
+        return {"stop_reason": "max_tokens", "content": [], "usage": {"input_tokens": 3000, "output_tokens": 700}}
+
+    p = Provider("claude", {"ANTHROPIC_API_KEY": "chave-de-teste", "PALACIO_MODEL_CLAUDE": "claude-sonnet-5-5"}, post=post)
+    r = p.complete("s", "u", 700, 5, "claude-sonnet-5-5")
+    assert enviados[-1]["thinking"] == {"type": "between_tools"} and enviados[-1]["max_tokens"] == 700
+    assert enviados[-1]["output_config"] == {"effort": "low"} and r.stop_reason == "max_tokens" and r.text == ""
+    p.complete("s", "u", 500, 5, "claude-haiku-5-5")
+    assert enviados[-1]["thinking"] == {"type": "disabled"}
+    p.complete("s", "u", 500, 5, "claude-opus-5-5")
+    assert "thinking" not in enviados[-1]
+
+
+def test_pausa_automatica_apos_tres_falhas_pagas_e_retorno(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    from pathlib import Path
+    from palacio.ai.gateway import Gateway
+    from palacio.store import Store
+    st = Store(tmp_path / "g.db")
+    g = Gateway(Path(__file__).resolve().parents[1] / "config/models.yaml", st, {}, max_daily_usd=0.5, max_monthly_usd=5)
+    t0 = datetime(2026, 12, 15, 4, 0, tzinfo=timezone.utc)
+    for i, status in enumerate(("ok", "formato_invalido", "formato_invalido")):
+        st.db.execute("INSERT INTO ai_calls(at, day, agent, provider, model, tokens, cost_usd, latency_ms, status) VALUES (?,?,?,?,?,?,?,?,?)",
+                      ((t0 + timedelta(minutes=i)).isoformat(), "2026-12-15", "MAGNUS", "claude", "m", 1, 0.01, 1, status))
+    assert g.pausa("MAGNUS", t0 + timedelta(minutes=5)) is None          # um sucesso entre as 3 últimas
+    st.db.execute("INSERT INTO ai_calls(at, day, agent, provider, model, tokens, cost_usd, latency_ms, status) VALUES (?,?,?,?,?,?,?,?,?)",
+                  ((t0 + timedelta(minutes=3)).isoformat(), "2026-12-15", "MAGNUS", "claude", "m", 1, 0.01, 1, "falha"))
+    motivo = g.pausa("MAGNUS", t0 + timedelta(hours=1))
+    assert motivo and "nova tentativa a partir de 15/12 10:03" in motivo
+    assert g.pausa("MAGNUS", t0 + timedelta(hours=6, minutes=4)) is None   # passou a pausa: nova tentativa

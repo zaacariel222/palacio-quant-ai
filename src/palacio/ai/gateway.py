@@ -8,7 +8,7 @@ import json
 import re
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -162,6 +162,23 @@ class Gateway:
         chain = self.route(agent)
         return f"{chain[0][0].name}:{chain[0][1]}" if chain else None
 
+    FALHAS_PARA_PAUSA, PAUSA_HORAS = 3, 6
+
+    def pausa(self, agent: str, now: datetime | None = None) -> str | None:
+        """Fase 14.1: recuperação com controle de tentativas e custo. Depois de 3 chamadas pagas SEGUIDAS sem
+        resposta válida, o agente não chama a IA paga por 6 h (cada falha também é cobrada). A primeira chamada
+        depois da pausa é a nova tentativa; um sucesso zera a contagem. Nada é simulado no lugar."""
+        rows = self.store.db.execute("SELECT at, status FROM ai_calls WHERE agent=? AND provider<>'local' "
+                                     "AND status IN ('ok','falha','formato_invalido') ORDER BY id DESC LIMIT ?",
+                                     (agent, self.FALHAS_PARA_PAUSA))
+        if len(rows) < self.FALHAS_PARA_PAUSA or any(st == "ok" for _, st in rows):
+            return None
+        ate = datetime.fromisoformat(rows[0][0]) + timedelta(hours=self.PAUSA_HORAS)
+        if (now or datetime.now(timezone.utc)) >= ate:
+            return None
+        return (f"pausa automática após {self.FALHAS_PARA_PAUSA} falhas seguidas da IA paga "
+                f"(economia); nova tentativa a partir de {ate.strftime('%d/%m %H:%M')} UTC")
+
     def why_disconnected(self, agent: str) -> str:
         if agent not in AI_AGENTS:
             return "este agente trabalha com cálculo ou regras, sem IA"
@@ -292,6 +309,9 @@ class Gateway:
             raise AIError("contexto acima do limite")
         max_output, errors = self.agent_config(agent).max_output_tokens, []
         for provider, model in chain:
+            if provider.name != "local" and (pausa := self.pausa(agent)):
+                errors.append(f"{provider.name}: {pausa}")      # sem chamada e sem custo durante a pausa
+                continue
             # Estimativa por cima (3 caracteres por token) para a reserva.
             call = self._reserve(agent, provider, model, (len(system) + len(user)) // 3 + 1, max_output)
             started = time.perf_counter()
@@ -310,7 +330,9 @@ class Gateway:
                 result = parse(reply.text)
             except (ValidationError, ValueError):
                 self._settle(call, reply.input_tokens + reply.output_tokens, cost, started, "formato_invalido")
-                errors.append(f"{provider.name}: resposta fora do formato")
+                motivo = {"max_tokens": "teto de saída atingido antes da resposta", "refusal": "modelo recusou"}.get(
+                    getattr(reply, "stop_reason", None) or "", "resposta fora do formato")
+                errors.append(f"{provider.name}: {motivo}")
                 continue
             self._settle(call, reply.input_tokens + reply.output_tokens, cost, started, "ok")
             return result, f"{provider.name}:{model}"

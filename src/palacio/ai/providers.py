@@ -21,6 +21,20 @@ class Completion(Frozen):
     output_tokens: int
     provider: str
     model: str
+    stop_reason: str | None = None   # Fase 14.1: "max_tokens"/"refusal" aparecem no registro, não como "formato"
+
+
+def _thinking(model: str) -> dict | None:
+    """Fase 14.1 (reunião de 15/12 04:00): Sonnet 5.5 e Haiku 5.5 raciocinam por padrão e o raciocínio conta dentro
+    de max_tokens; com teto de 700 tokens as 8 chamadas pararam em max_tokens sem escrever o JSON (custo real,
+    resposta vazia). Para a resposta estruturada curta, o raciocínio interno fica desligado: Sonnet 5.5 aceita
+    {"type": "between_tools"} e Haiku 5.5 aceita {"type": "disabled"} (ambos com esforço "low", abaixo de "high").
+    Nada de teto ou orçamento muda. Outros modelos: sem o campo (comportamento padrão)."""
+    if model.startswith("claude-sonnet-5-5"):
+        return {"type": "between_tools"}
+    if model.startswith("claude-haiku-5-5"):
+        return {"type": "disabled"}
+    return None
 
 
 Post = Callable[[str, dict, dict, float], dict]
@@ -107,6 +121,8 @@ class Provider:
             body = {"model": model, "max_tokens": max_tokens, "system": system,
                     "output_config": {"effort": "low"},
                     "messages": [{"role": "user", "content": user}]}
+            if (thinking := _thinking(model)) is not None:
+                body["thinking"] = thinking
             url = self.url
         elif self.style == "gemini":
             headers = {"x-goog-api-key": self._key}
@@ -127,7 +143,8 @@ class Provider:
                 if data.get("stop_reason") in ("refusal", "max_tokens"):
                     # Já foi cobrada: devolve o consumo para registrar, e o texto vazio cai em "formato inválido".
                     return Completion(text="", input_tokens=data["usage"]["input_tokens"],
-                                      output_tokens=data["usage"]["output_tokens"], provider=self.name, model=model)
+                                      output_tokens=data["usage"]["output_tokens"], provider=self.name, model=model,
+                                      stop_reason=data.get("stop_reason"))
                 text = "".join(b["text"] for b in data["content"] if b["type"] == "text")
                 used = data["usage"]["input_tokens"], data["usage"]["output_tokens"]
             elif self.style == "gemini":
