@@ -109,3 +109,61 @@ def test_dossie_da_decisao_tem_todos_os_campos_e_conta_o_processamento(engine):
     assert dossie.resultado_posterior([{"agent": "TREND", "signal": "SELL", "return_pct": None, "correct": None}])["situacao"] == "pendente"
     r = dossie.resultado_posterior([{"agent": "TREND", "signal": "SELL", "return_pct": -1.2, "correct": 1}])
     assert r["acertos"] == 1 and r["situacao"] == "resolvido"
+
+
+def _prev(store, i, agente, sinal, certo, due, simbolo="BTCUSDT"):
+    store.db.execute("INSERT INTO predictions(meeting_id,agent,mode,model,symbol,interval,signal,price,created_ms,"
+                     "due_ms,return_pct,correct) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (f"m{i}", agente, "calculo", None, simbolo, "1h", sinal, 100.0, due - 10, due,
+                      1.0 if certo else -1.0, 1 if certo else 0))
+
+
+def test_memoria_cientifica_detecta_deterioracao_e_erro_recorrente_sem_futuro():
+    from palacio import aprendizado
+    store = Store()
+    for i in range(40):                                   # 20 acertos e depois 20 erros
+        _prev(store, i, "TREND", "SELL", i < 20, 1000 + i)
+    _prev(store, 99, "TREND", "SELL", True, 10_000)       # vence no futuro: não pode contar
+    d = aprendizado.desempenho_por_agente(store, 1039)
+    assert d["TREND"]["resolvidas"] == 40 and d["TREND"]["deterioracao"] is True
+    assert d["TREND"]["anteriores"] == 1.0 and d["TREND"]["recentes"] == 0.0
+    assert aprendizado.desempenho_por_agente(store, 1019)["TREND"]["deterioracao"] is False
+    assert aprendizado.erros_recorrentes(store, 1039) == []              # 50%: não é erro recorrente
+    for i in range(12):                                                 # ETH: 3 acertos em 12
+        _prev(store, 200 + i, "TREND", "BUY", i < 3, 2000 + i, "ETHUSDT")
+    assert aprendizado.erros_recorrentes(store, 2011) == [
+        {"agente": "TREND", "ativo": "ETHUSDT", "sinal": "BUY", "casos": 12, "taxa_de_acerto": 0.25}]
+    assert aprendizado.erros_recorrentes(store, 2008) == []              # antes: só 9 casos conhecidos
+
+
+def test_oportunidade_perdida_fontes_e_regime():
+    from palacio import aprendizado
+    store = Store()
+    reunioes = []
+    for i in range(100):
+        atr = 1.0 if i < 76 else 2.0
+        reunioes.append({"id": f"m{i}", "symbol": "BTCUSDT", "at": f"2026-12-{1 + i // 24:02d}T{i % 24:02d}:00:00+00:00",
+                         "decision": {"action": "WAIT"},
+                         "reports": [{"agent": "ATLAS", "status": "ok", "summary": f"preço 1, ATR {atr:.2f}%"},
+                                     {"agent": "ORACLE", "status": "desconectado", "summary": "fonte fora"}]})
+    _prev(store, 5, "TREND", "BUY", True, 50)
+    _prev(store, 6, "TREND", "BUY", False, 51)
+    perdidas = aprendizado.oportunidades_perdidas(store, 10**13, reunioes)
+    assert [p["reuniao"] for p in perdidas] == ["m5"]
+    f = aprendizado.fontes(reunioes)
+    assert f["ORACLE"]["desatualizada"] and not f["ATLAS"]["desatualizada"]
+    r = aprendizado.mudanca_de_regime(reunioes)["BTCUSDT"]
+    assert r["situacao"] == "volatilidade subiu" and r["razao"] == 2.0
+    assert aprendizado.mudanca_de_regime(reunioes[:50])["BTCUSDT"]["situacao"] == "amostra insuficiente"
+
+
+def test_conselho_recebe_alertas_de_aprendizado(engine):
+    from test_fase09 import ctx
+    corpos = []
+
+    def post(url, headers, body, timeout):
+        corpos.append(body["messages"][0]["content"])
+        return answer("WAIT")
+    pipeline, broker, _ = build(engine, Store(), post, ENV, monthly=20.0, por_evento=False)
+    pipeline.run(ctx(broker, [100 + i * 0.1 for i in range(300)]))
+    assert corpos and all("agentes_em_deterioracao" in c for c in corpos)

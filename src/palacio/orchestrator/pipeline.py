@@ -36,6 +36,7 @@ PUBLIC_SOURCES = ("ORACLE", "PULSE", "LEVIATHAN", "MACRO")
 INTERNAL = (*RISK_AGENTS, "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "EXECUTOR", "AUDITOR")
 
 
+from palacio import aprendizado  # noqa: E402
 from palacio.orchestrator import dossie  # noqa: E402
 
 
@@ -346,6 +347,12 @@ class Pipeline:
             return missing(ctx, name, "nenhuma fonte de dados integrada")
         return self._ai(name, ctx, {"symbol": ctx.symbol, "items": items})
 
+    def _aprendizado(self, state, agora_ms: int) -> dict:
+        """Calculado uma vez por reunião e reaproveitado pelos 4 conselheiros."""
+        if "_aprendizado" not in state:
+            state["_aprendizado"] = aprendizado.resumo_para_o_conselho(self.store, agora_ms, state["ctx"].symbol)
+        return state["_aprendizado"]
+
     def _council(self, state, name):
         ctx = state["ctx"]
         if self.por_evento and not state.get("evento") and self.gateway.connected(name):
@@ -361,6 +368,8 @@ class Pipeline:
                 "acertos_e_erros_recentes": self.store.resultados_ate(ctx.symbol, agora_ms, 10),
                 "situacoes_semelhantes": (self.store.semelhantes_ate(ctx.symbol, "TREND", str(trend.signal), agora_ms)
                                           if trend else None),
+                # Fase 12: alertas da memória científica (deterioração, erros recorrentes, fontes, regime).
+                "aprendizado": self._aprendizado(state, agora_ms),
                 "reports": [{k: v for k, v in r.model_dump(mode="json").items() if k in keys}
                             for r in state["reports"] if r.agent in HIERARCHY[name]]}
         return {"reports": [*state["reports"],

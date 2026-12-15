@@ -377,6 +377,12 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return [{**m["decision"], "risk_approved": m["risk_approved"],
                  "risk_reasons": m["risk_reasons"]} for m in svc.store.events("meeting", limit)]
 
+    @api.get("/aprendizado")
+    def aprendizado_rota():
+        """Fase 12: memória científica coletiva (só informação já conhecida agora)."""
+        from palacio import aprendizado
+        return aprendizado.diagnostico(svc.store, int(time.time() * 1000))
+
     @api.get("/decisions/{decision_id}/dossie")
     def decision_dossie(decision_id: str):
         """Fase 12: dossiê da decisão + resultado posterior (previsões resolvidas depois, juntadas na leitura)."""
@@ -451,6 +457,12 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     @api.get("/agents/{agent_id}/card")
     def agent_card_route(agent_id: str):
         return agent_card(svc, agent_or_404(agent_id).codename)
+
+    @api.get("/central")
+    def central_rota(principal: Principal = Depends(admin)):
+        """Fase 12: Central do Proprietário (dados reais do servidor; nada gera cobrança)."""
+        from palacio.central import central
+        return central(svc)
 
     @api.get("/operations/health")
     def operations_health(principal: Principal = Depends(admin)):
