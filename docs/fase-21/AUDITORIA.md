@@ -49,6 +49,14 @@ Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, 
    - apontar para a VPS (que já serve a Fase 20); ou
    - manter na Lovable e configurar nela a URL da API.
 
+### Atualização: DNS da API criado (15/12/2026, com autorização do proprietário)
+
+- **O que foi feito:** foi acrescentado um único registro A, `api.quant`, apontando para a VPS, com TTL de 300. Nenhum outro registro do domínio foi alterado.
+- **Verificação:** o registro foi confirmado no DNS autoritativo e no 8.8.8.8. `https://api.quant…/health` responde 200 com certificado válido e `{"status":"ok","mode":"simulacao","real_money":false}`. O CORS aceita a origem do domínio oficial.
+- **Pendente:** o domínio oficial continua servindo o build da Lovable, que não tem URL de API configurada (`CLOUD_RETIRED = false` em `src/services/config.ts` do frontend). Por isso a web ainda não mostra o estado real. Isso depende de uma segunda decisão do proprietário:
+  - (a) apontar `quantraderai` para a VPS, que já serve a Fase 20 com a API configurada; para voltar, basta recolocar os registros A e AAAA da Lovable; ou
+  - (b) fazer a virada no frontend da Lovable.
+
 ## Falha 2: o teto mensal de IA será atingido no meio do mês
 
 - **Gasto até agora:** em 15/12 (a IA começou às 04:00 UTC) foram US$ 0,4117 em 72 chamadas e 256 mil tokens.
