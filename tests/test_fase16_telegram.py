@@ -46,7 +46,7 @@ def ambiente(tmp_path):
     svc = make(tmp_path)
     svc.run_once()
     fake = FakeTG()
-    agora = [datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)]
+    agora = [datetime.now(timezone.utc).replace(microsecond=0)]   # a API usa o relógio real
     bot = Bot(svc, Telegram(TOKEN, post=fake), env={}, clock=lambda: agora[0])
     client = TestClient(create_app(svc, token="segredo", start_worker=False,
                                    auth=Auth(svc.store, {"SUPABASE_URL": URL, "PALACIO_ACESSO_CLIENTES": "aberto"}, "segredo", jwks)))
@@ -131,10 +131,11 @@ def test_notificacoes_sem_repeticao_com_recuperacao_e_reinicio(ambiente):
     fake.fora_do_ar = True
     assert bot.enviar_fila() == 0                             # falha: fica guardada com nova tentativa
     pend = svc.store.db.execute("SELECT tentativas, erro FROM telegram_saida WHERE enviada_em IS NULL")
-    assert pend and pend[0][0] == 1 and TOKEN not in (pend[0][1] or "")
+    assert pend and any(t == 1 for t, _ in pend) and not any(TOKEN in (e or "") for _, e in pend)
     fake.fora_do_ar = False
     novo = Bot(svc, Telegram(TOKEN, post=fake), env={}, clock=lambda: agora[0] + timedelta(minutes=2))   # "reinício"
-    assert novo.enviar_fila() >= 1
+    while novo.enviar_fila():                                 # entrega tudo o que ficou na fila
+        pass
     magnus = [t for _, t in fake.enviadas if "MAGNUS decidiu BUY" in t]
     assert len(magnus) == 1
     assert novo.enviar_fila() == 0                            # nada reenviado

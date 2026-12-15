@@ -474,6 +474,13 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     def sources():
         return svc.source_monitor.status()
 
+    # ---- Fases 18–19: diagnóstico, eficiência da IA, desempenho, oportunidades e ROI (somente leitura) ----
+    @api.get("/desempenho-ia")
+    def desempenho_ia(principal: Principal = Depends(admin)):
+        from palacio import desempenho_ia as d
+        return {"ia": d.auditoria_ia(svc), "financeiro": d.auditoria_financeira(svc),
+                "oportunidades": d.resumo_oportunidades(svc), "roi": d.roi_ia(svc), "agentes": d.diagnostico_agentes(svc)}
+
     # ---- Fase 17: relatório da manhã (gerado por cron na VPS; aqui só leitura do arquivo persistente) ----
     @api.get("/relatorio-manha")
     def relatorio_manha(dia: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"), principal: Principal = Depends(admin)):

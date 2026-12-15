@@ -4,7 +4,10 @@
 # O token só vai para /opt/palacio-quant-ai/.env (permissão 600). Nada é impresso nem enviado ao GitHub.
 set -euo pipefail
 cd /opt/palacio-quant-ai
-COMPOSE=(docker compose -f docker-compose.yml -f infra/docker-compose.vps.yml)
+# Fase 18: os mesmos arquivos e perfil da implantação. Com só dois arquivos o Compose chamava o frontend e o ollama
+# de "órfãos" (apenas aviso; nada era removido). Nunca usar --remove-orphans aqui.
+COMPOSE=(docker compose -f docker-compose.yml -f infra/docker-compose.vps.yml -f infra/docker-compose.frontend.yml
+         -f infra/docker-compose.sombra.yml --profile publico)
 
 IFS= read -rsp "Token do bot (do @BotFather; não aparece na tela): " TOKEN; echo
 if [[ ! "$TOKEN" =~ ^[0-9]{6,12}:[A-Za-z0-9_-]{30,64}$ ]]; then

@@ -119,6 +119,7 @@ class Intelligence:
         self._lock = threading.Lock()          # protege só os dicionários
         self._locks: dict[str, threading.Lock] = {}  # um por fonte: fonte lenta não bloqueia as outras
         self.errors: dict[str, str] = {}
+        self._seguidas_429: dict[str, int] = {}   # Fase 18: espera crescente para quem insiste em 429
 
     def _cached(self, name: str, load: Callable):
         with self._lock:
@@ -140,7 +141,13 @@ class Intelligence:
             # Falha também fica em cache, por pouco tempo, para não insistir a cada ciclo. Limite de requisições
             # (HTTP 429) espera o TTL inteiro: insistir só prolonga o bloqueio.
             erro = self.errors.get(name, "")
-            at = self._clock() - (0 if value is not None or "429" in erro else self._ttl * 0.9)
+            if value is not None or "429" not in erro:
+                self._seguidas_429.pop(name, None)
+                at = self._clock() - (0 if value is not None else self._ttl * 0.9)
+            else:
+                # Fase 18: 429 repetido (CoinDesk bloqueia o IP da VPS): TTL, 2×, 4× … até 12 h sem consultar.
+                k = self._seguidas_429[name] = self._seguidas_429.get(name, 0) + 1
+                at = self._clock() + min(self._ttl * 2 ** (k - 1), 43200) - self._ttl
             with self._lock:
                 self._cache[name] = (at, value)
             return value

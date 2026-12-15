@@ -6,6 +6,7 @@ em vez de inventar um número.
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import sqlite3
@@ -99,14 +100,8 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
             monitor = json.loads((Path(env["PALACIO_MONITOR_DIR"]) / "estado.json").read_text("utf-8"))
         except (OSError, ValueError):
             monitor = None
-    alertas = list(g.alerts()) + list((monitor or {}).get("problemas", []))
-    alertas += [f"agente {a['agente']}: {a['erro']}" for a in op["falhas"]["agentes"]]
-    alertas += [f"fonte {f['fonte']}: {f['estado']}" for f in op["falhas"]["fontes"]]
-    if op["disponibilidade"]["status"] != "ok":
-        alertas.append(f"serviço: {op['disponibilidade']['status']}")
-    ultima = op.get("ultima_reuniao")
-    if ultima and (ultima.get("idade_s") or 0) > 2 * 3600:
-        alertas.append(f"última reunião há {ultima['idade_s'] // 3600} h: trabalhador pode estar parado")
+    detalhados = alertas_estruturados(op, g.alerts(now), monitor)
+    alertas = [a["texto"] for a in detalhados]
     return {
         "gerado_em": now.isoformat(timespec="seconds"), "dinheiro_real": False,
         "agentes": {**op["agentes"], "aprendizado": aprendizado.desempenho_por_agente(svc.store, int(now.timestamp() * 1000))},
@@ -131,7 +126,55 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
         "monitor": {"em": monitor["em"], "problemas": monitor["problemas"]} if monitor else
                    {"situacao": "estado do monitor não montado neste serviço"},
         "fontes": op["fontes"], "alertas": list(dict.fromkeys(alertas)),
+        "alertas_detalhados": detalhados,
+        "falhas_recuperadas": op["falhas"]["agentes_recuperados"],
     }
+
+
+CONSELHO_ALTA = ("MAGNUS", "SUPERVISOR", "CHALLENGER", "STRATEGIST", "EXECUTOR", "GUARDIAN", "SHIELD", "CAPITAL")
+
+
+def alertas_estruturados(op: dict, ia_alertas: list[str], monitor: dict | None) -> list[dict]:
+    """Fase 18: cada alerta tem chave estável (para não repetir), gravidade, início (UTC) e ciclo. Só falhas ATIVAS:
+    o que já se recuperou fica em falhas_recuperadas, nunca aqui."""
+    out: list[dict] = []
+    for p in (monitor or {}).get("problemas", []):
+        out.append({"chave": "monitor:" + _hash(p), "gravidade": "alta", "origem": "monitor da VPS", "texto": p,
+                    "desde": (monitor or {}).get("em"), "ciclo": None})
+    for t in ia_alertas:
+        # chave sem os números: o mesmo aviso (teto diário, mensal ou de um agente) não se repete a cada centavo
+        out.append({"chave": "ia:" + _hash(re.sub(r"[\d.,]+", "#", t)), "gravidade": "media", "origem": "IA", "texto": t,
+                    "desde": None, "ciclo": None})
+    for a in op["falhas"]["agentes"]:
+        em = a.get("em")
+        out.append({"chave": f"agente:{a['agente']}", "gravidade": "alta" if a["agente"] in CONSELHO_ALTA else "media",
+                    "origem": f"agente {a['agente']}", "estado": a.get("estado"),
+                    "texto": f"agente {a['agente']}: {a['erro']}", "desde": em,
+                    "ciclo": (em[:13] + ":00Z") if em else None})
+    conectadas = {}
+    for f in op["fontes"]["detalhe"]:
+        if f["estado"] == "conectada":
+            conectadas.setdefault(f["agente"], []).append(f["fonte"])
+    for f in op["falhas"]["fontes"]:
+        alternativas = [x for x in conectadas.get(f["agente"], []) if x != f["fonte"]]
+        out.append({"chave": f"fonte:{f['fonte']}", "gravidade": "baixa" if alternativas else "media",
+                    "origem": f"fonte de {f['agente']}", "texto": f"fonte {f['fonte']}: {f['estado']}"
+                    + (f" ({f.get('ultimo_erro')})" if f.get("ultimo_erro") else "")
+                    + (f"; {f['agente']} segue com {len(alternativas)} outra(s) fonte(s)" if alternativas else ""),
+                    "desde": f.get("ultima_falha"), "ciclo": None})
+    if op["disponibilidade"]["status"] != "ok":
+        out.append({"chave": "servico", "gravidade": "alta", "origem": "serviço",
+                    "texto": f"serviço: {op['disponibilidade']['status']}", "desde": None, "ciclo": None})
+    ultima = op.get("ultima_reuniao")
+    if ultima and (ultima.get("idade_s") or 0) > 2 * 3600:
+        out.append({"chave": "reuniao_atrasada", "gravidade": "alta", "origem": "trabalhador", "desde": ultima.get("em"),
+                    "texto": f"última reunião há {ultima['idade_s'] // 3600} h: trabalhador pode estar parado", "ciclo": None})
+    return out
+
+
+def _hash(t: str) -> str:
+    import hashlib
+    return hashlib.sha256(t.encode()).hexdigest()[:12]
 
 
 CONSELHO = ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS")

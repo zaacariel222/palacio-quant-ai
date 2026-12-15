@@ -51,7 +51,7 @@ def main() -> int:
             p.add_argument("--days", type=int, default=365)
         else:
             p.add_argument("--strategy", choices=list(GRIDS), default="sma_cross")
-    for name in ("cycle", "worker", "healthcheck", "validate-binance", "halt", "resume", "telegram", "telegram-verificar", "relatorio-manha"):
+    for name in ("cycle", "worker", "healthcheck", "validate-binance", "halt", "resume", "telegram", "telegram-verificar", "relatorio-manha", "oportunidades"):
         p = commands.add_parser(name)
         if name == "halt":
             p.add_argument("--liquidate", action="store_true", help="encerra também as posições simuladas")
@@ -68,6 +68,9 @@ def main() -> int:
         return executar(args)
     if args.command == "worker":
         return run_worker()
+    if args.command == "oportunidades":
+        from palacio.desempenho_ia import main as oportunidades
+        return oportunidades()
     if args.command == "relatorio-manha":
         from palacio.relatorio_manha import main as manha
         return manha()

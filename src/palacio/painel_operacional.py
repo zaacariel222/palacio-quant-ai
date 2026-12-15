@@ -197,7 +197,14 @@ def operational_health(svc, env=None, now: datetime | None = None) -> dict:
                      "sha256_pacote": last_backup.get("sha256_pacote"), "evidencia": str(backups[-1].name)}
                     if last_backup else {"ultimo": None, "evidencia": "PALACIO_BACKUP_DIR não configurado ou vazio"}),
         "falhas": {"servico": health.get("errors"), "fontes": [s for s in sources if s["estado"] in ("indisponivel", "instavel")],
-                   "agentes": [{"agente": a["name"], "erro": a["last_error"], "em": a["last_error_at"]} for a in agents if a["last_error"]]},
+                   # Fase 18: só falha ATIVA (estado atual de erro/desconexão). Falha já superada vai para o histórico,
+                   # com a hora da falha e a da recuperação (antes, qualquer last_error virava alerta para sempre).
+                   "agentes": [{"agente": a["name"], "erro": a["last_error"] or a.get("unavailable_reason"),
+                                "em": a["last_error_at"], "estado": a["status"]}
+                               for a in agents if a["status"] in ("error", "disconnected")],
+                   "agentes_recuperados": [{"agente": a["name"], "erro": a["last_error"], "em": a["last_error_at"],
+                                            "recuperado_em": a.get("last_analysis_at"), "estado": a["status"]}
+                                           for a in agents if a["last_error"] and a["status"] not in ("error", "disconnected")]},
         "trabalhador_pesquisa": _worker_state(heartbeat, hb_age, _read_json(research_dir / "status.json") if research_dir else None),
         "parado_pelo_sistema": health.get("halted"),
     }

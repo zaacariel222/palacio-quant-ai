@@ -30,9 +30,11 @@ API = "https://api.telegram.org"
 TOKEN_RE = re.compile(r"^\d{6,12}:[A-Za-z0-9_-]{30,64}$")
 BRT = timezone(timedelta(hours=-3))
 LIMITE_POR_HORA = 20
+BATIMENTO = "/tmp/palacio-telegram-batimento"
 CODIGO_VALIDADE_S = 600
 CODIGO_TENTATIVAS = 5
-COMANDOS = ("status", "carteira", "agentes", "lucro", "risco", "reunioes", "estrategias", "custos", "relatorio", "ajuda")
+COMANDOS = ("status", "carteira", "agentes", "lucro", "risco", "reunioes", "estrategias", "custos", "relatorio", "ajuda",
+            "desempenho", "oportunidades", "decisoes", "memoria", "eficiencia", "roi", "diagnostico")
 TABELA = ("CREATE TABLE IF NOT EXISTS telegram_saida(chave TEXT PRIMARY KEY, texto TEXT, criada_em TEXT, "
           "tentativas INTEGER, proxima_em TEXT, enviada_em TEXT, erro TEXT)")
 
@@ -230,6 +232,10 @@ class Bot:
                 "/status — serviço, agentes, IA e Testnet\n/carteira — patrimônio e posições\n/agentes — estado dos 24 agentes\n"
                 "/lucro — rentabilidade e custos\n/risco — limites, drawdown e paradas\n/reunioes — últimas decisões do MAGNUS\n"
                 "/estrategias — candidatas e campeonato\n/custos — consumo da IA e tetos\n/relatorio — relatório executivo do dia\n"
+                "/desempenho — resultado desde a ativação da IA\n/oportunidades — decisões rejeitadas e seu resultado\n"
+                "/decisoes — WAIT, vetos e motivos\n/memoria — memórias registradas e consultadas\n"
+                "/eficiencia — chamadas válidas, truncadas e custo por agente\n/roi — retorno incremental da IA\n"
+                "/diagnostico — estado individual dos 24 agentes e alertas\n"
                 "/ajuda — esta lista\n\nCompra, venda, saque, risco e gastos NÃO podem ser alterados pelo Telegram. "
                 "Dinheiro real: desligado.")
 
@@ -320,6 +326,82 @@ class Bot:
                 f"Mês: US$ {_num(mes.get('custo_usd', mes.get('cost_usd')), 4)} de US$ {_num(g.monthly_ceiling, 2)}\n"
                 f"Chamadas pagas autorizadas: {'sim' if g.budget().paid_calls_authorized else 'não'} (só pelo painel, com 2FA)")
 
+    # ---------- Fases 18–19 (somente leitura) ----------
+    def cmd_desempenho(self) -> str:
+        from palacio.desempenho_ia import diagnostico_financeiro_texto
+        return diagnostico_financeiro_texto(self.svc, self.env, self.agora())
+
+    def cmd_oportunidades(self) -> str:
+        from palacio.desempenho_ia import resumo_oportunidades
+        r = resumo_oportunidades(self.svc)
+        linhas = [f"Oportunidades (hipóteses pré-registradas): {r['registradas']} · pendentes {r['pendentes']}"]
+        for h, d in r["por_horizonte"].items():
+            linhas.append(f"• {h}: {d['avaliadas']} avaliadas ({d['pre_registradas_avaliadas']} pré-registradas, "
+                          f"{d['retroativas_avaliadas']} retroativas) · média líquida {d['retorno_liquido_medio_pct']}% · {d['vereditos']}")
+        linhas += [f"• {u['ativo']} {u['h']}h {u['direcao']} ({u['origem']}{', retroativa' if u['retroativo'] else ''}): "
+                   f"{u['veredito'] or 'aguardando horizonte'}" + (f" {u['retorno_liquido_pct']}%" if u['avaliada'] else "")
+                   for u in r["ultimas"][-6:]]
+        return "\n".join(linhas + ["", r["limitacao"]])
+
+    def cmd_decisoes(self) -> str:
+        from palacio.desempenho_ia import auditoria_financeira
+        f = auditoria_financeira(self.svc, now=self.agora())
+        ops = "".join(f"\n• {_brt(o['em'])} {o['ativo']} {o['acao']} · risco {'aprovou' if o['aprovada_pelo_risco'] else 'vetou' if o['aprovada_pelo_risco'] is False else '—'}"
+                      for o in f["oportunidades_identificadas_pelo_conselho"][-8:])
+        return (f"Decisões desde a ativação da IA: {f['reunioes']} reuniões · {f['acoes']}\nWAIT por tipo: {f['wait_por_tipo']}\n"
+                f"Motivos do conselho para WAIT: {f['motivos_wait_do_conselho']}\nRisco: {f['risco']}" + (ops or "\nNenhuma ordem proposta."))
+
+    def cmd_memoria(self) -> str:
+        from palacio.desempenho_ia import diagnostico_agentes
+        d = diagnostico_agentes(self.svc, self.agora())
+        linhas = [f"• {a['agente']}: {a['memorias_registradas']} registradas · consulta {a['memorias_consultadas_por_chamada']} própria(s)"
+                  f" + {a['memoria_coletiva_consultada']} coletiva(s)" for a in d]
+        sem_uso = [a["agente"] for a in d if a["memorias_registradas"] and not a["memorias_consultadas_por_chamada"]]
+        return ("Memória dos agentes\n" + "\n".join(linhas)
+                + f"\n\nGravam sem consultar ({len(sem_uso)}): {', '.join(sem_uso)} — agentes de cálculo; a memória deles é trilha de auditoria.")
+
+    def cmd_eficiencia(self) -> str:
+        from palacio.desempenho_ia import auditoria_ia
+        r = auditoria_ia(self.svc, None, self.agora())
+        linhas = [f"IA desde {_brt(r['desde'])}: {r['chamadas']} chamadas · {r['validas']} válidas · {r['truncadas_ou_invalidas']} "
+                  f"truncadas/inválidas · US$ {_num(r['custo_usd'], 4)} (desperdício US$ {_num(r['custo_desperdicado_usd'], 4)})",
+                  f"Tokens: entrada {r['tokens_entrada']} · saída {r['tokens_saida']} ({r['tokens_origem']})",
+                  f"Custo por reunião com IA: US$ {r['custo_por_reuniao_com_ia_usd']} ({r['reunioes_com_ia']} reuniões)",
+                  f"Média diária US$ {r['projecao']['media_diaria_observada_usd']} · mensal sem teto US$ {r['projecao']['projecao_mensal_sem_teto_usd']}"
+                  f" · tetos US$ {r['projecao']['teto_diario_usd']}/dia e {r['projecao']['teto_mensal_usd']}/mês"]
+        linhas += [f"• {k}: {v['validas']}/{v['chamadas']} válidas · US$ {_num(v['custo_usd'], 4)} · entrada {v['entrada_pct_dos_tokens']}% · "
+                   f"{v['latencia_mediana_ms']} ms" for k, v in r["por_agente"].items()]
+        if r["projecao"]["observacao"]:
+            linhas.append(r["projecao"]["observacao"])
+        return "\n".join(linhas)
+
+    def cmd_roi(self) -> str:
+        from palacio.desempenho_ia import roi_ia
+        r = roi_ia(self.svc, self.env, self.agora())
+        cart = "\n".join(f"• {k}: {_num(v['patrimonio'])} ({v['resultado_pct']}%)" for k, v in r["carteiras"].items())
+        inc = r.get("incremental") or {}
+        return (f"Retorno da IA (custo total US$ {_num(r['custo_ia_total_usd'], 4)})\n{cart}\n"
+                f"Incremental líquido (base {inc.get('capital_de_referencia', '—')}): {inc.get('incremental_liquido', '—')} · "
+                f"por dólar de IA: {inc.get('resultado_por_dolar_de_ia', '—')}\n{r['conclusao']}\n"
+                f"Limites mantidos: US$ {r['limites_mantidos']['diario_usd']}/dia e US$ {r['limites_mantidos']['mensal_usd']}/mês.\n{r['limitacao']}")
+
+    def cmd_diagnostico(self) -> str:
+        from palacio.desempenho_ia import diagnostico_agentes
+        c = self._central()
+        d = diagnostico_agentes(self.svc, self.agora())
+        linhas = [f"Diagnóstico — {self.agora().astimezone(BRT):%d/%m %H:%M} BRT"]
+        for a in d:
+            ia = f" · IA {a['custo_ia']['chamadas']}x US$ {_num(a['custo_ia']['usd'], 4)}" if a["custo_ia"]["chamadas"] else ""
+            linhas.append(f"• {a['agente']} ({a['estado']}): última válida {_brt(a['ultima_execucao_valida'])}"
+                          f" · acerto {a['contribuicao']['taxa_de_acerto_pct']}%{ia}"
+                          + (" · " + "; ".join(a["achados"])[:80] if a["achados"] else ""))
+        ativos = c.get("alertas_detalhados", [])
+        linhas.append(f"\nAlertas ATIVOS: {len(ativos)}" + "".join(f"\n⚠️ [{x['gravidade']}] {x['texto'][:150]}" for x in ativos))
+        rec = c.get("falhas_recuperadas", [])
+        if rec:
+            linhas.append(f"Falhas históricas já recuperadas: {', '.join(sorted({r['agente'] for r in rec}))}")
+        return "\n".join(linhas)
+
     def cmd_relatorio(self, dia: date | None = None) -> str:
         from palacio.relatorio_diario import relatorio
         return relatorio(self.svc, dia, self.env, self.agora())["texto"][:3900]
@@ -339,10 +421,57 @@ class Bot:
         db = self.store.db
         self._put("cursor_fill", db.execute("SELECT COALESCE(MAX(id),0) FROM fills")[0][0])
         self._put("cursor_reuniao", db.execute("SELECT COALESCE(MAX(id),0) FROM audit WHERE event='meeting'")[0][0])
-        self._put("alertas", [])
-        self._put("erros_agentes", sorted(a["name"] for a in self.svc.office.snapshot() if a["status"] == "error"))
+        self._put("alertas", None)
+        self._put("resumo_vinculo_feito", False)
+        self._put("alertas_ativos", {})        # no vínculo: as falhas ATIVAS vão num resumo só; histórico não é enviado
         camp = self._campeonato() or {}
         self._put("vereditos", {k: _base(v) for k, v in camp.get("vereditos", {}).items()})
+
+    def _alertas(self, c: dict, agora: datetime) -> int:
+        n = 0
+        ativos = {a["chave"]: a for a in c.get("alertas_detalhados", [])}
+        antes = self._get("alertas_ativos")
+        if antes is None:
+            # Migração (Fase 16 → 18): a lista antiga guardava textos. O que foi avisado e já não está ativo recebe
+            # um aviso único de que era histórico/resolvido; o que segue ativo não é repetido.
+            velhos = self._get("alertas") or []
+            textos_ativos = {a["texto"] for a in ativos.values()}
+            resolvidos = [t for t in velhos if t not in textos_ativos]
+            if resolvidos:
+                n += self.enfileirar(f"migracao18:{agora:%Y%m%d}", "✅ Correção dos alertas recebidos no vínculo: "
+                                     f"{len(resolvidos)} eram falhas HISTÓRICAS, já recuperadas antes do envio:\n"
+                                     + "\n".join(f"• {t[:150]}" for t in resolvidos[:12])
+                                     + "\nOs alertas agora mostram início (BRT), ciclo, gravidade e estado atual.")
+            antes = {k: {**a, "avisado_em": agora.isoformat()} for k, a in ativos.items() if a["texto"] in velhos}
+            self._put("alertas", None)
+        novos = [a for k, a in ativos.items() if k not in antes]
+        if novos and not antes and not self._get("resumo_vinculo_feito"):
+            self._put("resumo_vinculo_feito", True)
+            n += self.enfileirar(f"resumo_vinculo:{agora:%Y%m%d%H%M}", "📋 Falhas ATIVAS neste momento:\n"
+                                 + "\n".join(self._linha_alerta(a) for a in novos))
+        else:
+            for a in novos:
+                n += self.enfileirar(f"alerta:{a['chave']}:{a.get('desde') or agora.isoformat()}",
+                                     f"⚠️ [{a['gravidade'].upper()}] Falha ativa — {a['origem']}\n{self._linha_alerta(a)}")
+        recup = {r["agente"]: r for r in c.get("falhas_recuperadas", [])}
+        for k, a in antes.items():
+            if k in ativos:
+                continue
+            r = recup.get(k.split(":", 1)[1]) if k.startswith("agente:") else None
+            fim = (f"; última análise válida {_brt(r['recuperado_em'])}" if r and r.get("recuperado_em") else "")
+            n += self.enfileirar(f"recuperado:{k}:{a.get('desde') or a.get('avisado_em')}",
+                                 f"✅ Recuperado — {a['origem']}\nFalha iniciada {_brt(a.get('desde'))}"
+                                 f"{' (ciclo ' + _brt(a['ciclo']) + ')' if a.get('ciclo') else ''} resolvida{fim}. "
+                                 f"Estado atual: normal (verificado {agora.astimezone(BRT):%d/%m %H:%M} BRT).")
+        self._put("alertas_ativos", {k: {**a, "avisado_em": (antes.get(k) or {}).get("avisado_em", agora.isoformat())}
+                                     for k, a in ativos.items()})
+        return n
+
+    @staticmethod
+    def _linha_alerta(a: dict) -> str:
+        return (f"{a['texto'][:300]}\nGravidade: {a['gravidade']} · início: {_brt(a.get('desde'))}"
+                + (f" · ciclo {_brt(a['ciclo'])}" if a.get("ciclo") else "")
+                + (f" · estado atual: {a['estado']}" if a.get("estado") else " · estado atual: ativo"))
 
     def verificar(self) -> int:
         """Uma rodada: gera as notificações novas (cada uma com chave única). Devolve quantas entraram na fila."""
@@ -370,24 +499,10 @@ class Bot:
                                      f"(WAIT por segurança): {m['decision'].get('rationale', '')[:300]}")
             cur = rid
         self._put("cursor_reuniao", cur)
-        # 3) alertas da Central (risco, IA, fontes, VPS, backups, trabalhador): só quando aparecem e quando somem
-        c = self._central()
-        antes, agora_al = set(self._get("alertas", [])), set(c["alertas"])
-        for a in sorted(agora_al - antes):
-            n += self.enfileirar(f"alerta:{_h(a)}:{agora:%Y%m%d%H}", f"⚠️ Alerta: {a}")
-        for a in sorted(antes - agora_al):
-            n += self.enfileirar(f"resolvido:{_h(a)}:{agora:%Y%m%d%H}", f"✅ Resolvido: {a}")
-        self._put("alertas", sorted(agora_al))
-        # 4) falhas e recuperação dos agentes
-        erros_antes = set(self._get("erros_agentes", []))
-        snap = {a["name"]: a for a in self.svc.office.snapshot()}
-        erros = {k for k, a in snap.items() if a["status"] == "error"}
-        for k in sorted(erros - erros_antes):
-            n += self.enfileirar(f"agente_erro:{k}:{agora:%Y%m%d%H}", f"⚠️ Agente {k} falhou: {(snap[k].get('unavailable_reason') or '')[:200]}")
-        for k in sorted(erros_antes - erros):
-            if snap.get(k, {}).get("status") in ("idle", "working"):
-                n += self.enfileirar(f"agente_ok:{k}:{agora:%Y%m%d%H}", f"✅ Agente {k} recuperado: voltou a concluir as análises.")
-        self._put("erros_agentes", sorted(erros))
+        # 3) Fase 18: alertas ATIVOS da Central (agentes, fontes, IA, VPS, backups, trabalhador) com gravidade, início
+        #    em Brasília e ciclo. Um alerta é enviado quando abre e uma vez quando se recupera; enquanto continua
+        #    ativo, não se repete (chave = origem + início).
+        n += self._alertas(self._central(), agora)
         # 5) drawdown e parada da carteira
         w = self.svc.wallet()
         for limiar in (3, 5, 8):
@@ -414,8 +529,10 @@ class Bot:
         teto, gasto = g.cost_ceiling or 0, float(g.usage(agora).get("cost_usd") or 0)
         for frac in (0.5, 0.8, 1.0):
             if teto and gasto >= frac * teto:
+                # Fase 18: o marco (50/80/100%) só dispara o aviso; o texto mostra o consumo efetivo.
                 n += self.enfileirar(f"ia:{agora:%Y%m%d}:{int(frac * 100)}", f"🤖 IA: US$ {_num(gasto, 4)} hoje = "
-                                     f"{int(frac * 100)}% do teto diário (US$ {_num(teto)}). Acima do teto, nada é chamado.")
+                                     f"{_num(100 * gasto / teto)}% do teto diário de US$ {_num(teto)} (marco de "
+                                     f"{int(frac * 100)}% atingido às {agora.astimezone(BRT):%H:%M} BRT). Acima do teto, nada é chamado.")
         # 8) novas estratégias candidatas (mudança real de veredito no campeonato, não o contador de dias)
         camp = self._campeonato() or {}
         antes_v = self._get("vereditos", {})
@@ -428,6 +545,10 @@ class Bot:
         brt = agora.astimezone(BRT)
         if brt.hour >= 21:
             n += self.enfileirar(f"relatorio:{brt.date()}", self.cmd_relatorio(brt.date()))
+            try:
+                n += self.enfileirar(f"diagnostico_financeiro:{brt.date()}", self.cmd_desempenho())
+            except Exception as exc:  # noqa: BLE001 — o relatório principal já foi
+                log.warning("telegram: diagnóstico financeiro indisponível: %s", exc)
         return n
 
     # ---------- laço do serviço ----------
@@ -459,6 +580,10 @@ class Bot:
                     proxima = time.monotonic() + 60
                 self.enviar_fila()
                 self._put("batimento", self.agora().isoformat())
+                try:   # Fase 18: batimento local para o healthcheck do contêiner (a imagem testa a porta 8000)
+                    Path(BATIMENTO).write_text(self.agora().isoformat())
+                except OSError:
+                    pass
                 falhas = 0
             except TelegramErro as exc:
                 falhas += 1
@@ -468,6 +593,15 @@ class Bot:
                 falhas += 1
                 log.exception("telegram: erro inesperado (%s)", type(exc).__name__)
                 time.sleep(min(300, 5 * 2 ** falhas))
+
+
+def _brt(iso: str | None) -> str:
+    if not iso:
+        return "sem registro"
+    try:
+        return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(BRT).strftime("%d/%m %H:%M BRT")
+    except ValueError:
+        return str(iso)
 
 
 def _h(texto: str) -> str:

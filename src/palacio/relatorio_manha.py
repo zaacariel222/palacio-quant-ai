@@ -191,6 +191,17 @@ def salvar(r: dict, env=None) -> Path:
 
 def main(horas: int = 24) -> int:
     from palacio.service import Service
-    r = gerar(Service(), horas=horas)
-    print(json.dumps({"ok": True, "arquivo": str(salvar(r)), "reunioes": r["reunioes"]["total"]}, ensure_ascii=False))
+    svc = Service()
+    r = gerar(svc, horas=horas)
+    arquivo = salvar(r)
+    enviado = False
+    try:   # Fase 18: o relatório das 07h também vai ao Telegram vinculado (fila persistente; o serviço entrega)
+        from palacio.telegram_bot import Bot
+        b = Bot(svc, None)
+        dia = datetime.fromisoformat(r["gerado_em"]).astimezone(BRT).date()
+        enviado = b.enfileirar(f"manha:{dia}", r["texto"][:3900])
+    except Exception:  # noqa: BLE001
+        enviado = False
+    print(json.dumps({"ok": True, "arquivo": str(arquivo), "reunioes": r["reunioes"]["total"],
+                      "telegram_enfileirado": enviado}, ensure_ascii=False))
     return 0
