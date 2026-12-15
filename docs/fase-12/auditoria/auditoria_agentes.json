@@ -1,0 +1,720 @@
+{
+ "reunioes": 20,
+ "linhas": 480,
+ "regra_reproduz_decisao_gravada": "20/20",
+ "amostra_minima": 30,
+ "agentes": {
+  "ATLAS": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "AUDITOR": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": "consome a decisão; avaliado por execução/auditoria"
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "CAPITAL": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "CHALLENGER": {
+   "reunioes": 20,
+   "validas": 0,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 0,
+    "sinais": {},
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": false,
+   "fonte_indisponivel": true,
+   "motivo_indisponivel": "agente desconectado (claude: chave ausente no servidor)"
+  },
+  "CHRONOS": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "EINSTEIN": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 19,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "EXECUTOR": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": "consome a decisão; avaliado por execução/auditoria"
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "FLOW": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "GUARDIAN": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "LEVELS": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 16,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "LEVIATHAN": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 3,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "MACRO": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "MAGNUS": {
+   "reunioes": 20,
+   "validas": 0,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 0,
+    "sinais": {},
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": false,
+   "fonte_indisponivel": true,
+   "motivo_indisponivel": "agente desconectado (claude: chave ausente no servidor)"
+  },
+  "MULTIVERSE": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "NEURAL": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "ORACLE": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 6,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "PULSE": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "SENTINEL": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 1,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "SHIELD": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 2,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": true
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "STRATEGIST": {
+   "reunioes": 20,
+   "validas": 0,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 0,
+    "sinais": {},
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": false,
+   "fonte_indisponivel": true,
+   "motivo_indisponivel": "agente desconectado (claude: chave ausente no servidor)"
+  },
+  "SUPERVISOR": {
+   "reunioes": 20,
+   "validas": 0,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 0,
+    "sinais": {},
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": false,
+   "fonte_indisponivel": true,
+   "motivo_indisponivel": "agente desconectado (claude: chave ausente no servidor)"
+  },
+  "TREND": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "SELL": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "VISION": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 0,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  },
+  "VOLUME": {
+   "reunioes": 20,
+   "validas": 20,
+   "influencia_loo": {
+    "decisoes_alteradas": 0,
+    "reunioes": 20,
+    "taxa": 0.0,
+    "potencial_se_trend_buy": 7,
+    "nota": null
+   },
+   "qualidade": {
+    "situacao": "sem amostra suficiente (0 de 30 sinais resolvidos)"
+   },
+   "evita_prejuizo": {
+    "queda_evitada_pct": 0.0,
+    "alta_perdida_pct": 0.0
+   },
+   "repete_informacao": {
+    "resumos_distintos": 20,
+    "sinais": {
+     "WAIT": 20
+    },
+    "sinal_igual_a": null,
+    "constante": false
+   },
+   "custo_ia_usd": 0.0,
+   "memoria_sem_uso": true,
+   "fonte_indisponivel": false,
+   "motivo_indisponivel": null
+  }
+ }
+}
