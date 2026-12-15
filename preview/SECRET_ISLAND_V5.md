@@ -103,6 +103,18 @@ PalacioQuantAI.resume()            // volta ao relógio normal
   `secret-island.js` (ilha/oceano são geometria e shaders procedurais,
   sem dependências além do Three.js).
 
+## Passe de realismo
+
+- Pós-processamento cinematográfico nas qualidades média/alta/ultra:
+  bloom (logotipo, luminárias, sol), vinheta e gradação de cor.
+- Texturas procedurais geradas em canvas (sem arquivos externos): detalhe
+  do terreno e das copas, asfalto, mármore com veios, madeira do deck e do
+  píer, casca das árvores e palmeiras.
+- Copas em cachos de três esferas por árvore, palmeiras com 11 folhas e
+  cocos, oceano com normais de detalhe em três escalas e brilho solar,
+  perspectiva aérea no horizonte, pintura automotiva com clearcoat e
+  vidro com reflexo reforçado.
+
 ## Desempenho
 
 - Qualidades baixa/média/alta/ultra + modo automático adaptativo por FPS

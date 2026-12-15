@@ -15,6 +15,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 
 const params = new URLSearchParams(location.search)
 const $ = (id) => document.getElementById(id)
@@ -23,6 +28,68 @@ const lerp = (a, b, t) => a + (b - a) * t
 const smooth = (t) => t * t * (3 - 2 * t)
 const rand = (() => { let s = 20261214; return () => (s = (s * 16807) % 2147483647) / 2147483647 })()
 const FH = 3.4 // pé-direito
+/* texturas procedurais (sem arquivos externos): detalhe, asfalto, mármore, madeira, casca */
+function canvasTexture(size, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = size
+  draw(c.getContext('2d'), size)
+  const t = new THREE.CanvasTexture(c)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry)
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+const detailTex = canvasTexture(256, (g, n) => {
+  g.fillStyle = '#e3e3e3'; g.fillRect(0, 0, n, n)
+  for (let i = 0; i < 900; i++) {
+    const v = 150 + Math.floor(rand() * 105)
+    g.fillStyle = `rgba(${v},${v},${v},.26)`
+    g.beginPath(); g.arc(rand() * n, rand() * n, 1 + rand() * 7, 0, 7); g.fill()
+  }
+  for (let i = 0; i < 2600; i++) {
+    const v = 110 + Math.floor(rand() * 145)
+    g.fillStyle = `rgba(${v},${v},${v},.42)`; g.fillRect(rand() * n, rand() * n, 1.6, 1.6)
+  }
+}, 70, 70)
+const asphaltTex = canvasTexture(256, (g, n) => {
+  g.fillStyle = '#33373e'; g.fillRect(0, 0, n, n)
+  for (let i = 0; i < 5200; i++) {
+    const v = 38 + Math.floor(rand() * 70)
+    g.fillStyle = `rgb(${v},${v + 3},${v + 8})`; g.fillRect(rand() * n, rand() * n, 1.8, 1.8)
+  }
+  for (let i = 0; i < 26; i++) {
+    g.fillStyle = 'rgba(18,20,24,.35)'
+    g.beginPath(); g.ellipse(rand() * n, rand() * n, 14 + rand() * 40, 6 + rand() * 16, rand() * 3, 0, 7); g.fill()
+  }
+})
+const marbleTex = canvasTexture(512, (g, n) => {
+  g.fillStyle = '#e9e4d8'; g.fillRect(0, 0, n, n)
+  for (let i = 0; i < 46; i++) {
+    g.strokeStyle = i % 5 ? 'rgba(140,138,128,.4)' : 'rgba(180,150,95,.45)'
+    g.lineWidth = 0.7 + rand() * 1.8; g.beginPath()
+    let x = rand() * n, y = 0; g.moveTo(x, y)
+    while (y < n) { y += 18 + rand() * 30; x += (rand() - 0.5) * 64; g.lineTo(x, y) }
+    g.stroke()
+  }
+}, 3, 3)
+const woodTex = canvasTexture(256, (g, n) => {
+  g.fillStyle = '#84643f'; g.fillRect(0, 0, n, n)
+  for (let y = 0; y < n; y += 32) {
+    g.fillStyle = `rgba(${105 + rand() * 40},${74 + rand() * 26},${42 + rand() * 16},.85)`
+    g.fillRect(0, y, n, 30)
+    g.fillStyle = 'rgba(40,26,14,.8)'; g.fillRect(0, y + 30, n, 2)
+    for (let i = 0; i < 26; i++) {
+      g.strokeStyle = 'rgba(70,48,26,.35)'; g.lineWidth = 1; g.beginPath()
+      const yy = y + 3 + rand() * 26; g.moveTo(0, yy); g.bezierCurveTo(n * .3, yy + rand() * 4 - 2, n * .7, yy + rand() * 4 - 2, n, yy); g.stroke()
+    }
+  }
+}, 3, 3)
+const barkTex = canvasTexture(128, (g, n) => {
+  g.fillStyle = '#5d4630'; g.fillRect(0, 0, n, n)
+  for (let i = 0; i < 130; i++) {
+    g.strokeStyle = `rgba(${34 + rand() * 60},${24 + rand() * 40},${14 + rand() * 24},.8)`
+    g.lineWidth = 1 + rand() * 3; g.beginPath()
+    const x = rand() * n; g.moveTo(x, 0); g.lineTo(x + (rand() - .5) * 22, n); g.stroke()
+  }
+}, 2, 3)
 const DEPT_NAMES = ['Recepção e Inteligência de Mercado', 'Análise Técnica', 'Inteligência Quantitativa',
   'Proteção Patrimonial', 'Conselho Executivo', 'Execução e Auditoria']
 const DEPT_FLOOR = { '01_inteligencia_de_mercado': 1, '02_analise_tecnica': 2, '03_inteligencia_quantitativa': 3,
@@ -38,7 +105,7 @@ renderer.toneMappingExposure = 1.08
 renderer.outputColorSpace = THREE.SRGBColorSpace
 
 const scene = new THREE.Scene()
-scene.fog = new THREE.Fog(0xcfe4f2, 180, 900)
+scene.fog = new THREE.Fog(0xcfe4f2, 165, 840)
 const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 2400)
 camera.position.set(150, 42, 190)
 const controls = new OrbitControls(camera, canvas)
@@ -48,6 +115,28 @@ controls.dampingFactor = 0.06
 controls.maxPolarAngle = Math.PI * 0.515
 controls.minDistance = 4
 controls.maxDistance = 420
+
+/* pós-processamento cinematográfico: bloom + vinheta + gradação (média/alta/ultra) */
+const composer = new EffectComposer(renderer)
+composer.addPass(new RenderPass(scene, camera))
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.55, 0.82)
+composer.addPass(bloomPass)
+const gradePass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv);
+      float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+      c.rgb = mix(vec3(lum), c.rgb, 1.13);                    // saturação
+      c.rgb = (c.rgb - 0.5) * 1.1 + 0.5;                     // contraste suave
+      c.rgb += vec3(0.012, 0.004, -0.01) * smoothstep(0.4, 1.0, lum); // altas luzes quentes
+      float d = distance(vUv, vec2(0.5, 0.46));
+      c.rgb *= 1.0 - smoothstep(0.52, 0.98, d) * 0.34;        // vinheta
+      gl_FragColor = c; }`,
+})
+composer.addPass(gradePass)
+composer.addPass(new OutputPass())
+let postEnabled = true
 
 const pmrem = new THREE.PMREMGenerator(renderer)
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
@@ -61,7 +150,9 @@ sun.shadow.mapSize.set(2048, 2048)
 sun.shadow.camera.left = -70; sun.shadow.camera.right = 70
 sun.shadow.camera.top = 70; sun.shadow.camera.bottom = -70
 sun.shadow.camera.near = 10; sun.shadow.camera.far = 420
-sun.shadow.bias = -0.0006
+sun.shadow.bias = -0.0004
+sun.shadow.normalBias = 0.025
+sun.shadow.radius = 4
 scene.add(sun, sun.target)
 const moon = new THREE.DirectionalLight(0x9db8e8, 0)
 moon.position.set(-60, 90, -40)
@@ -83,7 +174,8 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1100, 32, 18), new THREE.Sha
     void main(){ float h = clamp(vDir.y, -0.08, 1.0);
       vec3 col = mix(horizonColor, topColor, pow(max(h,0.0), 0.55));
       float d = max(dot(normalize(vDir), normalize(sunDir)), 0.0);
-      col += sunColor * (pow(d, 700.0) * 2.4 + pow(d, 24.0) * 0.28) * sunI;
+      col += sunColor * (pow(d, 900.0) * 3.6 + pow(d, 180.0) * 0.55 + pow(d, 18.0) * 0.22) * sunI;
+      col = mix(col, horizonColor * 1.04, pow(1.0 - max(h, 0.0), 7.0) * 0.55);
       gl_FragColor = vec4(col, 1.0); }`,
 }))
 scene.add(sky)
@@ -108,8 +200,8 @@ function cloudTexture() {
   const g = c.getContext('2d')
   for (let i = 0; i < 46; i++) {
     const x = 40 + rand() * 176, y = 96 + rand() * 64, r = 18 + rand() * 42
-    const gr = g.createRadialGradient(x, y, 0, x, y, r)
-    gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)')
+    const gr = g.createRadialGradient(x, y - r * 0.25, 0, x, y, r)
+    gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(0.65, 'rgba(232,238,246,.34)'); gr.addColorStop(1, 'rgba(198,210,226,0)')
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill()
   }
   return new THREE.CanvasTexture(c)
@@ -159,8 +251,8 @@ function terrainHeight(x, z) {
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position
   const colors = new Float32Array(pos.count * 3)
-  const cSand = new THREE.Color(0xe9dcbc), cGrass = new THREE.Color(0x3d7434),
-    cForest = new THREE.Color(0x1f4d27), cRock = new THREE.Color(0x7a766c), cDeep = new THREE.Color(0xcbbd97)
+  const cSand = new THREE.Color(0xe9dcbc), cGrass = new THREE.Color(0x4a7d3e),
+    cForest = new THREE.Color(0x2b5c31), cRock = new THREE.Color(0x7a766c), cDeep = new THREE.Color(0xcbbd97)
   const tmp = new THREE.Color()
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), h = terrainHeight(x, z)
@@ -174,7 +266,7 @@ function terrainHeight(x, z) {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
   geo.computeVertexNormals()
-  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 }))
+  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTex, bumpMap: detailTex, bumpScale: 0.55, roughness: 0.97, metalness: 0 }))
   terrain.receiveShadow = true
   scene.add(terrain)
 }
@@ -182,8 +274,8 @@ function terrainHeight(x, z) {
 /* ------------------------------------------------------------- oceano */
 const oceanUniforms = {
   uTime: { value: 0 },
-  uDeep: { value: new THREE.Color(0x0a3d5c) },
-  uShallow: { value: new THREE.Color(0x2fa8b8) },
+  uDeep: { value: new THREE.Color(0x06304e) },
+  uShallow: { value: new THREE.Color(0x1b8aa0) },
   uSky: { value: new THREE.Color(0xbfe0f2) },
   uSunDir: { value: new THREE.Vector3(0.5, 0.7, 0.3) },
   uSunColor: { value: new THREE.Color(0xffe9bb) },
@@ -209,15 +301,24 @@ const ocean = new THREE.Mesh(new THREE.PlaneGeometry(2200, 2200, 150, 150), new 
     varying vec3 vWorld; varying vec3 vNormalW;
     void main(){ float r = length(vWorld.xz);
       vec3 viewDir = normalize(cameraPosition - vWorld);
-      vec3 n = normalize(vNormalW + vec3(sin(vWorld.x*0.32+uTime*1.4)*0.022, 0.0, cos(vWorld.z*0.29-uTime*1.2)*0.022));
+      vec2 p1 = vWorld.xz * 0.55 + vec2(uTime * 0.55, uTime * 0.32);
+      vec2 p2 = vWorld.xz * 1.45 - vec2(uTime * 0.8, -uTime * 0.5);
+      vec2 p3 = vWorld.xz * 3.6 + vec2(-uTime * 1.4, uTime * 1.1);
+      vec3 detail = vec3(sin(p1.x) * cos(p1.y) * 0.05 + sin(p2.x * 1.7) * 0.03 + sin(p3.x + p3.y) * 0.016, 0.0,
+                         cos(p1.y) * sin(p1.x) * 0.05 + cos(p2.y * 1.6) * 0.03 + cos(p3.y - p3.x) * 0.016);
+      float detailFade = exp(-length(vWorld.xz - cameraPosition.xz) * 0.004);
+      vec3 n = normalize(vNormalW + detail * (0.25 + 0.75 * detailFade));
       float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);
       vec3 base = mix(uShallow, uDeep, smoothstep(78.0, 190.0, r));
       vec3 col = mix(base, uSky, clamp(fres*0.5 + 0.05, 0.0, 1.0));
       vec3 hv = normalize(viewDir + normalize(uSunDir));
-      col += uSunColor * pow(max(dot(n, hv), 0.0), 240.0) * 1.6;
+      float spec = max(dot(n, hv), 0.0);
+      col += uSunColor * (pow(spec, 620.0) * 2.6 + pow(spec, 60.0) * 0.16) * (1.0 - uNight * 0.85);
       float foamBand = smoothstep(97.0, 88.0, r) * smoothstep(76.0, 86.0, r);
       float foam = foamBand * smoothstep(0.35, 0.95, sin(r*1.35 - uTime*1.9 + sin(atan(vWorld.z, vWorld.x)*14.0)*1.6) * 0.5 + 0.5);
-      col = mix(col, vec3(0.97), foam * 0.42);
+      float foamNoise = sin(vWorld.x * 2.3 + uTime * 2.0) * sin(vWorld.z * 2.7 - uTime * 1.6);
+      col = mix(col, vec3(0.97), foam * (0.34 + 0.3 * smoothstep(-0.4, 0.9, foamNoise)));
+      col = mix(col, uSky, smoothstep(320.0, 950.0, r) * 0.55); // perspectiva aérea
       col *= 1.0 - uNight * 0.72;
       float alpha = mix(0.88, 0.97, smoothstep(80.0, 170.0, r));
       gl_FragColor = vec4(col, alpha); }`,
@@ -266,16 +367,24 @@ let treeCanopy, palmFronds
     !(Math.abs(x) < 33 && z > -24 && z < 36) && Math.hypot(x - 50, z - 30) > 13 && Math.hypot(x + 40, z + 24) > 9)
   const trunkGeo = new THREE.CylinderGeometry(0.14, 0.3, 3.4, 6); trunkGeo.translate(0, 1.7, 0)
   const trunks = new THREE.InstancedMesh(trunkGeo,
-    new THREE.MeshStandardMaterial({ color: 0x5d4630, roughness: 1 }), spots.length)
+    new THREE.MeshStandardMaterial({ map: barkTex, color: 0xe0c9a8, roughness: 1 }), spots.length)
   const canopyGeo = new THREE.IcosahedronGeometry(2.15, 1); canopyGeo.translate(0, 4.4, 0); canopyGeo.scale(1, 0.82, 1)
   treeCanopy = new THREE.InstancedMesh(canopyGeo,
-    addWind(new THREE.MeshStandardMaterial({ color: 0xa8bfa5, roughness: 0.95, flatShading: true }), 0.02), spots.length)
+    addWind(new THREE.MeshStandardMaterial({ color: 0xc9dbc2, map: detailTex, bumpMap: detailTex, bumpScale: 0.8, roughness: 0.95, flatShading: true }), 0.02), spots.length * 3)
   spots.forEach(([x, h, z], i) => {
     const s = 0.75 + rand() * 1.15
     dummy.position.set(x, h - 0.15, z); dummy.rotation.set((rand() - 0.5) * 0.09, rand() * 6.28, (rand() - 0.5) * 0.09)
     dummy.scale.setScalar(s); dummy.updateMatrix()
-    trunks.setMatrixAt(i, dummy.matrix); treeCanopy.setMatrixAt(i, dummy.matrix)
-    treeCanopy.setColorAt(i, col.setHSL(0.32 + rand() * 0.05, 0.58, 0.13 + rand() * 0.1))
+    trunks.setMatrixAt(i, dummy.matrix)
+    const baseHue = 0.31 + rand() * 0.06
+    for (let k = 0; k < 3; k++) {
+      const off = k === 0 ? [0, 0, 0] : [(rand() - 0.5) * 2.6, -0.7 - rand() * 0.9, (rand() - 0.5) * 2.6]
+      dummy.position.set(x + off[0] * s, h - 0.15 + off[1] * s, z + off[2] * s)
+      dummy.rotation.set(rand() * 3, rand() * 6.28, rand() * 3)
+      dummy.scale.setScalar(s * (k === 0 ? 1 : 0.58 + rand() * 0.3)); dummy.updateMatrix()
+      treeCanopy.setMatrixAt(i * 3 + k, dummy.matrix)
+      treeCanopy.setColorAt(i * 3 + k, col.setHSL(baseHue + rand() * 0.03, 0.44, (k === 0 ? 0.2 : 0.145) + rand() * 0.09))
+    }
   })
   trunks.castShadow = treeCanopy.castShadow = true
   vegGroup.add(trunks, treeCanopy)
@@ -287,30 +396,39 @@ let treeCanopy, palmFronds
   const allPalms = palms.concat(manualPalms)
   const pTrunkGeo = new THREE.CylinderGeometry(0.13, 0.26, 6.4, 7); pTrunkGeo.translate(0, 3.2, 0)
   const pTrunks = new THREE.InstancedMesh(pTrunkGeo,
-    new THREE.MeshStandardMaterial({ color: 0x8a6f4d, roughness: 1 }), allPalms.length)
+    new THREE.MeshStandardMaterial({ map: barkTex, color: 0xecd8b4, roughness: 1 }), allPalms.length)
   const leafShape = new THREE.Shape()
   leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(0.34, 1.5, 0.05, 3.1); leafShape.quadraticCurveTo(-0.3, 1.5, 0, 0)
   const leafGeo = new THREE.ShapeGeometry(leafShape, 6)
   leafGeo.rotateX(-Math.PI / 2)
   palmFronds = new THREE.InstancedMesh(leafGeo,
-    addWind(new THREE.MeshStandardMaterial({ color: 0x2e7d3b, roughness: 0.9, side: THREE.DoubleSide }), 0.05),
-    allPalms.length * 8)
+    addWind(new THREE.MeshStandardMaterial({ color: 0x46a354, roughness: 0.9, side: THREE.DoubleSide }), 0.05),
+    allPalms.length * 11)
   let fi = 0
   allPalms.forEach(([x, h, z], i) => {
     const s = 0.8 + rand() * 0.55, tilt = (rand() - 0.5) * 0.24, rot = rand() * 6.28
     dummy.position.set(x, h - 0.1, z); dummy.rotation.set(tilt, rot, tilt * 0.7); dummy.scale.setScalar(s)
     dummy.updateMatrix(); pTrunks.setMatrixAt(i, dummy.matrix)
     const top = new THREE.Vector3(0, 6.4, 0).applyEuler(dummy.rotation).multiplyScalar(s).add(dummy.position)
-    for (let k = 0; k < 8; k++) {
+    for (let k = 0; k < 11; k++) {
       dummy.position.copy(top)
-      dummy.rotation.set(-(0.3 + rand() * 0.34), (k / 8) * Math.PI * 2 + rand() * 0.4, 0, 'YXZ')
+      dummy.rotation.set(-(0.22 + rand() * 0.5), (k / 11) * Math.PI * 2 + rand() * 0.35, 0, 'YXZ')
       dummy.scale.set(s * 1.5, s, s * (0.95 + rand() * 0.3)); dummy.updateMatrix()
       palmFronds.setMatrixAt(fi, dummy.matrix)
-      palmFronds.setColorAt(fi++, col.setHSL(0.34 + rand() * 0.04, 0.6, 0.16 + rand() * 0.09))
+      palmFronds.setColorAt(fi++, col.setHSL(0.34 + rand() * 0.04, 0.46, 0.22 + rand() * 0.1))
     }
   })
   pTrunks.castShadow = palmFronds.castShadow = true
   vegGroup.add(pTrunks, palmFronds)
+  const coconuts = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8),
+    new THREE.MeshStandardMaterial({ color: 0x6b7a35, roughness: 0.85 }), allPalms.length * 3)
+  let ci = 0
+  for (const [x, h, z] of allPalms) for (let k = 0; k < 3; k++) {
+    dummy.position.set(x + (rand() - .5) * .7, h + 5.6 + rand() * .5, z + (rand() - .5) * .7)
+    dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(0.85 + rand() * 0.5); dummy.updateMatrix()
+    coconuts.setMatrixAt(ci++, dummy.matrix)
+  }
+  vegGroup.add(coconuts)
   // rochas naturais
   const rocks = scatter(210, (x, z, h) => (h > -1.4 && h < 1.1) || h > 12)
   const rockMesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0),
@@ -376,7 +494,7 @@ function ribbon(points, width, mat, closed = false, yOff = 0.07) {
   scene.add(mesh)
   return curve
 }
-const asphalt = new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.92 })
+const asphalt = new THREE.MeshStandardMaterial({ map: asphaltTex, bumpMap: asphaltTex, bumpScale: 0.25, roughness: 0.94 })
 ribbon(roadCurve.points, 5.6, asphalt, true)
 ribbon([new THREE.Vector3(24, 0, 27), new THREE.Vector3(38, 0, 34), new THREE.Vector3(47, 0, 33)], 4.4, asphalt) // heliponto
 ribbon([new THREE.Vector3(37, 0, 13), new THREE.Vector3(50, 0, 30), new THREE.Vector3(58, 0, 48), new THREE.Vector3(63, 0, 60)], 4.4, asphalt) // marina
@@ -398,7 +516,7 @@ ribbon([new THREE.Vector3(-27, 0, -25), new THREE.Vector3(-34, 0, -18), new THRE
 
 /* praça de mármore, fonte e escultura */
 const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af5f, metalness: 0.95, roughness: 0.24 })
-const marbleMat = new THREE.MeshStandardMaterial({ color: 0xe8e4da, roughness: 0.32, metalness: 0.05 })
+const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.2, metalness: 0.04, envMapIntensity: 0.9 })
 let sculpture, fountainJets
 {
   const plaza = new THREE.Mesh(new THREE.BoxGeometry(34, 0.18, 13), marbleMat)
@@ -474,7 +592,7 @@ let barrierArm
 let yacht
 {
   const marina = new THREE.Group()
-  const wood = new THREE.MeshStandardMaterial({ color: 0x7a5c3e, roughness: 0.9 })
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.3, roughness: 0.85 })
   for (let i = 0; i < 16; i++) {
     const plank = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.16, 1.05), wood)
     plank.position.set(63 + i * 0.82, 0.55, 60 + i * 0.82)
@@ -680,9 +798,10 @@ async function buildBuilding() {
       o.castShadow = true; o.receiveShadow = true
       const m = o.material
       if (m && m.transparent && /vidro|glass/i.test(o.name + (m.name || ''))) {
-        m.roughness = 0.06; m.metalness = 0.15; m.envMapIntensity = 1.6
+        m.roughness = 0.04; m.metalness = 0.2; m.envMapIntensity = 2.3; if (m.color) m.color.set(0xcfe2ec)
         if (!glassMats.includes(m)) glassMats.push(m)
       }
+      if (m && m.isMeshStandardMaterial && !m.transparent) { m.envMapIntensity = 0.85 }
       if (/^luminaria/.test(o.name) && m && 'emissive' in m) {
         m.emissive = new THREE.Color(0xffe6b8); m.emissiveIntensity = 0.25
         if (!lampMatsIndoor.includes(m)) lampMatsIndoor.push(m)
@@ -725,10 +844,12 @@ async function buildBuilding() {
   scene.add(garden)
   // cobertura executiva: piscina de borda infinita
   const deck = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.32, 6.6),
-    new THREE.MeshStandardMaterial({ color: 0x8a6a48, roughness: 0.75 }))
+    new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.3, roughness: 0.7 }))
   deck.position.set(0, 20.72, -3.2); deck.castShadow = deck.receiveShadow = true; scene.add(deck)
+  const poolTex = detailTex.clone(); poolTex.repeat.set(3, 2); poolTex.needsUpdate = true
+  window.__poolTex = poolTex
   const poolWater = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 4.9),
-    new THREE.MeshPhysicalMaterial({ color: 0x27b6c9, roughness: 0.04, transparent: true, opacity: 0.9 }))
+    new THREE.MeshPhysicalMaterial({ color: 0x27b6c9, map: poolTex, roughness: 0.04, transparent: true, opacity: 0.92, envMapIntensity: 1.6 }))
   poolWater.rotation.x = -Math.PI / 2; poolWater.position.set(0, 21.02, -3.2)
   poolWater.name = 'poolWater'; scene.add(poolWater)
   const poolGlass = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.85, 0.08),
@@ -909,9 +1030,13 @@ async function buildVehicles() {
         o.castShadow = true
         if (/wheel/.test(o.name)) wheels.push(o)
         if (o.name === 'body' && o.material) {
+          o.material = new THREE.MeshPhysicalMaterial({ color: def.color, metalness: 0.35, roughness: 0.34,
+            clearcoat: 1, clearcoatRoughness: 0.07, envMapIntensity: 1.7 })
+        } else if (o.material && o.material.isMeshStandardMaterial) {
           o.material = o.material.clone()
-          o.material.color = new THREE.Color(def.color)
-          o.material.metalness = 0.75; o.material.roughness = 0.22; o.material.envMapIntensity = 1.5
+          o.material.envMapIntensity = 1.25
+          if (/wheel|tire|pneu/i.test(o.name)) { o.material.color.set(0x17181a); o.material.roughness = 0.96 }
+          else if (o.material.transparent) { o.material.roughness = 0.05; o.material.envMapIntensity = 2 }
         }
       }
     })
@@ -969,9 +1094,9 @@ function brasiliaHour() {
   return h + m / 60
 }
 const PALETTES = {
-  day: { top: 0x2f6fb4, horizon: 0xcfe4f2, sun: 0xfff2dd, hemi: 0.72, sunI: 2.25, fog: 0xcfe4f2, exposure: 0.98 },
-  sunset: { top: 0x3d5a8a, horizon: 0xeaa06e, sun: 0xffb36b, hemi: 0.55, sunI: 1.7, fog: 0xe8b48a, exposure: 1.02 },
-  night: { top: 0x04101f, horizon: 0x10263e, sun: 0x9db8e8, hemi: 0.22, sunI: 0.12, fog: 0x0a1a2c, exposure: 0.92 },
+  day: { top: 0x1e5da6, horizon: 0xa9cde8, sun: 0xfff2dd, hemi: 0.66, sunI: 2.35, fog: 0xb4d2e8, exposure: 0.9 },
+  sunset: { top: 0x2e4a78, horizon: 0xe08d54, sun: 0xffb36b, hemi: 0.5, sunI: 1.8, fog: 0xdda27c, exposure: 0.94 },
+  night: { top: 0x030c1a, horizon: 0x0d2036, sun: 0x9db8e8, hemi: 0.18, sunI: 0.1, fog: 0x081626, exposure: 0.84 },
 }
 function applyTimeOfDay() {
   const hour = timeMode === 'auto' ? brasiliaHour() : fixedHour
@@ -1006,7 +1131,7 @@ function applyTimeOfDay() {
   oceanUniforms.uSunColor.value.copy(mix3('sun'))
   oceanUniforms.uSky.value.copy(mix3('horizon'))
   oceanUniforms.uNight.value = Math.pow(nightFactor, 1.5)
-  for (const pl of interiorLights) pl.intensity = nightFactor * 55 + sunsetFactor * 18
+  for (const pl of interiorLights) pl.intensity = nightFactor * 34 + sunsetFactor * 12
   for (const m of lampHeads) m.emissiveIntensity = nightFactor * 3.4
   for (const m of lampMatsIndoor) m.emissiveIntensity = 0.25 + nightFactor * 1.5
   for (const m of logoMats) m.opacity = 0.72 + nightFactor * 0.28
@@ -1027,6 +1152,8 @@ const instancedMax = new Map()
 function applyQuality(name) {
   effectiveQuality = name
   const q = QUALITY[name]
+  postEnabled = name !== 'baixa'
+  bloomPass.strength = name === 'ultra' ? 0.34 : name === 'alta' ? 0.28 : 0.22
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.pr))
   renderer.shadowMap.enabled = q.shadows
   if (sun.shadow.mapSize.x !== q.shadow) {
@@ -1082,7 +1209,7 @@ const VIEWS = {
   marina: [new THREE.Vector3(46, 14, 92), new THREE.Vector3(72, 2, 70)],
   heliponto: [new THREE.Vector3(30, 18, 58), new THREE.Vector3(50, 4, 30)],
   cobertura: [new THREE.Vector3(20, 30, 26), new THREE.Vector3(0, 20.6, -2)],
-  veiculos: [new THREE.Vector3(-13, 8, 50), new THREE.Vector3(3, 1, 28)],
+  veiculos: [new THREE.Vector3(0, 11, 49), new THREE.Vector3(2, 1, 27)],
   funcionarios: [new THREE.Vector3(13, 16.5, 15), new THREE.Vector3(-3, 14.6, 0)],
 }
 function goFloor(n) {
@@ -1384,6 +1511,7 @@ function tick(dt, rawDt, render = true) {
   elapsed += dt
   windUniform.value = elapsed
   oceanUniforms.uTime.value = elapsed
+  if (window.__poolTex) { window.__poolTex.offset.set(elapsed * 0.014, elapsed * 0.009) }
   waterfallUniforms.uTime.value = elapsed
   if (buildingMixer) buildingMixer.update(dt)
   const camDist = camera.position.length()
@@ -1489,10 +1617,12 @@ function tick(dt, rawDt, render = true) {
   }
   if (bench.active && bench.real > bench.seconds && bench.frames.length >= 4) finishBenchmark()
   if (controls.enabled) controls.update()
-  if (render) renderer.render(scene, camera)
+  if (render) { if (postEnabled) composer.render(); else renderer.render(scene, camera) }
 }
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false)
+  composer.setPixelRatio(renderer.getPixelRatio())
+  composer.setSize(innerWidth, innerHeight)
   camera.aspect = innerWidth / innerHeight
   camera.updateProjectionMatrix()
 }
