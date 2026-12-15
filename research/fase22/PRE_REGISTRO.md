@@ -121,3 +121,17 @@ O mesmo pipeline roda nos 6 ativos já examinados, só para comparação, marcad
 - não acrescenta candidatas depois de ver resultados;
 - não troca o critério depois de ver resultados;
 - não usa dados sintéticos como evidência. Os testes automáticos do código usam séries artificiais só para verificar a mecânica.
+
+## Emenda 1 — 15/12/2026, depois dos resultados confirmatórios (não altera o veredito)
+
+1. **Correções de execução, sem efeito no método:**
+   - o download foi interrompido duas vezes: por limite de tempo e por um símbolo com caracteres não-ASCII;
+   - ele foi retomado reaproveitando os CSV já gravados (candles fechados não mudam);
+   - a primeira execução da avaliação não conseguiu gravar a saída por permissão de pasta e foi repetida sem mudança no código. Nenhum número foi visto antes da repetição.
+2. **Defeito de dados descoberto depois dos resultados:** três ativos têm saltos impossíveis, por reutilização de ticker ou redenominação:
+   - LUNAUSDT: +17.739.900% num dia;
+   - COCOSUSDT: +129.440%;
+   - DREPUSDT: +10.658%.
+
+   O pré-registro não tinha regra para isso. Eles inflam os retornos absolutos (o critério A7 e o CAGR).
+3. Uma checagem de sensibilidade **posterior** sem esses 3 ativos foi feita e publicada. Ela é **exploratória**: não pode aprovar nenhuma estratégia, porque o critério não muda depois de ver resultados.
