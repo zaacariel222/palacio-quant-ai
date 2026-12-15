@@ -17,6 +17,7 @@ Cada carteira tem banco próprio; nada é replicado nas carteiras das contas nem
 from __future__ import annotations
 
 import argparse
+import statistics
 import hashlib
 import json
 import os
@@ -27,13 +28,18 @@ from decimal import ROUND_DOWN, Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from estrategias import adaptativa  # noqa: E402
+from estrategias import adaptativa, sma  # noqa: E402
 
 H_MS, DIA_MS = 3_600_000, 86_400_000
 ATIVOS = ("BTCUSDT", "ETHUSDT")
 CAPITAL = Decimal("10000")
 ADAPTATIVA = {"nome": "adaptativa_grok", "versao": "1.0", "janela": 20, "vol_max": 0.02, "tendencia_min": 0.001,
               "tf": "1d", "ativos": list(ATIVOS), "origem": "research/grok/phase09/adaptive.py (4dbd855)"}
+# Fase 12: SMA 10/30 diária em sombra. Candidata histórica em ETH e SOL (laboratório, Holm); NUNCA promovida.
+SMA1030 = {"nome": "sma_10_30", "versao": "1.0", "rapida": 10, "lenta": 30, "tf": "1d", "ativos": list(ATIVOS),
+           "origem": "laboratório Fase 11: candidata em ETH e SOL; aqui nos mesmos ativos do campeonato"}
+SMA1030_ES = {"nome": "sma_10_30_eth_sol", "versao": "1.0", "rapida": 10, "lenta": 30, "tf": "1d",
+              "ativos": ["ETHUSDT", "SOLUSDT"], "origem": "laboratório Fase 11: p_holm 0,0315 (ETH) e 0,0392 (SOL)"}
 REGRAS = {"nome": "regras_sem_ia", "versao": "1.0", "regra": "pipeline.decide com rules_fallback (TREND; objeções de "
           "todos os relatórios; SENTINEL); travas oficiais", "ativos": list(ATIVOS)}
 
@@ -168,28 +174,75 @@ def rodar_regras(pasta: Path, reunioes: list[tuple[int, dict]], klines_fn=klines
     return {"processadas": len(novas), "operacoes": ops, "ultima_reuniao": int(c.store.get("ultima_reuniao") or 0)}
 
 
-def rodar_adaptativa(pasta: Path, agora: datetime, klines_fn=klines) -> dict:
+def _rodar_diaria(pasta: Path, agora: datetime, params: dict, f, minimo: int, klines_fn=klines) -> dict:
+    """Uma decisão por dia, no último candle diário FECHADO; posição 1 = comprar (se fora), 0 = zerar."""
     import numpy as np
-    c = Carteira(pasta, ADAPTATIVA)
+    c = Carteira(pasta, params)
     dia = agora.date().isoformat()
     if c.store.get("ultimo_dia") == dia:
         return {"dia": dia, "situacao": "já registrado hoje"}
     agora_ms = int(agora.timestamp() * 1000)
-    f = adaptativa(ADAPTATIVA["janela"], ADAPTATIVA["vol_max"], ADAPTATIVA["tendencia_min"])
     precos, sinais, ops = {}, {}, []
-    for s in ATIVOS:
+    for s in params["ativos"]:
         ks = [k for k in klines_fn(s, "1d", agora_ms, 120) if int(k[0]) + DIA_MS <= agora_ms]
         fech = np.array([float(k[4]) for k in ks])
-        pos = f(fech)[-1] if len(fech) > ADAPTATIVA["janela"] else 0.0
+        pos = f(fech)[-1] if len(fech) > minimo else 0.0
         precos[s] = Decimal(str(ks[-1][4]))
         sinais[s] = {"sinal": "comprado" if pos else "fora", "ultimo_candle": int(ks[-1][0]), "preco": str(precos[s])}
         acao = "BUY" if pos else "CLOSE"
-        op = c.operar(acao, s, precos[s], _vol(ks), agora, f"adaptativa:{s}:{dia}:{acao}", f"adaptativa {sinais[s]['sinal']}")
+        prefixo = "adaptativa" if params is ADAPTATIVA else params["nome"]   # chave antiga preservada
+        op = c.operar(acao, s, precos[s], _vol(ks), agora, f"{prefixo}:{s}:{dia}:{acao}",
+                      f"{'adaptativa' if params is ADAPTATIVA else params['nome']} {sinais[s]['sinal']}")
         if op:
             ops.append(op)
     linha = {**c.marcar(precos, agora.isoformat()), "dia": dia, "sinais": sinais, "ordens": ops}
     c.store.put("ultimo_dia", dia)
     return linha
+
+
+def rodar_adaptativa(pasta: Path, agora: datetime, klines_fn=klines) -> dict:
+    f = adaptativa(ADAPTATIVA["janela"], ADAPTATIVA["vol_max"], ADAPTATIVA["tendencia_min"])
+    return _rodar_diaria(pasta, agora, ADAPTATIVA, f, ADAPTATIVA["janela"], klines_fn)
+
+
+def rodar_sma1030(pasta: Path, agora: datetime, klines_fn=klines) -> dict:
+    return {p["nome"]: _rodar_diaria(pasta, agora, p, sma(p["rapida"], p["lenta"]), p["lenta"], klines_fn)
+            for p in (SMA1030, SMA1030_ES)}
+
+
+def metricas(store) -> dict:
+    """Fase 12: métricas do campeonato a partir do diário e das ordens da própria carteira."""
+    import math
+    diario = list(reversed(store.events("diario", None)))
+    por_dia: dict[str, float] = {}
+    for d in diario:
+        por_dia[d["quando"][:10]] = float(d["patrimonio"])
+    serie = [float(CAPITAL)] + list(por_dia.values())
+    r = [b / a - 1 for a, b in zip(serie, serie[1:]) if a]
+    fechadas = [float(x[0]) for x in store.db.execute("SELECT realized_pnl FROM fills WHERE realized_pnl IS NOT NULL")]
+    ganhos, perdas = [x for x in fechadas if x > 0], [-x for x in fechadas if x < 0]
+    dp = statistics.pstdev(r) if len(r) > 1 else 0.0
+    neg = [x for x in r if x < 0]
+    dd_neg = math.sqrt(sum(x * x for x in neg) / len(r)) if r and neg else 0.0
+    media = sum(r) / len(r) if r else 0.0
+    # Tempo de recuperação: maior número de dias abaixo do pico anterior.
+    pico, abaixo, pior = serie[0], 0, 0
+    for v in serie:
+        if v >= pico:
+            pico, abaixo = v, 0
+        else:
+            abaixo += 1
+            pior = max(pior, abaixo)
+    hoje = r[-1] * 100 if r else 0.0
+    return {"dias": len(r), "resultado_dia_pct": round(hoje, 4),
+            "resultado_acumulado_pct": round((serie[-1] / serie[0] - 1) * 100, 4),
+            "operacoes_fechadas": len(fechadas),
+            "taxa_de_acerto": round(len(ganhos) / len(fechadas), 4) if fechadas else None,
+            "profit_factor": round(sum(ganhos) / sum(perdas), 4) if perdas else (None if not ganhos else "∞"),
+            "expectativa_por_operacao": round(sum(fechadas) / len(fechadas), 4) if fechadas else None,
+            "sharpe_anual": round(media / dp * math.sqrt(365), 3) if dp else None,
+            "sortino_anual": round(media / dd_neg * math.sqrt(365), 3) if dd_neg else None,
+            "dias_maximos_abaixo_do_pico": pior}
 
 
 def ler_reunioes(desde_id: int = 0) -> list[tuple[int, dict]]:
@@ -242,14 +295,19 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
     """Relatório diário: referências com entrada persistida e marcação a mercado."""
     from palacio.store import Store
     linhas = {}
+    mets = {}
     for nome, arq in (("regras_sem_ia", f"regras_sem_ia_v{REGRAS['versao']}.db"),
                       ("adaptativa_grok", f"adaptativa_grok_v{ADAPTATIVA['versao']}.db"),
-                      ("sma_20_50", "sma2050_v1.0.db")):
+                      ("sma_20_50", "sma2050_v1.0.db"),
+                      ("sma_10_30", f"sma_10_30_v{SMA1030['versao']}.db"),
+                      ("sma_10_30_eth_sol", f"sma_10_30_eth_sol_v{SMA1030_ES['versao']}.db")):
         if (pasta / arq).exists():
             st = Store(pasta / arq)
             ev = st.events("diario", 1) or st.events("diario_sma2050", 1)
             if ev:
                 linhas[nome] = ev[0]
+                if st.events("diario", 1):
+                    mets[nome] = metricas(st)
     ref = Store(pasta / "referencias.db")
     entrada = ref.get("entrada") or {s: str(precos_hoje[s]) for s in ATIVOS}
     ref.put("entrada", entrada)
@@ -265,7 +323,9 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
     else:
         out.append("| 1. Sistema atual (oficial) | indisponível | — | — | — | — | — |")
     out.append("| 2. Sistema com IA | não simulada | aguardando autorização da IA paga | | | | |")
-    for nome, rot in (("sma_20_50", "3. SMA 20/50"), ("adaptativa_grok", "4. Adaptativa (Grok)"), ("regras_sem_ia", "+ Regras sem IA")):
+    for nome, rot in (("regras_sem_ia", "2b. Sistema sem IA generativa (regras)"), ("sma_20_50", "3. SMA 20/50"),
+                      ("sma_10_30", "3b. SMA 10/30 (BTC/ETH)"), ("sma_10_30_eth_sol", "3c. SMA 10/30 (ETH/SOL, candidata)"),
+                      ("adaptativa_grok", "4. Adaptativa (Grok)")):
         l = linhas.get(nome)
         if not l:
             out.append(f"| {rot} | sem registro ainda | | | | | |")
@@ -278,9 +338,36 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
     out += ["| 6. Caixa | 10,000.00 | +0.0000% | 0% | 0% | 0 | 0 |", "",
             "Referências marcadas a mercado com taxa de 0,10% e derrapagem de 0,05% na compra. "
             "Sem venda ou custo de saída. As carteiras podem ter datas de início diferentes.", "",
-            "Período ainda curto: nenhuma diferença aqui é estatisticamente significativa. Nenhuma estratégia é promovida."]
+            "Período ainda curto: nenhuma diferença aqui é estatisticamente significativa. Nenhuma estratégia é promovida.", "",
+            "## Métricas por carteira (prospectivo, em sombra)", "",
+            "| Carteira | Dias | Dia | Acumulado | Acerto | Profit Factor | Expectativa/op | Sharpe | Sortino | Dias abaixo do pico |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for nome, m in mets.items():
+        fmt = lambda v: "—" if v is None else v
+        out.append(f"| {nome} | {m['dias']} | {m['resultado_dia_pct']:+.4f}% | {m['resultado_acumulado_pct']:+.4f}% | "
+                   f"{fmt(m['taxa_de_acerto'])} | {fmt(m['profit_factor'])} | {fmt(m['expectativa_por_operacao'])} | "
+                   f"{fmt(m['sharpe_anual'])} | {fmt(m['sortino_anual'])} | {m['dias_maximos_abaixo_do_pico']} |")
+    out += ["", "Sharpe e Sortino com menos de 30 dias não têm valor estatístico; aparecem só para acompanhamento.",
+            "Custo de API: 0 (IA paga não autorizada). Resultados separados: **histórico** = laboratório "
+            "(/var/lib/palacio-laboratorio/dados/relatorios); **prospectivo** = esta tabela; **Testnet** = ainda sem "
+            "chave conectada, nenhuma ordem."]
     destino = pasta / "comparacao"
     destino.mkdir(exist_ok=True)
+    # Fase 12: ranking legível pela Central (ordenado pelo resultado líquido; caixa e referências incluídas).
+    ranking = [{"carteira": n, "patrimonio": float(l["patrimonio"]), "resultado_liquido_pct": l["resultado_liquido_pct"],
+                "drawdown_pct": l.get("drawdown_pct"), "operacoes": l.get("operacoes", len(l.get("ordens", []))),
+                "metricas": mets.get(n)} for n, l in linhas.items()]
+    if sis and sis.get("equity") is not None:
+        ranking.append({"carteira": "sistema_oficial", "patrimonio": float(sis["equity"]),
+                        "resultado_liquido_pct": round((float(sis["equity"]) / 10000 - 1) * 100, 4)})
+    for n, (valor, resultado, _) in zip(("comprar_e_manter_100", "comprar_e_manter_5_por_ativo"), referencias):
+        ranking.append({"carteira": n, "patrimonio": float(valor), "resultado_liquido_pct": round(float(resultado), 4)})
+    ranking.append({"carteira": "caixa", "patrimonio": 10000.0, "resultado_liquido_pct": 0.0})
+    ranking.sort(key=lambda r: r["resultado_liquido_pct"], reverse=True)
+    (destino / f"{agora.date().isoformat()}.json").write_text(json.dumps(
+        {"dia": agora.date().isoformat(), "tipo": "prospectivo (sombra)", "ranking": ranking,
+         "aviso": "período curto: sem significância estatística; nenhuma estratégia é promovida"},
+        ensure_ascii=False, indent=1), encoding="utf-8")
     arq = destino / f"{agora.date().isoformat()}.md"
     arq.write_text("\n".join(out) + "\n", encoding="utf-8")
     return arq
@@ -291,7 +378,8 @@ def main():
     ap.add_argument("--pasta", type=Path, default=Path("/estrategias"))
     a = ap.parse_args()
     agora = datetime.now(timezone.utc)
-    print(json.dumps({"regras": rodar_regras(a.pasta, ler_reunioes()), "adaptativa": rodar_adaptativa(a.pasta, agora)},
+    print(json.dumps({"regras": rodar_regras(a.pasta, ler_reunioes()), "adaptativa": rodar_adaptativa(a.pasta, agora),
+                      "sma_10_30": rodar_sma1030(a.pasta, agora)},
                      ensure_ascii=False, default=str))
     precos = {s: ultimo_fechamento(klines(s, "1d", int(agora.timestamp() * 1000), 2), int(agora.timestamp() * 1000)) for s in ATIVOS}
     print(comparacao(a.pasta, agora, ler_sistema(), precos))

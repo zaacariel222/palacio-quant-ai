@@ -116,3 +116,31 @@ def test_saldo_ausente_nao_vira_perda(tmp_path):
     precos = {a: D("100") for a in cart.ATIVOS}
     caminho = cart.comparacao(tmp_path, datetime.now(timezone.utc), [{"equity": None}], precos)
     assert "Sistema atual (oficial) | indisponível" in caminho.read_text(encoding="utf-8")
+
+
+def test_fase12_sma1030_em_sombra_e_metricas(tmp_path, monkeypatch):
+    monkeypatch.setattr(cart.Carteira, "__init__", _init_com_limites(cart.Carteira.__init__))
+    dia = 86_400_000
+    agora = datetime(2026, 12, 15, 0, 15, tzinfo=timezone.utc)
+    sobe = lambda s, iv, fim, lim=1000: ks(int(agora.timestamp() * 1000) // dia * dia, 60, 100, 0.003, dia)
+    r = cart.rodar_sma1030(tmp_path, agora, sobe)
+    assert set(r) == {"sma_10_30", "sma_10_30_eth_sol"}
+    assert r["sma_10_30_eth_sol"]["sinais"]["SOLUSDT"]["sinal"] == "comprado"
+    assert all(o["aprovada"] for o in r["sma_10_30"]["ordens"])
+    # dia seguinte em queda forte: a média rápida cruza para baixo e a carteira zera com prejuízo registrado
+    depois = agora + timedelta(days=1)
+    r2 = cart.rodar_sma1030(tmp_path, depois, lambda s, iv, fim, lim=1000: [
+        *ks(int(agora.timestamp() * 1000) // dia * dia, 60, 100, 0.003, dia)[1:],
+        [int(agora.timestamp() * 1000) // dia * dia, "60", "61", "59", "60", "10",
+         int(agora.timestamp() * 1000) // dia * dia + dia - 1]])
+    from palacio.store import Store
+    st = Store(tmp_path / "sma_10_30_v1.0.db")
+    m = cart.metricas(st)
+    assert m["dias"] == 2 and m["resultado_acumulado_pct"] < 0
+    assert m["operacoes_fechadas"] == (2 if r2["sma_10_30"]["ordens"] else 0)
+    if m["operacoes_fechadas"]:
+        assert m["taxa_de_acerto"] == 0 and m["expectativa_por_operacao"] < 0 and m["profit_factor"] == 0
+    md = cart.comparacao(tmp_path, depois, [{"equity": "10000"}],
+                         {"BTCUSDT": D("60"), "ETHUSDT": D("60")}).read_text(encoding="utf-8")
+    assert "3b. SMA 10/30 (BTC/ETH)" in md and "3c. SMA 10/30 (ETH/SOL, candidata)" in md
+    assert "Profit Factor" in md and "Testnet" in md
