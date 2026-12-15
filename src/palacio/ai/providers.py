@@ -142,7 +142,10 @@ class Provider:
             if self.style == "anthropic":
                 if data.get("stop_reason") in ("refusal", "max_tokens"):
                     # Já foi cobrada: devolve o consumo para registrar, e o texto vazio cai em "formato inválido".
-                    return Completion(text="", input_tokens=data["usage"]["input_tokens"],
+                    # Fase 17: o texto parcial segue junto: se já contiver um JSON completo ele é aproveitado; se não,
+                    # o início vira evidência no registro de erro.
+                    parcial = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+                    return Completion(text=parcial, input_tokens=data["usage"]["input_tokens"],
                                       output_tokens=data["usage"]["output_tokens"], provider=self.name, model=model,
                                       stop_reason=data.get("stop_reason"))
                 text = "".join(b["text"] for b in data["content"] if b["type"] == "text")

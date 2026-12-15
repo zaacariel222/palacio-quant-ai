@@ -167,3 +167,27 @@ def test_conselho_recebe_alertas_de_aprendizado(engine):
     pipeline, broker, _ = build(engine, Store(), post, ENV, monthly=20.0, por_evento=False)
     pipeline.run(ctx(broker, [100 + i * 0.1 for i in range(300)]))
     assert corpos and all("agentes_em_deterioracao" in c for c in corpos)
+
+
+def test_fase17_corte_com_json_completo_e_aproveitado_e_sem_json_deixa_evidencia(engine):
+    """Reuniões 04:00 e 05:00 de 15/12: saída parou no teto. Aproveita JSON completo; senão registra o início."""
+    store = Store()
+    completo = '{"summary": "Tendência neutra.", "signal": "WAIT", "objections": [], "uncertainties": []}\n\nExplicação longa'
+
+    def corte_com_json(*a):
+        return {"content": [{"type": "text", "text": completo}], "stop_reason": "max_tokens",
+                "usage": {"input_tokens": 1000, "output_tokens": 700}}
+    _, _, g = build(engine, store, corte_com_json, ENV, monthly=20.0)
+    assert g.ask("MAGNUS", "s", {}).summary == "Tendência neutra."
+
+    def corte_sem_json(*a):
+        return {"content": [{"type": "text", "text": "Vou analisar os dados com cuidado. Primeiro"}], "stop_reason": "max_tokens",
+                "usage": {"input_tokens": 1000, "output_tokens": 700}}
+    _, _, g = build(engine, Store(), corte_sem_json, ENV, monthly=20.0)
+    with pytest.raises(AIError, match='teto de saída.*início da resposta: "Vou analisar'):
+        g.ask("MAGNUS", "s", {})
+
+
+def test_fase17_instrucao_limita_o_tamanho_da_resposta():
+    from palacio.ai.gateway import INSTRUCTIONS
+    assert "no máximo 2 frases" in INSTRUCTIONS and "Nada fora do JSON" in INSTRUCTIONS
