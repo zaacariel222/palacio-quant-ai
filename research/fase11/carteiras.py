@@ -208,8 +208,38 @@ def ler_sistema() -> list[dict]:
             "SELECT payload FROM audit WHERE event='equity' ORDER BY id").fetchall()]
 
 
+def ultimo_fechamento(velas, agora_ms):
+    """Usa somente o último dia UTC completo. Recusa série atrasada."""
+    esperado = agora_ms // 86_400_000 * 86_400_000 - 1
+    for vela in reversed(velas):
+        if int(vela[6]) == esperado:
+            preco = Decimal(str(vela[4]))
+            if preco.is_finite() and preco > 0:
+                return preco
+    raise ValueError("Sem fechamento diário válido para a referência")
+
+
+def referencia_compra(entrada, atuais, fracao):
+    """Compra no início, em partes iguais, e marca a mercado sem venda fictícia."""
+    capital = Decimal("10000")
+    verba = capital * Decimal(str(fracao))
+    por_ativo = verba / len(ATIVOS)
+    valor = capital - verba
+    custos = Decimal(0)
+    for ativo in ATIVOS:
+        inicial = Decimal(str(entrada[ativo]))
+        atual = Decimal(str(atuais[ativo]))
+        if not all(p.is_finite() and p > 0 for p in (inicial, atual)):
+            raise ValueError("Preço inválido na referência")
+        execucao = inicial * Decimal("1.0005")
+        quantidade = por_ativo / (execucao * Decimal("1.001"))
+        custos += por_ativo - quantidade * inicial
+        valor += quantidade * atual
+    return valor, (valor / capital - 1) * 100, custos
+
+
 def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: dict) -> Path:
-    """Relatório diário: mesma data de início para todas (a mais tardia entre as carteiras), sem esconder perdas."""
+    """Relatório diário: referências com entrada persistida e marcação a mercado."""
     from palacio.store import Store
     linhas = {}
     for nome, arq in (("regras_sem_ia", f"regras_sem_ia_v{REGRAS['versao']}.db"),
@@ -224,14 +254,16 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
     entrada = ref.get("entrada") or {s: str(precos_hoje[s]) for s in ATIVOS}
     ref.put("entrada", entrada)
     ref.put("inicio", ref.get("inicio") or agora.isoformat())
-    bh = {s: float(Decimal(str(precos_hoje[s])) / Decimal(entrada[s]) - 1) for s in ATIVOS}
+    referencias = [referencia_compra(entrada, precos_hoje, f) for f in (1, 0.1)]
     sis = sistema[-1] if sistema else None
     out = [f"# Carteiras comparativas — {agora.date().isoformat()}", "",
            f"Referências desde {ref.get('inicio')[:10]}; capital 10 000 cada; motor oficial; modo sombra.", "",
            "| Carteira | Patrimônio | Resultado líquido | Drawdown | Exposição | Custos | Operações |", "|---|---|---|---|---|---|---|"]
-    if sis:
-        eq = float(sis.get("equity", 0))
+    if sis and sis.get("equity") is not None:
+        eq = float(sis["equity"])
         out.append(f"| 1. Sistema atual (oficial) | {eq:,.2f} | {(eq / 10000 - 1) * 100:+.4f}% | — | — | — | — |")
+    else:
+        out.append("| 1. Sistema atual (oficial) | indisponível | — | — | — | — | — |")
     out.append("| 2. Sistema com IA | não simulada | aguardando autorização da IA paga | | | | |")
     for nome, rot in (("sma_20_50", "3. SMA 20/50"), ("adaptativa_grok", "4. Adaptativa (Grok)"), ("regras_sem_ia", "+ Regras sem IA")):
         l = linhas.get(nome)
@@ -240,10 +272,12 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
             continue
         out.append(f"| {rot} | {float(l['patrimonio']):,.2f} | {l['resultado_liquido_pct']:+.4f}% | {l['drawdown_pct']:.4f}% | "
                    f"{l.get('exposicao_pct', '—')} | {l.get('custos_acumulados', l.get('custos'))} | {l.get('operacoes', len(l.get('ordens', [])))} |")
-    media = sum(bh.values()) / len(bh)
-    out.append(f"| 5. Comprar e manter (100%, média BTC/ETH) | {10000 * (1 + media):,.2f} | {media * 100:+.4f}% | | 100% | entrada | 0 |")
-    out.append(f"| 5b. Comprar e manter (exposição equivalente 5%/ativo) | {10000 * (1 + media * 0.10):,.2f} | {media * 10:+.4f}% | | 10% | | 0 |")
+    for nome, (valor, resultado, custos) in zip(("5. Comprar e manter (100% inicial)",
+                                                   "5b. Comprar e manter (5% inicial por ativo)"), referencias):
+        out.append(f"| {nome} | {valor:,.2f} | {resultado:+.4f}% | — | — | {custos:.4f} | {len(ATIVOS)} compras |")
     out += ["| 6. Caixa | 10,000.00 | +0.0000% | 0% | 0% | 0 | 0 |", "",
+            "Referências marcadas a mercado com taxa de 0,10% e derrapagem de 0,05% na compra. "
+            "Sem venda ou custo de saída. As carteiras podem ter datas de início diferentes.", "",
             "Período ainda curto: nenhuma diferença aqui é estatisticamente significativa. Nenhuma estratégia é promovida."]
     destino = pasta / "comparacao"
     destino.mkdir(exist_ok=True)
@@ -259,7 +293,7 @@ def main():
     agora = datetime.now(timezone.utc)
     print(json.dumps({"regras": rodar_regras(a.pasta, ler_reunioes()), "adaptativa": rodar_adaptativa(a.pasta, agora)},
                      ensure_ascii=False, default=str))
-    precos = {s: Decimal(str(klines(s, "1d", int(agora.timestamp() * 1000), 2)[-1][4])) for s in ATIVOS}
+    precos = {s: ultimo_fechamento(klines(s, "1d", int(agora.timestamp() * 1000), 2), int(agora.timestamp() * 1000)) for s in ATIVOS}
     print(comparacao(a.pasta, agora, ler_sistema(), precos))
 
 

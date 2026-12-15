@@ -91,3 +91,28 @@ def test_memoria_de_acertos_nao_usa_informacao_futura(tmp_path):
     s = st.semelhantes_ate("BTCUSDT", "TREND", "SELL", agora)
     assert s["casos"] == 2 and s["taxa_de_acerto"] == 0.5
     assert st.semelhantes_ate("BTCUSDT", "TREND", "BUY", agora)["casos"] == 0
+
+
+def test_referencia_custos_e_caixa():
+    precos = {a: D("100") for a in cart.ATIVOS}
+    valor, pct, custo = cart.referencia_compra(precos, precos, 1)
+    assert float(valor) == pytest.approx(10000 / 1.0005 / 1.001)
+    assert float(valor + custo) == pytest.approx(10000)
+    assert pct < 0
+    parcial, _, pago = cart.referencia_compra(precos, precos, 0.1)
+    assert float(parcial) == pytest.approx(9000 + float(valor) / 10)
+    assert float(pago) == pytest.approx(float(custo) / 10)
+
+
+def test_referencia_ignora_dia_aberto_e_recusa_atraso():
+    dia = 86400000
+    velas = [[0, 0, 0, 0, 100, 0, dia-1], [dia, 0, 0, 0, 777, 0, 2*dia-1]]
+    assert cart.ultimo_fechamento(velas, dia + 1) == 100
+    with pytest.raises(ValueError):
+        cart.ultimo_fechamento(velas, 3*dia)
+
+
+def test_saldo_ausente_nao_vira_perda(tmp_path):
+    precos = {a: D("100") for a in cart.ATIVOS}
+    caminho = cart.comparacao(tmp_path, datetime.now(timezone.utc), [{"equity": None}], precos)
+    assert "Sistema atual (oficial) | indisponível" in caminho.read_text(encoding="utf-8")
