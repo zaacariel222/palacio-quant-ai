@@ -77,8 +77,11 @@ Sem qualquer uma das quatro travas, nada pago roda.
 
 ## 7. Pendências técnicas
 
-- Binance Spot Testnet: pronta na branch `claude/fase-10-binance-testnet` (d606aec, 212 testes), sem conflito com a
-  branch atual; não está em produção e ainda não houve ordem real na Testnet.
+- Binance Spot Testnet: integrada (merge 570318b, autorizado pelo proprietário) e em produção desde edbb236 (15/12
+  00:31 UTC); suíte 240/8. Chave mestra do cofre gerada no próprio servidor (não exibida; cópia só do root).
+  `/api/binance-testnet/status` responde 200 à conta: não conectada, saque bloqueado, dinheiro real falso, limites =
+  oficiais. Ainda não houve ordem real na Testnet: falta a chave HMAC da Testnet. O backup por conta passou a incluir
+  as carteiras da Testnet.
 - Ablação dos agentes (contribuição individual) precisa de semanas de reuniões e de sinais vencidos.
 - Avaliação individual dos 24 agentes no histórico: só o TREND emite direção; os demais não têm o que avaliar
   como previsão. O laboratório avalia regras equivalentes em dados diários, não os agentes horários.
@@ -87,8 +90,8 @@ Sem qualquer uma das quatro travas, nada pago roda.
 
 ## 8. O que depende exclusivamente de você
 
-1. Criar a chave HMAC na Binance Spot Testnet e conectá-la (instruções em `docs/fase-10/BINANCE_TESTNET.md`).
-2. Autorizar o merge da branch da Testnet e a ativação do modo de regras na carteira oficial, se desejar.
+1. Criar a chave HMAC na Binance Spot Testnet e conectá-la na VPS com `/root/palacio-testnet-producao.sh conectar`.
+2. Decidir se o modo de regras deve decidir na carteira oficial (hoje desligado: o sistema só faz WAIT).
 3. Chave da Anthropic, teto diário e autorização no `/painel` para ligar os 4 agentes de IA.
 4. Entrar com a conta administradora com 2FA para ver a trilha de auditoria.
 5. Criar o bot do Telegram para os alertas; abrir os PRs.
