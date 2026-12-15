@@ -68,7 +68,10 @@ def main() -> int:
         return executar(args)
     if args.command == "worker":
         return run_worker()
-    if args.command in ("telegram", "telegram-verificar", "relatorio-manha"):
+    if args.command == "relatorio-manha":
+        from palacio.relatorio_manha import main as manha
+        return manha()
+    if args.command in ("telegram", "telegram-verificar"):
         from palacio.telegram_bot import main as telegram
         return telegram(verificar_so=args.command == "telegram-verificar")
     if args.command == "healthcheck":

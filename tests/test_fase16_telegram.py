@@ -170,3 +170,15 @@ def test_fase17_relatorio_da_manha_gerado_salvo_e_servido(ambiente, tmp_path, mo
     resp = client.get("/api/relatorio-manha", headers=bearer("administrador"))
     assert resp.status_code == 200 and resp.json()["reunioes"]["total"] >= 1
     assert client.get("/api/relatorio-manha", headers=bearer("operador")).status_code == 403
+
+
+def test_fase17_cli_despacha_cada_comando_para_o_modulo_certo(monkeypatch):
+    import sys
+    from palacio import __main__ as cli, relatorio_manha, telegram_bot
+    chamados = []
+    monkeypatch.setattr(relatorio_manha, "main", lambda: chamados.append("manha") or 0)
+    monkeypatch.setattr(telegram_bot, "main", lambda verificar_so=False: chamados.append(("tg", verificar_so)) or 0)
+    for cmd in ("relatorio-manha", "telegram", "telegram-verificar"):
+        monkeypatch.setattr(sys, "argv", ["palacio", cmd])
+        assert cli.main() == 0
+    assert chamados == ["manha", ("tg", False), ("tg", True)]
