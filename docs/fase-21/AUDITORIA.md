@@ -1,0 +1,131 @@
+# Fase 21: auditoria final (primeira passagem)
+
+A auditoria foi feita em 15/12/2026, entre 16:20 e 16:45 UTC, em modo somente leitura.
+
+Foram examinados:
+
+- o servidor em produção, rodando o commit `76d4f3f` do backend;
+- o frontend da VPS, no commit `193876e` da Fase 20;
+- o build publicado pela Lovable no domínio oficial.
+
+Nenhum ciclo foi interrompido e nenhum limite, credencial ou estratégia foi alterado. Identificadores de conta, endereços e chaves foram omitidos deste documento.
+
+## Resumo
+
+| Área | Situação | Evidência |
+|---|---|---|
+| Worker contínuo | **OK** | 27 horas seguidas com 2 decisões por hora (BTC e ETH), sem lacuna, de 14/12 14h a 15/12 16h UTC |
+| Motor de risco independente | **OK** | Limites em `config/risk_limits.yaml` (perda diária 3%, 10% por ativo, drawdown 10%, 3 perdas seguidas). Os agentes não têm ferramenta para alterá-los |
+| Limites da Testnet | **OK** | Em código: `PADRAO = {capital_usdt: 1000, max_ordem_usdt: 100}`. Limites por conta só podem ser iguais ou mais restritos |
+| Dinheiro real e saque | **Bloqueados** | O host é fixo em `testnet.binance.vision`. Rotas de saque, transferência, margem e `/sapi` são recusadas antes do envio. `/health` retorna `real_money: false` |
+| Ordens duplicadas | **OK (testado)** | A segunda ordem idêntica foi recusada com "ordem duplicada" nas duas validações técnicas de 15/12 |
+| Parada de emergência | **OK (testada)** | Com a conta parada, as ordens seguintes foram recusadas ("conta parada"); depois houve a retomada. Tudo está registrado na trilha |
+| Circuit breaker | Implementado, **não exercitado** | Regra de 3 perdas seguidas e limite diário em `risk/engine.py` e `contas_testnet.py`. Ainda não houve operação real que o acionasse |
+| Trilha de auditoria | **OK** | Eventos encadeados por hash (`prev` → `hash`) |
+| Reconciliação da Testnet | **OK** | A última reconciliação, às 16:28, não encontrou problemas. O resíduo de BTC abaixo do mínimo negociável é retirado da posição gerida (critério conservador) |
+| Autenticação | **OK** | Carteira, central, portfólio, ordens, risco, auditoria, reuniões, eventos do escritório, Telegram, agentes e saúde do sistema respondem 401 sem login. A API expõe só a porta local. `/metrics` responde apenas na rede interna e dá 404 por fora. Portas públicas: 22, 80 e 443 |
+| Isolamento de contas | **OK** | Há um banco próprio por conta, tanto na simulação quanto na Testnet |
+| Telegram | **OK** | Só comandos de consulta. Não existem comandos de compra, venda, saque, risco ou autorização de gasto. O serviço está saudável e enviou batimento às 16:27 |
+| Backups | **Parcial** | Há backup diário do banco (último 15/12 14:19), das contas (15:06) e da pesquisa (15:06). **Todos ficam no mesmo disco da VPS**, e a restauração não foi testada nesta auditoria |
+| Custo de IA | **Dentro do teto diário**, em risco no mensal | Ver abaixo |
+| **Frontend ↔ backend** | **FALHA** | Ver abaixo |
+| **Carteira na tela = backend** | **Não atendido** | Consequência da falha anterior |
+
+## Falha 1 (crítica): nenhum frontend público está conectado ao backend
+
+- **O domínio oficial não aponta para a VPS.** Ele é servido pela Lovable (por trás da Cloudflare). O build publicado só conversa com o Lovable Cloud e não faz nenhuma referência à API da VPS.
+- **O frontend da VPS não alcança a API.** Ele foi construído para chamar `https://api.quant.palaciododigital.com.br`, mas esse nome **não existe no DNS público**. A Caddy da VPS está pronta para os dois domínios e responde corretamente quando o nome é forçado para o IP da VPS.
+
+Consequências:
+
+- A carteira, a Central, o WebSocket e as reuniões reais **não chegam a nenhum navegador**.
+- O que aparece na web é o modo demonstração, que não representa o estado do backend.
+- O backend continua funcionando, e o Telegram é hoje o único canal real com o proprietário.
+
+Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, o DNS não pode ser alterado sem autorização. A sugestão, que só altera estes dois nomes, é:
+
+1. criar o registro DNS `api.quant` apontando para a VPS;
+2. escolher como o domínio do frontend deve funcionar:
+   - apontar para a VPS (que já serve a Fase 20); ou
+   - manter na Lovable e configurar nela a URL da API.
+
+## Falha 2: o teto mensal de IA será atingido no meio do mês
+
+- **Gasto até agora:** em 15/12 (a IA começou às 04:00 UTC) foram US$ 0,4117 em 72 chamadas e 256 mil tokens.
+  - 14 dessas chamadas (19%) tiveram formato inválido; foram pagas e descartadas, todas antes da correção da Fase 18.
+- **Gasto por agente:**
+
+  | Agente | Gasto |
+  |---|---|
+  | CHALLENGER | US$ 0,154 |
+  | MAGNUS | US$ 0,125 |
+  | STRATEGIST | US$ 0,115 |
+  | ORACLE | US$ 0,007 |
+  | SUPERVISOR | US$ 0,007 |
+  | PULSE | US$ 0,003 |
+
+- **Projeção:** com cerca de US$ 0,035 por reunião do conselho (medição da Fase 19), o gasto fica em US$ 0,35 a 0,42 por dia. Nesse ritmo, o teto de **US$ 5/mês acaba em 12 a 14 dias**. Depois disso o conselho fica sem IA até o mês seguinte, porque `PALACIO_RULES_FALLBACK=0`.
+- **Encaminhamento:** isto é matéria da Fase 23. O caminho é medir por ablação se o conselho com IA decide melhor que o cálculo determinístico. Os tetos não devem ser aumentados.
+
+## Fatos financeiros (sem nenhum dado inventado)
+
+**Simulação principal**
+
+- 10.000 USDT em caixa, nenhuma posição.
+- **0 ordens e 0 execuções desde o início.**
+- 54 decisões, **todas WAIT**.
+
+**Binance Spot Testnet** (conta do proprietário)
+
+- 1.000 USDT alocados.
+- Saldo gerido de **999,04 USDT**.
+- 4 ordens, todas de **teste controlado**: 2 idas e voltas de cerca de US$ 20 em BTC, para validar duplicidade e parada de emergência.
+- O resultado de −0,96 USDT corresponde a taxas e ao resíduo não negociável. **Não é resultado de estratégia.**
+- O modo automático foi **ligado pela conta do proprietário** em 15/12 às 03:44 UTC e continua ligado. Desde então não houve nenhuma ordem automática, porque todas as decisões foram WAIT.
+
+**Previsões**
+
+- Só o TREND registra previsões: 54, todas SELL.
+- Apenas 6 foram avaliadas, com 6 acertos. **A amostra é pequena demais** para qualquer conclusão e não pode ser usada como evidência de vantagem.
+
+**Conclusão financeira:** não há resultado de estratégia, ROI ou vantagem estatística a relatar. O sistema está corretamente em caixa (WAIT).
+
+## Funcionalidades incompletas, experimentais ou desconectadas
+
+1. **Integração web ↔ backend:** desconectada (falha 1).
+2. **Circuit breaker:** nunca exercitado em condição real. Falta teste automatizado de ponta a ponta com sequência de perdas simuladas.
+3. **Backups:** sem cópia fora da VPS e sem teste de restauração registrado.
+4. **Agentes de fontes:**
+   - ORACLE e PULSE somam 30 dos 38 `agent_error`, ligados às fontes de notícia; a CoinDesk responde 429 (fonte degradada, Fase 19).
+   - CHALLENGER, MAGNUS, STRATEGIST e SUPERVISOR têm 2 erros cada.
+5. **Previsões:** só 1 dos 24 agentes produz previsões avaliáveis. A calibração dos demais não é mensurável hoje.
+6. **Duas cópias do backend na VPS:**
+   - `/opt/palacio-quant-ai` é a que está em uso;
+   - `/opt/palacio-binance` é um checkout antigo.
+
+   Não foram removidas (regra de não excluir dados).
+7. **Contêiner órfão:** a Ollama local aparece como órfã no projeto Compose. Está ativa e não foi removida.
+8. **Alteração não versionada:** `research/fase063/deploy/configs.json` está modificado no servidor sem commit.
+9. **Frontend da Fase 20:** a ilha está implantada na VPS, mas não é vista no domínio oficial (falha 1).
+   - O travamento de 3 a 5 s na primeira visita, por compilação de shaders, ficou pendente por decisão de congelar o visual.
+
+## Infraestrutura
+
+| Recurso | Uso |
+|---|---|
+| Contêineres | 15 ativos |
+| Carga | 0,09 |
+| RAM | 1,9 de 7,9 GB |
+| Disco | 28% de 96 GB |
+| Maiores consumidores | Ollama 244 MB, worker 118 MB, API 94 MB, Telegram 87 MB |
+
+O custo do plano da VPS não foi consultado; precisa ser informado pelo proprietário ou lido no painel da Hostinger.
+
+## Critérios que ainda impedem a conclusão técnica
+
+1. Conectar a web ao backend real. Depende da decisão sobre o DNS.
+2. Ter cópia de backup fora da VPS (sem contratar serviço pago) e um teste de restauração registrado.
+3. Ter teste de ponta a ponta do circuit breaker e da perda diária na Testnet.
+4. Validar a Central, a carteira, a Testnet e o WebSocket com o login do proprietário no ambiente conectado.
+
+A viabilidade financeira é uma questão **separada** (Fases 22 a 25). Hoje não existe estratégia aprovada nem vantagem estatística demonstrada.
