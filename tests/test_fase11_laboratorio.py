@@ -197,3 +197,21 @@ def test_fase12_nao_refaz_checkpoints_da_fase11():
     assert len(antigas) == 36 and len(novas) == 64
     assert specs[:36] == antigas                          # ordem: tudo da Fase 11 primeiro
     assert registro.versao_codigo() == "46cff7727e1b"     # mesma versão dos 1 280 lotes gravados na VPS
+
+
+def test_fase121_ranking_completo_somente_leitura(tmp_path):
+    import ranking
+    def falso(simbolo):
+        f = precos(1000, hash(simbolo) % 100)
+        return [[86_400_000 * i, "1", "1", "1", f"{x:.6f}", "1", 86_400_000 * (i + 1) - 1] for i, x in enumerate(f)]
+    dados.congelar(tmp_path / "r", dados.SIMBOLOS, falso)
+    (tmp_path / "d" / "relatorios").mkdir(parents=True)
+    r = ranking.ranking(tmp_path / "r", tmp_path / "d")
+    assert len(r["linhas"]) == 4 * (6 + 8)                       # 6 da Fase 11 (com referências) + 8 novas
+    bh = next(l for l in r["linhas"] if l["estrategia"] == "comprar_manter" and l["ativo"] == "BTCUSDT")
+    assert bh["vs_comprar_manter"] == 0 and bh["operacoes"] == 1 and bh["exposicao"] == 1
+    caixa = next(l for l in r["linhas"] if l["estrategia"] == "caixa")
+    assert caixa["retorno_total"] == 0 and caixa["operacoes"] == 0 and caixa["taxa_de_acerto"] is None
+    md = ranking.markdown(r)
+    assert "Profit F." in md and "não é teste inédito" in md
+    assert not (tmp_path / "d" / "laboratorio.db").exists()     # não cria nem grava checkpoints
