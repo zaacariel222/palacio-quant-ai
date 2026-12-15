@@ -45,6 +45,13 @@ def _prediction_quality(store, agent: str) -> dict:
             "evidencia": "tabela predictions (registrada antes do resultado, liquidada no vencimento)"}
 
 
+ESTADO_DESCRICAO = {
+    "idle": "execução concluída; aguarda o próximo ciclo", "working": "executando agora",
+    "ready": "IA conectada; ainda sem execução desde a conexão", "waiting_event": "IA conectada; sem evento relevante no último ciclo, não foi chamada",
+    "no_data": "sem dados para trabalhar", "error": "a última execução falhou", "disconnected": "IA desconectada",
+}
+
+
 def agent_card(svc, codename: str, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     state = next(s for s in svc.office.snapshot() if s["name"] == codename)
@@ -61,10 +68,20 @@ def agent_card(svc, codename: str, now: datetime | None = None) -> dict:
         sources.append({"fonte": "Binance (livro de ofertas)", "url": svc.client.base_url, "estado": "ver relatório"})
     research = _research().get(codename)
     last_cycle = svc.store.get("last_cycle")
-    available = state["status"] in ("idle", "working") and not any(s.get("estado") == "indisponivel" for s in sources)
+    # Fase 15: "pronto" (IA conectada, sem execução ainda) e "aguardando evento" estão disponíveis: nada os impede
+    # de trabalhar no próximo ciclo. O estado real segue em "estado"; nada aqui finge execução.
+    available = (state["status"] in ("idle", "working", "ready", "waiting_event")
+                 and not any(s.get("estado") == "indisponivel" for s in sources))
     return {
         "nome": codename, "numero": config.number, "departamento": DEPARTMENTS[config.department][1], "cargo": config.role,
         "atividade_atual": state["activity"], "estado": state["status"],
+        "estado_descricao": ESTADO_DESCRICAO.get(state["status"], state["status"]),
+        "ia": ({"conectada": state.get("ai_connected"), "modelo": state.get("model"),
+                "motivo_desconexao": state.get("unavailable_reason") if not state.get("ai_connected") else None,
+                "uso_hoje": state.get("ai_usage_today")} if state.get("uses_ai") else None),
+        "ultima_execucao": {"em": state.get("last_run_at"), "duracao_ms": state.get("last_duration_ms"),
+                            "modo": state.get("last_mode"), "analises_ok": state.get("analyses_total", 0),
+                            "reunioes": state.get("meetings_total", 0)},
         "ultima_analise": {"resumo": state.get("last_analysis"), "em": state.get("last_analysis_at"),
                            "status": report.get("status"), "sinal": report.get("signal"),
                            "incertezas": report.get("uncertainties", []), "evidencias": report.get("evidence", [])},

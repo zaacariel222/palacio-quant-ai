@@ -10,7 +10,10 @@ services:
       PALACIO_LABORATORIO_DIR: /laboratorio
       PALACIO_ESTRATEGIAS_DIR: /estrategias
       PALACIO_MONITOR_DIR: /monitor
+      # Fase 15: heartbeat/checkpoint do trabalhador de pesquisa (compose "deploy"), SOMENTE leitura.
+      PALACIO_PESQUISA_DIR: /pesquisa
     volumes:
+      - /var/lib/docker/volumes/deploy_pesquisa/_data:/pesquisa:ro
       - /var/lib/palacio-monitor:/monitor:ro
       - /var/lib/palacio-laboratorio/dados:/laboratorio:ro
       - /var/lib/palacio-estrategias:/estrategias:ro
