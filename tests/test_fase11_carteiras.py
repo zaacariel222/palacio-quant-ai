@@ -70,7 +70,14 @@ def test_adaptativa_diaria_idempotente(tmp_path, monkeypatch):
     assert l["sinais"]["BTCUSDT"]["sinal"] == "comprado" and l["ordens"][0]["aprovada"]
     assert cart.rodar_adaptativa(tmp_path, agora, fake)["situacao"] == "já registrado hoje"
     md = cart.comparacao(tmp_path, agora, [{"equity": "10000"}], {"BTCUSDT": D("110"), "ETHUSDT": D("90")}).read_text(encoding="utf-8")
-    assert "2. Sistema com IA | não simulada" in md and "4. Adaptativa (Grok) | 9," in md or "4. Adaptativa (Grok) | 10," in md
+    assert "2. Sistema com IA | sem chamadas de IA ainda" in md and ("4. Adaptativa (Grok) | 9," in md or "4. Adaptativa (Grok) | 10," in md)
+    # Com IA: o custo real das chamadas sai do resultado do sistema.
+    md = cart.comparacao(tmp_path, agora, [{"equity": "10000"}], {"BTCUSDT": D("110"), "ETHUSDT": D("90")},
+                         {"chamadas": 4, "custo_usd": 0.05, "desde": "2026-12-15T04:00"}).read_text(encoding="utf-8")
+    assert "2. Sistema com IA, líquido do custo de IA | 9,999.95 | -0.0005%" in md and "IA US$ 0.0500 (4 chamadas" in md
+    import json as _j
+    rk = {r["carteira"]: r for r in _j.loads((tmp_path / "comparacao" / f"{agora.date()}.json").read_text("utf-8"))["ranking"]}
+    assert rk["sistema_com_ia_liquido"]["patrimonio"] == 9999.95 and rk["sistema_oficial"]["patrimonio"] == 10000.0
 
 
 def _init_com_limites(orig):

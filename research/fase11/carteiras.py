@@ -291,7 +291,16 @@ def referencia_compra(entrada, atuais, fracao):
     return valor, (valor / capital - 1) * 100, custos
 
 
-def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: dict) -> Path:
+def ler_custo_ia() -> dict:
+    """Custo REAL das chamadas de IA do sistema (tabela ai_calls), somente leitura."""
+    import psycopg
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        conn.read_only = True
+        n, custo, primeira = conn.execute("SELECT COUNT(*), COALESCE(SUM(cost_usd),0), MIN(at) FROM ai_calls").fetchone()
+    return {"chamadas": int(n), "custo_usd": float(custo), "desde": primeira}
+
+
+def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: dict, custo_ia: dict | None = None) -> Path:
     """Relatório diário: referências com entrada persistida e marcação a mercado."""
     from palacio.store import Store
     linhas = {}
@@ -322,7 +331,12 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
         out.append(f"| 1. Sistema atual (oficial) | {eq:,.2f} | {(eq / 10000 - 1) * 100:+.4f}% | — | — | — | — |")
     else:
         out.append("| 1. Sistema atual (oficial) | indisponível | — | — | — | — | — |")
-    out.append("| 2. Sistema com IA | não simulada | aguardando autorização da IA paga | | | | |")
+    if custo_ia and custo_ia.get("chamadas") and sis and sis.get("equity") is not None:
+        liq = float(sis["equity"]) - custo_ia["custo_usd"]          # US$ ≈ USDT: custo da IA sai do resultado
+        out.append(f"| 2. Sistema com IA, líquido do custo de IA | {liq:,.2f} | {(liq / 10000 - 1) * 100:+.4f}% | — | — | "
+                   f"IA US$ {custo_ia['custo_usd']:.4f} ({custo_ia['chamadas']} chamadas desde {str(custo_ia['desde'])[:16]}) | — |")
+    else:
+        out.append("| 2. Sistema com IA | sem chamadas de IA ainda | — | | | | |")
     for nome, rot in (("regras_sem_ia", "2b. Sistema sem IA generativa (regras)"), ("sma_20_50", "3. SMA 20/50"),
                       ("sma_10_30", "3b. SMA 10/30 (BTC/ETH)"), ("sma_10_30_eth_sol", "3c. SMA 10/30 (ETH/SOL, candidata)"),
                       ("adaptativa_grok", "4. Adaptativa (Grok)")):
@@ -357,6 +371,11 @@ def comparacao(pasta: Path, agora: datetime, sistema: list[dict], precos_hoje: d
     ranking = [{"carteira": n, "patrimonio": float(l["patrimonio"]), "resultado_liquido_pct": l["resultado_liquido_pct"],
                 "drawdown_pct": l.get("drawdown_pct"), "operacoes": l.get("operacoes", len(l.get("ordens", []))),
                 "metricas": mets.get(n)} for n, l in linhas.items()]
+    if custo_ia and custo_ia.get("chamadas") and sis and sis.get("equity") is not None:
+        liq = float(sis["equity"]) - custo_ia["custo_usd"]
+        ranking.append({"carteira": "sistema_com_ia_liquido", "patrimonio": liq,
+                        "resultado_liquido_pct": round((liq / 10000 - 1) * 100, 4), "custo_ia_usd": custo_ia["custo_usd"],
+                        "chamadas_ia": custo_ia["chamadas"]})
     if sis and sis.get("equity") is not None:
         ranking.append({"carteira": "sistema_oficial", "patrimonio": float(sis["equity"]),
                         "resultado_liquido_pct": round((float(sis["equity"]) / 10000 - 1) * 100, 4)})
@@ -383,7 +402,12 @@ def main():
                      ensure_ascii=False, default=str))
     precos = {s: ultimo_fechamento(klines(s, "1d", int(agora.timestamp() * 1000), 2), int(agora.timestamp() * 1000)) for s in ATIVOS}
     sistema = ler_sistema()
-    print(comparacao(a.pasta, agora, sistema, precos))
+    try:
+        custo_ia = ler_custo_ia()
+    except Exception as e:  # noqa: BLE001 — sem custo lido, a linha "com IA" não aparece (nunca é estimada)
+        print(json.dumps({"custo_ia": {"erro": f"{type(e).__name__}: {e}"}}, ensure_ascii=False))
+        custo_ia = None
+    print(comparacao(a.pasta, agora, sistema, precos, custo_ia))
     # Fase 12.2: campeonato prospectivo das 9 candidatas, isolado (falha aqui não afeta as carteiras acima).
     try:
         import campeonato
