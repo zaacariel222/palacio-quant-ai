@@ -29,6 +29,21 @@ class AIAnswer(BaseModel):
     _model: str = PrivateAttr("")
 
 
+# Fase 18: o mesmo contrato do AIAnswer, enviado como formato estruturado. A validação integral (AIAnswer) continua.
+ANSWER_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["summary", "signal", "objections", "uncertainties"],
+    "properties": {
+        "summary": {"type": "string"},
+        "signal": {"type": "string", "enum": [a.value for a in Action]},
+        "objections": {"type": "array", "items": {"type": "string"}},
+        "uncertainties": {"type": "array", "items": {"type": "string"}},
+    },
+}
+DETALHE = ("CREATE TABLE IF NOT EXISTS ai_calls_detalhe(call_id BIGINT PRIMARY KEY, in_tokens BIGINT, "
+           "out_tokens BIGINT, stop_reason TEXT, estruturada INTEGER)")
+
+
 class AgentAI(BaseModel):
     """Configuração de IA de um agente (arquivo models.yaml, sobreposta pelo painel)."""
     model_config = ConfigDict(extra="forbid")
@@ -303,7 +318,17 @@ class Gateway:
                                   (tokens, cost, latency, status, call))
 
     # ---- chamadas ----
-    def _complete(self, agent: str, system: str, user: str, parse):
+    def _detalhe(self, call: int, reply) -> None:
+        """Fase 18: entrada e saída separadas (a auditoria precisa delas; o total segue em ai_calls)."""
+        try:
+            self.store.db.execute(DETALHE)
+            self.store.db.execute("INSERT INTO ai_calls_detalhe(call_id, in_tokens, out_tokens, stop_reason, estruturada) "
+                                  "VALUES (?,?,?,?,?)", (call, reply.input_tokens, reply.output_tokens,
+                                                         getattr(reply, "stop_reason", None), int(bool(getattr(reply, "estruturada", False)))))
+        except Exception:  # noqa: BLE001 — registro auxiliar nunca derruba a chamada
+            pass
+
+    def _complete(self, agent: str, system: str, user: str, parse, schema: dict | None = None):
         chain = self.route(agent)
         if not chain:
             raise AIError(f"agente desconectado: {self.why_disconnected(agent)}")
@@ -318,7 +343,9 @@ class Gateway:
             call = self._reserve(agent, provider, model, (len(system) + len(user)) // 3 + 1, max_output)
             started = time.perf_counter()
             try:
-                reply = provider.complete(system, user, max_output, self.limits["timeout_seconds"], model)
+                reply = (provider.complete(system, user, max_output, self.limits["timeout_seconds"], model, schema=schema)
+                         if schema is not None and provider.style == "anthropic"
+                         else provider.complete(system, user, max_output, self.limits["timeout_seconds"], model))
             except AIError as exc:
                 rejected = str(exc).startswith("HTTP 4")
                 self._settle(call, 0 if rejected else None, 0.0, started, "falha")
@@ -328,7 +355,11 @@ class Gateway:
                 self._settle(call, None, None, started, "falha")
                 raise
             cost = self._cost(provider.name, model, reply.input_tokens, reply.output_tokens)
+            self._detalhe(call, reply)
             try:
+                if getattr(reply, "stop_reason", None) in ("max_tokens", "refusal"):
+                    # Fase 18: resposta cortada ou recusada nunca é aceita, mesmo que contenha um JSON aparente.
+                    raise ValueError("resposta incompleta")
                 result = parse(reply.text)
             except (ValidationError, ValueError):
                 self._settle(call, reply.input_tokens + reply.output_tokens, cost, started, "formato_invalido")
@@ -344,15 +375,16 @@ class Gateway:
         raise AIError("; ".join(errors))
 
     def _user(self, agent: str, data: dict) -> str:
-        payload = json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
+        payload = json.dumps(_enxuto(data), ensure_ascii=False, default=str, separators=(",", ":")).replace("<", "\\u003c")
         history = self.store.recall(agent, self.agent_config(agent).memory_entries)
-        memory = json.dumps(history, ensure_ascii=False).replace("<", "\\u003c")
+        memory = json.dumps(history, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         return f"Sua memória recente: {memory}\n<dados>{payload}</dados>"
 
     def ask(self, agent: str, system: str, data: dict) -> AIAnswer:
         user = self._user(agent, data)
         answer, model = self._complete(agent, system + INSTRUCTIONS, user, lambda text:
-                                       AIAnswer.model_validate_json(text[text.find("{"):text.rfind("}") + 1]))
+                                       AIAnswer.model_validate_json(text[text.find("{"):text.rfind("}") + 1]),
+                                       schema=ANSWER_SCHEMA)
         answer._model = model
         unknown = sorted(_numbers(answer.summary) - _numbers(user))
         if unknown:  # número que não veio dos dados: não serve de base para ordem
@@ -369,3 +401,16 @@ class Gateway:
             return text.strip()[:4000]
         user = self._user(agent, {**data, "pergunta_do_usuario": question})
         return self._complete(agent, system, user, parse)
+
+
+def _enxuto(v):
+    """Fase 18: contexto mais curto sem perder informação. Só some a lista VAZIA de objeções/incertezas/evidências
+    dos relatórios; um "verificado e nada encontrado" (ex.: agentes_em_deterioracao = []) continua explícito."""
+    if isinstance(v, dict):
+        return {k: _enxuto(x) for k, x in v.items() if not (k in _VAZIOS_DISPENSAVEIS and x in ([], ()))}
+    if isinstance(v, (list, tuple)):
+        return [_enxuto(x) for x in v]
+    return v
+
+
+_VAZIOS_DISPENSAVEIS = ("objections", "uncertainties", "evidence")

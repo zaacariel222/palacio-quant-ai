@@ -22,6 +22,7 @@ class Completion(Frozen):
     provider: str
     model: str
     stop_reason: str | None = None   # Fase 14.1: "max_tokens"/"refusal" aparecem no registro, não como "formato"
+    estruturada: bool = False        # Fase 18: resposta veio no formato estruturado (json_schema)
 
 
 def _thinking(model: str) -> dict | None:
@@ -110,8 +111,19 @@ class Provider:
         if not isinstance(data, dict) or "data" not in data:
             raise AIError("resposta inesperada do provedor")
 
+    def _anthropic(self, body: dict, headers: dict, model: str, timeout: float) -> Completion:
+        data = self._post(self.url, headers, body, timeout)
+        try:
+            usage = data["usage"]
+            texto = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+            return Completion(text=texto, input_tokens=usage["input_tokens"], output_tokens=usage["output_tokens"],
+                              provider=self.name, model=model, stop_reason=data.get("stop_reason"),
+                              estruturada="format" in body.get("output_config", {}))
+        except (KeyError, IndexError, TypeError, ValueError):
+            raise AIError(f"{self.name}: formato de resposta inesperado") from None
+
     def complete(self, system: str, user: str, max_tokens: int, timeout: float,
-                 model: str | None = None) -> Completion:
+                 model: str | None = None, schema: dict | None = None) -> Completion:
         model = model or self.model
         if not (self.configured and model):
             raise AIError(f"{self.name} desconectado")
@@ -123,7 +135,18 @@ class Provider:
                     "messages": [{"role": "user", "content": user}]}
             if (thinking := _thinking(model)) is not None:
                 body["thinking"] = thinking
-            url = self.url
+            if schema is not None:
+                # Fase 18: resposta estruturada (JSON garantido pelo próprio serviço); a validação integral continua
+                # sendo feita aqui (pydantic, extra=forbid). Se o modelo não aceitar o formato, o erro 400 não é
+                # cobrado e a mesma chamada segue sem ele (uma vez).
+                body["output_config"] = {**body["output_config"], "format": {"type": "json_schema", "schema": schema}}
+                try:
+                    return self._anthropic(body, headers, model, timeout)
+                except AIError as exc:
+                    if not str(exc).startswith("HTTP 400"):
+                        raise
+                    body["output_config"] = {"effort": "low"}
+            return self._anthropic(body, headers, model, timeout)
         elif self.style == "gemini":
             headers = {"x-goog-api-key": self._key}
             body = {"systemInstruction": {"parts": [{"text": system}]},
@@ -139,7 +162,7 @@ class Provider:
             url = self.url
         data = self._post(url, headers, body, timeout)
         try:
-            if self.style == "anthropic":
+            if self.style == "anthropic":  # (o caminho real da Anthropic sai antes, por _anthropic)
                 if data.get("stop_reason") in ("refusal", "max_tokens"):
                     # Já foi cobrada: devolve o consumo para registrar, e o texto vazio cai em "formato inválido".
                     # Fase 17: o texto parcial segue junto: se já contiver um JSON completo ele é aproveitado; se não,

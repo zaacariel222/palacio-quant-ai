@@ -17,8 +17,8 @@ def test_council_only_receives_reports_from_its_chain(engine):
     pipeline, broker, _ = build(engine, store, post, env=ENV)
     meeting = pipeline.run(context(broker))
     supervisor, _, _, magnus = seen
-    assert '"agent": "ATLAS"' in supervisor and '"agent": "ATLAS"' not in magnus
-    assert '"agent": "STRATEGIST"' in magnus
+    assert '"agent":"ATLAS"' in supervisor and '"agent":"ATLAS"' not in magnus
+    assert '"agent":"STRATEGIST"' in magnus
     assert {"from": "STRATEGIST", "to": "MAGNUS"} in meeting["messages"]
     assert not [m for m in meeting["messages"] if m["from"] == "MAGNUS" and m["to"] in HIERARCHY]
     assert "WAIT" in store.recall(SHARED_MEMORY)[0]

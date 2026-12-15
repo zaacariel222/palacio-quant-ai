@@ -88,7 +88,8 @@ def test_chamada_ao_modelo_pede_esforco_baixo(engine):
         return answer("WAIT")
     _, _, g = build(engine, Store(), post, ENV, monthly=20.0)
     g.ask("SUPERVISOR", "s", {})
-    assert corpos[0]["output_config"] == {"effort": "low"} and corpos[0]["model"] == "claude-haiku-5-5"
+    assert corpos[0]["output_config"]["effort"] == "low" and corpos[0]["model"] == "claude-haiku-5-5"
+    assert corpos[0]["output_config"]["format"]["type"] == "json_schema"   # Fase 18: resposta estruturada
 
 
 def test_dossie_da_decisao_tem_todos_os_campos_e_conta_o_processamento(engine):
@@ -169,8 +170,9 @@ def test_conselho_recebe_alertas_de_aprendizado(engine):
     assert corpos and all("agentes_em_deterioracao" in c for c in corpos)
 
 
-def test_fase17_corte_com_json_completo_e_aproveitado_e_sem_json_deixa_evidencia(engine):
-    """Reuniões 04:00 e 05:00 de 15/12: saída parou no teto. Aproveita JSON completo; senão registra o início."""
+def test_fase18_resposta_cortada_nunca_e_aceita_e_deixa_evidencia(engine):
+    """Reuniões 04:00 e 05:00 de 15/12: saída parou no teto. Fase 18: nem um JSON aparentemente completo é aceito
+    de uma resposta cortada; o início do texto fica como evidência."""
     store = Store()
     completo = '{"summary": "Tendência neutra.", "signal": "WAIT", "objections": [], "uncertainties": []}\n\nExplicação longa'
 
@@ -178,7 +180,10 @@ def test_fase17_corte_com_json_completo_e_aproveitado_e_sem_json_deixa_evidencia
         return {"content": [{"type": "text", "text": completo}], "stop_reason": "max_tokens",
                 "usage": {"input_tokens": 1000, "output_tokens": 700}}
     _, _, g = build(engine, store, corte_com_json, ENV, monthly=20.0)
-    assert g.ask("MAGNUS", "s", {}).summary == "Tendência neutra."
+    with pytest.raises(AIError, match="teto de saída"):
+        g.ask("MAGNUS", "s", {})
+    det = store.db.execute("SELECT in_tokens, out_tokens, stop_reason, estruturada FROM ai_calls_detalhe")
+    assert det == [(1000, 700, "max_tokens", 1)]
 
     def corte_sem_json(*a):
         return {"content": [{"type": "text", "text": "Vou analisar os dados com cuidado. Primeiro"}], "stop_reason": "max_tokens",
@@ -191,3 +196,20 @@ def test_fase17_corte_com_json_completo_e_aproveitado_e_sem_json_deixa_evidencia
 def test_fase17_instrucao_limita_o_tamanho_da_resposta():
     from palacio.ai.gateway import INSTRUCTIONS
     assert "no máximo 2 frases" in INSTRUCTIONS and "Nada fora do JSON" in INSTRUCTIONS
+
+
+def test_fase18_formato_estruturado_recusado_segue_sem_ele_sem_custo_extra(engine):
+    from palacio.ai.providers import AIError as Erro
+    corpos = []
+
+    def post(url, headers, body, timeout):
+        corpos.append(body)
+        if "format" in body["output_config"]:
+            raise Erro("HTTP 400")
+        return answer("WAIT")
+    store = Store()
+    _, _, g = build(engine, store, post, ENV, monthly=20.0)
+    assert g.ask("SUPERVISOR", "s", {}).signal.value == "WAIT"
+    assert len(corpos) == 2 and corpos[1]["output_config"] == {"effort": "low"}
+    assert store.db.execute("SELECT status FROM ai_calls") == [("ok",)]
+    assert store.db.execute("SELECT estruturada FROM ai_calls_detalhe") == [(0,)]
