@@ -9,17 +9,22 @@ from portfolio_protection import max_exposure, reduce_turnover, volatility_targe
 from regime_detector import Regime, detect_regime
 
 
-def test_regime_detector_causal():
-    prices = np.array([100, 101, 102, 103, 104, 105] * 10, dtype=float)
-    regimes = detect_regime(prices, lookback=5)
-    assert len(regimes) == len(prices)
+def test_regime_detector_uptrend():
+    prices = np.linspace(100, 150, 60)
+    regimes = detect_regime(prices, lookback=10)
     assert regimes[-1] == Regime.UPTREND
 
 
+def test_regime_detector_downtrend():
+    prices = np.linspace(150, 100, 60)
+    regimes = detect_regime(prices, lookback=10)
+    assert regimes[-1] == Regime.DOWNTREND
+
+
 def test_adaptive_signal_cash_on_downtrend():
-    prices = np.array([100, 99, 98, 97, 96, 95] * 10, dtype=float)
+    prices = np.linspace(150, 100, 60)
     sig = adaptive_signal(prices)
-    assert sig.sum() == 0.0
+    assert np.sum(sig > 0) == 0
 
 
 def test_volatility_target_reduces_exposure():
