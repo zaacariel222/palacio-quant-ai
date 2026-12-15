@@ -153,3 +153,23 @@ def test_oos_cobra_entrada_e_trocas_reais(monkeypatch):
     assert r["oos"]["trocas"] == 3
     assert r["comprar_manter_oos"]["retorno_total"] == pytest.approx(-.01)
     assert r["comprar_manter_oos"]["trocas"] == 1
+
+
+def test_versao_do_codigo_ignora_quebra_de_linha(tmp_path, monkeypatch):
+    """CRLF (checkout no Windows) e LF geram a mesma versão: checkpoints não são invalidados por isso."""
+    import shutil
+    import registro
+    pasta = Path(registro.__file__).parent
+    lf, crlf = tmp_path / "lf", tmp_path / "crlf"
+    for d in (lf, crlf):
+        d.mkdir()
+    for nome in ("dados.py", "motor.py", "estrategias.py", "estatistica.py"):
+        corpo = (pasta / nome).read_bytes().replace(b"\r\n", b"\n")
+        (lf / nome).write_bytes(corpo)
+        (crlf / nome).write_bytes(corpo.replace(b"\n", b"\r\n"))
+    versoes = []
+    for d in (lf, crlf):
+        shutil.copy(pasta / "registro.py", d / "registro.py")
+        monkeypatch.setattr(registro, "__file__", str(d / "registro.py"))
+        versoes.append(registro.versao_codigo())
+    assert versoes[0] == versoes[1]

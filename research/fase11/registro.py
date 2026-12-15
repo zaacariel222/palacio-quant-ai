@@ -29,7 +29,8 @@ def versao_codigo() -> str:
     pasta = Path(__file__).parent
     h = hashlib.sha256()
     for nome in ("dados.py", "motor.py", "estrategias.py", "estatistica.py"):
-        h.update((pasta / nome).read_bytes())
+        # Normaliza CRLF: o mesmo código com outra quebra de linha (checkout no Windows) não invalida checkpoints.
+        h.update((pasta / nome).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]
 
 
