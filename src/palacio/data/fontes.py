@@ -22,6 +22,10 @@ CATALOG: tuple[tuple[str, str, str, str], ...] = (
     ("The Block RSS", "ORACLE", "https://www.theblock.co/rss.xml", "manchetes com horário de publicação"),
     ("CryptoSlate RSS", "ORACLE", "https://cryptoslate.com/feed/", "manchetes com horário de publicação"),
     ("Bitcoin Magazine RSS", "ORACLE", "https://bitcoinmagazine.com/.rss/full/", "manchetes com horário de publicação"),
+    ("SEC — comunicados", "ORACLE", "https://www.sec.gov/news/pressreleases.rss", "comunicados oficiais da SEC"),
+    ("CFTC — comunicados", "ORACLE", "https://www.cftc.gov/RSS/", "comunicados oficiais da CFTC"),
+    ("Binance — anúncios oficiais", "ORACLE", "https://www.binance.com/bapi/composite/v1/public/cms/",
+     "listagens e deslistagens anunciadas pela corretora"),
     ("Federal Reserve — comunicados", "ORACLE", "https://www.federalreserve.gov/feeds/", "comunicados oficiais com horário"),
     ("alternative.me Fear & Greed", "PULSE", "https://api.alternative.me/fng/", "índice agregado de sentimento (diário)"),
     ("blockchain.info stats", "LEVIATHAN", "https://api.blockchain.info/stats", "transações e BTC movimentados em 24 h"),
@@ -45,7 +49,9 @@ def transient(exc: Exception) -> bool:
     """Falha que costuma passar sozinha: rede recusada/reiniciada, limite de requisições (429) ou erro 5xx."""
     import urllib.error
     if isinstance(exc, urllib.error.HTTPError):
-        return exc.code == 429 or exc.code >= 500
+        # Fase 19: 429 = limite do provedor. Repetir na hora (2 tentativas extras) desrespeita o limite e prolonga o
+        # bloqueio; a espera fica com o cache da Intelligence (crescente, até 12 h, ou o Retry-After pedido).
+        return exc.code >= 500
     return isinstance(exc, (urllib.error.URLError, ConnectionError))
 
 

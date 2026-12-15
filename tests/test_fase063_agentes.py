@@ -44,7 +44,10 @@ def public_get(fail=()):
                 {"year": "2026", "period": "M10", "value": "330.0"}, {"year": "2025", "period": "M10", "value": "320.0"}]}]}}).encode()
         if "fiscaldata" in url:
             return json.dumps({"data": [{"security_desc": "Treasury Bills", "avg_interest_rate_amt": "4.1", "record_date": "2026-11-30"}]}).encode()
-        if "rss" in url or "feed" in url:
+        if "bapi/composite" in url:          # Fase 19: anúncios oficiais da Binance (JSON público)
+            return json.dumps({"data": {"catalogs": [{"articles": [{"title": "Binance Will Delist ABC",
+                "code": "0123456789abcdef0123456789abcdef", "releaseDate": int(time.time() * 1000)}]}]}}).encode()
+        if "rss" in url or "feed" in url or "RSS" in url:
             return RSS % format_datetime(utcnow()).encode()
         raise OSError("desconhecida")
     return get

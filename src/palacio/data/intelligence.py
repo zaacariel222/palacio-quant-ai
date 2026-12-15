@@ -19,6 +19,7 @@ from palacio.data.fontes import next_meeting, parse_fees, parse_fomc
 log = logging.getLogger("palacio")
 
 MAX_BYTES = 3_000_000
+BINANCE_CMS = "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=10&catalogId="
 NEWS_FEEDS = (
     ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("Cointelegraph", "https://cointelegraph.com/rss"),
@@ -28,11 +29,18 @@ NEWS_FEEDS = (
     ("The Block", "https://www.theblock.co/rss.xml"),
     ("CryptoSlate", "https://cryptoslate.com/feed/"),
     ("Bitcoin Magazine", "https://bitcoinmagazine.com/.rss/full/"),
+    # Fase 19: fontes OFICIAIS gratuitas (sem chave, sem cadastro), testadas a partir da VPS em 15/12.
+    ("SEC", "https://www.sec.gov/news/pressreleases.rss"),
+    ("CFTC", "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"),
+    ("Binance listagens", BINANCE_CMS + "48"),
+    ("Binance deslistagens", BINANCE_CMS + "161"),
 )
+PARSERS = {"Binance listagens": "binance", "Binance deslistagens": "binance"}   # demais: RSS
 # Confiabilidade DECLARADA da fonte (não é nota de qualidade da notícia): oficial > imprensa especializada.
 # A notícia publicada por mais de uma fonte independente fica marcada como corroborada.
 CONFIABILIDADE = {
-    "Federal Reserve": "oficial",
+    "Federal Reserve": "oficial", "SEC": "oficial", "CFTC": "oficial",
+    "Binance listagens": "oficial (corretora)", "Binance deslistagens": "oficial (corretora)",
     "CoinDesk": "imprensa especializada", "The Block": "imprensa especializada", "Decrypt": "imprensa especializada",
     "Cointelegraph": "imprensa especializada", "CryptoSlate": "imprensa especializada",
     "Bitcoin Magazine": "imprensa especializada (linha editorial pró-Bitcoin)",
@@ -110,6 +118,31 @@ def parse_rss(body: bytes, source: str) -> list[dict]:
     return items
 
 
+def parse_binance(body: bytes, source: str) -> list[dict]:
+    """Anúncios oficiais da Binance (JSON público do CMS): título, data de publicação em ms e código do artigo."""
+    items = []
+    for cat in (json.loads(body).get("data") or {}).get("catalogs") or []:
+        for a in cat.get("articles") or []:
+            title = re.sub(r"\s+", " ", str(a.get("title") or "")).strip()[:300]
+            code, ms = str(a.get("code") or ""), a.get("releaseDate")
+            if not title or not re.fullmatch(r"[0-9a-f]{16,64}", code) or not isinstance(ms, (int, float)):
+                continue
+            items.append({"title": title, "url": f"https://www.binance.com/en/support/announcement/detail/{code}",
+                          "source": source, "category": "corretora",
+                          "published_at": datetime.fromtimestamp(ms / 1000, timezone.utc).isoformat()})
+    return items
+
+
+def _retry_after(exc: Exception) -> float | None:
+    """Segundos pedidos pelo provedor no cabeçalho Retry-After (só a forma numérica)."""
+    headers = getattr(exc, "headers", None)
+    valor = headers.get("Retry-After") if headers is not None else None
+    try:
+        return float(valor) if valor is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
 class Intelligence:
     """Consulta com cache; `news`, `social`, `onchain` e `macro` devolvem None se não houver dado."""
 
@@ -120,6 +153,8 @@ class Intelligence:
         self._locks: dict[str, threading.Lock] = {}  # um por fonte: fonte lenta não bloqueia as outras
         self.errors: dict[str, str] = {}
         self._seguidas_429: dict[str, int] = {}   # Fase 18: espera crescente para quem insiste em 429
+        self.retry_after: dict[str, float] = {}       # Fase 19: respeita o Retry-After do provedor
+        self.proxima_tentativa: dict[str, float] = {}
 
     def _cached(self, name: str, load: Callable):
         with self._lock:
@@ -136,6 +171,7 @@ class Intelligence:
             except Exception as exc:
                 with self._lock:
                     self.errors[name] = f"{type(exc).__name__}: {exc}"[:200]
+                    self.retry_after[name] = _retry_after(exc) or 0.0
                 log.warning("fonte %s indisponível: %s", name, self.errors[name])
                 value = None
             # Falha também fica em cache, por pouco tempo, para não insistir a cada ciclo. Limite de requisições
@@ -147,7 +183,9 @@ class Intelligence:
             else:
                 # Fase 18: 429 repetido (CoinDesk bloqueia o IP da VPS): TTL, 2×, 4× … até 12 h sem consultar.
                 k = self._seguidas_429[name] = self._seguidas_429.get(name, 0) + 1
-                at = self._clock() + min(self._ttl * 2 ** (k - 1), 43200) - self._ttl
+                espera = max(min(self._ttl * 2 ** (k - 1), 43200), self.retry_after.get(name) or 0.0)
+                self.proxima_tentativa[name] = self._clock() + espera     # Fase 19: visível no monitor de fontes
+                at = self._clock() + espera - self._ttl
             with self._lock:
                 self._cache[name] = (at, value)
             return value
@@ -186,7 +224,8 @@ class Intelligence:
     def news(self, max_age_hours: float = 24, limit: int = 12) -> list[dict]:
         items = []
         for source, url in NEWS_FEEDS:
-            items += self._cached(f"rss:{source}", lambda u=url, s=source: parse_rss(self._get(u), s)) or []
+            parser = parse_binance if PARSERS.get(source) == "binance" else parse_rss
+            items += self._cached(f"rss:{source}", lambda u=url, s=source, f=parser: f(self._get(u), s)) or []
         agora = self._clock()
         cutoff = datetime.fromtimestamp(agora - max_age_hours * 3600, timezone.utc).isoformat()
         futuro = datetime.fromtimestamp(agora + 15 * 60, timezone.utc).isoformat()   # data no futuro = data inválida
