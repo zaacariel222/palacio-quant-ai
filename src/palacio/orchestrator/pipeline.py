@@ -262,6 +262,8 @@ class Pipeline:
             "has_position": ctx.symbol in ctx.portfolio.positions,
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
             "versoes": self.versoes,
+            # Fase 19: o que o ORACLE recebeu de notícias (para medir o impacto delas na decisão, sem guardar o texto todo)
+            "noticias_contexto": _noticias_contexto(ctx.news),
         }
         meeting["dossie"] = dossie.montar(meeting)  # Fase 12: contexto, evidências, risco, custos e contribuições
         for r in reports:
@@ -374,3 +376,18 @@ class Pipeline:
                             for r in state["reports"] if r.agent in HIERARCHY[name]]}
         return {"reports": [*state["reports"],
                             self._tracked(name, ctx, state["cycle"], lambda: self._ai(name, ctx, data))]}
+
+
+def _noticias_contexto(news) -> dict:
+    itens = list(news or [])
+    fontes = sorted({f for i in itens for f in (i.get("fontes") or [i.get("source")]) if f})
+    return {"n": len(itens), "fontes": fontes,
+            "oficiais": sum(1 for i in itens if str(i.get("confiabilidade", "")).startswith("oficial")),
+            "corroboradas": sum(1 for i in itens if i.get("corroborada")),
+            "titulos": [str(i.get("title", ""))[:160] for i in itens[:12]],
+            "por_fonte": {f: {"itens": sum(1 for i in itens if f in (i.get("fontes") or [i.get("source")])),
+                              "corroboradas": sum(1 for i in itens if f in (i.get("fontes") or []) and i.get("corroborada")),
+                              "mais_nova_min": min((i.get("idade_min") for i in itens
+                                                    if f in (i.get("fontes") or [i.get("source")])
+                                                    and isinstance(i.get("idade_min"), (int, float))), default=None)}
+                          for f in fontes}}

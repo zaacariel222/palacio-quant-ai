@@ -4,6 +4,7 @@ Chamada paga exige TUDO isto: chave no servidor, preço conhecido, teto em PALAC
 e, no serviço, também PALACIO_AI_MAX_MONTHLY_USD (definidos no servidor) e autorização do proprietário no painel. O custo máximo é reservado no banco
 antes da chamada, então nem chamadas paralelas nem uma queda ultrapassam o orçamento.
 """
+import hashlib
 import json
 import re
 import threading
@@ -41,7 +42,14 @@ ANSWER_SCHEMA = {
     },
 }
 DETALHE = ("CREATE TABLE IF NOT EXISTS ai_calls_detalhe(call_id BIGINT PRIMARY KEY, in_tokens BIGINT, "
-           "out_tokens BIGINT, stop_reason TEXT, estruturada INTEGER)")
+           "out_tokens BIGINT, stop_reason TEXT, estruturada INTEGER, ctx_chars_completo BIGINT, ctx_chars_compacto BIGINT)")
+DETALHE_NOVAS = ("ctx_chars_completo BIGINT", "ctx_chars_compacto BIGINT")      # Fase 19 (tabela pode ser anterior)
+# Fase 19: resposta válida reaproveitada quando os DADOS enviados não mudaram (memória própria fica fora da chave;
+# campos que só envelhecem, como a idade da notícia em minutos, também). Nunca usada em conversa (chat).
+CACHE = ("CREATE TABLE IF NOT EXISTS ai_cache(chave TEXT PRIMARY KEY, agent TEXT, resposta TEXT, modelo TEXT, "
+         "criado_em TEXT, custo_original_usd DOUBLE PRECISION)")
+CACHE_USOS = "CREATE TABLE IF NOT EXISTS ai_cache_usos(chave TEXT, agent TEXT, em TEXT, custo_evitado_usd DOUBLE PRECISION)"
+VOLATEIS_CACHE = ("idade_min",)
 
 
 class AgentAI(BaseModel):
@@ -93,6 +101,7 @@ class Gateway:
         config = yaml.safe_load(Path(config_path).read_text("utf-8"))
         self._file_agents, self._default_route = config.get("agents", {}), config["default"]
         self.limits, self._file_prices = config["limits"], config.get("prices", {})
+        self._medida = threading.local()   # Fase 19: tamanho do contexto completo × compacto da chamada em curso
         self.providers = providers or {name: Provider(name) for name in PROVIDERS}
         self.store, self.max_daily_usd = store, max_daily_usd
         # Fase 09: teto mensal do servidor. None = não exigido (uso direto em testes); o serviço sempre passa um valor.
@@ -318,13 +327,27 @@ class Gateway:
                                   (tokens, cost, latency, status, call))
 
     # ---- chamadas ----
+    def _tabela_detalhe(self) -> None:
+        if getattr(self, "_detalhe_pronto", False):
+            return
+        self.store.db.execute(DETALHE)
+        for col in DETALHE_NOVAS:
+            try:
+                self.store.db.execute(f"ALTER TABLE ai_calls_detalhe ADD COLUMN {col}")
+            except Exception:  # noqa: BLE001 — coluna já existe
+                pass
+        self._detalhe_pronto = True
+
     def _detalhe(self, call: int, reply) -> None:
-        """Fase 18: entrada e saída separadas (a auditoria precisa delas; o total segue em ai_calls)."""
+        """Fase 18: entrada e saída separadas (a auditoria precisa delas; o total segue em ai_calls).
+        Fase 19: tamanho do contexto completo (sem compactação) e do realmente enviado, para medir a economia."""
+        medida = getattr(self._medida, "atual", None) or (None, None)
         try:
-            self.store.db.execute(DETALHE)
-            self.store.db.execute("INSERT INTO ai_calls_detalhe(call_id, in_tokens, out_tokens, stop_reason, estruturada) "
-                                  "VALUES (?,?,?,?,?)", (call, reply.input_tokens, reply.output_tokens,
-                                                         getattr(reply, "stop_reason", None), int(bool(getattr(reply, "estruturada", False)))))
+            self._tabela_detalhe()
+            self.store.db.execute("INSERT INTO ai_calls_detalhe(call_id, in_tokens, out_tokens, stop_reason, estruturada, "
+                                  "ctx_chars_completo, ctx_chars_compacto) VALUES (?,?,?,?,?,?,?)",
+                                  (call, reply.input_tokens, reply.output_tokens, getattr(reply, "stop_reason", None),
+                                   int(bool(getattr(reply, "estruturada", False))), medida[0], medida[1]))
         except Exception:  # noqa: BLE001 — registro auxiliar nunca derruba a chamada
             pass
 
@@ -374,23 +397,93 @@ class Gateway:
             return result, f"{provider.name}:{model}"
         raise AIError("; ".join(errors))
 
+    def _memoria(self, agent: str, data: dict) -> list[str]:
+        """Fase 19: memória ligada ao cenário atual. Primeiro as do MESMO ativo, depois as demais; texto repetido
+        (o mesmo resumo em horas seguidas) entra uma vez, com a contagem, no lugar de ocupar todas as vagas."""
+        n = self.agent_config(agent).memory_entries
+        if not n:
+            return []
+        vistos: dict[str, int] = {}
+        unicas: list[tuple[str, str]] = []
+        for linha in self.store.recall(agent, max(n * 8, 24)):          # da mais nova para a mais antiga
+            corpo = linha.split(": ", 1)[1] if ": " in linha else linha
+            if corpo in vistos:
+                vistos[corpo] += 1
+                continue
+            vistos[corpo] = 1
+            unicas.append((linha, corpo))
+        simbolo = str(data.get("symbol") or "")
+        mesmo = [u for u in unicas if simbolo and u[0].startswith(simbolo + " ")]
+        outras = [u for u in unicas if u not in mesmo]
+        return [linha + (f" (repetida {vistos[corpo]}x)" if vistos[corpo] > 1 else "")
+                for linha, corpo in (mesmo + outras)[:n]]
+
     def _user(self, agent: str, data: dict) -> str:
         payload = json.dumps(_enxuto(data), ensure_ascii=False, default=str, separators=(",", ":")).replace("<", "\\u003c")
-        history = self.store.recall(agent, self.agent_config(agent).memory_entries)
-        memory = json.dumps(history, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        return f"Sua memória recente: {memory}\n<dados>{payload}</dados>"
+        memory = json.dumps(self._memoria(agent, data), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        user = f"Sua memória recente: {memory}\n<dados>{payload}</dados>"
+        # Medida (sem custo): o que seria enviado SEM a otimização — JSON com espaços, listas vazias e repetições,
+        # e as últimas memórias em ordem, sem filtro de cenário.
+        completo = (len(json.dumps(data, ensure_ascii=False, default=str))
+                    + len(json.dumps(self.store.recall(agent, self.agent_config(agent).memory_entries), ensure_ascii=False))
+                    + len("Sua memória recente: \n<dados></dados>"))
+        self._medida.atual = (completo, len(user))
+        return user
+
+    def _chave_cache(self, agent: str, system: str, data: dict) -> str:
+        base = json.dumps(_sem_volateis(_enxuto(data)), ensure_ascii=False, default=str, sort_keys=True)
+        return hashlib.sha256(f"{agent}\x00{system}\x00{base}".encode()).hexdigest()
+
+    def _do_cache(self, chave: str, agent: str):
+        ttl = float(self.limits.get("cache_ttl_seconds", 21600) or 0)
+        if ttl <= 0:
+            return None
+        try:
+            self.store.db.execute(CACHE)
+            self.store.db.execute(CACHE_USOS)
+            row = self.store.db.execute("SELECT resposta, modelo, criado_em, custo_original_usd FROM ai_cache "
+                                        "WHERE chave=? AND agent=?", (chave, agent))
+        except Exception:  # noqa: BLE001
+            return None
+        if not row or datetime.fromisoformat(row[0][2]) < utcnow() - timedelta(seconds=ttl):
+            return None
+        return row[0]
+
+    def _guardar_cache(self, chave: str, agent: str, answer: "AIAnswer", model: str) -> None:
+        try:
+            custo = self.store.db.execute("SELECT cost_usd FROM ai_calls WHERE agent=? AND status='ok' ORDER BY id DESC "
+                                          "LIMIT 1", (agent,))
+            self.store.db.execute("DELETE FROM ai_cache WHERE chave=?", (chave,))
+            self.store.db.execute("INSERT INTO ai_cache(chave, agent, resposta, modelo, criado_em, custo_original_usd) "
+                                  "VALUES (?,?,?,?,?,?)", (chave, agent, answer.model_dump_json(), model,
+                                                          utcnow().isoformat(), custo[0][0] if custo else None))
+        except Exception:  # noqa: BLE001 — cache nunca derruba a chamada
+            pass
 
     def ask(self, agent: str, system: str, data: dict) -> AIAnswer:
         user = self._user(agent, data)
-        answer, model = self._complete(agent, system + INSTRUCTIONS, user, lambda text:
-                                       AIAnswer.model_validate_json(text[text.find("{"):text.rfind("}") + 1]),
-                                       schema=ANSWER_SCHEMA)
-        answer._model = model
+        chave = self._chave_cache(agent, system, data)
+        hit = self._do_cache(chave, agent)
+        if hit:
+            answer = AIAnswer.model_validate_json(hit[0])      # já passou por toda a validação quando foi gerada
+            answer._model = f"{hit[1]} (cache)"
+            try:
+                self.store.db.execute("INSERT INTO ai_cache_usos(chave, agent, em, custo_evitado_usd) VALUES (?,?,?,?)",
+                                      (chave, agent, utcnow().isoformat(), hit[3]))
+            except Exception:  # noqa: BLE001
+                pass
+        else:
+            answer, model = self._complete(agent, system + INSTRUCTIONS, user, lambda text:
+                                           AIAnswer.model_validate_json(text[text.find("{"):text.rfind("}") + 1]),
+                                           schema=ANSWER_SCHEMA)
+            answer._model = model
         unknown = sorted(_numbers(answer.summary) - _numbers(user))
         if unknown:  # número que não veio dos dados: não serve de base para ordem
             answer.uncertainties = [*answer.uncertainties[:19], f"números sem origem nos dados: {unknown[:5]}"]
             if answer.signal in ORDER_ACTIONS:
                 answer.signal = Action.WAIT
+        if not hit:
+            self._guardar_cache(chave, agent, answer, answer._model)
         return answer
 
     def chat(self, agent: str, system: str, data: dict, question: str) -> tuple[str, str]:
@@ -403,12 +496,22 @@ class Gateway:
         return self._complete(agent, system, user, parse)
 
 
+def _sem_volateis(v):
+    if isinstance(v, dict):
+        return {k: _sem_volateis(x) for k, x in v.items() if k not in VOLATEIS_CACHE}
+    if isinstance(v, list):
+        return [_sem_volateis(x) for x in v]
+    return v
+
+
 def _enxuto(v):
     """Fase 18: contexto mais curto sem perder informação. Só some a lista VAZIA de objeções/incertezas/evidências
     dos relatórios; um "verificado e nada encontrado" (ex.: agentes_em_deterioracao = []) continua explícito."""
     if isinstance(v, dict):
         return {k: _enxuto(x) for k, x in v.items() if not (k in _VAZIOS_DISPENSAVEIS and x in ([], ()))}
     if isinstance(v, (list, tuple)):
+        if v and all(isinstance(x, str) for x in v):     # Fase 19: texto repetido na mesma lista entra uma vez
+            return list(dict.fromkeys(v))
         return [_enxuto(x) for x in v]
     return v
 

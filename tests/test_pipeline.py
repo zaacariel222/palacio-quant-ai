@@ -108,7 +108,7 @@ def test_provider_fallback_invalid_answer_and_budget(engine):
     assert gateway.ask("MAGNUS", "s", {}).signal == "WAIT"
     assert gateway.usage()["calls"] == 2  # a resposta inválida também conta
     with pytest.raises(AIError, match="orçamento"):
-        gateway.ask("MAGNUS", "s", {})
+        gateway.ask("MAGNUS", "s", {"novo": 1})     # dado novo: precisa de chamada paga, bloqueada pelo teto
 
 
 def test_untrusted_text_cannot_close_the_data_block(engine):

@@ -107,7 +107,7 @@ def test_teto_mensal_bloqueia_e_reserva_respeita(engine):
                      "VALUES (?,?,?,?,?,?,?,0,'ok')", (utcnow().isoformat(), agora + "-01", "STRATEGIST",
                                                        "claude", "claude-sonnet-5-5", 1, 0.049))
     with pytest.raises(AIError, match="mensal"):
-        gateway.ask("MAGNUS", "s", {})
+        gateway.ask("MAGNUS", "s", {"novo": 1})     # dado novo: chamada paga de verdade (o cache não conta no teto)
     assert any("teto mensal" in a for a in gateway.alerts())
 
 

@@ -206,7 +206,8 @@ def test_429_repetido_espera_cada_vez_mais():
     for _ in range(200):                     # 200 × 5 min = 16,7 h
         intel.news()
         relogio[0] += 300
-    porfonte = len(chamadas) / 7
+    from palacio.data.intelligence import NEWS_FEEDS
+    porfonte = len(chamadas) / len(NEWS_FEEDS)
     assert porfonte < 8                       # sem a espera crescente seriam ~33 consultas por fonte
 
 

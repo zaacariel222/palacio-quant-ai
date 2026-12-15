@@ -349,7 +349,18 @@ class Bot:
         ops = "".join(f"\n• {_brt(o['em'])} {o['ativo']} {o['acao']} · risco {'aprovou' if o['aprovada_pelo_risco'] else 'vetou' if o['aprovada_pelo_risco'] is False else '—'}"
                       for o in f["oportunidades_identificadas_pelo_conselho"][-8:])
         return (f"Decisões desde a ativação da IA: {f['reunioes']} reuniões · {f['acoes']}\nWAIT por tipo: {f['wait_por_tipo']}\n"
-                f"Motivos do conselho para WAIT: {f['motivos_wait_do_conselho']}\nRisco: {f['risco']}" + (ops or "\nNenhuma ordem proposta."))
+                f"Motivos do conselho para WAIT: {f['motivos_wait_do_conselho']}\nRisco: {f['risco']}" + (ops or "\nNenhuma ordem proposta.")
+                + self._noticias_txt())
+
+    def _noticias_txt(self) -> str:
+        from palacio.desempenho_ia import confiabilidade_fontes, impacto_noticias
+        i = impacto_noticias(self.svc)
+        f = confiabilidade_fontes(self.svc, self.agora())
+        fontes = " · ".join(f"{x['fonte']} {x['pontuacao']:.0f}{' (degradada)' if x['degradada'] else ''}" for x in f)
+        return (f"\n\nNotícias nas decisões: ORACLE (IA) em {i['reunioes_com_oracle_ia']} reunião(ões), citou manchete em "
+                f"{i['oracle_citou_noticia_pct']}% · sinais {i['oracle_sinal']} · MAGNUS mencionou ORACLE/notícia em "
+                f"{i['magnus_mencionou_oracle_ou_noticia_pct']}% · ORACLE direcional e MAGNUS seguiu: "
+                f"{i['oracle_direcional_e_magnus_seguiu']}/{i['oracle_direcional']}\nConfiabilidade das fontes (0–100): {fontes}")
 
     def cmd_memoria(self) -> str:
         from palacio.desempenho_ia import diagnostico_agentes
@@ -358,7 +369,17 @@ class Bot:
                   f" + {a['memoria_coletiva_consultada']} coletiva(s)" for a in d]
         sem_uso = [a["agente"] for a in d if a["memorias_registradas"] and not a["memorias_consultadas_por_chamada"]]
         return ("Memória dos agentes\n" + "\n".join(linhas)
-                + f"\n\nGravam sem consultar ({len(sem_uso)}): {', '.join(sem_uso)} — agentes de cálculo; a memória deles é trilha de auditoria.")
+                + f"\n\nGravam sem consultar ({len(sem_uso)}): {', '.join(sem_uso)} — agentes de cálculo; a memória deles é trilha de auditoria."
+                + self._memoria_quant_txt(d))
+
+    def _memoria_quant_txt(self, d) -> str:
+        from palacio.desempenho_ia import memoria_quantitativos
+        q = memoria_quantitativos(self.svc, d)
+        grupos: dict[str, list[str]] = {}
+        for a in q:
+            grupos.setdefault(a["beneficio"], []).append(a["agente"])
+        return "\nMemória histórica para os 18 quantitativos (sem IA paga): " + " · ".join(
+            f"{k}: {', '.join(v)}" for k, v in grupos.items())
 
     def cmd_eficiencia(self) -> str:
         from palacio.desempenho_ia import auditoria_ia
@@ -373,6 +394,14 @@ class Bot:
                    f"{v['latencia_mediana_ms']} ms" for k, v in r["por_agente"].items()]
         if r["projecao"]["observacao"]:
             linhas.append(r["projecao"]["observacao"])
+        from palacio.desempenho_ia import eficiencia_comparada
+        e = eficiencia_comparada(self.svc, self.agora())
+        linhas.append("Antes × depois das otimizações:")
+        linhas += [f"• {p['periodo'][:40]}: {p['reunioes_com_ia']} reuniões · US$/reunião {p['custo_por_reuniao_usd']} · "
+                   f"válidas {p['taxa_validas_pct']}%" for p in e["periodos"]]
+        cx = e["contexto_completo_x_compacto"]
+        linhas.append(f"Cache: {e['cache']['reaproveitamentos']} reaproveitamento(s), US$ {_num(e['cache']['custo_evitado_usd'], 4)} "
+                      f"evitados · contexto compacto: {cx['reducao_total_pct']}% menor que o completo")
         return "\n".join(linhas)
 
     def cmd_roi(self) -> str:

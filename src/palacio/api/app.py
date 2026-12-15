@@ -479,7 +479,9 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     def desempenho_ia(principal: Principal = Depends(admin)):
         from palacio import desempenho_ia as d
         return {"ia": d.auditoria_ia(svc), "financeiro": d.auditoria_financeira(svc),
-                "oportunidades": d.resumo_oportunidades(svc), "roi": d.roi_ia(svc), "agentes": d.diagnostico_agentes(svc)}
+                "oportunidades": d.resumo_oportunidades(svc), "roi": d.roi_ia(svc), "agentes": d.diagnostico_agentes(svc),
+                "eficiencia": d.eficiencia_comparada(svc), "fontes": d.confiabilidade_fontes(svc),
+                "noticias": d.impacto_noticias(svc), "memoria_quantitativos": d.memoria_quantitativos(svc)}
 
     # ---- Fase 17: relatório da manhã (gerado por cron na VPS; aqui só leitura do arquivo persistente) ----
     @api.get("/relatorio-manha")

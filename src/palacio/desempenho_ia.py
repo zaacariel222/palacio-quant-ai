@@ -142,6 +142,200 @@ def auditoria_ia(svc, desde: str | None = None, now: datetime | None = None) -> 
     }
 
 
+# ---------------------------------------------------------------- eficiência antes × depois (Fase 19)
+# Marcos das otimizações (horário em que entraram no ar na VPS).
+OTIMIZACOES = (
+    ("antes", "1970-01-01T00:00:00+00:00"),
+    ("fase18_formato_estruturado_e_contexto_compacto", "2026-12-15T12:45:30+00:00"),
+    ("fase19_memoria_por_cenario_deduplicacao_e_cache", "2026-12-15T13:20:00+00:00"),
+)
+
+
+def eficiencia_comparada(svc, now: datetime | None = None) -> dict:
+    """Custo por reunião e tokens de entrada por chamada válida em cada período; economia do cache e do contexto
+    compacto; taxa de respostas válidas (qualidade) no mesmo período. Nada é extrapolado: período sem reunião fica None."""
+    now = _agora(now)
+    db = svc.store.db
+    periodos = []
+    marcos = [*OTIMIZACOES, ("fim", "9999")]
+    for (nome, ini), (_, fim) in zip(marcos, marcos[1:]):
+        calls = db.execute("SELECT id, agent, model, tokens, cost_usd, status FROM ai_calls WHERE at>=? AND at<?", (ini, fim))
+        reun = [m for m in _reunioes(svc, ini) if (m.get("at") or "") < fim and m.get("source") != "sombra"
+                and any(r.get("mode") == "ia" and r.get("status") == "ok" for r in m.get("reports", []))]
+        validas = [c for c in calls if c[5] == "ok"]
+        custo = sum(float(c[4] or 0) for c in calls)
+        ent: dict[str, list[int]] = {}
+        for _, ag, modelo, tok, cst, st in validas:
+            par = _entrada_saida(modelo, int(tok or 0), float(cst or 0), svc.gateway.prices)
+            if par:
+                ent.setdefault(ag, []).append(par[0])
+        acoes: dict[str, int] = {}
+        for m in reun:
+            a = str((m.get("decision") or {}).get("action"))
+            acoes[a] = acoes.get(a, 0) + 1
+        periodos.append({"periodo": nome, "desde": ini, "chamadas": len(calls), "validas": len(validas),
+                         "taxa_validas_pct": round(100 * len(validas) / len(calls), 1) if calls else None,
+                         "custo_usd": round(custo, 6), "reunioes_com_ia": len(reun),
+                         "custo_por_reuniao_usd": round(custo / len(reun), 6) if reun else None,
+                         "entrada_media_por_chamada_valida": {a: round(sum(v) / len(v)) for a, v in sorted(ent.items())},
+                         "decisoes": acoes})
+    try:
+        usos = db.execute("SELECT agent, COUNT(*), COALESCE(SUM(custo_evitado_usd),0) FROM ai_cache_usos GROUP BY agent")
+    except Exception:  # noqa: BLE001 — tabela nasce no primeiro uso
+        usos = []
+    try:
+        ctx = db.execute("SELECT c.agent, COUNT(*), SUM(d.ctx_chars_completo), SUM(d.ctx_chars_compacto) "
+                         "FROM ai_calls_detalhe d JOIN ai_calls c ON c.id=d.call_id "
+                         "WHERE d.ctx_chars_completo IS NOT NULL GROUP BY c.agent")
+    except Exception:  # noqa: BLE001
+        ctx = []
+    contexto = {a: {"chamadas": n, "caracteres_completo": int(c or 0), "caracteres_compacto": int(k or 0),
+                    "reducao_pct": round(100 * (1 - (k or 0) / c), 1) if c else None} for a, n, c, k in ctx}
+    tc, tk = sum(v["caracteres_completo"] for v in contexto.values()), sum(v["caracteres_compacto"] for v in contexto.values())
+    return {
+        "gerado_em": now.isoformat(timespec="seconds"), "periodos": periodos,
+        "cache": {"reaproveitamentos": sum(int(n) for _, n, _ in usos),
+                  "custo_evitado_usd": round(sum(float(v) for _, _, v in usos), 6),
+                  "por_agente": {a: {"usos": int(n), "custo_evitado_usd": round(float(v), 6)} for a, n, v in usos},
+                  "regra": "só resposta válida; mesma chave = mesmos dados enviados (idade das notícias e memória própria "
+                           "fora da chave); validade 6 h; nunca em conversa; decisão segue para o motor de risco"},
+        "contexto_completo_x_compacto": {"por_agente": contexto,
+                                         "reducao_total_pct": round(100 * (1 - tk / tc), 1) if tc else None,
+                                         "medida": "caracteres do texto enviado (o custo por token acompanha o tamanho); "
+                                                   "nenhuma chamada extra foi feita para medir"},
+        "protecoes": "nada de risco é removido: só listas vazias de objeções/incertezas/evidências e textos repetidos; "
+                     "tetos de US$ 0,50/dia e US$ 5/mês inalterados",
+        "limitacao": "períodos curtos e com mercados diferentes; custo por reunião depende de quantas horas tiveram evento",
+    }
+
+
+# ---------------------------------------------------------------- fontes de notícias (Fase 19)
+CLASSE_PONTOS = {"oficial": 20, "oficial (corretora)": 18, "imprensa especializada": 12,
+                 "imprensa especializada (linha editorial pró-Bitcoin)": 8}
+
+
+def confiabilidade_fontes(svc, now: datetime | None = None, reunioes: int = 24) -> list[dict]:
+    """Pontuação 0–100 por fonte de notícia: disponibilidade (35, taxa de sucesso em 24 h), atualidade (25, idade da
+    manchete mais nova vista nas reuniões; fonte oficial publica pouco e não perde ponto por isso), corroboração
+    (20, parte das manchetes confirmada por outra fonte independente; oficial não precisa) e classe (20)."""
+    from palacio.data.intelligence import CONFIABILIDADE, NEWS_FEEDS
+    status = {s["fonte"]: s for s in (svc.source_monitor.status() if getattr(svc, "source_monitor", None) else [])}
+    recentes = [m for m in _reunioes(svc, (_agora(now) - timedelta(hours=24)).isoformat())
+                if isinstance(m.get("noticias_contexto"), dict)][-reunioes:]
+    saida = []
+    for nome, _ in NEWS_FEEDS:
+        st = next((v for k, v in status.items() if k.split(" ")[0] == nome.split(" ")[0]), None)
+        classe = CONFIABILIDADE.get(nome, "não classificada")
+        oficial = classe.startswith("oficial")
+        taxa = st.get("taxa_de_sucesso_24h") if st else None
+        vistos = [m["noticias_contexto"].get("por_fonte", {}).get(nome) for m in recentes]
+        vistos = [v for v in vistos if v]
+        itens = sum(v.get("itens", 0) for v in vistos)
+        corr = sum(v.get("corroboradas", 0) for v in vistos)
+        idades = [v["mais_nova_min"] for v in vistos if v.get("mais_nova_min") is not None]
+        nova = min(idades) if idades else None
+        disp = 35 * (taxa or 0)
+        atual = 25.0 if oficial and (taxa or 0) > 0 else (25 if nova is not None and nova <= 360 else
+                                                          12.5 if nova is not None and nova <= 1440 else 0)
+        cor = 20.0 if oficial else (20 * corr / itens if itens else 0)
+        pts = round(disp + atual + cor + CLASSE_PONTOS.get(classe, 5), 1)
+        saida.append({"fonte": nome, "classe": classe, "pontuacao": pts,
+                      "componentes": {"disponibilidade": round(disp, 1), "atualidade": round(atual, 1),
+                                      "corroboracao": round(cor, 1), "classe": CLASSE_PONTOS.get(classe, 5)},
+                      "estado": st.get("estado") if st else "nunca_consultada",
+                      "taxa_de_sucesso_24h": taxa, "manchete_mais_nova_min": nova,
+                      "manchetes_vistas": itens, "corroboradas": corr,
+                      "degradada": bool(st and st.get("estado") in ("indisponivel", "instavel")),
+                      "reunioes_com_registro": len(recentes)})
+    return sorted(saida, key=lambda x: -x["pontuacao"])
+
+
+_PALAVRAS_NOTICIA = ("notícia", "noticia", "manchete", "news", "anúncio", "anuncio", "sec", "fed", "cftc", "binance")
+
+
+def _cita(texto: str, titulos: list[str], extras=_PALAVRAS_NOTICIA) -> bool:
+    import re
+    t = (texto or "").lower()
+    palavras = set(re.findall(r"[a-zà-ú0-9]{5,}", t))
+    if any(re.search(rf"\b{re.escape(e)}\b", t) for e in extras):
+        return True
+    return any(len(palavras & set(re.findall(r"[a-z0-9]{5,}", ti.lower()))) >= 2 for ti in titulos)
+
+
+def impacto_noticias(svc, desde: str = ATIVACAO_IA) -> dict:
+    """Quanto as notícias pesaram no ORACLE e no MAGNUS: em quantas reuniões o ORACLE citou manchetes, que sinal deu,
+    e se o MAGNUS mencionou o ORACLE/notícias na decisão. Medida textual simples e declarada (não é causalidade)."""
+    linhas, n_noticias = [], []
+    for m in _reunioes(svc, desde):
+        if m.get("source") == "sombra":
+            continue
+        rep = {r.get("agent"): r for r in m.get("reports", [])}
+        o, g = rep.get("ORACLE") or {}, rep.get("MAGNUS") or {}
+        if o.get("status") != "ok" or o.get("mode") != "ia":
+            continue
+        ctx = m.get("noticias_contexto") or {}
+        titulos = ctx.get("titulos") or []
+        if ctx:
+            n_noticias.append(ctx.get("n", 0))
+        dec = m.get("decision") or {}
+        linhas.append({"em": m.get("at"), "ativo": m.get("symbol"), "noticias": ctx.get("n"),
+                       "oficiais": ctx.get("oficiais"), "oracle_sinal": o.get("signal"),
+                       "oracle_citou_noticia": _cita(o.get("summary", ""), titulos),
+                       "magnus_avaliou": g.get("status") == "ok",
+                       "magnus_mencionou_oracle_ou_noticia": g.get("status") == "ok" and (
+                           "oracle" in f"{g.get('summary', '')} {dec.get('rationale', '')}".lower()
+                           or _cita(f"{g.get('summary', '')} {dec.get('rationale', '')}", titulos)),
+                       "decisao": dec.get("action")})
+    n = len(linhas)
+    pct = (lambda k: round(100 * sum(1 for x in linhas if x[k]) / n, 1) if n else None)
+    dirc = [x for x in linhas if x["oracle_sinal"] in ("BUY", "SELL", "CLOSE")]
+    return {"reunioes_com_oracle_ia": n, "noticias_media_por_reuniao": (round(sum(n_noticias) / len(n_noticias), 1)
+                                                                       if n_noticias else None),
+            "oracle_citou_noticia_pct": pct("oracle_citou_noticia"),
+            "oracle_sinal": {s: sum(1 for x in linhas if x["oracle_sinal"] == s) for s in
+                             sorted({x["oracle_sinal"] for x in linhas}, key=str)},
+            "magnus_mencionou_oracle_ou_noticia_pct": pct("magnus_mencionou_oracle_ou_noticia"),
+            "oracle_direcional_e_magnus_seguiu": sum(1 for x in dirc if x["decisao"] == x["oracle_sinal"]),
+            "oracle_direcional": len(dirc), "ultimas": linhas[-6:],
+            "limitacao": "citação medida por palavras em comum com as manchetes; contexto de notícias por reunião só "
+                         "existe a partir da Fase 19"}
+
+
+# ---------------------------------------------------------------- memória dos 18 quantitativos (investigação)
+PROTECAO = ("GUARDIAN", "SHIELD", "CAPITAL", "SENTINEL", "EXECUTOR", "AUDITOR")
+
+
+def memoria_quantitativos(svc, diag: list[dict] | None = None) -> list[dict]:
+    """Quem ganharia com memória histórica, sem IA paga. Regra declarada: agente de proteção não usa memória para mudar
+    comportamento (as proteções são determinísticas); agente que só repete WAIT/texto não ganha nada com memória
+    enquanto a lógica dele não mudar; agente que emite direção ganha calibragem com o próprio histórico de acertos
+    (tabela predictions, cálculo local); medidores de mercado ganham base histórica local (percentil do próprio
+    indicador), também sem custo."""
+    from palacio.agents.registry import AI_AGENTS
+    diag = diag if diag is not None else diagnostico_agentes(svc)
+    out = []
+    for a in diag:
+        nome = a["agente"]
+        if nome in AI_AGENTS:
+            continue
+        sinais = a["contribuicao"]["sinais"]
+        direcional = any(k in ("BUY", "SELL", "CLOSE") for k in sinais)
+        repetitivo = any(x.startswith("repete o mesmo texto") for x in a["achados"])
+        if nome in PROTECAO:
+            v, como = "não", "proteção determinística: memória não deve alterar regra de risco (só trilha de auditoria)"
+        elif direcional:
+            v, como = ("sim", "calibrar o sinal com a própria taxa de acerto por regime (predictions; cálculo local). "
+                              "Hoje o conselho já recebe esse histórico em acertos_e_erros/situacoes_semelhantes")
+        elif repetitivo:
+            v, como = "baixo", "saída quase constante: memória não muda nada enquanto a regra do agente não mudar"
+        else:
+            v, como = "possível", "base histórica local do próprio indicador (ex.: percentil de 30 dias), sem IA paga"
+        out.append({"agente": nome, "beneficio": v, "como": como, "sinais": sinais,
+                    "previsoes_avaliadas": a["contribuicao"].get("previsoes_avaliadas"),
+                    "ja_chega_ao_conselho": nome == "TREND"})
+    return out
+
+
 # ---------------------------------------------------------------- 24 agentes
 def diagnostico_agentes(svc, now: datetime | None = None, amostra: int = 24) -> list[dict]:
     from palacio.data.fontes import CATALOG
