@@ -2,12 +2,14 @@
 
 ## Revisão da Fase 11 — research/fase11-reconciliacao
 
-Proposta sem implantação. Walk-forward contínuo começa em caixa e contabiliza trocas entre janelas.
+Integrada e implantada em 15/12/2026 (5c357c1): suíte 245/8; checkpoints preservados na VPS (1 280 lotes intactos,
+só os 4 walk-forwards recalculados em 1 s, vereditos idênticos); versão do código passou a ignorar CRLF/LF.
+Walk-forward contínuo começa em caixa e contabiliza trocas entre janelas.
 Somente a chave das janelas inclui a versão de janelas_oos.py. O módulo estatistica.py anterior fica
 preservado para manter as chaves do bootstrap e Monte Carlo. Usar laboratorio.py para avaliação atual.
 Referências diárias incluem custos de entrada e usam o último fechamento UTC completo. O primeiro preço
 já persistido não foi reescrito. Períodos distintos não permitem atribuir diferenças à qualidade da decisão.
-Testes pendentes em clone limpo. Ver docs/fase-11/RELATORIO_EXECUTIVO.md para a implantação anterior.
+Ver docs/fase-11/RELATORIO_EXECUTIVO.md.
 
 Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**

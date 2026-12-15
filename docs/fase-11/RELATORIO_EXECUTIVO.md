@@ -103,3 +103,22 @@ Sem qualquer uma das quatro travas, nada pago roda.
 - Sem semanas de operação, não há resultado financeiro prospectivo que permita afirmar valor de qualquer estratégia.
 
 **O sistema não está pronto para ser declarado concluído.** Está estável, observável e honesto sobre o que não faz.
+
+## 10. Correções do Codex (research/fase11-reconciliacao) — integradas em 15/12/2026
+
+- 013a96e, 03ec9a0, a10d54b: walk-forward como uma carteira contínua que começa em caixa e paga as trocas entre
+  janelas; comprar e manter de referência com custo de entrada; preço de referência = último fechamento diário UTC
+  completo (recusa série atrasada); saldo do sistema ausente aparece como "indisponível", não como perda.
+- Revisão: alinhamento temporal igual ao original; correções válidas. Integração por avanço rápido (sem conflito).
+- Testes: os 4 novos + o ajustado passaram; suíte completa 245 aprovados / 8 pulados.
+- Checkpoints: o primeiro teste na VPS recalculou tudo — causa: o pacote gerado no Windows converteu LF→CRLF e mudou
+  o hash da versão do código. Correção 5c357c1 (a versão ignora a quebra de linha; para arquivos LF o hash continua
+  46cff7727e1b). Refeito com o código no formato certo, numa cópia: 1 280 lotes intactos, 0 simulações refeitas,
+  4 walk-forwards em 1 s, vereditos idênticos. Em produção: 40 experimentos, 1 280 lotes.
+- Walk-forward corrigido (fora da amostra vs comprar e manter): BTC +429,2% vs +707,7%; ETH +1807,3% vs +1238,5%;
+  SOL +103,0% vs +145,3%; BNB +1838,6% vs +3610,6%. Conclusões inalteradas.
+- Implantação: só `research/` mudou; API e trabalhador não foram reiniciados. Reversão do laboratório:
+  `docker tag palacio-laboratorio:reserva-dbfeac7 palacio-laboratorio:fase11` e recriar o serviço sem `--build`.
+- Carteiras (15/12 01:05 UTC): regras sem IA processaram 50 reuniões, 0 operações; comprar e manter com custos
+  −2,41% (100%) e −0,24% (5% por ativo); demais em caixa. A entrada das referências gravada em 14/12 21:51 usou o
+  preço do candle ainda aberto e foi mantida (não se reescrevem dados), anotado aqui.
