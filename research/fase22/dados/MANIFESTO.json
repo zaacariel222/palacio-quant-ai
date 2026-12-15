@@ -1,0 +1,4222 @@
+{
+ "criado_em": "2026-12-15T20:09:56.726713+00:00",
+ "excluidos": {
+  "0GUSDT": {
+   "candles": 449,
+   "motivo": "s\u00f3 449 candles",
+   "status": "TRADING"
+  },
+  "1000CATUSDT": {
+   "candles": 728,
+   "motivo": "s\u00f3 728 candles",
+   "status": "TRADING"
+  },
+  "1000CHEEMSUSDT": {
+   "candles": 674,
+   "motivo": "s\u00f3 674 candles",
+   "status": "TRADING"
+  },
+  "1MBABYDOGEUSDT": {
+   "candles": 820,
+   "motivo": "s\u00f3 820 candles",
+   "status": "TRADING"
+  },
+  "2ZUSDT": {
+   "candles": 439,
+   "motivo": "s\u00f3 439 candles",
+   "status": "TRADING"
+  },
+  "A2ZUSDT": {
+   "candles": 246,
+   "motivo": "s\u00f3 246 candles",
+   "status": "BREAK"
+  },
+  "AAOIBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "AAPLBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "ACEUSDT": {
+   "candles": 1093,
+   "motivo": "s\u00f3 1093 candles",
+   "status": "TRADING"
+  },
+  "ACTUSDT": {
+   "candles": 764,
+   "motivo": "s\u00f3 764 candles",
+   "status": "TRADING"
+  },
+  "ACXUSDT": {
+   "candles": 620,
+   "motivo": "s\u00f3 620 candles",
+   "status": "BREAK"
+  },
+  "ADBEBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "AERGOUSDT": {
+   "candles": 694,
+   "motivo": "s\u00f3 694 candles",
+   "status": "BREAK"
+  },
+  "AEROUSDT": {
+   "candles": 151,
+   "motivo": "s\u00f3 151 candles",
+   "status": "TRADING"
+  },
+  "AEVOUSDT": {
+   "candles": 1007,
+   "motivo": "s\u00f3 1007 candles",
+   "status": "TRADING"
+  },
+  "AGIXUSDT": {
+   "candles": 501,
+   "motivo": "s\u00f3 501 candles",
+   "status": "BREAK"
+  },
+  "AGPUBUSDT": {
+   "candles": 83,
+   "motivo": "s\u00f3 83 candles",
+   "status": "TRADING"
+  },
+  "AIGENSYNUSDT": {
+   "candles": 215,
+   "motivo": "s\u00f3 215 candles",
+   "status": "TRADING"
+  },
+  "AIUSDT": {
+   "candles": 1076,
+   "motivo": "s\u00f3 1076 candles",
+   "status": "TRADING"
+  },
+  "AIXBTUSDT": {
+   "candles": 704,
+   "motivo": "s\u00f3 704 candles",
+   "status": "TRADING"
+  },
+  "ALABBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "ALLOUSDT": {
+   "candles": 399,
+   "motivo": "s\u00f3 399 candles",
+   "status": "TRADING"
+  },
+  "ALTUSDT": {
+   "candles": 1055,
+   "motivo": "s\u00f3 1055 candles",
+   "status": "TRADING"
+  },
+  "AMATBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "AMBUSDT": {
+   "candles": 725,
+   "motivo": "s\u00f3 725 candles",
+   "status": "BREAK"
+  },
+  "AMCBUSDT": {
+   "candles": 83,
+   "motivo": "s\u00f3 83 candles",
+   "status": "TRADING"
+  },
+  "AMDBUSDT": {
+   "candles": 175,
+   "motivo": "s\u00f3 175 candles",
+   "status": "TRADING"
+  },
+  "AMZNBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "ANCUSDT": {
+   "candles": 337,
+   "motivo": "s\u00f3 337 candles",
+   "status": "BREAK"
+  },
+  "ANIMEUSDT": {
+   "candles": 691,
+   "motivo": "s\u00f3 691 candles",
+   "status": "TRADING"
+  },
+  "ANTBUSDT": {
+   "candles": 26,
+   "motivo": "s\u00f3 26 candles",
+   "status": "TRADING"
+  },
+  "ANYUSDT": {
+   "candles": 117,
+   "motivo": "s\u00f3 117 candles",
+   "status": "BREAK"
+  },
+  "APPBUSDT": {
+   "candles": 48,
+   "motivo": "s\u00f3 48 candles",
+   "status": "TRADING"
+  },
+  "ARMBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "ARTYBUSDT": {
+   "candles": 20,
+   "motivo": "s\u00f3 20 candles",
+   "status": "TRADING"
+  },
+  "ASMLBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "ASTERUSDT": {
+   "candles": 435,
+   "motivo": "s\u00f3 435 candles",
+   "status": "TRADING"
+  },
+  "ASTSBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "ASTUSDT": {
+   "candles": 680,
+   "motivo": "s\u00f3 680 candles",
+   "status": "BREAK"
+  },
+  "ATUSDT": {
+   "candles": 383,
+   "motivo": "s\u00f3 383 candles",
+   "status": "TRADING"
+  },
+  "AUSDT": {
+   "candles": 566,
+   "motivo": "s\u00f3 566 candles",
+   "status": "TRADING"
+  },
+  "AUTOUSDT": {
+   "candles": 747,
+   "motivo": "s\u00f3 747 candles",
+   "status": "BREAK"
+  },
+  "AVGOBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "AVNTUSDT": {
+   "candles": 456,
+   "motivo": "s\u00f3 456 candles",
+   "status": "TRADING"
+  },
+  "AWEUSDT": {
+   "candles": 573,
+   "motivo": "s\u00f3 573 candles",
+   "status": "TRADING"
+  },
+  "AXLUSDT": {
+   "candles": 1019,
+   "motivo": "s\u00f3 1019 candles",
+   "status": "TRADING"
+  },
+  "AXTIBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "BABABUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "BABYUSDT": {
+   "candles": 614,
+   "motivo": "s\u00f3 614 candles",
+   "status": "TRADING"
+  },
+  "BANANAS31USDT": {
+   "candles": 628,
+   "motivo": "s\u00f3 628 candles",
+   "status": "TRADING"
+  },
+  "BANANAUSDT": {
+   "candles": 878,
+   "motivo": "s\u00f3 878 candles",
+   "status": "TRADING"
+  },
+  "BANKUSDT": {
+   "candles": 397,
+   "motivo": "s\u00f3 397 candles",
+   "status": "TRADING"
+  },
+  "BARDUSDT": {
+   "candles": 453,
+   "motivo": "s\u00f3 453 candles",
+   "status": "TRADING"
+  },
+  "BBBUSDT": {
+   "candles": 62,
+   "motivo": "s\u00f3 62 candles",
+   "status": "TRADING"
+  },
+  "BBUSDT": {
+   "candles": 946,
+   "motivo": "s\u00f3 946 candles",
+   "status": "TRADING"
+  },
+  "BCCUSDT": {
+   "candles": 371,
+   "motivo": "s\u00f3 371 candles",
+   "status": "BREAK"
+  },
+  "BCHABCUSDT": {
+   "candles": 378,
+   "motivo": "s\u00f3 378 candles",
+   "status": "BREAK"
+  },
+  "BCHSVUSDT": {
+   "candles": 158,
+   "motivo": "s\u00f3 158 candles",
+   "status": "BREAK"
+  },
+  "BEBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "BERAUSDT": {
+   "candles": 677,
+   "motivo": "s\u00f3 677 candles",
+   "status": "TRADING"
+  },
+  "BIGTIMEUSDT": {
+   "candles": 613,
+   "motivo": "s\u00f3 613 candles",
+   "status": "TRADING"
+  },
+  "BIOUSDT": {
+   "candles": 711,
+   "motivo": "s\u00f3 711 candles",
+   "status": "TRADING"
+  },
+  "BMNRBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "BMTUSDT": {
+   "candles": 637,
+   "motivo": "s\u00f3 637 candles",
+   "status": "TRADING"
+  },
+  "BNCBUSDT": {
+   "candles": 92,
+   "motivo": "s\u00f3 92 candles",
+   "status": "TRADING"
+  },
+  "BNSOLUSDT": {
+   "candles": 789,
+   "motivo": "s\u00f3 789 candles",
+   "status": "TRADING"
+  },
+  "BOMEUSDT": {
+   "candles": 1004,
+   "motivo": "s\u00f3 1004 candles",
+   "status": "TRADING"
+  },
+  "BOTBUSDT": {
+   "candles": 55,
+   "motivo": "s\u00f3 55 candles",
+   "status": "TRADING"
+  },
+  "BREVUSDT": {
+   "candles": 343,
+   "motivo": "s\u00f3 343 candles",
+   "status": "TRADING"
+  },
+  "BRKBBUSDT": {
+   "candles": 55,
+   "motivo": "s\u00f3 55 candles",
+   "status": "TRADING"
+  },
+  "BROCCOLI714USDT": {
+   "candles": 628,
+   "motivo": "s\u00f3 628 candles",
+   "status": "TRADING"
+  },
+  "BSPBUSDT": {
+   "candles": 48,
+   "motivo": "s\u00f3 48 candles",
+   "status": "TRADING"
+  },
+  "BTCSTUSDT": {
+   "candles": 682,
+   "motivo": "s\u00f3 682 candles",
+   "status": "BREAK"
+  },
+  "BTGUSDT": {
+   "candles": 557,
+   "motivo": "s\u00f3 557 candles",
+   "status": "BREAK"
+  },
+  "BTTUSDT": {
+   "candles": 1083,
+   "motivo": "s\u00f3 1083 candles",
+   "status": "BREAK"
+  },
+  "BZRXUSDT": {
+   "candles": 477,
+   "motivo": "s\u00f3 477 candles",
+   "status": "BREAK"
+  },
+  "CATIUSDT": {
+   "candles": 816,
+   "motivo": "s\u00f3 816 candles",
+   "status": "TRADING"
+  },
+  "CBRSBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "CETUSUSDT": {
+   "candles": 769,
+   "motivo": "s\u00f3 769 candles",
+   "status": "TRADING"
+  },
+  "CFGUSDT": {
+   "candles": 274,
+   "motivo": "s\u00f3 274 candles",
+   "status": "TRADING"
+  },
+  "CGPTUSDT": {
+   "candles": 704,
+   "motivo": "s\u00f3 704 candles",
+   "status": "TRADING"
+  },
+  "CHIPUSDT": {
+   "candles": 238,
+   "motivo": "s\u00f3 238 candles",
+   "status": "TRADING"
+  },
+  "COHRBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "COINBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "COMBOUSDT": {
+   "candles": 666,
+   "motivo": "s\u00f3 666 candles",
+   "status": "BREAK"
+  },
+  "COOKIEUSDT": {
+   "candles": 704,
+   "motivo": "s\u00f3 704 candles",
+   "status": "TRADING"
+  },
+  "COSTBUSDT": {
+   "candles": 6,
+   "motivo": "s\u00f3 6 candles",
+   "status": "TRADING"
+  },
+  "COWUSDT": {
+   "candles": 769,
+   "motivo": "s\u00f3 769 candles",
+   "status": "TRADING"
+  },
+  "CRCLBUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "TRADING"
+  },
+  "CRDOBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "CREAMUSDT": {
+   "candles": 573,
+   "motivo": "s\u00f3 573 candles",
+   "status": "BREAK"
+  },
+  "CRMBUSDT": {
+   "candles": 97,
+   "motivo": "s\u00f3 97 candles",
+   "status": "TRADING"
+  },
+  "CRWDBUSDT": {
+   "candles": 104,
+   "motivo": "s\u00f3 104 candles",
+   "status": "TRADING"
+  },
+  "CRWVBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "CUSDT": {
+   "candles": 515,
+   "motivo": "s\u00f3 515 candles",
+   "status": "TRADING"
+  },
+  "CVCUSDT": {
+   "candles": 2514,
+   "motivo": "faltam 5.74% dos dias",
+   "status": "TRADING"
+  },
+  "CVPUSDT": {
+   "candles": 1058,
+   "motivo": "s\u00f3 1058 candles",
+   "status": "BREAK"
+  },
+  "CYPHBUSDT": {
+   "candles": 83,
+   "motivo": "s\u00f3 83 candles",
+   "status": "TRADING"
+  },
+  "DELLBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "DJTBUSDT": {
+   "candles": 111,
+   "motivo": "s\u00f3 111 candles",
+   "status": "TRADING"
+  },
+  "DNTUSDT": {
+   "candles": 714,
+   "motivo": "s\u00f3 714 candles",
+   "status": "BREAK"
+  },
+  "DOGSUSDT": {
+   "candles": 841,
+   "motivo": "s\u00f3 841 candles",
+   "status": "TRADING"
+  },
+  "DOLOUSDT": {
+   "candles": 475,
+   "motivo": "s\u00f3 475 candles",
+   "status": "TRADING"
+  },
+  "DRAMBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "DUSDT": {
+   "candles": 527,
+   "motivo": "s\u00f3 527 candles",
+   "status": "BREAK"
+  },
+  "DYMUSDT": {
+   "candles": 1043,
+   "motivo": "s\u00f3 1043 candles",
+   "status": "TRADING"
+  },
+  "EDENUSDT": {
+   "candles": 441,
+   "motivo": "s\u00f3 441 candles",
+   "status": "TRADING"
+  },
+  "EIGENUSDT": {
+   "candles": 805,
+   "motivo": "s\u00f3 805 candles",
+   "status": "TRADING"
+  },
+  "ENAUSDT": {
+   "candles": 987,
+   "motivo": "s\u00f3 987 candles",
+   "status": "TRADING"
+  },
+  "ENSOUSDT": {
+   "candles": 427,
+   "motivo": "s\u00f3 427 candles",
+   "status": "TRADING"
+  },
+  "EPICUSDT": {
+   "candles": 595,
+   "motivo": "s\u00f3 595 candles",
+   "status": "BREAK"
+  },
+  "EPSUSDT": {
+   "candles": 403,
+   "motivo": "s\u00f3 403 candles",
+   "status": "BREAK"
+  },
+  "EPXUSDT": {
+   "candles": 827,
+   "motivo": "s\u00f3 827 candles",
+   "status": "BREAK"
+  },
+  "ERAUSDT": {
+   "candles": 516,
+   "motivo": "s\u00f3 516 candles",
+   "status": "TRADING"
+  },
+  "ERDUSDT": {
+   "candles": 425,
+   "motivo": "s\u00f3 425 candles",
+   "status": "BREAK"
+  },
+  "ESPUSDT": {
+   "candles": 306,
+   "motivo": "s\u00f3 306 candles",
+   "status": "TRADING"
+  },
+  "ETHFIUSDT": {
+   "candles": 1002,
+   "motivo": "s\u00f3 1002 candles",
+   "status": "TRADING"
+  },
+  "EULUSDT": {
+   "candles": 428,
+   "motivo": "s\u00f3 428 candles",
+   "status": "TRADING"
+  },
+  "EWJBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "EWTBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "EWYBUSDT": {
+   "candles": 175,
+   "motivo": "s\u00f3 175 candles",
+   "status": "TRADING"
+  },
+  "EWZBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "EWZSBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "FFUSDT": {
+   "candles": 442,
+   "motivo": "s\u00f3 442 candles",
+   "status": "TRADING"
+  },
+  "FLNCBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "FOGOUSDT": {
+   "candles": 334,
+   "motivo": "s\u00f3 334 candles",
+   "status": "TRADING"
+  },
+  "FORMUSDT": {
+   "candles": 636,
+   "motivo": "s\u00f3 636 candles",
+   "status": "TRADING"
+  },
+  "FRAXUSDT": {
+   "candles": 334,
+   "motivo": "s\u00f3 334 candles",
+   "status": "TRADING"
+  },
+  "FRHCBUSDT": {
+   "candles": 20,
+   "motivo": "s\u00f3 20 candles",
+   "status": "TRADING"
+  },
+  "FRONTUSDT": {
+   "candles": 1059,
+   "motivo": "s\u00f3 1059 candles",
+   "status": "BREAK"
+  },
+  "FTTUSDT": {
+   "candles": 2242,
+   "motivo": "faltam 12.15% dos dias",
+   "status": "TRADING"
+  },
+  "FUSDT": {
+   "candles": 416,
+   "motivo": "s\u00f3 416 candles",
+   "status": "TRADING"
+  },
+  "FWDIBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "GALUSDT": {
+   "candles": 803,
+   "motivo": "s\u00f3 803 candles",
+   "status": "BREAK"
+  },
+  "GENIUSUSDT": {
+   "candles": 207,
+   "motivo": "s\u00f3 207 candles",
+   "status": "TRADING"
+  },
+  "GEVBUSDT": {
+   "candles": 48,
+   "motivo": "s\u00f3 48 candles",
+   "status": "TRADING"
+  },
+  "GFTUSDT": {
+   "candles": 439,
+   "motivo": "s\u00f3 439 candles",
+   "status": "BREAK"
+  },
+  "GIGGLEUSDT": {
+   "candles": 416,
+   "motivo": "s\u00f3 416 candles",
+   "status": "TRADING"
+  },
+  "GLWBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "GMEBUSDT": {
+   "candles": 125,
+   "motivo": "s\u00f3 125 candles",
+   "status": "TRADING"
+  },
+  "GOOGLBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "GPROBUSDT": {
+   "candles": 90,
+   "motivo": "s\u00f3 90 candles",
+   "status": "TRADING"
+  },
+  "GPSUSDT": {
+   "candles": 651,
+   "motivo": "s\u00f3 651 candles",
+   "status": "TRADING"
+  },
+  "GRAMUSDT": {
+   "candles": 166,
+   "motivo": "s\u00f3 166 candles",
+   "status": "TRADING"
+  },
+  "GSBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "GUNUSDT": {
+   "candles": 624,
+   "motivo": "s\u00f3 624 candles",
+   "status": "TRADING"
+  },
+  "GUSDT": {
+   "candles": 879,
+   "motivo": "s\u00f3 879 candles",
+   "status": "TRADING"
+  },
+  "GXSUSDT": {
+   "candles": 713,
+   "motivo": "s\u00f3 713 candles",
+   "status": "BREAK"
+  },
+  "HAEDALUSDT": {
+   "candles": 573,
+   "motivo": "s\u00f3 573 candles",
+   "status": "TRADING"
+  },
+  "HCUSDT": {
+   "candles": 413,
+   "motivo": "s\u00f3 413 candles",
+   "status": "BREAK"
+  },
+  "HEIUSDT": {
+   "candles": 670,
+   "motivo": "s\u00f3 670 candles",
+   "status": "TRADING"
+  },
+  "HEMIUSDT": {
+   "candles": 448,
+   "motivo": "s\u00f3 448 candles",
+   "status": "TRADING"
+  },
+  "HIFIUSDT": {
+   "candles": 980,
+   "motivo": "s\u00f3 980 candles",
+   "status": "BREAK"
+  },
+  "HIMSBUSDT": {
+   "candles": 97,
+   "motivo": "s\u00f3 97 candles",
+   "status": "TRADING"
+  },
+  "HMSTRUSDT": {
+   "candles": 810,
+   "motivo": "s\u00f3 810 candles",
+   "status": "TRADING"
+  },
+  "HNTUSDT": {
+   "candles": 751,
+   "motivo": "s\u00f3 751 candles",
+   "status": "BREAK"
+  },
+  "HOLOUSDT": {
+   "candles": 460,
+   "motivo": "s\u00f3 460 candles",
+   "status": "TRADING"
+  },
+  "HOMEUSDT": {
+   "candles": 551,
+   "motivo": "s\u00f3 551 candles",
+   "status": "TRADING"
+  },
+  "HOODBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "HPEBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "HUMAUSDT": {
+   "candles": 568,
+   "motivo": "s\u00f3 568 candles",
+   "status": "TRADING"
+  },
+  "HYPERUSDT": {
+   "candles": 602,
+   "motivo": "s\u00f3 602 candles",
+   "status": "TRADING"
+  },
+  "HYPEUSDT": {
+   "candles": 82,
+   "motivo": "s\u00f3 82 candles",
+   "status": "TRADING"
+  },
+  "IBITBUSDT": {
+   "candles": 20,
+   "motivo": "s\u00f3 20 candles",
+   "status": "TRADING"
+  },
+  "IBMBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "IGVBUSDT": {
+   "candles": 20,
+   "motivo": "s\u00f3 20 candles",
+   "status": "TRADING"
+  },
+  "INITUSDT": {
+   "candles": 600,
+   "motivo": "s\u00f3 600 candles",
+   "status": "TRADING"
+  },
+  "INTCBUSDT": {
+   "candles": 175,
+   "motivo": "s\u00f3 175 candles",
+   "status": "TRADING"
+  },
+  "INTWBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "IOUSDT": {
+   "candles": 917,
+   "motivo": "s\u00f3 917 candles",
+   "status": "TRADING"
+  },
+  "IRENBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "IWMBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "JPMBUSDT": {
+   "candles": 69,
+   "motivo": "s\u00f3 69 candles",
+   "status": "TRADING"
+  },
+  "KAIAUSDT": {
+   "candles": 775,
+   "motivo": "s\u00f3 775 candles",
+   "status": "TRADING"
+  },
+  "KAITOUSDT": {
+   "candles": 663,
+   "motivo": "s\u00f3 663 candles",
+   "status": "TRADING"
+  },
+  "KATUSDT": {
+   "candles": 272,
+   "motivo": "s\u00f3 272 candles",
+   "status": "TRADING"
+  },
+  "KEEPUSDT": {
+   "candles": 245,
+   "motivo": "s\u00f3 245 candles",
+   "status": "BREAK"
+  },
+  "KERNELUSDT": {
+   "candles": 610,
+   "motivo": "s\u00f3 610 candles",
+   "status": "TRADING"
+  },
+  "KEYUSDT": {
+   "candles": 1906,
+   "motivo": "faltam 1.40% dos dias",
+   "status": "BREAK"
+  },
+  "KGSTUSDT": {
+   "candles": 356,
+   "motivo": "s\u00f3 356 candles",
+   "status": "TRADING"
+  },
+  "KITEUSDT": {
+   "candles": 407,
+   "motivo": "s\u00f3 407 candles",
+   "status": "TRADING"
+  },
+  "KMNOUSDT": {
+   "candles": 588,
+   "motivo": "s\u00f3 588 candles",
+   "status": "TRADING"
+  },
+  "KORUBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "KP3RUSDT": {
+   "candles": 1091,
+   "motivo": "s\u00f3 1091 candles",
+   "status": "BREAK"
+  },
+  "KSTRBUSDT": {
+   "candles": 55,
+   "motivo": "s\u00f3 55 candles",
+   "status": "TRADING"
+  },
+  "LAUSDT": {
+   "candles": 524,
+   "motivo": "s\u00f3 524 candles",
+   "status": "TRADING"
+  },
+  "LAYERUSDT": {
+   "candles": 672,
+   "motivo": "s\u00f3 672 candles",
+   "status": "TRADING"
+  },
+  "LENDUSDT": {
+   "candles": 151,
+   "motivo": "s\u00f3 151 candles",
+   "status": "BREAK"
+  },
+  "LEVERUSDT": {
+   "candles": 1088,
+   "motivo": "s\u00f3 1088 candles",
+   "status": "BREAK"
+  },
+  "LINEAUSDT": {
+   "candles": 461,
+   "motivo": "s\u00f3 461 candles",
+   "status": "TRADING"
+  },
+  "LISTAUSDT": {
+   "candles": 908,
+   "motivo": "s\u00f3 908 candles",
+   "status": "TRADING"
+  },
+  "LITEBUSDT": {
+   "candles": 168,
+   "motivo": "s\u00f3 168 candles",
+   "status": "TRADING"
+  },
+  "LLYBUSDT": {
+   "candles": 69,
+   "motivo": "s\u00f3 69 candles",
+   "status": "TRADING"
+  },
+  "LOOMUSDT": {
+   "candles": 522,
+   "motivo": "s\u00f3 522 candles",
+   "status": "BREAK"
+  },
+  "LUMIAUSDT": {
+   "candles": 788,
+   "motivo": "s\u00f3 788 candles",
+   "status": "TRADING"
+  },
+  "MANTAUSDT": {
+   "candles": 1062,
+   "motivo": "s\u00f3 1062 candles",
+   "status": "TRADING"
+  },
+  "MANTRAUSDT": {
+   "candles": 286,
+   "motivo": "s\u00f3 286 candles",
+   "status": "TRADING"
+  },
+  "MARSCOINUSDT": {
+   "candles": 102,
+   "motivo": "s\u00f3 102 candles",
+   "status": "TRADING"
+  },
+  "MCOUSDT": {
+   "candles": 340,
+   "motivo": "s\u00f3 340 candles",
+   "status": "BREAK"
+  },
+  "MCUSDT": {
+   "candles": 706,
+   "motivo": "s\u00f3 706 candles",
+   "status": "BREAK"
+  },
+  "MDBBUSDT": {
+   "candles": 62,
+   "motivo": "s\u00f3 62 candles",
+   "status": "TRADING"
+  },
+  "MEGAUSDT": {
+   "candles": 229,
+   "motivo": "s\u00f3 229 candles",
+   "status": "TRADING"
+  },
+  "MELIBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "METABUSDT": {
+   "candles": 168,
+   "motivo": "s\u00f3 168 candles",
+   "status": "TRADING"
+  },
+  "METISUSDT": {
+   "candles": 1009,
+   "motivo": "s\u00f3 1009 candles",
+   "status": "TRADING"
+  },
+  "METUSDT": {
+   "candles": 397,
+   "motivo": "s\u00f3 397 candles",
+   "status": "TRADING"
+  },
+  "MEUSDT": {
+   "candles": 735,
+   "motivo": "s\u00f3 735 candles",
+   "status": "TRADING"
+  },
+  "MINIMAXBUSDT": {
+   "candles": 14,
+   "motivo": "s\u00f3 14 candles",
+   "status": "TRADING"
+  },
+  "MIRAUSDT": {
+   "candles": 445,
+   "motivo": "s\u00f3 445 candles",
+   "status": "TRADING"
+  },
+  "MIRUSDT": {
+   "candles": 618,
+   "motivo": "s\u00f3 618 candles",
+   "status": "BREAK"
+  },
+  "MITOUSDT": {
+   "candles": 473,
+   "motivo": "s\u00f3 473 candles",
+   "status": "TRADING"
+  },
+  "MMTUSDT": {
+   "candles": 406,
+   "motivo": "s\u00f3 406 candles",
+   "status": "TRADING"
+  },
+  "MOBUSDT": {
+   "candles": 706,
+   "motivo": "s\u00f3 706 candles",
+   "status": "BREAK"
+  },
+  "MONUSDT": {
+   "candles": 13,
+   "motivo": "s\u00f3 13 candles",
+   "status": "TRADING"
+  },
+  "MORPHOUSDT": {
+   "candles": 438,
+   "motivo": "s\u00f3 438 candles",
+   "status": "TRADING"
+  },
+  "MOVEUSDT": {
+   "candles": 736,
+   "motivo": "s\u00f3 736 candles",
+   "status": "TRADING"
+  },
+  "MRNABUSDT": {
+   "candles": 104,
+   "motivo": "s\u00f3 104 candles",
+   "status": "TRADING"
+  },
+  "MRVLBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "MSFTBUSDT": {
+   "candles": 168,
+   "motivo": "s\u00f3 168 candles",
+   "status": "TRADING"
+  },
+  "MSTRBUSDT": {
+   "candles": 175,
+   "motivo": "s\u00f3 175 candles",
+   "status": "TRADING"
+  },
+  "MUBARAKUSDT": {
+   "candles": 628,
+   "motivo": "s\u00f3 628 candles",
+   "status": "TRADING"
+  },
+  "MUBUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "TRADING"
+  },
+  "MULTIUSDT": {
+   "candles": 686,
+   "motivo": "s\u00f3 686 candles",
+   "status": "BREAK"
+  },
+  "MUUBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "MVLLBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "NANOUSDT": {
+   "candles": 1028,
+   "motivo": "s\u00f3 1028 candles",
+   "status": "BREAK"
+  },
+  "NBISBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "NBSUSDT": {
+   "candles": 764,
+   "motivo": "s\u00f3 764 candles",
+   "status": "BREAK"
+  },
+  "NEBLUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "BREAK"
+  },
+  "NEIROUSDT": {
+   "candles": 820,
+   "motivo": "s\u00f3 820 candles",
+   "status": "TRADING"
+  },
+  "NEWTUSDT": {
+   "candles": 539,
+   "motivo": "s\u00f3 539 candles",
+   "status": "TRADING"
+  },
+  "NFLXBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "NFPUSDT": {
+   "candles": 927,
+   "motivo": "s\u00f3 927 candles",
+   "status": "BREAK"
+  },
+  "NIGHTUSDT": {
+   "candles": 279,
+   "motivo": "s\u00f3 279 candles",
+   "status": "TRADING"
+  },
+  "NILUSDT": {
+   "candles": 631,
+   "motivo": "s\u00f3 631 candles",
+   "status": "TRADING"
+  },
+  "NOKBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "NOMUSDT": {
+   "candles": 440,
+   "motivo": "s\u00f3 440 candles",
+   "status": "TRADING"
+  },
+  "NOTUSDT": {
+   "candles": 943,
+   "motivo": "s\u00f3 943 candles",
+   "status": "TRADING"
+  },
+  "NPXSUSDT": {
+   "candles": 602,
+   "motivo": "s\u00f3 602 candles",
+   "status": "BREAK"
+  },
+  "NTRNUSDT": {
+   "candles": 905,
+   "motivo": "s\u00f3 905 candles",
+   "status": "BREAK"
+  },
+  "NUBUSDT": {
+   "candles": 27,
+   "motivo": "s\u00f3 27 candles",
+   "status": "TRADING"
+  },
+  "NUUSDT": {
+   "candles": 258,
+   "motivo": "s\u00f3 258 candles",
+   "status": "BREAK"
+  },
+  "NVDABUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "TRADING"
+  },
+  "NXPCUSDT": {
+   "candles": 579,
+   "motivo": "s\u00f3 579 candles",
+   "status": "TRADING"
+  },
+  "OAXUSDT": {
+   "candles": 628,
+   "motivo": "s\u00f3 628 candles",
+   "status": "BREAK"
+  },
+  "OMNIUSDT": {
+   "candles": 531,
+   "motivo": "s\u00f3 531 candles",
+   "status": "BREAK"
+  },
+  "ONDOUSDT": {
+   "candles": 613,
+   "motivo": "s\u00f3 613 candles",
+   "status": "TRADING"
+  },
+  "OOKIUSDT": {
+   "candles": 1049,
+   "motivo": "s\u00f3 1049 candles",
+   "status": "BREAK"
+  },
+  "OPENUSDT": {
+   "candles": 463,
+   "motivo": "s\u00f3 463 candles",
+   "status": "TRADING"
+  },
+  "OPGUSDT": {
+   "candles": 207,
+   "motivo": "s\u00f3 207 candles",
+   "status": "TRADING"
+  },
+  "OPNUSDT": {
+   "candles": 285,
+   "motivo": "s\u00f3 285 candles",
+   "status": "TRADING"
+  },
+  "ORCAUSDT": {
+   "candles": 739,
+   "motivo": "s\u00f3 739 candles",
+   "status": "TRADING"
+  },
+  "ORCLBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "PARTIUSDT": {
+   "candles": 630,
+   "motivo": "s\u00f3 630 candles",
+   "status": "TRADING"
+  },
+  "PDAUSDT": {
+   "candles": 428,
+   "motivo": "s\u00f3 428 candles",
+   "status": "BREAK"
+  },
+  "PDDBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "PENGBUSDT": {
+   "candles": 62,
+   "motivo": "s\u00f3 62 candles",
+   "status": "TRADING"
+  },
+  "PENGUUSDT": {
+   "candles": 728,
+   "motivo": "s\u00f3 728 candles",
+   "status": "TRADING"
+  },
+  "PIVXUSDT": {
+   "candles": 1006,
+   "motivo": "s\u00f3 1006 candles",
+   "status": "BREAK"
+  },
+  "PIXELUSDT": {
+   "candles": 1030,
+   "motivo": "s\u00f3 1030 candles",
+   "status": "TRADING"
+  },
+  "PLAUSDT": {
+   "candles": 826,
+   "motivo": "s\u00f3 826 candles",
+   "status": "BREAK"
+  },
+  "PLTRBUSDT": {
+   "candles": 168,
+   "motivo": "s\u00f3 168 candles",
+   "status": "TRADING"
+  },
+  "PLUMEUSDT": {
+   "candles": 484,
+   "motivo": "s\u00f3 484 candles",
+   "status": "TRADING"
+  },
+  "PNUTUSDT": {
+   "candles": 764,
+   "motivo": "s\u00f3 764 candles",
+   "status": "TRADING"
+  },
+  "POLUSDT": {
+   "candles": 823,
+   "motivo": "s\u00f3 823 candles",
+   "status": "TRADING"
+  },
+  "POLYUSDT": {
+   "candles": 397,
+   "motivo": "s\u00f3 397 candles",
+   "status": "BREAK"
+  },
+  "PORTALUSDT": {
+   "candles": 1020,
+   "motivo": "s\u00f3 1020 candles",
+   "status": "TRADING"
+  },
+  "PREDICTUSDT": {
+   "candles": 4,
+   "motivo": "s\u00f3 4 candles",
+   "status": "TRADING"
+  },
+  "PROSUSDT": {
+   "candles": 811,
+   "motivo": "s\u00f3 811 candles",
+   "status": "BREAK"
+  },
+  "PROVEUSDT": {
+   "candles": 497,
+   "motivo": "s\u00f3 497 candles",
+   "status": "TRADING"
+  },
+  "PUMPUSDT": {
+   "candles": 460,
+   "motivo": "s\u00f3 460 candles",
+   "status": "TRADING"
+  },
+  "PYPLBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "PYTHUSDT": {
+   "candles": 1047,
+   "motivo": "s\u00f3 1047 candles",
+   "status": "TRADING"
+  },
+  "QCOMBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "QNTBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "QQQBUSDT": {
+   "candles": 168,
+   "motivo": "s\u00f3 168 candles",
+   "status": "TRADING"
+  },
+  "RAMPUSDT": {
+   "candles": 470,
+   "motivo": "s\u00f3 470 candles",
+   "status": "BREAK"
+  },
+  "RDDTBUSDT": {
+   "candles": 90,
+   "motivo": "s\u00f3 90 candles",
+   "status": "TRADING"
+  },
+  "REDUSDT": {
+   "candles": 655,
+   "motivo": "s\u00f3 655 candles",
+   "status": "TRADING"
+  },
+  "RENDERUSDT": {
+   "candles": 872,
+   "motivo": "s\u00f3 872 candles",
+   "status": "TRADING"
+  },
+  "REPUSDT": {
+   "candles": 924,
+   "motivo": "s\u00f3 924 candles",
+   "status": "BREAK"
+  },
+  "RESOLVUSDT": {
+   "candles": 552,
+   "motivo": "s\u00f3 552 candles",
+   "status": "TRADING"
+  },
+  "REUSDT": {
+   "candles": 180,
+   "motivo": "s\u00f3 180 candles",
+   "status": "TRADING"
+  },
+  "REZUSDT": {
+   "candles": 959,
+   "motivo": "s\u00f3 959 candles",
+   "status": "TRADING"
+  },
+  "RGTUSDT": {
+   "candles": 130,
+   "motivo": "s\u00f3 130 candles",
+   "status": "BREAK"
+  },
+  "RKLBBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "RNDRUSDT": {
+   "candles": 969,
+   "motivo": "s\u00f3 969 candles",
+   "status": "BREAK"
+  },
+  "ROBOUSDT": {
+   "candles": 286,
+   "motivo": "s\u00f3 286 candles",
+   "status": "TRADING"
+  },
+  "RONINUSDT": {
+   "candles": 1044,
+   "motivo": "s\u00f3 1044 candles",
+   "status": "TRADING"
+  },
+  "RWUSDUSDT": {
+   "candles": 63,
+   "motivo": "s\u00f3 63 candles",
+   "status": "TRADING"
+  },
+  "SAGAUSDT": {
+   "candles": 980,
+   "motivo": "s\u00f3 980 candles",
+   "status": "TRADING"
+  },
+  "SAHARAUSDT": {
+   "candles": 537,
+   "motivo": "s\u00f3 537 candles",
+   "status": "TRADING"
+  },
+  "SAPIENUSDT": {
+   "candles": 404,
+   "motivo": "s\u00f3 404 candles",
+   "status": "TRADING"
+  },
+  "SCRUSDT": {
+   "candles": 795,
+   "motivo": "s\u00f3 795 candles",
+   "status": "TRADING"
+  },
+  "SECZBUSDT": {
+   "candles": 69,
+   "motivo": "s\u00f3 69 candles",
+   "status": "TRADING"
+  },
+  "SENTUSDT": {
+   "candles": 327,
+   "motivo": "s\u00f3 327 candles",
+   "status": "TRADING"
+  },
+  "SHAZBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "SHELLUSDT": {
+   "candles": 656,
+   "motivo": "s\u00f3 656 candles",
+   "status": "TRADING"
+  },
+  "SIGNUSDT": {
+   "candles": 596,
+   "motivo": "s\u00f3 596 candles",
+   "status": "TRADING"
+  },
+  "SKDDBUSDT": {
+   "candles": 48,
+   "motivo": "s\u00f3 48 candles",
+   "status": "TRADING"
+  },
+  "SKHYBUSDT": {
+   "candles": 155,
+   "motivo": "s\u00f3 155 candles",
+   "status": "TRADING"
+  },
+  "SKUUBUSDT": {
+   "candles": 48,
+   "motivo": "s\u00f3 48 candles",
+   "status": "TRADING"
+  },
+  "SKYUSDT": {
+   "candles": 454,
+   "motivo": "s\u00f3 454 candles",
+   "status": "TRADING"
+  },
+  "SLFUSDT": {
+   "candles": 384,
+   "motivo": "s\u00f3 384 candles",
+   "status": "BREAK"
+  },
+  "SMCIBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "SMHBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "SNDKBUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "TRADING"
+  },
+  "SNTUSDT": {
+   "candles": 699,
+   "motivo": "s\u00f3 699 candles",
+   "status": "BREAK"
+  },
+  "SNXXBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "SOLVUSDT": {
+   "candles": 697,
+   "motivo": "s\u00f3 697 candles",
+   "status": "TRADING"
+  },
+  "SOMIUSDT": {
+   "candles": 469,
+   "motivo": "s\u00f3 469 candles",
+   "status": "TRADING"
+  },
+  "SOPHUSDT": {
+   "candles": 566,
+   "motivo": "s\u00f3 566 candles",
+   "status": "TRADING"
+  },
+  "SOXLBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "SOXSBUSDT": {
+   "candles": 139,
+   "motivo": "s\u00f3 139 candles",
+   "status": "TRADING"
+  },
+  "SOXXBUSDT": {
+   "candles": 20,
+   "motivo": "s\u00f3 20 candles",
+   "status": "TRADING"
+  },
+  "SPCXBUSDT": {
+   "candles": 186,
+   "motivo": "s\u00f3 186 candles",
+   "status": "TRADING"
+  },
+  "SPKUSDT": {
+   "candles": 546,
+   "motivo": "s\u00f3 546 candles",
+   "status": "TRADING"
+  },
+  "SPYBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "SQQQBUSDT": {
+   "candles": 104,
+   "motivo": "s\u00f3 104 candles",
+   "status": "TRADING"
+  },
+  "SRMUSDT": {
+   "candles": 840,
+   "motivo": "s\u00f3 840 candles",
+   "status": "BREAK"
+  },
+  "STORMUSDT": {
+   "candles": 287,
+   "motivo": "s\u00f3 287 candles",
+   "status": "BREAK"
+  },
+  "STOUSDT": {
+   "candles": 592,
+   "motivo": "s\u00f3 592 candles",
+   "status": "TRADING"
+  },
+  "STRATUSDT": {
+   "candles": 268,
+   "motivo": "s\u00f3 268 candles",
+   "status": "BREAK"
+  },
+  "STRKUSDT": {
+   "candles": 1029,
+   "motivo": "s\u00f3 1029 candles",
+   "status": "TRADING"
+  },
+  "STXBUSDT": {
+   "candles": 104,
+   "motivo": "s\u00f3 104 candles",
+   "status": "TRADING"
+  },
+  "SUSDT": {
+   "candles": 698,
+   "motivo": "s\u00f3 698 candles",
+   "status": "TRADING"
+  },
+  "SXTUSDT": {
+   "candles": 586,
+   "motivo": "s\u00f3 586 candles",
+   "status": "TRADING"
+  },
+  "TAOUSDT": {
+   "candles": 978,
+   "motivo": "s\u00f3 978 candles",
+   "status": "TRADING"
+  },
+  "TCTUSDT": {
+   "candles": 1008,
+   "motivo": "s\u00f3 1008 candles",
+   "status": "BREAK"
+  },
+  "TENCENTBUSDT": {
+   "candles": 14,
+   "motivo": "s\u00f3 14 candles",
+   "status": "TRADING"
+  },
+  "THEUSDT": {
+   "candles": 748,
+   "motivo": "s\u00f3 748 candles",
+   "status": "TRADING"
+  },
+  "TMFBUSDT": {
+   "candles": 55,
+   "motivo": "s\u00f3 55 candles",
+   "status": "TRADING"
+  },
+  "TNSRUSDT": {
+   "candles": 981,
+   "motivo": "s\u00f3 981 candles",
+   "status": "TRADING"
+  },
+  "TONUSDT": {
+   "candles": 692,
+   "motivo": "s\u00f3 692 candles",
+   "status": "BREAK"
+  },
+  "TORNUSDT": {
+   "candles": 565,
+   "motivo": "s\u00f3 565 candles",
+   "status": "BREAK"
+  },
+  "TOWNSUSDT": {
+   "candles": 497,
+   "motivo": "s\u00f3 497 candles",
+   "status": "TRADING"
+  },
+  "TQQQBUSDT": {
+   "candles": 146,
+   "motivo": "s\u00f3 146 candles",
+   "status": "TRADING"
+  },
+  "TREEUSDT": {
+   "candles": 504,
+   "motivo": "s\u00f3 504 candles",
+   "status": "TRADING"
+  },
+  "TRIBEUSDT": {
+   "candles": 462,
+   "motivo": "s\u00f3 462 candles",
+   "status": "BREAK"
+  },
+  "TRUMPUSDT": {
+   "candles": 695,
+   "motivo": "s\u00f3 695 candles",
+   "status": "TRADING"
+  },
+  "TSLABUSDT": {
+   "candles": 187,
+   "motivo": "s\u00f3 187 candles",
+   "status": "TRADING"
+  },
+  "TSMBUSDT": {
+   "candles": 153,
+   "motivo": "s\u00f3 153 candles",
+   "status": "TRADING"
+  },
+  "TSTUSDT": {
+   "candles": 674,
+   "motivo": "s\u00f3 674 candles",
+   "status": "TRADING"
+  },
+  "TTWOBUSDT": {
+   "candles": 15,
+   "motivo": "s\u00f3 15 candles",
+   "status": "TRADING"
+  },
+  "TURBOUSDT": {
+   "candles": 820,
+   "motivo": "s\u00f3 820 candles",
+   "status": "TRADING"
+  },
+  "TURTLEUSDT": {
+   "candles": 419,
+   "motivo": "s\u00f3 419 candles",
+   "status": "TRADING"
+  },
+  "TUTUSDT": {
+   "candles": 628,
+   "motivo": "s\u00f3 628 candles",
+   "status": "TRADING"
+  },
+  "TVKUSDT": {
+   "candles": 844,
+   "motivo": "s\u00f3 844 candles",
+   "status": "BREAK"
+  },
+  "UFTUSDT": {
+   "candles": 762,
+   "motivo": "s\u00f3 762 candles",
+   "status": "BREAK"
+  },
+  "USARBUSDT": {
+   "candles": 132,
+   "motivo": "s\u00f3 132 candles",
+   "status": "TRADING"
+  },
+  "USDEBUSDT": {
+   "candles": 69,
+   "motivo": "s\u00f3 69 candles",
+   "status": "TRADING"
+  },
+  "USDEUSDT": {
+   "candles": 462,
+   "motivo": "s\u00f3 462 candles",
+   "status": "TRADING"
+  },
+  "USDSOLDUSDT": {
+   "candles": 497,
+   "motivo": "s\u00f3 497 candles",
+   "status": "BREAK"
+  },
+  "USUALUSDT": {
+   "candles": 756,
+   "motivo": "s\u00f3 756 candles",
+   "status": "TRADING"
+  },
+  "UUSDT": {
+   "candles": 336,
+   "motivo": "s\u00f3 336 candles",
+   "status": "TRADING"
+  },
+  "UVXYBUSDT": {
+   "candles": 62,
+   "motivo": "s\u00f3 62 candles",
+   "status": "TRADING"
+  },
+  "VANAUSDT": {
+   "candles": 729,
+   "motivo": "s\u00f3 729 candles",
+   "status": "TRADING"
+  },
+  "VANRYUSDT": {
+   "candles": 991,
+   "motivo": "s\u00f3 991 candles",
+   "status": "BREAK"
+  },
+  "VELODROMEUSDT": {
+   "candles": 691,
+   "motivo": "s\u00f3 691 candles",
+   "status": "BREAK"
+  },
+  "VENUSDT": {
+   "candles": 33,
+   "motivo": "s\u00f3 33 candles",
+   "status": "BREAK"
+  },
+  "VGXUSDT": {
+   "candles": 1009,
+   "motivo": "s\u00f3 1009 candles",
+   "status": "BREAK"
+  },
+  "VIBUSDT": {
+   "candles": 799,
+   "motivo": "s\u00f3 799 candles",
+   "status": "BREAK"
+  },
+  "VICUSDT": {
+   "candles": 998,
+   "motivo": "s\u00f3 998 candles",
+   "status": "BREAK"
+  },
+  "VIRTUALUSDT": {
+   "candles": 613,
+   "motivo": "s\u00f3 613 candles",
+   "status": "TRADING"
+  },
+  "VSTBUSDT": {
+   "candles": 55,
+   "motivo": "s\u00f3 55 candles",
+   "status": "TRADING"
+  },
+  "WALUSDT": {
+   "candles": 431,
+   "motivo": "s\u00f3 431 candles",
+   "status": "TRADING"
+  },
+  "WCTUSDT": {
+   "candles": 609,
+   "motivo": "s\u00f3 609 candles",
+   "status": "TRADING"
+  },
+  "WDCBUSDT": {
+   "candles": 161,
+   "motivo": "s\u00f3 161 candles",
+   "status": "TRADING"
+  },
+  "WENBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "WIFUSDT": {
+   "candles": 1015,
+   "motivo": "s\u00f3 1015 candles",
+   "status": "TRADING"
+  },
+  "WLFIUSDT": {
+   "candles": 470,
+   "motivo": "s\u00f3 470 candles",
+   "status": "TRADING"
+  },
+  "WUSDT": {
+   "candles": 986,
+   "motivo": "s\u00f3 986 candles",
+   "status": "TRADING"
+  },
+  "XAIUSDT": {
+   "candles": 1071,
+   "motivo": "s\u00f3 1071 candles",
+   "status": "TRADING"
+  },
+  "XAUTUSDT": {
+   "candles": 264,
+   "motivo": "s\u00f3 264 candles",
+   "status": "TRADING"
+  },
+  "XIAOMIBUSDT": {
+   "candles": 6,
+   "motivo": "s\u00f3 6 candles",
+   "status": "TRADING"
+  },
+  "XPLUSDT": {
+   "candles": 446,
+   "motivo": "s\u00f3 446 candles",
+   "status": "TRADING"
+  },
+  "XZCUSDT": {
+   "candles": 294,
+   "motivo": "s\u00f3 294 candles",
+   "status": "BREAK"
+  },
+  "YBUSDT": {
+   "candles": 426,
+   "motivo": "s\u00f3 426 candles",
+   "status": "TRADING"
+  },
+  "YFIIUSDT": {
+   "candles": 1086,
+   "motivo": "s\u00f3 1086 candles",
+   "status": "BREAK"
+  },
+  "ZAMAUSDT": {
+   "candles": 316,
+   "motivo": "s\u00f3 316 candles",
+   "status": "TRADING"
+  },
+  "ZBTUSDT": {
+   "candles": 424,
+   "motivo": "s\u00f3 424 candles",
+   "status": "TRADING"
+  },
+  "ZHIPUBUSDT": {
+   "candles": 14,
+   "motivo": "s\u00f3 14 candles",
+   "status": "TRADING"
+  },
+  "ZHONGJIBUSDT": {
+   "candles": 6,
+   "motivo": "s\u00f3 6 candles",
+   "status": "TRADING"
+  },
+  "ZKCUSDT": {
+   "candles": 456,
+   "motivo": "s\u00f3 456 candles",
+   "status": "TRADING"
+  },
+  "ZKPUSDT": {
+   "candles": 342,
+   "motivo": "s\u00f3 342 candles",
+   "status": "TRADING"
+  },
+  "ZKUSDT": {
+   "candles": 911,
+   "motivo": "s\u00f3 911 candles",
+   "status": "TRADING"
+  },
+  "ZMBUSDT": {
+   "candles": 76,
+   "motivo": "s\u00f3 76 candles",
+   "status": "TRADING"
+  },
+  "ZROUSDT": {
+   "candles": 908,
+   "motivo": "s\u00f3 908 candles",
+   "status": "TRADING"
+  },
+  "\u5e01\u5b89\u4eba\u751fUSDT": {
+   "candles": 342,
+   "motivo": "s\u00f3 342 candles",
+   "status": "TRADING"
+  },
+  "\u725b\u6765USDT": {
+   "candles": 97,
+   "motivo": "s\u00f3 97 candles",
+   "status": "TRADING"
+  }
+ },
+ "fim_ms": 1797292800000,
+ "fonte": "https://data-api.binance.vision/api/v3",
+ "incluidos": {
+  "1000SATSUSDT": {
+   "candles": 1099,
+   "primeiro": "2023-12-12",
+   "sha256": "53f686c308e457dedd315c3517658f074294a28827040498e6cbeb14ad1c257c",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "1INCHUSDT": {
+   "candles": 2181,
+   "primeiro": "2020-12-25",
+   "sha256": "0bed49349251d2731634dc02cea69b2a5b3833e76b0dec29c2ef4d3d7ef5368e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AAVEUSDT": {
+   "candles": 2252,
+   "primeiro": "2020-10-15",
+   "sha256": "8eeeaf4d6cb09c696ffdde508d7734c8c5e947ee1c44919d9f8d564f7ba354e5",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ACAUSDT": {
+   "candles": 1481,
+   "primeiro": "2022-01-25",
+   "sha256": "124a8d32b93789421ad6821bd96121a38bffe5ad4174f1c6e4407d8205393e32",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "ACHUSDT": {
+   "candles": 1800,
+   "primeiro": "2022-01-10",
+   "sha256": "49af4e0ce03633711f7e105b63837cd4de36f58c8a66f93e354634623a859253",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ACMUSDT": {
+   "candles": 2120,
+   "primeiro": "2021-02-24",
+   "sha256": "62fd641f07d8d3aff54c30305626c87cbe7b0bf7f348e896323da0e8ffe3f8d2",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ADXUSDT": {
+   "candles": 1873,
+   "primeiro": "2021-10-29",
+   "sha256": "237c5bbf2c88c825989f86a6bf9feb72f128b18f82fe906a5d7929601a6ee201",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AGLDUSDT": {
+   "candles": 1897,
+   "primeiro": "2021-10-05",
+   "sha256": "1789d82dfe313255d04726e5283f9d8c4067ef6203d88f7c5bced63bbfbd5a8f",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AIONUSDT": {
+   "candles": 1105,
+   "primeiro": "2020-02-19",
+   "sha256": "3dbb82ce8116619165ffbfb25e5d591d2745236704b6a9173b0ae462d3d49fff",
+   "status": "BREAK",
+   "ultimo": "2023-02-27"
+  },
+  "AKROUSDT": {
+   "candles": 1515,
+   "primeiro": "2020-11-02",
+   "sha256": "70654b6a134ccab91d545bc7e780e8099eb9f565352d804f190813af5fc52cce",
+   "status": "BREAK",
+   "ultimo": "2024-12-25"
+  },
+  "ALCXUSDT": {
+   "candles": 1684,
+   "primeiro": "2021-11-30",
+   "sha256": "7d89963719e350a5c9535b25f21551db9e23c64fb836d659dcf42daf44f734b3",
+   "status": "BREAK",
+   "ultimo": "2026-07-10"
+  },
+  "ALGOUSDT": {
+   "candles": 2733,
+   "primeiro": "2019-06-22",
+   "sha256": "a34abe1ea51428c59b7377943ef96cd1beecebb00a61fe89b4bd74d55f932c36",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ALICEUSDT": {
+   "candles": 2101,
+   "primeiro": "2021-03-15",
+   "sha256": "f20367d772b33392b0601f80af2bbef67d9a77538030444c32074fd3f529e1ab",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ALPACAUSDT": {
+   "candles": 1361,
+   "primeiro": "2021-08-11",
+   "sha256": "568900e252ec3118fba3db5c177f5c6d4302bbeacd6366a1e48df3ec75b21f60",
+   "status": "BREAK",
+   "ultimo": "2025-05-02"
+  },
+  "ALPHAUSDT": {
+   "candles": 1729,
+   "primeiro": "2020-10-10",
+   "sha256": "26b4e17b777d67b82ec83956efa5c1da1b1018f893072bd34e62b00189605b59",
+   "status": "BREAK",
+   "ultimo": "2025-07-04"
+  },
+  "ALPINEUSDT": {
+   "candles": 1758,
+   "primeiro": "2022-02-21",
+   "sha256": "e9293fe4f8d617e54ed3f59b203ab1a8631a4eb7abf79c12f46fc41ce28ab698",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AMPUSDT": {
+   "candles": 1848,
+   "primeiro": "2021-11-23",
+   "sha256": "7c04ee387acb9c7069090de4c719321670f170d9ca85c9a47e7bfefe6797356a",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ANKRUSDT": {
+   "candles": 2702,
+   "primeiro": "2019-07-23",
+   "sha256": "90d7ebceafa28a9a00132695719d18a1176bb7a9ee2fdbbdde6865df61d164a1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ANTUSDT": {
+   "candles": 1287,
+   "primeiro": "2020-08-13",
+   "sha256": "8ff5a161c48ffb1e4c80bb807a7703360ab0b3e5e1b636983d8e8186e6344beb",
+   "status": "BREAK",
+   "ultimo": "2024-02-20"
+  },
+  "APEUSDT": {
+   "candles": 1734,
+   "primeiro": "2022-03-17",
+   "sha256": "8f382056a7fbe37fd314c4eb910b2ec5af37c91ef5a100385b7855505e054e43",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "API3USDT": {
+   "candles": 1789,
+   "primeiro": "2022-01-21",
+   "sha256": "c68b69a7dfc1593e17ea9b1059190e864618ec34d3d7021544842bb4a531d925",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "APTUSDT": {
+   "candles": 1518,
+   "primeiro": "2022-10-19",
+   "sha256": "0b15d66b99ba041d41f51a545c668b5c9f783c93691b920d0bbe2718bcbcb227",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ARBUSDT": {
+   "candles": 1363,
+   "primeiro": "2023-03-23",
+   "sha256": "0dac59eeb96baee602e28a433d7a6cbc65d43afb3eecf77bb26df0312623d1e4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ARDRUSDT": {
+   "candles": 2248,
+   "primeiro": "2020-05-15",
+   "sha256": "3dbff94248e51bba83cf532683537b8e1cabf7f012d8f1dfd233476d2ef5d041",
+   "status": "BREAK",
+   "ultimo": "2026-07-10"
+  },
+  "ARKMUSDT": {
+   "candles": 1246,
+   "primeiro": "2023-07-18",
+   "sha256": "34ad81ef7797a8616b57a99fe3750734f8dc5dcf2225c0404570fcaf802ae736",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ARKUSDT": {
+   "candles": 1180,
+   "primeiro": "2023-09-22",
+   "sha256": "1c06e81201534a2598f45c8a3382256834284920a17e574886ff4ab1e9c14822",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ARPAUSDT": {
+   "candles": 2596,
+   "primeiro": "2019-11-06",
+   "sha256": "d10522a5d3813e1b5cd6a31b73bdf82f050be75c4ff18aa4f825893401cbc769",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ARUSDT": {
+   "candles": 2041,
+   "primeiro": "2021-05-14",
+   "sha256": "5ea45ce6812d120f0b5ffe6c04a893d55b0b351a546eb9f265d62fd46e8907eb",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ASRUSDT": {
+   "candles": 2176,
+   "primeiro": "2020-12-30",
+   "sha256": "23f84c866684d59b0741df5590f7eaf9950412648df336390b124d37b39835c2",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ASTRUSDT": {
+   "candles": 1751,
+   "primeiro": "2022-02-28",
+   "sha256": "da2807182c4326a32cf0dfdbd7a01e336aa66faed1a8a05ba7ee95e6686ddc43",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ATAUSDT": {
+   "candles": 1816,
+   "primeiro": "2021-06-07",
+   "sha256": "cb68d2365b3cd4a3ac306f32fdf99a74dd9e53cdf61db89c46b56980be949ecb",
+   "status": "BREAK",
+   "ultimo": "2026-05-27"
+  },
+  "ATMUSDT": {
+   "candles": 2176,
+   "primeiro": "2020-12-30",
+   "sha256": "0c13ed9600dbac3451a33de8369e6675889955f1add9eae13d67c44baa239173",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ATOMUSDT": {
+   "candles": 2787,
+   "primeiro": "2019-04-29",
+   "sha256": "4a3202b5dbf1909da4a7553f1b33501a980c7a5049382305487b752f02bf814b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AUCTIONUSDT": {
+   "candles": 1873,
+   "primeiro": "2021-10-29",
+   "sha256": "5791427c52cbe2da9676a8f5a5498930f5e0e0661aa32663fd63637458e289dc",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AUDIOUSDT": {
+   "candles": 2244,
+   "primeiro": "2020-10-23",
+   "sha256": "3e8a307b56867d1162e891560fed423dc144d3c19ff31c4cb32082f947ec308e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AVAUSDT": {
+   "candles": 2212,
+   "primeiro": "2020-11-24",
+   "sha256": "cc1366358a613fbd04544b33dccb2f69fa2dfad650d603ece95994fd5c191af1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AVAXUSDT": {
+   "candles": 2275,
+   "primeiro": "2020-09-22",
+   "sha256": "38955e88ecdfba35b1d5154730b0ea1c0996a52a7314a636370acfd9c84fdd22",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "AXSUSDT": {
+   "candles": 2232,
+   "primeiro": "2020-11-04",
+   "sha256": "5ae34b4b683b7459ab5cf9a32944bcb43dacc86e837579e96571d8ac4e79b02f",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BADGERUSDT": {
+   "candles": 1507,
+   "primeiro": "2021-03-02",
+   "sha256": "d09bb506980a773ed468e346270495f473daf3346addd313278695b036311b50",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "BAKEUSDT": {
+   "candles": 1602,
+   "primeiro": "2021-04-30",
+   "sha256": "35d57bad5bb08344b900ee35bba306b6e436cccb5908850e33fd66ee6b7160a7",
+   "status": "BREAK",
+   "ultimo": "2025-09-17"
+  },
+  "BALUSDT": {
+   "candles": 1710,
+   "primeiro": "2020-08-11",
+   "sha256": "5e0057626fc85e00805d31ab7217cb2c168c14007660a3cfa76da8cbdbe48144",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "BANDUSDT": {
+   "candles": 2645,
+   "primeiro": "2019-09-18",
+   "sha256": "bfbd5b0ce7f71b77b50474f80d0f3a26c1823fea05286a0c87ec9519286869ae",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BARUSDT": {
+   "candles": 2064,
+   "primeiro": "2021-04-21",
+   "sha256": "cac77c482262c893e72feb94d884c923b371ab94337f711fb7cb87721e2d2264",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BATUSDT": {
+   "candles": 2843,
+   "primeiro": "2019-03-04",
+   "sha256": "7a374776de578642c4b06cb278a762354cefa2844d8b60d43d384d8e4ea558e8",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BCHUSDT": {
+   "candles": 2574,
+   "primeiro": "2019-11-28",
+   "sha256": "346e476c5287cd109488c638fdd28f973ed42d320162aa83e36b0c064957cb52",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BEAMUSDT": {
+   "candles": 1224,
+   "primeiro": "2019-09-21",
+   "sha256": "f6df9186ff8912213941358970c9a0af1186221ffc7f096b7b9c32a455cc60e3",
+   "status": "BREAK",
+   "ultimo": "2023-01-26"
+  },
+  "BEAMXUSDT": {
+   "candles": 1127,
+   "primeiro": "2023-11-14",
+   "sha256": "d2ecf5dcf42358e0e623c763c2f7fe1c85957986abc022e32d3c8ff1c8aea375",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BELUSDT": {
+   "candles": 2282,
+   "primeiro": "2020-09-15",
+   "sha256": "79c294d8640c1e379c45ebcc427f3e2cb9ebd9e44fc9764d53c2b19c64e6470e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BETAUSDT": {
+   "candles": 1287,
+   "primeiro": "2021-10-08",
+   "sha256": "6e08a89a7af044828203b726e4adfbbb0caab971638ef46639f94fe8b997a5d4",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "BICOUSDT": {
+   "candles": 1832,
+   "primeiro": "2021-12-09",
+   "sha256": "9c0958a0656db8a83e2a931711e31ba619436aeab7f04a238fe957022fb47104",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BIFIUSDT": {
+   "candles": 1484,
+   "primeiro": "2022-04-01",
+   "sha256": "70d883d22e0fcba4e284ac6e190cc2dfea6dcbde451622f4a5f657c908361220",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "BLURUSDT": {
+   "candles": 1117,
+   "primeiro": "2023-11-24",
+   "sha256": "95cda6b7804077b1c69673d3a844d807305afbaf2dd606d6e4abf08e3048436d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BLZUSDT": {
+   "candles": 1598,
+   "primeiro": "2020-08-11",
+   "sha256": "aa643a06cf2013aa73aa85c47540113f0cab52ee7808bc1e57ba5ab9290b6517",
+   "status": "BREAK",
+   "ultimo": "2024-12-25"
+  },
+  "BNTUSDT": {
+   "candles": 2504,
+   "primeiro": "2020-02-06",
+   "sha256": "880579ebdb23374bf7a1cee97ac86247365f76f1780756975ddae9d101a56eaf",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BNXUSDT": {
+   "candles": 1226,
+   "primeiro": "2021-11-04",
+   "sha256": "f44b430f91c809b545461a5f0c97dceae43b140aa56fff5388cc7073f82d1778",
+   "status": "BREAK",
+   "ultimo": "2025-03-18"
+  },
+  "BONDUSDT": {
+   "candles": 1114,
+   "primeiro": "2021-07-05",
+   "sha256": "bb7d741c233f2f02b7e16f1097b562f43b3ee6334f9f5d64a99dda107663e129",
+   "status": "BREAK",
+   "ultimo": "2024-07-22"
+  },
+  "BONKUSDT": {
+   "candles": 1096,
+   "primeiro": "2023-12-15",
+   "sha256": "0a78af418f1f5d2310d3139de0dbf779072111e6a3225e8634e69a59016db618",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BSWUSDT": {
+   "candles": 1202,
+   "primeiro": "2022-03-21",
+   "sha256": "65c5b9ec6e2c02f1821426e56e6b9e63d2543d1531a2a58d335467456b5a4c08",
+   "status": "BREAK",
+   "ultimo": "2025-07-04"
+  },
+  "BTSUSDT": {
+   "candles": 1401,
+   "primeiro": "2020-02-06",
+   "sha256": "ee590ee5267e4ef23c4d55c1a05eeede5a3b75687db04b9f43d40fb56bff13a4",
+   "status": "BREAK",
+   "ultimo": "2023-12-07"
+  },
+  "BTTCUSDT": {
+   "candles": 1785,
+   "primeiro": "2022-01-25",
+   "sha256": "a97a6e3741ce531a4a1994be91f5fb7a6ea47e9170771adc90f9aa7893d2e0ab",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "BURGERUSDT": {
+   "candles": 1429,
+   "primeiro": "2021-04-30",
+   "sha256": "166cd0b61c874baa68771615baaef7a7eb46831a77050bb65fbccc2cde954b4a",
+   "status": "BREAK",
+   "ultimo": "2025-03-28"
+  },
+  "C98USDT": {
+   "candles": 1971,
+   "primeiro": "2021-07-23",
+   "sha256": "918bb1b4db4b817460113e452b8f883fc305b1ea23f2f471bb0f44e6b953f7ff",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CAKEUSDT": {
+   "candles": 2125,
+   "primeiro": "2021-02-19",
+   "sha256": "b1d97111ab0a8315e38dca0055e9587137afa5cd467f0b349a03b3910cb0b440",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CELOUSDT": {
+   "candles": 2170,
+   "primeiro": "2021-01-05",
+   "sha256": "1aa58feacb0bfc4bfe5a56c33296bcd3c42b846bfe9e436789be441bc2fc4321",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CELRUSDT": {
+   "candles": 2822,
+   "primeiro": "2019-03-25",
+   "sha256": "95f91262ca9bf98fbd138af22e043c69b57a0680c6a6bffece57067f47cc6123",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CFXUSDT": {
+   "candles": 2087,
+   "primeiro": "2021-03-29",
+   "sha256": "2ae0b60a8661d474b26e98fb6b5fc58bff6c411573ea025d1266197484ce1506",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CHESSUSDT": {
+   "candles": 1576,
+   "primeiro": "2021-10-22",
+   "sha256": "242ae96d36cf6eea9f87ab56455afcf02aa72962cb49f4eb9d67b11bad06e27e",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "CHRUSDT": {
+   "candles": 2413,
+   "primeiro": "2020-05-07",
+   "sha256": "9b900ef002e6a57f6d524d0ba0abb6c3be69b582213781f9e5fb5e432e853361",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CHZUSDT": {
+   "candles": 2657,
+   "primeiro": "2019-09-06",
+   "sha256": "db9df28fdb41cebe83c047a0674aa3093b5784ac5faf658c26a88fcb31a0300d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CITYUSDT": {
+   "candles": 1861,
+   "primeiro": "2021-11-10",
+   "sha256": "b3007b9b6ea0a992e09cb2891a07fcd9033d9f870ea8255f75616b27bba5af13",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CKBUSDT": {
+   "candles": 2149,
+   "primeiro": "2021-01-26",
+   "sha256": "a262705257014d57c4030abb42a071fbb050b05752c1eeb65fe116108fc20ad6",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CLVUSDT": {
+   "candles": 1307,
+   "primeiro": "2021-07-29",
+   "sha256": "0daada1830b461bbfdd10cb2497188f8ab96441d21218f11d91fdc717826d2bd",
+   "status": "BREAK",
+   "ultimo": "2025-02-24"
+  },
+  "COCOSUSDT": {
+   "candles": 1375,
+   "primeiro": "2019-08-21",
+   "sha256": "ae45d207d0b5cf207825ec99003176ea9fc87344808feedb1588761059f30b15",
+   "status": "BREAK",
+   "ultimo": "2023-05-29"
+  },
+  "COMPUSDT": {
+   "candles": 2364,
+   "primeiro": "2020-06-25",
+   "sha256": "0b8abc2ad3fc1e44bdaf57089e505d1a5884d2eabf44d2e224f9491bbcf78990",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "COSUSDT": {
+   "candles": 2513,
+   "primeiro": "2019-08-03",
+   "sha256": "b8f97c69059ec6e5469f71bcb218efbcab02674b706411fd471d2dfbfa7381bf",
+   "status": "BREAK",
+   "ultimo": "2026-06-19"
+  },
+  "COTIUSDT": {
+   "candles": 2484,
+   "primeiro": "2020-02-26",
+   "sha256": "f066a5bd74c2a88293b0a513f205fb37a8ca8b9006a4863da05deac6d3bb35d7",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CRVUSDT": {
+   "candles": 2313,
+   "primeiro": "2020-08-15",
+   "sha256": "f966b50ad2b3f672c88cae754bd1d4ad2b07ea2c1bdd025810bcc7252d2f3f3d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CTKUSDT": {
+   "candles": 2240,
+   "primeiro": "2020-10-27",
+   "sha256": "49018d46386bbb24095b003a5bb670c00f692f56598781874dbb78a1eff25cb4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CTSIUSDT": {
+   "candles": 2427,
+   "primeiro": "2020-04-23",
+   "sha256": "ae82a106bc87ea6a267c022c5f45764fc48e0a611aaf16bda91fb576864a0cbb",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CTXCUSDT": {
+   "candles": 1973,
+   "primeiro": "2019-11-22",
+   "sha256": "4c28e2538fd26bd4f2e5a5d1b85cb5d82ff165a700ea773934e183a82021d549",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "CVXUSDT": {
+   "candles": 1818,
+   "primeiro": "2021-12-23",
+   "sha256": "c2e632e595d58c7ee9b9ba7240db2b1451a0f50342318b703fe7075e6fa08a4c",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "CYBERUSDT": {
+   "candles": 1218,
+   "primeiro": "2023-08-15",
+   "sha256": "713a9abf0545496b852e26a88ead0f484fc8b28e4d13f5e796ba3fa4115c0d51",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DARUSDT": {
+   "candles": 1160,
+   "primeiro": "2021-11-04",
+   "sha256": "25d527692d6ef61e61aed0d77364db97795631c210e37e03a050e319b1bdacf9",
+   "status": "BREAK",
+   "ultimo": "2025-01-06"
+  },
+  "DASHUSDT": {
+   "candles": 2819,
+   "primeiro": "2019-03-28",
+   "sha256": "8c5c6641fc9bf6579b1c19dac16842f5346be446b42e2713f4f028c37e3742da",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DATAUSDT": {
+   "candles": 2139,
+   "primeiro": "2020-04-07",
+   "sha256": "de6de3a6d1fd1c67075b67c6bd32a571201e52f563021369602851645c9dd85a",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "DCRUSDT": {
+   "candles": 2329,
+   "primeiro": "2020-07-30",
+   "sha256": "4d5ac70fdf3f3f2d47ad10599da07debca95dd3b05c711ba612bad2d989c297d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DEGOUSDT": {
+   "candles": 1876,
+   "primeiro": "2021-03-10",
+   "sha256": "51056f184bbba58cc6992e8ae42b145a00b8f8689efa203d386e31172b0170ea",
+   "status": "BREAK",
+   "ultimo": "2026-04-28"
+  },
+  "DENTUSDT": {
+   "candles": 2437,
+   "primeiro": "2019-08-27",
+   "sha256": "91eb05a8b82bd0cc0dad21b24e71ade0440092b54d18ea42d5f3b5d05210c3ce",
+   "status": "BREAK",
+   "ultimo": "2026-04-28"
+  },
+  "DEXEUSDT": {
+   "candles": 1971,
+   "primeiro": "2021-07-23",
+   "sha256": "48a3cd6cb0e66375078ff654a89d50dc9b6b808c82316aea9e176071a85ef545",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DFUSDT": {
+   "candles": 1604,
+   "primeiro": "2021-09-24",
+   "sha256": "af6520d43889d8d4480d3f7dd720c191b2eaa9140b6e3b1b82f2fa980c3ad7fe",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "DGBUSDT": {
+   "candles": 2339,
+   "primeiro": "2020-07-20",
+   "sha256": "4afeb055830386e7981a76c00877968a89325a46a3007fba6aa2bf0cf1a54b0e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DIAUSDT": {
+   "candles": 2293,
+   "primeiro": "2020-09-04",
+   "sha256": "a09dc4a8ea1fcdff4ad23d48c662d1eb1efa3381ef991272baaf0b390c56e968",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DOCKUSDT": {
+   "candles": 1792,
+   "primeiro": "2019-08-27",
+   "sha256": "a62c378dd5c61875e3a57c92ce8aeb7ab23c669f4008b60207b7ea5be5ebc8f3",
+   "status": "BREAK",
+   "ultimo": "2024-07-22"
+  },
+  "DODOUSDT": {
+   "candles": 2125,
+   "primeiro": "2021-02-19",
+   "sha256": "fb6f100480b3dc32b14eed3e814e08f3a0d5d6982a144cbc1da06722bdd9730b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DOGEUSDT": {
+   "candles": 2720,
+   "primeiro": "2019-07-05",
+   "sha256": "494aedaae9ef1a7d13fc2f2b6540404676e525d801170ed89658ec62a28a3f0e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DOTUSDT": {
+   "candles": 2310,
+   "primeiro": "2020-08-18",
+   "sha256": "52579bc9aee63f65965bbf8aa9ce91b945eed02e9a15ab79e29917deab363c14",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DREPUSDT": {
+   "candles": 1537,
+   "primeiro": "2020-01-16",
+   "sha256": "3e2b86f9f5dfb90ae6ff7415718eb4b70a39384d41073873c4f5092614bf6e42",
+   "status": "BREAK",
+   "ultimo": "2024-04-03"
+  },
+  "DUSKUSDT": {
+   "candles": 2703,
+   "primeiro": "2019-07-22",
+   "sha256": "c72ce40b00643764308c4646707c80e349b6ceee99fd44a766be50d33dea5500",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "DYDXUSDT": {
+   "candles": 1923,
+   "primeiro": "2021-09-09",
+   "sha256": "940da82bf611d55b60e22551cc693051ed7bbf93d62de7ef3d5ba2f84f88533d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "EDUUSDT": {
+   "candles": 1327,
+   "primeiro": "2023-04-28",
+   "sha256": "09aae15ad85b297e94d4f70bf7b48bd84d5c4211bfc1ccb7aaf42a0083ead664",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "EGLDUSDT": {
+   "candles": 2294,
+   "primeiro": "2020-09-03",
+   "sha256": "3459b45572f0a49739e33e1d042ee025a9935ca77e9a9b00c57651b9ac536aed",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ELFUSDT": {
+   "candles": 1317,
+   "primeiro": "2021-09-08",
+   "sha256": "76ad4bd55d291c26b31fd5ac01a63f4e642c55d56450b138d7e959200f576ccc",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "ENJUSDT": {
+   "candles": 2798,
+   "primeiro": "2019-04-18",
+   "sha256": "05361045d5a8a86b2aec9873602bffbfedc01e259a8ae645d68897bbb1145941",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ENSUSDT": {
+   "candles": 1861,
+   "primeiro": "2021-11-10",
+   "sha256": "db314ce595108d597ec441e4ea66b6792b21fe55ae1e3189a95718b582c03bfd",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "EOSUSDT": {
+   "candles": 2556,
+   "primeiro": "2018-05-28",
+   "sha256": "d23aa375020538f48fd41966c975bc3feabd8d414d390e3dbb856d76a6fb27c5",
+   "status": "BREAK",
+   "ultimo": "2025-05-26"
+  },
+  "ERNUSDT": {
+   "candles": 1358,
+   "primeiro": "2021-06-22",
+   "sha256": "78630c0ae3ed06881d71f519192126e72e70fa224739e8c68343c16bb0193a35",
+   "status": "BREAK",
+   "ultimo": "2025-03-10"
+  },
+  "ETCUSDT": {
+   "candles": 3108,
+   "primeiro": "2018-06-12",
+   "sha256": "9cbffcce5ec8eaadffb5fd7203e5397756528be5873a00505337c7c3c37408b4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FARMUSDT": {
+   "candles": 1751,
+   "primeiro": "2021-08-11",
+   "sha256": "f63f969426f0e14e22853691f388a0054aedaf0c14a72e93704f19bf45230a2f",
+   "status": "BREAK",
+   "ultimo": "2026-05-27"
+  },
+  "FETUSDT": {
+   "candles": 2847,
+   "primeiro": "2019-02-28",
+   "sha256": "7cdca73355a3d726cd0500d96287858dffeaea789450a026eb39fd5053877a21",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FIDAUSDT": {
+   "candles": 1902,
+   "primeiro": "2021-09-30",
+   "sha256": "532acaae66e88804b93966497756b90ff0bed6f6e60f981befddc3a099b80a4e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FILUSDT": {
+   "candles": 2252,
+   "primeiro": "2020-10-15",
+   "sha256": "c26f02cf5b107a1cc324197991723702bfb6f32c75a9ecd4011b8b80db6e0894",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FIOUSDT": {
+   "candles": 2058,
+   "primeiro": "2020-09-04",
+   "sha256": "e1ab5e32df7f347f1a9b903e2d1ff6b21efb0626a9f2ae70f4865f83355eeec1",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "FIROUSDT": {
+   "candles": 1539,
+   "primeiro": "2021-01-29",
+   "sha256": "2900222e5112a75fec92d778b539ef2ed3bd4b3f4bb97c68b5d74b6c02c1abe0",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "FISUSDT": {
+   "candles": 1751,
+   "primeiro": "2021-03-03",
+   "sha256": "bff4028fabe3ff9fdb5c0174121dab7df0a4949d318b35e136cb59c087528e25",
+   "status": "BREAK",
+   "ultimo": "2025-12-17"
+  },
+  "FLMUSDT": {
+   "candles": 1872,
+   "primeiro": "2020-09-28",
+   "sha256": "f304cb784bbce5a17923dc331c67e7af108f5fe88970c6c245305bec2d3c206a",
+   "status": "BREAK",
+   "ultimo": "2025-11-12"
+  },
+  "FLOKIUSDT": {
+   "candles": 1320,
+   "primeiro": "2023-05-05",
+   "sha256": "c491985197966f16df0b587c34ccf6e7f7ad0f7ffbb3c84d7db6f54ce49c1e76",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FLOWUSDT": {
+   "candles": 1964,
+   "primeiro": "2021-07-30",
+   "sha256": "959b06046e37e2e6c0c909b42d0741cede4a4c19756aa67adccb624423cf39ee",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FLUXUSDT": {
+   "candles": 1831,
+   "primeiro": "2021-12-10",
+   "sha256": "9182b221e92aa4794d735a4227b04d424f7bf974e2fe96beb81a55b2bfbce203",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "FORTHUSDT": {
+   "candles": 1805,
+   "primeiro": "2021-04-23",
+   "sha256": "d19cd7abd31378464f4625f483c1e89610706c1a719de94908f4c9ac12fc0388",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "FORUSDT": {
+   "candles": 1103,
+   "primeiro": "2021-08-20",
+   "sha256": "e21357bcf750710a3a573889da5958b299258a9d1d791a227432149ef9fa3deb",
+   "status": "BREAK",
+   "ultimo": "2024-08-26"
+  },
+  "FTMUSDT": {
+   "candles": 2044,
+   "primeiro": "2019-06-11",
+   "sha256": "2c578a1bde3765a7959acbe0a015692c9b9303e705a90f594b7ab7ae5f568a1e",
+   "status": "BREAK",
+   "ultimo": "2025-01-13"
+  },
+  "FUNUSDT": {
+   "candles": 2432,
+   "primeiro": "2019-08-27",
+   "sha256": "ccc2dea3800203edfe8fb84b80cf9072c25c50890a8040253ce9f989439cbc86",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "FXSUSDT": {
+   "candles": 1496,
+   "primeiro": "2021-12-10",
+   "sha256": "d83ad06925464f3cff2e765bae9063c6f6ec6d202b67903722af6c342ecb04b6",
+   "status": "BREAK",
+   "ultimo": "2026-01-13"
+  },
+  "GALAUSDT": {
+   "candles": 1919,
+   "primeiro": "2021-09-13",
+   "sha256": "a0fadcbf028461bf27cdfb28d1c9b9938f4f8441e6371d764cb2de57b5a778cd",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GASUSDT": {
+   "candles": 1369,
+   "primeiro": "2023-03-17",
+   "sha256": "0977c8ef6c317082d034ee69062b678b62ab19e43950dc5e7e46e992de215f81",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GHSTUSDT": {
+   "candles": 1639,
+   "primeiro": "2021-08-20",
+   "sha256": "e4e978517221dc52cda4c0d2158918388fc780f6129983aed9ca547ddc4951af",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "GLMRUSDT": {
+   "candles": 1799,
+   "primeiro": "2022-01-11",
+   "sha256": "ba006e2b62d88e8e3697c4a60ff3d03b5098e5aaae78f4531e38544dfa9ca0b4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GLMUSDT": {
+   "candles": 1369,
+   "primeiro": "2023-03-17",
+   "sha256": "f319a6b4cd2d2eb3cc1c19f647ab39c9a92a18cc5d334f976a1217216d34dbb0",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GMTUSDT": {
+   "candles": 1742,
+   "primeiro": "2022-03-09",
+   "sha256": "3aad43e53ba0f8b479bf0560eb31b243842820e2731026b8b7038cde8c24a459",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GMXUSDT": {
+   "candles": 1532,
+   "primeiro": "2022-10-05",
+   "sha256": "d3344dfa6bc055ae55efb8fc3736bfa147736992d409e613642f319303be6380",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GNOUSDT": {
+   "candles": 1933,
+   "primeiro": "2021-08-30",
+   "sha256": "53c31d65c5bbeaa0dea59b5c4a52d7ca9e2b8bfc3711b15b00a026339ac90b11",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GNSUSDT": {
+   "candles": 1397,
+   "primeiro": "2023-02-17",
+   "sha256": "7f13850e8228de78ce7357860d35ba8ef8ca4f8580a58ead4d2ecf3374abdbca",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GRTUSDT": {
+   "candles": 2189,
+   "primeiro": "2020-12-17",
+   "sha256": "4063570cab870f621d7b28caf9809c3137bcd4405edc8ef611f1cfded3b41ec5",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GTCUSDT": {
+   "candles": 2014,
+   "primeiro": "2021-06-10",
+   "sha256": "cb06cac634893b585dc2751c1e6d79920835daca34259697e71a1d2ac51214b2",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "GTOUSDT": {
+   "candles": 1247,
+   "primeiro": "2019-07-01",
+   "sha256": "08c696f31da6d085e8a357c09a419cb088490e25ba1a63ca274e3c580c2c711d",
+   "status": "BREAK",
+   "ultimo": "2022-11-28"
+  },
+  "HARDUSDT": {
+   "candles": 1623,
+   "primeiro": "2020-11-06",
+   "sha256": "bddcf358800e7f997cc6225d05c0e0daab09e0fc0cad13ce88a089a98ed44834",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "HBARUSDT": {
+   "candles": 2634,
+   "primeiro": "2019-09-29",
+   "sha256": "d0518b2815ce34472c98a381b837226b4b39cb80cb53ea4da14eac9ad368ef16",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "HFTUSDT": {
+   "candles": 1380,
+   "primeiro": "2022-11-07",
+   "sha256": "fb2df05f8aff16765809df19ef32c0f6a8ee0e0e94f0426382789c71c0dec20c",
+   "status": "BREAK",
+   "ultimo": "2026-08-17"
+  },
+  "HIGHUSDT": {
+   "candles": 1646,
+   "primeiro": "2021-12-17",
+   "sha256": "0de90a73f8f75d8097f15fe8efad13e1a5e178913cc2af54c3d1a69e241a670d",
+   "status": "BREAK",
+   "ultimo": "2026-06-19"
+  },
+  "HIVEUSDT": {
+   "candles": 2423,
+   "primeiro": "2020-04-27",
+   "sha256": "5a78a3e9581df017865897c4b199ee578693bf9298142175a98ca5f3138cddb5",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "HOOKUSDT": {
+   "candles": 1218,
+   "primeiro": "2022-12-01",
+   "sha256": "21305133b1f31b80c71724561548335d72ccff31a984678d7031580cac8404e8",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "HOTUSDT": {
+   "candles": 2857,
+   "primeiro": "2019-02-18",
+   "sha256": "8342f1c44627f3beb91054049d78facc312eb3ac19ef800554ab5466367ac210",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ICPUSDT": {
+   "candles": 2044,
+   "primeiro": "2021-05-11",
+   "sha256": "733c7b803ee5bc8b2f5e5ecd8ddaa3ecc25e5e0bd4029b93634c070d76bf4946",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ICXUSDT": {
+   "candles": 3005,
+   "primeiro": "2018-06-13",
+   "sha256": "0ac918bd0447fae725e5e3da7b395591948191c3c313f2a5deaf6a4c3436133d",
+   "status": "BREAK",
+   "ultimo": "2026-09-03"
+  },
+  "IDEXUSDT": {
+   "candles": 1666,
+   "primeiro": "2021-09-09",
+   "sha256": "e7fb8565aa5d7d69a6fa35c211ff3bb27f4b4284a3d87e2fde3e71818f77d6ec",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "IDUSDT": {
+   "candles": 1364,
+   "primeiro": "2023-03-22",
+   "sha256": "4dcdbe11ad5e4551e2202d9453a352fcf73f00a2a57722d0e8ae6307153bfee3",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ILVUSDT": {
+   "candles": 1910,
+   "primeiro": "2021-09-22",
+   "sha256": "eb86fae8807450b746b42b64e7bf1bf10733313970392b4db8bad769f9e4d085",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IMXUSDT": {
+   "candles": 1800,
+   "primeiro": "2022-01-10",
+   "sha256": "50600ff277d2a909492280af50129d1ce76be1cb92249228c7c2a5de10e026cb",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "INJUSDT": {
+   "candles": 2246,
+   "primeiro": "2020-10-21",
+   "sha256": "641129cbe5ea718f1461643efc63e93dde723f9cfc683f9807ba1f2d75e25fb2",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IOSTUSDT": {
+   "candles": 2825,
+   "primeiro": "2019-03-22",
+   "sha256": "3c6018c75aa06538ff3d5d1fe7321aea4c8b734594ef82e22261e37f3bdcf5ac",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IOTAUSDT": {
+   "candles": 3120,
+   "primeiro": "2018-05-31",
+   "sha256": "7b7496ee06f7ea3dd8849c5db0caf2abab52e2cee94774d3cd3e90abbe845883",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IOTXUSDT": {
+   "candles": 2588,
+   "primeiro": "2019-11-14",
+   "sha256": "ccc68502e8a9203ecdf0df39453a45fa4b09496df946e1d261a62ab8613e41da",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IQUSDT": {
+   "candles": 1180,
+   "primeiro": "2023-09-22",
+   "sha256": "34c30b9b6d159cd3e87685fa6fa056cd5dff2bb37ccfe0ed8b10433a4399ee1b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "IRISUSDT": {
+   "candles": 1583,
+   "primeiro": "2020-08-11",
+   "sha256": "96cf96cb60c2ccc5fd9ac2cfff44f2eeb419267ac48f1b1551a66013f9f2208a",
+   "status": "BREAK",
+   "ultimo": "2024-12-10"
+  },
+  "JASMYUSDT": {
+   "candles": 1849,
+   "primeiro": "2021-11-22",
+   "sha256": "077d73bb788326aaadacd4c85fa59317b86d1dfdb801d24e81f1abd0a27f4eef",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "JOEUSDT": {
+   "candles": 1813,
+   "primeiro": "2021-12-28",
+   "sha256": "1723b2b1ba612e64e765a61291d22727dab4519b3356594cbe7ec24aaa6120c1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "JSTUSDT": {
+   "candles": 2317,
+   "primeiro": "2020-08-11",
+   "sha256": "f2a52f490c831b04dba199ccca6d46a8a2b838882efd0be72ca59ac1b999cb38",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "JTOUSDT": {
+   "candles": 1104,
+   "primeiro": "2023-12-07",
+   "sha256": "48d4415a2e0844aa6ca511cfca0f553a9c28e9d58b6a5afe534e91cfa43ff812",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "JUVUSDT": {
+   "candles": 2185,
+   "primeiro": "2020-12-21",
+   "sha256": "e04cc31317ab8882de57641b43887c872d9467937c5aceb4fd4b91b8a6630f27",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "KAVAUSDT": {
+   "candles": 2608,
+   "primeiro": "2019-10-25",
+   "sha256": "ec97dbd61ebf189a5c3d95a7e6b056788406247c26b9567cfea6b2042ce20b57",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "KDAUSDT": {
+   "candles": 1343,
+   "primeiro": "2022-03-11",
+   "sha256": "411271f96c96d2c8949722d647d1f3c25f0e875e8f6457f00072522cbcb950b9",
+   "status": "BREAK",
+   "ultimo": "2025-11-12"
+  },
+  "KLAYUSDT": {
+   "candles": 1225,
+   "primeiro": "2021-06-24",
+   "sha256": "90295915eb0cdb76485657f05f20fe53453a91cf3e9e997cf6012c8c5281d367",
+   "status": "BREAK",
+   "ultimo": "2024-10-30"
+  },
+  "KMDUSDT": {
+   "candles": 1789,
+   "primeiro": "2020-08-11",
+   "sha256": "61c0b5497804e8d1711ba31e00dddc1cb554d975a89a7917756eba68d35ab2e8",
+   "status": "BREAK",
+   "ultimo": "2025-07-04"
+  },
+  "KNCUSDT": {
+   "candles": 2377,
+   "primeiro": "2020-06-12",
+   "sha256": "7905427c7451e0d72d7d9a193e0df145f81819cfe22d497b735be6d8e268800b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "KSMUSDT": {
+   "candles": 2293,
+   "primeiro": "2020-09-04",
+   "sha256": "1948a2de6ddc1ab5f1a84ca1e52d2178cff6cb2ab508e3893f6db227533648ec",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LAZIOUSDT": {
+   "candles": 1881,
+   "primeiro": "2021-10-21",
+   "sha256": "8fecf953f81652a3ffa8ddb21e6ea0694785ee3d8f2038b14504d5a79be1a1e1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LDOUSDT": {
+   "candles": 1681,
+   "primeiro": "2022-05-09",
+   "sha256": "81cc864815a7efd119f7015307b201052e3e40562742c04ddd9973c808b76405",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LINAUSDT": {
+   "candles": 1472,
+   "primeiro": "2021-03-18",
+   "sha256": "0b3aca87d802cb4ed698caf93b6c3aa4938c786db55d567335eb3c7faa9530bc",
+   "status": "BREAK",
+   "ultimo": "2025-03-28"
+  },
+  "LINKUSDT": {
+   "candles": 2890,
+   "primeiro": "2019-01-16",
+   "sha256": "3362a4cba9423309793aaf46be85500a69aa48d93af64908fb0fdb7a399a9f13",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LITUSDT": {
+   "candles": 1468,
+   "primeiro": "2021-02-04",
+   "sha256": "82483a29c76a1c466073ed58d5aad82699c040f03bf688f191b6cffad51a3713",
+   "status": "BREAK",
+   "ultimo": "2025-02-10"
+  },
+  "LOKAUSDT": {
+   "candles": 1286,
+   "primeiro": "2022-01-20",
+   "sha256": "8b1d0fbcdef2edc807095879bfe4525296eb6d25ce6b2660366a7a6c56861bb7",
+   "status": "BREAK",
+   "ultimo": "2025-07-28"
+  },
+  "LPTUSDT": {
+   "candles": 2027,
+   "primeiro": "2021-05-28",
+   "sha256": "a6f444c1f35f35494e7883b2f9103526e7b55cb8f23b123ed921584a39caef27",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LQTYUSDT": {
+   "candles": 1386,
+   "primeiro": "2023-02-28",
+   "sha256": "c6b0e4f39cf9aab92be632875e3e4b227ef18c9a20f516ecaaeae936846667dd",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LRCUSDT": {
+   "candles": 2120,
+   "primeiro": "2020-06-12",
+   "sha256": "8293b595ddf852473d72ffe15ddda57ece06138fb8a869b2d9fa1da15bf3573f",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "LSKUSDT": {
+   "candles": 2504,
+   "primeiro": "2020-02-06",
+   "sha256": "395a09792318c742321f6da7933ffe387e61fa2b0d02233ce544b6ccb3be9736",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LTCUSDT": {
+   "candles": 3289,
+   "primeiro": "2017-12-13",
+   "sha256": "f3dc1af40733b7cdf83f72f8ed777d9ad14969d0ba347a6494e23f07dc13b118",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LTOUSDT": {
+   "candles": 1975,
+   "primeiro": "2020-02-07",
+   "sha256": "213f78c8accd47e10bda177af7e482f69eb4650391e3153499c68b413db4f504",
+   "status": "BREAK",
+   "ultimo": "2025-07-04"
+  },
+  "LUNAUSDT": {
+   "candles": 2290,
+   "primeiro": "2020-08-21",
+   "sha256": "0d8be2a24e07ece8f75ddf08e183ee88e915da8ddd9b7b187396d8a21e4c7b6e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "LUNCUSDT": {
+   "candles": 1558,
+   "primeiro": "2022-09-09",
+   "sha256": "5f5fb6d458f1287dd787317fbc126a35a229b55161959fe2cd097cbe13e8b76d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MAGICUSDT": {
+   "candles": 1464,
+   "primeiro": "2022-12-12",
+   "sha256": "39acd8a601785090e921a8c45865ca4252f14803245910db09df6ee733f7e372",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MANAUSDT": {
+   "candles": 2322,
+   "primeiro": "2020-08-06",
+   "sha256": "629fe2d4f8342b0b8904e90817db8bc6cd2478f6ca601351f3253deb475d1ed1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MASKUSDT": {
+   "candles": 2030,
+   "primeiro": "2021-05-25",
+   "sha256": "e7c21254c7de31d8862e0401fe0da80ee85d6c16852c739af9f2a8565d4d28c9",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MATICUSDT": {
+   "candles": 1965,
+   "primeiro": "2019-04-26",
+   "sha256": "a7340fbe0c41efadf839f3454884236f9d1c3082a9d80af478835c23ed138ba3",
+   "status": "BREAK",
+   "ultimo": "2024-09-10"
+  },
+  "MAVUSDT": {
+   "candles": 1266,
+   "primeiro": "2023-06-28",
+   "sha256": "3d727721e6cdbd741f57e0bb44b72ac2b316d5cc2f3ed3fc11778d9054b0acd0",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MBLUSDT": {
+   "candles": 2489,
+   "primeiro": "2020-02-21",
+   "sha256": "58e299c6336471c7ea3afc2d84be9c5d868bafadc13921b75ae382c883b460e1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MBOXUSDT": {
+   "candles": 1766,
+   "primeiro": "2021-08-19",
+   "sha256": "0f367ac79e7fda1bcf9477926079ec148983145ddcf88cd84f7286eff35cf0fe",
+   "status": "BREAK",
+   "ultimo": "2026-06-19"
+  },
+  "MDTUSDT": {
+   "candles": 2149,
+   "primeiro": "2020-06-05",
+   "sha256": "cae972f2f7e6aaf2e4042a34444592effb5c02be6bfc6e22a9768382d6c751dd",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "MDXUSDT": {
+   "candles": 1156,
+   "primeiro": "2021-05-24",
+   "sha256": "f4462fd1d8c96c018a5d5cf756649febd499971a70949ec4513d177fbabb36ef",
+   "status": "BREAK",
+   "ultimo": "2024-07-22"
+  },
+  "MEMEUSDT": {
+   "candles": 1138,
+   "primeiro": "2023-11-03",
+   "sha256": "11f1fe23741d514ac185ee3b59bdc9d51e46ccdaaf5faab606ad94ee25ef7628",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MFTUSDT": {
+   "candles": 1226,
+   "primeiro": "2019-08-27",
+   "sha256": "9a1dca074e57acfba1027dab928a7523f0cb32c81cc610a33a1865f1706a176f",
+   "status": "BREAK",
+   "ultimo": "2023-01-03"
+  },
+  "MINAUSDT": {
+   "candles": 1953,
+   "primeiro": "2021-08-10",
+   "sha256": "bf017c2e3cad9958a02da80c302a07527c85134432f74578ee05e6444665b191",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MITHUSDT": {
+   "candles": 1344,
+   "primeiro": "2019-04-19",
+   "sha256": "ac1d25982291b11c4b7f66ea18c3a2d693d5e2fb4ec3d716d8f15aa459430fa1",
+   "status": "BREAK",
+   "ultimo": "2022-12-22"
+  },
+  "MKRUSDT": {
+   "candles": 1881,
+   "primeiro": "2020-07-23",
+   "sha256": "f8509b636fe375e6ab387714ed3bc307efff1115aca13ef3a964d88372134194",
+   "status": "BREAK",
+   "ultimo": "2025-09-15"
+  },
+  "MLNUSDT": {
+   "candles": 1788,
+   "primeiro": "2021-07-05",
+   "sha256": "fcaf2a460c742a5257a0fbe1004e4939362fbd0ae09a7ae4ee96da5d5e7c0636",
+   "status": "BREAK",
+   "ultimo": "2026-05-27"
+  },
+  "MOVRUSDT": {
+   "candles": 1863,
+   "primeiro": "2021-11-08",
+   "sha256": "ef6392b4c3499d337191d42c1d0cadab9a7fba015eca1f3d214655ed3ff8e463",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "MTLUSDT": {
+   "candles": 2671,
+   "primeiro": "2019-08-23",
+   "sha256": "693fc91670d5656862cc2b5cc31164a522bac9283ff1c8056468b62fa31bcfb2",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "NEARUSDT": {
+   "candles": 2253,
+   "primeiro": "2020-10-14",
+   "sha256": "67327ec023045054b7c40689bf298c6ccfaa8e9b21efef7b9d0689ec5bfbe168",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "NEOUSDT": {
+   "candles": 3312,
+   "primeiro": "2017-11-20",
+   "sha256": "a847618d01a00f311f7088abf1ab53e2d1dde79da9814c1deeec6f39f21d02e1",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "NEXOUSDT": {
+   "candles": 1691,
+   "primeiro": "2022-04-29",
+   "sha256": "35d615c6be3c539c9f1e863148a63f63a180d656e13560586aed82a99ebde759",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "NKNUSDT": {
+   "candles": 2318,
+   "primeiro": "2019-10-11",
+   "sha256": "0edd0e9bc1afbf1d3aa8c6bf8dce5225b146b72682d988fad4ef48d8b16faedf",
+   "status": "BREAK",
+   "ultimo": "2026-02-13"
+  },
+  "NMRUSDT": {
+   "candles": 2309,
+   "primeiro": "2020-08-19",
+   "sha256": "42507b9ba919a642e39a642078270220422fcce4fa8968556ce6b8a2df4ca74e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "NULSUSDT": {
+   "candles": 2460,
+   "primeiro": "2018-07-23",
+   "sha256": "25e03f9c3ea853fbd40d47143cab2984c30b8fc84a183debfc8473dccb199585",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "OCEANUSDT": {
+   "candles": 1413,
+   "primeiro": "2020-08-19",
+   "sha256": "2f004613da9815e2809ce59ba62bd4f25ed5d1cb74615818738c85168fb64d5b",
+   "status": "BREAK",
+   "ultimo": "2024-07-01"
+  },
+  "OGNUSDT": {
+   "candles": 2532,
+   "primeiro": "2020-01-09",
+   "sha256": "d3611c63ec16fc96a8db8bfe829873a08e89da387afbc78e39bcf941bb4d93e4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "OGUSDT": {
+   "candles": 2176,
+   "primeiro": "2020-12-30",
+   "sha256": "fda8e025d63bc078b0f43910a6dac76642eaa782d5291196e569314bdf927443",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "OMGUSDT": {
+   "candles": 1903,
+   "primeiro": "2019-04-03",
+   "sha256": "c3e67b26c3cfc5a18149bcef5a8069efa2739f65303d744dc5c63f41b2996c5a",
+   "status": "BREAK",
+   "ultimo": "2024-06-17"
+  },
+  "OMUSDT": {
+   "candles": 1821,
+   "primeiro": "2021-03-08",
+   "sha256": "5474334a9af7ed59450284ab6de2d5c58894b6332863303d084855ec1ef591c2",
+   "status": "BREAK",
+   "ultimo": "2026-03-02"
+  },
+  "ONEUSDT": {
+   "candles": 2754,
+   "primeiro": "2019-06-01",
+   "sha256": "4b4ae4816a3df624d7b94acb96de5be1ced0374503968e8677ca19f71b761fdf",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ONGUSDT": {
+   "candles": 2859,
+   "primeiro": "2019-02-16",
+   "sha256": "20695ef9c96aba9261d032655a523e1d7e4143dacf9fab19a6ca36b0a9c89ab8",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ONTUSDT": {
+   "candles": 3112,
+   "primeiro": "2018-06-08",
+   "sha256": "454ded475106566261436d998f0f3403d60647d6ba4828e6a3da7ee2dfbc6b2e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "OPUSDT": {
+   "candles": 1658,
+   "primeiro": "2022-06-01",
+   "sha256": "237818bb544b2efec36ff5d336ef2baae80b6c2b6c19d98e6e6d8e9f2c325bf9",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ORDIUSDT": {
+   "candles": 1134,
+   "primeiro": "2023-11-07",
+   "sha256": "daab2f2d449a03c3698272ad2a18a379fbd14dfbf2a1cf4c3c1cfba03512c60d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ORNUSDT": {
+   "candles": 1477,
+   "primeiro": "2020-09-30",
+   "sha256": "8b68499c6e219bffab1daaf99b20f1632911e81329eb0612996bf0117cbe33c5",
+   "status": "BREAK",
+   "ultimo": "2024-10-15"
+  },
+  "OSMOUSDT": {
+   "candles": 1509,
+   "primeiro": "2022-10-28",
+   "sha256": "76f7e8230f49d0e4f4e394decf1072d14bf850cc5843f6a51e8f9dc5659f5a98",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "OXTUSDT": {
+   "candles": 2041,
+   "primeiro": "2020-09-21",
+   "sha256": "db748b114ec1c8e36f81fb092c181fd4dfe87d2df94749940e7e6e2cdeda0abf",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "PENDLEUSDT": {
+   "candles": 1261,
+   "primeiro": "2023-07-03",
+   "sha256": "e397759d25bfbe6f1884608ffa7f0110aa204b9892072dc78ef9648e3d6dfd35",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PEOPLEUSDT": {
+   "candles": 1818,
+   "primeiro": "2021-12-23",
+   "sha256": "c4b04ddb20d25c86191aea55e15156f0c222a020273138a76d7d6218925b499b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PEPEUSDT": {
+   "candles": 1320,
+   "primeiro": "2023-05-05",
+   "sha256": "c5b399f7e722e62c97b8e5e09bf2beac3e21012fd909cc44d4be6b1426398bbb",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PERLUSDT": {
+   "candles": 1565,
+   "primeiro": "2019-08-26",
+   "sha256": "e503a73f1bbe0eb4bfbee50299dca642fa1dd968ffc76fcf6ae11175aab1f6c2",
+   "status": "BREAK",
+   "ultimo": "2023-12-07"
+  },
+  "PERPUSDT": {
+   "candles": 1700,
+   "primeiro": "2021-03-19",
+   "sha256": "2aea092ee6412b91f8fe26e3c33a1ba9ca18aa3fc978be7feb8df538b62a21f0",
+   "status": "BREAK",
+   "ultimo": "2025-11-12"
+  },
+  "PHAUSDT": {
+   "candles": 1999,
+   "primeiro": "2021-06-25",
+   "sha256": "46135084c240cb2e148c9c74bc621d548ae11e9f1bb7924d1bc1a1ff3d48cc87",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PHBUSDT": {
+   "candles": 1287,
+   "primeiro": "2022-11-18",
+   "sha256": "8815a8a780baa00f7ae1bdbd13faa4992f3cfbf8910fc0aded02aa049d060fce",
+   "status": "BREAK",
+   "ultimo": "2026-05-27"
+  },
+  "PNTUSDT": {
+   "candles": 1382,
+   "primeiro": "2020-06-22",
+   "sha256": "48a6d67ea8d3d65d9d106ce45704e3f73d50f50876b8579655a7508654d9a2b2",
+   "status": "BREAK",
+   "ultimo": "2024-04-03"
+  },
+  "POLSUSDT": {
+   "candles": 1161,
+   "primeiro": "2021-05-19",
+   "sha256": "3ee1dfb701eabc4b01d09f1ee326af4e2ba1019115d84f1257987ac47dc99618",
+   "status": "BREAK",
+   "ultimo": "2024-07-22"
+  },
+  "POLYXUSDT": {
+   "candles": 1520,
+   "primeiro": "2022-10-17",
+   "sha256": "0a458076229599edf7e16f9abc4d01afeaf294194188497f0102b843283987c9",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PONDUSDT": {
+   "candles": 1950,
+   "primeiro": "2021-03-09",
+   "sha256": "332ed35cca0527b5756d2a5ccefbbcb9f607e693fa2c526eda34ab84fbc508b1",
+   "status": "BREAK",
+   "ultimo": "2026-07-10"
+  },
+  "PORTOUSDT": {
+   "candles": 1855,
+   "primeiro": "2021-11-16",
+   "sha256": "b4883dd9cdbf25af88bfa5168654911cc218eb6acb66684232452d3c8c9afdaa",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "POWRUSDT": {
+   "candles": 1854,
+   "primeiro": "2021-11-17",
+   "sha256": "5f53e8f28ec65170acee6329afa6cea76dc7cb39cd244544473b74fef597305a",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PROMUSDT": {
+   "candles": 1369,
+   "primeiro": "2023-03-17",
+   "sha256": "72c5dc36307b1038ddeccf3e299338bd1bec4425b109fb91f7a6c90ab6d6a965",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PSGUSDT": {
+   "candles": 2185,
+   "primeiro": "2020-12-21",
+   "sha256": "3826670f418e7a632babbcac9d2051523961e27b03d729bda175824cfe91496d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PUNDIXUSDT": {
+   "candles": 2076,
+   "primeiro": "2021-04-09",
+   "sha256": "e032cacd28e30399ded4b03da1235bb3fd91e2328746c630f16bd1c8d0f801be",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "PYRUSDT": {
+   "candles": 1726,
+   "primeiro": "2021-11-26",
+   "sha256": "edae7d2d3827d8798611ab552713c90694cd047b4360473349c55bfe08ccfee0",
+   "status": "BREAK",
+   "ultimo": "2026-08-17"
+  },
+  "QIUSDT": {
+   "candles": 1856,
+   "primeiro": "2021-11-15",
+   "sha256": "30ae0986543ea6fdd34a7583bc46eb33a15c7707ea3cdf644b26bd71c4ef00f0",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "QKCUSDT": {
+   "candles": 1369,
+   "primeiro": "2023-03-17",
+   "sha256": "47ffe28d5081d4eaf03e28fab1a13fa4bc742943e5524f72ad8ff717fa27e382",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "QNTUSDT": {
+   "candles": 1965,
+   "primeiro": "2021-07-29",
+   "sha256": "a93b445d0a0cde80d3195e524e42468f7fe39b45ccbd948ff3d17e1b61075ac6",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "QTUMUSDT": {
+   "candles": 3193,
+   "primeiro": "2018-03-19",
+   "sha256": "3ce3fb215d5df920cfe4be6c6954ad07bd71505e707f56165d85a35773518ce5",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "QUICKUSDT": {
+   "candles": 1900,
+   "primeiro": "2021-08-13",
+   "sha256": "57400ff885733a9c22c101ab62ca14947e84a433a819f2561dd4b483e4ae2855",
+   "status": "BREAK",
+   "ultimo": "2026-10-28"
+  },
+  "RADUSDT": {
+   "candles": 1895,
+   "primeiro": "2021-10-07",
+   "sha256": "9d72dfdaf57fb389342df3098b3ca92c0f534c9b9c139b388a7351cc111548ab",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RAREUSDT": {
+   "candles": 1891,
+   "primeiro": "2021-10-11",
+   "sha256": "545697b1a59c571a1103a48487a54a78784d23627fb8bbe441b2806132e42b60",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RAYUSDT": {
+   "candles": 1953,
+   "primeiro": "2021-08-10",
+   "sha256": "b07ae27df7e37b54e36d525254665a531d597deef4a0d4d2d509fd514e7a42f0",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RDNTUSDT": {
+   "candles": 1099,
+   "primeiro": "2023-03-30",
+   "sha256": "c3c2da00704b576ec3d7f1583c5dabb6260daed391058b8cff1518b36c8ab541",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "REEFUSDT": {
+   "candles": 1337,
+   "primeiro": "2020-12-29",
+   "sha256": "7c3ebd58b8c27b4dc9ee55b122e6e983fdd5b5fc119b75c6d1d4a1927a159d08",
+   "status": "BREAK",
+   "ultimo": "2024-08-26"
+  },
+  "REIUSDT": {
+   "candles": 1324,
+   "primeiro": "2022-05-04",
+   "sha256": "3e8fca4e3200fcb8c80c53bd6970ad1ce2e2ec8bdb1a2785c2fe58bd685154df",
+   "status": "BREAK",
+   "ultimo": "2025-12-17"
+  },
+  "RENUSDT": {
+   "candles": 1904,
+   "primeiro": "2019-09-25",
+   "sha256": "e8023711b5cf5db0c037eef0bebcf162c5b41800ec53efd1872efbcc835bd623",
+   "status": "BREAK",
+   "ultimo": "2024-12-10"
+  },
+  "REQUSDT": {
+   "candles": 1943,
+   "primeiro": "2021-08-20",
+   "sha256": "bd0716d1436b1a4246531f2a627b1930498e22927e892c4563f44fa911c2ebd0",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RIFUSDT": {
+   "candles": 2168,
+   "primeiro": "2021-01-07",
+   "sha256": "113fba96f032e270d45d6c0e1b7b7a5cf390fdfd94208b930d1d7c97c261f141",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RLCUSDT": {
+   "candles": 2588,
+   "primeiro": "2019-11-14",
+   "sha256": "f47488f07af4fae4d20e82d1f5de2ea1e0b98a806dbf7be428cc7e3e67eba4f4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ROSEUSDT": {
+   "candles": 2217,
+   "primeiro": "2020-11-19",
+   "sha256": "3361200ed379ce3c4c11a657b07e142cab9bb131abe554297858fd44a262bc72",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RPLUSDT": {
+   "candles": 1427,
+   "primeiro": "2023-01-18",
+   "sha256": "8957027ce4b15925668570629fd53af7dc13d6a192dab496fa0b295b15c0dd3b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RSRUSDT": {
+   "candles": 2301,
+   "primeiro": "2020-08-27",
+   "sha256": "c6ad920792f17d4a093364e4c60a441a294bfb024fe8d8c35385f136409b8a26",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RUNEUSDT": {
+   "candles": 2293,
+   "primeiro": "2020-09-04",
+   "sha256": "99c3bae6ed3d81655f0c269a07eb28ed91da6a8bcae164d2dd25416b27a45886",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "RVNUSDT": {
+   "candles": 2638,
+   "primeiro": "2019-09-25",
+   "sha256": "87ae0c4fb64ce106792072291a089ab5c3649cbf07734c17678489130f765e00",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SANDUSDT": {
+   "candles": 2314,
+   "primeiro": "2020-08-14",
+   "sha256": "891109e8b4bf91e0ea22283b7e2968f03a3f55824919e0a6a4a5d7c0ed1955fe",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SANTOSUSDT": {
+   "candles": 1840,
+   "primeiro": "2021-12-01",
+   "sha256": "ee6643acf6fa34d97c4164a181fa8200fcff6c2f514405efce3fc5c59d48c669",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SCRTUSDT": {
+   "candles": 1687,
+   "primeiro": "2022-01-21",
+   "sha256": "cff65fa1190a127220fc4d467148d880a72512d53e558059774f5d606bfb5594",
+   "status": "BREAK",
+   "ultimo": "2026-09-03"
+  },
+  "SCUSDT": {
+   "candles": 2353,
+   "primeiro": "2020-07-06",
+   "sha256": "b84e97dac64abd83a9074ccea2de3177043b47ae8c8c57d5dd9d2bd27e5a42e4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SEIUSDT": {
+   "candles": 1218,
+   "primeiro": "2023-08-15",
+   "sha256": "677ee75e91181d769fabe5b8ba954b5ac15498a7fe547cf4761def7126f5d618",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SFPUSDT": {
+   "candles": 2136,
+   "primeiro": "2021-02-08",
+   "sha256": "2db066a8eeb528143b40d36b53dc01e9248ddbe96f7ff7a22f04ab6482359364",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SHIBUSDT": {
+   "candles": 2045,
+   "primeiro": "2021-05-10",
+   "sha256": "a40d7e461ee6e42217315d92af3dfd0d8f700418c2d50dd4f4cc8478e45893d4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SKLUSDT": {
+   "candles": 2205,
+   "primeiro": "2020-12-01",
+   "sha256": "4df0440c2afe3807c9b8d80630b36f3829f35efac2471e8c8bf241bf45fe43e5",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SLPUSDT": {
+   "candles": 2055,
+   "primeiro": "2021-04-30",
+   "sha256": "a662a1701568269dc087bc03263184f5099243e0a74d2db55c1f4d9ac0f6b076",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SNXUSDT": {
+   "candles": 2350,
+   "primeiro": "2020-07-09",
+   "sha256": "ced0479a27691b5534fddbae53db287c8aecb01d8c557207470f1c0fbe118bae",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SPELLUSDT": {
+   "candles": 1817,
+   "primeiro": "2021-12-24",
+   "sha256": "f6c1f9c0339626c2d8b66f443dc06e5e4983a949e5ab9b2284603b0a44a4c1f3",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SSVUSDT": {
+   "candles": 1390,
+   "primeiro": "2023-02-24",
+   "sha256": "dce4876893cd3df90c30a0aa53362e09edb1166a3b4eaa47486b35f36776b434",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "STEEMUSDT": {
+   "candles": 1698,
+   "primeiro": "2022-04-22",
+   "sha256": "21182c5b0c5be5b554f343af0df01ac478803dace21dd59588e2c6e96530ff79",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "STGUSDT": {
+   "candles": 1510,
+   "primeiro": "2022-08-19",
+   "sha256": "cde41e64991e552e21f32b76558ec053ec9a3b643d02a27ec1ed3a1421927d99",
+   "status": "BREAK",
+   "ultimo": "2026-10-06"
+  },
+  "STMXUSDT": {
+   "candles": 1720,
+   "primeiro": "2020-06-11",
+   "sha256": "4ca1deb82c7ca2836b4aa1dbb74c92a54b0a42f75e9f2084c47d7831f80d3516",
+   "status": "BREAK",
+   "ultimo": "2025-02-24"
+  },
+  "STORJUSDT": {
+   "candles": 2227,
+   "primeiro": "2020-07-30",
+   "sha256": "54a1a1ecbadd94e074c7173c434b607b74ae7c962ada44d8d232d40283da8348",
+   "status": "BREAK",
+   "ultimo": "2026-09-03"
+  },
+  "STPTUSDT": {
+   "candles": 1882,
+   "primeiro": "2020-03-25",
+   "sha256": "fff4a41f5aae2137acc4718e9ce7f903cc7ce6d5ab9e1d031093a608686981e1",
+   "status": "BREAK",
+   "ultimo": "2025-05-19"
+  },
+  "STRAXUSDT": {
+   "candles": 2211,
+   "primeiro": "2020-11-18",
+   "sha256": "9a4df0e75a928e1aca4580cd9e99f10f0883e9bd93cb9a20cb61845fb25d3f01",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "STXUSDT": {
+   "candles": 2608,
+   "primeiro": "2019-10-25",
+   "sha256": "9ad926e8f764090cb166eeec74cc051bb30456e25d11890ae0993315176999c9",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SUIUSDT": {
+   "candles": 1322,
+   "primeiro": "2023-05-03",
+   "sha256": "6a7feab93f16e3b82013d796799926f99b0ff6dfa48667926ca52b74ecf7dc9a",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SUNUSDT": {
+   "candles": 2273,
+   "primeiro": "2020-09-21",
+   "sha256": "fc4661e56600ead5859f7332b99c9094d29a60ec6595c5ebfa7574cd7bbb80eb",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SUPERUSDT": {
+   "candles": 2091,
+   "primeiro": "2021-03-25",
+   "sha256": "54273554bed007ea85f5eae6be3b3124718775705a95dad13e8b306009bcf28e",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SUSHIUSDT": {
+   "candles": 2296,
+   "primeiro": "2020-09-01",
+   "sha256": "f2297f42821832d4b72cca504d4736d61f6b715f6fa4b069ee569982d7779816",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SXPUSDT": {
+   "candles": 2082,
+   "primeiro": "2020-07-20",
+   "sha256": "479af3414f9bc95851007fe6f95fef53a6b343c9d187d17510dc1cff54be83ca",
+   "status": "BREAK",
+   "ultimo": "2026-04-01"
+  },
+  "SYNUSDT": {
+   "candles": 1392,
+   "primeiro": "2023-02-22",
+   "sha256": "974094bd4c6b79c78b57be9359afe88cc10c3c214f413da92bb08b3ec0df4b16",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "SYSUSDT": {
+   "candles": 1707,
+   "primeiro": "2021-09-24",
+   "sha256": "9beb07754eb8537c73fb04c4e6ff95611c4a10610405f0aa26f1bf8adb0b1a9d",
+   "status": "BREAK",
+   "ultimo": "2026-05-27"
+  },
+  "TFUELUSDT": {
+   "candles": 2762,
+   "primeiro": "2019-05-24",
+   "sha256": "412ed7345d940eb06b799df1a7ea7f1869ee9e19d95386e7053482923cbd8499",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "THETAUSDT": {
+   "candles": 2806,
+   "primeiro": "2019-04-10",
+   "sha256": "a669069eb8e4c6313df418c109c5d932c8948357e521c85ea7d3d32321d9079f",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TIAUSDT": {
+   "candles": 1141,
+   "primeiro": "2023-10-31",
+   "sha256": "959b403945c467d1895e6f9fd445b215bc489a501c93926fd84ebd817c405c24",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TKOUSDT": {
+   "candles": 2078,
+   "primeiro": "2021-04-07",
+   "sha256": "9979260d91c177c892465114d8f4cce4484a581f9bfd0d2cef4aa132e6834a30",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TLMUSDT": {
+   "candles": 2072,
+   "primeiro": "2021-04-13",
+   "sha256": "902467a3a19755685a8936236bd07fc47e7541782c8678ac03f174e7cce55d43",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TOMOUSDT": {
+   "candles": 1550,
+   "primeiro": "2019-08-24",
+   "sha256": "547b5681e4f47771eede699f8f25a8dc5f7f621fd7990db53727bc40b06dffe0",
+   "status": "BREAK",
+   "ultimo": "2023-11-20"
+  },
+  "TRBUSDT": {
+   "candles": 2299,
+   "primeiro": "2020-08-29",
+   "sha256": "eb37543c913cb49d10a871637be18526d6bd0308f75566cb18feee18600eee61",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TROYUSDT": {
+   "candles": 1960,
+   "primeiro": "2019-12-05",
+   "sha256": "217a1b7446ef9ef0fcb698de5a74ccd609430e80b3967a24a30b0b48e4be1984",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "TRUUSDT": {
+   "candles": 1926,
+   "primeiro": "2021-01-19",
+   "sha256": "4cc13f14dc7323c2a64f3ad8d6eae25e5fbf60168050f31acf6567a8037476e4",
+   "status": "BREAK",
+   "ultimo": "2026-04-28"
+  },
+  "TRXUSDT": {
+   "candles": 3109,
+   "primeiro": "2018-06-11",
+   "sha256": "93b7ca88af19b9a6663d03f7e28b15ca1900a31d2b2c7e4cef1028fe0c020c7b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TUSDT": {
+   "candles": 1754,
+   "primeiro": "2022-02-25",
+   "sha256": "ce25dcf2b37aac57d17e88d8cb5304827280b26c86253f1871fddd9d20a5b52b",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "TWTUSDT": {
+   "candles": 2148,
+   "primeiro": "2021-01-27",
+   "sha256": "7d272fe59f13a18c62eb22187680fc11eebe0a291781b5231a1aefde9d396312",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "UMAUSDT": {
+   "candles": 2288,
+   "primeiro": "2020-09-09",
+   "sha256": "426a265149c3d9f4e98c408f5ae1de99837c53186bfcad392709ee0f95f33598",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "UNFIUSDT": {
+   "candles": 1449,
+   "primeiro": "2020-11-19",
+   "sha256": "63ae9e0669d3e5dbffd3823aeadcb47b804b4d902a12dc7d2038b1b978f66a91",
+   "status": "BREAK",
+   "ultimo": "2024-11-06"
+  },
+  "UNIUSDT": {
+   "candles": 2280,
+   "primeiro": "2020-09-17",
+   "sha256": "fd89966a50361340f8977bd2e9eda4a60d9b1e8687728ba8167557f182de5209",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "UTKUSDT": {
+   "candles": 2021,
+   "primeiro": "2020-10-02",
+   "sha256": "ad71b489df964c795cb72f86759db8ccd0bf6b224861420e8518be0043afdabb",
+   "status": "BREAK",
+   "ultimo": "2026-04-14"
+  },
+  "VETUSDT": {
+   "candles": 3065,
+   "primeiro": "2018-07-25",
+   "sha256": "8961ec8a35f1ec3da260ecb94ac5bee9e252e167a168c4a7a0010fa7ed591287",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "VIDTUSDT": {
+   "candles": 1308,
+   "primeiro": "2021-09-09",
+   "sha256": "948594719d816af29d5bf88f5f61efb5d7967d2c45995d5db094ede7b0ce0ffa",
+   "status": "BREAK",
+   "ultimo": "2025-04-16"
+  },
+  "VITEUSDT": {
+   "candles": 1901,
+   "primeiro": "2019-12-13",
+   "sha256": "7b2b820c9980ff53e9a16e66c3c991251d9b8b9ab2c614e72a9ad92ba67990d3",
+   "status": "BREAK",
+   "ultimo": "2025-02-24"
+  },
+  "VOXELUSDT": {
+   "candles": 1465,
+   "primeiro": "2021-12-14",
+   "sha256": "f6deb2bac2ed7aa4779f58b8ee5159f3b835cd4ab56f131bb34ffd3b6c1715e1",
+   "status": "BREAK",
+   "ultimo": "2025-12-17"
+  },
+  "VTHOUSDT": {
+   "candles": 2342,
+   "primeiro": "2020-07-17",
+   "sha256": "834174894b66023c2ae1de80d60fc9016d851060242ab72344b24679f9d94537",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "WANUSDT": {
+   "candles": 2432,
+   "primeiro": "2019-08-27",
+   "sha256": "b032f3aa49274e2872a775615b9960a70d30f0691d2c2cf78c1aa3db524331a7",
+   "status": "BREAK",
+   "ultimo": "2026-04-23"
+  },
+  "WAVESUSDT": {
+   "candles": 1978,
+   "primeiro": "2019-01-18",
+   "sha256": "af526c11e25489b5dd01cf588bf390837dc221dfeb20f81fc7f14e1bbd30a94f",
+   "status": "BREAK",
+   "ultimo": "2024-06-17"
+  },
+  "WAXPUSDT": {
+   "candles": 1940,
+   "primeiro": "2021-08-23",
+   "sha256": "04ef064f20b41f7427e2e0377cf05f0fc0bde028974f618fa2cdb563edeb23f4",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "WINGUSDT": {
+   "candles": 1690,
+   "primeiro": "2020-09-16",
+   "sha256": "3180a466ce99d6e6a048cc2eb94755456f96e19be093cac8f2189c380b6741e4",
+   "status": "BREAK",
+   "ultimo": "2025-05-02"
+  },
+  "WINUSDT": {
+   "candles": 2693,
+   "primeiro": "2019-08-01",
+   "sha256": "5fb599c8cf213d1b8151a7417d6d3940e123ea0f5fa413557423cb70291dd601",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "WLDUSDT": {
+   "candles": 1240,
+   "primeiro": "2023-07-24",
+   "sha256": "db76be5d4e862cfb9138713da9b776923f7208b03b704705e21deac44065e1e3",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "WNXMUSDT": {
+   "candles": 1390,
+   "primeiro": "2020-08-28",
+   "sha256": "280adbefdf21c5098243d01cabada436e9890fcc1f6041071efd1cc14725eefc",
+   "status": "BREAK",
+   "ultimo": "2024-06-17"
+  },
+  "WOOUSDT": {
+   "candles": 1771,
+   "primeiro": "2022-02-08",
+   "sha256": "0e17c85bc6a2285dddb3d7840d92f5da9ab52576ce8869d7e7814ef3c88e0e47",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "WRXUSDT": {
+   "candles": 1786,
+   "primeiro": "2020-02-05",
+   "sha256": "5706d5336e4c4e750a20bf8aca344b245b679e49ae4997ec98247c72d439a2aa",
+   "status": "BREAK",
+   "ultimo": "2024-12-25"
+  },
+  "WTCUSDT": {
+   "candles": 1340,
+   "primeiro": "2020-04-07",
+   "sha256": "5b5869ed8e6b76b99d5f6b7af9ad9038fdda4cf9180d74b70f89eb76d9d84a77",
+   "status": "BREAK",
+   "ultimo": "2023-12-07"
+  },
+  "XECUSDT": {
+   "candles": 1929,
+   "primeiro": "2021-09-03",
+   "sha256": "c1454acde6d1125b093b637b582f95b69ea5c5089c7dfa42876db873c513a0dc",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "XEMUSDT": {
+   "candles": 1302,
+   "primeiro": "2020-11-24",
+   "sha256": "8ef7ee87fcc4bfd3e604c0752907679507d5d007fcf076742b8f4e67b74d80d9",
+   "status": "BREAK",
+   "ultimo": "2024-06-17"
+  },
+  "XLMUSDT": {
+   "candles": 3120,
+   "primeiro": "2018-05-31",
+   "sha256": "c0dc5beffab658f6562602ca0dcd5a45984f95f3c09d8607ec5d69e336e4424d",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "XMRUSDT": {
+   "candles": 1804,
+   "primeiro": "2019-03-15",
+   "sha256": "31cc03df7b3f7c70da9549d7ebef86a1d0e8bac1c01eea7ea90b433ccb8d1882",
+   "status": "BREAK",
+   "ultimo": "2024-02-20"
+  },
+  "XNOUSDT": {
+   "candles": 1782,
+   "primeiro": "2022-01-28",
+   "sha256": "55800bf971cecbda55b4f1cb188adb344b993c807f0944cc6da77f29cf473c26",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "XTZUSDT": {
+   "candles": 2639,
+   "primeiro": "2019-09-24",
+   "sha256": "3b63c65905754c241130a15ddf6b9eaa6161dada56d15b77d3fe8e39db98648f",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "XVGUSDT": {
+   "candles": 2018,
+   "primeiro": "2021-06-06",
+   "sha256": "3ef1f6634d67e37f30524b468a760ba794ac1874d617ad58e9ab9047fafbbe6c",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "XVSUSDT": {
+   "candles": 2261,
+   "primeiro": "2020-10-06",
+   "sha256": "028c006c25262bff226f431b6414c16206ff7fd73039acf4c4b77e3bb295d8f6",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "YFIUSDT": {
+   "candles": 2318,
+   "primeiro": "2020-08-10",
+   "sha256": "cb3fa92f8ea8da98260aedbdeacbf80a4676dc51a276f16ac4fac682b969988c",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "YGGUSDT": {
+   "candles": 1908,
+   "primeiro": "2021-09-24",
+   "sha256": "f007e0575994a826ea9e4f9365ca9ca21dbf3e6ed8606d07ecfccb9d0e1acaac",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ZECUSDT": {
+   "candles": 2826,
+   "primeiro": "2019-03-21",
+   "sha256": "ed720d83fa84d24cfe9bd207547b96c11788b9a1860efe918e56c828d0baf0db",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ZENUSDT": {
+   "candles": 2353,
+   "primeiro": "2020-07-06",
+   "sha256": "22e92c06f7f0adeb2281c1cf8db8ced52417e90e898ad4b6456dd45fbbf60ac6",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ZILUSDT": {
+   "candles": 2856,
+   "primeiro": "2019-02-19",
+   "sha256": "8de809893bdfe3279bbabc0d55cf65efe90df1f4d6f3096edd18ef31a3859880",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  },
+  "ZRXUSDT": {
+   "candles": 2847,
+   "primeiro": "2019-02-28",
+   "sha256": "301d71c412492b78262f5c77751ad82dcb42806c1980786d0839a0677c9fc524",
+   "status": "TRADING",
+   "ultimo": "2026-12-14"
+  }
+ },
+ "pares_listados_exchangeinfo": 3770,
+ "pares_pre_filtro": 713
+}

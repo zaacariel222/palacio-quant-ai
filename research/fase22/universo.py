@@ -13,6 +13,7 @@ import io
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -64,7 +65,7 @@ def _get(caminho: str, abrir=urllib.request.urlopen):
 def klines(simbolo: str, abrir=urllib.request.urlopen) -> list[list]:
     linhas, t = [], INICIO_MS
     while True:
-        lote = _get(f"klines?symbol={simbolo}&interval=1d&limit=1000&startTime={t}&endTime={FIM_MS - 1}", abrir)
+        lote = _get(f"klines?symbol={urllib.parse.quote(simbolo)}&interval=1d&limit=1000&startTime={t}&endTime={FIM_MS - 1}", abrir)
         lote = [k for k in lote if int(k[6]) < FIM_MS]
         if not lote:
             break
@@ -87,17 +88,22 @@ def _csv(linhas) -> bytes:
 
 
 def congelar(destino: Path, abrir=urllib.request.urlopen) -> dict:
-    if destino.exists():
-        raise SystemExit(f"{destino} já existe: um retrato congelado nunca é sobrescrito")
+    if (destino / "MANIFESTO.json").exists():
+        raise SystemExit(f"{destino} já está congelado: um retrato congelado nunca é sobrescrito")
     info = _get("exchangeInfo", abrir)
     pares = sorted((s["symbol"], s["baseAsset"], s["status"]) for s in info["symbols"]
                    if base_elegivel(s["baseAsset"], s["quoteAsset"]))
-    destino.mkdir(parents=True)
+    destino.mkdir(parents=True, exist_ok=True)       # download interrompido: retoma com os CSV já gravados
     manifesto = {"criado_em": datetime.now(timezone.utc).isoformat(), "fim_ms": FIM_MS, "fonte": BASE,
                  "pares_listados_exchangeinfo": len(info["symbols"]), "pares_pre_filtro": len(pares),
                  "incluidos": {}, "excluidos": {}}
     for simbolo, base, status in pares:
-        linhas = klines(simbolo, abrir)
+        parcial = destino / f"{simbolo}.csv"
+        if parcial.exists():                              # candle fechado não muda: reaproveita o já baixado
+            with parcial.open() as fh:
+                linhas = [[int(r[0]), *r[1:]] for r in list(csv.reader(fh))[1:]]
+        else:
+            linhas = klines(simbolo, abrir)
         ok, motivo = serie_elegivel(linhas) if linhas else (False, "sem candles")
         if not ok:
             manifesto["excluidos"][simbolo] = {"status": status, "motivo": motivo, "candles": len(linhas)}
