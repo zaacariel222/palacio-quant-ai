@@ -6,6 +6,7 @@
   python -m palacio testnet-automatico --conta <id> --ativar | --desativar
   python -m palacio testnet-ordem-teste --conta <id> --symbol BTCUSDT --usdt 20 --lado BUY|CLOSE
   python -m palacio testnet-reconciliar --conta <id>
+  python -m palacio testnet-validar --conta <id> [--symbol BTCUSDT --usdt 20]   # roteiro técnico completo
   python -m palacio testnet-parar --conta <id> [--liquidar]
   python -m palacio testnet-retomar --conta <id>
 A ordem de teste é CONTROLADA e rotulada como tal: não é decisão dos agentes; passa pelo mesmo caminho
@@ -22,7 +23,7 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
-COMANDOS = ("chave", "conectar", "status", "automatico", "ordem-teste", "reconciliar", "parar", "retomar")
+COMANDOS = ("chave", "conectar", "status", "automatico", "ordem-teste", "reconciliar", "parar", "retomar", "validar")
 
 
 def adicionar_comandos(commands) -> None:
@@ -38,7 +39,7 @@ def adicionar_comandos(commands) -> None:
             g.add_argument("--desativar", action="store_true")
         if nome == "parar":
             p.add_argument("--liquidar", action="store_true")
-        if nome == "ordem-teste":
+        if nome in ("ordem-teste", "validar"):
             p.add_argument("--symbol", default="BTCUSDT")
             p.add_argument("--usdt", type=Decimal, default=Decimal("20"))
             p.add_argument("--lado", choices=("BUY", "CLOSE"), default="BUY")
@@ -94,6 +95,69 @@ def ordem_teste(contas, user: str, symbol: str, usdt: Decimal, lado: str) -> dic
             "carteira_gerida": conta.resumo() | {"posicoes": {s: str(q) for s, q in conta.carteira().positions.items()}}}
 
 
+def validar(contas, user: str, symbol: str = "BTCUSDT", usdt: Decimal = Decimal("20")) -> dict:
+    """Fase 12.2: roteiro técnico completo na Testnet, com ordens rotuladas `teste_controlado` (separadas das decisões
+    espontâneas dos agentes, que usam a origem `conselho`). Cada etapa registra ok/falha e a evidência; para na
+    primeira falha que deixaria a conta em estado incerto. Deixa a conta como encontrou: sem posição de teste e sem
+    parada (se a conta já estava parada, não retoma)."""
+    from palacio.schemas import Action, Decision, Evidence, Kind, utcnow
+    conta = contas.de(user)
+    etapas: list[dict] = []
+
+    def etapa(nome, ok, evidencia):
+        etapas.append({"etapa": nome, "ok": bool(ok), "evidencia": evidencia})
+        return ok
+
+    def decisao(acao, qty, quote, chave):
+        now = utcnow()
+        return Decision(action=acao, symbol=symbol, quantity=qty, price=quote.price,
+                        rationale="VALIDAÇÃO TÉCNICA (Fase 12.2) — não é decisão dos agentes",
+                        evidence=(Evidence(statement=f"cotação da Testnet {symbol}: {quote.price}", source=quote.source,
+                                           observed_at=quote.observed_at, kind=Kind.FACT),),
+                        dedupe_key=chave, created_at=now, valid_until=now + timedelta(seconds=60))
+
+    resultado = {"rotulo": "VALIDAÇÃO TÉCNICA CONTROLADA (não é decisão dos agentes)", "ambiente": "binance spot testnet",
+                 "origem": "teste_controlado", "etapas": etapas}
+    if not etapa("conta conectada e não parada", conta.conectada and not conta.parada, conta.resumo()):
+        return resultado | {"ok": False}
+    if symbol in conta.carteira().positions:
+        etapa("sem posição prévia no ativo", False, "a conta já tem posição gerida; validação não mexe nela")
+        return resultado | {"ok": False}
+    info = conta.cliente().conta()
+    base = symbol.removesuffix("USDT")
+    saldo = lambda i: {b["asset"]: b["free"] for b in i["balances"] if b["asset"] in (base, "USDT")}
+    etapa("consulta de saldo", "USDT" in saldo(info), saldo(info))
+    quote = contas.cotacao(symbol, _volatilidade(symbol))
+    chave = f"teste_controlado:validar:{uuid4().hex}"
+    compra = conta.executar(decisao(Action.BUY, usdt / quote.price, quote, chave), quote, utcnow(), origem="teste_controlado")
+    if not etapa("compra controlada", compra.get("status") == "executada" or compra.get("ordem_status") == "executada"
+                 or symbol in conta.carteira().positions, compra):
+        return resultado | {"ok": False}
+    rec = conta.reconciliar(idade_min=0)
+    etapa("reconciliação após compra", rec["ok"], rec)
+    etapa("carteira atualizada", symbol in conta.carteira().positions,
+          {s: str(q) for s, q in conta.carteira().positions.items()})
+    cid = compra.get("client_id")
+    etapa("histórico de ordens e execuções", any(o["client_id"] == cid for o in conta.ordens(20))
+          and any(e["client_id"] == cid for e in conta.execucoes(50)), {"client_id": cid})
+    dup = conta.executar(decisao(Action.BUY, usdt / quote.price, quote, chave), quote, utcnow(), origem="teste_controlado")
+    etapa("proteção contra duplicação", "ordem duplicada" in json.dumps(dup, ensure_ascii=False, default=str), dup)
+    parada = conta.parada_emergencia("validacao-tecnica")
+    bloqueada = conta.executar(decisao(Action.BUY, usdt / quote.price, quote, f"{chave}:apos-parada"), quote, utcnow(),
+                               origem="teste_controlado")
+    etapa("parada de emergência bloqueia compras", conta.parada and "recusada" in json.dumps(bloqueada, default=str),
+          {"parada": parada, "tentativa": bloqueada})
+    venda = conta.executar(decisao(Action.CLOSE, conta.carteira().positions.get(symbol), quote, f"{chave}:venda"),
+                           quote, utcnow(), origem="teste_controlado")
+    etapa("venda controlada (permitida mesmo parada: reduz risco)", symbol not in conta.carteira().positions, venda)
+    rec2 = conta.reconciliar(idade_min=0)
+    etapa("reconciliação após venda", rec2["ok"], rec2)
+    if rec2["ok"]:
+        etapa("retomada após a validação", not conta.retomar("validacao-tecnica")["parada"], conta.resumo())
+    etapa("saldo final consultado", True, saldo(conta.cliente().conta()))
+    return resultado | {"ok": all(e["ok"] for e in etapas)}
+
+
 def executar(args) -> int:
     nome = args.command.removeprefix("testnet-")
     if nome == "chave":
@@ -122,6 +186,8 @@ def executar(args) -> int:
     elif nome == "automatico":
         conta.definir_automatico(bool(args.ativar), por)
         out = conta.resumo()
+    elif nome == "validar":
+        out = validar(contas, args.conta, args.symbol, args.usdt)
     elif nome == "ordem-teste":
         out = ordem_teste(contas, args.conta, args.symbol, args.usdt, args.lado)
     elif nome == "reconciliar":

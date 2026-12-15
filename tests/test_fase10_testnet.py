@@ -410,3 +410,18 @@ def test_cli_nao_aceita_chave_por_argumento():
     adicionar_comandos(p.add_subparsers(dest="command"))
     with pytest.raises(SystemExit):
         p.parse_args(["testnet-conectar", "--conta", "x", "--api-key", KA])
+
+
+def test_fase122_validacao_tecnica_completa_e_rotulada(api, svc, monkeypatch):
+    from palacio.exchange import cli
+    conectar(api, A, KA, SA)
+    monkeypatch.setattr(cli, "_volatilidade", lambda s: D("2"))
+    out = cli.validar(svc.testnet, "conta-a", "BTCUSDT", D("20"))
+    nomes = {e["etapa"]: e["ok"] for e in out["etapas"]}
+    assert out["ok"], [e for e in out["etapas"] if not e["ok"]]
+    for etapa in ("consulta de saldo", "compra controlada", "reconciliação após compra", "carteira atualizada",
+                  "histórico de ordens e execuções", "proteção contra duplicação", "parada de emergência bloqueia compras",
+                  "venda controlada (permitida mesmo parada: reduz risco)", "reconciliação após venda"):
+        assert nomes[etapa], etapa
+    conta = svc.testnet.de("conta-a")
+    assert not conta.parada and not conta.carteira().positions          # deixa a conta como encontrou
