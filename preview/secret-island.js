@@ -1471,7 +1471,7 @@ function tick(dt, rawDt, render = true) {
   }
   // FPS + qualidade adaptativa
   fpsFrames++; fpsTime += rawDt
-  if (bench.active) { bench.frames.push(rawDt * 1000); bench.real += rawDt }
+  if (bench.active && rawDt < 30) { bench.frames.push(rawDt * 1000); bench.real += rawDt }
   if (fpsTime >= 0.5) {
     fpsAvg = fpsFrames / fpsTime
     $('fps').textContent = `${Math.round(fpsAvg)} FPS`
@@ -1487,7 +1487,7 @@ function tick(dt, rawDt, render = true) {
       }
     }
   }
-  if (bench.active && bench.real > bench.seconds) finishBenchmark()
+  if (bench.active && bench.real > bench.seconds && bench.frames.length >= 4) finishBenchmark()
   if (controls.enabled) controls.update()
   if (render) renderer.render(scene, camera)
 }
@@ -1500,7 +1500,7 @@ addEventListener('resize', resize)
 
 /* ------------------------------------------------------------ benchmark */
 function runBenchmark(seconds = 12) {
-  bench.active = true; bench.frames = []; bench.real = 0; bench.seconds = seconds
+  bench.active = true; bench.frames = []; bench.real = 0; bench.seconds = seconds; clock.getDelta()
   $('bench').classList.add('on')
   $('bench-json').textContent = `Medindo por ${seconds} s — circule pela ilha…`
 }
