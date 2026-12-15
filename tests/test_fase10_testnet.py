@@ -425,3 +425,33 @@ def test_fase122_validacao_tecnica_completa_e_rotulada(api, svc, monkeypatch):
         assert nomes[etapa], etapa
     conta = svc.testnet.de("conta-a")
     assert not conta.parada and not conta.carteira().positions          # deixa a conta como encontrou
+
+
+def test_fase15_taxa_no_ativo_deixa_residuo_que_nao_bloqueia_a_conta(api, svc, fake, monkeypatch):
+    """Produção (15/12): taxa de 0,1% cobrada em BTC; a venda arredondada ao lote deixou 0,00000956 BTC como
+    'posição', que bloquearia novas compras. O resíduo não negociável sai da posição gerida; a validação passa."""
+    from palacio.exchange import cli
+    fake.comissao = D("0.001")
+    conectar(api, A, KA, SA)
+    monkeypatch.setattr(cli, "_volatilidade", lambda s: D("2"))
+    out = cli.validar(svc.testnet, "conta-a", "BTCUSDT", D("20"))
+    assert out["ok"], [e for e in out["etapas"] if not e["ok"]]
+    conta = svc.testnet.de("conta-a")
+    assert not conta.carteira().positions and not conta.parada
+    assert conta.reconciliar(idade_min=0)["ok"]
+
+
+def test_fase15_carteira_gravada_com_residuo_e_corrigida_sem_parar_a_conta(api, svc, fake, monkeypatch):
+    from palacio.exchange import cli
+    fake.comissao = D("0.001")
+    conectar(api, A, KA, SA)
+    monkeypatch.setattr(cli, "_volatilidade", lambda s: D("2"))
+    assert cli.validar(svc.testnet, "conta-a", "BTCUSDT", D("20"))["ok"]
+    conta = svc.testnet.de("conta-a")
+    p = conta.carteira()                       # simula a carteira gravada pela regra antiga (resíduo como posição)
+    p.positions["BTCUSDT"] = D("0.00000956")
+    p.avg_cost["BTCUSDT"] = D("50000")
+    conta._salvar(p)
+    r = conta.reconciliar(idade_min=0)
+    assert r["ok"] and any("resíduo não negociável" in x for x in r["resolvidas"]) and not conta.parada
+    assert not conta.carteira().positions

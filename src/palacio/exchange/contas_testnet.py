@@ -444,11 +444,22 @@ class ContaTestnet:
             else:
                 p.consecutive_losses = 0
             restante = held - qty - fee_base
-            if restante <= Decimal(self.regras(symbol)["step"]) / 2:
+            if self._poeira(symbol, restante, quote / qty):
                 for tabela in (p.positions, p.avg_cost, p.protection, p.entry_id):
                     tabela.pop(symbol, None)
             else:
                 p.positions[symbol] = restante
+
+    def _poeira(self, symbol: str, qty: Decimal, preco: Decimal) -> bool:
+        """Resto que a corretora não aceita vender (abaixo do lote mínimo ou do valor mínimo). Fase 15: a taxa da
+        compra é cobrada no próprio ativo, então a venda arredondada ao lote deixa um resíduo. Ele sai da posição
+        gerida (não bloqueia novas compras nem conta como posição aberta) e continua no saldo da Testnet, visível
+        em `residuos_nao_negociaveis`. O patrimônio gerido fica menor por esse valor: conservador."""
+        r = self.regras(symbol)
+        step = Decimal(r["step"])
+        vendavel = _passo(qty, step)
+        return (qty <= step / 2 or vendavel < Decimal(r["min_qty"]) or vendavel <= 0
+                or vendavel * preco < Decimal(r["min_notional"]))
 
     def _recalcular(self, capital: Decimal | None = None) -> Portfolio:
         """Refaz caixa e posições só a partir das execuções aplicadas (fonte da verdade local)."""
@@ -556,6 +567,17 @@ class ContaTestnet:
             except CofreIndisponivel as exc:
                 problemas.append(str(exc))
             refeita, p = self._recalcular(), self.carteira()
+            # Fase 15: carteira gravada antes da regra de resíduo pode ter uma "posição" que é só resíduo não
+            # negociável. Se essa é a ÚNICA diferença, a carteira refeita das execuções vale e fica registrado.
+            sobra = {s: q for s, q in p.positions.items() if s not in refeita.positions}
+            if (sobra and abs(refeita.cash - p.cash) <= Decimal("0.000001")
+                    and {s: q for s, q in p.positions.items() if s in refeita.positions} == refeita.positions
+                    and all(self._poeira(s, q, p.avg_cost.get(s, ZERO)) for s, q in sobra.items())):
+                for s_, q_ in sobra.items():
+                    for tabela in (p.positions, p.avg_cost, p.protection, p.entry_id):
+                        tabela.pop(s_, None)
+                self._salvar(p)
+                resolvidas.append(f"resíduo não negociável retirado da posição gerida: {', '.join(f'{k} {v}' for k, v in sobra.items())}")
             if refeita.positions != p.positions or abs(refeita.cash - p.cash) > Decimal("0.000001"):
                 problemas.append("carteira gerida não confere com as execuções registradas")
             rede = problemas and all("indisponível" in x for x in problemas)
