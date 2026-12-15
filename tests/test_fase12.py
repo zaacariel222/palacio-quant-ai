@@ -89,3 +89,23 @@ def test_chamada_ao_modelo_pede_esforco_baixo(engine):
     _, _, g = build(engine, Store(), post, ENV, monthly=20.0)
     g.ask("SUPERVISOR", "s", {})
     assert corpos[0]["output_config"] == {"effort": "low"} and corpos[0]["model"] == "claude-haiku-5-5"
+
+
+def test_dossie_da_decisao_tem_todos_os_campos_e_conta_o_processamento(engine):
+    from conftest import NOW
+    from test_fase09 import ctx
+    from palacio.orchestrator import dossie
+    pipeline, broker, _ = build(engine, Store(), lambda *a: answer("WAIT"), ENV, monthly=20.0)
+    m = pipeline.run(ctx(broker, [100 + i * 0.1 for i in range(300)]))
+    d = m["dossie"]
+    assert set(d) >= {"contexto", "evidencias_favoraveis", "evidencias_contrarias", "qualidade_dos_dados", "risco",
+                      "custos_estimados", "exposicao", "motivo", "contribuicoes", "processamento"}
+    p = d["processamento"]
+    assert p["esperados"] == 24 and p["recebidos"] == 24 and p["pendentes"] == 0
+    assert p["analisados"] + p["descartados"] == p["recebidos"]
+    assert set(d["contribuicoes"]) >= {"TREND", "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "AUDITOR"}
+    assert d["acao"] == m["decision"]["action"] and d["motivo"] == m["decision"]["rationale"]
+    assert dossie.resultado_posterior([]) == {"situacao": "sem previsão registrada"}
+    assert dossie.resultado_posterior([{"agent": "TREND", "signal": "SELL", "return_pct": None, "correct": None}])["situacao"] == "pendente"
+    r = dossie.resultado_posterior([{"agent": "TREND", "signal": "SELL", "return_pct": -1.2, "correct": 1}])
+    assert r["acertos"] == 1 and r["situacao"] == "resolvido"

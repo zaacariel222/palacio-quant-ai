@@ -340,3 +340,14 @@ def test_fase12_admin_da_ia_por_papel(client):
     assert client.post("/api/ai/verificar", headers=bearer("administrador")).status_code == 403
     v = client.post("/api/ai/verificar", headers=bearer("proprietario"))
     assert v.status_code == 200 and v.json()["ok"] is False      # sem chave: não acessa a rede
+
+
+def test_fase12_dossie_da_decisao(client):
+    h = bearer("visualizador")
+    d = client.get("/api/decisions?limit=1", headers=h).json()[0]
+    r = client.get(f"/api/decisions/{d['id']}/dossie", headers=h)
+    assert r.status_code == 200
+    corpo = r.json()
+    assert corpo["registrado_na_reuniao"] is True and corpo["processamento"]["recebidos"] == 24
+    assert corpo["resultado_posterior"]["situacao"] in ("sem previsão registrada", "pendente")
+    assert client.get("/api/decisions/inexistente/dossie", headers=h).status_code == 404

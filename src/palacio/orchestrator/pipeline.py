@@ -36,6 +36,9 @@ PUBLIC_SOURCES = ("ORACLE", "PULSE", "LEVIATHAN", "MACRO")
 INTERNAL = (*RISK_AGENTS, "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "EXECUTOR", "AUDITOR")
 
 
+from palacio.orchestrator import dossie  # noqa: E402
+
+
 def origin_of(agent: str, ctx) -> str:
     """Origem real do que o agente leu (o original marcava notícias simuladas como Binance)."""
     if agent in PUBLIC_SOURCES:
@@ -259,6 +262,7 @@ class Pipeline:
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
             "versoes": self.versoes,
         }
+        meeting["dossie"] = dossie.montar(meeting)  # Fase 12: contexto, evidências, risco, custos e contribuições
         for r in reports:
             if r.status == "ok":
                 self.store.remember(r.agent, f"{ctx.symbol} {ctx.now:%Y-%m-%d %H:%M}: {r.summary}"[:500])

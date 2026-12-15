@@ -377,6 +377,20 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return [{**m["decision"], "risk_approved": m["risk_approved"],
                  "risk_reasons": m["risk_reasons"]} for m in svc.store.events("meeting", limit)]
 
+    @api.get("/decisions/{decision_id}/dossie")
+    def decision_dossie(decision_id: str):
+        """Fase 12: dossiê da decisão + resultado posterior (previsões resolvidas depois, juntadas na leitura)."""
+        from palacio.orchestrator import dossie
+        reuniao = next((m for m in svc.store.events("meeting", 2000) if m.get("id") == decision_id), None)
+        if reuniao is None:
+            raise HTTPException(404, "decisão não encontrada")
+        base = reuniao.get("dossie") or dossie.montar(reuniao)   # reuniões antigas: montado na leitura
+        cols = ("agent", "signal", "return_pct", "correct")
+        prev = [dict(zip(cols, r)) for r in svc.store.db.execute(
+            "SELECT agent, signal, return_pct, correct FROM predictions WHERE meeting_id=?", (decision_id,))]
+        return {"decisao_id": decision_id, **base, "resultado_posterior": dossie.resultado_posterior(prev),
+                "registrado_na_reuniao": "dossie" in reuniao}
+
     @api.get("/meetings")
     def meetings(limit: int = Query(20, ge=1, le=200)):
         return svc.store.events("meeting", limit)
