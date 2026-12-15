@@ -101,6 +101,11 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
         except (OSError, ValueError):
             monitor = None
     detalhados = alertas_estruturados(op, g.alerts(now), monitor)
+    try:  # Fase 24: Central de Rentabilidade (um defeito aqui não derruba a Central)
+        from palacio.prospectivo import prospectivo as _prospectivo
+        prospectivo = _prospectivo(svc, now)
+    except Exception as erro:
+        prospectivo = {"situacao": f"indisponível: {type(erro).__name__}"}
     alertas = [a["texto"] for a in detalhados]
     return {
         "gerado_em": now.isoformat(timespec="seconds"), "dinheiro_real": False,
@@ -128,6 +133,7 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
         "fontes": op["fontes"], "alertas": list(dict.fromkeys(alertas)),
         "alertas_detalhados": detalhados,
         "falhas_recuperadas": op["falhas"]["agentes_recuperados"],
+        "prospectivo": prospectivo,
     }
 
 
