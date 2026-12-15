@@ -140,3 +140,16 @@ def test_execucao_ponta_a_ponta_pequena(tmp_path, monkeypatch):
     lab.main(args)                                        # segunda execução: nada repetido
     reg = Registro(tmp_path / "d" / "laboratorio.db")
     assert sum(reg.resumo().values()) == 36
+
+
+def test_oos_cobra_entrada_e_trocas_reais(monkeypatch):
+    # Seleção determinística por janela para isolar a contabilidade do Sharpe.
+    notas = iter([1, 0, 1, 0, 0, 1, 1, 0])
+    monkeypatch.setattr(est, "_sharpe", lambda _: next(notas))
+    candidatas = {"comprar_manter": np.ones_like, "caixa": np.zeros_like}
+    r = est.walk_forward(np.ones(11), candidatas, treino_min=2, teste=2, custo=.01)
+    assert [d["retorno"] for d in r["dobras"]] == pytest.approx([-.01, 0, -.01, -.01])
+    assert r["oos"]["retorno_total"] == pytest.approx(.99 ** 3 - 1)
+    assert r["oos"]["trocas"] == 3
+    assert r["comprar_manter_oos"]["retorno_total"] == pytest.approx(-.01)
+    assert r["comprar_manter_oos"]["trocas"] == 1
