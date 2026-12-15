@@ -1,0 +1,44 @@
+reuniões 64 de 2026-12-14T14:05 a 2026-12-15T21:00 custo IA total nas reuniões US$ 0.4172
+(tipo_wait, status MAGNUS, decisão final, decisão por regras) -> n
+  ('sem_evento', 'sem_evento', 'WAIT', 'WAIT') 24
+  (None, 'desconectado', 'WAIT', 'WAIT') 14
+  ('falha_tecnica', 'desconectado', 'WAIT', 'WAIT') 14
+  ('decisao_do_conselho', 'ok', 'WAIT', 'WAIT') 10
+  ('falha_tecnica', 'erro', 'WAIT', 'WAIT') 2
+discordâncias final vs regras: 0
+sinais por agente:
+  ATLAS {'WAIT': 64}
+  AUDITOR {'WAIT': 64}
+  CAPITAL {'WAIT': 64}
+  CHALLENGER {'WAIT': 64}
+  CHRONOS {'WAIT': 64}
+  EINSTEIN {'WAIT': 64}
+  EXECUTOR {'WAIT': 64}
+  FLOW {'WAIT': 64}
+  GUARDIAN {'WAIT': 64}
+  LEVELS {'WAIT': 64}
+  LEVIATHAN {'WAIT': 64}
+  MACRO {'WAIT': 64}
+  MAGNUS {'WAIT': 64}
+  MULTIVERSE {'WAIT': 64}
+  NEURAL {'WAIT': 64}
+  ORACLE {'WAIT': 64}
+  PULSE {'WAIT': 64}
+  SENTINEL {'WAIT': 64}
+  SHIELD {'WAIT': 64}
+  STRATEGIST {'WAIT': 64}
+  SUPERVISOR {'WAIT': 64}
+  TREND {'SELL': 64}
+  VISION {'WAIT': 64}
+  VOLUME {'WAIT': 64}
+reuniões com IA chamada (MAGNUS ok): 10
+  ('2026-12-15T06:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0285)
+  ('2026-12-15T06:00', 'ETHUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0303)
+  ('2026-12-15T07:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.032)
+  ('2026-12-15T07:00', 'ETHUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0346)
+  ('2026-12-15T08:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0341)
+  ('2026-12-15T09:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0342)
+  ('2026-12-15T11:00', 'ETHUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0335)
+  ('2026-12-15T13:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0347)
+  ('2026-12-15T13:00', 'ETHUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0355)
+  ('2026-12-15T15:00', 'BTCUSDT', 'SELL', 'ok', 'WAIT', 'WAIT', 'WAIT', 0.0359)

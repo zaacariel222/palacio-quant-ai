@@ -18,6 +18,7 @@ class CycleState(TypedDict, total=False):
     fill: Any
     meeting: dict
     evento: str | None  # Fase 09
+    oportunidade: bool  # Fase 23
     tipo_wait: str | None
 
 

@@ -64,7 +64,7 @@ class Pipeline:
     def __init__(self, agents: dict[str, AgentConfig], gateway: Gateway, broker: SimulatedBroker,
                  store: Store, rules_fallback: bool = False, office: Office | None = None,
                  agent_timeout_s: float = 30.0, por_evento: bool = False, saida_por_regra: bool = False,
-                 sombra=None):
+                 sombra=None, ia_so_oportunidade: bool = False):
         self.agents, self.gateway, self.broker = agents, gateway, broker
         # Fase 10: versão registrada em cada reunião (exportação de sinais reproduzível).
         import hashlib, os
@@ -76,6 +76,11 @@ class Pipeline:
         # Fase 09: com o MAGNUS indisponível e posição aberta, a saída por tendência (TREND SELL) ainda acontece.
         # Só reduz exposição; nunca abre posição. Stop, alvo e liquidação continuam fora do conselho.
         self.saida_por_regra = saida_por_regra
+        # Fase 23: IA do conselho só quando a decisão pode mudar algo — uma consulta por nova alta do TREND
+        # sem posição (candidata a entrada) ou, com posição aberta, nas horas com evento. Sem oportunidade, as
+        # regras já dão WAIT; a IA nunca discordou delas nas 64 reuniões medidas. Desligado por padrão.
+        self.ia_so_oportunidade = ia_so_oportunidade
+        self._ultimo_trend: dict[str, Action | None] = {}
         self.agent_timeout_s = agent_timeout_s
         self.store, self.rules_fallback = store, rules_fallback
         self.office = office or Office(store, agents, gateway)
@@ -128,7 +133,15 @@ class Pipeline:
                     self.office.agent_finished(late, cycle, origin_of(name, ctx))
                     reports.append(late)
             evento = evento_relevante([float(c.close) for c in ctx.candles])
-            return {"reports": reports, "evento": evento}
+            trend = next((r for r in reports if r.agent == "TREND" and r.status == "ok"), None)
+            sinal = trend.signal if trend else None
+            anterior = self._ultimo_trend.get(ctx.symbol)
+            self._ultimo_trend[ctx.symbol] = sinal
+            if ctx.symbol in ctx.portfolio.positions:
+                oportunidade = bool(evento)
+            else:
+                oportunidade = sinal is Action.BUY and anterior is not Action.BUY
+            return {"reports": reports, "evento": evento, "oportunidade": oportunidade}
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
@@ -357,8 +370,14 @@ class Pipeline:
 
     def _council(self, state, name):
         ctx = state["ctx"]
-        if self.por_evento and not state.get("evento") and self.gateway.connected(name):
-            skip = missing(ctx, name, "sem evento relevante nesta hora: IA não chamada (economia de custo)", "sem_evento")
+        if self.ia_so_oportunidade:
+            pular = not state.get("oportunidade")
+            motivo = "sem oportunidade de entrada (TREND sem nova alta) e sem posição com evento: IA não chamada (economia de custo)"
+        else:
+            pular = self.por_evento and not state.get("evento")
+            motivo = "sem evento relevante nesta hora: IA não chamada (economia de custo)"
+        if pular and self.gateway.connected(name):
+            skip = missing(ctx, name, motivo, "sem_evento")
             self.office.agent_finished(skip, state["cycle"], origin_of(name, ctx))
             return {"reports": [*state["reports"], skip]}
         keys = ("agent", "status", "mode", "summary", "signal", "objections", "uncertainties")

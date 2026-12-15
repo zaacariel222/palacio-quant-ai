@@ -101,7 +101,8 @@ class Service:
                                  agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30),
                                  por_evento=env.get("PALACIO_IA_POR_EVENTO", "1") == "1",
                                  saida_por_regra=env.get("PALACIO_SAIDA_POR_REGRA", "1") == "1",
-                                 sombra=self._sombra(env, config))
+                                 sombra=self._sombra(env, config),
+                                 ia_so_oportunidade=env.get("PALACIO_IA_SO_OPORTUNIDADE", "0") == "1")
         self.sources_deadline_s = float(env.get("PALACIO_SOURCES_DEADLINE_S") or 20)
         self.graph, self.orchestrator = None, "sequencial"
         try:
