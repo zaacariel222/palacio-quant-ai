@@ -57,6 +57,22 @@ Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, 
   - (a) apontar `quantraderai` para a VPS, que já serve a Fase 20 com a API configurada; para voltar, basta recolocar os registros A e AAAA da Lovable; ou
   - (b) fazer a virada no frontend da Lovable.
 
+### Atualização: domínio oficial apontado para a VPS (15/12/2026, com autorização do proprietário)
+
+- **O que mudou:** só os dois registros de `quantraderai`.
+  - O A passou de `185.41.148.236` para o IPv4 da VPS.
+  - O AAAA passou de `2a07:8240::236` para o IPv6 da VPS.
+  - Antes da troca, o certificado da Caddy foi conferido por IPv4 e por IPv6.
+- **Verificado:**
+  - o DNS autoritativo, o Google e a Cloudflare já devolvem a VPS;
+  - o site responde com `Via: 1.1 Caddy` e certificado válido;
+  - a página e os arquivos CC0 da ilha respondem 200;
+  - no navegador, a ilha carregou com a portaria de login "Supabase oficial".
+- **Para voltar:** basta recolocar os valores antigos do A e do AAAA. O projeto continua publicado na Lovable.
+- **Pendente:**
+  - validar com o login do proprietário a Central, a carteira, a Testnet e o WebSocket reais;
+  - confirmar que a conta do proprietário existe no Supabase oficial.
+
 ## Falha 2: o teto mensal de IA será atingido no meio do mês
 
 - **Gasto até agora:** em 15/12 (a IA começou às 04:00 UTC) foram US$ 0,4117 em 72 chamadas e 256 mil tokens.
