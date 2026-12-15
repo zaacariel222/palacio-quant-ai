@@ -39,6 +39,25 @@ disco=$(df --output=pcent / | tail -1 | tr -dc 0-9)
 livre=$(free -m | awk '/Mem/{print $7}')
 [ "$livre" -gt 500 ] || problemas+=("memória disponível ${livre} MB")
 
+# Fase 12: laboratório 24/7 e idade dos backups (a pasta de backups continua só do root).
+s=$(docker inspect -f '{{.State.Status}}' palacio-laboratorio-laboratorio-1 2>/dev/null || echo ausente)
+[ "$s" = "running" ] || problemas+=("laboratório: $s")
+idade_h() { local f; f=$(ls -t $1 2>/dev/null | head -1); [ -n "$f" ] && echo $(( ($(date +%s) - $(stat -c %Y "$f")) / 3600 )) || echo -1; }
+b_banco=$(idade_h "/opt/palacio-quant-ai/backups/palacio-*.dump")
+b_contas=$(idade_h "/opt/palacio-quant-ai/backups/contas/contas-*.tar.gz")
+{ [ "$b_banco" -ge 0 ] && [ "$b_banco" -le 26 ]; } || problemas+=("backup do banco com ${b_banco} h")
+{ [ "$b_contas" -ge 0 ] && [ "$b_contas" -le 26 ]; } || problemas+=("backup das contas com ${b_contas} h")
+# Estado legível pela Central (/api/central), sem nomes de conta nem caminhos sensíveis.
+mkdir -p /var/lib/palacio-monitor && chmod 755 /var/lib/palacio-monitor
+PROBLEMAS="$(printf '%s\n' "${problemas[@]:-}")" B_BANCO="$b_banco" B_CONTAS="$b_contas" python3 - <<'PY' > /var/lib/palacio-monitor/estado.json.tmp
+import json, os, datetime
+print(json.dumps({"em": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                  "problemas": [p for p in os.environ["PROBLEMAS"].splitlines() if p],
+                  "backups": {"banco_idade_h": int(os.environ["B_BANCO"]), "contas_idade_h": int(os.environ["B_CONTAS"]),
+                              "limite_h": 26}}, ensure_ascii=False))
+PY
+chmod 644 /var/lib/palacio-monitor/estado.json.tmp && mv /var/lib/palacio-monitor/estado.json.tmp /var/lib/palacio-monitor/estado.json
+
 atual=$(printf '%s\n' "${problemas[@]:-}" | sort)
 anterior=$(cat "$ESTADO" 2>/dev/null || true)
 if [ "$atual" != "$anterior" ]; then

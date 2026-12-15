@@ -93,13 +93,17 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
     resultado = svc.rentabilidade(None, now)
     lab = Path(env["PALACIO_LABORATORIO_DIR"]) if env.get("PALACIO_LABORATORIO_DIR") else None
     est = Path(env["PALACIO_ESTRATEGIAS_DIR"]) if env.get("PALACIO_ESTRATEGIAS_DIR") else None
-    alertas = list(g.alerts())
+    monitor = None
+    if env.get("PALACIO_MONITOR_DIR"):
+        try:
+            monitor = json.loads((Path(env["PALACIO_MONITOR_DIR"]) / "estado.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            monitor = None
+    alertas = list(g.alerts()) + list((monitor or {}).get("problemas", []))
     alertas += [f"agente {a['agente']}: {a['erro']}" for a in op["falhas"]["agentes"]]
     alertas += [f"fonte {f['fonte']}: {f['estado']}" for f in op["falhas"]["fontes"]]
     if op["disponibilidade"]["status"] != "ok":
         alertas.append(f"serviço: {op['disponibilidade']['status']}")
-    if (op["backups"].get("idade_h") or 0) > 26:
-        alertas.append(f"backup com {op['backups']['idade_h']} h")
     ultima = op.get("ultima_reuniao")
     if ultima and (ultima.get("idade_s") or 0) > 2 * 3600:
         alertas.append(f"última reunião há {ultima['idade_s'] // 3600} h: trabalhador pode estar parado")
@@ -121,5 +125,10 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
         "resultado_liquido": {k: resultado.get(k) for k in ("patrimonio", "inicial", "acumulada_pct", "dia_pct",
                                                              "taxas_pagas", "derrapagem_paga", "custo_ia_usd")}
                              | {"evidencia": "carteira oficial do sistema (simulação)"},
-        "backups": op["backups"], "fontes": op["fontes"], "alertas": alertas,
+        "backups": ({**monitor["backups"], "verificado_em": monitor["em"],
+                     "evidencia": "infra/alertas.sh (root, a cada 5 min) → /var/lib/palacio-monitor/estado.json"}
+                    if monitor else op["backups"]),
+        "monitor": {"em": monitor["em"], "problemas": monitor["problemas"]} if monitor else
+                   {"situacao": "estado do monitor não montado neste serviço"},
+        "fontes": op["fontes"], "alertas": list(dict.fromkeys(alertas)),
     }

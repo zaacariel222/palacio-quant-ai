@@ -373,3 +373,12 @@ def test_fase12_central_do_proprietario(client, tmp_path, monkeypatch):
     assert c["dinheiro_real"] is False and c["ranking_carteiras"]["ranking"] == [{"carteira": "caixa"}]
     assert c["laboratorio"]["situacao"] == "não montado neste serviço"
     assert len(c["ultimas_decisoes"]) >= 1
+
+
+def test_fase12_central_le_o_monitor(client, tmp_path, monkeypatch):
+    import json as _json
+    (tmp_path / "estado.json").write_text(_json.dumps({"em": "2026-12-15T02:00:00+00:00", "problemas": ["backup do banco com 30 h"],
+                                                       "backups": {"banco_idade_h": 30, "contas_idade_h": 2, "limite_h": 26}}))
+    monkeypatch.setenv("PALACIO_MONITOR_DIR", str(tmp_path))
+    c = client.get("/api/central", headers=bearer("administrador")).json()
+    assert "backup do banco com 30 h" in c["alertas"] and c["backups"]["banco_idade_h"] == 30

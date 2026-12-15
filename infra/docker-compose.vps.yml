@@ -9,7 +9,9 @@ services:
     environment:
       PALACIO_LABORATORIO_DIR: /laboratorio
       PALACIO_ESTRATEGIAS_DIR: /estrategias
+      PALACIO_MONITOR_DIR: /monitor
     volumes:
+      - /var/lib/palacio-monitor:/monitor:ro
       - /var/lib/palacio-laboratorio/dados:/laboratorio:ro
       - /var/lib/palacio-estrategias:/estrategias:ro
   worker:   {mem_limit: 1g, cpus: 1.0}
