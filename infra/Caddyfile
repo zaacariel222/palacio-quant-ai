@@ -24,5 +24,9 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
 	}
+	# Páginas sempre revalidadas: depois de cada implantação o navegador busca a versão nova (os arquivos de
+	# /assets têm hash no nome e continuam em cache longo).
+	@pagina not path /assets/* /__l5e/*
+	header @pagina Cache-Control "no-cache"
 	reverse_proxy frontend:3000
 }
