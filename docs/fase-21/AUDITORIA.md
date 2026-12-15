@@ -136,7 +136,17 @@ Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, 
   - alinhar exige uma janela combinada.
 - Existe outro banco de Testnet fora do volume, em `/opt/palacio-binance-dados/contas/testnet/`, vindo do checkout antigo. Ele não entra no backup e não foi apagado.
 
-**Ainda pendente:** não há cópia dos backups fora da VPS. Isso depende de o proprietário escolher onde guardá-la, sem custo.
+**Cópia fora da VPS (autorizada pelo proprietário em 15/12, sem custo)**
+
+- Uma tarefa agendada no PC do proprietário ("Palacio - copia dos backups", todo dia às 16:00, horário local) copia três grupos:
+  - os dumps do banco;
+  - os pacotes das contas, Testnet incluída;
+  - os pacotes de preservação da pesquisa.
+- Na VPS, a tarefa só lê. Cada arquivo é conferido pelo sha256 da VPS, e o PC guarda 30 dias.
+- **Primeira cópia:** 13 arquivos (3,2 MB), com todos os sha256 conferidos.
+- A segunda execução, pelo agendador, não copiou nada repetido.
+- O script e a pasta ficam só no PC e não vão para o repositório. Para desligar, basta desabilitar a tarefa no Agendador de Tarefas.
+- **Limite:** a cópia depende de o PC estar ligado; se estiver desligado, a tarefa roda quando ele voltar.
 
 ## Falha 2: o teto mensal de IA será atingido no meio do mês
 
@@ -213,7 +223,7 @@ O custo do plano da VPS não foi consultado; precisa ser informado pelo propriet
 ## Critérios que ainda impedem a conclusão técnica
 
 1. Conectar a web ao backend real. Depende da decisão sobre o DNS.
-2. Ter cópia de backup fora da VPS (sem contratar serviço pago). O teste de restauração foi feito em 15/12.
+2. ~~Ter cópia de backup fora da VPS e teste de restauração~~: feito em 15/12 (cópia diária no PC do proprietário).
 3. ~~Ter teste de ponta a ponta do circuit breaker e da perda diária na Testnet~~: feito em 15/12 (78 aprovados).
 4. ~~Validar a Central, a carteira, a Testnet e o WebSocket com o login do proprietário~~: feito em 15/12 às 17:45 UTC.
 
