@@ -1,0 +1,125 @@
+"""Fase 12: Central do Proprietário — tudo lido do próprio servidor, sem valor fictício.
+
+Cada bloco diz de onde veio ("evidencia"). Quando a fonte não existe neste ambiente, o bloco diz isso
+em vez de inventar um número.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def _vps() -> dict:
+    out: dict = {"evidencia": "/proc/loadavg, /proc/meminfo (do host, vistos pelo contêiner) e espaço do volume de dados"}
+    try:
+        out["carga_1_5_15"] = [float(x) for x in Path("/proc/loadavg").read_text().split()[:3]]
+        out["nucleos"] = os.cpu_count()
+    except OSError:
+        out["carga_1_5_15"] = None
+    try:
+        info = {l.split(":")[0]: int(l.split()[1]) for l in Path("/proc/meminfo").read_text().splitlines() if l.split()}
+        total, livre = info["MemTotal"], info.get("MemAvailable", info.get("MemFree", 0))
+        out["memoria"] = {"total_mb": total // 1024, "disponivel_mb": livre // 1024,
+                          "uso_pct": round((1 - livre / total) * 100, 1)}
+    except (OSError, KeyError, ValueError, ZeroDivisionError):
+        out["memoria"] = None
+    try:
+        d = shutil.disk_usage(os.environ.get("PALACIO_DATA", "/"))
+        out["disco"] = {"total_gb": round(d.total / 2**30, 1), "livre_gb": round(d.free / 2**30, 1),
+                        "uso_pct": round(d.used / d.total * 100, 1)}
+    except OSError:
+        out["disco"] = None
+    return out
+
+
+def _laboratorio(pasta: Path | None) -> dict:
+    if not pasta or not (pasta / "laboratorio.db").exists():
+        return {"situacao": "não montado neste serviço", "evidencia": "PALACIO_LABORATORIO_DIR"}
+    con = sqlite3.connect(f"file:{pasta / 'laboratorio.db'}?mode=ro", uri=True)
+    try:
+        estados = dict(con.execute("SELECT estado, COUNT(*) FROM experimentos GROUP BY 1").fetchall())
+        lotes, ultimo = con.execute("SELECT COUNT(*), MAX(gravado) FROM lotes").fetchone()
+    finally:
+        con.close()
+    rel = sorted((pasta / "relatorios").glob("*.json")) if (pasta / "relatorios").exists() else []
+    vereditos = None
+    if rel:
+        try:
+            dados = json.loads(rel[-1].read_text("utf-8"))
+            vereditos = dados.get("vereditos") or dados.get("veredito")
+        except (OSError, ValueError):
+            pass
+    return {"experimentos": estados, "lotes": lotes, "simulacoes_aprox": lotes * 250, "ultimo_lote": ultimo,
+            "ultimo_relatorio": rel[-1].name if rel else None, "vereditos": vereditos,
+            "evidencia": "laboratorio.db (somente leitura) e relatorios/*.json"}
+
+
+def _ranking(pasta: Path | None) -> dict:
+    arqs = sorted((pasta / "comparacao").glob("*.json")) if pasta and (pasta / "comparacao").exists() else []
+    if not arqs:
+        return {"situacao": "sem ranking gravado ainda", "evidencia": "PALACIO_ESTRATEGIAS_DIR/comparacao/*.json"}
+    dados = json.loads(arqs[-1].read_text("utf-8"))
+    return {**dados, "evidencia": f"comparacao/{arqs[-1].name}"}
+
+
+def _testnet(svc) -> dict:
+    t = getattr(svc, "testnet", None)
+    if t is None:
+        return {"situacao": "desativada neste servidor", "dinheiro_real": False}
+    if not t.disponivel:
+        return {"situacao": "cofre indisponível (sem chave mestra)", "dinheiro_real": False}
+    contas = t.todas()
+    return {"situacao": "ativa", "dinheiro_real": False, "saque": "bloqueado", "contas": len(contas),
+            "conectadas": sum(c.conectada for c in contas), "automatico": sum(c.automatico for c in contas),
+            "paradas": sum(c.parada for c in contas),
+            "evidencia": "arquivos de conta em contas/testnet (identificadores não expostos)"}
+
+
+def central(svc, env=None, now: datetime | None = None) -> dict:
+    from palacio import aprendizado
+    from palacio.painel_operacional import operational_health
+    env = os.environ if env is None else env
+    now = now or datetime.now(timezone.utc)
+    op = operational_health(svc, env, now)
+    g = svc.gateway
+    reunioes = svc.store.events("meeting", 10)
+    fills = [dict(zip(("symbol", "side", "quantity", "price", "fee", "realized_pnl", "origin", "created_at"), r))
+             for r in svc.store.db.execute("SELECT symbol, side, quantity, price, fee, realized_pnl, origin, created_at "
+                                           "FROM fills ORDER BY id DESC LIMIT 10")]
+    resultado = svc.rentabilidade(None, now)
+    lab = Path(env["PALACIO_LABORATORIO_DIR"]) if env.get("PALACIO_LABORATORIO_DIR") else None
+    est = Path(env["PALACIO_ESTRATEGIAS_DIR"]) if env.get("PALACIO_ESTRATEGIAS_DIR") else None
+    alertas = list(g.alerts())
+    alertas += [f"agente {a['agente']}: {a['erro']}" for a in op["falhas"]["agentes"]]
+    alertas += [f"fonte {f['fonte']}: {f['estado']}" for f in op["falhas"]["fontes"]]
+    if op["disponibilidade"]["status"] != "ok":
+        alertas.append(f"serviço: {op['disponibilidade']['status']}")
+    if (op["backups"].get("idade_h") or 0) > 26:
+        alertas.append(f"backup com {op['backups']['idade_h']} h")
+    ultima = op.get("ultima_reuniao")
+    if ultima and (ultima.get("idade_s") or 0) > 2 * 3600:
+        alertas.append(f"última reunião há {ultima['idade_s'] // 3600} h: trabalhador pode estar parado")
+    return {
+        "gerado_em": now.isoformat(timespec="seconds"), "dinheiro_real": False,
+        "agentes": {**op["agentes"], "aprendizado": aprendizado.desempenho_por_agente(svc.store, int(now.timestamp() * 1000))},
+        "vps": _vps(),
+        "disponibilidade": op["disponibilidade"], "trabalhador_pesquisa": op["trabalhador_pesquisa"],
+        "testnet": _testnet(svc),
+        "ia": {"hoje": g.usage(now), "mes": g.month_report(now), "teto_diario_efetivo_usd": g.cost_ceiling,
+               "teto_mensal_efetivo_usd": g.monthly_ceiling,
+               "conselho": {a: g.connected(a) for a in ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS")}},
+        "laboratorio": _laboratorio(lab),
+        "ranking_carteiras": _ranking(est),
+        "ultimas_operacoes": fills,
+        "ultimas_decisoes": [{"id": m["id"], "em": m["at"], "ativo": m["symbol"], "acao": m["decision"]["action"],
+                              "tipo_wait": m.get("tipo_wait"), "motivo": m["decision"]["rationale"][:200]}
+                             for m in reunioes],
+        "resultado_liquido": {k: resultado.get(k) for k in ("patrimonio", "inicial", "acumulada_pct", "dia_pct",
+                                                             "taxas_pagas", "derrapagem_paga", "custo_ia_usd")}
+                             | {"evidencia": "carteira oficial do sistema (simulação)"},
+        "backups": op["backups"], "fontes": op["fontes"], "alertas": alertas,
+    }

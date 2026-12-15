@@ -351,3 +351,25 @@ def test_fase12_dossie_da_decisao(client):
     assert corpo["registrado_na_reuniao"] is True and corpo["processamento"]["recebidos"] == 24
     assert corpo["resultado_posterior"]["situacao"] in ("sem previsão registrada", "pendente")
     assert client.get("/api/decisions/inexistente/dossie", headers=h).status_code == 404
+
+
+def test_fase12_aprendizado(client):
+    r = client.get("/api/aprendizado", headers=bearer("visualizador"))
+    assert r.status_code == 200 and r.json()["reunioes"] >= 1 and "nota" in r.json()
+
+
+def test_fase12_central_do_proprietario(client, tmp_path, monkeypatch):
+    import json as _json
+    (tmp_path / "comparacao").mkdir()
+    (tmp_path / "comparacao" / "2026-12-15.json").write_text(_json.dumps({"ranking": [{"carteira": "caixa"}]}))
+    monkeypatch.setenv("PALACIO_ESTRATEGIAS_DIR", str(tmp_path))
+    assert client.get("/api/central", headers=bearer("operador")).status_code == 403
+    r = client.get("/api/central", headers=bearer("administrador"))
+    assert r.status_code == 200
+    c = r.json()
+    for k in ("agentes", "vps", "testnet", "ia", "laboratorio", "ranking_carteiras", "ultimas_operacoes",
+              "ultimas_decisoes", "alertas", "resultado_liquido", "backups", "disponibilidade"):
+        assert k in c, k
+    assert c["dinheiro_real"] is False and c["ranking_carteiras"]["ranking"] == [{"carteira": "caixa"}]
+    assert c["laboratorio"]["situacao"] == "não montado neste serviço"
+    assert len(c["ultimas_decisoes"]) >= 1
