@@ -173,7 +173,14 @@ def eficiencia_comparada(svc, now: datetime | None = None) -> dict:
         for m in reun:
             a = str((m.get("decision") or {}).get("action"))
             acoes[a] = acoes.get(a, 0) + 1
+        conselho = ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS")
+        com_conselho = [m for m in reun if any(r.get("agent") == "MAGNUS" and r.get("mode") == "ia" and r.get("status") == "ok"
+                                               for r in m.get("reports", []))]
+        custo_conselho = sum(float(c[4] or 0) for c in calls if c[1] in conselho)
         periodos.append({"periodo": nome, "desde": ini, "chamadas": len(calls), "validas": len(validas),
+                         # comparável entre períodos: só os 4 conselheiros, dividido pelas reuniões em que o conselho votou
+                         "reunioes_com_conselho": len(com_conselho),
+                         "custo_conselho_por_reuniao_usd": round(custo_conselho / len(com_conselho), 6) if com_conselho else None,
                          "taxa_validas_pct": round(100 * len(validas) / len(calls), 1) if calls else None,
                          "custo_usd": round(custo, 6), "reunioes_com_ia": len(reun),
                          "custo_por_reuniao_usd": round(custo / len(reun), 6) if reun else None,

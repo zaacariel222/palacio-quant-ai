@@ -397,8 +397,8 @@ class Bot:
         from palacio.desempenho_ia import eficiencia_comparada
         e = eficiencia_comparada(self.svc, self.agora())
         linhas.append("Antes × depois das otimizações:")
-        linhas += [f"• {p['periodo'][:40]}: {p['reunioes_com_ia']} reuniões · US$/reunião {p['custo_por_reuniao_usd']} · "
-                   f"válidas {p['taxa_validas_pct']}%" for p in e["periodos"]]
+        linhas += [f"• {p['periodo'][:40]}: conselho US$ {p['custo_conselho_por_reuniao_usd']}/reunião "
+                   f"({p['reunioes_com_conselho']} reuniões) · válidas {p['taxa_validas_pct']}%" for p in e["periodos"]]
         cx = e["contexto_completo_x_compacto"]
         linhas.append(f"Cache: {e['cache']['reaproveitamentos']} reaproveitamento(s), US$ {_num(e['cache']['custo_evitado_usd'], 4)} "
                       f"evitados · contexto compacto: {cx['reducao_total_pct']}% menor que o completo")
