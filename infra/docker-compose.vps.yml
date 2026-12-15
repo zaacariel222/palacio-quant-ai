@@ -18,6 +18,33 @@ services:
       - /var/lib/palacio-laboratorio/dados:/laboratorio:ro
       - /var/lib/palacio-estrategias:/estrategias:ro
   worker:   {mem_limit: 1g, cpus: 1.0}
+  # Fase 16: alertas e consultas pelo Telegram (somente leitura). Sem token, o serviço sai e o restart tenta de novo.
+  telegram:
+    image: palacio-quant-ai
+    command: ["python", "-m", "palacio", "telegram"]
+    restart: unless-stopped
+    init: true
+    env_file: [{path: .env, required: false}]
+    environment:
+      DATABASE_URL: postgresql://palacio:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@postgres:5432/palacio
+      REDIS_URL: redis://redis:6379/0
+      PALACIO_CONTAS_DIR: /app/data/contas
+      PALACIO_WORKER: "0"
+      PALACIO_LABORATORIO_DIR: /laboratorio
+      PALACIO_ESTRATEGIAS_DIR: /estrategias
+      PALACIO_MONITOR_DIR: /monitor
+      PALACIO_PESQUISA_DIR: /pesquisa
+    volumes:
+      - palacio-data:/app/data
+      - /var/lib/palacio-monitor:/monitor:ro
+      - /var/lib/palacio-laboratorio/dados:/laboratorio:ro
+      - /var/lib/palacio-estrategias:/estrategias:ro
+      - /var/lib/docker/volumes/deploy_pesquisa/_data:/pesquisa:ro
+    security_opt: ["no-new-privileges:true"]
+    depends_on: {postgres: {condition: service_healthy}}
+    mem_limit: 384m
+    cpus: 0.5
+    logging: {options: {max-size: "5m", max-file: "3"}}
   postgres:
     mem_limit: 1536m
     command: ["postgres", "-c", "shared_buffers=384MB", "-c", "max_connections=50", "-c", "effective_cache_size=1GB"]

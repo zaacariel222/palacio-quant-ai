@@ -51,7 +51,7 @@ def main() -> int:
             p.add_argument("--days", type=int, default=365)
         else:
             p.add_argument("--strategy", choices=list(GRIDS), default="sma_cross")
-    for name in ("cycle", "worker", "healthcheck", "validate-binance", "halt", "resume"):
+    for name in ("cycle", "worker", "healthcheck", "validate-binance", "halt", "resume", "telegram", "telegram-verificar", "relatorio-manha"):
         p = commands.add_parser(name)
         if name == "halt":
             p.add_argument("--liquidate", action="store_true", help="encerra também as posições simuladas")
@@ -68,6 +68,9 @@ def main() -> int:
         return executar(args)
     if args.command == "worker":
         return run_worker()
+    if args.command in ("telegram", "telegram-verificar", "relatorio-manha"):
+        from palacio.telegram_bot import main as telegram
+        return telegram(verificar_so=args.command == "telegram-verificar")
     if args.command == "healthcheck":
         return healthcheck()
     if args.command == "validate-binance":

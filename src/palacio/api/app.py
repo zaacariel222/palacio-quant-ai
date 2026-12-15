@@ -5,6 +5,7 @@ import threading
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
@@ -472,6 +473,50 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     @api.get("/sources")
     def sources():
         return svc.source_monitor.status()
+
+    # ---- Fase 17: relatório da manhã (gerado por cron na VPS; aqui só leitura do arquivo persistente) ----
+    @api.get("/relatorio-manha")
+    def relatorio_manha(dia: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"), principal: Principal = Depends(admin)):
+        from palacio.relatorio_manha import pasta
+        d = pasta()
+        arqs = sorted(d.glob("*.json")) if d.exists() else []
+        alvo = (d / f"{dia}.json") if dia else (arqs[-1] if arqs else None)
+        if not alvo or not alvo.exists():
+            raise HTTPException(404, "nenhum relatório da manhã gravado ainda (cron às 07:00 BRT)")
+        return {**json.loads(alvo.read_text("utf-8")), "disponiveis": [a.stem for a in arqs][-30:]}
+
+    # ---- Fase 16: Telegram (somente o proprietário, 2FA conferido pelo servidor em toda rota) ----
+    class VinculoTelegram(BaseModel):
+        codigo: str = Field(pattern=r"^\s*\d{6}\s*$")
+
+    def _bot():
+        from palacio.telegram_bot import Bot
+        return Bot(svc, None)
+
+    @api.get("/telegram")
+    def telegram_situacao(principal: Principal = Depends(owner)):
+        return _bot().situacao()
+
+    @api.put("/telegram/vinculo")
+    def telegram_vincular(body: VinculoTelegram, principal: Principal = Depends(owner)):
+        try:
+            return _bot().vincular(body.codigo, principal.user_id)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
+
+    @api.delete("/telegram/vinculo")
+    def telegram_desvincular(principal: Principal = Depends(owner)):
+        return _bot().desvincular(principal.user_id)
+
+    @api.post("/telegram/teste")
+    def telegram_teste(principal: Principal = Depends(owner)):
+        """Põe uma mensagem de teste na fila; o serviço do Telegram entrega (e tenta de novo se falhar)."""
+        b = _bot()
+        if b.chat is None:
+            raise HTTPException(409, "nenhum chat vinculado")
+        agora = datetime.now(timezone.utc)
+        b.enfileirar(f"teste:{agora.isoformat()}", f"🔔 Teste de entrega pedido pelo painel em {agora:%d/%m %H:%M} UTC.")
+        return b.situacao()
 
     # ---- Fase 15: notícias e dados macro que ORACLE e MACRO recebem (mesmas fontes, cache de 30 min) ----
     def _inteligencia() -> dict:

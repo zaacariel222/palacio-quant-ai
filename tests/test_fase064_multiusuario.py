@@ -126,7 +126,7 @@ def test_limites_do_vps_cobrem_todos_os_servicos():
     from conftest import ROOT
     base = yaml.safe_load((ROOT / "docker-compose.yml").read_text("utf-8"))["services"]
     vps = yaml.safe_load((ROOT / "infra/docker-compose.vps.yml").read_text("utf-8"))["services"]
-    assert set(vps) == set(base) and all("mem_limit" in s for s in vps.values())
+    assert set(base) <= set(vps) and set(vps) - set(base) <= {"telegram"} and all("mem_limit" in s for s in vps.values())
 
 
 def test_fase09_duas_contas_operando_ao_mesmo_tempo_ficam_isoladas(client, service):
