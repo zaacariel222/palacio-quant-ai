@@ -78,6 +78,11 @@ PalacioQuantAI.toggleMeeting()
 PalacioQuantAI.setHour(21.6)      // ou deixe o automático (Brasília)
 PalacioQuantAI.setQuality('alta') // baixa | media | alta | ultra | auto
 PalacioQuantAI.runBenchmark(12)
+PalacioQuantAI.flyTo(posicao, alvo, duracaoSegundos)
+PalacioQuantAI.views            // ilha | sede | marina | heliponto | cobertura | veiculos | funcionarios
+PalacioQuantAI.setSeparation(0.55) // 0 = edifício montado, 1 = andares separados
+PalacioQuantAI.stepFrame(1 / 24)   // avanço determinístico (captura quadro a quadro)
+PalacioQuantAI.resume()            // volta ao relógio normal
 ```
 
 - Eventos aceitos (mesmo vocabulário de `assets/animations/event-map.json`):
@@ -117,11 +122,12 @@ PalacioQuantAI.runBenchmark(12)
 
 Roteiro e URLs prontas em `preview/secret-island-captures.md`
 (seis andares, ilha dia/noite, veículos, funcionários, marina, heliponto).
-O vídeo cinematográfico é a própria abertura (54 s) seguida de 6 s de
-órbita livre: grave a tela em `?qualidade=ultra` (ou `alta` no celular)
-com o som ambiente ligado, ou automatize com Playwright/OBS capturando o
-canvas. Arquivos binários (PNG/MP4) não sobem pelo conector do GitHub usado
-nesta entrega — gere-os localmente a partir das vistas `?captura=...`.
+As capturas reais e o vídeo de 60 s foram gerados executando esta prévia
+(Chrome headless) e entregues ao Oliver no chat: arquivos binários
+(JPG/MP4) não sobem pelo conector do GitHub usado nesta entrega, então
+não estão na branch. Para regenerar, use as vistas `?captura=...` e a
+abertura (54 s) seguida de 6 s de órbita; `stepFrame` permite captura
+quadro a quadro determinística em máquinas sem GPU.
 
 ## Licenças
 

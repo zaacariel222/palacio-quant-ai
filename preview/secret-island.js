@@ -159,8 +159,8 @@ function terrainHeight(x, z) {
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position
   const colors = new Float32Array(pos.count * 3)
-  const cSand = new THREE.Color(0xe9dcbc), cGrass = new THREE.Color(0x4d8a3f),
-    cForest = new THREE.Color(0x2c5c30), cRock = new THREE.Color(0x7a766c), cDeep = new THREE.Color(0xcbbd97)
+  const cSand = new THREE.Color(0xe9dcbc), cGrass = new THREE.Color(0x3d7434),
+    cForest = new THREE.Color(0x1f4d27), cRock = new THREE.Color(0x7a766c), cDeep = new THREE.Color(0xcbbd97)
   const tmp = new THREE.Color()
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), h = terrainHeight(x, z)
@@ -209,15 +209,15 @@ const ocean = new THREE.Mesh(new THREE.PlaneGeometry(2200, 2200, 150, 150), new 
     varying vec3 vWorld; varying vec3 vNormalW;
     void main(){ float r = length(vWorld.xz);
       vec3 viewDir = normalize(cameraPosition - vWorld);
-      vec3 n = normalize(vNormalW + vec3(sin(vWorld.x*1.4+uTime*2.0)*0.035, 0.0, cos(vWorld.z*1.3-uTime*1.7)*0.035));
+      vec3 n = normalize(vNormalW + vec3(sin(vWorld.x*0.32+uTime*1.4)*0.022, 0.0, cos(vWorld.z*0.29-uTime*1.2)*0.022));
       float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);
       vec3 base = mix(uShallow, uDeep, smoothstep(78.0, 190.0, r));
-      vec3 col = mix(base, uSky, clamp(fres*0.85 + 0.08, 0.0, 1.0));
+      vec3 col = mix(base, uSky, clamp(fres*0.5 + 0.05, 0.0, 1.0));
       vec3 hv = normalize(viewDir + normalize(uSunDir));
       col += uSunColor * pow(max(dot(n, hv), 0.0), 240.0) * 1.6;
       float foamBand = smoothstep(97.0, 88.0, r) * smoothstep(76.0, 86.0, r);
       float foam = foamBand * smoothstep(0.35, 0.95, sin(r*1.35 - uTime*1.9 + sin(atan(vWorld.z, vWorld.x)*14.0)*1.6) * 0.5 + 0.5);
-      col = mix(col, vec3(0.97), foam * 0.75);
+      col = mix(col, vec3(0.97), foam * 0.42);
       col *= 1.0 - uNight * 0.72;
       float alpha = mix(0.88, 0.97, smoothstep(80.0, 170.0, r));
       gl_FragColor = vec4(col, alpha); }`,
@@ -269,13 +269,13 @@ let treeCanopy, palmFronds
     new THREE.MeshStandardMaterial({ color: 0x5d4630, roughness: 1 }), spots.length)
   const canopyGeo = new THREE.IcosahedronGeometry(2.15, 1); canopyGeo.translate(0, 4.4, 0); canopyGeo.scale(1, 0.82, 1)
   treeCanopy = new THREE.InstancedMesh(canopyGeo,
-    addWind(new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), 0.02), spots.length)
+    addWind(new THREE.MeshStandardMaterial({ color: 0xa8bfa5, roughness: 0.95, flatShading: true }), 0.02), spots.length)
   spots.forEach(([x, h, z], i) => {
     const s = 0.75 + rand() * 1.15
     dummy.position.set(x, h - 0.15, z); dummy.rotation.set((rand() - 0.5) * 0.09, rand() * 6.28, (rand() - 0.5) * 0.09)
     dummy.scale.setScalar(s); dummy.updateMatrix()
     trunks.setMatrixAt(i, dummy.matrix); treeCanopy.setMatrixAt(i, dummy.matrix)
-    treeCanopy.setColorAt(i, col.setHSL(0.31 + rand() * 0.06, 0.52, 0.2 + rand() * 0.14))
+    treeCanopy.setColorAt(i, col.setHSL(0.32 + rand() * 0.05, 0.58, 0.13 + rand() * 0.1))
   })
   trunks.castShadow = treeCanopy.castShadow = true
   vegGroup.add(trunks, treeCanopy)
@@ -291,7 +291,7 @@ let treeCanopy, palmFronds
   const leafShape = new THREE.Shape()
   leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(0.34, 1.5, 0.05, 3.1); leafShape.quadraticCurveTo(-0.3, 1.5, 0, 0)
   const leafGeo = new THREE.ShapeGeometry(leafShape, 6)
-  leafGeo.rotateX(-Math.PI / 2.35)
+  leafGeo.rotateX(-Math.PI / 2)
   palmFronds = new THREE.InstancedMesh(leafGeo,
     addWind(new THREE.MeshStandardMaterial({ color: 0x2e7d3b, roughness: 0.9, side: THREE.DoubleSide }), 0.05),
     allPalms.length * 8)
@@ -303,10 +303,10 @@ let treeCanopy, palmFronds
     const top = new THREE.Vector3(0, 6.4, 0).applyEuler(dummy.rotation).multiplyScalar(s).add(dummy.position)
     for (let k = 0; k < 8; k++) {
       dummy.position.copy(top)
-      dummy.rotation.set(0.5 + rand() * 0.35, (k / 8) * Math.PI * 2 + rand() * 0.4, 0, 'YXZ')
-      dummy.scale.setScalar(s * (0.9 + rand() * 0.3)); dummy.updateMatrix()
+      dummy.rotation.set(-(0.3 + rand() * 0.34), (k / 8) * Math.PI * 2 + rand() * 0.4, 0, 'YXZ')
+      dummy.scale.set(s * 1.5, s, s * (0.95 + rand() * 0.3)); dummy.updateMatrix()
       palmFronds.setMatrixAt(fi, dummy.matrix)
-      palmFronds.setColorAt(fi++, col.setHSL(0.33 + rand() * 0.04, 0.55, 0.24 + rand() * 0.12))
+      palmFronds.setColorAt(fi++, col.setHSL(0.34 + rand() * 0.04, 0.6, 0.16 + rand() * 0.09))
     }
   })
   pTrunks.castShadow = palmFronds.castShadow = true
@@ -702,8 +702,11 @@ async function buildBuilding() {
     const col = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.6, 12), goldMat)
     col.position.set(x, 1.8, 12); col.castShadow = true; scene.add(col)
   }
+  const signPanel = new THREE.Mesh(new THREE.BoxGeometry(14.2, 1.45, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0x141c26, metalness: 0.7, roughness: 0.35 }))
+  signPanel.position.set(0, 22.35, 8.42); signPanel.castShadow = true; scene.add(signPanel)
   const sign = textSign('PALÁCIO QUANT AI', 13.5, 1.15)
-  sign.position.set(0, 22.35, 8.55); scene.add(sign)
+  sign.position.set(0, 22.35, 8.56); scene.add(sign)
   const signEntry = textSign('PALÁCIO QUANT AI', 6.4, 0.55)
   signEntry.position.set(0, 4.25, 10.15); scene.add(signEntry)
   const leafMat = addWind(new THREE.MeshStandardMaterial({ color: 0x2f6b34, roughness: 0.95, flatShading: true }), 0.006)
@@ -966,8 +969,8 @@ function brasiliaHour() {
   return h + m / 60
 }
 const PALETTES = {
-  day: { top: 0x2f6fb4, horizon: 0xcfe4f2, sun: 0xfff2dd, hemi: 0.95, sunI: 2.6, fog: 0xcfe4f2, exposure: 1.08 },
-  sunset: { top: 0x35507e, horizon: 0xf2a65e, sun: 0xffb36b, hemi: 0.55, sunI: 1.7, fog: 0xe8b48a, exposure: 1.02 },
+  day: { top: 0x2f6fb4, horizon: 0xcfe4f2, sun: 0xfff2dd, hemi: 0.72, sunI: 2.25, fog: 0xcfe4f2, exposure: 0.98 },
+  sunset: { top: 0x3d5a8a, horizon: 0xeaa06e, sun: 0xffb36b, hemi: 0.55, sunI: 1.7, fog: 0xe8b48a, exposure: 1.02 },
   night: { top: 0x04101f, horizon: 0x10263e, sun: 0x9db8e8, hemi: 0.22, sunI: 0.12, fog: 0x0a1a2c, exposure: 0.92 },
 }
 function applyTimeOfDay() {
@@ -998,17 +1001,17 @@ function applyTimeOfDay() {
   moon.intensity = nightFactor * 0.5
   renderer.toneMappingExposure = lerp(PALETTES.day.exposure, PALETTES.night.exposure, nightFactor)
   stars.material.opacity = nightFactor * 0.95
-  clouds.children.forEach((c) => { c.material.opacity = (0.28 + nightFactor * -0.16) })
+  clouds.children.forEach((c) => { c.material.opacity = (0.17 + nightFactor * -0.09) })
   oceanUniforms.uSunDir.value.copy(sunDir)
   oceanUniforms.uSunColor.value.copy(mix3('sun'))
   oceanUniforms.uSky.value.copy(mix3('horizon'))
-  oceanUniforms.uNight.value = nightFactor
+  oceanUniforms.uNight.value = Math.pow(nightFactor, 1.5)
   for (const pl of interiorLights) pl.intensity = nightFactor * 55 + sunsetFactor * 18
   for (const m of lampHeads) m.emissiveIntensity = nightFactor * 3.4
   for (const m of lampMatsIndoor) m.emissiveIntensity = 0.25 + nightFactor * 1.5
   for (const m of logoMats) m.opacity = 0.72 + nightFactor * 0.28
-  for (const m of glassMats) if (m.transparent) m.opacity = lerp(0.36, 0.2, nightFactor)
-  scene.environmentIntensity = lerp(0.55, 0.22, nightFactor)
+  for (const m of glassMats) if (m.transparent) m.opacity = lerp(0.27, 0.18, nightFactor)
+  scene.environmentIntensity = lerp(0.34, 0.16, nightFactor)
 }
 
 /* ------------------------------------------------------- qualidade */
@@ -1079,13 +1082,13 @@ const VIEWS = {
   marina: [new THREE.Vector3(46, 14, 92), new THREE.Vector3(72, 2, 70)],
   heliponto: [new THREE.Vector3(30, 18, 58), new THREE.Vector3(50, 4, 30)],
   cobertura: [new THREE.Vector3(20, 30, 26), new THREE.Vector3(0, 20.6, -2)],
-  veiculos: [new THREE.Vector3(16, 6, 48), new THREE.Vector3(0, 1, 28)],
+  veiculos: [new THREE.Vector3(-13, 8, 50), new THREE.Vector3(3, 1, 28)],
   funcionarios: [new THREE.Vector3(13, 16.5, 15), new THREE.Vector3(-3, 14.6, 0)],
 }
 function goFloor(n) {
   sepTarget = 0.34
   const y = (n - 1) * FH + (n - 1) * 2.4 * 0.34
-  flyTo(new THREE.Vector3(16.5, y + 2.6, 17.5), new THREE.Vector3(-1, y + 1.3, 0), 2.8)
+  flyTo(new THREE.Vector3(10.5, y + 3.0, 25), new THREE.Vector3(-1.5, y + 1.2, 0), 2.8)
   caption(`${n}º andar`, DEPT_NAMES[n - 1])
   setTimeout(() => caption('', ''), 3600)
   document.querySelectorAll('#side [data-floor]').forEach((b) =>
@@ -1370,9 +1373,14 @@ function wireUI() {
 const clock = new THREE.Clock()
 let elapsed = 0, fpsFrames = 0, fpsTime = 0, fpsAvg = 60, idleTimer = 6, strollTimer = 16, adaptTimer = 0
 const bench = { active: false, frames: [], until: 0 }
+let manualMode = false
 function animate() {
   requestAnimationFrame(animate)
-  const dt = Math.min(clock.getDelta(), 0.05)
+  if (manualMode) return
+  const rawDt = clock.getDelta()
+  tick(Math.min(rawDt, 0.05), rawDt)
+}
+function tick(dt, rawDt, render = true) {
   elapsed += dt
   windUniform.value = elapsed
   oceanUniforms.uTime.value = elapsed
@@ -1386,16 +1394,16 @@ function animate() {
     if (!p.busy) p.model.position.y = p.home.y + Math.sin(elapsed * 1.5 + p.phase) * 0.006
   }
   updateVehicles(dt, elapsed, nightFactor)
-  updateIntro(dt)
+  updateIntro(Math.min(rawDt, 0.5))
   if (flight) {
-    flight.t += dt
+    flight.t += Math.min(rawDt, 0.5)
     const k = smooth(clamp(flight.t / flight.dur, 0, 1))
     camera.position.lerpVectors(flight.fromP, flight.toP, k)
     controls.target.lerpVectors(flight.fromT, flight.toT, k)
     if (flight.t >= flight.dur) { flight.resolve?.(); flight = null }
   }
   if (Math.abs(sepTarget - separation) > 0.0005)
-    applySeparation(separation + Math.sign(sepTarget - separation) * Math.min(Math.abs(sepTarget - separation), dt / 2.6))
+    applySeparation(separation + Math.sign(sepTarget - separation) * Math.min(Math.abs(sepTarget - separation), Math.min(rawDt, 0.5) / 2.6))
   // vida da ilha
   sculpture.rotation.y += dt * 0.35
   sculpture.children[1].rotation.z += dt * 0.5
@@ -1462,8 +1470,8 @@ function animate() {
     }
   }
   // FPS + qualidade adaptativa
-  fpsFrames++; fpsTime += dt
-  if (bench.active) bench.frames.push(dt * 1000)
+  fpsFrames++; fpsTime += rawDt
+  if (bench.active) { bench.frames.push(rawDt * 1000); bench.real += rawDt }
   if (fpsTime >= 0.5) {
     fpsAvg = fpsFrames / fpsTime
     $('fps').textContent = `${Math.round(fpsAvg)} FPS`
@@ -1479,9 +1487,9 @@ function animate() {
       }
     }
   }
-  if (bench.active && elapsed > bench.until) finishBenchmark()
+  if (bench.active && bench.real > bench.seconds) finishBenchmark()
   if (controls.enabled) controls.update()
-  renderer.render(scene, camera)
+  if (render) renderer.render(scene, camera)
 }
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false)
@@ -1492,13 +1500,13 @@ addEventListener('resize', resize)
 
 /* ------------------------------------------------------------ benchmark */
 function runBenchmark(seconds = 12) {
-  bench.active = true; bench.frames = []; bench.until = elapsed + seconds
+  bench.active = true; bench.frames = []; bench.real = 0; bench.seconds = seconds
   $('bench').classList.add('on')
   $('bench-json').textContent = `Medindo por ${seconds} s — circule pela ilha…`
 }
 function finishBenchmark() {
   bench.active = false
-  const frames = bench.frames.slice(10).sort((a, b) => a - b)
+  const frames = bench.frames.slice(2).sort((a, b) => a - b)
   const avg = frames.reduce((s, v) => s + v, 0) / Math.max(frames.length, 1)
   const result = {
     ambiente: 'PALÁCIO QUANT AI — Secret Island V5.0',
@@ -1568,11 +1576,14 @@ async function init() {
   if (params.get('ws')) connectWebSocket(params.get('ws'))
 }
 window.PalacioQuantAI = {
-  handleEvent, connectWebSocket, setScreen, goFloor, startIntro,
+  handleEvent, connectWebSocket, setScreen, goFloor, startIntro, flyTo, views: VIEWS,
+  setSeparation: (t) => { sepTarget = clamp(t, 0, 1) },
   skipIntro: () => endIntro(true), tourDepartments, toggleMeeting, runBenchmark,
   setQuality: (q) => { qualityName = q; applyQuality(q === 'auto' ? 'alta' : q) },
   setHour: (h) => { timeMode = 'fixo'; fixedHour = h; applyTimeOfDay() },
   setRain: (on) => { rainOn = !!on; rain.visible = rainOn; applyTimeOfDay() },
+  stepFrame: (dt = 1 / 24, render = true) => { manualMode = true; tick(dt, dt, render) },
+  resume: () => { manualMode = false; clock.getDelta() },
   people, vehicles, screens, scene, camera, renderer,
 }
 init()
