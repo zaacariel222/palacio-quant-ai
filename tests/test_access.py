@@ -382,3 +382,21 @@ def test_fase12_central_le_o_monitor(client, tmp_path, monkeypatch):
     monkeypatch.setenv("PALACIO_MONITOR_DIR", str(tmp_path))
     c = client.get("/api/central", headers=bearer("administrador")).json()
     assert "backup do banco com 30 h" in c["alertas"] and c["backups"]["banco_idade_h"] == 30
+
+
+def test_fase121_assistente_e_historico_da_ia(client, service):
+    h = bearer("administrador")
+    corpo = client.get("/api/ai/admin", headers=h).json()
+    passos = corpo["assistente"]["passos"]
+    assert [p["passo"] for p in passos] == [1, 2, 3, 4, 5, 6] and corpo["assistente"]["pronto"] is False
+    assert passos[0]["ok"] is False and passos[5]["ok"] is False          # sem chave e sem autorização
+    assert passos[4]["valor"]["mensal"] == 20.0 and passos[4]["valor"]["diario"] == 0.66
+    assert set(corpo["contribuicao"]) == {"SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS"}
+    assert corpo["contribuicao"]["MAGNUS"]["reunioes"] >= 1 and corpo["contribuicao"]["MAGNUS"]["respondeu"] == 0
+    assert corpo["qualidade"]["MAGNUS"] == {"chamadas": 0, "situacao": "sem chamadas ainda"}
+    assert "modelos_configurados" in corpo["agentes"]["MAGNUS"]
+    service.store.db.execute("INSERT INTO ai_calls(at,day,agent,provider,model,tokens,cost_usd,latency_ms,status) "
+                             "VALUES ('2026-12-15T02:00:00','2026-12-15','MAGNUS','claude','claude-sonnet-5-5',1200,0.01,900,'ok')")
+    hist = client.get("/api/ai/historico?limit=5", headers=h).json()
+    assert hist[0]["agent"] == "MAGNUS" and hist[0]["latency_ms"] == 900 and "content" not in hist[0]
+    assert client.get("/api/ai/historico", headers=bearer("operador")).status_code == 403

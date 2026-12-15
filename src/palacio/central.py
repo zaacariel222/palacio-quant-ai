@@ -132,3 +132,52 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
                    {"situacao": "estado do monitor não montado neste serviço"},
         "fontes": op["fontes"], "alertas": list(dict.fromkeys(alertas)),
     }
+
+
+CONSELHO = ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS")
+
+
+def ai_assistente(svc, reunioes: int = 200) -> dict:
+    """Fase 12.1: passo a passo da ativação, qualidade das respostas e contribuição de cada conselheiro.
+
+    Qualidade = respostas válidas ÷ chamadas (formato inválido, recusa e falha contam contra).
+    Contribuição = nas reuniões em que o agente respondeu: quantas vezes o sinal dele coincidiu com a decisão
+    final, quantas objeções levantou e quantas vezes a decisão foi vetada pelo motor de risco. Só descreve;
+    nada muda pesos ou limites.
+    """
+    g = svc.gateway
+    mes = g.month_report()
+    contrib = {a: {"reunioes": 0, "respondeu": 0, "alinhado_com_decisao": 0, "objecoes": 0} for a in CONSELHO}
+    for m in svc.store.events("meeting", reunioes):
+        acao = m["decision"]["action"]
+        for r in m["reports"]:
+            if r["agent"] in contrib:
+                c = contrib[r["agent"]]
+                c["reunioes"] += 1
+                if r.get("status") == "ok":
+                    c["respondeu"] += 1
+                    c["alinhado_com_decisao"] += int(r.get("signal") == acao)
+                    c["objecoes"] += len(r.get("objections") or [])
+    qualidade = {}
+    for a in CONSELHO:
+        x = mes["por_agente"].get(a)
+        qualidade[a] = ({"chamadas": x["chamadas"], "validas": x["ok"], "taxa_valida": round(x["ok"] / x["chamadas"], 4),
+                         "formato_invalido": x["formato_invalido"], "falhas": x["falhas"]}
+                        if x else {"chamadas": 0, "situacao": "sem chamadas ainda"})
+    chave = g.providers["claude"].configured
+    b = g.budget()
+    passos = [
+        {"passo": 1, "descricao": "ANTHROPIC_API_KEY no .env do servidor", "ok": chave},
+        {"passo": 2, "descricao": "verificar conexão (gratuito, POST /api/ai/verificar)",
+         "ok": bool((svc.store.events("ai_verificacao", 1) or [{}])[0].get("ok"))},
+        {"passo": 3, "descricao": "teto diário do servidor PALACIO_AI_MAX_DAILY_USD = 0,66", "ok": g.max_daily_usd > 0,
+         "valor": g.max_daily_usd},
+        {"passo": 4, "descricao": "teto mensal do servidor PALACIO_AI_MAX_MONTHLY_USD = 20",
+         "ok": bool(g.max_monthly_usd), "valor": g.max_monthly_usd},
+        {"passo": 5, "descricao": "orçamento do painel (diário e mensal)", "ok": b.daily_cost_usd > 0 and b.monthly_cost_usd > 0,
+         "valor": {"diario": b.daily_cost_usd, "mensal": b.monthly_cost_usd}},
+        {"passo": 6, "descricao": "autorização das chamadas pagas pelo proprietário (2FA)", "ok": b.paid_calls_authorized},
+    ]
+    return {"assistente": {"passos": passos, "pronto": all(p["ok"] for p in passos),
+                           "efetivo": {"diario_usd": g.cost_ceiling, "mensal_usd": g.monthly_ceiling}},
+            "qualidade": qualidade, "contribuicao": contrib}

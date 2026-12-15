@@ -15,7 +15,7 @@ limits:
   timeout_seconds: 30
   daily_token_budget: 700000   # 48 reuniões/dia usam até ~495 mil; o resto fica para a conversa
   # Valor inicial do painel. Sem PALACIO_AI_MAX_DAILY_USD e autorização do proprietário, nada pago roda.
-  daily_cost_budget_usd: 2.00
+  daily_cost_budget_usd: 0.66   # Fase 12.1: US$ 0,66/dia ≈ US$ 20/mês
 # USD por milhão de tokens (entrada, saída). Modelo pago sem preço aqui (ou no painel) fica bloqueado.
 prices:
   claude-sonnet-5-5: [2.0, 10.0]

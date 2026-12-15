@@ -284,6 +284,7 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     @api.get("/ai/admin")
     def ai_admin(principal: Principal = Depends(admin)):
         """Fase 12: situação da IA para o proprietário. Nada aqui gera cobrança."""
+        from palacio.central import ai_assistente
         g = svc.gateway
         return {"provedores": [{"nome": p.name, "chave_presente": p.configured} for p in g.providers.values()],
                 "travas": {"teto_diario_servidor_usd": g.max_daily_usd, "teto_mensal_servidor_usd": g.max_monthly_usd,
@@ -291,8 +292,18 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
                            "teto_mensal_efetivo_usd": g.monthly_ceiling},
                 "hoje": g.usage(), "mes": g.month_report(), "alertas": g.alerts(),
                 "agentes": {a: {"conectado": g.connected(a), "modelo": g.model_for(a),
+                                "modelos_configurados": [f"{p.name}:{m}" for p, m in g._targets(a)],
                                 "motivo": None if g.connected(a) else g.why_disconnected(a)}
-                            for a in ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "ORACLE", "PULSE")}}
+                            for a in ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "ORACLE", "PULSE")},
+                **ai_assistente(svc)}
+
+    @api.get("/ai/historico")
+    def ai_historico(limit: int = Query(100, ge=1, le=1000), principal: Principal = Depends(admin)):
+        """Fase 12.1: cada chamada de IA (sem conteúdo): quando, agente, modelo, tokens, custo, latência e situação."""
+        cols = ("at", "agent", "provider", "model", "tokens", "cost_usd", "latency_ms", "status")
+        return [dict(zip(cols, r)) for r in svc.store.db.execute(
+            "SELECT at, agent, provider, model, tokens, cost_usd, latency_ms, status FROM ai_calls ORDER BY id DESC LIMIT ?",
+            (limit,))]
 
     @api.post("/ai/verificar")
     def ai_verificar(principal: Principal = Depends(owner)):
