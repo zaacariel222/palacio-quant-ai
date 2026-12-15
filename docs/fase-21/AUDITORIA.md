@@ -73,6 +73,33 @@ Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, 
   - validar com o login do proprietário a Central, a carteira, a Testnet e o WebSocket reais;
   - confirmar que a conta do proprietário existe no Supabase oficial.
 
+### Validação com o login do proprietário no domínio oficial (15/12/2026, 17:45 UTC)
+
+- **Login:** o login oficial com papel de Proprietário e 2FA foi confirmado pelo servidor.
+  - `auth/me`, carteira, Central, risco, reuniões, custos e escritório responderam 200.
+  - O WebSocket `/ws/events` foi aceito, e a tela indica "tempo real".
+- **Carteira de simulação (tela = backend):**
+
+  | Item | Valor |
+  |---|---|
+  | Patrimônio e caixa | 10.000,00 USDT |
+  | Posições | 0 |
+  | Operações | 0 |
+  | Custo de IA | 0,41 |
+  | Funcionários informados pelo backend | 24 |
+
+  A "última reunião 14:00" exibida é a reunião das 17:00 UTC no horário de Brasília. Os ciclos estão em dia.
+- **Carteira da Testnet (tela = banco da conta = corretora):**
+  - patrimônio e caixa de 999,04206911 USDT;
+  - 1.000 USDT alocados, ordem máxima de 100 USDT, perda diária máxima de 3%;
+  - saque bloqueado, reconciliação conferida;
+  - 4 ordens técnicas, com preços e taxas idênticos às execuções na corretora.
+- **Defeito encontrado e corrigido:** a carteira única chamava `/api/testnet/*`, rota inexistente, e recebia 404 a cada minuto.
+  - A correção está no commit `ccbb0cb` do frontend e foi implantada às 17:40 UTC, com a reserva `reserva-193876e`.
+  - Depois dela, `/api/binance-testnet/status` e `/posicoes` respondem 200.
+- **Detalhe visual, não corrigido porque o visual está congelado:** os valores da Testnet aparecem com 16 casas decimais.
+- **Comportamento esperado:** a sessão do login oficial fica só na memória da aba, então recarregar a página volta à tela de login.
+
 ## Falha 2: o teto mensal de IA será atingido no meio do mês
 
 - **Gasto até agora:** em 15/12 (a IA começou às 04:00 UTC) foram US$ 0,4117 em 72 chamadas e 256 mil tokens.
@@ -150,6 +177,6 @@ O custo do plano da VPS não foi consultado; precisa ser informado pelo propriet
 1. Conectar a web ao backend real. Depende da decisão sobre o DNS.
 2. Ter cópia de backup fora da VPS (sem contratar serviço pago) e um teste de restauração registrado.
 3. Ter teste de ponta a ponta do circuit breaker e da perda diária na Testnet.
-4. Validar a Central, a carteira, a Testnet e o WebSocket com o login do proprietário no ambiente conectado.
+4. ~~Validar a Central, a carteira, a Testnet e o WebSocket com o login do proprietário~~: feito em 15/12 às 17:45 UTC.
 
 A viabilidade financeira é uma questão **separada** (Fases 22 a 25). Hoje não existe estratégia aprovada nem vantagem estatística demonstrada.
