@@ -208,3 +208,19 @@ def test_429_repetido_espera_cada_vez_mais():
         relogio[0] += 300
     porfonte = len(chamadas) / 7
     assert porfonte < 8                       # sem a espera crescente seriam ~33 consultas por fonte
+
+
+def test_sinal_isolado_vira_hipotese_minoritaria(svc):
+    db = svc.store.db
+    _candles(db, "SOLOUSDT", datetime(2026, 12, 15, 6, tzinfo=timezone.utc), [50, 50, 50, 50, 49, 48, 47, 46, 45, 44])
+    svc.store.log("meeting", {"id": "m-solo", "at": "2026-12-15T10:00:30+00:00", "symbol": "SOLOUSDT", "interval": "1h",
+                              "reports": [{"agent": "TREND", "status": "ok", "signal": "SELL"},
+                                          {"agent": "VISION", "status": "ok", "signal": "WAIT"}],
+                              "decision": {"action": "WAIT", "rationale": "x"}, "tipo_wait": "decisao_do_conselho",
+                              "risk_approved": None, "fill": None})
+    d.registrar_oportunidades(svc, datetime(2026, 12, 15, 10, 5, tzinfo=timezone.utc))
+    votos = json.loads(db.execute("SELECT votos FROM oportunidades WHERE meeting_id='m-solo' AND horizonte_h=4")[0][0])
+    assert votos == {"BUY": [], "SELL": ["TREND"], "minoritaria": True}
+    d.avaliar_oportunidades(svc, datetime(2026, 12, 15, 14, 5, tzinfo=timezone.utc))
+    assert db.execute("SELECT veredito FROM oportunidades WHERE meeting_id='m-solo' AND horizonte_h=4")[0][0] == \
+        "queda confirmada: ficar fora acertou"

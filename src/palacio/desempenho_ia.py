@@ -132,9 +132,11 @@ def auditoria_ia(svc, desde: str | None = None, now: datetime | None = None) -> 
             "media_diaria_observada_usd": round(gasto_dia, 4),
             "projecao_mensal_sem_teto_usd": round(gasto_dia * 30, 2),
             "teto_diario_usd": g.cost_ceiling, "teto_mensal_usd": g.monthly_ceiling,
-            "observacao": ("com o ritmo observado, o teto mensal acaba em "
-                           f"{round(g.monthly_ceiling / gasto_dia, 1)} dia(s); depois disso a IA fica desligada até o "
-                           "mês seguinte (nenhum teto é aumentado automaticamente)") if gasto_dia and g.monthly_ceiling else None,
+            "gasto_diario_efetivo_usd": round(min(gasto_dia, g.cost_ceiling or gasto_dia), 4),
+            "observacao": ("com o ritmo observado (limitado pelo teto diário), o teto mensal acaba em "
+                           f"{round(g.monthly_ceiling / min(gasto_dia, g.cost_ceiling or gasto_dia), 1)} dia(s); depois "
+                           "disso a IA fica desligada até o mês seguinte (nenhum teto é aumentado automaticamente)")
+                          if gasto_dia and g.monthly_ceiling else None,
             "amostra_dias": round(dias, 2)},
         "por_agente": por_agente,
     }
@@ -299,15 +301,19 @@ def _preco_fechado(db, symbol: str, interval: str, ate_ms: int) -> tuple[int, fl
 
 
 def _direcao(m: dict) -> tuple[str | None, dict]:
-    votos = {"BUY": 0, "SELL": 0}
+    """Direção da hipótese: maioria dos sinais direcionais válidos. Fase 19 (dados de 15/12): só o TREND emitia sinal
+    direcional, então exigir 3 votos nunca registraria nada; com 1 ou 2 votos a hipótese é marcada "minoritaria"."""
+    votos = {"BUY": [], "SELL": []}
     for r in m.get("reports", []):
         if r.get("status") == "ok" and r.get("signal") in ("BUY", "SELL", "CLOSE"):
-            votos["SELL" if r["signal"] == "CLOSE" else r["signal"]] += 1
-    if votos["BUY"] >= 3 and votos["BUY"] > votos["SELL"]:
-        return "BUY", votos
-    if votos["SELL"] >= 3 and votos["SELL"] > votos["BUY"]:
-        return "SELL", votos
-    return None, votos
+            votos["SELL" if r["signal"] == "CLOSE" else r["signal"]].append(r.get("agent"))
+    b, v = len(votos["BUY"]), len(votos["SELL"])
+    info = {"BUY": votos["BUY"], "SELL": votos["SELL"], "minoritaria": max(b, v) < 3}
+    if b > v:
+        return "BUY", info
+    if v > b:
+        return "SELL", info
+    return None, info
 
 
 def registrar_oportunidades(svc, now: datetime | None = None, desde: str = ATIVACAO_IA) -> int:
