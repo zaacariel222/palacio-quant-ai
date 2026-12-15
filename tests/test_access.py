@@ -400,3 +400,25 @@ def test_fase121_assistente_e_historico_da_ia(client, service):
     hist = client.get("/api/ai/historico?limit=5", headers=h).json()
     assert hist[0]["agent"] == "MAGNUS" and hist[0]["latency_ms"] == 900 and "content" not in hist[0]
     assert client.get("/api/ai/historico", headers=bearer("operador")).status_code == 403
+
+
+def test_fase122_relatorio_diario(client, service, tmp_path, monkeypatch):
+    import json as _json
+    from datetime import datetime, timezone
+    est = tmp_path / "est"
+    (est / "comparacao").mkdir(parents=True)
+    hoje = datetime.now(timezone.utc).date().isoformat()
+    (est / "comparacao" / f"{hoje}.json").write_text(_json.dumps({"ranking": [
+        {"carteira": "sma_10_30", "patrimonio": 10000.0, "resultado_liquido_pct": 0.0}]}), encoding="utf-8")
+    monkeypatch.setenv("PALACIO_ESTRATEGIAS_DIR", str(est))
+    h = bearer("administrador")
+    r = client.get("/api/relatorio-diario", headers=h)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["dinheiro_real"] is False and d["dia"] == hoje
+    assert d["analises"]["reunioes"] >= 1 and d["analises"]["relatorios_de_agentes"] >= 20
+    assert d["custos"]["ia_usd"] == 0 and d["carteiras"][0]["variacao_no_dia_pp"] is None   # sem dia anterior: não inventa
+    assert "Relatório executivo" in d["texto"] and "nenhum dinheiro real" in d["texto"]
+    assert client.get("/api/relatorio-diario?dia=2020-01-01", headers=h).json()["analises"]["reunioes"] == 0
+    assert client.get("/api/relatorio-diario", headers=bearer("operador")).status_code == 403
+    assert client.get("/api/relatorio-diario?dia=ontem", headers=h).status_code == 422

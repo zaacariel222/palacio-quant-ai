@@ -297,6 +297,14 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
                             for a in ("SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS", "ORACLE", "PULSE")},
                 **ai_assistente(svc)}
 
+    @api.get("/relatorio-diario")
+    def relatorio_diario(dia: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
+                         principal: Principal = Depends(admin)):
+        """Fase 12.2: relatório executivo do dia (UTC), só com dados gravados."""
+        from datetime import date as _date
+        from palacio.relatorio_diario import relatorio
+        return relatorio(svc, _date.fromisoformat(dia) if dia else None)
+
     @api.get("/ai/historico")
     def ai_historico(limit: int = Query(100, ge=1, le=1000), principal: Principal = Depends(admin)):
         """Fase 12.1: cada chamada de IA (sem conteúdo): quando, agente, modelo, tokens, custo, latência e situação."""

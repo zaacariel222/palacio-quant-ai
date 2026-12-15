@@ -215,3 +215,30 @@ def test_fase121_ranking_completo_somente_leitura(tmp_path):
     md = ranking.markdown(r)
     assert "Profit F." in md and "não é teste inédito" in md
     assert not (tmp_path / "d" / "laboratorio.db").exists()     # não cria nem grava checkpoints
+
+
+def test_fase122_protecao_causal_sem_alavancagem_e_original_intacta():
+    import protecao
+    f = precos(1500, 7)
+    base = protecao.REGRAS["sma_10_30"](f)
+    assert np.array_equal(protecao.posicoes(f, base, "original"), base)
+    g = f.copy()
+    g[1000:] *= np.linspace(1, 0.2, len(f) - 1000)        # muda só o futuro a partir de 1000
+    for mec in protecao.MECANISMOS:
+        p = protecao.posicoes(f, base, mec)
+        assert p.min() >= 0 and p.max() <= 1
+        q = protecao.posicoes(g, protecao.REGRAS["sma_10_30"](g), mec)
+        assert np.array_equal(p[:1000], q[:1000]), mec     # nada antes de 1000 depende do futuro
+    # nunca aumenta a exposição em relação ao sinal original
+    for mec in protecao.MECANISMOS:
+        assert np.all(protecao.posicoes(f, base, mec) <= base + 1e-12)
+
+
+def test_fase122_perda_maxima_pausa_depois_do_limite():
+    import protecao
+    f = np.concatenate([np.linspace(100, 200, 300), np.linspace(200, 60, 100), np.linspace(60, 90, 200)])
+    base = np.ones(len(f))
+    p = protecao.posicoes(f, base, "perda_maxima")
+    r = protecao.avaliar(f, p, base)
+    assert r["drawdown_max"] > -0.40 > protecao.avaliar(f, base)["drawdown_max"]
+    assert r["perda_evitada"] > 0 and (p == 0).sum() >= protecao.PARAMETROS["dd_pausa"]
