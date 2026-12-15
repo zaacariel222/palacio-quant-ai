@@ -104,8 +104,9 @@ def test_migracao_corrige_alertas_historicos_enviados_no_vinculo(svc):
     bot._put("alertas_ativos", None)
     bot._put("alertas", ["agente MAGNUS: falha de IA: claude: teto de saída atingido antes da resposta",
                          "fonte CoinDesk RSS: indisponivel"])
-    coindesk = {"chave": "fonte:CoinDesk RSS", "gravidade": "baixa", "origem": "fonte de ORACLE",
-                "texto": "fonte CoinDesk RSS: indisponivel", "desde": None, "ciclo": None}
+    coindesk = {"chave": "fonte:CoinDesk RSS", "gravidade": "baixa", "origem": "fonte de ORACLE",   # texto novo, mais longo
+                "texto": "fonte CoinDesk RSS: indisponivel (HTTP Error 429); ORACLE segue com 6 outra(s) fonte(s)",
+                "desde": None, "desde_texto": "sem nenhum sucesso nas últimas 24 h", "ciclo": None}
     bot._alertas({"alertas_detalhados": [coindesk], "falhas_recuperadas": []}, agora[0])
     textos = [r[0] for r in svc.store.db.execute("SELECT texto FROM telegram_saida")]
     assert len(textos) == 1 and "HISTÓRICAS" in textos[0] and "MAGNUS" in textos[0] and "CoinDesk" not in textos[0]

@@ -161,7 +161,10 @@ def alertas_estruturados(op: dict, ia_alertas: list[str], monitor: dict | None) 
                     "origem": f"fonte de {f['agente']}", "texto": f"fonte {f['fonte']}: {f['estado']}"
                     + (f" ({f.get('ultimo_erro')})" if f.get("ultimo_erro") else "")
                     + (f"; {f['agente']} segue com {len(alternativas)} outra(s) fonte(s)" if alternativas else ""),
-                    "desde": f.get("ultima_falha"), "ciclo": None})
+                    # Fase 18: a última falha não é o início. Sem sucesso nas 24 h, o início fica fora da janela medida.
+                    "desde": None,
+                    "desde_texto": ("sem nenhum sucesso nas últimas 24 h" if not f.get("ultimo_sucesso")
+                                    else f"falhando desde o último sucesso em {f['ultimo_sucesso']}"), "ciclo": None})
     if op["disponibilidade"]["status"] != "ok":
         out.append({"chave": "servico", "gravidade": "alta", "origem": "serviço",
                     "texto": f"serviço: {op['disponibilidade']['status']}", "desde": None, "ciclo": None})

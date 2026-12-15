@@ -435,14 +435,17 @@ class Bot:
             # Migração (Fase 16 → 18): a lista antiga guardava textos. O que foi avisado e já não está ativo recebe
             # um aviso único de que era histórico/resolvido; o que segue ativo não é repetido.
             velhos = self._get("alertas") or []
-            textos_ativos = {a["texto"] for a in ativos.values()}
-            resolvidos = [t for t in velhos if t not in textos_ativos]
+            # compara pela origem ("agente X", "fonte Y"), não pelo texto inteiro: o texto novo tem mais detalhes
+            origens_ativas = {_origem_txt(a["texto"]) for a in ativos.values()}
+            resolvidos = [t for t in velhos if _origem_txt(t) not in origens_ativas]
             if resolvidos:
                 n += self.enfileirar(f"migracao18:{agora:%Y%m%d}", "✅ Correção dos alertas recebidos no vínculo: "
                                      f"{len(resolvidos)} eram falhas HISTÓRICAS, já recuperadas antes do envio:\n"
                                      + "\n".join(f"• {t[:150]}" for t in resolvidos[:12])
                                      + "\nOs alertas agora mostram início (BRT), ciclo, gravidade e estado atual.")
-            antes = {k: {**a, "avisado_em": agora.isoformat()} for k, a in ativos.items() if a["texto"] in velhos}
+            origens_velhas = {_origem_txt(t) for t in velhos}
+            antes = {k: {**a, "avisado_em": agora.isoformat()} for k, a in ativos.items()
+                     if _origem_txt(a["texto"]) in origens_velhas}
             self._put("alertas", None)
         novos = [a for k, a in ativos.items() if k not in antes]
         if novos and not antes and not self._get("resumo_vinculo_feito"):
@@ -469,7 +472,8 @@ class Bot:
 
     @staticmethod
     def _linha_alerta(a: dict) -> str:
-        return (f"{a['texto'][:300]}\nGravidade: {a['gravidade']} · início: {_brt(a.get('desde'))}"
+        inicio = _brt(a.get("desde")) if a.get("desde") else (a.get("desde_texto") or "sem registro")
+        return (f"{a['texto'][:300]}\nGravidade: {a['gravidade']} · início: {inicio}"
                 + (f" · ciclo {_brt(a['ciclo'])}" if a.get("ciclo") else "")
                 + (f" · estado atual: {a['estado']}" if a.get("estado") else " · estado atual: ativo"))
 
@@ -593,6 +597,11 @@ class Bot:
                 falhas += 1
                 log.exception("telegram: erro inesperado (%s)", type(exc).__name__)
                 time.sleep(min(300, 5 * 2 ** falhas))
+
+
+def _origem_txt(texto: str) -> str:
+    """'agente MAGNUS: falha …' → 'agente MAGNUS'; 'fonte CoinDesk RSS: …' → 'fonte CoinDesk RSS'."""
+    return texto.split(":", 1)[0].strip()
 
 
 def _brt(iso: str | None) -> str:
