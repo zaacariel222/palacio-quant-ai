@@ -21,6 +21,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
 
 const params = new URLSearchParams(location.search)
 const $ = (id) => document.getElementById(id)
@@ -293,7 +294,9 @@ function terrainHeight(x, z) {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
   geo.computeVertexNormals()
-  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTex, bumpMap: detailTex, bumpScale: 0.55, roughness: 0.97, metalness: 0 }))
+  const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTex, bumpMap: detailTex, bumpScale: 0.55, roughness: 0.97, metalness: 0 })
+  terrainMat.name = 'real-terrain'
+  const terrain = new THREE.Mesh(geo, terrainMat)
   terrain.receiveShadow = true
   scene.add(terrain)
 }
@@ -404,7 +407,7 @@ let treeCanopy, palmFronds
   }
   const trunkGeo = mergeGeometries(trunkParts)
   const trunks = new THREE.InstancedMesh(trunkGeo,
-    new THREE.MeshStandardMaterial({ map: barkTex, color: 0xe0c9a8, roughness: 1 }), spots.length)
+    Object.assign(new THREE.MeshStandardMaterial({ map: barkTex, color: 0xe0c9a8, roughness: 1 }), { name: 'real-bark' }), spots.length)
   const cardParts = []
   for (let k = 0; k < 3; k++) {
     const card = new THREE.PlaneGeometry(3.6, 3.1)
@@ -442,7 +445,7 @@ let treeCanopy, palmFronds
   const allPalms = palms.concat(manualPalms)
   const pTrunkGeo = new THREE.CylinderGeometry(0.13, 0.26, 6.4, 7); pTrunkGeo.translate(0, 3.2, 0)
   const pTrunks = new THREE.InstancedMesh(pTrunkGeo,
-    new THREE.MeshStandardMaterial({ map: barkTex, color: 0xecd8b4, roughness: 1 }), allPalms.length)
+    Object.assign(new THREE.MeshStandardMaterial({ map: barkTex, color: 0xecd8b4, roughness: 1 }), { name: 'real-bark' }), allPalms.length)
   const leafGeo = new THREE.PlaneGeometry(1.65, 3.5, 1, 10)
   {
     const pos = leafGeo.attributes.position
@@ -551,6 +554,7 @@ function ribbon(points, width, mat, closed = false, yOff = 0.07) {
   return curve
 }
 const asphalt = new THREE.MeshStandardMaterial({ map: asphaltTex, bumpMap: asphaltTex, bumpScale: 0.25, roughness: 0.94 })
+  asphalt.name = 'real-asphalt'
 ribbon(roadCurve.points, 5.6, asphalt, true)
 ribbon([new THREE.Vector3(24, 0, 27), new THREE.Vector3(38, 0, 34), new THREE.Vector3(47, 0, 33)], 4.4, asphalt) // heliponto
 ribbon([new THREE.Vector3(37, 0, 13), new THREE.Vector3(50, 0, 30), new THREE.Vector3(58, 0, 48), new THREE.Vector3(63, 0, 60)], 4.4, asphalt) // marina
@@ -573,6 +577,7 @@ ribbon([new THREE.Vector3(-27, 0, -25), new THREE.Vector3(-34, 0, -18), new THRE
 /* praça de mármore, fonte e escultura */
 const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af5f, metalness: 0.95, roughness: 0.24 })
 const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.2, metalness: 0.04, envMapIntensity: 0.9 })
+marbleMat.name = 'real-marble'
 let sculpture, fountainJets
 {
   const plaza = new THREE.Mesh(new THREE.BoxGeometry(34, 0.18, 13), marbleMat)
@@ -649,6 +654,7 @@ let yacht
 {
   const marina = new THREE.Group()
   const wood = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.3, roughness: 0.85 })
+  wood.name = 'real-wood'
   for (let i = 0; i < 16; i++) {
     const plank = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.16, 1.05), wood)
     plank.position.set(63 + i * 0.82, 0.55, 60 + i * 0.82)
@@ -899,8 +905,9 @@ async function buildBuilding() {
   garden.castShadow = true
   scene.add(garden)
   // cobertura executiva: piscina de borda infinita
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.32, 6.6),
-    new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.3, roughness: 0.7 }))
+  const deckMat = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.3, roughness: 0.7 })
+  deckMat.name = 'real-wood'
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.32, 6.6), deckMat)
   deck.position.set(0, 20.72, -3.2); deck.castShadow = deck.receiveShadow = true; scene.add(deck)
   const poolTex = detailTex.clone(); poolTex.repeat.set(3, 2); poolTex.needsUpdate = true
   window.__poolTex = poolTex
@@ -1283,7 +1290,7 @@ function applyTimeOfDay() {
   for (const m of lampMatsIndoor) m.emissiveIntensity = 0.25 + nightFactor * 1.5
   for (const m of logoMats) m.opacity = 0.72 + nightFactor * 0.28
   for (const m of glassMats) if (m.transparent) m.opacity = lerp(0.27, 0.18, nightFactor)
-  scene.environmentIntensity = lerp(0.34, 0.16, nightFactor)
+  scene.environmentIntensity = lerp(0.46, 0.16, nightFactor)
 }
 
 /* ------------------------------------------------------- qualidade */
@@ -1775,6 +1782,70 @@ function resize() {
 }
 addEventListener('resize', resize)
 
+/* ------------------------------------------- HDRI e texturas reais CC0
+   Poly Haven (CC0), carregados progressivamente do CDN; se algo falhar,
+   as texturas procedurais e o RoomEnvironment continuam valendo. */
+const PH = 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k'
+function loadRealAssets() {
+  new RGBELoader().load(
+    'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/syferfontein_18d_clear_puresky_1k.hdr',
+    (tex) => {
+      const env = pmrem.fromEquirectangular(tex).texture
+      scene.environment = env
+      tex.dispose()
+      window.__hdriLoaded = true
+    }, undefined, () => {})
+  const loader = new THREE.TextureLoader()
+  loader.setCrossOrigin('anonymous')
+  const sets = {
+    'real-marble': [`${PH}/marble_01/marble_01_diff_1k.jpg`, `${PH}/marble_01/marble_01_nor_gl_1k.jpg`, 3, 3],
+    'real-asphalt': [`${PH}/asphalt_02/asphalt_02_diff_1k.jpg`, `${PH}/asphalt_02/asphalt_02_nor_gl_1k.jpg`, 1, 1],
+    'real-wood': [`${PH}/oak_wood_planks/oak_wood_planks_diff_1k.jpg`, `${PH}/oak_wood_planks/oak_wood_planks_nor_gl_1k.jpg`, 3, 3],
+    'real-bark': [`${PH}/bark_brown_01/bark_brown_01_diff_1k.jpg`, null, 2, 3],
+  }
+  const targets = {}
+  scene.traverse((o) => {
+    const m = o.material
+    if (m && sets[m.name]) (targets[m.name] ||= []).push(m)
+    if (m && m.name === 'real-terrain') (targets['real-terrain'] ||= []).push(m)
+  })
+  const prep = (tex, rx, ry, srgb) => {
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+    tex.repeat.set(rx, ry); tex.anisotropy = 8
+    if (srgb) tex.colorSpace = THREE.SRGBColorSpace
+    return tex
+  }
+  for (const [name, [diff, nor, rx, ry]] of Object.entries(sets)) {
+    if (!targets[name]) continue
+    loader.load(diff, (tex) => {
+      for (const m of targets[name]) {
+        m.map = prep(tex.clone(), rx, ry, true)
+        m.bumpMap = null
+        if (m.color) m.color.set(name === 'real-bark' ? 0xc9b096 : 0xffffff)
+        m.needsUpdate = true
+      }
+      window.__realTextures = (window.__realTextures || 0) + 1
+    }, undefined, () => {})
+    if (nor) loader.load(nor, (tex) => {
+      for (const m of targets[name]) {
+        m.normalMap = prep(tex.clone(), rx, ry, false)
+        m.normalScale = new THREE.Vector2(0.75, 0.75)
+        m.needsUpdate = true
+      }
+    }, undefined, () => {})
+  }
+  if (targets['real-terrain']) {
+    loader.load(`${PH}/leafy_grass/leafy_grass_diff_1k.jpg`, (tex) => {
+      for (const m of targets['real-terrain']) {
+        m.bumpMap = prep(tex, 90, 90, false)
+        m.bumpScale = 0.5
+        m.needsUpdate = true
+      }
+      window.__realTextures = (window.__realTextures || 0) + 1
+    }, undefined, () => {})
+  }
+}
+
 /* ------------------------------------------------------------ benchmark */
 function runBenchmark(seconds = 12) {
   bench.active = true; bench.frames = []; bench.real = 0; bench.seconds = seconds; clock.getDelta()
@@ -1833,6 +1904,7 @@ async function init() {
   await wait(0.45)
   $('loader').classList.add('done')
   $('hud').classList.add('on')
+  loadRealAssets()
   window.__palacioReady = true
   const captura = params.get('captura')
   if (captura) {

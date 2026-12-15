@@ -105,6 +105,11 @@ PalacioQuantAI.resume()            // volta ao relógio normal
 
 ## Passe de realismo
 
+- HDRI e texturas reais CC0 do Poly Haven, carregados progressivamente
+  do CDN oficial (com fallback procedural se a rede falhar): HDRI
+  `syferfontein_18d_clear_puresky` para reflexos/iluminação ambiente e
+  texturas `marble_01`, `asphalt_02`, `oak_wood_planks`, `bark_brown_01`
+  e `leafy_grass` (relevo do terreno), todas CC0.
 - Pós-processamento cinematográfico nas qualidades média/alta/ultra:
   bloom (logotipo, luminárias, sol), vinheta e gradação de cor.
 - Texturas procedurais geradas em canvas (sem arquivos externos): detalhe
