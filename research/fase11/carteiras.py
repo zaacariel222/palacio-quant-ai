@@ -382,7 +382,15 @@ def main():
                       "sma_10_30": rodar_sma1030(a.pasta, agora)},
                      ensure_ascii=False, default=str))
     precos = {s: ultimo_fechamento(klines(s, "1d", int(agora.timestamp() * 1000), 2), int(agora.timestamp() * 1000)) for s in ATIVOS}
-    print(comparacao(a.pasta, agora, ler_sistema(), precos))
+    sistema = ler_sistema()
+    print(comparacao(a.pasta, agora, sistema, precos))
+    # Fase 12.2: campeonato prospectivo das 9 candidatas, isolado (falha aqui não afeta as carteiras acima).
+    try:
+        import campeonato
+        r = campeonato.rodar(a.pasta / "campeonato", agora, sistema=sistema[-1] if sistema else None)
+        print(json.dumps({"campeonato": {k: v for k, v in r.items() if k != "linhas"}}, ensure_ascii=False))
+    except Exception as e:  # noqa: BLE001 — registrado e visível no log; nada é inventado
+        print(json.dumps({"campeonato": {"erro": f"{type(e).__name__}: {e}"}}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

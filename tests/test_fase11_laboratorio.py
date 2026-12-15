@@ -242,3 +242,31 @@ def test_fase122_perda_maxima_pausa_depois_do_limite():
     r = protecao.avaliar(f, p, base)
     assert r["drawdown_max"] > -0.40 > protecao.avaliar(f, base)["drawdown_max"]
     assert r["perda_evitada"] > 0 and (p == 0).sum() >= protecao.PARAMETROS["dd_pausa"]
+
+
+def test_fase122_campeonato_preregistro_idempotente_e_sem_reescrita(tmp_path):
+    import campeonato
+    from datetime import datetime, timezone, timedelta
+    serie = precos(700, 3)
+
+    def falso(ativo, inicio, fim):
+        n = int((fim - inicio) // campeonato.DIA_MS)
+        return [[inicio + i * campeonato.DIA_MS, "1", "1", "1", f"{x:.6f}"] for i, x in enumerate(serie[:n])]
+    d0 = datetime.fromtimestamp(campeonato.INICIO_SERIE_MS / 1000, timezone.utc) + timedelta(days=400, hours=1)
+    r = campeonato.rodar(tmp_path, d0, falso, {"equity": 10000})
+    assert r["carteiras"] == 9 * 2 + 3 + 1
+    assert "já registrado" in campeonato.rodar(tmp_path, d0, falso)["situacao"]
+    campeonato.rodar(tmp_path, d0 + timedelta(days=1), falso)
+    db = campeonato._db(tmp_path)
+    assert db.execute("SELECT COUNT(DISTINCT dia) FROM diario").fetchone()[0] == 2
+    for alvo, in db.execute("SELECT alvo FROM diario"):
+        assert 0 <= alvo <= 1
+    caixa = db.execute("SELECT patrimonio FROM diario WHERE carteira='caixa'").fetchall()
+    assert all(abs(p - 10000) < 1e-9 for p, in caixa)
+    est = __import__("json").loads((tmp_path / "estado.json").read_text("utf-8"))
+    assert est["vereditos"]["ETHUSDT:sma_10_30"].startswith("em andamento")
+    reg = __import__("json").loads((tmp_path / "registro.json").read_text("utf-8"))
+    reg["hash"] = "outro"
+    (tmp_path / "registro.json").write_text(__import__("json").dumps(reg), encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        campeonato.rodar(tmp_path, d0 + timedelta(days=2), falso)
