@@ -2,7 +2,16 @@
 #   docker compose -f docker-compose.yml -f infra/docker-compose.vps.yml up -d --build
 # Soma dos limites da pilha principal ≈ 4,1 GB (+1 GB do trabalhador de pesquisa, compose próprio).
 services:
-  api:      {mem_limit: 1g, cpus: 1.0}
+  api:
+    mem_limit: 1g
+    cpus: 1.0
+    # Fase 12: a Central lê o laboratório e o ranking das carteiras, SOMENTE leitura.
+    environment:
+      PALACIO_LABORATORIO_DIR: /laboratorio
+      PALACIO_ESTRATEGIAS_DIR: /estrategias
+    volumes:
+      - /var/lib/palacio-laboratorio/dados:/laboratorio:ro
+      - /var/lib/palacio-estrategias:/estrategias:ro
   worker:   {mem_limit: 1g, cpus: 1.0}
   postgres:
     mem_limit: 1536m

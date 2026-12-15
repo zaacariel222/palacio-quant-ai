@@ -135,11 +135,12 @@ def test_execucao_ponta_a_ponta_pequena(tmp_path, monkeypatch):
     args = ["executar", "--retrato", str(tmp_path / "r"), "--dados", str(tmp_path / "d"), "--n", "100", "--uma-vez"]
     lab.main(args)
     md = next((tmp_path / "d" / "relatorios").glob("*.md")).read_text(encoding="utf-8")
-    assert "Experimentos concluídos: 36 de 36" in md and "| Veredito |" in md
+    assert "Experimentos concluídos: 100 de 100" in md and "| Veredito |" in md   # 36 da Fase 11 + 64 da Fase 12
+    assert "família A — novas famílias" in md and "família B — robustez da SMA 10/30" in md
     antes = (tmp_path / "d" / "laboratorio.db").stat().st_size
     lab.main(args)                                        # segunda execução: nada repetido
     reg = Registro(tmp_path / "d" / "laboratorio.db")
-    assert sum(reg.resumo().values()) == 36
+    assert sum(reg.resumo().values()) == 100
 
 
 def test_oos_cobra_entrada_e_trocas_reais(monkeypatch):
@@ -173,3 +174,26 @@ def test_versao_do_codigo_ignora_quebra_de_linha(tmp_path, monkeypatch):
         monkeypatch.setattr(registro, "__file__", str(d / "registro.py"))
         versoes.append(registro.versao_codigo())
     assert versoes[0] == versoes[1]
+
+
+def test_fase12_familias_sao_causais_e_nao_alavancam():
+    from familias import FAMILIAS
+    f = precos(1200, 3)
+    for nome, estrat in FAMILIAS.items():
+        p1 = estrat(f)
+        g = f.copy()
+        g[900:] *= 3                                      # muda só o futuro a partir de 900
+        p2 = estrat(g)
+        assert np.array_equal(p1[:900], p2[:900]), nome   # posição até 899 não enxerga o futuro
+        assert p1.min() >= 0 and p1.max() <= 1, nome     # sem venda a descoberto nem alavancagem
+
+
+def test_fase12_nao_refaz_checkpoints_da_fase11():
+    """As especificações e chaves da Fase 11 continuam idênticas; as novas vêm depois e têm versão própria."""
+    import registro
+    specs = list(lab.especificacoes(10_000))
+    antigas = [s for s in specs if "versao_familias" not in s]
+    novas = [s for s in specs if "versao_familias" in s]
+    assert len(antigas) == 36 and len(novas) == 64
+    assert specs[:36] == antigas                          # ordem: tudo da Fase 11 primeiro
+    assert registro.versao_codigo() == "46cff7727e1b"     # mesma versão dos 1 280 lotes gravados na VPS

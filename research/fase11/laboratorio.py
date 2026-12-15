@@ -28,6 +28,8 @@ from dados import SIMBOLOS, carregar, congelar  # noqa: E402
 from estatistica import bootstrap_pareado, holm, montecarlo_nulo, valor_p  # noqa: E402
 from janelas_oos import VERSAO, walk_forward  # noqa: E402
 from estrategias import CANDIDATAS  # noqa: E402
+from familias import FAMILIA_A, FAMILIA_B, FAMILIAS  # noqa: E402
+from familias import VERSAO as VERSAO_FAMILIAS  # noqa: E402
 from motor import CUSTO_ADVERSO, CUSTO_OFICIAL, metricas, retornos_liquidos  # noqa: E402
 from registro import Registro, agora, versao_codigo  # noqa: E402
 
@@ -68,11 +70,18 @@ def especificacoes(n: int):
             yield {"tipo": "bootstrap", "simbolo": s, "estrategia": e, "n": n, "semente": 7, "bloco": 20,
                    "custo": CUSTO_OFICIAL}
         yield {"tipo": "walkforward", "versao_janelas": VERSAO, "simbolo": s, "treino_min": 730, "teste": 90, "custo": CUSTO_OFICIAL}
+    # Fase 12: depois de TODAS as especificações da Fase 11 (que continuam idênticas, sem refazer nada).
+    for s in SIMBOLOS:
+        for e in FAMILIAS:
+            yield {"tipo": "montecarlo", "simbolo": s, "estrategia": e, "n": n, "semente": 11, "custo": CUSTO_OFICIAL,
+                   "versao_familias": VERSAO_FAMILIAS}
+            yield {"tipo": "bootstrap", "simbolo": s, "estrategia": e, "n": n, "semente": 7, "bloco": 20,
+                   "custo": CUSTO_OFICIAL, "versao_familias": VERSAO_FAMILIAS}
 
 
 def observado(fech, custo):
     out = {}
-    for nome, f in CANDIDATAS.items():
+    for nome, f in {**CANDIDATAS, **FAMILIAS}.items():
         pos = f(fech)
         out[nome] = metricas(retornos_liquidos(fech, pos, custo), pos).dict()
     return out
@@ -83,7 +92,7 @@ def rodar(spec, chave, reg: Registro, fech, args) -> bool:
         res = walk_forward(fech, CANDIDATAS, spec["treino_min"], spec["teste"], spec["custo"])
         reg.concluir(chave, res)
         return True
-    estrat = CANDIDATAS[spec["estrategia"]]
+    estrat = FAMILIAS[spec["estrategia"]] if "versao_familias" in spec else CANDIDATAS[spec["estrategia"]]
     g_est = retornos_liquidos(fech, estrat(fech), spec["custo"])
     g_ref = retornos_liquidos(fech, CANDIDATAS["comprar_manter"](fech), spec["custo"])
     feitos = reg.feitos(chave)
@@ -120,10 +129,13 @@ def rodar(spec, chave, reg: Registro, fech, args) -> bool:
     return True
 
 
-def vereditos(reg: Registro, retrato_sha: str, n: int) -> dict:
+def vereditos(reg: Registro, retrato_sha: str, n: int, familia: dict | None = None) -> dict:
+    """Sem `familia`: Fase 11 (como antes). Com `familia`: Holm só dentro dela (famílias pré-declaradas)."""
     mc, bs = {}, {}
     for spec in especificacoes(n):
-        if spec["tipo"] == "walkforward":
+        if spec["tipo"] == "walkforward" or ("versao_familias" in spec) != (familia is not None):
+            continue
+        if familia is not None and spec["estrategia"] not in familia:
             continue
         r = reg.resultado(reg.chave(spec, retrato_sha))
         if r is None:
@@ -190,10 +202,20 @@ def relatorio(args) -> Path:
                    f"{v['veredito']} |" for k, v in sorted(ver.items())]
     else:
         linhas.append("Ainda há experimentos em andamento.")
+    fam = {}
+    for nome, familia in (("A — novas famílias", FAMILIA_A), ("B — robustez da SMA 10/30", FAMILIA_B)):
+        fam[nome] = vereditos(reg, man["sha256_retrato"], args.n, familia)
+        linhas += ["", f"## Fase 12 — família {nome} (Holm dentro da família; nada é promovido)", ""]
+        if fam[nome]:
+            linhas += ["| Ativo:estratégia | p bruto | p Holm | P(Sharpe > comprar-e-manter) | Veredito |", "|---|---|---|---|---|"]
+            linhas += [f"| {k} | {v['p_bruto']:.4f} | {v['p_holm']:.4f} | {v['prob_sharpe_maior_que_comprar_manter']:.2f} | "
+                       f"{v['veredito']} |" for k, v in sorted(fam[nome].items())]
+        else:
+            linhas.append("Ainda há experimentos em andamento.")
     destino = args.dados / "relatorios"
     destino.mkdir(exist_ok=True)
     (destino / f"{hoje}.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    (destino / f"{hoje}.json").write_text(json.dumps({"vereditos": ver, "concluidos": concl, "simulacoes": sims}, indent=2))
+    (destino / f"{hoje}.json").write_text(json.dumps({"vereditos": ver, "familias_fase12": fam, "concluidos": concl, "simulacoes": sims}, indent=2))
     return destino / f"{hoje}.md"
 
 
