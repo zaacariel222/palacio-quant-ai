@@ -39,26 +39,67 @@ function canvasTexture(size, draw, rx = 1, ry = 1) {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
   return t
 }
-const leafClusterTex = canvasTexture(256, (g, n) => {
+const leafClusterTex = canvasTexture(512, (g, n) => {
   g.clearRect(0, 0, n, n)
-  for (let i = 0; i < 1500; i++) {
-    const a = rand() * Math.PI * 2, r = Math.pow(rand(), 0.55) * n * 0.48
-    const x = n / 2 + Math.cos(a) * r, y = n / 2 + Math.sin(a) * r * 0.92
-    const hue = 98 + rand() * 30, li = 13 + rand() * 23
-    g.fillStyle = `hsla(${hue},44%,${li}%,.96)`
-    g.save(); g.translate(x, y); g.rotate(rand() * Math.PI)
-    g.beginPath(); g.ellipse(0, 0, 3.2 + rand() * 5.5, 1.7 + rand() * 2.6, 0, 0, 7); g.fill(); g.restore()
+  const leaf = (x, y, len, ang, hue, li, alpha) => {
+    g.save(); g.translate(x, y); g.rotate(ang)
+    g.fillStyle = `hsla(${hue},38%,${li}%,${alpha})`
+    g.beginPath()
+    g.moveTo(-len / 2, 0)
+    g.quadraticCurveTo(-len * 0.12, -len * 0.3, len / 2, 0)
+    g.quadraticCurveTo(-len * 0.12, len * 0.3, -len / 2, 0)
+    g.fill()
+    g.strokeStyle = `hsla(${hue},40%,${Math.min(li + 16, 62)}%,${alpha * 0.75})`
+    g.lineWidth = 1
+    g.beginPath(); g.moveTo(-len / 2, 0); g.lineTo(len / 2, 0); g.stroke()
+    g.restore()
+  }
+  // camada profunda escura (silhueta), depois luz por cima
+  for (let layer = 0; layer < 4; layer++) {
+    const count = 1500 - layer * 220
+    for (let i = 0; i < count; i++) {
+      const a = rand() * Math.PI * 2
+      const r = Math.pow(rand(), 0.5) * n * (0.5 - layer * 0.035)
+      const x = n / 2 + Math.cos(a) * r
+      const y = n / 2 + Math.sin(a) * r * 0.94
+      const depth = 1 - r / (n * 0.52)              // centro mais fundo
+      const topLight = 1 - (y / n)                  // topo recebe luz
+      const hue = 92 + rand() * 42 + (rand() < 0.06 ? 26 : 0)
+      const li = 5 + layer * 4 + topLight * 8 - depth * 4 + rand() * 7
+      leaf(x, y, 13 + rand() * 20 - layer * 1.6, rand() * Math.PI, hue, Math.max(li, 5), 0.97)
+    }
+  }
+  // pontos de luz nas bordas superiores
+  for (let i = 0; i < 420; i++) {
+    const a = -Math.PI * (0.15 + rand() * 0.7)
+    const r = n * (0.3 + rand() * 0.19)
+    leaf(n / 2 + Math.cos(a) * r, n / 2 + Math.sin(a) * r * 0.94,
+      9 + rand() * 13, rand() * Math.PI, 84 + rand() * 34, 23 + rand() * 14, 0.95)
+  }
+})
+const grassTuftTex = canvasTexture(256, (g, n) => {
+  g.clearRect(0, 0, n, n)
+  for (let i = 0; i < 340; i++) {
+    const x = n * 0.08 + rand() * n * 0.84
+    const h = n * (0.42 + rand() * 0.55)
+    const lean = (rand() - 0.5) * n * 0.34
+    const hue = 88 + rand() * 40, li = 15 + rand() * 26
+    g.strokeStyle = `hsla(${hue},48%,${li}%,.97)`
+    g.lineWidth = 1.3 + rand() * 1.7
+    g.beginPath(); g.moveTo(x, n)
+    g.quadraticCurveTo(x + lean * 0.3, n - h * 0.6, x + lean, n - h)
+    g.stroke()
   }
 })
 const frondTex = canvasTexture(256, (g, n) => {
   g.clearRect(0, 0, n, n)
   g.strokeStyle = 'rgba(74,96,44,.95)'; g.lineWidth = 5
   g.beginPath(); g.moveTo(n / 2, n); g.quadraticCurveTo(n / 2 + 8, n / 2, n / 2, 6); g.stroke()
-  for (let i = 0; i < 64; i++) {
-    const t = i / 64, y = n - t * (n - 14), len = (1 - t * 0.72) * n * 0.46
+  for (let i = 0; i < 110; i++) {
+    const t = i / 110, y = n - t * (n - 14), len = (1 - t * 0.72) * n * 0.46
     for (const dir of [-1, 1]) {
       const hue = 102 + rand() * 26, li = 15 + rand() * 20
-      g.strokeStyle = `hsla(${hue},46%,${li}%,.97)`; g.lineWidth = 3.4 - t * 1.6
+      g.strokeStyle = `hsla(${hue},46%,${li}%,.97)`; g.lineWidth = 2.1 - t * 0.9
       g.beginPath(); g.moveTo(n / 2, y)
       g.quadraticCurveTo(n / 2 + dir * len * 0.55, y - len * 0.16, n / 2 + dir * len, y + len * 0.24)
       g.stroke()
@@ -396,12 +437,18 @@ let treeCanopy, palmFronds
   const spots = scatter(950, (x, z, h) => h > 0.9 && h < 19 && !nearRoad(x, z, 6.5) &&
     !(Math.abs(x) < 33 && z > -24 && z < 36) && Math.hypot(x - 50, z - 30) > 13 && Math.hypot(x + 40, z + 24) > 9)
   const trunkParts = []
-  const mainTrunk = new THREE.CylinderGeometry(0.15, 0.34, 3.6, 8); mainTrunk.translate(0, 1.8, 0)
+  const mainTrunk = new THREE.CylinderGeometry(0.14, 0.36, 3.6, 9); mainTrunk.translate(0, 1.8, 0)
   trunkParts.push(mainTrunk)
-  for (let b = 0; b < 5; b++) {
+  for (let rI = 0; rI < 5; rI++) {
+    const root = new THREE.CylinderGeometry(0.05, 0.13, 1.05, 6)
+    root.translate(0, 0.5, 0); root.rotateZ(0.85); root.rotateY((rI / 5) * Math.PI * 2 + 0.4)
+    root.translate(0, 0.32, 0)
+    trunkParts.push(root)
+  }
+  for (let b = 0; b < 7; b++) {
     const branch = new THREE.CylinderGeometry(0.045, 0.11, 1.9, 6)
     branch.translate(0, 0.95, 0)
-    branch.rotateZ(0.65 + (b % 3) * 0.22); branch.rotateY((b / 5) * Math.PI * 2 + 0.5)
+    branch.rotateZ(0.55 + (b % 3) * 0.26); branch.rotateY((b / 7) * Math.PI * 2 + 0.5)
     branch.translate(0, 2.75 + (b % 2) * 0.45, 0)
     trunkParts.push(branch)
   }
@@ -414,25 +461,35 @@ let treeCanopy, palmFronds
     card.rotateY((k / 3) * Math.PI)
     cardParts.push(card)
   }
+  const topCard = new THREE.PlaneGeometry(2.55, 2.55)
+  topCard.rotateX(-Math.PI / 2); topCard.translate(0, 1.15, 0)
+  cardParts.push(topCard)
+  const lowCard = new THREE.PlaneGeometry(2.3, 2.3)
+  lowCard.rotateX(-Math.PI / 2); lowCard.translate(0, -1.05, 0)
+  cardParts.push(lowCard)
   const canopyGeo = mergeGeometries(cardParts); canopyGeo.translate(0, 4.55, 0)
   const canopyMat = addWind(new THREE.MeshStandardMaterial({ map: leafClusterTex, alphaTest: 0.42,
     side: THREE.DoubleSide, roughness: 0.95 }), 0.03)
-  treeCanopy = new THREE.InstancedMesh(canopyGeo, canopyMat, spots.length * 5)
+  treeCanopy = new THREE.InstancedMesh(canopyGeo, canopyMat, spots.length * 7)
   treeCanopy.customDepthMaterial = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking, map: leafClusterTex, alphaTest: 0.42 })
   spots.forEach(([x, h, z], i) => {
-    const s = 0.75 + rand() * 1.15
+    const s = 0.55 + rand() * 0.85
     dummy.position.set(x, h - 0.15, z); dummy.rotation.set((rand() - 0.5) * 0.09, rand() * 6.28, (rand() - 0.5) * 0.09)
     dummy.scale.setScalar(s); dummy.updateMatrix()
     trunks.setMatrixAt(i, dummy.matrix)
-    for (let k = 0; k < 5; k++) {
-      const off = k === 0 ? [0, 0.25, 0] : [(rand() - 0.5) * 3.1, -0.55 - rand() * 1.15, (rand() - 0.5) * 3.1]
+    const treeTint = 0.56 + rand() * 0.44
+    const warm = rand() < 0.14 ? 1.14 : 1
+    for (let k = 0; k < 7; k++) {
+      const off = k === 0 ? [0, 0.35, 0] : [(rand() - 0.5) * 3.6, -0.7 - rand() * 1.5, (rand() - 0.5) * 3.6]
       dummy.position.set(x + off[0] * s, h - 0.15 + off[1] * s, z + off[2] * s)
-      dummy.rotation.set((rand() - 0.5) * 0.55, rand() * 6.28, (rand() - 0.5) * 0.55)
-      dummy.scale.setScalar(s * (k === 0 ? 1.12 : 0.72 + rand() * 0.4)); dummy.updateMatrix()
-      treeCanopy.setMatrixAt(i * 5 + k, dummy.matrix)
-      const tint = 0.78 + rand() * 0.42
-      treeCanopy.setColorAt(i * 5 + k, col.setRGB(tint * 0.92, tint, tint * 0.88))
+      dummy.rotation.set((rand() - 0.5) * 0.6, rand() * 6.28, (rand() - 0.5) * 0.6)
+      const cs = s * (k === 0 ? 1.08 : 0.6 + rand() * 0.42)
+      dummy.scale.set(cs * (0.85 + rand() * 0.4), cs * (0.78 + rand() * 0.35), cs * (0.85 + rand() * 0.4))
+      dummy.updateMatrix()
+      treeCanopy.setMatrixAt(i * 7 + k, dummy.matrix)
+      const tint = treeTint * (0.85 + rand() * 0.3)
+      treeCanopy.setColorAt(i * 7 + k, col.setRGB(tint * 0.9 * warm, tint, tint * 0.86))
     }
   })
   trunks.castShadow = treeCanopy.castShadow = true
@@ -488,6 +545,40 @@ let treeCanopy, palmFronds
     coconuts.setMatrixAt(ci++, dummy.matrix)
   }
   vegGroup.add(coconuts)
+  const bushSpots = scatter(520, (x, z, h) => h > 0.5 && h < 13 && !(Math.abs(x) < 31 && z > -23 && z < 35) && !nearRoad(x, z, 4.5))
+  const bushes = new THREE.InstancedMesh(canopyGeo, canopyMat, Math.max(bushSpots.length, 1))
+  bushes.customDepthMaterial = treeCanopy.customDepthMaterial
+  bushSpots.forEach(([x, h, z], i) => {
+    const s = 0.34 + rand() * 0.4
+    dummy.position.set(x, h - 2.55 * s, z)
+    dummy.rotation.set(0, rand() * 6.28, 0)
+    dummy.scale.set(s * (1 + rand() * 0.5), s * 0.72, s * (1 + rand() * 0.5))
+    dummy.updateMatrix(); bushes.setMatrixAt(i, dummy.matrix)
+    const tint = 0.5 + rand() * 0.42
+    bushes.setColorAt(i, col.setRGB(tint * 0.9, tint, tint * 0.86))
+  })
+  bushes.castShadow = true
+  vegGroup.add(bushes)
+  const tuftParts = []
+  for (let k = 0; k < 2; k++) {
+    const card = new THREE.PlaneGeometry(1.05, 0.72)
+    card.translate(0, 0.34, 0); card.rotateY(k * Math.PI / 2 + 0.4)
+    tuftParts.push(card)
+  }
+  const tuftMat = addWind(new THREE.MeshStandardMaterial({ map: grassTuftTex, alphaTest: 0.45,
+    side: THREE.DoubleSide, roughness: 0.95 }), 0.06)
+  const tuftSpots = scatter(2600, (x, z, h) => h > 0.45 && h < 11 && !(Math.abs(x) < 30 && z > -22 && z < 34) && !nearRoad(x, z, 4))
+  const tufts = new THREE.InstancedMesh(mergeGeometries(tuftParts), tuftMat, Math.max(tuftSpots.length, 1))
+  tuftSpots.forEach(([x, h, z], i) => {
+    const s = 0.75 + rand() * 1.15
+    dummy.position.set(x, h - 0.04, z)
+    dummy.rotation.set(0, rand() * 6.28, 0)
+    dummy.scale.set(s, s * (0.8 + rand() * 0.55), s)
+    dummy.updateMatrix(); tufts.setMatrixAt(i, dummy.matrix)
+    const tint = 0.52 + rand() * 0.44
+    tufts.setColorAt(i, col.setRGB(tint * 0.94, tint, tint * 0.88))
+  })
+  vegGroup.add(tufts)
   // rochas naturais
   const rocks = scatter(210, (x, z, h) => ((h > -1.4 && h < 1.1) || h > 12) && !(Math.abs(x) < 35 && z > -26 && z < 38) && !nearRoad(x, z, 5))
   const rockMesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0),

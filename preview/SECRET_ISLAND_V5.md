@@ -115,9 +115,10 @@ PalacioQuantAI.resume()            // volta ao relógio normal
 - Texturas procedurais geradas em canvas (sem arquivos externos): detalhe
   do terreno e das copas, asfalto, mármore com veios, madeira do deck e do
   píer, casca das árvores e palmeiras.
-- Árvores detalhadas: troncos com galhos e copas de cartões de folhagem
-  alfa (textura de folhas gerada em canvas, sombras recortadas), palmeiras
-  com folhas curvadas de folíolos e cocos.
+- Árvores detalhadas: troncos com galhos e raízes, copas de sete cachos
+  irregulares de folhagem alfa em camadas (profundidade, luz no topo e
+  variação de tom por árvore), palmeiras com folíolos finos e cocos, e
+  sub-bosque com arbustos e milhares de tufos de grama balançando.
 - Frota procedural detalhada substituindo os modelos low-poly: esportivo,
   sedã e SUV com carroceria extrudada, cabine de vidro com pilares, rodas
   com raios, grade, espelhos, maçanetas, escapamento e aerofólio/rack. oceano com normais de detalhe em três escalas e brilho solar,
