@@ -96,3 +96,9 @@ Todos obrigatórios:
 - candles públicos da Binance para as referências.
 
 Todos os números finais serão recalculados desses registros. Nada será digitado à mão.
+
+## Confirmação do proprietário (15/12/2026, antes do início da janela)
+
+O proprietário confirmou que a execução automática da Testnet deve **ficar ligada durante os 30 dias** do teste.
+
+Ao fim da janela, ela não continua ligada sem nova confirmação dele.
