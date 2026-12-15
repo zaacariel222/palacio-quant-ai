@@ -18,6 +18,10 @@ from typing import Callable
 CATALOG: tuple[tuple[str, str, str, str], ...] = (
     ("CoinDesk RSS", "ORACLE", "https://www.coindesk.com/arc/outboundfeeds/rss/", "manchetes com horário de publicação"),
     ("Cointelegraph RSS", "ORACLE", "https://cointelegraph.com/rss", "manchetes com horário de publicação"),
+    ("Decrypt RSS", "ORACLE", "https://decrypt.co/feed", "manchetes com horário de publicação"),
+    ("The Block RSS", "ORACLE", "https://www.theblock.co/rss.xml", "manchetes com horário de publicação"),
+    ("CryptoSlate RSS", "ORACLE", "https://cryptoslate.com/feed/", "manchetes com horário de publicação"),
+    ("Bitcoin Magazine RSS", "ORACLE", "https://bitcoinmagazine.com/.rss/full/", "manchetes com horário de publicação"),
     ("Federal Reserve — comunicados", "ORACLE", "https://www.federalreserve.gov/feeds/", "comunicados oficiais com horário"),
     ("alternative.me Fear & Greed", "PULSE", "https://api.alternative.me/fng/", "índice agregado de sentimento (diário)"),
     ("blockchain.info stats", "LEVIATHAN", "https://api.blockchain.info/stats", "transações e BTC movimentados em 24 h"),

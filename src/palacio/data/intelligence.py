@@ -23,7 +23,46 @@ NEWS_FEEDS = (
     ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("Cointelegraph", "https://cointelegraph.com/rss"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    # Fase 14.1: alternativas gratuitas (o CoinDesk responde 429 ao IP da VPS). Todas RSS públicas com pubDate.
+    ("Decrypt", "https://decrypt.co/feed"),
+    ("The Block", "https://www.theblock.co/rss.xml"),
+    ("CryptoSlate", "https://cryptoslate.com/feed/"),
+    ("Bitcoin Magazine", "https://bitcoinmagazine.com/.rss/full/"),
 )
+# Confiabilidade DECLARADA da fonte (não é nota de qualidade da notícia): oficial > imprensa especializada.
+# A notícia publicada por mais de uma fonte independente fica marcada como corroborada.
+CONFIABILIDADE = {
+    "Federal Reserve": "oficial",
+    "CoinDesk": "imprensa especializada", "The Block": "imprensa especializada", "Decrypt": "imprensa especializada",
+    "Cointelegraph": "imprensa especializada", "CryptoSlate": "imprensa especializada",
+    "Bitcoin Magazine": "imprensa especializada (linha editorial pró-Bitcoin)",
+}
+_VAZIAS = {"the", "a", "an", "of", "to", "in", "on", "for", "and", "as", "is", "at", "by", "with", "after", "from", "its"}
+
+
+def _palavras(titulo: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", titulo.lower()) if w not in _VAZIAS and len(w) > 1}
+
+
+def deduplicar(itens: list[dict], limiar: float = 0.6, janela_h: float = 12) -> list[dict]:
+    """Mesma notícia em fontes diferentes vira UM item (o publicado primeiro), com `fontes` e `corroborada`.
+    Igual = mesma URL sem parâmetros, ou títulos com Jaccard >= limiar publicados a menos de `janela_h` horas."""
+    saida: list[dict] = []
+    for item in sorted(itens, key=lambda i: i["published_at"]):
+        url, pal, quando = item["url"].split("?")[0].rstrip("/"), _palavras(item["title"]), datetime.fromisoformat(item["published_at"])
+        for kept in saida:
+            perto = abs((datetime.fromisoformat(kept["published_at"]) - quando).total_seconds()) <= janela_h * 3600
+            kp = _palavras(kept["title"])
+            jac = len(pal & kp) / len(pal | kp) if pal | kp else 0.0
+            if url == kept["url"].split("?")[0].rstrip("/") or (perto and jac >= limiar):
+                if item["source"] not in kept["fontes"]:
+                    kept["fontes"].append(item["source"])
+                kept["corroborada"] = len(kept["fontes"]) > 1
+                break
+        else:
+            saida.append({**item, "fontes": [item["source"]], "corroborada": False,
+                          "confiabilidade": CONFIABILIDADE.get(item["source"], "não classificada")})
+    return saida
 KEYWORDS = {
     "regulação": ("sec", "regulation", "regulatory", "law", "lawsuit", "court", "etf"),
     "segurança": ("hack", "exploit", "breach", "stolen", "vulnerability"),
@@ -98,8 +137,10 @@ class Intelligence:
                     self.errors[name] = f"{type(exc).__name__}: {exc}"[:200]
                 log.warning("fonte %s indisponível: %s", name, self.errors[name])
                 value = None
-            # Falha também fica em cache, por pouco tempo, para não insistir a cada ciclo.
-            at = self._clock() - (0 if value is not None else self._ttl * 0.9)
+            # Falha também fica em cache, por pouco tempo, para não insistir a cada ciclo. Limite de requisições
+            # (HTTP 429) espera o TTL inteiro: insistir só prolonga o bloqueio.
+            erro = self.errors.get(name, "")
+            at = self._clock() - (0 if value is not None or "429" in erro else self._ttl * 0.9)
             with self._lock:
                 self._cache[name] = (at, value)
             return value
@@ -139,9 +180,12 @@ class Intelligence:
         items = []
         for source, url in NEWS_FEEDS:
             items += self._cached(f"rss:{source}", lambda u=url, s=source: parse_rss(self._get(u), s)) or []
-        cutoff = datetime.fromtimestamp(self._clock() - max_age_hours * 3600, timezone.utc).isoformat()
-        fresh = [i for i in items if i["published_at"] >= cutoff]
-        return sorted(fresh, key=lambda i: i["published_at"], reverse=True)[:limit]
+        agora = self._clock()
+        cutoff = datetime.fromtimestamp(agora - max_age_hours * 3600, timezone.utc).isoformat()
+        futuro = datetime.fromtimestamp(agora + 15 * 60, timezone.utc).isoformat()   # data no futuro = data inválida
+        fresh = [{**i, "idade_min": round((agora - datetime.fromisoformat(i["published_at"]).timestamp()) / 60)}
+                 for i in items if cutoff <= i["published_at"] <= futuro]
+        return sorted(deduplicar(fresh), key=lambda i: i["published_at"], reverse=True)[:limit]
 
     def social(self) -> list[dict]:
         def load():

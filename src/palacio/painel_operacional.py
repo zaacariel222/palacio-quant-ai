@@ -103,6 +103,11 @@ def _memory_mb() -> float | None:
     return None
 
 
+def _grupo(agents: list[dict], *estados: str) -> dict:
+    nomes = [a["name"] for a in agents if a["status"] in estados]
+    return {"n": len(nomes), "nomes": nomes}
+
+
 def operational_health(svc, env=None, now: datetime | None = None) -> dict:
     env = os.environ if env is None else env
     now = now or datetime.now(timezone.utc)
@@ -132,8 +137,14 @@ def operational_health(svc, env=None, now: datetime | None = None) -> dict:
     return {
         "gerado_em": now.isoformat(timespec="seconds"), "ambiente": "simulacao", "dinheiro_real": False,
         "agentes": {
-            "funcionais": {"n": sum(a["status"] in ("idle", "working") for a in agents),
-                           "nomes": [a["name"] for a in agents if a["status"] in ("idle", "working")]},
+            # Fase 14.1: "funcionais" = execução concluída com sucesso no último ciclo ou executando agora.
+            # Conectado sem execução, aguardando evento e indisponível são contados à parte (soma = 24).
+            "funcionais": _grupo(agents, "idle", "working"),
+            "execucao_concluida": _grupo(agents, "idle"),
+            "executando": _grupo(agents, "working"),
+            "aguardando_evento": _grupo(agents, "waiting_event"),
+            "conectados_sem_execucao": _grupo(agents, "ready"),
+            "ia_conectada": _grupo([a for a in agents if a.get("ai_connected")], *{a["status"] for a in agents}),
             "indisponiveis": {"n": sum(a["status"] in ("no_data", "error", "disconnected") for a in agents),
                               "nomes": [a["name"] for a in agents if a["status"] in ("no_data", "error", "disconnected")]},
             "conectados_a_fontes_externas": sorted({s["agente"] for s in sources if s["estado"] == "conectada"}),

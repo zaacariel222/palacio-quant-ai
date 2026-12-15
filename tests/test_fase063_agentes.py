@@ -44,7 +44,7 @@ def public_get(fail=()):
                 {"year": "2026", "period": "M10", "value": "330.0"}, {"year": "2025", "period": "M10", "value": "320.0"}]}]}}).encode()
         if "fiscaldata" in url:
             return json.dumps({"data": [{"security_desc": "Treasury Bills", "avg_interest_rate_amt": "4.1", "record_date": "2026-11-30"}]}).encode()
-        if "rss" in url or "feeds" in url:
+        if "rss" in url or "feed" in url:
             return RSS % format_datetime(utcnow()).encode()
         raise OSError("desconhecida")
     return get

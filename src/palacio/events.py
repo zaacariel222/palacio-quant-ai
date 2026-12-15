@@ -59,6 +59,8 @@ class AgentStatus(StrEnum):
     ERROR = "error"              # a última execução falhou
     NO_DATA = "no_data"          # sem fonte de dados para trabalhar
     DISCONNECTED = "disconnected"  # depende de IA e nenhuma está conectada
+    READY = "ready"              # IA conectada AGORA, ainda sem execução depois da conexão
+    WAITING_EVENT = "waiting_event"  # IA conectada; no último ciclo não houve evento e ela não foi chamada (economia)
 
 
 class AgentState(BaseModel):
@@ -97,7 +99,8 @@ class AgentState(BaseModel):
     unavailable_reason: str | None = None    # motivo informado pelo próprio agente quando não está operacional
 
 
-REPORT_STATUS = {"ok": AgentStatus.IDLE, "erro": AgentStatus.ERROR, "desconectado": AgentStatus.DISCONNECTED}
+REPORT_STATUS = {"ok": AgentStatus.IDLE, "erro": AgentStatus.ERROR, "desconectado": AgentStatus.DISCONNECTED,
+                 "sem_evento": AgentStatus.WAITING_EVENT}
 
 
 class Office:
@@ -206,11 +209,16 @@ class Office:
             uses_ai = kind == "llm_interpretation"
             connected = bool(uses_ai and self.gateway and self.gateway.connected(name))
             slug, label = DEPARTMENTS[config.department]
+            status = data.get("status") or (AgentStatus.IDLE if not uses_ai else AgentStatus.READY if connected else AgentStatus.DISCONNECTED)
+            if uses_ai and status == AgentStatus.DISCONNECTED and connected:
+                status = AgentStatus.READY       # estado gravado é de antes da conexão: vale o gateway de agora
+            elif uses_ai and status in (AgentStatus.READY, AgentStatus.WAITING_EVENT, AgentStatus.IDLE) and not connected and data.get("status"):
+                status = AgentStatus.DISCONNECTED  # perdeu a conexão (chave, orçamento ou autorização) depois do ciclo
             spent = usage.get(name, {"calls": 0, "tokens": 0, "cost_usd": 0.0})
             result.append(AgentState(
                 agent_id=config.agent_id, number=config.number, name=name, role=config.role,
                 department=slug, department_name=label,
-                status=data.get("status") or (AgentStatus.IDLE if not uses_ai or connected else AgentStatus.DISCONNECTED),
+                status=status,
                 activity=data.get("activity") or "Aguardando o primeiro ciclo",
                 last_analysis=data.get("last_analysis"), last_analysis_at=data.get("last_analysis_at"),
                 last_activity_at=data.get("last_activity_at"), report=data.get("report"),
@@ -224,8 +232,9 @@ class Office:
                 next_run_at=next_run,
                 next_run_note=("ciclo horário; a IA só é chamada em hora com evento relevante" if uses_ai
                                else "ciclo horário, a cada candle de 1 h fechado"),
-                unavailable_reason=(None if (data.get("status") in (None, AgentStatus.IDLE, AgentStatus.WORKING))
-                                    else (data.get("report") or {}).get("summary") or data.get("activity")),
+                unavailable_reason=(None if status in (AgentStatus.IDLE, AgentStatus.WORKING, AgentStatus.READY, AgentStatus.WAITING_EVENT)
+                                    else (f"IA desconectada: {self.gateway.why_disconnected(name)}" if uses_ai and self.gateway and not connected
+                                          else (data.get("report") or {}).get("summary") or data.get("activity"))),
             ).model_dump(mode="json"))
         return result
 

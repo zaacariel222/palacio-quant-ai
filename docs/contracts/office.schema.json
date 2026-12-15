@@ -282,7 +282,9 @@
         "working",
         "error",
         "no_data",
-        "disconnected"
+        "disconnected",
+        "ready",
+        "waiting_event"
       ],
       "title": "AgentStatus",
       "type": "string"
