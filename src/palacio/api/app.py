@@ -1,4 +1,5 @@
 """API para o frontend (Lovable). OpenAPI em /docs. Nenhum endpoint opera dinheiro real."""
+import json
 import os
 import threading
 import time
@@ -17,6 +18,7 @@ from palacio.agents.registry import AI_AGENTS, find_agent
 from palacio.ai.gateway import AgentAI, Budget
 from palacio.api.compat import add_compat_routes
 from palacio.api.live import add_live_routes
+from palacio.api.testnet_rotas import add_testnet_routes
 from palacio.auth import Auth, AuthError, Principal
 from palacio.chat import QUESTIONS, answer
 from palacio.data.binance import INTERVAL_MS, SYMBOLS
@@ -159,6 +161,14 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
                   f"palacio_open_positions {len(wallet['open_positions'])}", f"palacio_fills_total {wallet['trades']}",
                   f"palacio_halted {int(wallet['halted'])}", f"palacio_ai_tokens_today {usage['tokens']}",
                   f"palacio_ai_cost_today_usd {usage['cost_usd']}", f"palacio_last_event_seq {svc.store.last_seq()}"]
+        testnet = svc.store.services().get("testnet")
+        if testnet:  # Fase 10: só agregados (nenhum dado de conta)
+            try:
+                t = json.loads(testnet["detail"])
+                lines += [f"palacio_testnet_{k} {int(t.get(k, 0))}"
+                          for k in ("contas", "automaticas", "paradas", "divergentes", "pendentes")]
+            except ValueError:
+                pass
         return PlainTextResponse("\n".join(lines) + "\n")
 
     @app.get("/painel", include_in_schema=False)
@@ -418,6 +428,7 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         return {"agent": agent_id, "entries": svc.store.recall(name, limit)}
 
     app.include_router(api)
+    add_testnet_routes(app, svc, auth, user, reader)
     add_compat_routes(app, svc, reader, operator, carteira)
     add_live_routes(app, svc, auth, origins)
     return app

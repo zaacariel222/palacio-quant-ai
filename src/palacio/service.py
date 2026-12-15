@@ -90,6 +90,12 @@ class Service:
         contas_dir = Path(env["PALACIO_CONTAS_DIR"]) if env.get("PALACIO_CONTAS_DIR") else (data / "contas" if data else None)
         self.contas = (Contas(contas_dir, self.limits, Decimal(env.get("PALACIO_CAPITAL", "10000")), self._may_write)
                        if contas_dir is not None else None)
+        # Fase 10: Binance Spot TESTNET por conta (capital de teste). Indisponível sem a chave mestra do cofre.
+        self.testnet = None
+        if contas_dir is not None:
+            from palacio.exchange.contas_testnet import ContasTestnet
+            self.testnet = ContasTestnet.do_ambiente(contas_dir / "testnet", self.limits, env)
+        self.testnet_reconciliar_s = min(80, max(15, int(env.get("PALACIO_TESTNET_RECONCILIAR_S") or 60)))
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
                                  agent_timeout_s=float(env.get("PALACIO_AGENT_TIMEOUT_S") or 30),
@@ -243,7 +249,8 @@ class Service:
 
     def _replicar(self, meeting, symbol, candles, quotes, now) -> None:
         """Replica a decisão do conselho nas carteiras de conta; o motor de risco de cada uma decide de novo."""
-        if not self.contas or not meeting.get("decision"):
+        testnet = self.testnet if self.testnet and self.testnet.disponivel else None
+        if not (self.contas or testnet) or not meeting.get("decision"):
             return
         decision = Decision.model_validate(meeting["decision"])
         if decision.action not in (Action.BUY, Action.SELL, Action.CLOSE, Action.HALT):
@@ -254,7 +261,14 @@ class Service:
             log.warning("sem cotação nova para replicar nas contas; usando a do ciclo")
         p = self.broker.snapshot()
         equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items() if s in quotes)
-        self.contas.replicar(decision, quotes, now, equity)
+        if self.contas:
+            self.contas.replicar(decision, quotes, now, equity)
+        if testnet:  # mesma decisão; o motor de risco de cada conta da Testnet decide de novo
+            try:
+                for r in testnet.replicar(decision, quotes, now, equity):
+                    log.info("testnet: %s %s -> %s", r["acao"], r["symbol"], r["resultado"])
+            except Exception:
+                log.exception("falha ao replicar a decisão na Testnet")
 
     def _on_order(self, decision, result, fill, origin) -> None:
         """Eventos de risco e de ordem, gravados na mesma transação da execução."""
@@ -362,8 +376,19 @@ class Service:
         return meetings
 
     # ---- execução contínua ----
+    def vigiar_testnet(self, reconciliar: bool) -> dict | None:
+        """Fase 10: proteção, perda diária e (periodicamente) reconciliação das contas da Testnet."""
+        if not (self.testnet and self.testnet.disponivel):
+            return None
+        self.testnet.vigiar()
+        if not reconciliar:
+            return None
+        r = self.testnet.reconciliar_todas()
+        self.store.beat("testnet", "error" if r["divergentes"] else "ok", json.dumps(r))
+        return r
+
     def _monitor(self) -> None:
-        last_clock = 0.0
+        last_clock, last_reconcile = 0.0, 0.0
         while not self._stop.is_set():
             try:
                 if time.monotonic() - last_clock > 600 or self.clock_skew is None:
@@ -379,6 +404,13 @@ class Service:
                                     self.stream.last_error or f"reconexões: {self.stream.reconnects}")
             except Exception:
                 log.exception("falha na vigilância das posições")
+            try:
+                due = time.monotonic() - last_reconcile > self.testnet_reconciliar_s
+                if due:
+                    last_reconcile = time.monotonic()
+                self.vigiar_testnet(due)
+            except Exception:
+                log.exception("falha na vigilância da Testnet")
             self._stop.wait(self.monitor_seconds)
 
     def run_forever(self) -> None:

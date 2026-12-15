@@ -3,6 +3,12 @@
 Backend oficial na `main` (33cab58). Integração com o frontend do Lovable: branch `integration/lovable-frontend`.
 **Dinheiro real: não existe caminho no código. Backend ainda não publicado na internet.**
 
+## Fase 10 — Binance Spot Testnet por conta (14/12/2026, branch `claude/fase-10-binance-testnet`)
+Somente capital de teste; host travado em `testnet.binance.vision`, sem rota de saque. Credenciais cifradas por conta,
+risco por conta (limites só mais restritos), duplicidade, reconciliação, limite diário, parada por conta, 2FA.
+34 testes com corretora falsa; suíte completa verde. Evidência com chave real da Testnet: **pendente do proprietário**.
+Detalhes e pendências: `docs/fase-10/BINANCE_TESTNET.md`; contrato do Lovable: `docs/fase-10/CONTRATO_BINANCE_TESTNET.md`.
+
 ## Auditoria de rentabilidade (13/12/2026, branch `research/profitability-audit`)
 Replay do código de produção sobre 5 anos de candles reais de 1 h (BTCUSDT e ETHUSDT), com protocolo e teste final
 reservados antes dos dados. Relatórios em `docs/auditoria/`. Nenhum código de produção alterado.
