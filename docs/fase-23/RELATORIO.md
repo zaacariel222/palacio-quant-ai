@@ -107,3 +107,21 @@ Nenhum agente foi removido. Rejeitado: **aumentar o orçamento de IA**, porque n
 ## 10. Bloqueios
 
 Nenhum técnico. A implantação depende de autorização.
+
+## Implantação (autorizada pelo proprietário em 15/12/2026)
+
+**Como foi feita, às 21:28 UTC:**
+- imagem `53dc60e` em API, worker e Telegram, com `PALACIO_IA_SO_OPORTUNIDADE=1` no `.env` da VPS;
+- os três ficaram saudáveis e `/health` respondeu 200;
+- **API e worker agora rodam a mesma versão.** A diferença de versões anotada na Fase 21 foi resolvida.
+
+**Primeira reunião depois da implantação (22:00 UTC):**
+
+| Ativo | Situação | O que aconteceu | Custo |
+|---|---|---|---|
+| BTCUSDT | TREND sem nova alta, sem posição | conselho **não chamado**; WAIT pela regra | US$ 0,0005 (só ORACLE e PULSE) |
+| ETHUSDT | **TREND virou BUY**, nova alta | conselho **consultado uma vez**; WAIT ("sem confirmação de VOLUME nem EINSTEIN, SMA10≈SMA30") | US$ 0,036 |
+
+**Como voltar atrás, se precisar (rollback):**
+- trocar no `.env` para `PALACIO_IA_SO_OPORTUNIDADE=0` e recriar o worker; ou
+- voltar à imagem `palacio-quant-ai:reserva-76d4f3f`, junto com `.env.bak-fase23` e o checkout em `76d4f3f`.
