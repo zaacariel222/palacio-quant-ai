@@ -53,6 +53,18 @@ def http_post(url: str, headers: dict, body: dict, timeout: float, sleep=None) -
     raise AIError("falha de rede")
 
 
+def http_get(url: str, headers: dict, timeout: float) -> dict:
+    """GET sem nova tentativa: usado só para verificar a conexão (rotas que não cobram)."""
+    request = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise AIError(f"HTTP {e.code}" + (" (chave recusada)" if e.code in (401, 403) else "")) from None
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        raise AIError(f"falha de rede ou resposta inválida: {type(e).__name__}") from None
+
+
 # nome: (variável da chave, formato, URL padrão)
 PROVIDERS = {
     "claude": ("ANTHROPIC_API_KEY", "anthropic", "https://api.anthropic.com/v1/messages"),
@@ -64,14 +76,25 @@ PROVIDERS = {
 
 
 class Provider:
-    def __init__(self, name: str, env: Mapping[str, str] | None = None, post: Post = http_post):
+    def __init__(self, name: str, env: Mapping[str, str] | None = None, post: Post = http_post, get=http_get):
         env = os.environ if env is None else env
         key_var, self.style, url = PROVIDERS[name]
-        self.name, self._post = name, post
+        self.name, self._post, self._get = name, post, get
         self.model = env.get(f"PALACIO_MODEL_{name.upper()}", "")
         self._key = env.get(key_var, "") if key_var else ""
         self.url = env.get("PALACIO_LOCAL_URL", "") if name == "local" else url
         self.configured = bool(self.url and (self._key or key_var is None))  # o modelo pode vir da rota
+
+    def ping(self, timeout: float) -> None:
+        """Fase 12: confirma chave e rede sem consumir tokens. Só a Anthropic tem rota gratuita conhecida aqui."""
+        if not self.configured:
+            raise AIError(f"{self.name} desconectado")
+        if self.style != "anthropic":
+            raise AIError("verificação gratuita não disponível para este provedor")
+        data = self._get(self.url.rsplit("/", 1)[0] + "/models?limit=1",
+                         {"x-api-key": self._key, "anthropic-version": "2023-06-01"}, timeout)
+        if not isinstance(data, dict) or "data" not in data:
+            raise AIError("resposta inesperada do provedor")
 
     def complete(self, system: str, user: str, max_tokens: int, timeout: float,
                  model: str | None = None) -> Completion:
@@ -80,7 +103,9 @@ class Provider:
             raise AIError(f"{self.name} desconectado")
         if self.style == "anthropic":
             headers = {"x-api-key": self._key, "anthropic-version": "2023-06-01"}
+            # Fase 12: esforço baixo (o raciocínio conta dentro de max_tokens; o custo nunca passa da reserva).
             body = {"model": model, "max_tokens": max_tokens, "system": system,
+                    "output_config": {"effort": "low"},
                     "messages": [{"role": "user", "content": user}]}
             url = self.url
         elif self.style == "gemini":
@@ -99,6 +124,10 @@ class Provider:
         data = self._post(url, headers, body, timeout)
         try:
             if self.style == "anthropic":
+                if data.get("stop_reason") in ("refusal", "max_tokens"):
+                    # Já foi cobrada: devolve o consumo para registrar, e o texto vazio cai em "formato inválido".
+                    return Completion(text="", input_tokens=data["usage"]["input_tokens"],
+                                      output_tokens=data["usage"]["output_tokens"], provider=self.name, model=model)
                 text = "".join(b["text"] for b in data["content"] if b["type"] == "text")
                 used = data["usage"]["input_tokens"], data["usage"]["output_tokens"]
             elif self.style == "gemini":

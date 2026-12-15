@@ -328,3 +328,15 @@ def test_evaluation_and_muse_routes(client):
                  "/api/ai/performance", "/api/office", "/api/system/services", "/api/history?limit=5"):
         assert client.get(path, headers=bearer()).status_code == 200, path
     assert client.get("/metrics").status_code == 404
+
+
+def test_fase12_admin_da_ia_por_papel(client):
+    assert client.get("/api/ai/admin", headers=bearer("operador")).status_code == 403
+    r = client.get("/api/ai/admin", headers=bearer("administrador"))
+    assert r.status_code == 200
+    corpo = r.json()
+    assert {"provedores", "travas", "hoje", "mes", "alertas", "agentes"} <= set(corpo)
+    assert set(corpo["agentes"]) >= {"SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS"}
+    assert client.post("/api/ai/verificar", headers=bearer("administrador")).status_code == 403
+    v = client.post("/api/ai/verificar", headers=bearer("proprietario"))
+    assert v.status_code == 200 and v.json()["ok"] is False      # sem chave: não acessa a rede

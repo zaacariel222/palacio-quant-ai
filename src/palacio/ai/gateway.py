@@ -53,6 +53,8 @@ class Budget(BaseModel):
     paid_calls_authorized: bool = False
     daily_cost_usd: float = Field(0.0, ge=0, le=1000)
     daily_tokens: int = Field(500_000, ge=0)
+    # Fase 12: teto mensal do painel (nunca acima de PALACIO_AI_MAX_MONTHLY_USD do servidor).
+    monthly_cost_usd: float = Field(20.0, ge=0, le=10000)
 
 
 INSTRUCTIONS = (
@@ -142,6 +144,8 @@ class Gateway:
             return "teto PALACIO_AI_MAX_DAILY_USD não definido no servidor"
         if self.max_monthly_usd is not None and self.max_monthly_usd <= 0:
             return "teto PALACIO_AI_MAX_MONTHLY_USD não definido no servidor"
+        if self.monthly_ceiling is not None and self.monthly_ceiling <= 0:
+            return "orçamento mensal zerado no painel"
         if not self.budget().paid_calls_authorized:
             return "chamadas pagas não autorizadas pelo proprietário"
         return None if self.cost_ceiling > 0 else "orçamento diário zerado"
@@ -166,6 +170,54 @@ class Gateway:
         reasons = [f"{p.name}: {self.blocked(p, m)}" for p, m in self._targets(agent)]
         return "; ".join(r for r in reasons) or "nenhum modelo configurado"
 
+    @property
+    def monthly_ceiling(self) -> float | None:
+        """Menor entre o teto mensal do servidor e o do painel. None = servidor não exige (testes)."""
+        if self.max_monthly_usd is None:
+            return None
+        return min(self.max_monthly_usd, self.budget().monthly_cost_usd)
+
+    def month_report(self, now: datetime | None = None) -> dict:
+        """Consumo do mês por agente: chamadas, falhas, custo, tokens e latência (média e p95) das chamadas ok."""
+        month = (now or utcnow()).date().isoformat()[:7]
+        rows = self.store.db.execute(
+            "SELECT agent, status, tokens, cost_usd, latency_ms, at FROM ai_calls WHERE day LIKE ? ORDER BY id",
+            (month + "%",))
+        agents: dict[str, dict] = {}
+        for agent, status, tokens, cost, latency, at in rows:
+            a = agents.setdefault(agent, {"chamadas": 0, "ok": 0, "falhas": 0, "formato_invalido": 0,
+                                          "reservadas": 0, "tokens": 0, "custo_usd": 0.0, "_lat": [],
+                                          "ultima": None, "ultimo_status": None})
+            a["chamadas"] += 1
+            a["tokens"] += int(tokens or 0)
+            a["custo_usd"] += float(cost or 0)
+            key = {"ok": "ok", "falha": "falhas", "formato_invalido": "formato_invalido"}.get(status, "reservadas")
+            a[key] += 1
+            if status == "ok" and latency:
+                a["_lat"].append(int(latency))
+            a["ultima"], a["ultimo_status"] = at, status
+        for a in agents.values():
+            lat = sorted(a.pop("_lat"))
+            a["latencia_media_ms"] = round(sum(lat) / len(lat)) if lat else None
+            a["latencia_p95_ms"] = lat[min(len(lat) - 1, int(0.95 * len(lat)))] if lat else None
+            a["taxa_de_falha"] = round((a["falhas"] + a["formato_invalido"]) / a["chamadas"], 4)
+        return {"mes": month, "custo_usd": sum(a["custo_usd"] for a in agents.values()),
+                "teto_mensal_usd": self.monthly_ceiling, "por_agente": agents}
+
+    def check_provider(self, name: str = "claude") -> dict:
+        """Verifica a conexão sem gerar cobrança (lista de modelos). Sem chave, nem acessa a rede."""
+        provider = self.providers[name]
+        if not provider.configured:
+            return {"provedor": name, "ok": False, "motivo": "chave ausente no servidor", "latencia_ms": None}
+        started = time.perf_counter()
+        try:
+            provider.ping(self.limits["timeout_seconds"])
+            return {"provedor": name, "ok": True, "motivo": None,
+                    "latencia_ms": round((time.perf_counter() - started) * 1000)}
+        except AIError as exc:
+            return {"provedor": name, "ok": False, "motivo": str(exc),
+                    "latencia_ms": round((time.perf_counter() - started) * 1000)}
+
     # ---- consumo ----
     def usage(self, now: datetime | None = None) -> dict:
         day = (now or utcnow()).date().isoformat()
@@ -187,8 +239,8 @@ class Gateway:
         ceiling = self.cost_ceiling
         if ceiling > 0 and spent["cost_usd"] >= threshold * ceiling:
             out.append(f"IA: US$ {spent['cost_usd']:.4f} de US$ {ceiling:.2f} do teto diário")
-        if self.max_monthly_usd and self.month_cost(now) >= threshold * self.max_monthly_usd:
-            out.append(f"IA: US$ {self.month_cost(now):.4f} de US$ {self.max_monthly_usd:.2f} do teto mensal")
+        if self.monthly_ceiling and self.month_cost(now) >= threshold * self.monthly_ceiling:
+            out.append(f"IA: US$ {self.month_cost(now):.4f} de US$ {self.monthly_ceiling:.2f} do teto mensal")
         for agent, used in spent["by_agent"].items():
             if agent in AI_AGENTS:
                 cfg = self.agent_config(agent)
@@ -214,7 +266,7 @@ class Gateway:
                 raise AIError(f"orçamento diário de tokens de {agent} esgotado")
             if cost and spent["cost_usd"] + cost > self.cost_ceiling:
                 raise AIError("orçamento diário de IA esgotado")
-            if cost and self.max_monthly_usd is not None and self.month_cost(now) + cost > self.max_monthly_usd:
+            if cost and self.monthly_ceiling is not None and self.month_cost(now) + cost > self.monthly_ceiling:
                 raise AIError("orçamento mensal de IA esgotado")
             if cost and mine["cost_usd"] + cost > config.daily_cost_usd:
                 raise AIError(f"orçamento diário de custo de {agent} esgotado")
