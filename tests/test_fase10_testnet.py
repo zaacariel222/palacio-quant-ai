@@ -455,3 +455,41 @@ def test_fase15_carteira_gravada_com_residuo_e_corrigida_sem_parar_a_conta(api, 
     r = conta.reconciliar(idade_min=0)
     assert r["ok"] and any("resíduo não negociável" in x for x in r["resolvidas"]) and not conta.parada
     assert not conta.carteira().positions
+
+
+def test_circuit_breaker_de_perdas_seguidas_na_conta(api, svc, fake, monkeypatch):
+    """Fase 21: três stop-loss seguidos na conta da Testnet bloqueiam novas compras durante o resfriamento
+    (regra de código, sem agente), sem parar a conta nem atingir o limite diário."""
+    import palacio.exchange.contas_testnet as ct
+    relogio = [utcnow()]
+    monkeypatch.setattr(ct, "utcnow", lambda: relogio[0])     # o relógio da conta avança junto com o teste
+    ligar(api, A, KA, SA)
+    conta = svc.testnet.de("conta-a")
+
+    def compra(i):
+        quando = relogio[0]
+        ev = Evidence(statement="cotação", source="teste", observed_at=quando, kind=Kind.FACT)
+        d = Decision(action=Action.BUY, symbol="BTCUSDT", quantity=D("0.02"), price=D("50000"),
+                     rationale="conselho (teste)", evidence=(ev,), created_at=quando,
+                     valid_until=quando + timedelta(seconds=120), dedupe_key=f"perda-{i}")
+        q = {"BTCUSDT": Quote(symbol="BTCUSDT", price=D("50000"), volatility_pct=D("2"), observed_at=quando,
+                              source="publico")}
+        return svc.testnet.replicar(d, q, quando, D("10000"))[0]
+
+    svc.testnet.vigiar()                                     # início do dia
+    for i in range(3):
+        fake.precos["BTCUSDT"] = D("50000")
+        r = compra(i)
+        assert r["resultado"] != "recusada", r
+        fake.precos["BTCUSDT"] = D("47000")                  # -6%: abaixo do stop-loss de 3%
+        svc.testnet.vigiar()
+        assert not conta.carteira().positions
+        relogio[0] += timedelta(minutes=10)                  # respeita o intervalo mínimo entre compras
+    assert conta.carteira().consecutive_losses == 3
+    assert not conta.parada                                  # três perdas pequenas não atingem a perda diária de 3%
+    fake.precos["BTCUSDT"] = D("50000")
+    quarta = compra(3)
+    assert quarta["resultado"] == "recusada"
+    assert any("circuit breaker" in m for m in quarta["motivos"]), quarta
+    relogio[0] += timedelta(minutes=241)                     # passado o resfriamento de 240 min, volta a comprar
+    assert compra(4)["resultado"] != "recusada"

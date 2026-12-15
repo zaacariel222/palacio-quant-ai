@@ -100,6 +100,44 @@ Para corrigir é preciso uma **decisão do proprietário**. Pela regra vigente, 
 - **Detalhe visual, não corrigido porque o visual está congelado:** os valores da Testnet aparecem com 16 casas decimais.
 - **Comportamento esperado:** a sessão do login oficial fica só na memória da aba, então recarregar a página volta à tela de login.
 
+### Pendências da Fase 21 resolvidas (15/12/2026, 17:45–18:10 UTC)
+
+**Restauração do banco testada**
+
+- O dump de 15/12 às 14:19 foi restaurado num Postgres temporário, sem rede e já removido.
+- As 20 tabelas voltaram. Os eventos ficaram em **3.438, exatamente o número da produção até o horário do backup**.
+
+**Falha encontrada: a Testnet nunca tinha sido copiada no backup**
+
+- O contêiner `backup-contas` rodava uma imagem de 14/12, anterior à Fase 10, que copiava só as carteiras de simulação.
+- **Correção:** só esse contêiner foi recriado com a imagem atual. API, worker, Telegram e laboratório não foram tocados.
+- **Resultado do novo backup (`contas-20261215T174913Z`):**
+  - inclui `testnet/`;
+  - a integridade dos 4 bancos está ok;
+  - a restauração de teste trouxe 4 ordens, 4 execuções e 21 registros de auditoria, iguais aos da produção.
+
+**Circuit breaker na Testnet coberto por teste**
+
+- O novo teste `test_circuit_breaker_de_perdas_seguidas_na_conta` reproduz a sequência completa:
+  1. três stop-loss seguidos;
+  2. a quarta compra é recusada ("circuit breaker: perdas consecutivas");
+  3. a conta não para e o limite diário não é atingido;
+  4. depois de 240 min, a compra volta a ser permitida.
+- Rodou junto com `test_fase10_testnet`, `test_risk` e `test_protection`: **78 aprovados**.
+  - O ambiente foi um contêiner descartável da imagem da produção, com pytest e httpx instalados só dentro dele.
+- **A conta real da Testnet já tem 2 perdas seguidas**, vindas dos testes técnicos. A próxima perda aciona o resfriamento de 240 min, como previsto.
+
+**Achados novos**
+
+- A venv local `audit/.venv` não tem `fastapi` nem `cryptography`. Nela, os testes da Testnet e da API são **pulados em silêncio**, então um "suíte aprovada" vindo dessa venv não cobre essas partes.
+- **Versões diferentes em produção:**
+  - o worker roda a imagem `498b7cc`, enquanto a API roda `76d4f3f`;
+  - não foi alterado, para não interromper os agentes;
+  - alinhar exige uma janela combinada.
+- Existe outro banco de Testnet fora do volume, em `/opt/palacio-binance-dados/contas/testnet/`, vindo do checkout antigo. Ele não entra no backup e não foi apagado.
+
+**Ainda pendente:** não há cópia dos backups fora da VPS. Isso depende de o proprietário escolher onde guardá-la, sem custo.
+
 ## Falha 2: o teto mensal de IA será atingido no meio do mês
 
 - **Gasto até agora:** em 15/12 (a IA começou às 04:00 UTC) foram US$ 0,4117 em 72 chamadas e 256 mil tokens.
@@ -175,8 +213,8 @@ O custo do plano da VPS não foi consultado; precisa ser informado pelo propriet
 ## Critérios que ainda impedem a conclusão técnica
 
 1. Conectar a web ao backend real. Depende da decisão sobre o DNS.
-2. Ter cópia de backup fora da VPS (sem contratar serviço pago) e um teste de restauração registrado.
-3. Ter teste de ponta a ponta do circuit breaker e da perda diária na Testnet.
+2. Ter cópia de backup fora da VPS (sem contratar serviço pago). O teste de restauração foi feito em 15/12.
+3. ~~Ter teste de ponta a ponta do circuit breaker e da perda diária na Testnet~~: feito em 15/12 (78 aprovados).
 4. ~~Validar a Central, a carteira, a Testnet e o WebSocket com o login do proprietário~~: feito em 15/12 às 17:45 UTC.
 
 A viabilidade financeira é uma questão **separada** (Fases 22 a 25). Hoje não existe estratégia aprovada nem vantagem estatística demonstrada.
