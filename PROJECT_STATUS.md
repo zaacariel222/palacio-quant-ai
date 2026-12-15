@@ -1,5 +1,10 @@
 # Estado do projeto — atualizado em 14/12/2026
 
+## Fase 12 — inteligência e operação (15/12/2026)
+
+Implantada (API/trabalhador 84a3b80, laboratório com famílias novas, frontend). Ver
+docs/fase-12/RELATORIO_EXECUTIVO.md e docs/fase-12/AUDITORIA_AGENTES_E_REDUNDANCIA.md. Suíte 263/8.
+
 ## Revisão da Fase 11 — research/fase11-reconciliacao
 
 Integrada e implantada em 15/12/2026 (5c357c1): suíte 245/8; checkpoints preservados na VPS (1 280 lotes intactos,
