@@ -69,3 +69,19 @@ Toda família reprovada vai para o relatório com os seus números. Nada é esco
 ## 7. Resultado esperado, declarado antes
 
 Pela Fase 22 (tendência sem vantagem significativa depois dos custos) e pela 24-B (as regras atuais têm profit factor de 1,06 a 1,13 em 8 anos), o resultado esperado é que **nenhuma ou no máximo uma** família seja aprovada. Se nenhuma passar, a decisão é WAIT, que já é o estado atual.
+
+## Emenda 1 (16/12/2026): detalhes de implementação, fixados antes de qualquer dado real deste universo
+
+Registrada **antes** de rodar o desenvolvimento ou a confirmação com dados reais. Nenhuma linha dos dados de 4 h foi lida por um teste até aqui. Arquivos: `motor_v2.py` e `lab_v2.py`.
+
+1. **Carteira:** 10 vagas de 1/10 cada, rebalanceadas a pesos iguais por vaga a cada barra. O custo incide sobre o giro. Se houver mais candidatos que vagas, ficam os que já estão na carteira e depois os de maior retorno em 20 barras.
+2. **Retorno:** a posição decidida no fechamento de *t* rende de abertura t+1 a abertura t+2. Um ativo que deixa de negociar é encerrado.
+3. **Critério 3 (bootstrap):** o mesmo teste T1 da Fase 22, ou seja, bootstrap estacionário pareado da **diferença de Sharpe** contra o comprar-e-manter, sobre retornos diários, com bloco médio de 5 dias, 5000 reamostras e semente 24.
+4. **F6 (adaptativa):** troca a cada 546 barras (cerca de 3 meses), olhando 2190 barras para trás (cerca de 12 meses). Cada troca custa 2 × 0,15%. Como não tem livro próprio de operações, o critério 7 não se aplica a ela.
+5. **F7 (combinação):** média dos retornos de F1 a F4. As operações contadas são a soma das quatro.
+6. **Critério 8:** os vizinhos são os parâmetros adjacentes na grade. Para F5, o vizinho é o outro valor de R. F6 e F7 não têm vizinhos.
+7. **Validação do próprio teste, com dados sintéticos:**
+   - em passeio aleatório (sem vantagem), **nenhuma** das 7 famílias foi aprovada;
+   - com tendência persistente embutida, foram aprovadas as famílias de tendência, momentum, regime, adaptativa e combinação, todas com p_holm de 0,0014;
+   - reversão à média e rompimento de volatilidade foram reprovados, como deveriam.
+   - Ou seja, o teste rejeita o ruído e detecta uma vantagem real.
