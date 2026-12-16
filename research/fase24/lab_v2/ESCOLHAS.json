@@ -1,0 +1,231 @@
+{
+ "gerado_em": "2026-12-16T15:41:13.198026+00:00",
+ "ativos_no_dev": 314,
+ "excluidos_por_defeito": {
+  "BNXUSDT": "salto de barra +81%/-99%",
+  "COCOSUSDT": "salto de barra +88547%/-23%",
+  "DREPUSDT": "salto de barra +11997%/-55%",
+  "LUNAUSDT": "salto de barra +17212500%/-99%",
+  "OMUSDT": "salto de barra +104%/-92%",
+  "QUICKUSDT": "salto de barra +81%/-100%",
+  "RIFUSDT": "salto de barra +321%/-51%",
+  "SUNUSDT": "salto de barra +49%/-100%",
+  "VIDTUSDT": "salto de barra +99%/-95%"
+ },
+ "escolhas": {
+  "F1_tendencia": [
+   "donchian",
+   120
+  ],
+  "F2_reversao": [
+   "reversao",
+   1.5
+  ],
+  "F3_rompimento_vol": [
+   "rompimento_vol",
+   0.5
+  ],
+  "F4_momentum": [
+   "momentum",
+   168
+  ],
+  "F5_regime": [
+   "rompimento_vol",
+   0.5,
+   300
+  ]
+ },
+ "desenvolvimento": {
+  "F1_tendencia": {
+   "donchian_20": {
+    "sharpe_mediano_trimestral": -0.96,
+    "retorno_liquido_pct": -99.84,
+    "sharpe": -1.074,
+    "queda_maxima_pct": -99.99,
+    "operacoes": 3440,
+    "acerto_pct": 26.9,
+    "profit_factor": 0.872,
+    "expectativa_pct": -0.966
+   },
+   "donchian_55": {
+    "sharpe_mediano_trimestral": 0.01,
+    "retorno_liquido_pct": -67.34,
+    "sharpe": 0.192,
+    "queda_maxima_pct": -99.41,
+    "operacoes": 1297,
+    "acerto_pct": 27.8,
+    "profit_factor": 1.056,
+    "expectativa_pct": 0.599
+   },
+   "donchian_120": {
+    "sharpe_mediano_trimestral": 0.112,
+    "retorno_liquido_pct": -26.07,
+    "sharpe": 0.419,
+    "queda_maxima_pct": -96.16,
+    "operacoes": 630,
+    "acerto_pct": 28.4,
+    "profit_factor": 1.277,
+    "expectativa_pct": 3.939
+   }
+  },
+  "F2_reversao": {
+   "reversao_1.5": {
+    "sharpe_mediano_trimestral": -0.223,
+    "retorno_liquido_pct": -66.33,
+    "sharpe": -0.114,
+    "queda_maxima_pct": -86.96,
+    "operacoes": 5164,
+    "acerto_pct": 55.8,
+    "profit_factor": 0.953,
+    "expectativa_pct": -0.119
+   },
+   "reversao_2.0": {
+    "sharpe_mediano_trimestral": -0.36,
+    "retorno_liquido_pct": -12.47,
+    "sharpe": 0.185,
+    "queda_maxima_pct": -79.79,
+    "operacoes": 3428,
+    "acerto_pct": 54.1,
+    "profit_factor": 1.022,
+    "expectativa_pct": 0.055
+   },
+   "reversao_2.5": {
+    "sharpe_mediano_trimestral": -1.516,
+    "retorno_liquido_pct": -53.21,
+    "sharpe": -0.346,
+    "queda_maxima_pct": -78.4,
+    "operacoes": 1661,
+    "acerto_pct": 49.5,
+    "profit_factor": 0.879,
+    "expectativa_pct": -0.351
+   }
+  },
+  "F3_rompimento_vol": {
+   "rompimento_vol_0.5": {
+    "sharpe_mediano_trimestral": 0.334,
+    "retorno_liquido_pct": -45.64,
+    "sharpe": 0.224,
+    "queda_maxima_pct": -98.24,
+    "operacoes": 3996,
+    "acerto_pct": 37.7,
+    "profit_factor": 1.025,
+    "expectativa_pct": 0.128
+   },
+   "rompimento_vol_1.0": {
+    "sharpe_mediano_trimestral": 0.256,
+    "retorno_liquido_pct": 76.66,
+    "sharpe": 0.559,
+    "queda_maxima_pct": -94.74,
+    "operacoes": 3343,
+    "acerto_pct": 36.2,
+    "profit_factor": 1.086,
+    "expectativa_pct": 0.435
+   }
+  },
+  "F4_momentum": {
+   "momentum_42": {
+    "sharpe_mediano_trimestral": 0.305,
+    "retorno_liquido_pct": 1.07,
+    "sharpe": 0.564,
+    "queda_maxima_pct": -94.83,
+    "operacoes": 1606,
+    "acerto_pct": 37.7,
+    "profit_factor": 1.114,
+    "expectativa_pct": 0.984
+   },
+   "momentum_168": {
+    "sharpe_mediano_trimestral": 0.983,
+    "retorno_liquido_pct": 118.98,
+    "sharpe": 0.713,
+    "queda_maxima_pct": -90.28,
+    "operacoes": 780,
+    "acerto_pct": 38.3,
+    "profit_factor": 1.298,
+    "expectativa_pct": 3.386
+   }
+  },
+  "F5_regime": {
+   "donchian_120_R300": {
+    "sharpe_mediano_trimestral": 0.761,
+    "retorno_liquido_pct": 1425.32,
+    "sharpe": 1.313,
+    "queda_maxima_pct": -61.14,
+    "operacoes": 758,
+    "acerto_pct": 30.7,
+    "profit_factor": 1.956,
+    "expectativa_pct": 6.107
+   },
+   "donchian_120_R1200": {
+    "sharpe_mediano_trimestral": -0.126,
+    "retorno_liquido_pct": 268.83,
+    "sharpe": 0.819,
+    "queda_maxima_pct": -83.16,
+    "operacoes": 519,
+    "acerto_pct": 30.1,
+    "profit_factor": 1.796,
+    "expectativa_pct": 7.529
+   },
+   "reversao_1.5_R300": {
+    "sharpe_mediano_trimestral": -0.798,
+    "retorno_liquido_pct": 5.9,
+    "sharpe": 0.276,
+    "queda_maxima_pct": -63.7,
+    "operacoes": 3860,
+    "acerto_pct": 56.6,
+    "profit_factor": 1.046,
+    "expectativa_pct": 0.102
+   },
+   "reversao_1.5_R1200": {
+    "sharpe_mediano_trimestral": -0.163,
+    "retorno_liquido_pct": 5.65,
+    "sharpe": 0.291,
+    "queda_maxima_pct": -58.74,
+    "operacoes": 3075,
+    "acerto_pct": 56.0,
+    "profit_factor": 1.045,
+    "expectativa_pct": 0.112
+   },
+   "rompimento_vol_0.5_R300": {
+    "sharpe_mediano_trimestral": 1.148,
+    "retorno_liquido_pct": 3166.93,
+    "sharpe": 1.685,
+    "queda_maxima_pct": -69.68,
+    "operacoes": 2405,
+    "acerto_pct": 42.3,
+    "profit_factor": 1.427,
+    "expectativa_pct": 1.835
+   },
+   "rompimento_vol_0.5_R1200": {
+    "sharpe_mediano_trimestral": -0.071,
+    "retorno_liquido_pct": 430.3,
+    "sharpe": 0.974,
+    "queda_maxima_pct": -73.72,
+    "operacoes": 1993,
+    "acerto_pct": 39.7,
+    "profit_factor": 1.256,
+    "expectativa_pct": 1.296
+   },
+   "momentum_168_R300": {
+    "sharpe_mediano_trimestral": 0.841,
+    "retorno_liquido_pct": 1133.67,
+    "sharpe": 1.235,
+    "queda_maxima_pct": -71.39,
+    "operacoes": 983,
+    "acerto_pct": 33.9,
+    "profit_factor": 1.647,
+    "expectativa_pct": 3.978
+   },
+   "momentum_168_R1200": {
+    "sharpe_mediano_trimestral": 0.6,
+    "retorno_liquido_pct": 314.7,
+    "sharpe": 0.855,
+    "queda_maxima_pct": -70.9,
+    "operacoes": 652,
+    "acerto_pct": 35.7,
+    "profit_factor": 1.515,
+    "expectativa_pct": 4.169
+   }
+  }
+ },
+ "regra": "melhor Sharpe líquido mediano nas 12 janelas trimestrais de 2020–2022 (empate: ordem alfabética)"
+}
