@@ -1,0 +1,718 @@
+{
+ "tipo": "DIAGNÓSTICO — dados 2023–2026 já examinados; não é confirmação independente",
+ "gerado_em": "2026-12-16T17:25:58.182391+00:00",
+ "escolhas_congeladas": {
+  "F1_tendencia": [
+   "donchian",
+   120
+  ],
+  "F2_reversao": [
+   "reversao",
+   1.5
+  ],
+  "F3_rompimento_vol": [
+   "rompimento_vol",
+   0.5
+  ],
+  "F4_momentum": [
+   "momentum",
+   168
+  ],
+  "F5_regime": [
+   "rompimento_vol",
+   0.5,
+   300
+  ]
+ },
+ "ambiente": {
+  "ativos": 314,
+  "vivos_no_inicio": 280,
+  "mediana_do_retorno_por_ativo_no_periodo_pct": -82.4,
+  "fracao_de_ativos_com_retorno_positivo_pct": 9.2,
+  "comprar_e_manter_sem_rebalanceamento_pct": -44.8,
+  "por_ano": {
+   "2023": {
+    "mediana_dos_ativos_pct": 56.4,
+    "fracao_de_ativos_em_alta_pct": 82.5
+   },
+   "2024": {
+    "mediana_dos_ativos_pct": -12.3,
+    "fracao_de_ativos_em_alta_pct": 38.2
+   },
+   "2025": {
+    "mediana_dos_ativos_pct": -76.6,
+    "fracao_de_ativos_em_alta_pct": 4.5
+   },
+   "2026": {
+    "mediana_dos_ativos_pct": -63.5,
+    "fracao_de_ativos_em_alta_pct": 4.1
+   }
+  },
+  "barras_ausentes_no_meio_das_series": 49,
+  "ativos_hoje_BREAK": 107
+ },
+ "familias": {
+  "F1_tendencia": {
+   "motor_v2_retorno_pct": -99.22,
+   "motor_v2_operacoes": 825,
+   "referencia_pesos_como_v2_pct": -99.23,
+   "referencia_pesos_cobrando_reajuste_pct": -99.38,
+   "referencia_unidades_sem_rebalanceamento": {
+    "retorno_pct": -99.03,
+    "queda_maxima_pct": -99.39,
+    "operacoes": 822,
+    "acerto_pct": 22.6,
+    "profit_factor": 0.634,
+    "media_por_operacao_pct": -5.235,
+    "mediana_por_operacao_pct": -12.518,
+    "taxas_pagas_em_fracao_do_capital_inicial": 0.0759,
+    "exposicao_media_pct": 94.3,
+    "posicoes_medias": 9.56
+   },
+   "referencia_unidades_sem_taxa_pct": -98.86,
+   "referencia_unidades_mais_0,1%_deslizamento_pct": -99.16,
+   "decomposicao_unidades": {
+    "ativos_hoje_BREAK_(deslistados)": {
+     "operacoes": 209,
+     "resultado_em_capital_inicial": -0.6369,
+     "media_por_operacao_pct": -10.68
+    },
+    "ativos_hoje_TRADING": {
+     "operacoes": 613,
+     "resultado_em_capital_inicial": -0.3534,
+     "media_por_operacao_pct": -3.38
+    },
+    "idade_<180_dias": {
+     "operacoes": 7,
+     "resultado_em_capital_inicial": -0.0296,
+     "media_por_operacao_pct": -6.88
+    },
+    "idade_180_a_730_dias": {
+     "operacoes": 99,
+     "resultado_em_capital_inicial": -0.1236,
+     "media_por_operacao_pct": -3.14
+    },
+    "idade_>=730_dias": {
+     "operacoes": 716,
+     "resultado_em_capital_inicial": -0.837,
+     "media_por_operacao_pct": -5.51
+    },
+    "liquidez_quintil_1_(1=menor)": {
+     "operacoes": 165,
+     "resultado_em_capital_inicial": 0.1214,
+     "media_por_operacao_pct": 2.86
+    },
+    "liquidez_quintil_2_(1=menor)": {
+     "operacoes": 164,
+     "resultado_em_capital_inicial": -0.0811,
+     "media_por_operacao_pct": -5.67
+    },
+    "liquidez_quintil_3_(1=menor)": {
+     "operacoes": 164,
+     "resultado_em_capital_inicial": -0.0459,
+     "media_por_operacao_pct": -6.69
+    },
+    "liquidez_quintil_4_(1=menor)": {
+     "operacoes": 164,
+     "resultado_em_capital_inicial": -0.1411,
+     "media_por_operacao_pct": -5.13
+    },
+    "liquidez_quintil_5_(1=menor)": {
+     "operacoes": 165,
+     "resultado_em_capital_inicial": -0.8435,
+     "media_por_operacao_pct": -11.55
+    },
+    "liquidez_limites_usdt_por_4h": [
+     589741,
+     1435574,
+     2825500,
+     6558511
+    ],
+    "10_piores_ativos": [
+     {
+      "ativo": "PERPUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0735
+     },
+     {
+      "ativo": "ONTUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0722
+     },
+     {
+      "ativo": "KMDUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0673
+     },
+     {
+      "ativo": "ZRXUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.054
+     },
+     {
+      "ativo": "POWRUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0496
+     },
+     {
+      "ativo": "DEGOUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.047
+     },
+     {
+      "ativo": "ALPHAUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0462
+     },
+     {
+      "ativo": "AMPUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.043
+     },
+     {
+      "ativo": "COSUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.041
+     },
+     {
+      "ativo": "ANKRUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0406
+     }
+    ],
+    "soma_dos_10_piores": -0.5345,
+    "soma_de_todos": -0.9903
+   },
+   "sinal_reescrito_identico": true
+  },
+  "F2_reversao": {
+   "motor_v2_retorno_pct": -93.52,
+   "motor_v2_operacoes": 7131,
+   "referencia_pesos_como_v2_pct": -93.59,
+   "referencia_pesos_cobrando_reajuste_pct": -93.95,
+   "referencia_unidades_sem_rebalanceamento": {
+    "retorno_pct": -93.6,
+    "queda_maxima_pct": -94.92,
+    "operacoes": 7131,
+    "acerto_pct": 54.0,
+    "profit_factor": 0.848,
+    "media_por_operacao_pct": -0.317,
+    "mediana_por_operacao_pct": 0.335,
+    "taxas_pagas_em_fracao_do_capital_inicial": 1.0573,
+    "exposicao_media_pct": 53.6,
+    "posicoes_medias": 5.42
+   },
+   "referencia_unidades_sem_taxa_pct": -45.45,
+   "referencia_unidades_mais_0,1%_deslizamento_pct": -98.46,
+   "decomposicao_unidades": {
+    "ativos_hoje_BREAK_(deslistados)": {
+     "operacoes": 1578,
+     "resultado_em_capital_inicial": -0.2676,
+     "media_por_operacao_pct": -0.29
+    },
+    "ativos_hoje_TRADING": {
+     "operacoes": 5553,
+     "resultado_em_capital_inicial": -0.6684,
+     "media_por_operacao_pct": -0.32
+    },
+    "idade_<180_dias": {
+     "operacoes": 122,
+     "resultado_em_capital_inicial": -0.0923,
+     "media_por_operacao_pct": -0.61
+    },
+    "idade_180_a_730_dias": {
+     "operacoes": 1021,
+     "resultado_em_capital_inicial": -0.2397,
+     "media_por_operacao_pct": -0.36
+    },
+    "idade_>=730_dias": {
+     "operacoes": 5988,
+     "resultado_em_capital_inicial": -0.6039,
+     "media_por_operacao_pct": -0.3
+    },
+    "liquidez_quintil_1_(1=menor)": {
+     "operacoes": 1426,
+     "resultado_em_capital_inicial": -0.1263,
+     "media_por_operacao_pct": -0.39
+    },
+    "liquidez_quintil_2_(1=menor)": {
+     "operacoes": 1426,
+     "resultado_em_capital_inicial": -0.1105,
+     "media_por_operacao_pct": -0.08
+    },
+    "liquidez_quintil_3_(1=menor)": {
+     "operacoes": 1426,
+     "resultado_em_capital_inicial": -0.1668,
+     "media_por_operacao_pct": -0.39
+    },
+    "liquidez_quintil_4_(1=menor)": {
+     "operacoes": 1426,
+     "resultado_em_capital_inicial": -0.222,
+     "media_por_operacao_pct": -0.34
+    },
+    "liquidez_quintil_5_(1=menor)": {
+     "operacoes": 1427,
+     "resultado_em_capital_inicial": -0.3103,
+     "media_por_operacao_pct": -0.39
+    },
+    "liquidez_limites_usdt_por_4h": [
+     146858,
+     394518,
+     1000214,
+     3149109
+    ],
+    "10_piores_ativos": [
+     {
+      "ativo": "HIGHUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0595
+     },
+     {
+      "ativo": "LINAUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0511
+     },
+     {
+      "ativo": "GHSTUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0498
+     },
+     {
+      "ativo": "CYBERUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.049
+     },
+     {
+      "ativo": "PNTUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0452
+     },
+     {
+      "ativo": "SKLUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0416
+     },
+     {
+      "ativo": "JTOUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0393
+     },
+     {
+      "ativo": "CFXUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0368
+     },
+     {
+      "ativo": "DARUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0353
+     },
+     {
+      "ativo": "SANDUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0351
+     }
+    ],
+    "soma_dos_10_piores": -0.4426,
+    "soma_de_todos": -0.936
+   }
+  },
+  "F3_rompimento_vol": {
+   "motor_v2_retorno_pct": -99.16,
+   "motor_v2_operacoes": 4775,
+   "referencia_pesos_como_v2_pct": -99.16,
+   "referencia_pesos_cobrando_reajuste_pct": -99.28,
+   "referencia_unidades_sem_rebalanceamento": {
+    "retorno_pct": -99.43,
+    "queda_maxima_pct": -99.63,
+    "operacoes": 4774,
+    "acerto_pct": 34.0,
+    "profit_factor": 0.785,
+    "media_por_operacao_pct": -0.894,
+    "mediana_por_operacao_pct": -2.693,
+    "taxas_pagas_em_fracao_do_capital_inicial": 0.34,
+    "exposicao_media_pct": 83.3,
+    "posicoes_medias": 8.36
+   },
+   "referencia_unidades_sem_taxa_pct": -97.69,
+   "referencia_unidades_mais_0,1%_deslizamento_pct": -99.78,
+   "decomposicao_unidades": {
+    "ativos_hoje_BREAK_(deslistados)": {
+     "operacoes": 1183,
+     "resultado_em_capital_inicial": -0.8696,
+     "media_por_operacao_pct": -2.39
+    },
+    "ativos_hoje_TRADING": {
+     "operacoes": 3591,
+     "resultado_em_capital_inicial": -0.1248,
+     "media_por_operacao_pct": -0.4
+    },
+    "idade_<180_dias": {
+     "operacoes": 125,
+     "resultado_em_capital_inicial": 0.0552,
+     "media_por_operacao_pct": 2.93
+    },
+    "idade_180_a_730_dias": {
+     "operacoes": 709,
+     "resultado_em_capital_inicial": -0.3513,
+     "media_por_operacao_pct": -1.07
+    },
+    "idade_>=730_dias": {
+     "operacoes": 3940,
+     "resultado_em_capital_inicial": -0.6982,
+     "media_por_operacao_pct": -0.98
+    },
+    "liquidez_quintil_1_(1=menor)": {
+     "operacoes": 955,
+     "resultado_em_capital_inicial": -0.1324,
+     "media_por_operacao_pct": -1.04
+    },
+    "liquidez_quintil_2_(1=menor)": {
+     "operacoes": 954,
+     "resultado_em_capital_inicial": -0.142,
+     "media_por_operacao_pct": -0.67
+    },
+    "liquidez_quintil_3_(1=menor)": {
+     "operacoes": 955,
+     "resultado_em_capital_inicial": -0.225,
+     "media_por_operacao_pct": -1.32
+    },
+    "liquidez_quintil_4_(1=menor)": {
+     "operacoes": 954,
+     "resultado_em_capital_inicial": -0.3143,
+     "media_por_operacao_pct": -1.18
+    },
+    "liquidez_quintil_5_(1=menor)": {
+     "operacoes": 955,
+     "resultado_em_capital_inicial": -0.1785,
+     "media_por_operacao_pct": -0.26
+    },
+    "liquidez_limites_usdt_por_4h": [
+     133852,
+     323869,
+     753361,
+     2147316
+    ],
+    "10_piores_ativos": [
+     {
+      "ativo": "REIUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0724
+     },
+     {
+      "ativo": "ALCXUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0711
+     },
+     {
+      "ativo": "XEMUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0557
+     },
+     {
+      "ativo": "HIVEUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0521
+     },
+     {
+      "ativo": "PERLUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0472
+     },
+     {
+      "ativo": "DEGOUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0461
+     },
+     {
+      "ativo": "FXSUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0442
+     },
+     {
+      "ativo": "ONGUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0441
+     },
+     {
+      "ativo": "FORTHUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0439
+     },
+     {
+      "ativo": "ONTUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0436
+     }
+    ],
+    "soma_dos_10_piores": -0.5204,
+    "soma_de_todos": -0.9943
+   }
+  },
+  "F4_momentum": {
+   "motor_v2_retorno_pct": -97.87,
+   "motor_v2_operacoes": 924,
+   "referencia_pesos_como_v2_pct": -97.88,
+   "referencia_pesos_cobrando_reajuste_pct": -98.32,
+   "referencia_unidades_sem_rebalanceamento": {
+    "retorno_pct": -98.91,
+    "queda_maxima_pct": -99.62,
+    "operacoes": 904,
+    "acerto_pct": 29.3,
+    "profit_factor": 0.721,
+    "media_por_operacao_pct": -3.52,
+    "mediana_por_operacao_pct": -9.452,
+    "taxas_pagas_em_fracao_do_capital_inicial": 0.1629,
+    "exposicao_media_pct": 97.0,
+    "posicoes_medias": 9.55
+   },
+   "referencia_unidades_sem_taxa_pct": -98.62,
+   "referencia_unidades_mais_0,1%_deslizamento_pct": -98.97,
+   "decomposicao_unidades": {
+    "ativos_hoje_BREAK_(deslistados)": {
+     "operacoes": 220,
+     "resultado_em_capital_inicial": -1.2611,
+     "media_por_operacao_pct": -9.13
+    },
+    "ativos_hoje_TRADING": {
+     "operacoes": 684,
+     "resultado_em_capital_inicial": 0.272,
+     "media_por_operacao_pct": -1.71
+    },
+    "idade_<180_dias": {
+     "operacoes": 18,
+     "resultado_em_capital_inicial": 0.1362,
+     "media_por_operacao_pct": 9.39
+    },
+    "idade_180_a_730_dias": {
+     "operacoes": 140,
+     "resultado_em_capital_inicial": 0.358,
+     "media_por_operacao_pct": 0.6
+    },
+    "idade_>=730_dias": {
+     "operacoes": 746,
+     "resultado_em_capital_inicial": -1.4833,
+     "media_por_operacao_pct": -4.6
+    },
+    "liquidez_quintil_1_(1=menor)": {
+     "operacoes": 181,
+     "resultado_em_capital_inicial": 0.4518,
+     "media_por_operacao_pct": 0.96
+    },
+    "liquidez_quintil_2_(1=menor)": {
+     "operacoes": 181,
+     "resultado_em_capital_inicial": -0.1134,
+     "media_por_operacao_pct": 1.44
+    },
+    "liquidez_quintil_3_(1=menor)": {
+     "operacoes": 180,
+     "resultado_em_capital_inicial": -0.4289,
+     "media_por_operacao_pct": -7.69
+    },
+    "liquidez_quintil_4_(1=menor)": {
+     "operacoes": 181,
+     "resultado_em_capital_inicial": -0.0105,
+     "media_por_operacao_pct": -5.67
+    },
+    "liquidez_quintil_5_(1=menor)": {
+     "operacoes": 181,
+     "resultado_em_capital_inicial": -0.8882,
+     "media_por_operacao_pct": -6.66
+    },
+    "liquidez_limites_usdt_por_4h": [
+     653592,
+     1735835,
+     3689824,
+     9482861
+    ],
+    "10_piores_ativos": [
+     {
+      "ativo": "IDUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.1251
+     },
+     {
+      "ativo": "BAKEUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.1222
+     },
+     {
+      "ativo": "ALPINEUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.1002
+     },
+     {
+      "ativo": "ERNUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0949
+     },
+     {
+      "ativo": "UMAUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0905
+     },
+     {
+      "ativo": "ZRXUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0881
+     },
+     {
+      "ativo": "BELUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0878
+     },
+     {
+      "ativo": "YGGUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0841
+     },
+     {
+      "ativo": "CTSIUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0823
+     },
+     {
+      "ativo": "AMPUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0753
+     }
+    ],
+    "soma_dos_10_piores": -0.9506,
+    "soma_de_todos": -0.9891
+   },
+   "sinal_reescrito_identico": true
+  },
+  "F5_regime": {
+   "motor_v2_retorno_pct": -84.33,
+   "motor_v2_operacoes": 2911,
+   "referencia_pesos_como_v2_pct": -84.16,
+   "referencia_pesos_cobrando_reajuste_pct": -85.29,
+   "referencia_unidades_sem_rebalanceamento": {
+    "retorno_pct": -87.37,
+    "queda_maxima_pct": -91.99,
+    "operacoes": 2910,
+    "acerto_pct": 34.4,
+    "profit_factor": 0.85,
+    "media_por_operacao_pct": -0.535,
+    "mediana_por_operacao_pct": -1.933,
+    "taxas_pagas_em_fracao_do_capital_inicial": 0.3742,
+    "exposicao_media_pct": 38.4,
+    "posicoes_medias": 3.86
+   },
+   "referencia_unidades_sem_taxa_pct": -70.16,
+   "referencia_unidades_mais_0,1%_deslizamento_pct": -92.88,
+   "decomposicao_unidades": {
+    "ativos_hoje_BREAK_(deslistados)": {
+     "operacoes": 768,
+     "resultado_em_capital_inicial": -0.8892,
+     "media_por_operacao_pct": -2.08
+    },
+    "ativos_hoje_TRADING": {
+     "operacoes": 2142,
+     "resultado_em_capital_inicial": 0.0156,
+     "media_por_operacao_pct": 0.02
+    },
+    "idade_<180_dias": {
+     "operacoes": 96,
+     "resultado_em_capital_inicial": 0.1678,
+     "media_por_operacao_pct": 4.27
+    },
+    "idade_180_a_730_dias": {
+     "operacoes": 536,
+     "resultado_em_capital_inicial": -0.2297,
+     "media_por_operacao_pct": -0.77
+    },
+    "idade_>=730_dias": {
+     "operacoes": 2278,
+     "resultado_em_capital_inicial": -0.8117,
+     "media_por_operacao_pct": -0.68
+    },
+    "liquidez_quintil_1_(1=menor)": {
+     "operacoes": 582,
+     "resultado_em_capital_inicial": -0.0771,
+     "media_por_operacao_pct": -0.34
+    },
+    "liquidez_quintil_2_(1=menor)": {
+     "operacoes": 582,
+     "resultado_em_capital_inicial": -0.1674,
+     "media_por_operacao_pct": -0.51
+    },
+    "liquidez_quintil_3_(1=menor)": {
+     "operacoes": 582,
+     "resultado_em_capital_inicial": -0.168,
+     "media_por_operacao_pct": -0.84
+    },
+    "liquidez_quintil_4_(1=menor)": {
+     "operacoes": 582,
+     "resultado_em_capital_inicial": -0.4468,
+     "media_por_operacao_pct": -0.97
+    },
+    "liquidez_quintil_5_(1=menor)": {
+     "operacoes": 582,
+     "resultado_em_capital_inicial": -0.0143,
+     "media_por_operacao_pct": -0.01
+    },
+    "liquidez_limites_usdt_por_4h": [
+     197339,
+     504732,
+     1137197,
+     3304248
+    ],
+    "10_piores_ativos": [
+     {
+      "ativo": "ALCXUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0595
+     },
+     {
+      "ativo": "REIUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0505
+     },
+     {
+      "ativo": "PERLUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0493
+     },
+     {
+      "ativo": "HIVEUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0492
+     },
+     {
+      "ativo": "LPTUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.046
+     },
+     {
+      "ativo": "XEMUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0425
+     },
+     {
+      "ativo": "STEEMUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0407
+     },
+     {
+      "ativo": "ONGUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0387
+     },
+     {
+      "ativo": "CLVUSDT",
+      "status_hoje": "BREAK",
+      "resultado_em_capital_inicial": -0.0379
+     },
+     {
+      "ativo": "ANKRUSDT",
+      "status_hoje": "TRADING",
+      "resultado_em_capital_inicial": -0.0377
+     }
+    ],
+    "soma_dos_10_piores": -0.452,
+    "soma_de_todos": -0.8737
+   }
+  }
+ }
+}
