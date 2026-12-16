@@ -1,0 +1,96 @@
+{
+ "BTCUSDT": {
+  "periodo": [
+   1546660800000,
+   1797375600000
+  ],
+  "horas": 69584,
+  "horas_trend_buy_pct": 52.1,
+  "viradas_para_buy": 1403,
+  "bloqueio_na_virada": {
+   "nenhuma": 417,
+   "so_volume": 378,
+   "so_divergencia_sma100": 177,
+   "ambas": 431
+  },
+  "horas_buy_sem_objecao_pct": 14.7,
+  "variantes": {
+   "producao_virada_sem_objecao": {
+    "operacoes": 417,
+    "acerto_pct": 31.4,
+    "media_liquida_pct": 0.07,
+    "profit_factor": 1.06,
+    "composto_pct": 3.8
+   },
+   "qualquer_hora_buy_sem_objecao": {
+    "operacoes": 997,
+    "acerto_pct": 30.6,
+    "media_liquida_pct": 0.019,
+    "profit_factor": 1.02,
+    "composto_pct": -34.7
+   },
+   "virada_ignorando_volume": {
+    "operacoes": 796,
+    "acerto_pct": 30.5,
+    "media_liquida_pct": 0.099,
+    "profit_factor": 1.1,
+    "composto_pct": 36.8
+   },
+   "cruzamento_puro": {
+    "operacoes": 1404,
+    "acerto_pct": 28.2,
+    "media_liquida_pct": -0.018,
+    "profit_factor": 0.98,
+    "composto_pct": -63.7
+   }
+  },
+  "comprar_e_manter_pct": 1057.7
+ },
+ "ETHUSDT": {
+  "periodo": [
+   1546660800000,
+   1797375600000
+  ],
+  "horas": 69584,
+  "horas_trend_buy_pct": 51.6,
+  "viradas_para_buy": 1378,
+  "bloqueio_na_virada": {
+   "nenhuma": 392,
+   "so_volume": 367,
+   "so_divergencia_sma100": 176,
+   "ambas": 443
+  },
+  "horas_buy_sem_objecao_pct": 14.2,
+  "variantes": {
+   "producao_virada_sem_objecao": {
+    "operacoes": 392,
+    "acerto_pct": 34.7,
+    "media_liquida_pct": 0.178,
+    "profit_factor": 1.13,
+    "composto_pct": 34.3
+   },
+   "qualquer_hora_buy_sem_objecao": {
+    "operacoes": 972,
+    "acerto_pct": 33.5,
+    "media_liquida_pct": 0.097,
+    "profit_factor": 1.07,
+    "composto_pct": -0.8
+   },
+   "virada_ignorando_volume": {
+    "operacoes": 760,
+    "acerto_pct": 31.4,
+    "media_liquida_pct": 0.068,
+    "profit_factor": 1.05,
+    "composto_pct": -14.5
+   },
+   "cruzamento_puro": {
+    "operacoes": 1378,
+    "acerto_pct": 30.7,
+    "media_liquida_pct": 0.013,
+    "profit_factor": 1.01,
+    "composto_pct": -64.8
+   }
+  },
+  "comprar_e_manter_pct": 777.1
+ }
+}
