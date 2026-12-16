@@ -10,8 +10,8 @@ O teste oficial (`docs/fase-24/PRE_REGISTRO.md`) continua sem mudança na estrat
 | 24-A | Auditoria de agentes, comunicação, falhas e integridade dos dados | ✅ concluída em 16/12 (`AUDITORIA_24A_24B_24E.md`) |
 | 24-B | Diagnóstico quantitativo do WAIT | ✅ concluída em 16/12 |
 | 24-E | Custos reais e ponto de equilíbrio | ✅ concluída em 16/12; falta o proprietário decidir a renovação da VPS |
-| 24-C | Laboratório V2: 7 famílias, walk-forward e confirmação fora da amostra | 🟡 pré-registrado em 16/12 (`research/fase24/lab_v2/PRE_REGISTRO.md`); dados em download |
-| 24-D | Quant Arena realista: carteiras virtuais em sombra das famílias aprovadas | 🟡 protocolo abaixo; construção depois do resultado da 24-C |
+| 24-C | Laboratório V2: 7 famílias, walk-forward e confirmação fora da amostra | ✅ concluído em 16/12: **nenhuma família aprovada (WAIT)**; todas as 7 perderam de 84% a 99% na confirmação 2023–2026 (`research/fase24/lab_v2/RESULTADO.md`) |
+| 24-D | Quant Arena realista: carteiras virtuais em sombra das famílias aprovadas | ⏸️ sem candidata aprovada: Arena suspensa até um novo pré-registro com dados inéditos aprovar alguma família |
 | 25 | Avaliação oficial a partir de 15/01/2027 | ⏳ preservada |
 
 ## Cronograma
