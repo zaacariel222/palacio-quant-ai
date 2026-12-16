@@ -21,3 +21,11 @@
 - **Correção:** commit `82f58e3`, implantado em API, worker e Telegram. Reserva: `palacio-quant-ai:reserva-53dc40a`.
 - **Conferido na Central:** "26 de 26 · 100,0% das horas".
 - **Impacto no teste:** nenhum. A correção altera só um número exibido; decisões, regras, limites e critérios do pré-registro continuam iguais, e a janela de 30 dias segue sem reinício.
+
+## Verificação de 16/12, 17:15 UTC (somente leitura, sem conclusão)
+- Commit em produção: 82f58e3. API, worker, frontend, Telegram, Postgres e Redis estão saudáveis.
+- Reuniões desde o início: 36 até 17:00 UTC, igual às esperadas ((17+1) × 2). Equity registrado 36 vezes.
+- Ordens: 0; execuções: 0.
+- IA no dia: 35 chamadas, US$ 0,0509 (limite de US$ 0,50 por dia respeitado).
+- `agent_error`: 7, todos "orçamento diário de tokens de ORACLE esgotado". É a proteção de orçamento funcionando como projetada (já registrada na 24-A); não foi alterada durante o teste.
+- Laboratório V2 (24-C) concluído em paralelo, sem tocar na operação oficial: nenhuma família aprovada (`research/fase24/lab_v2/RESULTADO.md`).

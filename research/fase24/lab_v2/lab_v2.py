@@ -115,6 +115,30 @@ def vizinhos(fam, cfg):
     return []
 
 
+NA = "não se aplica"
+
+
+def criterios(f, sh, sh_bh, mt, mbh, p_holm, dsr, por_ano, viz, ret_dobro):
+    """Os 9 critérios do pré-registro. Cada valor é True, False ou NA (Emenda 1: critério 7 não se aplica
+    à F6, que não tem livro próprio de operações; critério 8 não se aplica a F6 e F7, que não têm vizinhos)."""
+    return {
+        "1_sharpe_acima_do_comprar_e_manter": bool(sh > sh_bh),
+        "2_retorno_acima_do_caixa": bool(mt["retorno_liquido_pct"] > 0),
+        "3_bootstrap_holm_p<0,05": bool(p_holm < 0.05),
+        "4_dsr>0,95": bool(dsr > 0.95),
+        "5_positiva_em_3_de_4_anos": sum(1 for x in por_ano if x is not None and x > 0) >= 3,
+        "6_queda_menor_que_referencia_e_ate_35%": bool(mt["queda_maxima_pct"] > mbh["queda_maxima_pct"] and mt["queda_maxima_pct"] >= -35),
+        "7_pf>1,10_e_100_operacoes": NA if f == "F6_adaptativa" else bool((mt["profit_factor"] or 0) > 1.10 and mt["operacoes"] >= 100),
+        "8_vizinhos_mantem_50%_do_sharpe": bool(all(v >= 0.5 * sh for v in viz)) if viz else NA,
+        "9_positiva_com_custo_em_dobro": bool(ret_dobro > 0),
+    }
+
+
+def aprovada(crit) -> bool:
+    """Aprovada só se nenhum critério falhou e ao menos os critérios aplicáveis passaram."""
+    return all(v is True or v == NA for v in crit.values()) and any(v is True for v in crit.values())
+
+
 def conf(dados, escolhas_arq, saida):
     esc = json.load(open(escolhas_arq))["escolhas"]
     painel, excl = Painel.ler(Path(dados), excluir=EXAMINADOS)
@@ -158,22 +182,12 @@ def conf(dados, escolhas_arq, saida):
         for vc in vizinhos(f, esc.get(f, [])):
             vg = rodar(p, ini, {"v": vc})["v"][0][:m]; viz.append(round(sharpe(diario(vg)), 3))
         dsr = sharpe_deflacionado(d[f], N_TENT)
-        crit = {
-            "1_sharpe_acima_do_comprar_e_manter": sharpe(d[f]) > sh_bh,
-            "2_retorno_acima_do_caixa": mt["retorno_liquido_pct"] > 0,
-            "3_bootstrap_holm_p<0,05": ph[f] < 0.05,
-            "4_dsr>0,95": dsr > 0.95,
-            "5_positiva_em_3_de_4_anos": sum(1 for x in por_ano if x is not None and x > 0) >= 3,
-            "6_queda_menor_que_referencia_e_ate_35%": mt["queda_maxima_pct"] > mbh["queda_maxima_pct"] and mt["queda_maxima_pct"] >= -35,
-            "7_pf>1,10_e_100_operacoes": (f == "F6_adaptativa") or ((mt["profit_factor"] or 0) > 1.10 and mt["operacoes"] >= 100),
-            "8_vizinhos_mantem_50%_do_sharpe": all(v >= 0.5 * sharpe(d[f]) for v in viz) if viz else True,
-            "9_positiva_com_custo_em_dobro": float(np.prod(1 + g2) - 1) > 0,
-        }
+        crit = criterios(f, sharpe(d[f]), sh_bh, mt, mbh, ph[f], dsr, por_ano, viz, float(np.prod(1 + g2) - 1))
         out["familias"][f] = {"configuracao": esc.get(f, "sem parâmetro livre"), **mt, "sharpe_diario": round(sharpe(d[f]), 3),
                               "p_t1": round(p1[f], 4), "p_holm": round(ph[f], 4), "dsr": round(dsr, 3),
                               "retorno_por_ano_pct": dict(zip(("2023", "2024", "2025", "2026"), por_ano)),
                               "sharpe_vizinhos": viz, "retorno_custo_em_dobro_pct": round(float(np.prod(1 + g2) - 1) * 100, 2),
-                              "criterios": crit, "aprovada": all(crit.values())}
+                              "criterios": crit, "aprovada": aprovada(crit)}
     out["aprovadas"] = [f for f, v in out["familias"].items() if v["aprovada"]]
     out["decisao"] = "WAIT (nenhuma família aprovada)" if not out["aprovadas"] else "aprovadas seguem só para a Quant Arena (sombra)"
     json.dump(out, open(saida, "w"), indent=1, ensure_ascii=False, default=str)

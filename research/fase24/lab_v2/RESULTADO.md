@@ -65,12 +65,11 @@ Todas as famílias falham nos critérios 1, 2, 3, 4, 5, 6 e 9. Nenhuma chega per
 - O universo inclui altcoins pequenas e pares descontinuados. A referência pesos iguais caiu 89% no pico, porque 2023–2026 foi muito ruim para esse universo. Isso não muda a conclusão: as famílias foram piores que a referência.
 - Ativos descontinuados: quando falta preço, o retorno conta como 0 (saída no último preço). Isso **favorece** as estratégias; as perdas reais seriam iguais ou maiores.
 - Pesos de 1/10 reequilibrados a cada barra (aproximação). Não há modelo de liquidez nem de impacto de mercado além do custo fixo.
-- **Defeitos de relatório encontrados (não mudam a decisão):**
-  - para F6, o critério 7 aparece como "true" com 0 operações contadas, porque a contagem de operações da adaptativa não é feita;
-  - o critério 8 aparece como "true" sem vizinhos em F6 e F7, por ser verdade vazia;
-  - o critério 7 é gravado como texto "False" em vez de booleano.
-  
-  Os três devem ser corrigidos no motor antes de qualquer uso futuro. Não reexecuto a confirmação, porque ela é de uso único.
+- **Defeitos de relatório encontrados (não mudam a decisão), corrigidos depois do resultado:**
+  - o critério 7 da F6 e o critério 8 de F6 e F7 apareciam como "true", mas eram "não se aplica", conforme a Emenda 1 (itens 4 e 6);
+  - um critério era gravado como texto "False" em vez de booleano.
+
+  A lógica de decisão já seguia a Emenda 1; só a apresentação estava errada. Correção: a função `criterios()` agora devolve `"não se aplica"` explicitamente e tipos booleanos, com 5 testes novos em `test_criterios.py`. O `CONFIRMACAO.json` original fica preservado sem edição. A confirmação **não** foi reexecutada, porque ela é de uso único.
 
 ## 7. Estratégias rejeitadas
 F1, F2, F3, F4, F5, F6 e F7: **todas rejeitadas**, nas configurações congeladas acima. Nenhum resultado foi omitido.
@@ -78,7 +77,7 @@ F1, F2, F3, F4, F5, F6 e F7: **todas rejeitadas**, nas configurações congelada
 ## 8. Pendências
 - 24-D (Quant Arena): **não há família aprovada para entrar**. O protocolo permanece documentado, com só as referências caixa e comprar e manter. Construir a Arena agora não tem objeto, e fica suspensa até existir uma candidata aprovada por um novo pré-registro com dados inéditos.
 - Os dados de 2019–2026 agora estão **examinados**. Não podem ser reutilizados como teste inédito: um novo laboratório exige dados posteriores a 2026-12-16, ou outro mercado.
-- Corrigir os três defeitos de relatório da seção 6.
+- ~~Corrigir os defeitos de relatório da seção 6~~ (corrigido; ver seção 6).
 
 ## 9. Commits
 5f3e8a2 (pré-registro), f38b906 (motor, testes, emenda 1), 68ffabd (escolhas congeladas e manifesto), e este commit (resultado).
