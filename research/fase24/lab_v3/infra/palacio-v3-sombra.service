@@ -1,0 +1,15 @@
+[Unit]
+Description=Palácio Lab V3 — confirmação prospectiva em sombra (pesquisa isolada; sem credenciais; sem carteira oficial)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Nice=10
+TimeoutStartSec=3h
+ExecStart=/usr/bin/docker run --rm --name lab-v3-sombra --memory 2500m --cpus 1 --user 10001:10001 \
+  -v /var/lib/palacio-fase24/v3/sombra:/s \
+  -v /var/lib/palacio-fase24/codigo/lab_v3:/c:ro \
+  -w /c --entrypoint python palacio-pesquisa sombra_v3.py /s/dados /s/registro /c/ESCOLHAS_V3.json
+StandardOutput=append:/var/lib/palacio-fase24/v3/sombra/execucoes.log
+StandardError=append:/var/lib/palacio-fase24/v3/sombra/execucoes.log

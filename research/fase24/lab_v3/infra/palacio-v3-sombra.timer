@@ -1,0 +1,10 @@
+[Unit]
+Description=Executa a sombra do Lab V3 uma vez por dia, depois do fechamento diário (00:00 UTC)
+
+[Timer]
+OnCalendar=*-*-* 00:20:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

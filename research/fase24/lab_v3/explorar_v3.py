@@ -65,9 +65,11 @@ def main(d1, h4, saida):
     for Mm in (50, 100, 200):
         R["H3"][f"M{Mm}"], _ = avaliar(p, M.h3(p, ok, liq, Mm), ini)
     M3 = int(melhor(R["H3"])[1:]); out["escolhas"]["H3"] = {"M": M3}
-    p4 = M.Painel.ler(Path(h4), "_4h.csv")
-    f4 = M.filtro_4h(p, p4)
-    R["H4"] = {f"M{M3}": avaliar(p, M.h3(p, ok, liq, M3, f4), ini)[0]}
+    if h4 != "-" and any(Path(h4).glob("*_4h.csv")):
+        p4 = M.Painel.ler(Path(h4), "_4h.csv")
+        R["H4"] = {f"M{M3}": avaliar(p, M.h3(p, ok, liq, M3, M.filtro_4h(p, p4)), ini)[0]}
+    else:   # H4 não tem parâmetro livre: a escolha não depende dele; avaliação descritiva fica para depois
+        R["H4"] = {}
     out["escolhas"]["H4"] = {"M": M3, "filtro_4h_barras": 120}
     W5 = M.h5(M.h1(p, ok, liq, N1, A1), M.h2(p, ok, liq, K2, L2), M.h3(p, ok, liq, M3))
     R["H5"], ret5 = {"combinacao": None}, None
