@@ -91,3 +91,19 @@ Se houver capacidade antes de 2027-01-04, as hipóteses H1, H3 e H6 (sem alterar
 
 ## 9. Regras permanentes reafirmadas
 Somente simulação. Dinheiro real desativado. Nenhuma API paga. Nenhuma alteração da operação oficial. Nenhuma promoção automática. Nenhuma manipulação de resultados. Nenhuma promessa de rentabilidade.
+
+---
+
+## Emenda 1 — 16/12/2026 (antes de qualquer exploração e da confirmação)
+Detalhes de implementação que o texto original deixava abertos. Foram fixados antes de rodar qualquer configuração do V3, inclusive nos dados já examinados.
+
+1. **Barras e horários:** diárias (abertura às 00:00 UTC). Decisão no fechamento do dia i e execução na abertura do dia i+1. "Semanal" significa decidir no fechamento de **segunda-feira** (UTC).
+2. **Universo pontual:** "histórico de 90 dias" significa ≥ 90 candles diários até o dia; a liquidez é a mediana de 30 dias do volume em USDT (coluna de volume em moeda de cotação da Binance). Fonte da lista: os 713 pares USDT elegíveis da Fase 22, ou seja, os 323 incluídos mais os 390 excluídos por histórico curto, todos baixados de 2018-01-01 a 2026-12-16. Na confirmação, a lista é atualizada a cada dia pela exchangeInfo pública, com as mesmas regras de elegibilidade. Viés residual declarado: pares removidos por completo da exchangeInfo antes de 15/12/2026 não aparecem.
+3. **Amplitude:** fração dos ativos **elegíveis** no dia com fechamento acima da própria média de A dias. Em H2, A = 50 (fixo, valor central da grade de H1).
+4. **H3:** "média subindo" significa média de M dias maior que ela própria 5 dias antes. A volatilidade é o desvio dos retornos diários de 30 dias. O peso de cada ativo investido é (1/vol) ÷ Σ(1/vol) **dos 20 mais líquidos** (investidos ou não). Assim, a exposição total vai até 100% só quando todos os 20 estão em tendência.
+5. **H4:** a barra de 4 h considerada é a das 20:00 UTC, que fecha junto com o dia. Exige fechamento > média de 120 barras de 4 h.
+6. **H5:** média simples dos pesos-alvo de H1, H2 e H3 a cada dia, executada como uma carteira única.
+7. **H6:** volatilidade da carteira H5 nos 30 dias anteriores, anualizada por √365. O freio liga quando o patrimônio próprio do H6 cai ≥ 15% desde o pico, e desliga quando recupera 50% da distância entre o pico e o fundo registrado durante o freio.
+8. **Carteira:** contabilidade em unidades com caixa explícito. Uma posição mantida só é reajustada quando o valor se afasta mais de 20% do alvo (banda), para evitar giro inútil. As compras são limitadas ao caixa disponível. Ativo sem abertura na execução é vendido ao último fechamento.
+9. **Operação completa:** cada saída total de uma posição (a quantidade volta a zero). Os ajustes dentro da banda não contam.
+10. **Exploração:** ver `explorar_v3.py`. H4 usa o M escolhido em H3. H5 usa as escolhas de H1, H2 e H3. H6 escolhe V sobre a H5 escolhida. Total: 24 configurações.
