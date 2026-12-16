@@ -73,7 +73,9 @@ def prospectivo(svc, now: datetime | None = None, inicio: datetime = INICIO) -> 
     fills = db.execute("SELECT side FROM fills WHERE created_at >= ?", (desde,))
     completas = sum(1 for (lado,) in fills if str(lado).upper() in ("SELL", "CLOSE"))
     reunioes = db.execute("SELECT COUNT(*) FROM audit WHERE event='meeting' AND created_at >= ?", (desde,))[0][0]
-    esperadas = int(max(0.0, (min(now, fim) - inicio).total_seconds()) // 3600) * len(ATIVOS)
+    # uma reunião por ativo no início de cada hora, inclusive a hora corrente (a das 00:00 já conta)
+    horas = 0 if now < inicio else min(int((now - inicio).total_seconds() // 3600) + 1, DIAS * 24)
+    esperadas = horas * len(ATIVOS)
 
     marcas = {s: float(v) for s, v in (svc.store.get("marks", {}) or {}).items()}
     p0 = {s: _preco_no_inicio(db, s, inicio) for s in ATIVOS}

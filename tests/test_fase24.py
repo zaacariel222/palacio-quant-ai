@@ -40,7 +40,7 @@ def test_durante_a_janela_le_curva_referencias_e_nao_conclui(svc):
     assert r["oficial"]["drawdown_max_pct"] == pytest.approx(-5.0)
     esperado = ((1.10 + 1.0) / 2 * (1 - CUSTO_LADO) ** 2 - 1) * 100
     assert r["referencias"]["comprar_manter_50_50"]["retorno_pct"] == pytest.approx(esperado, abs=1e-3)
-    assert r["tecnico"]["reunioes_esperadas"] == (2 * 24 + 3) * 2
+    assert r["tecnico"]["reunioes_esperadas"] == (2 * 24 + 3 + 1) * 2       # inclui a reunião da hora corrente
     assert "sem conclusão" in r["veredito"]
     assert r["criterios"][0]["progresso"].startswith("2.1/30 dias · 0/20")
 
@@ -49,6 +49,7 @@ def test_janela_completa_pede_avaliacao_final(svc):
     r = prospectivo(svc, INICIO + timedelta(days=31))
     assert "aguardando a avaliação final" in r["protocolo"]["situacao"]
     assert r["protocolo"]["dias_decorridos"] == 30.0
+    assert r["tecnico"]["reunioes_esperadas"] == 30 * 24 * 2
 
 
 def test_central_inclui_o_bloco(svc):
