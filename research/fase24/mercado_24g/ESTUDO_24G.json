@@ -1,0 +1,1037 @@
+{
+ "tipo": "EXPLORATÓRIO — os dois períodos já foram examinados; gera hipóteses, não confirma nada",
+ "gerado_em": "2026-12-16T17:34:04.021240+00:00",
+ "limite_liquidez_usdt_4h": 1000000,
+ "periodos": {
+  "2019-2022": {
+   "tempo_em_cada_condicao_pct": {
+    "alta": 38.0,
+    "baixa": 44.4,
+    "lateral": 16.3,
+    "volatilidade_extrema": 10.6,
+    "liquidez_insuficiente": 36.3,
+    "correlacao_excessiva": 7.1,
+    "mudanca_de_regime": 26.4,
+    "risco_sistemico": 17.2
+   },
+   "indice_pesos_iguais_retorno_pct": 295.69,
+   "familias": {
+    "F1_tendencia": {
+     "base": {
+      "retorno_pct": -65.23,
+      "queda_maxima_pct": -97.69,
+      "operacoes": 629,
+      "media_por_operacao_pct": 4.54,
+      "exposicao_media_pct": 82.9,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 113,
+        "media_por_operacao_pct": 9.0,
+        "resultado_em_capital_inicial": 0.1547
+       },
+       "baixa": {
+        "operacoes": 423,
+        "media_por_operacao_pct": 4.19,
+        "resultado_em_capital_inicial": 1.324
+       },
+       "lateral": {
+        "operacoes": 93,
+        "media_por_operacao_pct": 0.77,
+        "resultado_em_capital_inicial": -2.131
+       },
+       "volatilidade_extrema": {
+        "operacoes": 56,
+        "media_por_operacao_pct": 25.09,
+        "resultado_em_capital_inicial": 1.9237
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 252,
+        "media_por_operacao_pct": -4.72,
+        "resultado_em_capital_inicial": -1.4872
+       },
+       "correlacao_excessiva": {
+        "operacoes": 25,
+        "media_por_operacao_pct": 12.93,
+        "resultado_em_capital_inicial": 0.5185
+       },
+       "mudanca_de_regime": {
+        "operacoes": 240,
+        "media_por_operacao_pct": 2.79,
+        "resultado_em_capital_inicial": 0.5306
+       },
+       "risco_sistemico": {
+        "operacoes": 99,
+        "media_por_operacao_pct": 3.28,
+        "resultado_em_capital_inicial": -0.6288
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": 827.94,
+      "queda_maxima_pct": -77.53,
+      "operacoes": 1524,
+      "media_por_operacao_pct": 2.72,
+      "exposicao_media_pct": 42.3
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": 349.24,
+      "queda_maxima_pct": -76.85,
+      "operacoes": 1470,
+      "media_por_operacao_pct": 2.75,
+      "exposicao_media_pct": 49.2
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -89.55,
+      "queda_maxima_pct": -99.06,
+      "operacoes": 864,
+      "media_por_operacao_pct": 0.36,
+      "exposicao_media_pct": 69.1
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": 9.52,
+      "queda_maxima_pct": -93.44,
+      "operacoes": 645,
+      "media_por_operacao_pct": 5.97,
+      "exposicao_media_pct": 81.6
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -47.43,
+      "queda_maxima_pct": -95.26,
+      "operacoes": 842,
+      "media_por_operacao_pct": 2.0,
+      "exposicao_media_pct": 75.2
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": 57.2,
+      "queda_maxima_pct": -82.12,
+      "operacoes": 1393,
+      "media_por_operacao_pct": 1.63,
+      "exposicao_media_pct": 41.5
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -7.19,
+      "queda_maxima_pct": -90.22,
+      "operacoes": 630,
+      "media_por_operacao_pct": 3.93,
+      "exposicao_media_pct": 48.8
+     }
+    },
+    "F2_reversao": {
+     "base": {
+      "retorno_pct": -70.79,
+      "queda_maxima_pct": -87.36,
+      "operacoes": 5164,
+      "media_por_operacao_pct": -0.12,
+      "exposicao_media_pct": 40.0,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 2635,
+        "media_por_operacao_pct": 0.19,
+        "resultado_em_capital_inicial": 0.3512
+       },
+       "baixa": {
+        "operacoes": 1483,
+        "media_por_operacao_pct": -0.52,
+        "resultado_em_capital_inicial": -0.5631
+       },
+       "lateral": {
+        "operacoes": 1046,
+        "media_por_operacao_pct": -0.34,
+        "resultado_em_capital_inicial": -0.496
+       },
+       "volatilidade_extrema": {
+        "operacoes": 421,
+        "media_por_operacao_pct": 0.88,
+        "resultado_em_capital_inicial": 0.1442
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 1412,
+        "media_por_operacao_pct": -0.94,
+        "resultado_em_capital_inicial": -1.0821
+       },
+       "correlacao_excessiva": {
+        "operacoes": 84,
+        "media_por_operacao_pct": 0.69,
+        "resultado_em_capital_inicial": 0.0604
+       },
+       "mudanca_de_regime": {
+        "operacoes": 1678,
+        "media_por_operacao_pct": 0.03,
+        "resultado_em_capital_inicial": 0.1978
+       },
+       "risco_sistemico": {
+        "operacoes": 375,
+        "media_por_operacao_pct": -0.21,
+        "resultado_em_capital_inicial": -0.1172
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -28.2,
+      "queda_maxima_pct": -58.98,
+      "operacoes": 3608,
+      "media_por_operacao_pct": -0.0,
+      "exposicao_media_pct": 20.8
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -54.46,
+      "queda_maxima_pct": -72.98,
+      "operacoes": 4023,
+      "media_por_operacao_pct": -0.1,
+      "exposicao_media_pct": 25.2
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -75.58,
+      "queda_maxima_pct": -86.33,
+      "operacoes": 3506,
+      "media_por_operacao_pct": -0.26,
+      "exposicao_media_pct": 27.3
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -69.73,
+      "queda_maxima_pct": -85.81,
+      "operacoes": 5115,
+      "media_por_operacao_pct": -0.12,
+      "exposicao_media_pct": 39.2
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -79.57,
+      "queda_maxima_pct": -88.97,
+      "operacoes": 4822,
+      "media_por_operacao_pct": -0.21,
+      "exposicao_media_pct": 36.7
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -55.66,
+      "queda_maxima_pct": -68.96,
+      "operacoes": 2699,
+      "media_por_operacao_pct": -0.18,
+      "exposicao_media_pct": 16.8
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -36.71,
+      "queda_maxima_pct": -61.58,
+      "operacoes": 5164,
+      "media_por_operacao_pct": -0.12,
+      "exposicao_media_pct": 19.9
+     }
+    },
+    "F3_rompimento_vol": {
+     "base": {
+      "retorno_pct": -67.74,
+      "queda_maxima_pct": -98.91,
+      "operacoes": 3994,
+      "media_por_operacao_pct": 0.13,
+      "exposicao_media_pct": 76.0,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 1681,
+        "media_por_operacao_pct": 1.64,
+        "resultado_em_capital_inicial": 12.8687
+       },
+       "baixa": {
+        "operacoes": 1644,
+        "media_por_operacao_pct": -1.73,
+        "resultado_em_capital_inicial": -15.8446
+       },
+       "lateral": {
+        "operacoes": 669,
+        "media_por_operacao_pct": 0.91,
+        "resultado_em_capital_inicial": 2.2985
+       },
+       "volatilidade_extrema": {
+        "operacoes": 222,
+        "media_por_operacao_pct": 1.7,
+        "resultado_em_capital_inicial": -1.1212
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 1519,
+        "media_por_operacao_pct": -2.17,
+        "resultado_em_capital_inicial": -10.1554
+       },
+       "correlacao_excessiva": {
+        "operacoes": 189,
+        "media_por_operacao_pct": 0.33,
+        "resultado_em_capital_inicial": -0.9588
+       },
+       "mudanca_de_regime": {
+        "operacoes": 1083,
+        "media_por_operacao_pct": 0.5,
+        "resultado_em_capital_inicial": 4.969
+       },
+       "risco_sistemico": {
+        "operacoes": 570,
+        "media_por_operacao_pct": -0.05,
+        "resultado_em_capital_inicial": -0.2399
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": 966.04,
+      "queda_maxima_pct": -78.96,
+      "operacoes": 2997,
+      "media_por_operacao_pct": 1.12,
+      "exposicao_media_pct": 38.2
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": 824.64,
+      "queda_maxima_pct": -75.15,
+      "operacoes": 3153,
+      "media_por_operacao_pct": 1.09,
+      "exposicao_media_pct": 44.2
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -72.69,
+      "queda_maxima_pct": -98.8,
+      "operacoes": 2864,
+      "media_por_operacao_pct": -0.06,
+      "exposicao_media_pct": 51.9
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -60.41,
+      "queda_maxima_pct": -97.98,
+      "operacoes": 4056,
+      "media_por_operacao_pct": 0.15,
+      "exposicao_media_pct": 75.7
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -75.32,
+      "queda_maxima_pct": -98.66,
+      "operacoes": 3949,
+      "media_por_operacao_pct": 0.0,
+      "exposicao_media_pct": 72.5
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": 359.76,
+      "queda_maxima_pct": -61.35,
+      "operacoes": 2393,
+      "media_por_operacao_pct": 0.92,
+      "exposicao_media_pct": 31.8
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -13.55,
+      "queda_maxima_pct": -88.37,
+      "operacoes": 3994,
+      "media_por_operacao_pct": 0.13,
+      "exposicao_media_pct": 39.1
+     }
+    },
+    "F4_momentum": {
+     "base": {
+      "retorno_pct": 5.92,
+      "queda_maxima_pct": -94.01,
+      "operacoes": 770,
+      "media_por_operacao_pct": 3.16,
+      "exposicao_media_pct": 86.6,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 323,
+        "media_por_operacao_pct": 12.08,
+        "resultado_em_capital_inicial": 11.9453
+       },
+       "baixa": {
+        "operacoes": 293,
+        "media_por_operacao_pct": -4.82,
+        "resultado_em_capital_inicial": -8.0454
+       },
+       "lateral": {
+        "operacoes": 154,
+        "media_por_operacao_pct": -0.38,
+        "resultado_em_capital_inicial": -3.8407
+       },
+       "volatilidade_extrema": {
+        "operacoes": 73,
+        "media_por_operacao_pct": 11.21,
+        "resultado_em_capital_inicial": 3.0657
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 286,
+        "media_por_operacao_pct": -3.67,
+        "resultado_em_capital_inicial": -5.8073
+       },
+       "correlacao_excessiva": {
+        "operacoes": 49,
+        "media_por_operacao_pct": 19.28,
+        "resultado_em_capital_inicial": 5.3624
+       },
+       "mudanca_de_regime": {
+        "operacoes": 258,
+        "media_por_operacao_pct": 6.29,
+        "resultado_em_capital_inicial": 3.9898
+       },
+       "risco_sistemico": {
+        "operacoes": 115,
+        "media_por_operacao_pct": 6.77,
+        "resultado_em_capital_inicial": 3.2763
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": 538.53,
+      "queda_maxima_pct": -61.81,
+      "operacoes": 1778,
+      "media_por_operacao_pct": 1.72,
+      "exposicao_media_pct": 41.5
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": 300.05,
+      "queda_maxima_pct": -76.45,
+      "operacoes": 1705,
+      "media_por_operacao_pct": 1.6,
+      "exposicao_media_pct": 48.7
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -73.35,
+      "queda_maxima_pct": -94.49,
+      "operacoes": 773,
+      "media_por_operacao_pct": 0.46,
+      "exposicao_media_pct": 57.0
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": 31.53,
+      "queda_maxima_pct": -93.17,
+      "operacoes": 771,
+      "media_por_operacao_pct": 3.22,
+      "exposicao_media_pct": 83.8
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -1.79,
+      "queda_maxima_pct": -95.55,
+      "operacoes": 1027,
+      "media_por_operacao_pct": 1.81,
+      "exposicao_media_pct": 77.7
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": 6.12,
+      "queda_maxima_pct": -78.45,
+      "operacoes": 1132,
+      "media_por_operacao_pct": 0.6,
+      "exposicao_media_pct": 29.1
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": 80.29,
+      "queda_maxima_pct": -75.89,
+      "operacoes": 780,
+      "media_por_operacao_pct": 3.38,
+      "exposicao_media_pct": 49.9
+     }
+    },
+    "F5_regime": {
+     "base": {
+      "retorno_pct": 2487.83,
+      "queda_maxima_pct": -71.6,
+      "operacoes": 2405,
+      "media_por_operacao_pct": 1.84,
+      "exposicao_media_pct": 40.4,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 1601,
+        "media_por_operacao_pct": 2.23,
+        "resultado_em_capital_inicial": 35.6722
+       },
+       "baixa": {
+        "operacoes": 354,
+        "media_por_operacao_pct": -0.53,
+        "resultado_em_capital_inicial": -21.0878
+       },
+       "lateral": {
+        "operacoes": 450,
+        "media_por_operacao_pct": 2.31,
+        "resultado_em_capital_inicial": 10.2939
+       },
+       "volatilidade_extrema": {
+        "operacoes": 174,
+        "media_por_operacao_pct": 1.95,
+        "resultado_em_capital_inicial": -2.1014
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 444,
+        "media_por_operacao_pct": -1.29,
+        "resultado_em_capital_inicial": -32.8245
+       },
+       "correlacao_excessiva": {
+        "operacoes": 52,
+        "media_por_operacao_pct": 0.25,
+        "resultado_em_capital_inicial": 0.4966
+       },
+       "mudanca_de_regime": {
+        "operacoes": 764,
+        "media_por_operacao_pct": 2.01,
+        "resultado_em_capital_inicial": 3.6837
+       },
+       "risco_sistemico": {
+        "operacoes": 151,
+        "media_por_operacao_pct": 2.94,
+        "resultado_em_capital_inicial": 0.7357
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": 2902.14,
+      "queda_maxima_pct": -54.03,
+      "operacoes": 2269,
+      "media_por_operacao_pct": 1.9,
+      "exposicao_media_pct": 31.0
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": 1804.25,
+      "queda_maxima_pct": -59.85,
+      "operacoes": 2406,
+      "media_por_operacao_pct": 1.68,
+      "exposicao_media_pct": 35.2
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": 548.01,
+      "queda_maxima_pct": -78.01,
+      "operacoes": 1787,
+      "media_por_operacao_pct": 1.5,
+      "exposicao_media_pct": 29.1
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": 2630.78,
+      "queda_maxima_pct": -61.61,
+      "operacoes": 2441,
+      "media_por_operacao_pct": 1.81,
+      "exposicao_media_pct": 40.2
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": 2281.26,
+      "queda_maxima_pct": -71.6,
+      "operacoes": 2339,
+      "media_por_operacao_pct": 1.78,
+      "exposicao_media_pct": 38.1
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": 757.45,
+      "queda_maxima_pct": -56.71,
+      "operacoes": 1826,
+      "media_por_operacao_pct": 1.51,
+      "exposicao_media_pct": 25.0
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": 611.46,
+      "queda_maxima_pct": -46.39,
+      "operacoes": 2405,
+      "media_por_operacao_pct": 1.84,
+      "exposicao_media_pct": 20.9
+     }
+    }
+   }
+  },
+  "2023-2026": {
+   "tempo_em_cada_condicao_pct": {
+    "alta": 31.0,
+    "baixa": 53.6,
+    "lateral": 15.4,
+    "volatilidade_extrema": 8.9,
+    "liquidez_insuficiente": 37.3,
+    "correlacao_excessiva": 6.6,
+    "mudanca_de_regime": 30.6,
+    "risco_sistemico": 13.6
+   },
+   "indice_pesos_iguais_retorno_pct": -56.18,
+   "familias": {
+    "F1_tendencia": {
+     "base": {
+      "retorno_pct": -99.08,
+      "queda_maxima_pct": -99.42,
+      "operacoes": 821,
+      "media_por_operacao_pct": -5.31,
+      "exposicao_media_pct": 94.4,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 84,
+        "media_por_operacao_pct": -10.32,
+        "resultado_em_capital_inicial": -0.1957
+       },
+       "baixa": {
+        "operacoes": 623,
+        "media_por_operacao_pct": -3.85,
+        "resultado_em_capital_inicial": -0.3249
+       },
+       "lateral": {
+        "operacoes": 114,
+        "media_por_operacao_pct": -9.55,
+        "resultado_em_capital_inicial": -0.4701
+       },
+       "volatilidade_extrema": {
+        "operacoes": 81,
+        "media_por_operacao_pct": -8.56,
+        "resultado_em_capital_inicial": -0.3752
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 321,
+        "media_por_operacao_pct": -0.16,
+        "resultado_em_capital_inicial": 0.4172
+       },
+       "correlacao_excessiva": {
+        "operacoes": 53,
+        "media_por_operacao_pct": -4.66,
+        "resultado_em_capital_inicial": -0.0759
+       },
+       "mudanca_de_regime": {
+        "operacoes": 291,
+        "media_por_operacao_pct": -10.57,
+        "resultado_em_capital_inicial": -1.0105
+       },
+       "risco_sistemico": {
+        "operacoes": 129,
+        "media_por_operacao_pct": -7.06,
+        "resultado_em_capital_inicial": -0.1272
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -77.99,
+      "queda_maxima_pct": -91.7,
+      "operacoes": 1899,
+      "media_por_operacao_pct": -0.49,
+      "exposicao_media_pct": 36.2
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -80.84,
+      "queda_maxima_pct": -93.54,
+      "operacoes": 1705,
+      "media_por_operacao_pct": -0.62,
+      "exposicao_media_pct": 46.1
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -99.53,
+      "queda_maxima_pct": -99.78,
+      "operacoes": 1270,
+      "media_por_operacao_pct": -3.88,
+      "exposicao_media_pct": 86.0
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -92.09,
+      "queda_maxima_pct": -96.14,
+      "operacoes": 839,
+      "media_por_operacao_pct": -2.32,
+      "exposicao_media_pct": 93.1
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -99.63,
+      "queda_maxima_pct": -99.81,
+      "operacoes": 1139,
+      "media_por_operacao_pct": -4.1,
+      "exposicao_media_pct": 87.6
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -58.97,
+      "queda_maxima_pct": -83.64,
+      "operacoes": 1844,
+      "media_por_operacao_pct": -0.17,
+      "exposicao_media_pct": 44.1
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -92.09,
+      "queda_maxima_pct": -94.2,
+      "operacoes": 825,
+      "media_por_operacao_pct": -5.08,
+      "exposicao_media_pct": 54.3
+     }
+    },
+    "F2_reversao": {
+     "base": {
+      "retorno_pct": -93.6,
+      "queda_maxima_pct": -94.92,
+      "operacoes": 7131,
+      "media_por_operacao_pct": -0.32,
+      "exposicao_media_pct": 53.6,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 2963,
+        "media_por_operacao_pct": -0.06,
+        "resultado_em_capital_inicial": -0.1786
+       },
+       "baixa": {
+        "operacoes": 2681,
+        "media_por_operacao_pct": -0.57,
+        "resultado_em_capital_inicial": -0.5688
+       },
+       "lateral": {
+        "operacoes": 1487,
+        "media_por_operacao_pct": -0.36,
+        "resultado_em_capital_inicial": -0.1886
+       },
+       "volatilidade_extrema": {
+        "operacoes": 441,
+        "media_por_operacao_pct": 1.24,
+        "resultado_em_capital_inicial": 0.2459
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 1965,
+        "media_por_operacao_pct": -0.61,
+        "resultado_em_capital_inicial": -0.2658
+       },
+       "correlacao_excessiva": {
+        "operacoes": 214,
+        "media_por_operacao_pct": -0.02,
+        "resultado_em_capital_inicial": 0.0056
+       },
+       "mudanca_de_regime": {
+        "operacoes": 2769,
+        "media_por_operacao_pct": -0.42,
+        "resultado_em_capital_inicial": -0.5706
+       },
+       "risco_sistemico": {
+        "operacoes": 387,
+        "media_por_operacao_pct": -0.61,
+        "resultado_em_capital_inicial": -0.0356
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -63.58,
+      "queda_maxima_pct": -70.95,
+      "operacoes": 4425,
+      "media_por_operacao_pct": -0.19,
+      "exposicao_media_pct": 22.4
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -77.9,
+      "queda_maxima_pct": -81.29,
+      "operacoes": 5188,
+      "media_por_operacao_pct": -0.24,
+      "exposicao_media_pct": 29.3
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -79.44,
+      "queda_maxima_pct": -84.18,
+      "operacoes": 4478,
+      "media_por_operacao_pct": -0.26,
+      "exposicao_media_pct": 34.4
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -93.92,
+      "queda_maxima_pct": -95.13,
+      "operacoes": 7080,
+      "media_por_operacao_pct": -0.33,
+      "exposicao_media_pct": 52.5
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -97.68,
+      "queda_maxima_pct": -97.98,
+      "operacoes": 6877,
+      "media_por_operacao_pct": -0.48,
+      "exposicao_media_pct": 50.2
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -74.36,
+      "queda_maxima_pct": -77.94,
+      "operacoes": 3340,
+      "media_por_operacao_pct": -0.35,
+      "exposicao_media_pct": 19.0
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -71.33,
+      "queda_maxima_pct": -75.23,
+      "operacoes": 7131,
+      "media_por_operacao_pct": -0.32,
+      "exposicao_media_pct": 26.7
+     }
+    },
+    "F3_rompimento_vol": {
+     "base": {
+      "retorno_pct": -99.43,
+      "queda_maxima_pct": -99.63,
+      "operacoes": 4774,
+      "media_por_operacao_pct": -0.89,
+      "exposicao_media_pct": 83.3,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 1580,
+        "media_por_operacao_pct": -0.45,
+        "resultado_em_capital_inicial": -0.0594
+       },
+       "baixa": {
+        "operacoes": 2480,
+        "media_por_operacao_pct": -0.95,
+        "resultado_em_capital_inicial": -0.3838
+       },
+       "lateral": {
+        "operacoes": 714,
+        "media_por_operacao_pct": -1.68,
+        "resultado_em_capital_inicial": -0.5511
+       },
+       "volatilidade_extrema": {
+        "operacoes": 276,
+        "media_por_operacao_pct": 0.53,
+        "resultado_em_capital_inicial": 0.2718
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 1828,
+        "media_por_operacao_pct": -0.5,
+        "resultado_em_capital_inicial": 0.1442
+       },
+       "correlacao_excessiva": {
+        "operacoes": 212,
+        "media_por_operacao_pct": -1.61,
+        "resultado_em_capital_inicial": -0.2135
+       },
+       "mudanca_de_regime": {
+        "operacoes": 1509,
+        "media_por_operacao_pct": -0.98,
+        "resultado_em_capital_inicial": -0.3839
+       },
+       "risco_sistemico": {
+        "operacoes": 495,
+        "media_por_operacao_pct": -0.97,
+        "resultado_em_capital_inicial": 0.0213
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -73.1,
+      "queda_maxima_pct": -83.5,
+      "operacoes": 3287,
+      "media_por_operacao_pct": -0.26,
+      "exposicao_media_pct": 33.0
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -86.08,
+      "queda_maxima_pct": -90.9,
+      "operacoes": 3524,
+      "media_por_operacao_pct": -0.4,
+      "exposicao_media_pct": 42.2
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -98.66,
+      "queda_maxima_pct": -99.06,
+      "operacoes": 3594,
+      "media_por_operacao_pct": -0.97,
+      "exposicao_media_pct": 60.6
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -98.79,
+      "queda_maxima_pct": -99.21,
+      "operacoes": 4760,
+      "media_por_operacao_pct": -0.75,
+      "exposicao_media_pct": 82.8
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -99.36,
+      "queda_maxima_pct": -99.56,
+      "operacoes": 4759,
+      "media_por_operacao_pct": -0.88,
+      "exposicao_media_pct": 79.4
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -77.7,
+      "queda_maxima_pct": -83.71,
+      "operacoes": 2832,
+      "media_por_operacao_pct": -0.39,
+      "exposicao_media_pct": 32.9
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -90.78,
+      "queda_maxima_pct": -92.59,
+      "operacoes": 4774,
+      "media_por_operacao_pct": -0.89,
+      "exposicao_media_pct": 42.4
+     }
+    },
+    "F4_momentum": {
+     "base": {
+      "retorno_pct": -98.96,
+      "queda_maxima_pct": -99.64,
+      "operacoes": 903,
+      "media_por_operacao_pct": -3.51,
+      "exposicao_media_pct": 97.0,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 299,
+        "media_por_operacao_pct": 0.47,
+        "resultado_em_capital_inicial": 0.9305
+       },
+       "baixa": {
+        "operacoes": 442,
+        "media_por_operacao_pct": -2.72,
+        "resultado_em_capital_inicial": -0.6625
+       },
+       "lateral": {
+        "operacoes": 162,
+        "media_por_operacao_pct": -13.02,
+        "resultado_em_capital_inicial": -1.2576
+       },
+       "volatilidade_extrema": {
+        "operacoes": 68,
+        "media_por_operacao_pct": -5.97,
+        "resultado_em_capital_inicial": -0.3021
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 361,
+        "media_por_operacao_pct": -2.43,
+        "resultado_em_capital_inicial": -0.2402
+       },
+       "correlacao_excessiva": {
+        "operacoes": 43,
+        "media_por_operacao_pct": -8.95,
+        "resultado_em_capital_inicial": -0.1809
+       },
+       "mudanca_de_regime": {
+        "operacoes": 253,
+        "media_por_operacao_pct": -8.72,
+        "resultado_em_capital_inicial": -0.6626
+       },
+       "risco_sistemico": {
+        "operacoes": 109,
+        "media_por_operacao_pct": -6.52,
+        "resultado_em_capital_inicial": -0.0458
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -88.14,
+      "queda_maxima_pct": -94.57,
+      "operacoes": 2205,
+      "media_por_operacao_pct": -0.69,
+      "exposicao_media_pct": 36.1
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -93.04,
+      "queda_maxima_pct": -96.93,
+      "operacoes": 2030,
+      "media_por_operacao_pct": -0.98,
+      "exposicao_media_pct": 46.0
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -98.3,
+      "queda_maxima_pct": -99.19,
+      "operacoes": 1002,
+      "media_por_operacao_pct": -3.07,
+      "exposicao_media_pct": 66.5
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -89.18,
+      "queda_maxima_pct": -96.87,
+      "operacoes": 912,
+      "media_por_operacao_pct": -1.44,
+      "exposicao_media_pct": 91.2
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -99.86,
+      "queda_maxima_pct": -99.94,
+      "operacoes": 1281,
+      "media_por_operacao_pct": -3.84,
+      "exposicao_media_pct": 88.7
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -82.59,
+      "queda_maxima_pct": -89.47,
+      "operacoes": 1322,
+      "media_por_operacao_pct": -1.14,
+      "exposicao_media_pct": 27.8
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -86.64,
+      "queda_maxima_pct": -93.72,
+      "operacoes": 924,
+      "media_por_operacao_pct": -3.41,
+      "exposicao_media_pct": 54.5
+     }
+    },
+    "F5_regime": {
+     "base": {
+      "retorno_pct": -87.37,
+      "queda_maxima_pct": -91.99,
+      "operacoes": 2910,
+      "media_por_operacao_pct": -0.53,
+      "exposicao_media_pct": 38.4,
+      "por_condicao_na_entrada": {
+       "alta": {
+        "operacoes": 1685,
+        "media_por_operacao_pct": -0.38,
+        "resultado_em_capital_inicial": -0.2589
+       },
+       "baixa": {
+        "operacoes": 611,
+        "media_por_operacao_pct": -0.45,
+        "resultado_em_capital_inicial": -0.1789
+       },
+       "lateral": {
+        "operacoes": 614,
+        "media_por_operacao_pct": -1.06,
+        "resultado_em_capital_inicial": -0.4358
+       },
+       "volatilidade_extrema": {
+        "operacoes": 179,
+        "media_por_operacao_pct": 0.22,
+        "resultado_em_capital_inicial": 0.0718
+       },
+       "liquidez_insuficiente": {
+        "operacoes": 576,
+        "media_por_operacao_pct": -0.83,
+        "resultado_em_capital_inicial": -0.1102
+       },
+       "correlacao_excessiva": {
+        "operacoes": 96,
+        "media_por_operacao_pct": -2.29,
+        "resultado_em_capital_inicial": -0.1312
+       },
+       "mudanca_de_regime": {
+        "operacoes": 1250,
+        "media_por_operacao_pct": -0.38,
+        "resultado_em_capital_inicial": -0.227
+       },
+       "risco_sistemico": {
+        "operacoes": 32,
+        "media_por_operacao_pct": -1.17,
+        "resultado_em_capital_inicial": -0.0111
+       }
+      }
+     },
+     "G1_so_com_amplitude>=50%": {
+      "retorno_pct": -60.29,
+      "queda_maxima_pct": -79.95,
+      "operacoes": 2550,
+      "media_por_operacao_pct": -0.22,
+      "exposicao_media_pct": 26.2
+     },
+     "G2_fora_em_baixa_ou_risco_sistemico": {
+      "retorno_pct": -85.89,
+      "queda_maxima_pct": -89.72,
+      "operacoes": 2844,
+      "media_por_operacao_pct": -0.52,
+      "exposicao_media_pct": 31.7
+     },
+     "G3_sem_ativos_de_liquidez_<1M": {
+      "retorno_pct": -92.44,
+      "queda_maxima_pct": -93.68,
+      "operacoes": 2407,
+      "media_por_operacao_pct": -0.89,
+      "exposicao_media_pct": 30.3
+     },
+     "G4_sem_entrar_em_pico_de_volume": {
+      "retorno_pct": -77.59,
+      "queda_maxima_pct": -86.2,
+      "operacoes": 2912,
+      "media_por_operacao_pct": -0.35,
+      "exposicao_media_pct": 38.2
+     },
+     "G6_fora_em_volatilidade_extrema": {
+      "retorno_pct": -86.32,
+      "queda_maxima_pct": -90.7,
+      "operacoes": 2913,
+      "media_por_operacao_pct": -0.51,
+      "exposicao_media_pct": 36.0
+     },
+     "G7_G2+G3+G4": {
+      "retorno_pct": -76.63,
+      "queda_maxima_pct": -82.46,
+      "operacoes": 2313,
+      "media_por_operacao_pct": -0.49,
+      "exposicao_media_pct": 24.5
+     },
+     "G5_exposicao_maxima_50%": {
+      "retorno_pct": -60.23,
+      "queda_maxima_pct": -69.02,
+      "operacoes": 2910,
+      "media_por_operacao_pct": -0.53,
+      "exposicao_media_pct": 19.5
+     }
+    }
+   }
+  }
+ }
+}

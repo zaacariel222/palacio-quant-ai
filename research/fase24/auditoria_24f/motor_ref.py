@@ -76,8 +76,11 @@ def selecionar(desejo_i, fech_i, em_carteira: set, r20_i, vagas: int) -> set:
 
 
 def simular(o, c, desejo, inicio: int = 0, vagas: int = 10, taxa: float = 0.0015, desliz: float = 0.0,
-            modo: str = "unidades", taxa_no_reajuste: bool = True, conferir: bool = True) -> Resultado:
-    """o, c: matrizes [barras × ativos] com NaN onde o ativo não negocia. desejo: 0/1 decidido no fechamento."""
+            modo: str = "unidades", taxa_no_reajuste: bool = True, conferir: bool = True,
+            fracao_vaga: float | None = None) -> Resultado:
+    """o, c: matrizes [barras × ativos] com NaN onde o ativo não negocia. desejo: 0/1 decidido no fechamento.
+    fracao_vaga: fração do patrimônio por posição (padrão 1/vagas); menor que isso reduz a exposição máxima."""
+    fv = (1.0 / vagas) if fracao_vaga is None else fracao_vaga
     T, K = c.shape
     r20 = retorno_20(c)
     caixa = 1.0
@@ -113,7 +116,7 @@ def simular(o, c, desejo, inicio: int = 0, vagas: int = 10, taxa: float = 0.0015
             # reajuste (modo pesos) das posições mantidas
             if modo == "pesos":
                 for j in sorted(unidades):
-                    alvo_val = pl / vagas
+                    alvo_val = pl * fv
                     dif = alvo_val - unidades[j] * o[i, j]
                     if abs(dif) < 1e-15:
                         continue
@@ -132,7 +135,7 @@ def simular(o, c, desejo, inicio: int = 0, vagas: int = 10, taxa: float = 0.0015
             for j in sorted(alvo_pendente):
                 if j in unidades or _nan(float(o[i, j])):
                     continue
-                valor = pl / vagas
+                valor = pl * fv
                 if modo == "unidades":
                     valor = min(valor, max(caixa, 0.0) / (1 + taxa))
                 if valor <= 0:

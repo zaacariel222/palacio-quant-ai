@@ -1,0 +1,601 @@
+{
+ "premissas": {
+  "vps_brl_mes": 108.99,
+  "dominio_brl_ano": 333.08,
+  "taxa_por_lado": 0.001,
+  "derrapagem_por_lado": 0.0005,
+  "limite_ia_usd_dia": 0.5,
+  "limite_ia_usd_mes": 5.0
+ },
+ "periodo": [
+  "2026-12-14T14:05:27.023116+00:00",
+  "2026-12-16T17:00:28.367712+00:00"
+ ],
+ "custo_fixo_brl_mes": 136.75,
+ "custo_ida_e_volta_pct": 0.3,
+ "ia_por_dia_usd": {
+  "2026-12-15": 0.454128,
+  "2026-12-16": 0.050903
+ },
+ "ia_projecao_mensal_usd_sem_limite": 7.5755,
+ "ia_mensal_usd_considerada": 5.0,
+ "ia_por_agente": {
+  "CHALLENGER": {
+   "chamadas": 14,
+   "usd": 0.181542,
+   "tokens": 65935,
+   "usd_por_chamada": 0.012967,
+   "falhas": 2,
+   "modelos": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  "MAGNUS": {
+   "chamadas": 14,
+   "usd": 0.148386,
+   "tokens": 52425,
+   "usd_por_chamada": 0.010599,
+   "falhas": 2,
+   "modelos": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  "STRATEGIST": {
+   "chamadas": 14,
+   "usd": 0.136218,
+   "tokens": 45873,
+   "usd_por_chamada": 0.00973,
+   "falhas": 2,
+   "modelos": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  "ORACLE": {
+   "chamadas": 51,
+   "usd": 0.02592,
+   "tokens": 199086,
+   "usd_por_chamada": 0.000508,
+   "falhas": 3,
+   "modelos": [
+    "claude-haiku-5-5"
+   ]
+  },
+  "SUPERVISOR": {
+   "chamadas": 14,
+   "usd": 0.008297,
+   "tokens": 61124,
+   "usd_por_chamada": 0.000593,
+   "falhas": 2,
+   "modelos": [
+    "claude-haiku-5-5"
+   ]
+  },
+  "PULSE": {
+   "chamadas": 18,
+   "usd": 0.004668,
+   "tokens": 27320,
+   "usd_por_chamada": 0.000259,
+   "falhas": 3,
+   "modelos": [
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ "unitarios": {
+  "ia_total_usd": 0.505031,
+  "reunioes": 104,
+  "usd_por_reuniao": 0.004856,
+  "decisoes_nao_wait": 0,
+  "usd_por_decisao_nao_wait": "indefinido (nenhuma decisão de compra ou venda)",
+  "operacoes": 0,
+  "usd_por_operacao": "indefinido (nenhuma operação)",
+  "reunioes_com_ia": 58
+ },
+ "ponto_de_equilibrio": {
+  "capital_5000_cambio_5.0_fracao_0.1": {
+   "capital_brl": 5000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 3.235,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 3.487
+  },
+  "capital_5000_cambio_5.0_fracao_1.0": {
+   "capital_brl": 5000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 3.235,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 5.755
+  },
+  "capital_5000_cambio_6.0_fracao_0.1": {
+   "capital_brl": 5000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 3.335,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 3.587
+  },
+  "capital_5000_cambio_6.0_fracao_1.0": {
+   "capital_brl": 5000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 3.335,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 5.855
+  },
+  "capital_10000_cambio_5.0_fracao_0.1": {
+   "capital_brl": 10000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 1.617,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 1.869
+  },
+  "capital_10000_cambio_5.0_fracao_1.0": {
+   "capital_brl": 10000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 1.617,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 4.137
+  },
+  "capital_10000_cambio_6.0_fracao_0.1": {
+   "capital_brl": 10000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 1.667,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 1.919
+  },
+  "capital_10000_cambio_6.0_fracao_1.0": {
+   "capital_brl": 10000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 1.667,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 4.187
+  },
+  "capital_50000_cambio_5.0_fracao_0.1": {
+   "capital_brl": 50000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 0.323,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 0.575
+  },
+  "capital_50000_cambio_5.0_fracao_1.0": {
+   "capital_brl": 50000,
+   "custo_fixo_mais_ia_brl_mes": 161.75,
+   "parcela_infra_pct_mes": 0.323,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 2.843
+  },
+  "capital_50000_cambio_6.0_fracao_0.1": {
+   "capital_brl": 50000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 0.333,
+   "parcela_negociacao_pct_mes": 0.252,
+   "retorno_bruto_necessario_pct_mes": 0.585
+  },
+  "capital_50000_cambio_6.0_fracao_1.0": {
+   "capital_brl": 50000,
+   "custo_fixo_mais_ia_brl_mes": 166.75,
+   "parcela_infra_pct_mes": 0.333,
+   "parcela_negociacao_pct_mes": 2.52,
+   "retorno_bruto_necessario_pct_mes": 2.853
+  }
+ },
+ "contribuicao_agentes": {
+  "ATLAS": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "AUDITOR": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "CAPITAL": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "CHALLENGER": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 68,
+    "ia": 12
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 36,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -0.323,
+   "custo_ia_usd": 0.181542,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "CHRONOS": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "EINSTEIN": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "EXECUTOR": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "FLOW": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "GUARDIAN": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "LEVELS": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "LEVIATHAN": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "regras": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "MACRO": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "regras": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "MAGNUS": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 68,
+    "ia": 12
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 36,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -0.323,
+   "custo_ia_usd": 0.148386,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "MULTIVERSE": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "NEURAL": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "ORACLE": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "regras": 4,
+    "calculo": 24,
+    "ia": 52
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 145,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -3.428,
+   "custo_ia_usd": 0.02592,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "PULSE": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "regras": 4,
+    "calculo": 15,
+    "ia": 61
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 142,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -3.428,
+   "custo_ia_usd": 0.004668,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "SENTINEL": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "SHIELD": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "STRATEGIST": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 68,
+    "ia": 12
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 35,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -0.323,
+   "custo_ia_usd": 0.136218,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "SUPERVISOR": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 68,
+    "ia": 12
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 36,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -0.323,
+   "custo_ia_usd": 0.008297,
+   "contribuicao_mensuravel": "só objeções"
+  },
+  "TREND": {
+   "reunioes": 80,
+   "sinais": {
+    "SELL": 65,
+    "BUY": 15
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 100.0,
+   "objecoes": 15,
+   "sinais_direcionais_avaliados_24h": 32,
+   "acerto_direcional_24h_pct": 62.5,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "avaliável"
+  },
+  "VISION": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 0,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": null,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "nenhuma (só WAIT, sem objeções)"
+  },
+  "VOLUME": {
+   "reunioes": 80,
+   "sinais": {
+    "WAIT": 80
+   },
+   "modos": {
+    "calculo": 80
+   },
+   "fracao_nao_wait_pct": 0.0,
+   "objecoes": 51,
+   "sinais_direcionais_avaliados_24h": 0,
+   "acerto_direcional_24h_pct": null,
+   "retorno_medio_24h_quando_objetou_pct": -1.626,
+   "custo_ia_usd": 0.0,
+   "contribuicao_mensuravel": "só objeções"
+  }
+ },
+ "substituicoes_deterministicas_propostas": {
+  "ORACLE": {
+   "funcao_atual": "resumo descritivo de mercado em texto",
+   "substituto": "modelo de texto fixo preenchido por cálculo (preço, variação, ATR, RSI, níveis) — o próprio relatório de 'calculo' já produz isso quando a IA está pausada"
+  },
+  "PULSE": {
+   "funcao_atual": "leitura de notícias e sentimento",
+   "substituto": "contagem determinística de títulos corroborados por fonte e palavras-chave fixas; IA no máximo 1 vez por dia (resumo diário)"
+  },
+  "SUPERVISOR": {
+   "funcao_atual": "moderação da reunião",
+   "substituto": "regras de quórum e validação de JSON já existentes (determinísticas)"
+  },
+  "STRATEGIST": {
+   "funcao_atual": "proposta de plano quando há oportunidade",
+   "substituto": "regra do motor (TREND + objeções) já decide 100% dos casos replicados (94/94 na 24-A); IA só como explicação opcional"
+  },
+  "CHALLENGER": {
+   "funcao_atual": "contra-argumento",
+   "substituto": "lista determinística de objeções dos agentes de cálculo (VOLUME, SENTINEL, GUARDIAN)"
+  },
+  "MAGNUS": {
+   "funcao_atual": "síntese da decisão",
+   "substituto": "a decisão final já é a do motor de regras subordinado ao risco; IA vira só narrativa"
+  }
+ }
+}
