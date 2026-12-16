@@ -14,6 +14,8 @@ O teste oficial (`docs/fase-24/PRE_REGISTRO.md`) continua sem mudança na estrat
 | 24-D | Quant Arena realista: carteiras virtuais em sombra das famílias aprovadas | ⏸️ sem candidata aprovada: Arena suspensa até um novo pré-registro com dados inéditos aprovar alguma família |
 | 24-F | Auditoria independente do motor (segundo motor, casos sintéticos, diagnóstico das perdas) | ✅ 16/12: nenhum erro de contabilidade; perdas explicadas por universo em colapso, exposição permanente e regra de escolha (`research/fase24/auditoria_24f/RELATORIO_24F.md`) |
 | 24-G | Inteligência de mercado: condições causais e exposição (exploratório) | ✅ 16/12: amplitude de mercado reduz muito as perdas, mas nenhum filtro torna família positiva em 2023–2026 (`research/fase24/mercado_24g/RELATORIO_24G.md`) |
+| 24-H | Laboratório V3: pré-registro, exploração em dados examinados e confirmação prospectiva em sombra | 🟡 pré-registrado em 16/12 (`research/fase24/lab_v3/PRE_REGISTRO_V3.md`); exploração a seguir; parâmetros congelados até 03/01; confirmação a partir de 04/01/2027 |
+| 24-I | Viabilidade comercial sem dinheiro real e sem promessa de rentabilidade | ✅ estudo em 16/12 (`VIABILIDADE_COMERCIAL_24I.md`); decisões e revisão jurídica com o dono |
 | 25 | Avaliação oficial a partir de 15/01/2027 | ⏳ preservada |
 
 ## Cronograma
