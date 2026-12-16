@@ -1,0 +1,565 @@
+{
+ "tipo": "EXPLORAÇÃO em dados já examinados — não é evidência",
+ "gerado_em": "2026-12-16T18:54:54.047841+00:00",
+ "ativos_no_painel": 713,
+ "elegiveis_medios_por_dia": 125.8,
+ "resultados": {
+  "H1": {
+   "N10_A20": {
+    "sharpe_mediano_anual": 0.241,
+    "sharpe_por_ano": [
+     0.919,
+     1.2,
+     1.087,
+     -1.155,
+     -0.465,
+     0.433,
+     -1.379,
+     0.05
+    ],
+    "retorno_total_pct": -16.16,
+    "sharpe_total": 0.205,
+    "queda_maxima_pct": -88.59,
+    "entradas": 1826,
+    "saidas": 1826,
+    "giro_em_patrimonios_iniciais": 716.22,
+    "taxas": 1.0741,
+    "exposicao_media_pct": null
+   },
+   "N10_A50": {
+    "sharpe_mediano_anual": 0.085,
+    "sharpe_por_ano": [
+     0.594,
+     0.813,
+     1.728,
+     -1.053,
+     1.188,
+     -0.447,
+     -0.533,
+     -0.424
+    ],
+    "retorno_total_pct": 90.23,
+    "sharpe_total": 0.415,
+    "queda_maxima_pct": -72.21,
+    "entradas": 1110,
+    "saidas": 1110,
+    "giro_em_patrimonios_iniciais": 608.94,
+    "taxas": 0.9132,
+    "exposicao_media_pct": null
+   },
+   "N10_A100": {
+    "sharpe_mediano_anual": 0.152,
+    "sharpe_por_ano": [
+     1.38,
+     0.253,
+     1.2,
+     -1.21,
+     1.058,
+     -0.471,
+     -1.379,
+     0.051
+    ],
+    "retorno_total_pct": 37.2,
+    "sharpe_total": 0.35,
+    "queda_maxima_pct": -78.51,
+    "entradas": 849,
+    "saidas": 849,
+    "giro_em_patrimonios_iniciais": 465.28,
+    "taxas": 0.6977,
+    "exposicao_media_pct": null
+   },
+   "N20_A20": {
+    "sharpe_mediano_anual": 0.246,
+    "sharpe_por_ano": [
+     0.585,
+     1.647,
+     1.383,
+     -1.185,
+     -0.362,
+     0.921,
+     -1.481,
+     -0.093
+    ],
+    "retorno_total_pct": 25.27,
+    "sharpe_total": 0.296,
+    "queda_maxima_pct": -86.73,
+    "entradas": 3320,
+    "saidas": 3320,
+    "giro_em_patrimonios_iniciais": 818.59,
+    "taxas": 1.2276,
+    "exposicao_media_pct": null
+   },
+   "N20_A50": {
+    "sharpe_mediano_anual": 0.271,
+    "sharpe_por_ano": [
+     0.257,
+     1.282,
+     1.79,
+     -1.011,
+     1.359,
+     0.286,
+     -0.428,
+     -0.758
+    ],
+    "retorno_total_pct": 254.32,
+    "sharpe_total": 0.574,
+    "queda_maxima_pct": -60.85,
+    "entradas": 1974,
+    "saidas": 1974,
+    "giro_em_patrimonios_iniciais": 830.63,
+    "taxas": 1.2456,
+    "exposicao_media_pct": null
+   },
+   "N20_A100": {
+    "sharpe_mediano_anual": 0.302,
+    "sharpe_por_ano": [
+     0.905,
+     0.636,
+     1.26,
+     -1.163,
+     1.099,
+     -0.114,
+     -1.427,
+     -0.031
+    ],
+    "retorno_total_pct": 61.41,
+    "sharpe_total": 0.381,
+    "queda_maxima_pct": -77.69,
+    "entradas": 1521,
+    "saidas": 1521,
+    "giro_em_patrimonios_iniciais": 425.9,
+    "taxas": 0.6387,
+    "exposicao_media_pct": null
+   },
+   "N30_A20": {
+    "sharpe_mediano_anual": 0.282,
+    "sharpe_por_ano": [
+     0.591,
+     1.478,
+     1.499,
+     -1.261,
+     -0.026,
+     0.867,
+     -1.548,
+     -0.135
+    ],
+    "retorno_total_pct": 17.23,
+    "sharpe_total": 0.271,
+    "queda_maxima_pct": -85.12,
+    "entradas": 4737,
+    "saidas": 4737,
+    "giro_em_patrimonios_iniciais": 724.36,
+    "taxas": 1.0863,
+    "exposicao_media_pct": null
+   },
+   "N30_A50": {
+    "sharpe_mediano_anual": 0.282,
+    "sharpe_por_ano": [
+     0.222,
+     1.07,
+     1.861,
+     -1.126,
+     1.57,
+     0.342,
+     -0.553,
+     -0.887
+    ],
+    "retorno_total_pct": 213.89,
+    "sharpe_total": 0.546,
+    "queda_maxima_pct": -62.83,
+    "entradas": 2766,
+    "saidas": 2766,
+    "giro_em_patrimonios_iniciais": 720.02,
+    "taxas": 1.0798,
+    "exposicao_media_pct": null
+   },
+   "N30_A100": {
+    "sharpe_mediano_anual": 0.256,
+    "sharpe_por_ano": [
+     0.879,
+     0.54,
+     1.243,
+     -1.388,
+     1.318,
+     -0.16,
+     -1.635,
+     -0.028
+    ],
+    "retorno_total_pct": 32.23,
+    "sharpe_total": 0.327,
+    "queda_maxima_pct": -79.88,
+    "entradas": 2151,
+    "saidas": 2151,
+    "giro_em_patrimonios_iniciais": 354.53,
+    "taxas": 0.5317,
+    "exposicao_media_pct": null
+   }
+  },
+  "H2": {
+   "K3_L14": {
+    "sharpe_mediano_anual": 0.348,
+    "sharpe_por_ano": [
+     0.592,
+     1.982,
+     2.268,
+     -1.269,
+     0.606,
+     -0.34,
+     -0.136,
+     0.103
+    ],
+    "retorno_total_pct": 478.02,
+    "sharpe_total": 0.662,
+    "queda_maxima_pct": -87.39,
+    "entradas": 349,
+    "saidas": 349,
+    "giro_em_patrimonios_iniciais": 2032.19,
+    "taxas": 3.0475,
+    "exposicao_media_pct": null
+   },
+   "K3_L28": {
+    "sharpe_mediano_anual": 0.185,
+    "sharpe_por_ano": [
+     0.715,
+     2.148,
+     2.609,
+     -1.207,
+     0.366,
+     0.004,
+     -0.824,
+     -1.397
+    ],
+    "retorno_total_pct": 367.18,
+    "sharpe_total": 0.631,
+    "queda_maxima_pct": -94.98,
+    "entradas": 299,
+    "saidas": 299,
+    "giro_em_patrimonios_iniciais": 3837.94,
+    "taxas": 5.7555,
+    "exposicao_media_pct": null
+   },
+   "K3_L56": {
+    "sharpe_mediano_anual": -0.36,
+    "sharpe_por_ano": [
+     1.26,
+     1.9,
+     2.144,
+     -1.611,
+     0.02,
+     -0.741,
+     -0.744,
+     -1.495
+    ],
+    "retorno_total_pct": 19.11,
+    "sharpe_total": 0.391,
+    "queda_maxima_pct": -97.84,
+    "entradas": 234,
+    "saidas": 234,
+    "giro_em_patrimonios_iniciais": 1756.48,
+    "taxas": 2.6341,
+    "exposicao_media_pct": null
+   },
+   "K5_L14": {
+    "sharpe_mediano_anual": 0.348,
+    "sharpe_por_ano": [
+     0.738,
+     2.061,
+     2.95,
+     -1.352,
+     0.601,
+     -0.586,
+     -0.374,
+     0.094
+    ],
+    "retorno_total_pct": 714.73,
+    "sharpe_total": 0.73,
+    "queda_maxima_pct": -87.13,
+    "entradas": 535,
+    "saidas": 535,
+    "giro_em_patrimonios_iniciais": 2914.98,
+    "taxas": 4.3714,
+    "exposicao_media_pct": null
+   },
+   "K5_L28": {
+    "sharpe_mediano_anual": 0.325,
+    "sharpe_por_ano": [
+     0.689,
+     2.55,
+     2.586,
+     -1.246,
+     0.473,
+     0.177,
+     -0.644,
+     -0.92
+    ],
+    "retorno_total_pct": 848.93,
+    "sharpe_total": 0.751,
+    "queda_maxima_pct": -87.29,
+    "entradas": 434,
+    "saidas": 434,
+    "giro_em_patrimonios_iniciais": 3527.0,
+    "taxas": 5.2892,
+    "exposicao_media_pct": null
+   },
+   "K5_L56": {
+    "sharpe_mediano_anual": -0.053,
+    "sharpe_por_ano": [
+     1.226,
+     1.926,
+     2.255,
+     -1.269,
+     0.314,
+     -0.421,
+     -0.92,
+     -0.663
+    ],
+    "retorno_total_pct": 230.13,
+    "sharpe_total": 0.556,
+    "queda_maxima_pct": -92.03,
+    "entradas": 363,
+    "saidas": 363,
+    "giro_em_patrimonios_iniciais": 1653.04,
+    "taxas": 2.4789,
+    "exposicao_media_pct": null
+   },
+   "K10_L14": {
+    "sharpe_mediano_anual": 0.286,
+    "sharpe_por_ano": [
+     0.829,
+     1.909,
+     2.579,
+     -1.595,
+     0.842,
+     -0.277,
+     -0.565,
+     -0.257
+    ],
+    "retorno_total_pct": 380.08,
+    "sharpe_total": 0.633,
+    "queda_maxima_pct": -81.57,
+    "entradas": 905,
+    "saidas": 905,
+    "giro_em_patrimonios_iniciais": 1486.62,
+    "taxas": 2.2294,
+    "exposicao_media_pct": null
+   },
+   "K10_L28": {
+    "sharpe_mediano_anual": 0.196,
+    "sharpe_por_ano": [
+     0.548,
+     2.437,
+     2.952,
+     -1.37,
+     0.732,
+     -0.156,
+     -0.73,
+     -0.452
+    ],
+    "retorno_total_pct": 806.54,
+    "sharpe_total": 0.766,
+    "queda_maxima_pct": -82.74,
+    "entradas": 753,
+    "saidas": 753,
+    "giro_em_patrimonios_iniciais": 2428.64,
+    "taxas": 3.642,
+    "exposicao_media_pct": null
+   },
+   "K10_L56": {
+    "sharpe_mediano_anual": 0.272,
+    "sharpe_por_ano": [
+     0.944,
+     1.984,
+     2.41,
+     -1.208,
+     0.705,
+     -0.321,
+     -0.618,
+     -0.161
+    ],
+    "retorno_total_pct": 473.13,
+    "sharpe_total": 0.669,
+    "queda_maxima_pct": -78.93,
+    "entradas": 622,
+    "saidas": 622,
+    "giro_em_patrimonios_iniciais": 1302.13,
+    "taxas": 1.9527,
+    "exposicao_media_pct": null
+   }
+  },
+  "H3": {
+   "M50": {
+    "sharpe_mediano_anual": 0.717,
+    "sharpe_por_ano": [
+     1.042,
+     1.171,
+     1.965,
+     -2.142,
+     1.13,
+     0.391,
+     -0.895,
+     -2.349
+    ],
+    "retorno_total_pct": 312.84,
+    "sharpe_total": 0.637,
+    "queda_maxima_pct": -53.38,
+    "entradas": 1665,
+    "saidas": 1664,
+    "giro_em_patrimonios_iniciais": 885.05,
+    "taxas": 1.3272,
+    "exposicao_media_pct": null
+   },
+   "M100": {
+    "sharpe_mediano_anual": 0.424,
+    "sharpe_por_ano": [
+     0.826,
+     0.46,
+     1.506,
+     -2.33,
+     0.45,
+     0.397,
+     -0.815,
+     -3.89
+    ],
+    "retorno_total_pct": 62.27,
+    "sharpe_total": 0.365,
+    "queda_maxima_pct": -74.14,
+    "entradas": 1275,
+    "saidas": 1274,
+    "giro_em_patrimonios_iniciais": 341.01,
+    "taxas": 0.5114,
+    "exposicao_media_pct": null
+   },
+   "M200": {
+    "sharpe_mediano_anual": -0.182,
+    "sharpe_por_ano": [
+     -0.326,
+     0.592,
+     0.89,
+     -2.182,
+     0.676,
+     -0.038,
+     -1.763,
+     -4.049
+    ],
+    "retorno_total_pct": -53.52,
+    "sharpe_total": -0.014,
+    "queda_maxima_pct": -86.03,
+    "entradas": 987,
+    "saidas": 986,
+    "giro_em_patrimonios_iniciais": 129.72,
+    "taxas": 0.1945,
+    "exposicao_media_pct": null
+   }
+  },
+  "H4": {},
+  "H5": {
+   "combinacao": {
+    "sharpe_mediano_anual": 0.408,
+    "sharpe_por_ano": [
+     0.856,
+     1.584,
+     2.14,
+     -1.732,
+     0.955,
+     -0.169,
+     -0.876,
+     -0.039
+    ],
+    "retorno_total_pct": 386.8,
+    "sharpe_total": 0.653,
+    "queda_maxima_pct": -64.3,
+    "entradas": 1766,
+    "saidas": 1765,
+    "giro_em_patrimonios_iniciais": 1133.64,
+    "taxas": 1.7,
+    "exposicao_media_pct": null
+   }
+  },
+  "H6": {
+   "V20": {
+    "sharpe_mediano_anual": 0.573,
+    "sharpe_por_ano": [
+     0.906,
+     1.528,
+     2.465,
+     -1.954,
+     1.139,
+     0.241,
+     -0.538,
+     -0.538
+    ],
+    "retorno_total_pct": 117.03,
+    "sharpe_total": 0.692,
+    "queda_maxima_pct": -27.9,
+    "entradas": 1766,
+    "saidas": 1765,
+    "giro_em_patrimonios_iniciais": 140.87,
+    "taxas": 0.2113,
+    "exposicao_media_pct": null
+   },
+   "V30": {
+    "sharpe_mediano_anual": 0.535,
+    "sharpe_por_ano": [
+     1.038,
+     1.594,
+     2.432,
+     -1.839,
+     1.162,
+     0.032,
+     -0.733,
+     -0.353
+    ],
+    "retorno_total_pct": 211.89,
+    "sharpe_total": 0.786,
+    "queda_maxima_pct": -30.71,
+    "entradas": 1766,
+    "saidas": 1765,
+    "giro_em_patrimonios_iniciais": 248.31,
+    "taxas": 0.3724,
+    "exposicao_media_pct": null
+   },
+   "V40": {
+    "sharpe_mediano_anual": 0.518,
+    "sharpe_por_ano": [
+     1.012,
+     1.433,
+     2.077,
+     -1.862,
+     1.096,
+     0.024,
+     -0.811,
+     -0.22
+    ],
+    "retorno_total_pct": 202.47,
+    "sharpe_total": 0.696,
+    "queda_maxima_pct": -35.14,
+    "entradas": 1766,
+    "saidas": 1765,
+    "giro_em_patrimonios_iniciais": 279.32,
+    "taxas": 0.4189,
+    "exposicao_media_pct": null
+   }
+  }
+ },
+ "escolhas": {
+  "H1": {
+   "N": 20,
+   "A": 100
+  },
+  "H2": {
+   "K": 3,
+   "L": 14
+  },
+  "H3": {
+   "M": 50
+  },
+  "H4": {
+   "M": 50,
+   "filtro_4h_barras": 120
+  },
+  "H6": {
+   "V": 0.2
+  }
+ },
+ "configuracoes_avaliadas": 24
+}
