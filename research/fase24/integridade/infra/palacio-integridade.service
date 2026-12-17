@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-J — verificação diária de integridade (somente leitura: teste oficial, V3, observação B)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /var/lib/palacio-v4/codigo_integridade/infra/verificar_integridade.sh
+Nice=10

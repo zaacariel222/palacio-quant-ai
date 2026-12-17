@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-J — integridade diária às 04:30 UTC (depois das sombras V3 e B)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
