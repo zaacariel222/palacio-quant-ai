@@ -17,6 +17,7 @@ from palacio.ai.providers import AIError
 from palacio.events import EventType, Office
 from palacio.orchestrator.analysts import ANALYSTS, Context, missing, oracle, pulse
 from palacio.orchestrator.evento import evento_relevante
+from palacio.nucleo.oportunidade import episodio as episodio_da_alta, inicio_da_alta  # noqa: F401  (24-J: regra única)
 from palacio.schemas import ORDER_ACTIONS, Action, AgentReport, Decision, Kind
 from palacio.simulation.broker import SimulatedBroker
 from palacio.store import SHARED_MEMORY, Store
@@ -276,6 +277,8 @@ class Pipeline:
             "motivo_wait": state["decision"].rationale if state["decision"].action is Action.WAIT else None,
             # Fase 09: separa falha técnica de ausência de oportunidade.
             "tipo_wait": state.get("tipo_wait"), "evento": state.get("evento"),
+            # Fase 24-J: se esta reunião foi uma oportunidade (o conselho de IA seria/foi consultado) e a alta a que pertence
+            "oportunidade": bool(state.get("oportunidade")), "episodio": state.get("episodio"),
             "has_position": ctx.symbol in ctx.portfolio.positions,
             "fill": state["fill"].model_dump(mode="json") if state["fill"] else None,
             "versoes": self.versoes,
@@ -310,24 +313,8 @@ class Pipeline:
         Cada episódio é avaliado no máximo duas vezes: quando aparece e, se começou com objeções calculadas, na
         primeira hora em que todas se resolvem (antes, o ETH de 17/12 11:00 ficou sem análise). O estado fica no
         banco, não na memória: reiniciar o worker não cria oportunidade nova nem reavalia a mesma hora."""
-        chave, vela = f"portao:{ctx.symbol}", ctx.candles[-1].open_time
-        antes = self.store.get(chave) or {}
-        if sinal is not Action.BUY:
-            self.store.put(chave, {"trend": str(sinal) if sinal else None, "episodio": None, "avaliados": [], "vela": vela})
-            return False, None
-        if antes.get("trend") == str(Action.BUY) and antes.get("episodio") is not None:
-            episodio, avaliados = antes["episodio"], set(antes.get("avaliados", []))
-        elif antes:
-            episodio, avaliados = vela, set()                   # virada observada nesta hora
-        else:
-            episodio, avaliados = inicio_da_alta(ctx.candles), set()   # sem registro: reconstrói dos candles
-        favoravel = condicoes_favoraveis(reports)
-        nova = not avaliados or (favoravel and "favoravel" not in avaliados)
-        if nova and ctx.symbol not in ctx.portfolio.positions:
-            avaliados |= {"inicial", "favoravel"} if favoravel else {"inicial"}
-        self.store.put(chave, {"trend": str(Action.BUY), "episodio": episodio, "avaliados": sorted(avaliados),
-                               "vela": vela, "favoravel": favoravel})
-        return nova, episodio
+        return episodio_da_alta(self.store, ctx.symbol, ctx.candles, sinal, condicoes_favoraveis(reports),
+                                ctx.symbol in ctx.portfolio.positions)
 
     def office_cycle(self, cycle: str):
         """Liga os eventos de ordem ao ciclo em andamento (a corretora não conhece ciclos)."""
@@ -438,19 +425,6 @@ def condicoes_favoraveis(reports) -> bool:
     sentinel = next((r for r in reports if r.agent == "SENTINEL"), None)
     return (trend is not None and trend.status == "ok" and trend.signal is Action.BUY
             and sentinel is not None and sentinel.status == "ok" and not bloqueantes(reports))
-
-
-def inicio_da_alta(candles, limite: int = 500) -> int:
-    """open_time do primeiro candle da alta atual (SMA10 > SMA30), olhando no máximo `limite` candles para trás."""
-    closes = [float(c.close) for c in candles]
-    inicio = len(closes) - 1
-    for i in range(len(closes) - 1, max(29, len(closes) - 1 - limite), -1):
-        janela = closes[:i + 1]
-        if sum(janela[-10:]) / 10 > sum(janela[-30:]) / 30:
-            inicio = i
-        else:
-            break
-    return candles[inicio].open_time
 
 
 def _noticias_contexto(news) -> dict:
