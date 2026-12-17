@@ -1,0 +1,183 @@
+{
+ "periodo": [
+  "2025-03-01",
+  "2026-12-15T23:00Z"
+ ],
+ "classificacao": "EXPLORATÓRIO (dados já examinados); sem fora da amostra",
+ "resultados": {
+  "B_nucleo (=A)": {
+   "status": "EVALUATED",
+   "periodos": 655,
+   "retorno_composto_pct": -7.44,
+   "queda_max_pct": -8.09,
+   "sharpe_anualizado_pela_frequencia": -1.65,
+   "periodos_por_ano": 365.2,
+   "custos_pct_do_patrimonio": 0.0,
+   "mudancas_de_posicao": null,
+   "ic95_media_por_periodo_pct": [
+    -0.02092,
+    -0.00242
+   ],
+   "ic_inclui_zero": false,
+   "notas": [
+    "custos já embutidos no patrimônio simulado"
+   ]
+  },
+  "D_mega_brain": {
+   "status": "EVALUATED",
+   "periodos": 655,
+   "retorno_composto_pct": -3.7,
+   "queda_max_pct": -4.35,
+   "sharpe_anualizado_pela_frequencia": -1.0,
+   "periodos_por_ano": 365.2,
+   "custos_pct_do_patrimonio": 0.0,
+   "mudancas_de_posicao": null,
+   "ic95_media_por_periodo_pct": [
+    -0.01273,
+    0.00226
+   ],
+   "ic_inclui_zero": true,
+   "notas": [
+    "custos já embutidos no patrimônio simulado"
+   ]
+  },
+  "E_SMA100_mesmo_tamanho_do_nucleo": {
+   "status": "EVALUATED",
+   "periodos": 15718,
+   "retorno_composto_pct": -12.62,
+   "queda_max_pct": -12.94,
+   "sharpe_anualizado_pela_frequencia": -2.49,
+   "periodos_por_ano": 8766.0,
+   "custos_pct_do_patrimonio": 11.27,
+   "mudancas_de_posicao": 1432,
+   "ic95_media_por_periodo_pct": [
+    -0.00142,
+    -0.00027
+   ],
+   "ic_inclui_zero": false,
+   "notas": [
+    "cobertura 100.0% (31438 de 31440 chaves)"
+   ]
+  },
+  "E_SMA100_50pct_por_ativo": {
+   "status": "EVALUATED",
+   "periodos": 15718,
+   "retorno_composto_pct": -77.92,
+   "queda_max_pct": -78.76,
+   "sharpe_anualizado_pela_frequencia": -2.49,
+   "periodos_por_ano": 8766.0,
+   "custos_pct_do_patrimonio": 119.4,
+   "mudancas_de_posicao": 1432,
+   "ic95_media_por_periodo_pct": [
+    -0.01507,
+    -0.00291
+   ],
+   "ic_inclui_zero": false,
+   "notas": [
+    "cobertura 100.0% (31438 de 31440 chaves)"
+   ]
+  },
+  "REF_comprar_e_manter_50_50": {
+   "status": "EVALUATED",
+   "periodos": 15718,
+   "retorno_composto_pct": -41.77,
+   "queda_max_pct": -69.74,
+   "sharpe_anualizado_pela_frequencia": -0.31,
+   "periodos_por_ano": 8766.0,
+   "custos_pct_do_patrimonio": 0.15,
+   "mudancas_de_posicao": 1,
+   "ic95_media_por_periodo_pct": [
+    -0.0113,
+    0.00728
+   ],
+   "ic_inclui_zero": true,
+   "notas": [
+    "cobertura 100.0% (31438 de 31440 chaves)"
+   ]
+  },
+  "REF_caixa": {
+   "status": "EVALUATED",
+   "periodos": 15718,
+   "retorno_composto_pct": 0.0,
+   "queda_max_pct": 0.0,
+   "sharpe_anualizado_pela_frequencia": null,
+   "periodos_por_ano": 8766.0,
+   "custos_pct_do_patrimonio": 0.0,
+   "mudancas_de_posicao": 0,
+   "ic95_media_por_periodo_pct": [
+    0.0,
+    0.0
+   ],
+   "ic_inclui_zero": true,
+   "notas": [
+    "cobertura 100.0% (31438 de 31440 chaves)"
+   ]
+  }
+ },
+ "decisoes": {
+  "B_vs_D": {
+   "comparaveis": 31440,
+   "concordancia": 0.8731870229007633,
+   "kappa": 0.6800062491958754,
+   "n_divergencias": 3987,
+   "chaves_comuns": 31440,
+   "chaves_na_uniao": 31440,
+   "cobertura": 1.0,
+   "descartadas_por_serie": {
+    "a": 0,
+    "b": 0
+   }
+  },
+  "B_vs_E_SMA100": {
+   "comparaveis": 31440,
+   "concordancia": 0.7861323155216285,
+   "kappa": 0.5647384661856719,
+   "n_divergencias": 6724,
+   "chaves_comuns": 31440,
+   "chaves_na_uniao": 31440,
+   "cobertura": 1.0,
+   "descartadas_por_serie": {
+    "a": 0,
+    "b": 0
+   }
+  }
+ },
+ "curvas": {
+  "B_vs_D": {
+   "comparaveis": 655,
+   "diferenca_relativa_max": 0.04239255312360779,
+   "correlacao_retornos": 0.7881087048124947
+  }
+ },
+ "equivalencia_B_D": false,
+ "causalidade_E": {
+  "BTCUSDT": {
+   "causal": true,
+   "violacoes": []
+  },
+  "ETHUSDT": {
+   "causal": true,
+   "violacoes": []
+  }
+ },
+ "arquitetura_C_24_agentes": {
+  "status": "NÃO REEXECUTADA nesta fase",
+  "motivo": "o pipeline completo leva ≈ 228 ms/ciclo × 31.440 ciclos ≈ 2 h de CPU local; a 24-J já o executou em modo regras",
+  "evidencia_registrada": "COMPARACAO_24J.json: decisoes_diferentes = 0 em 15.720 horas × 2 ativos",
+  "classificacao_do_dado": "RECONSTRUÍDO (replay histórico em modo regras), não decisão real de produção; versão com IA (B do ChatGPT) NÃO REPRODUZÍVEL sem chamadas pagas"
+ },
+ "competicao": {
+  "status": "TODAS REPROVADAS",
+  "vencedor": null,
+  "inconclusivos": [],
+  "motivo": "nenhuma arquitetura superou o caixa (retorno líquido composto > 0)",
+  "ranking": [
+   "REF_caixa",
+   "D_mega_brain",
+   "B_nucleo (=A)",
+   "E_SMA100_mesmo_tamanho_do_nucleo",
+   "REF_comprar_e_manter_50_50",
+   "E_SMA100_50pct_por_ativo"
+  ]
+ }
+}

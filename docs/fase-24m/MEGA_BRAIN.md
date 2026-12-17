@@ -106,3 +106,11 @@ SQLite **somente acréscimo** (gatilhos do banco abortam UPDATE e DELETE) com ca
 Tabelas: hipóteses, previsões, resultados, evidências (com fonte e confiabilidade), divergências entre agentes,
 custos de processamento e lições. **Nenhuma alteração automática de produção**: a memória só informa o conselho
 experimental.
+
+## 5. Conselho experimental e comparação A/B/C/D
+Regra (pré-registrada, hash d24efe73…): APOIAR somente sem vetos, com ≥ 3 famílias a favor e nenhuma contra; caso contrário ABSTER.
+SENTINEL e GUARDIAN são vetos independentes que a maioria não supera. Resultado: ver `VALIDACAO.md` e `CAMPEONATO_ARQUITETURAS.md`.
+Mecanismos avaliados: comunicação estruturada (Ata), memória compartilhada (SQLite encadeado), contestação por família, verificação
+de evidências (prompts v2: números devem existir na entrada), detecção de contradições (475) e de consenso artificial (111), aprendizado
+controlado (só consulta histórico anterior ao instante), registro de erros, abstenção (1.620 ABSTER), supervisão de risco independente.
+**Funcional? Sim, como simulação** (testes passam, nunca conectado ao executor). **Útil? Não provado**: não supera o núcleo com significância e a calibração é pior que o acaso.
