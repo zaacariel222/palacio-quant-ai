@@ -1,0 +1,25 @@
+"""Pré-registro da Fase 24-M. Gravado e com hash ANTES da primeira execução de comparar_abcd.py e ablacao."""
+CRITERIOS = {
+    "versao": "24m-preregistro-v1",
+    "periodo": ["2025-03-01T00:00", "2026-12-15T23:00"],
+    "classificacao_do_periodo": "EXPLORATORIO: dados já examinados nas fases 24-J e 24-K",
+    "holdout_preservado": "velas a partir de 2026-12-16T00:00 não são lidas por nenhum script desta fase",
+    "ativos": ["BTCUSDT", "ETHUSDT"],
+    "custos": "corretora simulada oficial: taxa 0,10% + deslizamento 0,05% por lado; motor de risco e limites de config/risk_limits.yaml sem alteração",
+    "capital": 10000,
+    "variantes": {
+        "A": "núcleo de 6 módulos (decisões idênticas às dos 24 agentes em modo de regras, 24-J)",
+        "B": "estratégia com IA atual: NÃO reproduzível sem chamadas pagas; usar só decisões já registradas em produção",
+        "C": "A + conselho Mega Brain (conselho.py, REGRA fixa) que só apoia ou se abstém de entradas de A",
+        "D": "referências simples: caixa; comprar e manter 50/50; TREND puro (sem objeções); entradas aleatórias com as durações de A",
+        "ablacao": "A sem VOLUME; A sem a objeção da SMA100 (TREND); A sem SENTINEL; A sem TREND",
+    },
+    "metricas": ["resultado líquido realizado", "retorno final", "queda máxima diária", "operações",
+                 "expectativa líquida por operação com IC 95% em blocos", "diferença diária pareada contra A"],
+    "c_supera_a_se": ["resultado líquido de C > A", "p (permutação pareada nos retornos diários, Holm sobre C e ablações) < 0,05",
+                      "queda máxima de C <= A"],
+    "agente_justifica_existencia_se": ["sua remoção piora resultado líquido ou queda máxima com p Holm < 0,05",
+                                       "ou é trava de segurança de dados/risco (justificada pela função, reportada à parte)"],
+    "sem_vantagem_se": "IC 95% da expectativa líquida por operação inclui valores <= 0",
+    "execucoes": "uma única execução de cada variante; nenhuma regra é ajustada depois de ver o resultado",
+}

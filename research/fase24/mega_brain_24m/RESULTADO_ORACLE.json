@@ -1,0 +1,185 @@
+{
+ "reunioes": 112,
+ "periodo": [
+  "2026-12-15T14:00:06",
+  "2026-12-17T21:00:23"
+ ],
+ "titulos_distintos": 188,
+ "manchetes_novas_por_reuniao_media": 1.68,
+ "reunioes_sem_manchete_nova": 62,
+ "antigo": {
+  "por_dia": {
+   "2026-12-15": {
+    "ok": 20,
+    "falhas": 0,
+    "cache": 0,
+    "tokens": 79020,
+    "ultima_ok": "23:00"
+   },
+   "2026-12-16": {
+    "ok": 25,
+    "falhas": 19,
+    "cache": 4,
+    "tokens": 98775,
+    "ultima_ok": "14:00"
+   },
+   "2026-12-17": {
+    "ok": 25,
+    "falhas": 13,
+    "cache": 6,
+    "tokens": 98775,
+    "ultima_ok": "15:00"
+   }
+  },
+  "tokens_total": 276570,
+  "falhas_total": 32
+ },
+ "observado_producao_por_dia": {
+  "2026-12-15": {
+   "ok:ia": 18,
+   "erro:calculo": 2
+  },
+  "2026-12-16": {
+   "ok:ia": 29,
+   "erro:calculo": 19
+  },
+  "2026-12-17": {
+   "ok:ia": 31,
+   "erro:calculo": 13
+  }
+ },
+ "novo": {
+  "estimativa_padrao": {
+   "chamadas": 50,
+   "tokens_total": 97295,
+   "adiadas_pelo_ritmo_do_orcamento": 0,
+   "reunioes_sem_oracle": 0,
+   "por_dia": {
+    "2026-12-15": {
+     "chamadas": 10,
+     "tokens": 21970,
+     "reunioes": 20,
+     "sinteses_com_regras": 0
+    },
+    "2026-12-16": {
+     "chamadas": 22,
+     "tokens": 40770,
+     "reunioes": 48,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "08:00 sem notícia nova (0 novas)",
+      "10:00 sem notícia nova (0 novas)"
+     ]
+    },
+    "2026-12-17": {
+     "chamadas": 18,
+     "tokens": 34555,
+     "reunioes": 44,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "02:00 sem notícia nova (0 novas)",
+      "03:00 sem notícia nova (0 novas)",
+      "04:00 sem notícia nova (0 novas)",
+      "07:00 sem notícia nova (0 novas)"
+     ]
+    }
+   },
+   "itens_por_regras": 0,
+   "tokens_por_lote": {
+    "min": 1515,
+    "max": 3220,
+    "media": 1946
+   },
+   "economia_tokens_pct": 64.8
+  },
+  "pessimista_2x_por_item": {
+   "chamadas": 50,
+   "tokens_total": 126590,
+   "adiadas_pelo_ritmo_do_orcamento": 0,
+   "reunioes_sem_oracle": 0,
+   "por_dia": {
+    "2026-12-15": {
+     "chamadas": 10,
+     "tokens": 30340,
+     "reunioes": 20,
+     "sinteses_com_regras": 0
+    },
+    "2026-12-16": {
+     "chamadas": 22,
+     "tokens": 51620,
+     "reunioes": 48,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "08:00 sem notícia nova (0 novas)",
+      "10:00 sem notícia nova (0 novas)"
+     ]
+    },
+    "2026-12-17": {
+     "chamadas": 18,
+     "tokens": 44630,
+     "reunioes": 44,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "02:00 sem notícia nova (0 novas)",
+      "03:00 sem notícia nova (0 novas)",
+      "04:00 sem notícia nova (0 novas)",
+      "07:00 sem notícia nova (0 novas)"
+     ]
+    }
+   },
+   "itens_por_regras": 0,
+   "tokens_por_lote": {
+    "min": 1670,
+    "max": 5080,
+    "media": 2532
+   },
+   "economia_tokens_pct": 54.2
+  },
+  "pessimista_base_alta": {
+   "chamadas": 50,
+   "tokens_total": 191590,
+   "adiadas_pelo_ritmo_do_orcamento": 0,
+   "reunioes_sem_oracle": 0,
+   "por_dia": {
+    "2026-12-15": {
+     "chamadas": 10,
+     "tokens": 43340,
+     "reunioes": 20,
+     "sinteses_com_regras": 0
+    },
+    "2026-12-16": {
+     "chamadas": 22,
+     "tokens": 80220,
+     "reunioes": 48,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "08:00 sem notícia nova (0 novas)",
+      "10:00 sem notícia nova (0 novas)"
+     ]
+    },
+    "2026-12-17": {
+     "chamadas": 18,
+     "tokens": 68030,
+     "reunioes": 44,
+     "sinteses_com_regras": 0,
+     "adiamentos": [
+      "02:00 sem notícia nova (0 novas)",
+      "03:00 sem notícia nova (0 novas)",
+      "04:00 sem notícia nova (0 novas)",
+      "07:00 sem notícia nova (0 novas)"
+     ]
+    }
+   },
+   "itens_por_regras": 0,
+   "tokens_por_lote": {
+    "min": 2970,
+    "max": 6380,
+    "media": 3832
+   },
+   "economia_tokens_pct": 30.7
+  }
+ },
+ "dias_completos_usados_na_validacao": [
+  "2026-12-16"
+ ]
+}

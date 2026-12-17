@@ -1,0 +1,2466 @@
+[
+{
+"at": "2026-12-15T14:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be",
+"87405551702fb7ed",
+"7bfd51ce7dbe3b07",
+"65b450f993a594fb",
+"4ca1d0e9af865200",
+"7c7148ef97050f74",
+"8f6e51df8d648f80",
+"830950bbd50c0775"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T14:00:28",
+"symbol": "ETHUSDT",
+"itens": [
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be",
+"87405551702fb7ed",
+"7bfd51ce7dbe3b07",
+"65b450f993a594fb",
+"4ca1d0e9af865200",
+"7c7148ef97050f74",
+"8f6e51df8d648f80",
+"830950bbd50c0775"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T15:00:09",
+"symbol": "BTCUSDT",
+"itens": [
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473",
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be",
+"87405551702fb7ed",
+"7bfd51ce7dbe3b07",
+"65b450f993a594fb",
+"4ca1d0e9af865200"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T15:00:40",
+"symbol": "ETHUSDT",
+"itens": [
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473",
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be",
+"87405551702fb7ed",
+"7bfd51ce7dbe3b07",
+"65b450f993a594fb",
+"4ca1d0e9af865200"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T16:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"8fca7852b793e0dc",
+"dad2f162b87ea38e",
+"baacd08c677c95a6",
+"5b8fb225cf5e94d6",
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473",
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T16:00:15",
+"symbol": "ETHUSDT",
+"itens": [
+"8fca7852b793e0dc",
+"dad2f162b87ea38e",
+"baacd08c677c95a6",
+"5b8fb225cf5e94d6",
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473",
+"300d595536393c35",
+"20f44dd729e676e3",
+"c8cf25f56755ef0c",
+"4ab92f81391dbdfb",
+"2f89c5c4be1941be"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T17:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"b23e44af6691b3d9",
+"82db4f75eb7107c8",
+"ba5459cca92be806",
+"c4245a381a022798",
+"41f4878a572620a2",
+"8fca7852b793e0dc",
+"dad2f162b87ea38e",
+"baacd08c677c95a6",
+"5b8fb225cf5e94d6",
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T17:00:26",
+"symbol": "ETHUSDT",
+"itens": [
+"b23e44af6691b3d9",
+"82db4f75eb7107c8",
+"ba5459cca92be806",
+"c4245a381a022798",
+"41f4878a572620a2",
+"8fca7852b793e0dc",
+"dad2f162b87ea38e",
+"baacd08c677c95a6",
+"5b8fb225cf5e94d6",
+"bca49e7daed9b8da",
+"aa1f39888f745576",
+"39b44e60b9379473"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T18:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"b01f09077d2ac059",
+"cac6a281842cc5b8",
+"cac9c749aeb2ba6b",
+"2c12bdedd5b0d8e9",
+"a1e9d34c8835031d",
+"acaacc5ead81747f",
+"b23e44af6691b3d9",
+"82db4f75eb7107c8",
+"ba5459cca92be806",
+"c4245a381a022798",
+"41f4878a572620a2",
+"8fca7852b793e0dc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T18:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"b01f09077d2ac059",
+"cac6a281842cc5b8",
+"cac9c749aeb2ba6b",
+"2c12bdedd5b0d8e9",
+"a1e9d34c8835031d",
+"acaacc5ead81747f",
+"b23e44af6691b3d9",
+"82db4f75eb7107c8",
+"ba5459cca92be806",
+"c4245a381a022798",
+"41f4878a572620a2",
+"8fca7852b793e0dc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T19:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"24a0e862d2a0dadb",
+"1d782ae9f0ec0ea0",
+"8c0ab8e31d9010c8",
+"01cecd67bafa33f3",
+"22c6e628f5df77b4",
+"9b74ff62be3d4ba5",
+"b01f09077d2ac059",
+"cac6a281842cc5b8",
+"cac9c749aeb2ba6b",
+"2c12bdedd5b0d8e9",
+"a1e9d34c8835031d",
+"acaacc5ead81747f"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T19:00:18",
+"symbol": "ETHUSDT",
+"itens": [
+"24a0e862d2a0dadb",
+"1d782ae9f0ec0ea0",
+"8c0ab8e31d9010c8",
+"01cecd67bafa33f3",
+"22c6e628f5df77b4",
+"9b74ff62be3d4ba5",
+"b01f09077d2ac059",
+"cac6a281842cc5b8",
+"cac9c749aeb2ba6b",
+"2c12bdedd5b0d8e9",
+"a1e9d34c8835031d",
+"acaacc5ead81747f"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T20:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"e4a94d614daefb6c",
+"4aeb834e9602c9b5",
+"e79eafcceb83dfe9",
+"638e8449e18c16ea",
+"24a0e862d2a0dadb",
+"1d782ae9f0ec0ea0",
+"8c0ab8e31d9010c8",
+"01cecd67bafa33f3",
+"22c6e628f5df77b4",
+"9b74ff62be3d4ba5",
+"b01f09077d2ac059",
+"cac6a281842cc5b8"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T20:00:14",
+"symbol": "ETHUSDT",
+"itens": [
+"e4a94d614daefb6c",
+"4aeb834e9602c9b5",
+"e79eafcceb83dfe9",
+"638e8449e18c16ea",
+"24a0e862d2a0dadb",
+"1d782ae9f0ec0ea0",
+"8c0ab8e31d9010c8",
+"01cecd67bafa33f3",
+"22c6e628f5df77b4",
+"9b74ff62be3d4ba5",
+"b01f09077d2ac059",
+"cac6a281842cc5b8"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T21:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831",
+"0230f1657fee706b",
+"1a640f11434ab6c8",
+"26e600eebd29668e",
+"e4a94d614daefb6c",
+"4aeb834e9602c9b5",
+"e79eafcceb83dfe9",
+"638e8449e18c16ea",
+"24a0e862d2a0dadb"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T21:00:27",
+"symbol": "ETHUSDT",
+"itens": [
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831",
+"0230f1657fee706b",
+"1a640f11434ab6c8",
+"26e600eebd29668e",
+"e4a94d614daefb6c",
+"4aeb834e9602c9b5",
+"e79eafcceb83dfe9",
+"638e8449e18c16ea",
+"24a0e862d2a0dadb"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T22:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831",
+"0230f1657fee706b",
+"1a640f11434ab6c8",
+"26e600eebd29668e",
+"e4a94d614daefb6c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T22:00:18",
+"symbol": "ETHUSDT",
+"itens": [
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831",
+"0230f1657fee706b",
+"1a640f11434ab6c8",
+"26e600eebd29668e",
+"e4a94d614daefb6c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-15T23:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"9fd733cb3e223e4a",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-15T23:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"9fd733cb3e223e4a",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c",
+"d4cc07dd7c930f7e",
+"a6144e957aa23831"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T00:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T00:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6",
+"280455d1f1a21f4c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T01:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T01:00:13",
+"symbol": "ETHUSDT",
+"itens": [
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0",
+"745e1581277f1703",
+"3ee1b9ed760b9123",
+"38422eb48129c2b5",
+"0ce39ab470eb06d6"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T02:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T02:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f",
+"a364d8e057ecdcf0"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T03:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T03:00:11",
+"symbol": "ETHUSDT",
+"itens": [
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2",
+"20f44dd729e676e3",
+"650bb958a5a94685",
+"0e1671b9ba098c1f"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T04:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T04:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c",
+"0f97c37a4d6ae484",
+"344632d17c1ce5b2"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T05:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T05:00:10",
+"symbol": "ETHUSDT",
+"itens": [
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201",
+"1b91aca46cffb592",
+"80706058bfe9680c"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T06:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T06:00:11",
+"symbol": "ETHUSDT",
+"itens": [
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc",
+"ee5eb214fe057b39",
+"7b5d4e4888881201"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T07:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T07:00:27",
+"symbol": "ETHUSDT",
+"itens": [
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T08:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T08:00:08",
+"symbol": "ETHUSDT",
+"itens": [
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75",
+"7d66a1f53a9453c0",
+"91b3b10d0e01b7a3",
+"b14d67dc7c891cb4",
+"dc4f4bf7bd9a33cc"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T09:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T09:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T10:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T10:00:08",
+"symbol": "ETHUSDT",
+"itens": [
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de",
+"c570836c456cb819",
+"1a127b3666598288",
+"bfc1ad33c4cc4b75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T11:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T11:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae",
+"d3a88c64b7ae4021",
+"034319f7498bd6de"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T12:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T12:00:26",
+"symbol": "ETHUSDT",
+"itens": [
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3",
+"447ee26987ea2fae"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T13:00:07",
+"symbol": "BTCUSDT",
+"itens": [
+"ed2aab33ad56d169",
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T13:00:13",
+"symbol": "ETHUSDT",
+"itens": [
+"ed2aab33ad56d169",
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b",
+"9681910db527c460",
+"316f6738647f15b3",
+"e0064079a0b9687d",
+"9e5e8fe5b35586fd",
+"9a2b58dd2a48530a",
+"a8f930bfe9de557d",
+"20f44dd729e676e3"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T14:00:07",
+"symbol": "BTCUSDT",
+"itens": [
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543",
+"7c6dd040e1ce7f6c",
+"37e065296d2dc77e",
+"ed2aab33ad56d169",
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-16T14:00:15",
+"symbol": "ETHUSDT",
+"itens": [
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543",
+"7c6dd040e1ce7f6c",
+"37e065296d2dc77e",
+"ed2aab33ad56d169",
+"ee1c33d7e65e8043",
+"cc45bbd9c997b181",
+"f85f7c4b329d2c97",
+"80102b81efd5f38b"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T15:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae",
+"f65baa889b9bcab6",
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543",
+"7c6dd040e1ce7f6c",
+"37e065296d2dc77e"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T15:00:22",
+"symbol": "ETHUSDT",
+"itens": [
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae",
+"f65baa889b9bcab6",
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543",
+"7c6dd040e1ce7f6c",
+"37e065296d2dc77e"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T16:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae",
+"f65baa889b9bcab6",
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T16:00:15",
+"symbol": "ETHUSDT",
+"itens": [
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae",
+"f65baa889b9bcab6",
+"7a62e8da94a29985",
+"20f44dd729e676e3",
+"c1c37616139c8434",
+"1e3351176a47b96f",
+"0b332b7a4012b543"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T17:00:09",
+"symbol": "BTCUSDT",
+"itens": [
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72",
+"7bc47f5dd0598b77",
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T17:00:28",
+"symbol": "ETHUSDT",
+"itens": [
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72",
+"7bc47f5dd0598b77",
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635",
+"77a71b0b7e6ec24f",
+"e1a1de79e8eacbae"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T18:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72",
+"7bc47f5dd0598b77",
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T18:00:22",
+"symbol": "ETHUSDT",
+"itens": [
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72",
+"7bc47f5dd0598b77",
+"fa513c4c88c0a462",
+"4764a7e79aee7548",
+"e16b4c2ec3ef6683",
+"a8e864ff14339635"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T19:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d",
+"e64d55e31f9638c7",
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T19:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d",
+"e64d55e31f9638c7",
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a",
+"c08511332c4f5e4b",
+"fa91b6a5405ae382",
+"95a18650f312a404",
+"cc60efad19877f72"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T20:00:10",
+"symbol": "BTCUSDT",
+"itens": [
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99",
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d",
+"e64d55e31f9638c7",
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T20:00:32",
+"symbol": "ETHUSDT",
+"itens": [
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99",
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d",
+"e64d55e31f9638c7",
+"fa570c00ccfc0128",
+"c7064309b6102ce1",
+"f35503c652eb083a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T21:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"767479c6a5d5e618",
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99",
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T21:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"767479c6a5d5e618",
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99",
+"7d0596c11e13be19",
+"a1ffe222ed2b4c02",
+"6d4ce9ed2a2fc580",
+"4b5719011c48132d"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T22:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"218d3cd997cba458",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"3a7be8f24fd6c124",
+"767479c6a5d5e618",
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T22:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"218d3cd997cba458",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"3a7be8f24fd6c124",
+"767479c6a5d5e618",
+"c1913a047ebcecc1",
+"5d751a6f212933aa",
+"50a8c7f1e2fb92ef",
+"61cb4b5c6dd6fe99"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T23:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"3a7be8f24fd6c124"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-16T23:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708",
+"3a7be8f24fd6c124"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T00:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T00:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e",
+"25b88bc04f570c7f",
+"3156761d46ed5e8e",
+"5818fc53df03e708"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T01:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T01:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T02:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T02:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T03:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T03:00:22",
+"symbol": "ETHUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T04:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T04:00:38",
+"symbol": "ETHUSDT",
+"itens": [
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a",
+"a3cafcad4cd6f08e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T05:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T05:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"20f44dd729e676e3",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd",
+"489fa7743904567a"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T06:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T06:00:10",
+"symbol": "ETHUSDT",
+"itens": [
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e",
+"aea8240fb316cbcd"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T07:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T07:00:12",
+"symbol": "ETHUSDT",
+"itens": [
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458",
+"831ac75392f4be3e"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T08:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T08:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9",
+"b22bdc70538506df",
+"218d3cd997cba458"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T09:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T09:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66",
+"1379619e87eda1b1",
+"df0da208615a7430",
+"6eaa26be8797cea9"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T10:00:03",
+"symbol": "BTCUSDT",
+"itens": [
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T10:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac",
+"d0a61399b1455e66"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T11:00:03",
+"symbol": "BTCUSDT",
+"itens": [
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T11:00:09",
+"symbol": "ETHUSDT",
+"itens": [
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd",
+"aa4228702ab5c6d5",
+"86aaa6002549faf4",
+"4190a88fac3095ac"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T12:00:03",
+"symbol": "BTCUSDT",
+"itens": [
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec",
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T12:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec",
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75",
+"20f44dd729e676e3",
+"d0e3a9e6cd07adfd"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T13:00:07",
+"symbol": "BTCUSDT",
+"itens": [
+"85a6c46a8e13599a",
+"fabc9606c7c84b81",
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec",
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T13:00:21",
+"symbol": "ETHUSDT",
+"itens": [
+"85a6c46a8e13599a",
+"fabc9606c7c84b81",
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec",
+"18b2ca5883239728",
+"039e4e9a36081a66",
+"49ea9d32a4703a4e",
+"a989b4f3595e44c5",
+"4f18a92d013a6c9f",
+"9bc480ae0ea5646b",
+"255dbe5f6987bd75"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T14:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"34b4a27c34c4b433",
+"3425327b61ac7a70",
+"188fcb994b40ed4b",
+"7757e12f57ec0ad2",
+"20f44dd729e676e3",
+"082f394477c5f233",
+"19d2f3211638651b",
+"85a6c46a8e13599a",
+"fabc9606c7c84b81",
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T14:00:24",
+"symbol": "ETHUSDT",
+"itens": [
+"34b4a27c34c4b433",
+"3425327b61ac7a70",
+"188fcb994b40ed4b",
+"7757e12f57ec0ad2",
+"20f44dd729e676e3",
+"082f394477c5f233",
+"19d2f3211638651b",
+"85a6c46a8e13599a",
+"fabc9606c7c84b81",
+"34c9ae3fb7b19e5d",
+"c14634aa8f2fe444",
+"4fca552854d1a1ec"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T15:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"7ff34a862fc1d4e0",
+"5d15b335836de206",
+"304aef9a7d1acfe1",
+"d23b27dfdadb8d93",
+"3c0868f89286fa64",
+"47056f29375eb5c1",
+"34b4a27c34c4b433",
+"3425327b61ac7a70",
+"188fcb994b40ed4b",
+"7757e12f57ec0ad2",
+"20f44dd729e676e3",
+"082f394477c5f233"
+],
+"oracle_producao": {
+"status": "ok",
+"mode": "ia"
+}
+},
+{
+"at": "2026-12-17T15:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"7ff34a862fc1d4e0",
+"5d15b335836de206",
+"304aef9a7d1acfe1",
+"d23b27dfdadb8d93",
+"3c0868f89286fa64",
+"47056f29375eb5c1",
+"34b4a27c34c4b433",
+"3425327b61ac7a70",
+"188fcb994b40ed4b",
+"7757e12f57ec0ad2",
+"20f44dd729e676e3",
+"082f394477c5f233"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T16:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"0ef54d8964ab93ad",
+"3cf79aa959e1e7da",
+"ec59a342d424f94a",
+"db4319be3649b73d",
+"92d565707cc482dd",
+"7ff34a862fc1d4e0",
+"5d15b335836de206",
+"304aef9a7d1acfe1",
+"d23b27dfdadb8d93",
+"3c0868f89286fa64",
+"47056f29375eb5c1",
+"34b4a27c34c4b433"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T16:00:10",
+"symbol": "ETHUSDT",
+"itens": [
+"0ef54d8964ab93ad",
+"3cf79aa959e1e7da",
+"ec59a342d424f94a",
+"db4319be3649b73d",
+"92d565707cc482dd",
+"7ff34a862fc1d4e0",
+"5d15b335836de206",
+"304aef9a7d1acfe1",
+"d23b27dfdadb8d93",
+"3c0868f89286fa64",
+"47056f29375eb5c1",
+"34b4a27c34c4b433"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T17:00:05",
+"symbol": "BTCUSDT",
+"itens": [
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1",
+"9dbbcca8231e25f4",
+"18487d6a152f225e",
+"6ea54468d8c4342e",
+"6b925b83714664ae",
+"525fdff2ef666f21",
+"e041c5dbd1eefbcd",
+"0ef54d8964ab93ad",
+"3cf79aa959e1e7da",
+"ec59a342d424f94a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T17:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1",
+"9dbbcca8231e25f4",
+"18487d6a152f225e",
+"6ea54468d8c4342e",
+"6b925b83714664ae",
+"525fdff2ef666f21",
+"e041c5dbd1eefbcd",
+"0ef54d8964ab93ad",
+"3cf79aa959e1e7da",
+"ec59a342d424f94a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T18:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919",
+"7eb90ab327522ffc",
+"55f3daf25fa389c6",
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1",
+"9dbbcca8231e25f4",
+"18487d6a152f225e",
+"6ea54468d8c4342e",
+"6b925b83714664ae"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T18:00:25",
+"symbol": "ETHUSDT",
+"itens": [
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919",
+"7eb90ab327522ffc",
+"55f3daf25fa389c6",
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1",
+"9dbbcca8231e25f4",
+"18487d6a152f225e",
+"6ea54468d8c4342e",
+"6b925b83714664ae"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T19:00:06",
+"symbol": "BTCUSDT",
+"itens": [
+"247dca6653a1bb0f",
+"5e66be663db4d31a",
+"cb237ec355602e11",
+"b62758f77baed147",
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919",
+"7eb90ab327522ffc",
+"55f3daf25fa389c6",
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T19:00:27",
+"symbol": "ETHUSDT",
+"itens": [
+"247dca6653a1bb0f",
+"5e66be663db4d31a",
+"cb237ec355602e11",
+"b62758f77baed147",
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919",
+"7eb90ab327522ffc",
+"55f3daf25fa389c6",
+"cd85db2c690d0cb5",
+"2f24dd249cca2da4",
+"e74112c959d776e1"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T20:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"5429a19b20316188",
+"80edfdbecadbd3c8",
+"f535013d8647e316",
+"55af68f90a89e450",
+"247dca6653a1bb0f",
+"5e66be663db4d31a",
+"2db8c621f04e61f1",
+"cb237ec355602e11",
+"b62758f77baed147",
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T20:00:09",
+"symbol": "ETHUSDT",
+"itens": [
+"5429a19b20316188",
+"80edfdbecadbd3c8",
+"f535013d8647e316",
+"55af68f90a89e450",
+"247dca6653a1bb0f",
+"5e66be663db4d31a",
+"2db8c621f04e61f1",
+"cb237ec355602e11",
+"b62758f77baed147",
+"b3ae8142de8c15bf",
+"2bf6009cdf8bd63f",
+"e190dfe607026919"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T21:00:04",
+"symbol": "BTCUSDT",
+"itens": [
+"03be1284216ea9d9",
+"103c8e0924c7d7a0",
+"f12cb2f43e9f6ef6",
+"64a9d66fb1f12d35",
+"f9875b63f9443bd4",
+"69ed158455989fb7",
+"5429a19b20316188",
+"80edfdbecadbd3c8",
+"f535013d8647e316",
+"55af68f90a89e450",
+"247dca6653a1bb0f",
+"5e66be663db4d31a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+},
+{
+"at": "2026-12-17T21:00:23",
+"symbol": "ETHUSDT",
+"itens": [
+"03be1284216ea9d9",
+"103c8e0924c7d7a0",
+"f12cb2f43e9f6ef6",
+"64a9d66fb1f12d35",
+"f9875b63f9443bd4",
+"69ed158455989fb7",
+"5429a19b20316188",
+"80edfdbecadbd3c8",
+"f535013d8647e316",
+"55af68f90a89e450",
+"247dca6653a1bb0f",
+"5e66be663db4d31a"
+],
+"oracle_producao": {
+"status": "erro",
+"mode": "calculo"
+}
+}
+]
