@@ -29,7 +29,7 @@
 | Proxy (Caddy) | 🟢 | HTTPS no domínio | — | — | — |
 | Backup do banco | 🟢 | 6 dumps diários (14:19 UTC); o mais recente tem 7 h | 17/12 14:19 | Cópia fora da VPS depende do PC do fundador (tarefa das 16:00) | P2 |
 | Backup das contas da Testnet | 🟢 | diário, cifrado | 17/12 17:49 | — | — |
-| Teste de restauração | 🟡 | Rodou em 17/12 20:46: 412 registros, cadeia íntegra | 17/12 | **Timer habilitado mas não iniciado: sem próxima execução** | **P1** |
+| Teste de restauração | 🟢 | Rodou em 17/12 20:46: 412 registros, cadeia íntegra | 17/12 | Timer iniciado em 17/12 com autorização do fundador; próxima execução domingo 20/12 06:00 UTC | resolvido |
 | Rollback | 🟢 | Imagens da produção (82f58e3), da reserva e do frontend em arquivo, com sha256 | 17/12 20:47 | A imagem de reserva não é usada por nenhum contêiner (`prune` diário) | mitigado |
 | Agendamentos | 🟢 | 6 timers do systemd e 12 entradas de cron, nenhuma unidade com falha | — | ver a linha do teste de restauração | — |
 | Serviços de pesquisa | 🟢 | Laboratório 24/7 (`deploy-*`, `laboratorio`) com batimento ok | 17/12 21:00 | Consome recursos sem relação com a decisão (ver seção 11) | P3 |
