@@ -1,0 +1,386 @@
+{
+ "relogio": "SIMULADO",
+ "casos_resolviveis": 32,
+ "resolvidos_sozinhos": 32,
+ "percentual_recuperacao_automatica": 100.0,
+ "tempo_medio_recuperacao_s": 26.8,
+ "tempo_maximo_recuperacao_s": 35.0,
+ "tempo_de_deteccao": "≤ 1 ciclo (1800 s): o agente é observado a cada execução; atrasos além disso viram DEGRADED/OFFLINE pelo monitor",
+ "custo_por_recuperacao": "0 tokens, US$ 0 (procedimentos determinísticos; IA só no engenheiro, que não roda sem autorização)",
+ "casos_que_exigem_humano_ou_engenheiro": [
+  {
+   "cenario": "tentativas_repetidas_sem_sucesso",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 3,
+   "escalonado": "humano",
+   "recuperacao_s": 99.0,
+   "tokens_gastos": 0,
+   "escalonado_para": "humano"
+  },
+  {
+   "cenario": "recorrencia_nao_repete_procedimento_que_falhou",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "humano",
+   "recuperacao_s": 0.0,
+   "tokens_gastos": 0,
+   "escalonado_para": "humano"
+  },
+  {
+   "cenario": "causa_desconhecida",
+   "agente": "ATLAS",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "engenheiro",
+   "recuperacao_s": 0,
+   "tokens_gastos": 0,
+   "escalonado_para": "engenheiro"
+  },
+  {
+   "cenario": "cota_esgotada",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "aguardar_virada_do_dia",
+   "recuperacao_s": 0,
+   "tokens_gastos": 0,
+   "escalonado_para": "aguardar_virada_do_dia"
+  }
+ ],
+ "incidentes_recorrentes_registrados": {
+  "incidentes": 2,
+  "resolvidos": 0,
+  "nao_resolvidos": 2,
+  "assinaturas_recorrentes": 1,
+  "tempo_total_medio_s": 4.5,
+  "nota": "memória do último cenário individual"
+ },
+ "detalhe": [
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "ATLAS",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "VISION",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "TREND",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "VOLUME",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "FLOW",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "LEVELS",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "EINSTEIN",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "CHRONOS",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "MULTIVERSE",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "NEURAL",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "LEVIATHAN",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "MACRO",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "ORACLE",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "PULSE",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "SENTINEL",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "GUARDIAN",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "CAPITAL",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "SHIELD",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "EXECUTOR",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "AUDITOR",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "SUPERVISOR",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "CHALLENGER",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "STRATEGIST",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "falha_individual_transitoria",
+   "agente": "MAGNUS",
+   "resolvido": true,
+   "tentativas": 2,
+   "recuperacao_s": 35.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:api_ia",
+   "agente": "ORACLE",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:banco",
+   "agente": "GUARDIAN",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:dados_mercado",
+   "agente": "ATLAS",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:fonte_macro",
+   "agente": "MACRO",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:fonte_onchain",
+   "agente": "LEVIATHAN",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "dependencia_indisponivel:noticias",
+   "agente": "ORACLE",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "resposta_malformada",
+   "agente": "PULSE",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "estado_corrompido",
+   "agente": "SENTINEL",
+   "resolvido": true,
+   "tentativas": 1,
+   "recuperacao_s": 2.0,
+   "escalonado": null,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "tentativas_repetidas_sem_sucesso",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 3,
+   "escalonado": "humano",
+   "recuperacao_s": 99.0,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "recorrencia_nao_repete_procedimento_que_falhou",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "humano",
+   "recuperacao_s": 0.0,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "causa_desconhecida",
+   "agente": "ATLAS",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "engenheiro",
+   "recuperacao_s": 0,
+   "tokens_gastos": 0
+  },
+  {
+   "cenario": "cota_esgotada",
+   "agente": "ORACLE",
+   "resolvido": false,
+   "tentativas": 0,
+   "escalonado": "aguardar_virada_do_dia",
+   "recuperacao_s": 0,
+   "tokens_gastos": 0
+  }
+ ]
+}
