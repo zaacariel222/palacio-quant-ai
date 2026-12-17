@@ -16,7 +16,7 @@ from palacio.resiliencia import monitor as M
 CATEGORIAS = ("agente_indisponivel", "agente_recuperado", "erro_critico", "dados_invalidos", "orcamento_proximo",
               "api_indisponivel", "banco_indisponivel", "backup_falhou", "ciclo_perdido", "modo_seguro")
 IMEDIATAS = {"erro_critico", "modo_seguro", "banco_indisponivel", "backup_falhou"}
-SEGREDO = re.compile(r"(sk-[A-Za-z0-9_-]{8,}|\b\d{8,10}:[A-Za-z0-9_-]{30,}|(?i:token|senha|password|chave|key|secret)\s*[=:]\s*\S+)")
+from palacio.resiliencia.segredos import SEGREDO  # fonte única
 
 
 @dataclass
