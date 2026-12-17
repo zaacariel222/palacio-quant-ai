@@ -1,0 +1,2045 @@
+{
+ "ATLAS": {
+  "categoria": "científico",
+  "funcao": "consolida os dados de mercado e conta problemas de qualidade",
+  "influencia_decisao": "não decide",
+  "entradas": "candles, pares",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.55,
+   "latencia_p95_ms": 0.83
+  },
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 8,
+   "excecao": 1,
+   "falha_silenciosa": 2,
+   "nao_aplicavel": 12,
+   "falhas": [
+    "duplicados",
+    "nan",
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 11,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 12,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 8,
+   "ok_depois": 11,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 358,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 2 falha(s) silenciosa(s): duplicados, nan, preco_zero"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "conta incoerências que ninguém bloqueia; validar antes de calcular"
+ },
+ "ORACLE": {
+  "categoria": "científico",
+  "funcao": "triagem das manchetes de 24 h",
+  "influencia_decisao": "não decide (WAIT em 100% das respostas)",
+  "entradas": "títulos, fonte, data",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 60,
+   "erro": 32,
+   "sem_evento": 0,
+   "taxa_sucesso": 0.652,
+   "com_objecao": 60
+  },
+  "memoria_registros": 111,
+  "ia": {
+   "chamadas": 76,
+   "ok": 73,
+   "invalidas": 3,
+   "tokens": 298739,
+   "custo_usd": 0.0387,
+   "latencia_mediana_ms": 2286,
+   "custo_por_chamada_ok_usd": 0.00053
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 0,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": [
+    "sem_noticias"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 1,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 382,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "news_search"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 382,
+   "tokens_prompt_v2": 794,
+   "delta_por_chamada": 412,
+   "media_tokens_por_chamada_observada": 3938,
+   "variacao_pct_da_chamada": 10.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "CRÍTICO",
+  "motivos": [
+   "erro de execução em 35% das execuções em produção (32/92)"
+  ],
+  "classe_com_v2": "CRÍTICO",
+  "motivos_v2": [
+   "ORACLE otimizado resolve a causa (replay), mas não está integrado"
+  ],
+  "melhoria_individual": "uma chamada por hora para os dois ativos, só notícias novas, ritmo diário"
+ },
+ "PULSE": {
+  "categoria": "científico",
+  "funcao": "lê o índice de medo e ganância",
+  "influencia_decisao": "não decide (WAIT em 100%)",
+  "entradas": "índice agregado",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 92
+  },
+  "memoria_registros": 147,
+  "ia": {
+   "chamadas": 28,
+   "ok": 25,
+   "invalidas": 3,
+   "tokens": 43859,
+   "custo_usd": 0.0073,
+   "latencia_mediana_ms": 1982,
+   "custo_por_chamada_ok_usd": 0.00029
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 0,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": [
+    "sem_indice_social"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 1,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 359,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "social_data"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 359,
+   "tokens_prompt_v2": 671,
+   "delta_por_chamada": 312,
+   "media_tokens_por_chamada_observada": 1608,
+   "variacao_pct_da_chamada": 19.4,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 0 falha(s) silenciosa(s): sem_indice_social",
+   "prompt atual sem 6 de 10 elementos: fontes autorizadas, critérios, evidências, contestação, abstenção, dados insuficientes",
+   "3/28 respostas de IA inválidas"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "3/28 respostas de IA inválidas"
+  ],
+  "melhoria_individual": "tratar índice ausente sem exceção; sem poder preditivo comprovado (Fase 06)"
+ },
+ "LEVIATHAN": {
+  "categoria": "científico",
+  "funcao": "descreve a atividade on-chain do Bitcoin",
+  "influencia_decisao": "não decide",
+  "entradas": "API on-chain pública",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 1,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": [
+    "onchain_sem_fonte"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 2,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 1,
+   "ok_depois": 2,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 345,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "onchain_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 0 falha(s) silenciosa(s): onchain_sem_fonte"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "recusar resposta sem origem; dado descritivo, sem alvo verificável"
+ },
+ "MACRO": {
+  "categoria": "científico",
+  "funcao": "indicadores macroeconômicos e calendário do FOMC",
+  "influencia_decisao": "não decide",
+  "entradas": "inflação, juros, FOMC",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 0,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": [
+    "macro_sem_fonte"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 1,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 342,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "macro_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 0 falha(s) silenciosa(s): macro_sem_fonte"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "recusar resposta sem origem; calendário parcial"
+ },
+ "VISION": {
+  "categoria": "financeiro",
+  "funcao": "MACD, RSI, Bollinger e VWAP",
+  "influencia_decisao": "não decide",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.53,
+   "latencia_p95_ms": 0.78
+  },
+  "precisao_24h": {
+   "casos": 5232,
+   "acerto": 0.5063,
+   "taxa_base": 0.5001,
+   "vantagem_pp": 0.62,
+   "margem_95_pp": 2.71
+  },
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 4,
+   "excecao": 0,
+   "falha_silenciosa": 3,
+   "nao_aplicavel": 16,
+   "falhas": [
+    "dados_incompletos",
+    "nan",
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 4,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 319,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 3 falha(s) silenciosa(s): dados_incompletos, nan, preco_zero"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "validar quantidade e qualidade dos candles antes de calcular"
+ },
+ "TREND": {
+  "categoria": "financeiro",
+  "funcao": "cruzamento de médias SMA10×30 e posição vs SMA100",
+  "influencia_decisao": "DECIDE a entrada (BUY) e objeta (SMA100)",
+  "entradas": "candles",
+  "saida_usada_por": "núcleo e pipeline",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 30
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.2754,
+   "latencia_mediana_ms": 0.7,
+   "latencia_p95_ms": 1.05
+  },
+  "precisao_24h": {
+   "casos": 5232,
+   "acerto": 0.4807,
+   "taxa_base": 0.5001,
+   "vantagem_pp": -1.94,
+   "margem_95_pp": 2.71
+  },
+  "ablacao": {
+   "variante": "sem_TREND",
+   "operacoes": 0,
+   "resultado_liquido": 0,
+   "queda_max_pct": 0.0,
+   "p_holm": 0.15718428157184283,
+   "decisoes_identicas": false,
+   "piora_significativa": false
+  },
+  "ablacao_objecao_sma100": {
+   "variante": "sem_objecao_SMA100",
+   "operacoes": 574,
+   "resultado_liquido": -882.87,
+   "queda_max_pct": -9.82,
+   "p_holm": 1.0
+  },
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 6,
+   "excecao": 0,
+   "falha_silenciosa": 1,
+   "nao_aplicavel": 16,
+   "falhas": [
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 6,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 326,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 1 falha(s) silenciosa(s): preco_zero"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "sem vantagem de acerto medida; objeção da SMA100 reduz perdas (não significativo)"
+ },
+ "VOLUME": {
+  "categoria": "financeiro",
+  "funcao": "volume atual contra a média",
+  "influencia_decisao": "objeta entradas com volume baixo",
+  "entradas": "candles",
+  "saida_usada_por": "núcleo e pipeline",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 60
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.6705,
+   "latencia_mediana_ms": 0.19,
+   "latencia_p95_ms": 0.33
+  },
+  "precisao_24h": {
+   "casos": 5232,
+   "acerto": 0.5164,
+   "taxa_base": 0.4977,
+   "vantagem_pp": 1.88,
+   "margem_95_pp": 2.71
+  },
+  "ablacao": {
+   "variante": "sem_VOLUME",
+   "operacoes": 468,
+   "resultado_liquido": -869.58,
+   "queda_max_pct": -9.52,
+   "p_holm": 0.573942605739426,
+   "decisoes_identicas": false,
+   "piora_significativa": false
+  },
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 6,
+   "excecao": 0,
+   "falha_silenciosa": 2,
+   "nao_aplicavel": 15,
+   "falhas": [
+    "nan",
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 8,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 15,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 6,
+   "ok_depois": 8,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 2 falha(s) silenciosa(s): nan, preco_zero"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "tratar volume zero como dado ausente, não como volume baixo"
+ },
+ "FLOW": {
+  "categoria": "financeiro",
+  "funcao": "spread e desequilíbrio do livro de ofertas",
+  "influencia_decisao": "não decide",
+  "entradas": "livro de ofertas ao vivo",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 2,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": []
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 2,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": []
+  },
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 330,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "order_book"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "EVIDÊNCIA INSUFICIENTE",
+  "motivos": [
+   "sem tarefa verificável gravada"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "sem histórico do livro: impossível medir"
+ },
+ "LEVELS": {
+  "categoria": "financeiro",
+  "funcao": "suportes, resistências e Fibonacci",
+  "influencia_decisao": "não decide",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.05,
+   "latencia_p95_ms": 0.07
+  },
+  "precisao_24h": {
+   "casos": 434,
+   "acerto": 0.4424,
+   "taxa_base": 0.499,
+   "vantagem_pp": -5.66,
+   "margem_95_pp": 9.41
+  },
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 5,
+   "excecao": 0,
+   "falha_silenciosa": 2,
+   "nao_aplicavel": 16,
+   "falhas": [
+    "nan",
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 5,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 2 falha(s) silenciosa(s): nan, preco_zero"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "validar candles; acerto de rompimento abaixo da taxa base (não significativo)"
+ },
+ "EINSTEIN": {
+  "categoria": "científico",
+  "funcao": "estatística do retorno (t-teste, assimetria)",
+  "influencia_decisao": "não decide",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.18,
+   "latencia_p95_ms": 0.28
+  },
+  "precisao_24h": {
+   "casos": 283,
+   "acerto": 0.5406,
+   "taxa_base": 0.5093,
+   "vantagem_pp": 3.14,
+   "margem_95_pp": 11.65
+  },
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 5,
+   "excecao": 0,
+   "falha_silenciosa": 2,
+   "nao_aplicavel": 16,
+   "falhas": [
+    "nan",
+    "preco_zero"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 5,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 340,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data",
+    "statistics"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 2 falha(s) silenciosa(s): nan, preco_zero"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "validar candles"
+ },
+ "CHRONOS": {
+  "categoria": "científico",
+  "funcao": "teste histórico de cruzamento de médias",
+  "influencia_decisao": "não decide",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 1.91,
+   "latencia_p95_ms": 2.6
+  },
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 350,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "backtester",
+    "market_data"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "EVIDÊNCIA INSUFICIENTE",
+  "motivos": [
+   "sem tarefa verificável gravada"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "nenhuma falha encontrada nos cenários"
+ },
+ "MULTIVERSE": {
+  "categoria": "científico",
+  "funcao": "simulação de cenários de preço",
+  "influencia_decisao": "não decide",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 10.28,
+   "latencia_p95_ms": 14.49
+  },
+  "precisao_24h": {
+   "casos": 5229,
+   "acerto": 0.5011,
+   "taxa_base": 0.4998,
+   "vantagem_pp": 0.13,
+   "margem_95_pp": 2.71
+  },
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": {
+   "casos": 5232,
+   "brier": 0.2664,
+   "brier_referencia": 0.25,
+   "habilidade": -0.066
+  },
+  "centro_de_treinamento_v1": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 337,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "monte_carlo"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "calibração pior que a referência (habilidade -0.066)"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "calibração pior que a referência (habilidade -0.066)"
+  ],
+  "melhoria_individual": "probabilidade de queda mal calibrada (Brier pior que a referência)"
+ },
+ "NEURAL": {
+  "categoria": "científico",
+  "funcao": "regressão logística de direção",
+  "influencia_decisao": "não decide (ele mesmo avisa: 'não usar')",
+  "entradas": "candles",
+  "saida_usada_por": "conselho (contexto)",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 28.38,
+   "latencia_p95_ms": 36.54
+  },
+  "precisao_24h": {
+   "casos": 5232,
+   "acerto": 0.4996,
+   "taxa_base": 0.4999,
+   "vantagem_pp": -0.03,
+   "margem_95_pp": 2.71
+  },
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": {
+   "casos": 5232,
+   "brier": 0.2615,
+   "brier_referencia": 0.2498,
+   "habilidade": -0.0466
+  },
+  "centro_de_treinamento_v1": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 7,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 16,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 348,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data",
+    "model_training"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "calibração pior que a referência (habilidade -0.047)"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "calibração pior que a referência (habilidade -0.047)"
+  ],
+  "melhoria_individual": "calibração pior que a referência; manter sem autoridade"
+ },
+ "GUARDIAN": {
+  "categoria": "proteção",
+  "funcao": "mede o drawdown da carteira",
+  "influencia_decisao": "objeta no limite (nunca disparou)",
+  "entradas": "carteira, cotações",
+  "saida_usada_por": "núcleo e pipeline",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.05,
+   "latencia_p95_ms": 0.08
+  },
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 1,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": [
+    "posicao_sem_cotacao"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 2,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 1,
+   "ok_depois": 2,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 324,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read",
+    "risk_halt"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 0 falha(s) silenciosa(s): posicao_sem_cotacao"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "tratar carteira inconsistente sem exceção"
+ },
+ "CAPITAL": {
+  "categoria": "proteção",
+  "funcao": "mede a exposição da carteira",
+  "influencia_decisao": "não decide",
+  "entradas": "carteira, cotações",
+  "saida_usada_por": "painel",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.03,
+   "latencia_p95_ms": 0.04
+  },
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 0,
+   "excecao": 2,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": [
+    "carteira_zerada",
+    "posicao_sem_cotacao"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 2,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 21,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 0,
+   "ok_depois": 2,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 2 exceção(ões), 0 falha(s) silenciosa(s): carteira_zerada, posicao_sem_cotacao"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "divisão por zero com patrimônio zero"
+ },
+ "SHIELD": {
+  "categoria": "proteção",
+  "funcao": "acompanha o resultado da posição aberta",
+  "influencia_decisao": "não decide",
+  "entradas": "carteira, cotações",
+  "saida_usada_por": "painel",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.02,
+   "latencia_p95_ms": 0.02
+  },
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 0,
+   "excecao": 1,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": [
+    "posicao_sem_cotacao"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 1,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 22,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 320,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read",
+    "risk_halt"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 1 exceção(ões), 0 falha(s) silenciosa(s): posicao_sem_cotacao"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "posição sem cotação gera exceção"
+ },
+ "SENTINEL": {
+  "categoria": "proteção",
+  "funcao": "bloqueia entradas com dado ruim",
+  "influencia_decisao": "objeta (bloqueia entrada)",
+  "entradas": "candles, cotações, relógio",
+  "saida_usada_por": "núcleo e pipeline",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.09,
+   "latencia_p95_ms": 0.16
+  },
+  "precisao_24h": null,
+  "ablacao": {
+   "variante": "sem_SENTINEL",
+   "operacoes": 429,
+   "resultado_liquido": -743.51,
+   "queda_max_pct": -8.09,
+   "p_holm": 1.0,
+   "decisoes_identicas": true,
+   "piora_significativa": false
+  },
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": {
+   "ok": 6,
+   "excecao": 0,
+   "falha_silenciosa": 7,
+   "nao_aplicavel": 10,
+   "falhas": [
+    "dados_incompletos",
+    "dados_vazios",
+    "candle_velho",
+    "duplicados",
+    "nan",
+    "preco_zero",
+    "ohlc_incoerente"
+   ]
+  },
+  "centro_de_treinamento_v2": {
+   "ok": 13,
+   "excecao": 0,
+   "falha_silenciosa": 0,
+   "nao_aplicavel": 10,
+   "falhas": []
+  },
+  "evolucao": {
+   "ok_antes": 6,
+   "ok_depois": 13,
+   "divergencias_em_dados_limpos": 0,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 346,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "health_read",
+    "risk_halt"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "centro de treinamento (v1): 0 exceção(ões), 7 falha(s) silenciosa(s): dados_incompletos, dados_vazios, candle_velho, duplicados, nan, preco_zero, ohlc_incoerente"
+  ],
+  "classe_com_v2": "SATISFATÓRIO",
+  "motivos_v2": [
+   "executa sem falha e passa em todos os cenários; contribuição significativa não demonstrada"
+  ],
+  "melhoria_individual": "só via lacunas e cotação atrasada: dado vazio/NaN/duplicado passa como 'íntegro'"
+ },
+ "SUPERVISOR": {
+  "categoria": "operacional",
+  "funcao": "consolida os relatórios (IA)",
+  "influencia_decisao": "não decide (WAIT em 100%)",
+  "entradas": "relatórios",
+  "saida_usada_por": "CHALLENGER e MAGNUS",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 3,
+   "erro": 0,
+   "sem_evento": 89,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 3
+  },
+  "memoria_registros": 14,
+  "ia": {
+   "chamadas": 16,
+   "ok": 14,
+   "invalidas": 2,
+   "tokens": 71241,
+   "custo_usd": 0.0096,
+   "latencia_mediana_ms": 2043,
+   "custo_por_chamada_ok_usd": 0.00068
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 523,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 523,
+   "tokens_prompt_v2": 751,
+   "delta_por_chamada": 228,
+   "media_tokens_por_chamada_observada": 4520,
+   "variacao_pct_da_chamada": 5.0,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "prompt atual sem 4 de 10 elementos: critérios, evidências, contestação, abstenção",
+   "2/16 respostas de IA inválidas"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "2/16 respostas de IA inválidas"
+  ],
+  "melhoria_individual": "prompt v2 com contradições e abstenção; 14 reuniões só"
+ },
+ "CHALLENGER": {
+  "categoria": "operacional",
+  "funcao": "contesta a proposta (IA)",
+  "influencia_decisao": "não decide",
+  "entradas": "relatórios, proposta",
+  "saida_usada_por": "MAGNUS",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 3,
+   "erro": 0,
+   "sem_evento": 89,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 3
+  },
+  "memoria_registros": 14,
+  "ia": {
+   "chamadas": 16,
+   "ok": 14,
+   "invalidas": 2,
+   "tokens": 76834,
+   "custo_usd": 0.2095,
+   "latencia_mediana_ms": 3686,
+   "custo_por_chamada_ok_usd": 0.01496
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 506,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "formato estruturado",
+    "evidências",
+    "contestação"
+   ],
+   "elementos_ausentes": [
+    "critérios",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 506,
+   "tokens_prompt_v2": 723,
+   "delta_por_chamada": 217,
+   "media_tokens_por_chamada_observada": 4910,
+   "variacao_pct_da_chamada": 4.4,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "prompt atual sem 3 de 10 elementos: critérios, abstenção, dados insuficientes",
+   "2/16 respostas de IA inválidas"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "2/16 respostas de IA inválidas"
+  ],
+  "melhoria_individual": "prompt v2 exige contestação quando a proposta não é WAIT"
+ },
+ "STRATEGIST": {
+  "categoria": "operacional",
+  "funcao": "define tamanho e invalidação (IA)",
+  "influencia_decisao": "não decide",
+  "entradas": "proposta, limites",
+  "saida_usada_por": "MAGNUS",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 3,
+   "erro": 0,
+   "sem_evento": 89,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 3
+  },
+  "memoria_registros": 14,
+  "ia": {
+   "chamadas": 16,
+   "ok": 14,
+   "invalidas": 2,
+   "tokens": 53932,
+   "custo_usd": 0.1584,
+   "latencia_mediana_ms": 3032,
+   "custo_por_chamada_ok_usd": 0.01131
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 473,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 473,
+   "tokens_prompt_v2": 701,
+   "delta_por_chamada": 228,
+   "media_tokens_por_chamada_observada": 3499,
+   "variacao_pct_da_chamada": 6.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "prompt atual sem 6 de 10 elementos: fontes autorizadas, critérios, evidências, contestação, abstenção, dados insuficientes",
+   "2/16 respostas de IA inválidas"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "2/16 respostas de IA inválidas"
+  ],
+  "melhoria_individual": "prompt v2 limita ao teto recebido"
+ },
+ "MAGNUS": {
+  "categoria": "operacional",
+  "funcao": "propõe a decisão final ao motor de risco (IA)",
+  "influencia_decisao": "propõe; o risco veta (WAIT em 100%)",
+  "entradas": "síntese, contestação, estratégia",
+  "saida_usada_por": "motor de risco",
+  "usa_modelo": true,
+  "producao": {
+   "execucoes": 92,
+   "ok": 3,
+   "erro": 0,
+   "sem_evento": 89,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 3
+  },
+  "memoria_registros": 14,
+  "ia": {
+   "chamadas": 16,
+   "ok": 14,
+   "invalidas": 2,
+   "tokens": 61703,
+   "custo_usd": 0.1726,
+   "latencia_mediana_ms": 2884,
+   "custo_por_chamada_ok_usd": 0.01233
+  },
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 491,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "prompt_v2": {
+   "tokens_prompt_atual": 491,
+   "tokens_prompt_v2": 755,
+   "delta_por_chamada": 264,
+   "media_tokens_por_chamada_observada": 4034,
+   "variacao_pct_da_chamada": 6.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "classe_producao": "PRECISA DE MELHORIAS",
+  "motivos": [
+   "prompt atual sem 5 de 10 elementos: fontes autorizadas, critérios, contestação, abstenção, dados insuficientes",
+   "2/16 respostas de IA inválidas"
+  ],
+  "classe_com_v2": "PRECISA DE MELHORIAS",
+  "motivos_v2": [
+   "2/16 respostas de IA inválidas"
+  ],
+  "melhoria_individual": "prompt v2 proíbe ignorar o veto do risco"
+ },
+ "EXECUTOR": {
+  "categoria": "operacional",
+  "funcao": "executa ordens aprovadas na carteira simulada",
+  "influencia_decisao": "executa; nenhuma ordem chegou",
+  "entradas": "decisão aprovada",
+  "saida_usada_por": "carteira simulada",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 347,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "simulated_broker"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "EVIDÊNCIA INSUFICIENTE",
+  "motivos": [
+   "sem tarefa verificável gravada"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "função nunca exercitada em produção (0 ordens); coberta por testes"
+ },
+ "AUDITOR": {
+  "categoria": "operacional",
+  "funcao": "registra a reunião e a cadeia de auditoria",
+  "influencia_decisao": "não decide",
+  "entradas": "tudo",
+  "saida_usada_por": "auditoria",
+  "usa_modelo": false,
+  "producao": {
+   "execucoes": 92,
+   "ok": 92,
+   "erro": 0,
+   "sem_evento": 0,
+   "taxa_sucesso": 1.0,
+   "com_objecao": 0
+  },
+  "memoria_registros": 162,
+  "ia": null,
+  "latencia": null,
+  "precisao_24h": null,
+  "ablacao": null,
+  "ablacao_objecao_sma100": null,
+  "calibracao": null,
+  "centro_de_treinamento_v1": null,
+  "centro_de_treinamento_v2": null,
+  "evolucao": null,
+  "prompt": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 361,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "audit_read"
+   ]
+  },
+  "prompt_v2": null,
+  "classe_producao": "EVIDÊNCIA INSUFICIENTE",
+  "motivos": [
+   "sem tarefa verificável gravada"
+  ],
+  "classe_com_v2": "EVIDÊNCIA INSUFICIENTE",
+  "motivos_v2": [
+   "sem tarefa verificável gravada"
+  ],
+  "melhoria_individual": "função coberta por testes; sem alvo mensurável"
+ }
+}

@@ -18,6 +18,7 @@ Correção (tudo aqui, sem tocar no gateway oficial):
 """
 from __future__ import annotations
 
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -64,13 +65,23 @@ class OrcamentoDistribuido:
 
     def pode(self, estimativa: int) -> bool:
         self._virar_dia()            # antes de ler `usados`: na virada do dia o gasto de ontem não conta
-        ok =self.usados + estimativa <= min(self.liberado(), self.tokens_dia)
+        ok = self.usados + estimativa <= min(self.liberado(), self.tokens_dia)
         self.recusas += not ok
         return ok
 
     def registrar(self, tokens: int) -> None:
         self._virar_dia()
         self.usados += max(0, int(tokens))
+
+    def exportar(self) -> dict:
+        """Estado persistível: depois de um reinício, o gasto do dia não volta a zero."""
+        self._virar_dia()
+        return {"dia": self._dia.isoformat(), "usados": self.usados, "recusas": self.recusas}
+
+    def importar(self, estado: dict) -> None:
+        self._virar_dia()
+        if estado.get("dia") == self._dia.isoformat():      # estado de outro dia é ignorado
+            self.usados, self.recusas = int(estado["usados"]), int(estado.get("recusas", 0))
 
     def estado(self) -> dict:
         self._virar_dia()
@@ -128,6 +139,7 @@ class OracleOtimizado:
         self.orcamento = OrcamentoDistribuido(tokens_dia, clock=clock)
         self.disjuntor = Disjuntor(clock=clock)
         self.analises: dict[str, Analise] = {}
+        self._trava = threading.RLock()
         self.metricas = {"chamadas": 0, "tokens": 0, "itens_ia": 0, "itens_regras": 0, "reaproveitadas": 0,
                          "sem_novidade": 0, "falhas_api": 0, "adiadas_por_orcamento": 0, "vencidas_descartadas": 0}
 
@@ -164,7 +176,12 @@ class OracleOtimizado:
             analisada_em=self._clock(), fontes=list(item.get("fontes") or []))
 
     def atualizar(self, itens: list[dict]) -> dict:
-        """Processa a lista de manchetes da hora (a mesma para todos os ativos). No máximo UMA chamada de IA."""
+        """Processa a lista de manchetes da hora (a mesma para todos os ativos). No máximo UMA chamada de IA.
+        Serializado: duas threads com as mesmas manchetes não geram duas chamadas."""
+        with self._trava:
+            return self._atualizar(itens)
+
+    def _atualizar(self, itens: list[dict]) -> dict:
         self._limpar()
         unicos = T.deduplicar(self._frescos(itens))
         novos = [i for i in unicos if i["_id"] not in self.analises]

@@ -105,6 +105,22 @@ def _exige_fonte(fn, campo_dados: str, nome: str):
     return v2
 
 
+def carteira_inconsistente(ctx: Context) -> str | None:
+    faltam = [s for s in ctx.portfolio.positions if s not in ctx.quotes]
+    if faltam:
+        return f"posição sem cotação: {', '.join(faltam)}"
+    patrimonio = ctx.portfolio.cash + sum(q * ctx.quotes[s].price for s, q in ctx.portfolio.positions.items())
+    return "patrimônio zero ou negativo" if patrimonio <= 0 else None
+
+
+def _carteira_valida(fn, nome: str):
+    def v2(ctx: Context):
+        motivo = carteira_inconsistente(ctx)
+        return missing(ctx, nome, f"carteira inconsistente: {motivo}") if motivo else fn(ctx)
+    v2.__name__ = fn.__name__ + "_v2"
+    return v2
+
+
 USAM_CANDLES = ("atlas", "vision", "trend", "volume", "levels", "einstein", "chronos", "multiverse", "neural")
 
 
@@ -113,6 +129,8 @@ def funcoes_v2() -> dict:
     out = {n.upper(): endurecer(getattr(A, n)) for n in USAM_CANDLES}
     out["LEVIATHAN"] = _exige_fonte(A.leviathan, "onchain", "LEVIATHAN")
     out["MACRO"] = _exige_fonte(A.macro, "macro", "MACRO")
+    for n in ("guardian", "capital", "shield"):
+        out[n.upper()] = _carteira_valida(getattr(A, n), n.upper())
     out["SENTINEL"] = sentinel_v2
     out["ORACLE"] = oracle_regras_v2
     out["PULSE"] = pulse_v2

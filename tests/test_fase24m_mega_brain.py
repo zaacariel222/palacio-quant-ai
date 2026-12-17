@@ -348,3 +348,51 @@ def test_painel_marca_origem_e_nunca_inventa():
     assert "SIMULADO" in h and "INDISPONIVEL" in h and "NÃO são operações reais" in h
     with pytest.raises(ValueError):
         PN.valor(1, "estimativa_otimista")
+
+
+# ---------------- revisão de qualidade (Missão 6): concorrência, reinício, falhas fechadas ----------------
+
+def test_oracle_duas_threads_mesmas_manchetes_uma_chamada():
+    import threading
+    rel = Relogio(DIA.replace(hour=10))
+    a = analisador()
+    o = OracleOtimizado(a, clock=rel)
+    itens = [noticia("Bitcoin ETF inflows rise", agora=DIA.replace(hour=10)),
+             noticia("Ethereum upgrade launches", agora=DIA.replace(hour=10))]
+    ts = [threading.Thread(target=o.atualizar, args=(list(itens),)) for _ in range(8)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert len(a.chamadas) == 1 and o.metricas["chamadas"] == 1
+
+
+def test_reinicio_nao_zera_o_gasto_do_dia():
+    rel = Relogio(DIA.replace(hour=15))
+    orc = OrcamentoDistribuido(100_000, clock=rel)
+    orc.registrar(40_000)
+    estado = orc.exportar()
+    novo = OrcamentoDistribuido(100_000, clock=rel)          # "reinício": objeto novo
+    assert novo.usados == 0
+    novo.importar(estado)
+    assert novo.usados == 40_000
+    rel.avancar(horas=24)                                     # no dia seguinte o estado antigo é ignorado
+    outro = OrcamentoDistribuido(100_000, clock=rel)
+    outro.importar(estado)
+    assert outro.usados == 0
+
+
+def test_conselho_memoria_indisponivel_e_vigia_que_falha_nao_apoiam():
+    closes = [100 + i * 0.3 for i in range(200)]
+    ctx = _ctx(closes, [100.0] * 199 + [500.0])
+
+    class MemoriaQuebrada:
+        def erros_conhecidos(self, *a, **k):
+            raise sqlite3.OperationalError("database is locked")
+
+    ata = C.deliberar(ctx, MemoriaQuebrada(), pesadas=False)
+    assert ata.conclusao == "ABSTER" and any("indisponível" in c for c in ata.contra)
+
+    def vigia_quebrado(c):
+        raise RuntimeError("falha")
+    vigia_quebrado.__name__ = "sentinel"
+    ata = C.deliberar(ctx, pesadas=False, vigias=(vigia_quebrado,))
+    assert ata.conclusao == "ABSTER" and any("SENTINEL indisponível" in v for v in ata.vetos)

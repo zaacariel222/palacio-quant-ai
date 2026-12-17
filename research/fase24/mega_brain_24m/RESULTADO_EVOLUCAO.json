@@ -200,6 +200,61 @@
    "melhoria": true,
    "veredito": "MELHORIA COMPROVADA"
   },
+  "GUARDIAN": {
+   "agente": "GUARDIAN",
+   "versao_antiga": "81899f51b121652c",
+   "versao_nova": "039f713f062ee888",
+   "cenarios_aplicaveis": 2,
+   "ok_antes": 1,
+   "ok_depois": 2,
+   "corrigidos": [
+    "posicao_sem_cotacao"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "CAPITAL": {
+   "agente": "CAPITAL",
+   "versao_antiga": "7c8fc0bdbac9e5ea",
+   "versao_nova": "039f713f062ee888",
+   "cenarios_aplicaveis": 2,
+   "ok_antes": 0,
+   "ok_depois": 2,
+   "corrigidos": [
+    "carteira_zerada",
+    "posicao_sem_cotacao"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "SHIELD": {
+   "agente": "SHIELD",
+   "versao_antiga": "2c9740b8c917cd49",
+   "versao_nova": "039f713f062ee888",
+   "cenarios_aplicaveis": 1,
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "corrigidos": [
+    "posicao_sem_cotacao"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
   "SENTINEL": {
    "agente": "SENTINEL",
    "versao_antiga": "995f3be65fdc9321",

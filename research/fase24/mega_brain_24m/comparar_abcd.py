@@ -166,7 +166,7 @@ def rodar_variante(dados, horas, idx, filtro_conselho=False) -> dict:
            "duracoes": [(o["ativo"], o["duracao_h"]) for o in ops], "ops": ops, "segundos": round(time.perf_counter() - inicio, 1)}
     if memoria is not None:
         out["conselho"] = {**atas, "segundos": round(atas["segundos"], 1),
-                           "calibracao": memoria.calibracao(horas and datetime.now(timezone.utc), "MEGA_BRAIN"),
+                           "calibracao": memoria.calibracao(datetime(2026, 12, 16, tzinfo=timezone.utc), "MEGA_BRAIN"),
                            "memoria_integra": memoria.cadeia_integra()}
     return out
 

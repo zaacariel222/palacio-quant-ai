@@ -248,10 +248,24 @@
     "vantagem_pp": -1.94,
     "margem_95_pp": 2.71
    },
-   "ablacao": null,
-   "ablacao_objecao_sma100": null,
+   "ablacao": {
+    "variante": "sem_TREND",
+    "operacoes": 0,
+    "resultado_liquido": 0,
+    "queda_max_pct": 0.0,
+    "p_holm": 0.15718428157184283,
+    "decisoes_identicas": false,
+    "piora_significativa": false
+   },
+   "ablacao_objecao_sma100": {
+    "variante": "sem_objecao_SMA100",
+    "operacoes": 574,
+    "resultado_liquido": -882.87,
+    "queda_max_pct": -9.82,
+    "p_holm": 1.0
+   },
    "fonte_externa_sem_historico": false,
-   "veredito": "SEM CONTRIBUIÇÃO MEDIDA: não entra na regra de decisão; sem vantagem preditiva detectável (-1.9 pp, margem ±2.7)"
+   "veredito": "CONTRIBUIÇÃO NÃO SIGNIFICATIVA: a remoção muda decisões, sem efeito significativo; sem vantagem preditiva detectável (-1.9 pp, margem ±2.7)"
   },
   "VOLUME": {
    "producao_desde_16_12": {
@@ -286,10 +300,18 @@
     "vantagem_pp": 1.88,
     "margem_95_pp": 2.71
    },
-   "ablacao": null,
+   "ablacao": {
+    "variante": "sem_VOLUME",
+    "operacoes": 468,
+    "resultado_liquido": -869.58,
+    "queda_max_pct": -9.52,
+    "p_holm": 0.573942605739426,
+    "decisoes_identicas": false,
+    "piora_significativa": false
+   },
    "ablacao_objecao_sma100": null,
    "fonte_externa_sem_historico": false,
-   "veredito": "SEM CONTRIBUIÇÃO MEDIDA: não entra na regra de decisão; sem vantagem preditiva detectável (+1.9 pp, margem ±2.7)"
+   "veredito": "CONTRIBUIÇÃO NÃO SIGNIFICATIVA: a remoção muda decisões, sem efeito significativo; sem vantagem preditiva detectável (+1.9 pp, margem ±2.7)"
   },
   "FLOW": {
    "producao_desde_16_12": {
@@ -624,7 +646,15 @@
     "latencia_p95_ms": 0.16
    },
    "precisao_24h": null,
-   "ablacao": null,
+   "ablacao": {
+    "variante": "sem_SENTINEL",
+    "operacoes": 429,
+    "resultado_liquido": -743.51,
+    "queda_max_pct": -8.09,
+    "p_holm": 1.0,
+    "decisoes_identicas": true,
+    "piora_significativa": false
+   },
    "ablacao_objecao_sma100": null,
    "fonte_externa_sem_historico": false,
    "veredito": "JUSTIFICADO POR FUNÇÃO: proteção, execução ou registro (não se mede por retorno)"

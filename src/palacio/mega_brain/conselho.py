@@ -128,7 +128,18 @@ def _familias(ev: list[Evidencia]) -> tuple[dict[str, int], list[str]]:
     return out, contradicoes
 
 
-def deliberar(ctx, memoria=None, pesadas: bool = True) -> Ata:
+def _vetos(ctx, vigias) -> list[str]:
+    """Objeções dos vigias independentes. Vigia que falha vira veto (falha fechada), nunca silêncio."""
+    out: list[str] = []
+    for v in vigias or (A.sentinel, A.guardian):
+        try:
+            out.extend(v(ctx).objections)
+        except Exception as exc:  # noqa: BLE001
+            out.append(f"{v.__name__.upper()} indisponível ({type(exc).__name__})")
+    return out
+
+
+def deliberar(ctx, memoria=None, pesadas: bool = True, vigias=None) -> Ata:
     instante = ctx.now.isoformat()
     trend = A.trend(ctx)
     if trend.status != "ok" or str(trend.signal) != "BUY":
@@ -146,10 +157,14 @@ def deliberar(ctx, memoria=None, pesadas: bool = True) -> Ata:
     neutras = [f for f, d in fam.items() if d == 0]
     agentes_a_favor = [e for e in ev if e.direcao > 0 and e.disponivel and e.familia != "medias"]
     consenso_artificial = len(agentes_a_favor) >= 2 * max(1, len(a_favor))
-    vetos = list(A.sentinel(ctx).objections) + list(A.guardian(ctx).objections)
+    vetos = _vetos(ctx, vigias)
     assinatura = "|".join(f"{f}{'+' if d > 0 else '-' if d < 0 else '0'}" for f, d in sorted(fam.items()))
     if memoria is not None:
-        erro = memoria.erros_conhecidos(ctx.now, assinatura, REGRA["memoria_min_casos"], REGRA["memoria_acerto_max"])
+        try:
+            erro = memoria.erros_conhecidos(ctx.now, assinatura, REGRA["memoria_min_casos"], REGRA["memoria_acerto_max"])
+        except Exception as exc:  # noqa: BLE001  memória indisponível: falha fechada (abstém-se), nunca apoia às cegas
+            erro = None
+            contra.append(f"memoria: indisponível ({type(exc).__name__}); sem histórico de erros não se apoia")
         if erro:
             contra.append(f"memoria: erro conhecido ({erro['casos']} casos, acerto {erro['acerto']:.0%})")
     informativas = len(a_favor) + len(contra)

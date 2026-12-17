@@ -33,15 +33,16 @@ def velas(closes, volumes=None, fim=AGORA, interval_ms=H):
                    volume=(volumes[i] if volumes else 100.0)) for i, c in enumerate(closes)]
 
 
-def contexto(closes=None, *, candles=None, idade_cotacao_s=5, noticias=None, social=None, livro=None,
+def contexto(closes=None, *, caixa=10000, posicoes=None, custo_medio=None, cotacoes=("BTCUSDT", "ETHUSDT"), candles=None, idade_cotacao_s=5, noticias=None, social=None, livro=None,
              onchain=None, macro=None, symbol="BTCUSDT") -> Context:
     closes = closes or [100 + i * 0.05 + (i % 7) * 0.2 for i in range(200)]
     cs = candles if candles is not None else velas(closes)
     preco = Decimal(str(round(cs[-1].close, 2))) if cs and cs[-1].close > 0 else Decimal("1")
     q = {s: Quote(symbol=s, price=preco, volatility_pct=Decimal("1"),
-                  observed_at=AGORA - timedelta(seconds=idade_cotacao_s), source="teste") for s in ("BTCUSDT", "ETHUSDT")}
+                  observed_at=AGORA - timedelta(seconds=idade_cotacao_s), source="teste") for s in cotacoes}
     return Context(symbol=symbol, interval="1h", candles=cs, quotes=q, source="teste", now=AGORA,
-                   portfolio=Portfolio(cash=Decimal("10000"), peak_equity=Decimal("10000")),
+                   portfolio=Portfolio(cash=Decimal(str(caixa)), positions=posicoes or {}, avg_cost=custo_medio or {},
+                                       peak_equity=Decimal("10000")),
                    limits=load_limits(RAIZ / "config" / "risk_limits.yaml"),
                    news=noticias or [], social=social or [], book=livro, onchain=onchain, macro=macro)
 
@@ -123,6 +124,11 @@ def cenarios() -> list[Cenario]:
         lambda: contexto(livro={"bids": [[100, 1]], "asks": [[99, 1]]}), True, ("FLOW",))
     add("livro_vazio", "falha de comunicação", "livro de ofertas vazio",
         lambda: contexto(livro={"bids": [], "asks": []}), True, ("FLOW",))
+    add("carteira_zerada", "erro de cálculo", "patrimônio zero (sem caixa e sem posição)",
+        lambda: contexto(caixa=0), True, ("CAPITAL", "GUARDIAN"))
+    add("posicao_sem_cotacao", "dados incompletos", "posição em ETHUSDT sem cotação disponível",
+        lambda: contexto(posicoes={"ETHUSDT": Decimal("1")}, custo_medio={"ETHUSDT": Decimal("1500")},
+                         cotacoes=("BTCUSDT",), symbol="ETHUSDT"), True, ("CAPITAL", "GUARDIAN", "SHIELD"))
     return c
 
 

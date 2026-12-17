@@ -264,3 +264,113 @@ def test_formato_v2_converte_para_o_esquema_atual():
     out = V2.para_formato_atual(r)
     assert set(out) == {"summary", "signal", "objections", "uncertainties"}
     assert any("TREND" in o for o in out["objections"]) and any("abstenção" in u for u in out["uncertainties"])
+
+
+def test_conselho_nunca_quebra_nem_apoia_em_nenhum_cenario_adverso():
+    from palacio.mega_brain import conselho as C
+    from palacio.orchestrator import analysts as A
+    for c in T.cenarios():
+        try:
+            ctx = c.construir()
+        except Exception:
+            continue                       # esquema rejeitou o dado na origem
+        for vig in (None, (R.sentinel_v2, A.guardian)):
+            ata = C.deliberar(ctx, pesadas=False, vigias=vig)       # não pode levantar exceção
+            if c.dados_ruins:
+                assert ata.conclusao != "APOIAR", (c.id, ata.conclusao)
+
+
+# ---- supervisor de saúde (simulação; nada de rede, VPS ou Telegram)
+from palacio.mega_brain import supervisor_saude as SS  # noqa: E402
+
+
+class Mundo:
+    def __init__(self):
+        self.t, self.banco_ok, self.ia_ok, self.agentes_erro = 1000.0, True, True, set()
+        self.alertas, self.recuperacoes, self.recupera_funciona = [], [], True
+
+    def clock(self):
+        return self.t
+
+    def supervisor(self, **kw):
+        nomes = ("ATLAS", "ORACLE", "MAGNUS")
+        return SS.Supervisor(
+            SS.Sondas(agentes=SS.sonda_agentes(lambda: {n: {"status": "erro" if n in self.agentes_erro else "ok", "ts": self.t - 10} for n in nomes},
+                                                nomes, 120, self.clock),
+                      banco=lambda: [] if self.banco_ok else [SS.Problema("banco", "sem resposta")],
+                      ia=lambda: [] if self.ia_ok else [SS.Problema("ia", "API indisponível")]),
+            recuperar=self._rec, alertar=self.alertas.append, clock=self.clock, **kw)
+
+    def _rec(self, comp):
+        self.recuperacoes.append(comp)
+        if self.recupera_funciona:
+            self.banco_ok = self.ia_ok = True
+            self.agentes_erro.clear()
+        return True
+
+
+def test_saude_ciclo_completo_falha_modo_seguro_recuperacao_validacao_alerta():
+    m = Mundo()
+    s = m.supervisor()
+    assert s.verificar()["permitir_novas_entradas"] and s.estado == SS.NORMAL
+    m.banco_ok = False
+    r = s.verificar()
+    assert not r["permitir_novas_entradas"] and s.estado == SS.RECUPERANDO and m.recuperacoes == ["banco"]
+    assert any("FALHA em banco" in a for a in m.alertas)
+    m.t += 5
+    assert s.verificar()["permitir_novas_entradas"] is False        # 1ª validação limpa: ainda restrito
+    m.t += 5
+    assert s.verificar()["estado"] == SS.NORMAL                      # 2ª: volta ao normal
+    assert any("restabelecida" in a for a in m.alertas)
+
+
+def test_saude_recuperacao_limitada_e_escalada():
+    m = Mundo()
+    m.recupera_funciona = False
+    s = m.supervisor(max_tentativas=2, espera_base_s=10)
+    m.ia_ok = False
+    for _ in range(10):
+        s.verificar()
+        m.t += 100
+    assert m.recuperacoes.count("ia") == 2 and s.estado == SS.ESCALADO     # nunca passa do limite
+    assert not s.permitir_novas_entradas
+    assert any("intervenção humana" in a for a in m.alertas)
+
+
+def test_saude_alertas_deduplicados_e_sem_segredo():
+    m = Mundo()
+    m.recupera_funciona = False
+    s = m.supervisor(silencio_s=900, max_tentativas=0)
+    m.banco_ok = False
+    for _ in range(5):
+        s.verificar(); m.t += 60
+    assert sum("FALHA em banco" in a for a in m.alertas) == 1
+    s._alerta("x", "erro com token=abc123 e sk-ABCDEFGHIJKL1234 e 123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+    assert "abc123" not in m.alertas[-1] and "sk-ABC" not in m.alertas[-1] and "AAAAAAAA" not in m.alertas[-1]
+
+
+def test_saude_sonda_que_quebra_e_agente_parado_contam_como_falha():
+    m = Mundo()
+    s = SS.Supervisor(SS.Sondas(agentes=lambda: 1 / 0, banco=lambda: [], ia=lambda: []), recuperar=lambda c: False,
+                      alertar=m.alertas.append, clock=m.clock)
+    r = s.verificar()
+    assert r["problemas"] == [("agentes", "sonda falhou: ZeroDivisionError")] and not r["permitir_novas_entradas"]
+    m2 = Mundo()
+    m2.agentes_erro = {"ORACLE"}
+    m2.recupera_funciona = False
+    assert ("agente:ORACLE", "em erro") in m2.supervisor().verificar()["problemas"]
+    antigos = {n: {"status": "ok", "ts": m2.t - 1000} for n in ("ATLAS", "ORACLE", "MAGNUS")}   # ninguém atualizou
+    parados = SS.sonda_agentes(lambda: antigos, ("ATLAS", "ORACLE", "MAGNUS"), 120, m2.clock)()
+    assert len(parados) == 3 and all("parado" in p.detalhe for p in parados)
+    assert SS.sonda_agentes(lambda: {}, ("ATLAS",), 120, m2.clock)()[0].detalhe == "sem registro"
+
+
+def test_saude_falha_do_canal_de_alerta_nao_derruba():
+    m = Mundo()
+    def quebrado(_):
+        raise ConnectionError("telegram fora")
+    s = m.supervisor()
+    s.alertar = quebrado
+    m.banco_ok = False
+    s.verificar()
+    assert any(h["evento"] == "alerta_falhou" for h in s.historico)
