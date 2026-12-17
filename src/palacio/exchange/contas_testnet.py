@@ -36,7 +36,9 @@ from palacio.store import Store
 
 log = logging.getLogger(__name__)
 ZERO = Decimal(0)
-TAXA_PCT = Decimal("0.1")          # taxa padrão do Spot; usada só na projeção do risco
+from palacio import custos  # noqa: E402
+# Fase 24-J: a projeção do risco usa taxa + deslizamento, como a corretora simulada (antes só a taxa).
+TAXA_PCT = custos.TAXA_PCT + custos.DERRAPAGEM_PCT
 PREFIXO = "pq"                      # identifica as ordens do Palácio na corretora
 FINAIS = {"FILLED", "CANCELED", "REJECTED", "EXPIRED", "EXPIRED_IN_MATCH"}
 PENDENTES = ("enviando", "incerta", "aberta")

@@ -79,8 +79,7 @@ class Pipeline:
         # Fase 23: IA do conselho só quando a decisão pode mudar algo — uma consulta por nova alta do TREND
         # sem posição (candidata a entrada) ou, com posição aberta, nas horas com evento. Sem oportunidade, as
         # regras já dão WAIT; a IA nunca discordou delas nas 64 reuniões medidas. Desligado por padrão.
-        self.ia_so_oportunidade = ia_so_oportunidade
-        self._ultimo_trend: dict[str, Action | None] = {}
+        self.ia_so_oportunidade = ia_so_oportunidade   # Fase 24-J: estado do portão gravado no banco (_portao)
         self.agent_timeout_s = agent_timeout_s
         self.store, self.rules_fallback = store, rules_fallback
         self.office = office or Office(store, agents, gateway)
@@ -135,13 +134,9 @@ class Pipeline:
             evento = evento_relevante([float(c.close) for c in ctx.candles])
             trend = next((r for r in reports if r.agent == "TREND" and r.status == "ok"), None)
             sinal = trend.signal if trend else None
-            anterior = self._ultimo_trend.get(ctx.symbol)
-            self._ultimo_trend[ctx.symbol] = sinal
-            if ctx.symbol in ctx.portfolio.positions:
-                oportunidade = bool(evento)
-            else:
-                oportunidade = sinal is Action.BUY and anterior is not Action.BUY
-            return {"reports": reports, "evento": evento, "oportunidade": oportunidade}
+            nova, episodio = self._portao(ctx, reports, sinal)
+            oportunidade = bool(evento) if ctx.symbol in ctx.portfolio.positions else nova
+            return {"reports": reports, "evento": evento, "oportunidade": oportunidade, "episodio": episodio}
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
@@ -151,10 +146,16 @@ class Pipeline:
     def challenge(self, state):
         if self.rules_fallback and not self.gateway.connected("CHALLENGER"):
             ctx = state["ctx"]
-            notes = tuple(o for r in state["reports"] for o in r.objections)
+            # Fase 24-J: só objeções CALCULADAS bloqueiam pelas regras. As de fontes consultivas (notícias, sentimento,
+            # on-chain, macro) continuam na ata, como incerteza, mas não travam sozinhas: o PULSE objetava em 72 de 72
+            # reuniões (medo extremo constante) e o modo de regras nunca poderia comprar.
+            notes = bloqueantes(state["reports"])
+            avisos = tuple(f"consultiva ({r.agent}): {o}" for r in state["reports"]
+                           if r.mode != "calculo" for o in r.objections)
             item = self._tracked("CHALLENGER", ctx, state["cycle"], lambda: AgentReport(
-                agent="CHALLENGER", summary=f"{len(notes)} objeção(ões) por regras",
-                objections=notes, mode="regras", created_at=ctx.now))
+                agent="CHALLENGER", summary=f"{len(notes)} objeção(ões) bloqueante(s) por regras; "
+                                            f"{len(avisos)} consultiva(s) registrada(s)",
+                objections=notes, uncertainties=tuple(dict.fromkeys(avisos))[:20], mode="regras", created_at=ctx.now))
             return {"reports": [*state["reports"], item]}
         return self._council(state, "CHALLENGER")
 
@@ -224,7 +225,10 @@ class Pipeline:
             price=price if action in ORDER_ACTIONS else None, rationale=rationale, evidence=facts,
             uncertainties=tuple(dict.fromkeys(u for r in state["reports"] for u in r.uncertainties)),
             created_at=ctx.now, valid_until=ctx.now + timedelta(seconds=180),
-            dedupe_key=(f"{ctx.symbol}:{ctx.interval}:{ctx.candles[-1].open_time}:{action}"
+            # Fase 24-J: uma entrada por alta do TREND (episódio). Recusa pelo risco não reserva a chave.
+            dedupe_key=(f"{ctx.symbol}:{ctx.interval}:entrada:{state['episodio']}"
+                        if action is Action.BUY and state.get("episodio") is not None else
+                        f"{ctx.symbol}:{ctx.interval}:{ctx.candles[-1].open_time}:{action}"
                         if action in ORDER_ACTIONS else None))
         self.office.emit(EventType.DECISION_CREATED, "MAGNUS", activity=f"Decisão final: {action}",
                          result=rationale, cycle_id=state["cycle"], payload={
@@ -300,6 +304,31 @@ class Pipeline:
         return {"reports": reports, "meeting": meeting}
 
     # ---- apoio ----
+    def _portao(self, ctx, reports, sinal) -> tuple[bool, int | None]:
+        """Fase 24-J: oportunidade de entrada = alta do TREND (episódio) ainda não avaliada no estado atual.
+
+        Cada episódio é avaliado no máximo duas vezes: quando aparece e, se começou com objeções calculadas, na
+        primeira hora em que todas se resolvem (antes, o ETH de 17/12 11:00 ficou sem análise). O estado fica no
+        banco, não na memória: reiniciar o worker não cria oportunidade nova nem reavalia a mesma hora."""
+        chave, vela = f"portao:{ctx.symbol}", ctx.candles[-1].open_time
+        antes = self.store.get(chave) or {}
+        if sinal is not Action.BUY:
+            self.store.put(chave, {"trend": str(sinal) if sinal else None, "episodio": None, "avaliados": [], "vela": vela})
+            return False, None
+        if antes.get("trend") == str(Action.BUY) and antes.get("episodio") is not None:
+            episodio, avaliados = antes["episodio"], set(antes.get("avaliados", []))
+        elif antes:
+            episodio, avaliados = vela, set()                   # virada observada nesta hora
+        else:
+            episodio, avaliados = inicio_da_alta(ctx.candles), set()   # sem registro: reconstrói dos candles
+        favoravel = condicoes_favoraveis(reports)
+        nova = not avaliados or (favoravel and "favoravel" not in avaliados)
+        if nova and ctx.symbol not in ctx.portfolio.positions:
+            avaliados |= {"inicial", "favoravel"} if favoravel else {"inicial"}
+        self.store.put(chave, {"trend": str(Action.BUY), "episodio": episodio, "avaliados": sorted(avaliados),
+                               "vela": vela, "favoravel": favoravel})
+        return nova, episodio
+
     def office_cycle(self, cycle: str):
         """Liga os eventos de ordem ao ciclo em andamento (a corretora não conhece ciclos)."""
         local = self._cycle
@@ -350,6 +379,7 @@ class Pipeline:
             self.store.log("agent_error", {"agent": name, "error": str(exc) if isinstance(exc, AIError) else repr(exc)})
             return missing(ctx, name, f"falha de IA: {exc}", "erro")
         return AgentReport(agent=name, summary=answer.summary, signal=answer.signal, mode="ia", model=answer._model,
+                           reaproveitada=bool(getattr(answer, "_reaproveitada", False)),
                            objections=tuple(answer.objections),
                            uncertainties=tuple(answer.uncertainties), created_at=ctx.now)
 
@@ -395,6 +425,32 @@ class Pipeline:
                             for r in state["reports"] if r.agent in HIERARCHY[name]]}
         return {"reports": [*state["reports"],
                             self._tracked(name, ctx, state["cycle"], lambda: self._ai(name, ctx, data))]}
+
+
+def bloqueantes(reports) -> tuple[str, ...]:
+    """Objeções que travam entrada pelas regras: as dos agentes de cálculo (dados medidos), sem repetição."""
+    return tuple(dict.fromkeys(o for r in reports if r.mode == "calculo" and r.status == "ok" for o in r.objections))
+
+
+def condicoes_favoraveis(reports) -> bool:
+    """TREND em alta e nenhuma objeção calculada (tendência longa, volume, integridade dos dados, carteira)."""
+    trend = next((r for r in reports if r.agent == "TREND"), None)
+    sentinel = next((r for r in reports if r.agent == "SENTINEL"), None)
+    return (trend is not None and trend.status == "ok" and trend.signal is Action.BUY
+            and sentinel is not None and sentinel.status == "ok" and not bloqueantes(reports))
+
+
+def inicio_da_alta(candles, limite: int = 500) -> int:
+    """open_time do primeiro candle da alta atual (SMA10 > SMA30), olhando no máximo `limite` candles para trás."""
+    closes = [float(c.close) for c in candles]
+    inicio = len(closes) - 1
+    for i in range(len(closes) - 1, max(29, len(closes) - 1 - limite), -1):
+        janela = closes[:i + 1]
+        if sum(janela[-10:]) / 10 > sum(janela[-30:]) / 30:
+            inicio = i
+        else:
+            break
+    return candles[inicio].open_time
 
 
 def _noticias_contexto(news) -> dict:

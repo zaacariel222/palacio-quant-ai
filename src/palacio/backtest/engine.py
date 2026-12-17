@@ -7,6 +7,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Sequence
 
+from palacio import custos
 from palacio.data.binance import INTERVAL_MS, Candle
 from palacio.quant.indicators import rsi, sma
 
@@ -15,8 +16,8 @@ Strategy = Callable[[Sequence[Candle], bool], bool]  # (histórico, posicionado)
 
 @dataclass(frozen=True)
 class Costs:
-    fee_pct: float = 0.1
-    slippage_pct: float = 0.05
+    fee_pct: float = float(custos.TAXA_PCT)            # Fase 24-J: premissa única (palacio.custos)
+    slippage_pct: float = float(custos.DERRAPAGEM_PCT)
     spread_pct: float = 0.02
     latency_bars: int = 1
     max_volume_share: float = 0.01

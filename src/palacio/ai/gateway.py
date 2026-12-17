@@ -28,6 +28,7 @@ class AIAnswer(BaseModel):
     objections: list[str] = Field(default_factory=list, max_length=20)
     uncertainties: list[str] = Field(default_factory=list, max_length=20)
     _model: str = PrivateAttr("")
+    _reaproveitada: bool = PrivateAttr(False)
 
 
 # Fase 18: o mesmo contrato do AIAnswer, enviado como formato estruturado. A validação integral (AIAnswer) continua.
@@ -467,6 +468,7 @@ class Gateway:
         if hit:
             answer = AIAnswer.model_validate_json(hit[0])      # já passou por toda a validação quando foi gerada
             answer._model = f"{hit[1]} (cache)"
+            answer._reaproveitada = True
             try:
                 self.store.db.execute("INSERT INTO ai_cache_usos(chave, agent, em, custo_evitado_usd) VALUES (?,?,?,?)",
                                       (chave, agent, utcnow().isoformat(), hit[3]))
@@ -477,6 +479,7 @@ class Gateway:
                                            AIAnswer.model_validate_json(text[text.find("{"):text.rfind("}") + 1]),
                                            schema=ANSWER_SCHEMA)
             answer._model = model
+        answer = reparar_resposta(answer)
         unknown = sorted(_numbers(answer.summary) - _numbers(user))
         if unknown:  # número que não veio dos dados: não serve de base para ordem
             answer.uncertainties = [*answer.uncertainties[:19], f"números sem origem nos dados: {unknown[:5]}"]
@@ -494,6 +497,47 @@ class Gateway:
             return text.strip()[:4000]
         user = self._user(agent, {**data, "pergunta_do_usuario": question})
         return self._complete(agent, system, user, parse)
+
+
+_MOJIBAKE = re.compile("[ÃÂĂÄÅâ][\u0080-\u017f]")
+_TRECHO = re.compile("[\u0080-\u017f]{2,}")
+
+
+def _reparar_trecho(m) -> str:
+    trecho = m.group(0)
+    for codificacao in ("cp1252", "latin-1", "iso-8859-2", "cp1250"):
+        try:
+            t = trecho.encode(codificacao).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if not _MOJIBAKE.search(t):
+            return t
+    return trecho
+
+
+def reparar_texto(s: str) -> tuple[str, bool]:
+    """Fase 24-J: desfaz trechos de UTF-8 lidos com outra codificação ("frĂĄgil" -> "frágil"), um trecho por vez
+    (a resposta pode misturar acentos corretos e corrompidos). Devolve (texto, suspeito): suspeito = continuou com
+    sinais de corrupção."""
+    if not _MOJIBAKE.search(s):
+        return s, False
+    t = _TRECHO.sub(_reparar_trecho, s)
+    return t, bool(_MOJIBAKE.search(t))
+
+
+def reparar_resposta(answer: "AIAnswer") -> "AIAnswer":
+    suspeito = False
+    def r(s):
+        nonlocal suspeito
+        t, ruim = reparar_texto(s)
+        suspeito |= ruim
+        return t
+    answer.summary = r(answer.summary)
+    answer.objections = [r(o) for o in answer.objections]
+    answer.uncertainties = [r(u) for u in answer.uncertainties]
+    if suspeito:
+        answer.uncertainties = [*answer.uncertainties[:19], "texto com possível corrupção de codificação"]
+    return answer
 
 
 def _sem_volateis(v):

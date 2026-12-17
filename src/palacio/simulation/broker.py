@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Callable, Mapping
 
+from palacio import custos
 from palacio.risk.engine import Portfolio, RiskEngine
 from palacio.risk.verifier import verify
 from palacio.schemas import ORDER_ACTIONS, Action, Decision, Evidence, Frozen, Kind, Quote, RiskResult
@@ -50,8 +51,8 @@ class LeaseLost(RuntimeError):
 
 
 class SimulatedBroker:
-    def __init__(self, engine: RiskEngine, cash: Decimal, fee_pct=Decimal("0.1"),
-                 slippage_pct=Decimal("0.05"), store: Store | None = None,
+    def __init__(self, engine: RiskEngine, cash: Decimal, fee_pct=custos.TAXA_PCT,
+                 slippage_pct=custos.DERRAPAGEM_PCT, store: Store | None = None,
                  guard: Callable[[], bool] | None = None, on_order: Callable | None = None):
         self._engine = engine
         self._fee = fee_pct / 100

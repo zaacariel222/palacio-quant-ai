@@ -56,6 +56,7 @@ class AgentReport(Frozen):
     status: str = "ok"  # ok | sem_dados | desconectado | nao_implementado | erro
     mode: str = "calculo"  # calculo | ia | regras
     model: str | None = None  # "provedor:modelo" quando mode == "ia"
+    reaproveitada: bool = False  # Fase 24-J: resposta de IA reaproveitada do cache (sem chamada nova, sem custo)
     created_at: AwareDatetime = Field(default_factory=utcnow)
 
 

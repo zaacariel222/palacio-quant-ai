@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 INICIO = datetime(2026, 12, 16, tzinfo=timezone.utc)
 DIAS = 30
-CUSTO_LADO = 0.0015            # mesmo custo das referências da Fase 22 (taxa 0,10% + derrapagem 0,05%)
+from palacio.custos import CUSTO_LADO  # noqa: E402  (Fase 24-J: taxa 0,10% + derrapagem 0,05%, premissa única)
 OPERACOES_MINIMAS = 20
 ATIVOS = ("BTCUSDT", "ETHUSDT")
 

@@ -10,7 +10,8 @@ from decimal import Decimal
 
 # Quem participa de toda reunião: 16 analistas + ORACLE e PULSE + conselho (4) + EXECUTOR e AUDITOR = 24.
 ESPERADOS = 24
-TAXA, DERRAPAGEM = Decimal("0.001"), Decimal("0.0005")
+from palacio import custos  # noqa: E402  (Fase 24-J: premissa única)
+TAXA, DERRAPAGEM = custos.TAXA_PCT / 100, custos.DERRAPAGEM_PCT / 100
 COMPRA, VENDA = {"BUY"}, {"SELL", "CLOSE"}
 
 
