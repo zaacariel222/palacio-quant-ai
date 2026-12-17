@@ -1,0 +1,220 @@
+{
+ "capital": 500.0,
+ "custo_fixo_mes": 163.87,
+ "selic_anual": 0.1365,
+ "caminhos": 10000,
+ "meses_btc": 21,
+ "resultados": {
+  "op429_liquido|12m|custo_pago_fora": {
+   "mediana": 479.5,
+   "p5": 464.83,
+   "p95": 495.28,
+   "prob_perda": 0.983,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -4.4
+  },
+  "op429_liquido|12m|custo_pago_pelo_capital": {
+   "mediana": 4.89,
+   "p5": 0.0,
+   "p95": 10.83,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -66.1
+  },
+  "op429_liquido|36m|custo_pago_fora": {
+   "mediana": 441.35,
+   "p5": 418.3,
+   "p95": 466.34,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -12.1
+  },
+  "op429_liquido|36m|custo_pago_pelo_capital": {
+   "mediana": 4.89,
+   "p5": 0.0,
+   "p95": 10.83,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -66.1
+  },
+  "op429_bruto_sem_custos|12m|custo_pago_fora": {
+   "mediana": 496.1,
+   "p5": 480.87,
+   "p95": 512.41,
+   "prob_perda": 0.652,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -2.0
+  },
+  "op429_bruto_sem_custos|12m|custo_pago_pelo_capital": {
+   "mediana": 7.73,
+   "p5": 2.19,
+   "p95": 13.73,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -65.7
+  },
+  "op429_bruto_sem_custos|36m|custo_pago_fora": {
+   "mediana": 488.76,
+   "p5": 463.22,
+   "p95": 516.44,
+   "prob_perda": 0.758,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -4.3
+  },
+  "op429_bruto_sem_custos|36m|custo_pago_pelo_capital": {
+   "mediana": 7.73,
+   "p5": 2.19,
+   "p95": 13.73,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -65.7
+  },
+  "v4_B_descritivo|12m|custo_pago_fora": {
+   "mediana": 547.69,
+   "p5": 511.89,
+   "p95": 591.17,
+   "prob_perda": 0.008,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -0.6
+  },
+  "v4_B_descritivo|12m|custo_pago_pelo_capital": {
+   "mediana": 15.39,
+   "p5": 5.89,
+   "p95": 31.05,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -64.3
+  },
+  "v4_B_descritivo|36m|custo_pago_fora": {
+   "mediana": 659.54,
+   "p5": 584.63,
+   "p95": 749.2,
+   "prob_perda": 0.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -1.0
+  },
+  "v4_B_descritivo|36m|custo_pago_pelo_capital": {
+   "mediana": 15.39,
+   "p5": 5.89,
+   "p95": 31.05,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -64.3
+  },
+  "btc_comprar_e_manter|12m|custo_pago_fora": {
+   "mediana": 356.08,
+   "p5": 159.01,
+   "p95": 751.42,
+   "prob_perda": 0.772,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": -43.7
+  },
+  "btc_comprar_e_manter|12m|custo_pago_pelo_capital": {
+   "mediana": 0.0,
+   "p5": 0.0,
+   "p95": 41.91,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -73.4
+  },
+  "btc_comprar_e_manter|36m|custo_pago_fora": {
+   "mediana": 176.43,
+   "p5": 47.58,
+   "p95": 652.79,
+   "prob_perda": 0.905,
+   "prob_ruina_90": 0.077,
+   "queda_max_mediana_pct": -75.0
+  },
+  "btc_comprar_e_manter|36m|custo_pago_pelo_capital": {
+   "mediana": 0.0,
+   "p5": 0.0,
+   "p95": 41.91,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -73.4
+  },
+  "renda_fixa_selic|12m|custo_pago_fora": {
+   "mediana": 568.25,
+   "p5": 568.25,
+   "p95": 568.25,
+   "prob_perda": 0.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": 0.0
+  },
+  "renda_fixa_selic|12m|custo_pago_pelo_capital": {
+   "mediana": 19.35,
+   "p5": 19.35,
+   "p95": 19.35,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -63.7
+  },
+  "renda_fixa_selic|36m|custo_pago_fora": {
+   "mediana": 733.97,
+   "p5": 733.97,
+   "p95": 733.97,
+   "prob_perda": 0.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": 0.0
+  },
+  "renda_fixa_selic|36m|custo_pago_pelo_capital": {
+   "mediana": 19.35,
+   "p5": 19.35,
+   "p95": 19.35,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -63.7
+  },
+  "caixa|12m|custo_pago_fora": {
+   "mediana": 500.0,
+   "p5": 500.0,
+   "p95": 500.0,
+   "prob_perda": 0.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": 0.0
+  },
+  "caixa|12m|custo_pago_pelo_capital": {
+   "mediana": 8.39,
+   "p5": 8.39,
+   "p95": 8.39,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -65.5
+  },
+  "caixa|36m|custo_pago_fora": {
+   "mediana": 500.0,
+   "p5": 500.0,
+   "p95": 500.0,
+   "prob_perda": 0.0,
+   "prob_ruina_90": 0.0,
+   "queda_max_mediana_pct": 0.0
+  },
+  "caixa|36m|custo_pago_pelo_capital": {
+   "mediana": 8.39,
+   "p5": 8.39,
+   "p95": 8.39,
+   "prob_perda": 1.0,
+   "prob_ruina_90": 1.0,
+   "queda_max_mediana_pct": -65.5
+  }
+ },
+ "capital_necessario_meta": {
+  "renda_fixa_selic": 893527,
+  "v4_B_descritivo_anualizado": 1254361,
+  "dez_pct_ano": 1219664
+ },
+ "anos_ate_meta": {
+  "renda_fixa_selic|aporte_0": null,
+  "renda_fixa_selic|aporte_500": 26.3,
+  "renda_fixa_selic|aporte_1000": 19.7,
+  "renda_fixa_selic|aporte_3000": 11.6,
+  "v4_B_descritivo_anualizado|aporte_0": null,
+  "v4_B_descritivo_anualizado|aporte_500": 36.6,
+  "v4_B_descritivo_anualizado|aporte_1000": 27.3,
+  "v4_B_descritivo_anualizado|aporte_3000": 16.1,
+  "dez_pct_ano|aporte_0": null,
+  "dez_pct_ano|aporte_500": 35.6,
+  "dez_pct_ano|aporte_1000": 26.6,
+  "dez_pct_ano|aporte_3000": 15.7
+ }
+}
