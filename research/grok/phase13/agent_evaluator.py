@@ -52,7 +52,10 @@ def evaluate_agent(
     recall = tp_total / (tp_total + fn_total) if (tp_total + fn_total) else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
     coverage = (sig != 0).mean() if n else 0.0
-    fpr = fp_total / (fp_total + int(((sig == 0) & (act == 0)).sum())) if n else 0.0
+
+    tn_wait = int(((sig == 0) & (act == 0)).sum())
+    denom = fp_total + tn_wait
+    fpr = fp_total / denom if denom else 0.0
 
     return AgentResult(
         name=name,
