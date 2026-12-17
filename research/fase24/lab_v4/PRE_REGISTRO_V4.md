@@ -103,3 +103,18 @@ Módulo próprio (`risco_v4.py`), aplicado depois dos sinais e antes da execuç�
 - Todo o V4 é Python determinístico (numpy), sem chamadas de IA.
 - Roda em contêiner de pesquisa limitado (≤ 1,5 CPU, ≤ 3 GB), fora do horário da sombra V3 (00:20 UTC).
 - Nenhum agente, interface ou animação novo.
+
+---
+## Emenda 1 (17/12/2026, antes de rodar qualquer experimento em dados reais)
+Esclarece a implementação. Nenhum parâmetro, grade ou critério muda.
+1. **F** = média dos **sinais** (pesos-alvo antes do risco) das configurações escolhidas de A–D. A camada de risco é aplicada **uma vez** à carteira combinada, com um único patrimônio e um único controle de perda. A combinação rebalanceia diariamente, porque C e D são diários.
+2. **A e B** decidem só no fechamento de segunda-feira e mantêm o alvo durante a semana. A camada de risco roda todos os dias (pode reduzir, nunca aumentar). A banda de 25% evita ajustes pequenos.
+3. **Na volta do disjuntor**, a redução pela metade não se acumula com a redução por queda de 10%: o fator é 0,5 uma única vez.
+4. **O limite de liquidez vale só para compras.** Vendas nunca são bloqueadas, mas pagam o impacto. Na compra, o impacto é calculado sobre o valor da ordem e a liquidez do dia da decisão.
+5. **Critério 4:** o teste de "expectativa > 0" é o bootstrap em blocos da média diária fora da amostra (§4.3), com Holm. A expectativa por operação fechada é informada junto.
+6. **Os testes de sensibilidade e perturbação** (§4.5, §4.6: ±50%, ±25%, 100 sorteios, ruído) são executados para toda hipótese que passar nos critérios 1–3. Quem já falhou em 1–3 está reprovada, e o relatório diz que esses testes não foram necessários. Custo dobrado e atraso de 1 dia são calculados para todas.
+7. **BTC ajustado ao risco:** exposição constante ao BTC igual a vol(estratégia) / vol(BTC) no período fora da amostra (≤ 1), sem custos. Isso favorece o benchmark.
+8. **Regime adverso do critério 5:** a cesta dos 30 líquidos (a mesma da auditoria) abaixo da própria média de 100 dias.
+9. **DSR:** a variância dos Sharpes das tentativas é estimada pelas 10 configurações do V4. N continua 130.
+10. **Desempate pelo giro:** giro somado nos anos de treino.
+11. **Benchmarks:** calculados de 2021-01-01 até o fim. A cesta de 20 usa os 20 líquidos no início desse período, sem rebalanceamento.
