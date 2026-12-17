@@ -126,6 +126,7 @@ def test_comparacao_ponta_a_ponta(codigo, tmp_path):
                 w.writerow(_reuniao(c["t"], s, "WAIT", tipo="sem_evento"))
     fills = tmp_path / "fills.csv"
     fills.write_text("id,symbol,side,quantity,price,fee,slippage,created_at\n", encoding="utf-8")
+    CP.INICIO = "2026-01-01T00:00"
     r = CP.comparar(estado / "registro.jsonl", reun, fills)
     assert r["ciclos_sombra"] == 70 and r["defeitos_de_implementacao"] == 0
     assert r["horas_sem_reuniao_na_producao"] == 2

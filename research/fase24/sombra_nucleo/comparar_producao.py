@@ -28,6 +28,7 @@ from pathlib import Path
 
 csv.field_size_limit(10**8)
 H = 3_600_000
+INICIO = "2026-12-18T00:00"        # janela oficial de 30 dias: velas de 18/12/2026 00:00 UTC a 17/01/2027
 
 
 def _hora(iso: str) -> int:
@@ -72,7 +73,8 @@ def classificar(sombra: dict, prod: dict | None) -> str | None:
 
 def comparar(registro: Path, reunioes: Path, fills: Path) -> dict:
     linhas = [json.loads(x) for x in registro.read_text(encoding="utf-8").splitlines() if x.strip()]
-    ciclos = [x for x in linhas if x["tipo"] == "ciclo"]
+    pre = [x for x in linhas if x["tipo"] == "ciclo" and x["vela"] < INICIO]          # ciclos de instalação
+    ciclos = [x for x in linhas if x["tipo"] == "ciclo" and x["vela"] >= INICIO]
     falhas = [x for x in linhas if x["tipo"] == "falha"]
     prod = ler_producao(reunioes)
     divergencias, causas = [], Counter()
@@ -96,7 +98,7 @@ def comparar(registro: Path, reunioes: Path, fills: Path) -> dict:
     fills_p = list(csv.DictReader(fills.open(encoding="utf-8"))) if fills.exists() else []
     return {
         "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "ciclos_sombra": len(ciclos), "falhas_sombra": len(falhas),
+        "janela_inicio": INICIO, "ciclos_de_instalacao_ignorados": len(pre), "ciclos_sombra": len(ciclos), "falhas_sombra": len(falhas),
         "motivos_falhas": dict(Counter(f["motivo"] for f in falhas)),
         "primeira_vela": ciclos[0]["vela"] if ciclos else None, "ultima_vela": ult and ult["vela"],
         "horas_perdidas_pela_sombra": sum(c.get("lacunas", 0) for c in ciclos),
