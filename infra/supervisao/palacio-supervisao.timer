@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-K — supervisão a cada 5 minutos
+
+[Timer]
+OnCalendar=*-*-* *:02/5:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

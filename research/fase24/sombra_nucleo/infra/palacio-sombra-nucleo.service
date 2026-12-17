@@ -1,0 +1,10 @@
+[Unit]
+Description=Palácio 24-K — núcleo de 6 módulos em sombra (sem rede, sem credenciais, sem carteira oficial)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/var/lib/palacio-24k/codigo/sombra/infra/sombra_nucleo.sh
+Nice=10
+TimeoutStartSec=600

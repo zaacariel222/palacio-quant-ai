@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-K — supervisão e alertas pelo Telegram (somente leitura; nenhuma ação corretiva)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /var/lib/palacio-24k/codigo/infra/supervisao/supervisao.py
+TimeoutStartSec=240
+Nice=10

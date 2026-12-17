@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-K — ciclo horário do núcleo em sombra (7 min depois da reunião da produção)
+
+[Timer]
+OnCalendar=*-*-* *:07:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

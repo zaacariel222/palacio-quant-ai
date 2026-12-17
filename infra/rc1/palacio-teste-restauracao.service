@@ -1,0 +1,10 @@
+[Unit]
+Description=Palácio 24-K — teste semanal de restauração do backup (Postgres descartável, sem rede; não toca a produção)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/var/lib/palacio-24k/codigo/infra/rc1/testar_restauracao.sh
+TimeoutStartSec=1200
+Nice=10

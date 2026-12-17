@@ -1,0 +1,10 @@
+[Unit]
+Description=Palácio 24-K — comparação diária núcleo em sombra x produção (somente leitura)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/var/lib/palacio-24k/codigo/sombra/infra/comparar_nucleo.sh
+Nice=10
+TimeoutStartSec=900

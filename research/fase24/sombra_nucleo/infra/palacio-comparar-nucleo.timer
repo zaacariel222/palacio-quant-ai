@@ -1,0 +1,9 @@
+[Unit]
+Description=Palácio 24-K — comparação diária da sombra do núcleo (05:00 UTC)
+
+[Timer]
+OnCalendar=*-*-* 05:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
