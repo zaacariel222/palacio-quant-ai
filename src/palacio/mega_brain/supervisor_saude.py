@@ -1,4 +1,5 @@
-"""Supervisor de saúde 24 h (Fase 24-M): máquina de estados EXPERIMENTAL e simulável.
+"""[SUPERADO na 24-N por palacio.resiliencia.monitor + alertas + supervisor_independente; mantido só para preservar o trabalho e seus testes]
+Supervisor de saúde 24 h (Fase 24-M): máquina de estados EXPERIMENTAL e simulável.
 
     VPS 24 h -> SUPERVISOR -> {24 agentes, banco, APIs de IA} -> detecção de falhas
         sem falha -> segue (NORMAL)
