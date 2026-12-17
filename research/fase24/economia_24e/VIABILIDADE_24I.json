@@ -1,0 +1,241 @@
+{
+ "aviso": "cenários hipotéticos; nenhum é previsão ou promessa de rentabilidade",
+ "premissas": {
+  "vps_brl_mes": 108.99,
+  "dominio_brl_ano": 333.08,
+  "taxa_por_lado": 0.001,
+  "derrapagem_por_lado": 0.0005,
+  "limite_ia_usd_dia": 0.5,
+  "limite_ia_usd_mes": 5.0,
+  "cambios_brl_usd": [
+   5.0,
+   6.0
+  ],
+  "ia_usd_mes": {
+   "atual_medido": 2.8,
+   "teto_oficial": 5.0,
+   "deterministico": 0.0
+  },
+  "giro_anual": 15.0,
+  "custo_por_lado": 0.002,
+  "custo_fixo_brl_mes_sem_ia": 136.75
+ },
+ "cenarios": {
+  "pessimista": {
+   "retorno_anual_liquido_de_negociacao_pct": -10.0,
+   "base": "perdas medidas: V2 −84% a −99% em 2023–26; B do V4 −0,6% e −4,8% em 2025–26; −10%/ano é uma perda moderada dentro desse intervalo",
+   "linhas": {
+    "ia_atual_medido_cambio_5": {
+     "custo_fixo_anual_brl": 1808.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2308.96,
+      "10000": -2808.96,
+      "50000": -6808.96,
+      "100000": -11808.96
+     }
+    },
+    "ia_atual_medido_cambio_6": {
+     "custo_fixo_anual_brl": 1842.56,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2342.56,
+      "10000": -2842.56,
+      "50000": -6842.56,
+      "100000": -11842.56
+     }
+    },
+    "ia_teto_oficial_cambio_5": {
+     "custo_fixo_anual_brl": 1940.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2440.96,
+      "10000": -2940.96,
+      "50000": -6940.96,
+      "100000": -11940.96
+     }
+    },
+    "ia_teto_oficial_cambio_6": {
+     "custo_fixo_anual_brl": 2000.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2500.96,
+      "10000": -3000.96,
+      "50000": -7000.96,
+      "100000": -12000.96
+     }
+    },
+    "ia_deterministico_cambio_5": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2140.96,
+      "10000": -2640.96,
+      "50000": -6640.96,
+      "100000": -11640.96
+     }
+    },
+    "ia_deterministico_cambio_6": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2140.96,
+      "10000": -2640.96,
+      "50000": -6640.96,
+      "100000": -11640.96
+     }
+    }
+   }
+  },
+  "neutro": {
+   "retorno_anual_liquido_de_negociacao_pct": -3.0,
+   "base": "sem vantagem (retorno bruto 0): perde só o custo de giro (15× por ano × 0,20% por lado)",
+   "linhas": {
+    "ia_atual_medido_cambio_5": {
+     "custo_fixo_anual_brl": 1808.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1958.96,
+      "10000": -2108.96,
+      "50000": -3308.96,
+      "100000": -4808.96
+     }
+    },
+    "ia_atual_medido_cambio_6": {
+     "custo_fixo_anual_brl": 1842.56,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1992.56,
+      "10000": -2142.56,
+      "50000": -3342.56,
+      "100000": -4842.56
+     }
+    },
+    "ia_teto_oficial_cambio_5": {
+     "custo_fixo_anual_brl": 1940.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2090.96,
+      "10000": -2240.96,
+      "50000": -3440.96,
+      "100000": -4940.96
+     }
+    },
+    "ia_teto_oficial_cambio_6": {
+     "custo_fixo_anual_brl": 2000.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -2150.96,
+      "10000": -2300.96,
+      "50000": -3500.96,
+      "100000": -5000.96
+     }
+    },
+    "ia_deterministico_cambio_5": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1790.96,
+      "10000": -1940.96,
+      "50000": -3140.96,
+      "100000": -4640.96
+     }
+    },
+    "ia_deterministico_cambio_6": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": null,
+     "capital_para_lucrar_r$1000_mes_brl": null,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1790.96,
+      "10000": -1940.96,
+      "50000": -3140.96,
+      "100000": -4640.96
+     }
+    }
+   }
+  },
+  "otimista": {
+   "retorno_anual_liquido_de_negociacao_pct": 9.72,
+   "base": "B do V4 fora da amostra 2021–26 (+74,5% em 6 anos), já líquido de custos; reprovada e otimista por ter sido desenhada com dados examinados",
+   "linhas": {
+    "ia_atual_medido_cambio_5": {
+     "custo_fixo_anual_brl": 1808.96,
+     "capital_de_equilibrio_brl": 18604.0,
+     "capital_para_lucrar_r$1000_mes_brl": 142018.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1322.79,
+      "10000": -836.62,
+      "50000": 3052.74,
+      "100000": 7914.44
+     }
+    },
+    "ia_atual_medido_cambio_6": {
+     "custo_fixo_anual_brl": 1842.56,
+     "capital_de_equilibrio_brl": 18950.0,
+     "capital_para_lucrar_r$1000_mes_brl": 142363.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1356.39,
+      "10000": -870.22,
+      "50000": 3019.14,
+      "100000": 7880.84
+     }
+    },
+    "ia_teto_oficial_cambio_5": {
+     "custo_fixo_anual_brl": 1940.96,
+     "capital_de_equilibrio_brl": 19962.0,
+     "capital_para_lucrar_r$1000_mes_brl": 143375.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1454.79,
+      "10000": -968.62,
+      "50000": 2920.74,
+      "100000": 7782.44
+     }
+    },
+    "ia_teto_oficial_cambio_6": {
+     "custo_fixo_anual_brl": 2000.96,
+     "capital_de_equilibrio_brl": 20579.0,
+     "capital_para_lucrar_r$1000_mes_brl": 143992.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1514.79,
+      "10000": -1028.62,
+      "50000": 2860.74,
+      "100000": 7722.44
+     }
+    },
+    "ia_deterministico_cambio_5": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": 16876.0,
+     "capital_para_lucrar_r$1000_mes_brl": 140290.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1154.79,
+      "10000": -668.62,
+      "50000": 3220.74,
+      "100000": 8082.44
+     }
+    },
+    "ia_deterministico_cambio_6": {
+     "custo_fixo_anual_brl": 1640.96,
+     "capital_de_equilibrio_brl": 16876.0,
+     "capital_para_lucrar_r$1000_mes_brl": 140290.0,
+     "resultado_anual_brl_por_capital": {
+      "5000": -1154.79,
+      "10000": -668.62,
+      "50000": 3220.74,
+      "100000": 8082.44
+     }
+    }
+   }
+  }
+ }
+}

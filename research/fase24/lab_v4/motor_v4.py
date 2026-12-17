@@ -138,7 +138,8 @@ def sinal_F(*S):
 
 # ---------------------------------------------------------------- execução
 def simular(cx: Contexto, S: np.ndarray, inicio: int, usar_risco=True, limites=None, custo=1.0, atraso=0,
-            aberturas=None, fim=None, banda=BANDA, teto_fixo=None):
+            aberturas=None, fim=None, banda=BANDA, teto_fixo=None, diario=None):
+    """`diario` (lista, opcional): recebe por dia as execuções, custos, patrimônio, exposição e estado do risco."""
     p = cx.p; T, K = p.c.shape; fim = T if fim is None else fim
     o = p.o if aberturas is None else aberturas
     risco = RV.Risco(K, cx.jb, limites)
@@ -147,6 +148,7 @@ def simular(cx: Contexto, S: np.ndarray, inicio: int, usar_risco=True, limites=N
     custo_pos = np.zeros(K); receita = np.zeros(K); ops = []; fila = []
     taxa, desliz = TAXA * custo, DESLIZ * custo
     for i in range(inicio, fim):
+        execs = []; custos_dia = 0.0
         if len(fila) > atraso:
             alvo, d = fila.pop(0)
             preco = np.where(np.isfinite(o[i]), o[i], ultimo)
@@ -159,6 +161,9 @@ def simular(cx: Contexto, S: np.ndarray, inicio: int, usar_risco=True, limites=N
                     imp = IMPACTO * custo * math.sqrt(bruto * CAPITAL_REF / (PARTICIPACAO * cx.liq[d, j])) if np.isfinite(cx.liq[d, j]) and cx.liq[d, j] > 0 else 0.0
                     val = bruto * (1 - desliz - imp); tx = val * taxa
                     caixa += val - tx; receita[j] += val - tx; giro[i] += bruto; q[j] -= vend
+                    custos_dia += bruto - val + tx
+                    execs.append({"ativo": p.nomes[j], "lado": "venda", "valor": bruto, "custo": bruto - val + tx,
+                                  "total": bool(sem or tgt <= 0)})
                     if sem or tgt <= 0:
                         q[j] = 0.0
                         ops.append((i, j, receita[j] - custo_pos[j], custo_pos[j]))
@@ -175,6 +180,8 @@ def simular(cx: Contexto, S: np.ndarray, inicio: int, usar_risco=True, limites=N
                     imp = IMPACTO * custo * math.sqrt(val * CAPITAL_REF / (PARTICIPACAO * cx.liq[d, j]))
                     px = o[i, j] * (1 + desliz + imp); tx = val * taxa
                     q[j] += val / px; caixa -= val + tx; custo_pos[j] += val + tx; giro[i] += val
+                    c_compra = val * (desliz + imp) / (1 + desliz + imp) + tx; custos_dia += c_compra
+                    execs.append({"ativo": p.nomes[j], "lado": "compra", "valor": val, "custo": c_compra, "nova": bool(atual == 0)})
         vivo = np.isfinite(p.c[i]); ultimo[vivo] = p.c[i, vivo]
         valores = q * np.nan_to_num(ultimo)
         pl[i] = caixa + valores.sum(); expo[i] = valores.sum() / pl[i]
@@ -188,6 +195,12 @@ def simular(cx: Contexto, S: np.ndarray, inicio: int, usar_risco=True, limites=N
                 w = w / w.sum()
         w = np.where(np.isfinite(p.c[i]), w, 0.0)
         fila.append((w, i))
+        if diario is not None:
+            diario.append({"i": i, "execucoes": execs, "custos": custos_dia, "patrimonio": float(pl[i]), "caixa": float(caixa),
+                           "exposicao": float(expo[i]), "posicoes": {p.nomes[j]: float(valores[j] / pl[i]) for j in np.where(q > 0)[0]},
+                           "alvo_sinal": {p.nomes[j]: float(S[i, j]) for j in np.where(np.nan_to_num(S[i]) > 0)[0]},
+                           "alvo_final": {p.nomes[j]: float(w[j]) for j in np.where(w > 0)[0]}, "teto_regime": float(cx.teto[i]),
+                           "risco": {"pico": risco.pico, "disjuntor_desde": risco.disjuntor, "meia_ate": risco.meia_ate}})
     return {"patrimonio": pl, "exposicao": expo, "giro": giro, "operacoes": ops, "eventos_risco": risco.eventos}
 
 

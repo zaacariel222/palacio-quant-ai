@@ -1,0 +1,10 @@
+[Unit]
+Description=Observação da hipótese B uma vez por dia (02:10 UTC, depois da sombra do V3)
+
+[Timer]
+OnCalendar=*-*-* 02:10:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

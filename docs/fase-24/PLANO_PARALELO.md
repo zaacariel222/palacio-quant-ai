@@ -83,3 +83,5 @@ Uma estratégia é eliminada automaticamente, e o registro fica visível, se aco
 - Se em 15/01 houver menos de 20 operações completas, o resultado será **"inconclusivo por amostra"**. A proposta será **estender a mesma janela, sem nenhuma mudança, até chegar a 20 operações (≈ 72 dias)**.
 - A extensão depende da autorização do proprietário e da **renovação da VPS, que expira em 14/01/2027**.
 - Nenhum sucesso financeiro será declarado sem evidência.
+| 24-I (obs. B) | Observação descritiva da hipótese B (reprovada) em sombra | 🟡 instalada em 17/12 (timer palacio-v4-sombra-b, 02:10 UTC); começa em 11/01/2027 |
+| 24-I (auditoria) | Agentes de IA, 72 reuniões sem ordens, viabilidade e plano da Fase 25 | ✅ `docs/fase-24/AUDITORIA_24I.md`, `docs/fase-24/PLANO_FASE_25.md`; 8 inconsistências registradas |

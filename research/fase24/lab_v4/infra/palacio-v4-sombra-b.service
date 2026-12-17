@@ -1,0 +1,15 @@
+[Unit]
+Description=Palácio V4 — observação descritiva em sombra da hipótese B (reprovada; sem credenciais; sem carteira oficial)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Nice=10
+TimeoutStartSec=2h
+ExecStart=/usr/bin/docker run --rm --name v4-sombra-b --memory 2500m --cpus 1 --user 10001:10001 \
+  -v /var/lib/palacio-v4/sombra_b:/s \
+  -v /var/lib/palacio-v4/codigo_sombra_b:/c:ro \
+  -w /c/lab_v4 --entrypoint python palacio-pesquisa sombra_b.py /s/dados /s/registro /c/lab_v4/OBSERVACAO_B.json
+StandardOutput=append:/var/lib/palacio-v4/sombra_b/execucoes.log
+StandardError=append:/var/lib/palacio-v4/sombra_b/execucoes.log

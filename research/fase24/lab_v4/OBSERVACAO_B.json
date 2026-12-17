@@ -1,0 +1,30 @@
+{
+ "descricao": "observação descritiva — a hipótese B continua REPROVADA (RESULTADO_V4.md); não é aprovação nem promoção",
+ "congelado_em": "2026-12-17",
+ "base": "escolha final da hipótese B no V4 (ESCOLHAS_V4.json, commit baea195)",
+ "configuracao": {
+  "hipotese": "B",
+  "M": 50,
+  "inicio_utc": "2027-01-11",
+  "limites_risco": {
+   "teto_ativo": 0.2,
+   "teto_btc": 0.4,
+   "corr_par": 0.85,
+   "corr_media": 0.6,
+   "vol_alvo": 0.25,
+   "dd_meia": 0.1,
+   "dd_disjuntor": 0.18,
+   "dias_disjuntor": 7,
+   "retomada": 0.05
+  },
+  "custos": {
+   "taxa": 0.0015,
+   "deslizamento": 0.0005,
+   "impacto": 0.001,
+   "banda": 0.25,
+   "participacao": 0.01,
+   "capital_ref_usd": 100000.0,
+   "n_top": 20
+  }
+ }
+}
