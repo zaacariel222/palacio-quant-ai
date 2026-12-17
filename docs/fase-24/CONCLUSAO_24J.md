@@ -53,7 +53,7 @@ Período de 01/03/2025 a 15/12/2026 (15.720 horas, BTC e ETH, velas públicas de
 | Saídas automáticas (stop, alvo) | 80 | 80 |
 | Operações fechadas / ganhadoras | 429 / 131 (30,5%) | idênticas |
 | Resultado realizado | **−US$ 743,51** | **−US$ 743,51** |
-| Taxas e deslizamento pagos | US$ 405,29 | US$ 405,29 |
+| Taxas pagas (fora o deslizamento de US$ 202,64; correção feita na 24-K) | US$ 405,29 | US$ 405,29 |
 | Patrimônio final / retorno | US$ 9.256,49 / **−7,44%** | idêntico |
 | Queda máxima (fechamento diário) | −7,99% | −7,99% |
 | Tempo médio por ciclo | 227,8 ms | **1,74 ms** (~130× menor) |
