@@ -24,7 +24,7 @@
 | A10 | Backup e restauração provada | indispensável | ✅ restauração testada; prova semanal | `infra/rc1/testar_restauracao.sh` |
 | A11 | Manual de operação, atualização e rollback | indispensável | ✅ | `OPERATIONS_MANUAL.md`, `ROLLBACK_PLAN.md` |
 | A12 | Correções da 24-J e núcleo **publicados** na produção | indispensável | ⏳ **só após 15/01/2027, com autorização** | `ROLLBACK_PLAN.md` §2 |
-| A13 | Revogar a chave Anthropic exposta (dono) | indispensável (P0) | ⏳ dono | `SECURITY_AUDIT.md` §1 |
+| A13 | Chave Anthropic exposta fora de uso | indispensável (P0) | ✅ a produção usa chave nova (confirmado pelo dono em 17/12); a chave exposta foi removida do histórico da VPS; ⏳ o dono confirma a revogação da antiga no console | `SECURITY_AUDIT.md` §1 |
 | A14 | Renovar a VPS antes de 14/01/2027 (dono) | indispensável | ⏳ dono; a supervisão avisa | — |
 | A15 | Segredos por serviço (mínimo privilégio) | indispensável | ⏳ após o teste | `SECURITY_AUDIT.md` S2 |
 | A16 | Recifrar o cofre da Testnet com uma chave mestra nova | indispensável | ⏳ após o teste | `SECURITY_AUDIT.md` S3 |

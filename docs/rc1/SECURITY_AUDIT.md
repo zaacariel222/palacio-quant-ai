@@ -20,7 +20,7 @@
 
 ### Impacto da rotação sobre o teste oficial
 - **Revogar só a chave exposta: nenhum impacto.** A produção não a usa.
-- **Trocar também a chave da produção** (precaução opcional, recomendada depois do teste) exige editar o `.env` e recriar `worker`, `api`, `telegram` e `backup-contas`. No código atual da produção (anterior à 24-J), um reinício pode contar como oportunidade: no máximo uma reunião extra da IA por ativo (cerca de US$ 0,04) e uma hora sem reunião se o reinício cair na virada da hora. Se for feita durante o teste: faça por volta do minuto :30 e anote no `ACOMPANHAMENTO.md`. Nenhum parâmetro muda.
+- **Decisão do dono (17/12):** a chave atual da produção é **nova**, diferente da exposta, e **não deve ser alterada**, e os serviços **não devem ser reiniciados**. Por isso não haverá rotação da chave da produção nem reinício durante o teste. A segregação por serviço (S2) fica para depois do teste e só com autorização.
 
 ## 2. Outros achados
 | # | Gravidade | Achado | Recomendação |
