@@ -436,3 +436,15 @@ def test_simulacao_e_deterministica(tmp_path):
     a = Simulacao(1, TODAS[:6], seed=7, pasta=tmp_path / "a").rodar().resumo()
     b = Simulacao(1, TODAS[:6], seed=7, pasta=tmp_path / "b").rodar().resumo()
     assert a == b
+
+
+# ----------------------------------------------------------------- 24 agentes, um teste específico por agente
+from palacio.resiliencia import verificacao as V  # noqa: E402
+
+
+@pytest.mark.parametrize("agente", list(M.INVENTARIO))
+def test_agente_individual(agente):
+    r = V.verificar_agente(agente)
+    ruins = {k: v[1] for k, v in r.items() if v[0] == V.FALHOU}
+    assert not ruins, f"{agente}: {ruins}"
+    assert r["ciclo_de_vida"][0] == V.OK and r["contrato_de_saida"][0] == V.OK and r["contrato_de_entrada"][0] == V.OK
