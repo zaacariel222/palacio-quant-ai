@@ -1,0 +1,841 @@
+{
+ "aviso": "diagnóstico em dados já examinados (2019-01-01 a 2026-12-16); não é confirmação",
+ "inicio": "2019-01-01",
+ "ativos": 713,
+ "dias": 2906,
+ "estrategias": [
+  {
+   "estrategia": "H1",
+   "retorno_liquido_pct": 61.41,
+   "retorno_bruto_pct": 121.16,
+   "cagr_liquido_pct": 6.2,
+   "cagr_bruto_pct": 10.48,
+   "custo_cagr_pp": 4.29,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 63.87,
+   "giro_anual_x": 21.2,
+   "entradas": 1521,
+   "sharpe_liquido": 0.381,
+   "queda_max_liquida_pct": -77.69,
+   "exposicao_media": 0.37,
+   "componentes_anualizados_pct": {
+    "mercado": 6.38,
+    "momento": 16.48,
+    "selecao": -0.22,
+    "total": 22.64
+   },
+   "p_bootstrap": {
+    "momento": 0.1219,
+    "selecao": 0.5402,
+    "total": 0.1159
+   },
+   "correlacao_media_60d_entre_mantidos": 0.464,
+   "n_efetivo_medio": 18.79,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": -2.66,
+    "11-20": 2.44,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.196,
+    "11-20": 0.174,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 33.19,
+     "momento": 37.27,
+     "selecao": 0.63,
+     "total": 71.1
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -11.55,
+     "momento": 2.56,
+     "selecao": -0.78,
+     "total": -9.77
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 19.83,
+     "momento": 17.24,
+     "selecao": -1.33,
+     "total": 35.75
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -3.27,
+     "momento": 15.93,
+     "selecao": 0.58,
+     "total": 13.24
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 13.13,
+     "momento": 17.3,
+     "selecao": 0.18,
+     "total": 30.61
+    },
+    "2020": {
+     "mercado": 53.21,
+     "momento": -7.58,
+     "selecao": -4.79,
+     "total": 40.85
+    },
+    "2021": {
+     "mercado": 67.12,
+     "momento": 46.95,
+     "selecao": -0.39,
+     "total": 113.68
+    },
+    "2022": {
+     "mercado": -64.0,
+     "momento": 41.53,
+     "selecao": 5.84,
+     "total": -16.63
+    },
+    "2023": {
+     "mercado": 27.95,
+     "momento": 47.9,
+     "selecao": -7.67,
+     "total": 68.18
+    },
+    "2024": {
+     "mercado": 10.05,
+     "momento": -14.07,
+     "selecao": -1.85,
+     "total": -5.87
+    },
+    "2025": {
+     "mercado": -28.87,
+     "momento": -29.88,
+     "selecao": 6.65,
+     "total": -52.1
+    },
+    "2026": {
+     "mercado": -29.46,
+     "momento": 30.5,
+     "selecao": 0.35,
+     "total": 1.39
+    }
+   }
+  },
+  {
+   "estrategia": "H2",
+   "retorno_liquido_pct": 478.02,
+   "retorno_bruto_pct": 856.02,
+   "cagr_liquido_pct": 24.65,
+   "cagr_bruto_pct": 32.78,
+   "custo_cagr_pp": 8.13,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 304.75,
+   "giro_anual_x": 28.7,
+   "entradas": 349,
+   "sharpe_liquido": 0.662,
+   "queda_max_liquida_pct": -87.39,
+   "exposicao_media": 0.397,
+   "componentes_anualizados_pct": {
+    "mercado": 6.85,
+    "momento": 38.16,
+    "selecao": 8.49,
+    "total": 53.51
+   },
+   "p_bootstrap": {
+    "momento": 0.0045,
+    "selecao": 0.3248,
+    "total": 0.0195
+   },
+   "correlacao_media_60d_entre_mantidos": 0.396,
+   "n_efetivo_medio": 2.99,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": 6.4,
+    "11-20": 4.97,
+    "21-30": -3.02,
+    ">30": 0.15
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.206,
+    "11-20": 0.115,
+    "21-30": 0.074,
+    ">30": 0.003
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 35.64,
+     "momento": 42.55,
+     "selecao": -18.71,
+     "total": 59.48
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -12.41,
+     "momento": 35.22,
+     "selecao": 26.69,
+     "total": 49.51
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 21.29,
+     "momento": 72.27,
+     "selecao": -12.93,
+     "total": 80.63
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -3.51,
+     "momento": 13.69,
+     "selecao": 23.86,
+     "total": 34.05
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 14.1,
+     "momento": 51.03,
+     "selecao": -20.75,
+     "total": 44.38
+    },
+    "2020": {
+     "mercado": 57.14,
+     "momento": 58.37,
+     "selecao": 81.66,
+     "total": 197.17
+    },
+    "2021": {
+     "mercado": 72.07,
+     "momento": 129.75,
+     "selecao": 14.13,
+     "total": 215.95
+    },
+    "2022": {
+     "mercado": -68.72,
+     "momento": 6.73,
+     "selecao": -8.79,
+     "total": -70.78
+    },
+    "2023": {
+     "mercado": 30.01,
+     "momento": 32.59,
+     "selecao": -3.88,
+     "total": 58.72
+    },
+    "2024": {
+     "mercado": 10.79,
+     "momento": -12.18,
+     "selecao": -22.28,
+     "total": -23.67
+    },
+    "2025": {
+     "mercado": -30.99,
+     "momento": 11.26,
+     "selecao": 14.88,
+     "total": -4.85
+    },
+    "2026": {
+     "mercado": -31.64,
+     "momento": 27.29,
+     "selecao": 13.1,
+     "total": 8.75
+    }
+   }
+  },
+  {
+   "estrategia": "H3",
+   "retorno_liquido_pct": 312.84,
+   "retorno_bruto_pct": 515.66,
+   "cagr_liquido_pct": 19.49,
+   "cagr_bruto_pct": 25.64,
+   "custo_cagr_pp": 6.15,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 132.72,
+   "giro_anual_x": 25.6,
+   "entradas": 1665,
+   "sharpe_liquido": 0.637,
+   "queda_max_liquida_pct": -53.38,
+   "exposicao_media": 0.391,
+   "componentes_anualizados_pct": {
+    "mercado": 6.74,
+    "momento": 9.06,
+    "selecao": 16.31,
+    "total": 32.11
+   },
+   "p_bootstrap": {
+    "momento": 0.1734,
+    "selecao": 0.002,
+    "total": 0.0185
+   },
+   "correlacao_media_60d_entre_mantidos": 0.409,
+   "n_efetivo_medio": 7.13,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": 2.25,
+    "11-20": 14.06,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.211,
+    "11-20": 0.18,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 35.07,
+     "momento": 21.39,
+     "selecao": 22.6,
+     "total": 79.07
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -12.21,
+     "momento": 0.81,
+     "selecao": 12.1,
+     "total": 0.7
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 20.95,
+     "momento": 18.75,
+     "selecao": 23.31,
+     "total": 63.01
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -3.45,
+     "momento": 2.11,
+     "selecao": 11.29,
+     "total": 9.95
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 13.88,
+     "momento": 16.03,
+     "selecao": 18.65,
+     "total": 48.55
+    },
+    "2020": {
+     "mercado": 56.22,
+     "momento": 3.67,
+     "selecao": 0.51,
+     "total": 60.4
+    },
+    "2021": {
+     "mercado": 70.91,
+     "momento": 42.02,
+     "selecao": 29.32,
+     "total": 142.25
+    },
+    "2022": {
+     "mercado": -67.61,
+     "momento": 14.08,
+     "selecao": 11.23,
+     "total": -42.3
+    },
+    "2023": {
+     "mercado": 29.53,
+     "momento": 30.65,
+     "selecao": -5.42,
+     "total": 54.75
+    },
+    "2024": {
+     "mercado": 10.62,
+     "momento": 2.86,
+     "selecao": 8.56,
+     "total": 22.04
+    },
+    "2025": {
+     "mercado": -30.5,
+     "momento": -19.55,
+     "selecao": 24.47,
+     "total": -25.57
+    },
+    "2026": {
+     "mercado": -31.13,
+     "momento": -18.61,
+     "selecao": 44.63,
+     "total": -5.11
+    }
+   }
+  },
+  {
+   "estrategia": "H4",
+   "retorno_liquido_pct": 352.16,
+   "retorno_bruto_pct": 622.83,
+   "cagr_liquido_pct": 20.87,
+   "cagr_bruto_pct": 28.2,
+   "custo_cagr_pp": 7.34,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 151.34,
+   "giro_anual_x": 30.2,
+   "entradas": 2139,
+   "sharpe_liquido": 0.725,
+   "queda_max_liquida_pct": -47.5,
+   "exposicao_media": 0.293,
+   "componentes_anualizados_pct": {
+    "mercado": 5.05,
+    "momento": 6.88,
+    "selecao": 19.46,
+    "total": 31.39
+   },
+   "p_bootstrap": {
+    "momento": 0.2229,
+    "selecao": 0.0005,
+    "total": 0.011
+   },
+   "correlacao_media_60d_entre_mantidos": 0.428,
+   "n_efetivo_medio": 5.64,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": 4.36,
+    "11-20": 15.1,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.155,
+    "11-20": 0.137,
+    "21-30": 0.0,
+    ">30": 0.0
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 26.25,
+     "momento": 19.12,
+     "selecao": 30.13,
+     "total": 75.5
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -9.14,
+     "momento": -1.31,
+     "selecao": 12.32,
+     "total": 1.87
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 15.68,
+     "momento": 17.46,
+     "selecao": 27.63,
+     "total": 60.77
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -2.58,
+     "momento": -0.71,
+     "selecao": 13.6,
+     "total": 10.31
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 10.39,
+     "momento": 18.57,
+     "selecao": 17.47,
+     "total": 46.43
+    },
+    "2020": {
+     "mercado": 42.08,
+     "momento": 1.87,
+     "selecao": 13.25,
+     "total": 57.2
+    },
+    "2021": {
+     "mercado": 53.08,
+     "momento": 25.44,
+     "selecao": 38.73,
+     "total": 117.26
+    },
+    "2022": {
+     "mercado": -50.61,
+     "momento": 23.89,
+     "selecao": 10.53,
+     "total": -16.19
+    },
+    "2023": {
+     "mercado": 22.1,
+     "momento": 21.83,
+     "selecao": 1.87,
+     "total": 45.8
+    },
+    "2024": {
+     "mercado": 7.95,
+     "momento": 10.2,
+     "selecao": 9.71,
+     "total": 27.86
+    },
+    "2025": {
+     "mercado": -22.83,
+     "momento": -22.15,
+     "selecao": 17.95,
+     "total": -27.02
+    },
+    "2026": {
+     "mercado": -23.3,
+     "momento": -26.26,
+     "selecao": 47.6,
+     "total": -1.96
+    }
+   }
+  },
+  {
+   "estrategia": "H5",
+   "retorno_liquido_pct": 386.8,
+   "retorno_bruto_pct": 614.15,
+   "cagr_liquido_pct": 21.99,
+   "cagr_bruto_pct": 28.01,
+   "custo_cagr_pp": 6.02,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 170.0,
+   "giro_anual_x": 25.0,
+   "entradas": 1766,
+   "sharpe_liquido": 0.653,
+   "queda_max_liquida_pct": -64.3,
+   "exposicao_media": 0.386,
+   "componentes_anualizados_pct": {
+    "mercado": 6.66,
+    "momento": 21.23,
+    "selecao": 8.2,
+    "total": 36.09
+   },
+   "p_bootstrap": {
+    "momento": 0.0315,
+    "selecao": 0.1099,
+    "total": 0.021
+   },
+   "correlacao_media_60d_entre_mantidos": 0.418,
+   "n_efetivo_medio": 7.04,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": 2.0,
+    "11-20": 7.16,
+    "21-30": -1.01,
+    ">30": 0.05
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.204,
+    "11-20": 0.156,
+    "21-30": 0.025,
+    ">30": 0.001
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 34.63,
+     "momento": 33.74,
+     "selecao": 1.51,
+     "total": 69.88
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -12.06,
+     "momento": 12.87,
+     "selecao": 12.67,
+     "total": 13.48
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 20.69,
+     "momento": 36.09,
+     "selecao": 3.02,
+     "total": 59.8
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -3.41,
+     "momento": 10.58,
+     "selecao": 11.91,
+     "total": 19.08
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 13.7,
+     "momento": 28.12,
+     "selecao": -0.64,
+     "total": 41.18
+    },
+    "2020": {
+     "mercado": 55.52,
+     "momento": 18.15,
+     "selecao": 25.79,
+     "total": 99.47
+    },
+    "2021": {
+     "mercado": 70.03,
+     "momento": 72.91,
+     "selecao": 14.35,
+     "total": 157.3
+    },
+    "2022": {
+     "mercado": -66.78,
+     "momento": 20.78,
+     "selecao": 2.76,
+     "total": -43.24
+    },
+    "2023": {
+     "mercado": 29.16,
+     "momento": 37.05,
+     "selecao": -5.66,
+     "total": 60.55
+    },
+    "2024": {
+     "mercado": 10.49,
+     "momento": -7.8,
+     "selecao": -5.19,
+     "total": -2.5
+    },
+    "2025": {
+     "mercado": -30.12,
+     "momento": -12.72,
+     "selecao": 15.33,
+     "total": -27.51
+    },
+    "2026": {
+     "mercado": -30.74,
+     "momento": 13.06,
+     "selecao": 19.36,
+     "total": 1.68
+    }
+   }
+  },
+  {
+   "estrategia": "H6",
+   "retorno_liquido_pct": 117.03,
+   "retorno_bruto_pct": 149.98,
+   "cagr_liquido_pct": 10.22,
+   "cagr_bruto_pct": 12.2,
+   "custo_cagr_pp": 1.97,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 21.13,
+   "giro_anual_x": 8.7,
+   "entradas": 1766,
+   "sharpe_liquido": 0.692,
+   "queda_max_liquida_pct": -27.9,
+   "exposicao_media": 0.121,
+   "componentes_anualizados_pct": {
+    "mercado": 2.08,
+    "momento": 8.07,
+    "selecao": 2.29,
+    "total": 12.44
+   },
+   "p_bootstrap": {
+    "momento": 0.0175,
+    "selecao": 0.1469,
+    "total": 0.0225
+   },
+   "correlacao_media_60d_entre_mantidos": 0.418,
+   "n_efetivo_medio": 7.04,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": 0.78,
+    "11-20": 1.88,
+    "21-30": -0.35,
+    ">30": -0.02
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.068,
+    "11-20": 0.046,
+    "21-30": 0.007,
+    ">30": 0.0
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 10.84,
+     "momento": 13.28,
+     "selecao": 0.6,
+     "total": 24.72
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -3.77,
+     "momento": 4.58,
+     "selecao": 3.41,
+     "total": 4.22
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 6.48,
+     "momento": 12.12,
+     "selecao": -0.63,
+     "total": 17.97
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -1.07,
+     "momento": 5.16,
+     "selecao": 4.38,
+     "total": 8.47
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 4.29,
+     "momento": 17.53,
+     "selecao": -0.44,
+     "total": 21.38
+    },
+    "2020": {
+     "mercado": 17.38,
+     "momento": 10.28,
+     "selecao": 7.57,
+     "total": 35.23
+    },
+    "2021": {
+     "mercado": 21.92,
+     "momento": 24.57,
+     "selecao": 7.35,
+     "total": 53.84
+    },
+    "2022": {
+     "mercado": -20.9,
+     "momento": 0.62,
+     "selecao": -4.29,
+     "total": -24.57
+    },
+    "2023": {
+     "mercado": 9.13,
+     "momento": 3.76,
+     "selecao": 2.01,
+     "total": 14.9
+    },
+    "2024": {
+     "mercado": 3.28,
+     "momento": 2.06,
+     "selecao": -0.85,
+     "total": 4.48
+    },
+    "2025": {
+     "mercado": -9.43,
+     "momento": 2.8,
+     "selecao": 2.93,
+     "total": -3.7
+    },
+    "2026": {
+     "mercado": -9.62,
+     "momento": 2.66,
+     "selecao": 4.1,
+     "total": -2.87
+    }
+   }
+  },
+  {
+   "estrategia": "referencia_universo_top30",
+   "retorno_liquido_pct": -88.2,
+   "retorno_bruto_pct": -85.42,
+   "cagr_liquido_pct": -23.54,
+   "cagr_bruto_pct": -21.49,
+   "custo_cagr_pp": 2.05,
+   "taxas_e_deslizamento_sobre_capital_inicial_pct": 27.96,
+   "giro_anual_x": 15.2,
+   "entradas": 1385,
+   "sharpe_liquido": 0.075,
+   "queda_max_liquida_pct": -98.73,
+   "exposicao_media": 0.901,
+   "componentes_anualizados_pct": {
+    "mercado": 15.54,
+    "momento": -7.41,
+    "selecao": -0.05,
+    "total": 8.08
+   },
+   "p_bootstrap": {
+    "momento": 0.8931,
+    "selecao": 0.8446,
+    "total": 0.3773
+   },
+   "correlacao_media_60d_entre_mantidos": 0.521,
+   "n_efetivo_medio": 27.02,
+   "selecao_por_faixa_de_liquidez_pct_ao_ano": {
+    "1-10": -3.21,
+    "11-20": 5.13,
+    "21-30": -1.96,
+    ">30": 0.0
+   },
+   "peso_medio_por_faixa": {
+    "1-10": 0.329,
+    "11-20": 0.297,
+    "21-30": 0.275,
+    ">30": 0.0
+   },
+   "condicoes": {
+    "amplitude>=0,5": {
+     "dias": 1164,
+     "mercado": 80.82,
+     "momento": -5.39,
+     "selecao": 0.03,
+     "total": 75.45
+    },
+    "amplitude<0,5": {
+     "dias": 1740,
+     "mercado": -28.13,
+     "momento": -8.77,
+     "selecao": -0.1,
+     "total": -37.0
+    },
+    "indice_acima_media100": {
+     "dias": 1213,
+     "mercado": 48.29,
+     "momento": -7.53,
+     "selecao": 0.03,
+     "total": 40.79
+    },
+    "indice_abaixo_media100": {
+     "dias": 1691,
+     "mercado": -7.96,
+     "momento": -7.33,
+     "selecao": -0.11,
+     "total": -15.39
+    }
+   },
+   "por_ano": {
+    "2019": {
+     "mercado": 31.98,
+     "momento": -31.1,
+     "selecao": -0.03,
+     "total": 0.85
+    },
+    "2020": {
+     "mercado": 129.56,
+     "momento": -23.62,
+     "selecao": -0.06,
+     "total": 105.88
+    },
+    "2021": {
+     "mercado": 163.42,
+     "momento": 17.91,
+     "selecao": 0.05,
+     "total": 181.38
+    },
+    "2022": {
+     "mercado": -155.82,
+     "momento": -17.07,
+     "selecao": -0.17,
+     "total": -173.06
+    },
+    "2023": {
+     "mercado": 68.05,
+     "momento": 7.46,
+     "selecao": -0.05,
+     "total": 75.45
+    },
+    "2024": {
+     "mercado": 24.47,
+     "momento": 2.68,
+     "selecao": 0.19,
+     "total": 27.35
+    },
+    "2025": {
+     "mercado": -70.28,
+     "momento": -7.7,
+     "selecao": -0.29,
+     "total": -78.27
+    },
+    "2026": {
+     "mercado": -71.73,
+     "momento": -7.86,
+     "selecao": -0.04,
+     "total": -79.63
+    }
+   }
+  }
+ ]
+}

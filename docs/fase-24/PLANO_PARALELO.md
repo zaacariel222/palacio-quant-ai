@@ -16,6 +16,7 @@ O teste oficial (`docs/fase-24/PRE_REGISTRO.md`) continua sem mudança na estrat
 | 24-G | Inteligência de mercado: condições causais e exposição (exploratório) | ✅ 16/12: amplitude de mercado reduz muito as perdas, mas nenhum filtro torna família positiva em 2023–2026 (`research/fase24/mercado_24g/RELATORIO_24G.md`) |
 | 24-H | Laboratório V3: pré-registro, exploração em dados examinados e confirmação prospectiva em sombra | 🟡 exploração concluída (24 configurações, `EXPLORACAO_V3.md`); escolhas congeladas em 27aecb1; job isolado instalado na VPS (timer diário 00:20 UTC, contêiner `palacio-pesquisa` sem credenciais, código só leitura, grava só em `/var/lib/palacio-fase24/v3/sombra`); registro encadeado começa a contar em 04/01/2027; avaliação só após 180 dias e 30 operações |
 | 24-I | Viabilidade comercial sem dinheiro real e sem promessa de rentabilidade | ✅ estudo em 16/12 (`VIABILIDADE_COMERCIAL_24I.md`); decisões e revisão jurídica com o dono |
+| V4 | Quant Lab V4: auditoria econômica, pré-registro, camada de risco, validação e confirmação prospectiva própria | 🟡 auditoria concluída e pré-registro fixado em 17/12 (branch `claude/fase-24-quant-lab-v4`, `research/fase24/lab_v4/`); armazenamento `/var/lib/palacio-v4`; escolhas a congelar até 10/01; confirmação a partir de 11/01/2027 |
 | 25 | Avaliação oficial a partir de 15/01/2027 | ⏳ preservada |
 
 ## Cronograma
