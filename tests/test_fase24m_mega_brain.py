@@ -319,8 +319,32 @@ def test_avaliacao_precisao_brier_redundancia_e_veredito():
     assert r["a"]["b"] == 1.0 and r["a"]["c"] == -1.0
     assert AV.veredito("X", {"decisoes_identicas": True}, False, -2.0, 0).startswith("SEM CONTRIBUIÇÃO")
     assert AV.veredito("SENTINEL", None, True, None, None).startswith("JUSTIFICADO POR FUNÇÃO")
+    assert "sem vantagem preditiva" in AV.veredito("X", None, False, -1.9, None, AV.margem_pp(5232, 4))
     reunioes = [{"at": "2026-12-16T01", "relatorios": [{"agent": "ORACLE", "status": "erro", "mode": "calculo"},
                                                         {"agent": "TREND", "status": "ok", "mode": "calculo",
                                                          "signal": "BUY", "objections": ["x"]}]}]
     d = AV.de_reunioes(reunioes)
     assert d["ORACLE"]["taxa_sucesso"] == 0.0 and d["TREND"]["com_objecao"] == 1 and d["MAGNUS"]["execucoes"] == 0
+
+
+# ---------------- painel ----------------
+
+def test_painel_marca_origem_e_nunca_inventa():
+    from palacio.mega_brain import painel as PN
+    agora = datetime(2026, 12, 17, 22, tzinfo=timezone.utc)
+    snap = {"coletado_em": "2026-12-17T22:00:00Z",
+            "agentes": {"TREND": {"ultima_atividade": "2026-12-17T21:59:00+00:00"}},
+            "erros_desde_16_12": {"ORACLE": 32}, "conteineres": [{"nome": "api", "estado": "Up 3 days"}]}
+    aval = {"TREND": {"veredito": "x"}, "ORACLE": {"veredito": "y"}, "MAGNUS": {"veredito": "z"}}
+    p = PN.montar(snap, aval, {"ORACLE": {"tokens": 10, "custo_usd": 0.1}}, {}, agora)
+    por = {a["agente"]: a for a in p["agentes"]}
+    assert por["TREND"]["estado"]["valor"] == "funcionando"
+    assert por["MAGNUS"]["estado"]["origem"] == "indisponivel"          # sem registro: não inventa estado
+    assert por["MAGNUS"]["tokens"]["valor"] is None and por["MAGNUS"]["tokens"]["origem"] == "indisponivel"
+    assert por["TREND"]["avaliacao"]["origem"] == "simulado"
+    assert por["TREND"]["tokens"]["valor"] == 0 and por["TREND"]["tokens"]["origem"] == "real"
+    assert p["mega_brain"]["origem"] == "indisponivel"
+    h = PN.html(p)
+    assert "SIMULADO" in h and "INDISPONIVEL" in h and "NÃO são operações reais" in h
+    with pytest.raises(ValueError):
+        PN.valor(1, "estimativa_otimista")

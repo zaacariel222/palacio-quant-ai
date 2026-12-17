@@ -1,0 +1,243 @@
+{
+ "gerado_de": "SELECT somente leitura no banco da produção (audit.meeting, audit.equity, predictions, fills)",
+ "reunioes": 162,
+ "periodo_utc": [
+  "2026-12-14T14:05:31.233219+00:00",
+  "2026-12-17T22:00:30.265143+00:00"
+ ],
+ "linhas_agente_reuniao": 3888,
+ "ordens_executadas_no_periodo": 0,
+ "campos": {
+  "agente, reuniao, timestamp, ativo, sinal, status, modo": "REGISTRADO",
+  "versao_agente (hash) e versao_codigo": "REGISTRADO",
+  "decisao_consolidada, tipo_wait": "REGISTRADO",
+  "estado_da_carteira (patrimonio por ciclo, tem_posicao)": "REGISTRADO",
+  "intervencao_do_risco (aprovado, motivos)": "REGISTRADO (risco só atua quando há proposta; em 100% das reuniões a decisão foi WAIT)",
+  "custo_computacional": "REGISTRADO por reunião (ai_cost_usd) e por agente só em agregado (ai_calls)",
+  "resultado_posterior": "REGISTRADO apenas para TREND (tabela predictions); demais agentes não têm alvo verificável gravado",
+  "confianca": "NÃO REGISTRADA (AgentReport não possui campo de confiança)"
+ },
+ "por_agente": {
+  "ATLAS": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "AUDITOR": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "CAPITAL": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "CHALLENGER": {
+   "linhas": 162,
+   "status_ok": 14,
+   "status_erro": 2,
+   "modo_ia": 14,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "CHRONOS": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "EINSTEIN": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "EXECUTOR": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "FLOW": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "GUARDIAN": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "LEVELS": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "LEVIATHAN": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "MACRO": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "MAGNUS": {
+   "linhas": 162,
+   "status_ok": 14,
+   "status_erro": 2,
+   "modo_ia": 14,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "MULTIVERSE": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "NEURAL": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "ORACLE": {
+   "linhas": 162,
+   "status_ok": 111,
+   "status_erro": 51,
+   "modo_ia": 83,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "PULSE": {
+   "linhas": 162,
+   "status_ok": 147,
+   "status_erro": 15,
+   "modo_ia": 119,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "SENTINEL": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "SHIELD": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "STRATEGIST": {
+   "linhas": 162,
+   "status_ok": 14,
+   "status_erro": 2,
+   "modo_ia": 14,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "SUPERVISOR": {
+   "linhas": 162,
+   "status_ok": 14,
+   "status_erro": 2,
+   "modo_ia": 14,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "TREND": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 162,
+   "com_resultado_posterior": 114,
+   "com_versao": 146
+  },
+  "VISION": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  },
+  "VOLUME": {
+   "linhas": 162,
+   "status_ok": 162,
+   "status_erro": 0,
+   "modo_ia": 0,
+   "sinal_direcional": 0,
+   "com_resultado_posterior": 0,
+   "com_versao": 146
+  }
+ },
+ "decisoes": {
+  "WAIT": 162
+ },
+ "reconstruido_offline": "REGISTRO_AGENTES.json: 5.232 instantes (BTC/ETH, a cada 6 h) com candles públicos; agentes de cálculo apenas; origem RECONSTRUIDO",
+ "sintetico": "nenhum dado sintético entra nas conclusões; cenários sintéticos servem só a testes de robustez"
+}

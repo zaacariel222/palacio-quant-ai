@@ -1,0 +1,264 @@
+{
+ "amostra": "1744 instantes (BTC e ETH, a cada 18 h)",
+ "agentes": {
+  "ATLAS": {
+   "agente": "ATLAS",
+   "versao_antiga": "455ca8f6cf485960",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 11,
+   "ok_antes": 8,
+   "ok_depois": 11,
+   "corrigidos": [
+    "duplicados",
+    "nan",
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "VISION": {
+   "agente": "VISION",
+   "versao_antiga": "c585fa52afedd603",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 4,
+   "ok_depois": 7,
+   "corrigidos": [
+    "dados_incompletos",
+    "nan",
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "TREND": {
+   "agente": "TREND",
+   "versao_antiga": "ddf917a3ed1f37a5",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 6,
+   "ok_depois": 7,
+   "corrigidos": [
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "VOLUME": {
+   "agente": "VOLUME",
+   "versao_antiga": "d2899e71b1b90e07",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 8,
+   "ok_antes": 6,
+   "ok_depois": 8,
+   "corrigidos": [
+    "nan",
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "LEVELS": {
+   "agente": "LEVELS",
+   "versao_antiga": "dacf13d1def6e082",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 5,
+   "ok_depois": 7,
+   "corrigidos": [
+    "nan",
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "EINSTEIN": {
+   "agente": "EINSTEIN",
+   "versao_antiga": "9b87d0f1295187ab",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 5,
+   "ok_depois": 7,
+   "corrigidos": [
+    "nan",
+    "preco_zero"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "CHRONOS": {
+   "agente": "CHRONOS",
+   "versao_antiga": "d0e3b7464bd1511a",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "corrigidos": [],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": false,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "MULTIVERSE": {
+   "agente": "MULTIVERSE",
+   "versao_antiga": "a6706ea7b6bf01dc",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "corrigidos": [],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": false,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "NEURAL": {
+   "agente": "NEURAL",
+   "versao_antiga": "6db3019e3c8b45b1",
+   "versao_nova": "9ce4c34ee8bc652e",
+   "cenarios_aplicaveis": 7,
+   "ok_antes": 7,
+   "ok_depois": 7,
+   "corrigidos": [],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": false,
+   "veredito": "SEM DIFERENÇA MEDIDA"
+  },
+  "LEVIATHAN": {
+   "agente": "LEVIATHAN",
+   "versao_antiga": "b1554dfa9c7adeb9",
+   "versao_nova": "e709fcd2940332f7",
+   "cenarios_aplicaveis": 2,
+   "ok_antes": 1,
+   "ok_depois": 2,
+   "corrigidos": [
+    "onchain_sem_fonte"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 0,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "MACRO": {
+   "agente": "MACRO",
+   "versao_antiga": "deec8959d1a13169",
+   "versao_nova": "e709fcd2940332f7",
+   "cenarios_aplicaveis": 1,
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "corrigidos": [
+    "macro_sem_fonte"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 0,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "SENTINEL": {
+   "agente": "SENTINEL",
+   "versao_antiga": "995f3be65fdc9321",
+   "versao_nova": "3272d9721d6a5200",
+   "cenarios_aplicaveis": 13,
+   "ok_antes": 6,
+   "ok_depois": 13,
+   "corrigidos": [
+    "dados_incompletos",
+    "dados_vazios",
+    "candle_velho",
+    "duplicados",
+    "nan",
+    "preco_zero",
+    "ohlc_incoerente"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 1744,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "ORACLE": {
+   "agente": "ORACLE",
+   "versao_antiga": "81ce514cbfcc1b88",
+   "versao_nova": "e6ebf2804018b80a",
+   "cenarios_aplicaveis": 1,
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "corrigidos": [
+    "sem_noticias"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 0,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  },
+  "PULSE": {
+   "agente": "PULSE",
+   "versao_antiga": "37ed2f2cbd00aeeb",
+   "versao_nova": "236235b9b83ded4e",
+   "cenarios_aplicaveis": 1,
+   "ok_antes": 0,
+   "ok_depois": 1,
+   "corrigidos": [
+    "sem_indice_social"
+   ],
+   "regressoes": [],
+   "amostra_limpa": 0,
+   "divergencias_em_dados_limpos": 0,
+   "exemplos_divergencia": [],
+   "repetivel": true,
+   "melhoria": true,
+   "veredito": "MELHORIA COMPROVADA"
+  }
+ }
+}

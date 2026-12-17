@@ -13,6 +13,7 @@ import html as _h
 from datetime import datetime
 
 ORIGENS = ("real", "estimado", "simulado", "indisponivel")
+IA_AGENTES = {"ORACLE", "PULSE", "SUPERVISOR", "CHALLENGER", "STRATEGIST", "MAGNUS"}
 CORES = {"real": "#1f9d55", "estimado": "#b7791f", "simulado": "#6b46c1", "indisponivel": "#718096"}
 
 
@@ -47,8 +48,10 @@ def montar(snapshot: dict, avaliacao_agentes: dict[str, dict], chamadas_ia: dict
             "ultima_atividade": valor(a.get("ultima_atividade") if a else None, "real", "agent_state", em),
             "memoria_entradas": valor(snapshot.get("memoria", {}).get(nome), "real", "memory", em),
             "erros_desde_16_12": valor(erros, "real", "audit/agent_error", em),
-            "tokens": valor(ia["tokens"] if ia else None, "real", "ai_calls", em),
-            "custo_usd": valor(ia["custo_usd"] if ia else None, "real", "ai_calls", em),
+            "tokens": valor(ia["tokens"] if ia else (0 if nome not in IA_AGENTES else None), "real",
+                            "ai_calls" if nome in IA_AGENTES else "agente de cálculo: não usa IA", em),
+            "custo_usd": valor(ia["custo_usd"] if ia else (0 if nome not in IA_AGENTES else None), "real",
+                               "ai_calls" if nome in IA_AGENTES else "agente de cálculo: não usa IA", em),
             "avaliacao": valor(av.get("veredito"), "simulado", "ablação e registro histórico (24-M)"),
         })
     custo_total = sum(c["custo_usd"] for c in chamadas_ia.values())

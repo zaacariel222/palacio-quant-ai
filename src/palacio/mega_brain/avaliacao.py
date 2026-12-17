@@ -102,21 +102,32 @@ def redundancia(series: dict[str, list[int]]) -> dict[str, dict[str, float | Non
     return out
 
 
+def margem_pp(casos: int, sobreposicao: int = 1) -> float:
+    """Meia largura do IC 95% de uma proporção perto de 50%, descontando instantes sobrepostos
+    (horizonte de 24 h amostrado a cada 6 h => sobreposicao 4)."""
+    return round(1.96 * 0.5 / math.sqrt(max(1, casos / sobreposicao)) * 100, 2)
+
+
 def veredito(agente: str, ablacao: dict | None, eh_trava: bool, precisao_vantagem_pp: float | None,
-             decisoes_mudadas_ia: int | None) -> str:
+             decisoes_mudadas_ia: int | None, margem: float | None = None) -> str:
     """Justificativa de existência por regra fixa (pré-registrada), sem notas."""
     if ablacao is not None and ablacao.get("piora_significativa"):
         return "JUSTIFICADO: a remoção piora resultado ou risco com significância"
     if eh_trava:
-        return "JUSTIFICADO POR FUNÇÃO: trava de segurança (não se mede por retorno)"
+        return "JUSTIFICADO POR FUNÇÃO: proteção, execução ou registro (não se mede por retorno)"
     if ablacao is not None and ablacao.get("decisoes_identicas"):
         base = "SEM CONTRIBUIÇÃO MEDIDA: a remoção não muda nenhuma decisão"
     elif ablacao is not None:
         base = "CONTRIBUIÇÃO NÃO SIGNIFICATIVA: a remoção muda decisões, sem efeito significativo"
     else:
         base = "SEM CONTRIBUIÇÃO MEDIDA: não entra na regra de decisão"
-    if precisao_vantagem_pp is not None and precisao_vantagem_pp < 0:
-        base += "; previsão pior que a taxa base"
+    if precisao_vantagem_pp is not None:
+        if margem is not None and abs(precisao_vantagem_pp) <= margem:
+            base += f"; sem vantagem preditiva detectável ({precisao_vantagem_pp:+.1f} pp, margem ±{margem:.1f})"
+        elif precisao_vantagem_pp < 0:
+            base += f"; previsão pior que a taxa base ({precisao_vantagem_pp:+.1f} pp)"
+        else:
+            base += f"; vantagem preditiva {precisao_vantagem_pp:+.1f} pp acima da margem"
     if decisoes_mudadas_ia == 0:
         base += "; IA mudou 0 decisões"
     return base

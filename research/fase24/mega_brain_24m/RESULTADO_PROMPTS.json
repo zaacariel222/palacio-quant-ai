@@ -1,0 +1,646 @@
+{
+ "agentes": {
+  "ATLAS": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 358,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data"
+   ]
+  },
+  "ORACLE": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 382,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "news_search"
+   ]
+  },
+  "PULSE": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 359,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "social_data"
+   ]
+  },
+  "LEVIATHAN": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 345,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "onchain_data"
+   ]
+  },
+  "MACRO": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 342,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "macro_data"
+   ]
+  },
+  "VISION": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 319,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "TREND": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 326,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "VOLUME": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "FLOW": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 330,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "order_book"
+   ]
+  },
+  "LEVELS": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "indicators",
+    "market_data"
+   ]
+  },
+  "EINSTEIN": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 340,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data",
+    "statistics"
+   ]
+  },
+  "CHRONOS": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 350,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "backtester",
+    "market_data"
+   ]
+  },
+  "MULTIVERSE": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 337,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "monte_carlo"
+   ]
+  },
+  "NEURAL": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 348,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "market_data",
+    "model_training"
+   ]
+  },
+  "GUARDIAN": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 324,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read",
+    "risk_halt"
+   ]
+  },
+  "CAPITAL": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 314,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read"
+   ]
+  },
+  "SHIELD": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 320,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "portfolio_read",
+    "risk_halt"
+   ]
+  },
+  "SENTINEL": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 346,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "health_read",
+    "risk_halt"
+   ]
+  },
+  "SUPERVISOR": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 523,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "formato estruturado",
+    "dados insuficientes"
+   ],
+   "elementos_ausentes": [
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "CHALLENGER": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 506,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "formato estruturado",
+    "evidências",
+    "contestação"
+   ],
+   "elementos_ausentes": [
+    "critérios",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "STRATEGIST": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 473,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "MAGNUS": {
+   "usa_modelo": true,
+   "tokens_prompt_atual": 491,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado",
+    "evidências"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "reports_read"
+   ]
+  },
+  "EXECUTOR": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 347,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "simulated_broker"
+   ]
+  },
+  "AUDITOR": {
+   "usa_modelo": false,
+   "tokens_prompt_atual": 361,
+   "elementos_presentes": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "formato estruturado"
+   ],
+   "elementos_ausentes": [
+    "fontes autorizadas",
+    "critérios",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ],
+   "ferramentas": [
+    "audit_read"
+   ]
+  }
+ },
+ "antes_depois": {
+  "ORACLE": {
+   "tokens_prompt_atual": 382,
+   "tokens_prompt_v2": 794,
+   "delta_por_chamada": 412,
+   "media_tokens_por_chamada_observada": 3938,
+   "variacao_pct_da_chamada": 10.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "PULSE": {
+   "tokens_prompt_atual": 359,
+   "tokens_prompt_v2": 671,
+   "delta_por_chamada": 312,
+   "media_tokens_por_chamada_observada": 1608,
+   "variacao_pct_da_chamada": 19.4,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "SUPERVISOR": {
+   "tokens_prompt_atual": 523,
+   "tokens_prompt_v2": 751,
+   "delta_por_chamada": 228,
+   "media_tokens_por_chamada_observada": 4520,
+   "variacao_pct_da_chamada": 5.0,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "CHALLENGER": {
+   "tokens_prompt_atual": 506,
+   "tokens_prompt_v2": 723,
+   "delta_por_chamada": 217,
+   "media_tokens_por_chamada_observada": 4910,
+   "variacao_pct_da_chamada": 4.4,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "STRATEGIST": {
+   "tokens_prompt_atual": 473,
+   "tokens_prompt_v2": 701,
+   "delta_por_chamada": 228,
+   "media_tokens_por_chamada_observada": 3499,
+   "variacao_pct_da_chamada": 6.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  },
+  "MAGNUS": {
+   "tokens_prompt_atual": 491,
+   "tokens_prompt_v2": 755,
+   "delta_por_chamada": 264,
+   "media_tokens_por_chamada_observada": 4034,
+   "variacao_pct_da_chamada": 6.5,
+   "elementos_v2": [
+    "identidade",
+    "responsabilidades",
+    "limites",
+    "fontes autorizadas",
+    "critérios",
+    "formato estruturado",
+    "evidências",
+    "contestação",
+    "abstenção",
+    "dados insuficientes"
+   ]
+  }
+ },
+ "elementos_exigidos": [
+  "identidade",
+  "responsabilidades",
+  "limites",
+  "fontes autorizadas",
+  "critérios",
+  "formato estruturado",
+  "evidências",
+  "contestação",
+  "abstenção",
+  "dados insuficientes"
+ ]
+}

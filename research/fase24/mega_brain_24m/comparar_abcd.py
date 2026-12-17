@@ -154,7 +154,7 @@ def rodar_variante(dados, horas, idx, filtro_conselho=False) -> dict:
             dur = max(1, round((datetime.fromisoformat(f.created_at) - datetime.fromisoformat(b.created_at))
                                .total_seconds() / 3600)) if f.created_at and b.created_at else 1
             ops.append({"ativo": f.symbol, "liquido": float(f.realized_pnl or 0), "duracao_h": dur,
-                        "origem_saida": f.origin})
+                        "origem_saida": f.origin, "entrada": b.created_at, "saida": f.created_at})
     pico, dd = curva[0], 0.0
     for v in curva:
         pico = max(pico, v); dd = min(dd, v / pico - 1)
@@ -163,7 +163,7 @@ def rodar_variante(dados, horas, idx, filtro_conselho=False) -> dict:
            "taxas": round(sum(float(f.fee) for f in fills), 2),
            "retorno_pct": round((curva[-1] / 10000 - 1) * 100, 2), "queda_max_pct": round(dd * 100, 2),
            "expectativa": P.media_ic_blocos(liq) if len(liq) > 3 else None, "curva_diaria": curva,
-           "duracoes": [(o["ativo"], o["duracao_h"]) for o in ops], "segundos": round(time.perf_counter() - inicio, 1)}
+           "duracoes": [(o["ativo"], o["duracao_h"]) for o in ops], "ops": ops, "segundos": round(time.perf_counter() - inicio, 1)}
     if memoria is not None:
         out["conselho"] = {**atas, "segundos": round(atas["segundos"], 1),
                            "calibracao": memoria.calibracao(horas and datetime.now(timezone.utc), "MEGA_BRAIN"),

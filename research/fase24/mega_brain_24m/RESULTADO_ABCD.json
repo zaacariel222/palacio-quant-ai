@@ -1,0 +1,243 @@
+{
+ "preregistro": {
+  "criterios": "b9e72087193f95c1ea50c56c9f358d8c8eaccbe3fac32d90fd46bf462f6e5972",
+  "regra_conselho": "d24efe73aca9f17a34935fdc34161bd0f4740b883c47b86cd314128674f9393e"
+ },
+ "horas": 15720,
+ "periodo": [
+  "2025-03-01T00:00",
+  "2026-12-15T23:00"
+ ],
+ "execucao_valida_A_reproduz_24J": true,
+ "variantes": {
+  "A": {
+   "operacoes": 429,
+   "resultado_liquido": -743.51,
+   "taxas": 405.29,
+   "retorno_pct": -7.44,
+   "queda_max_pct": -8.09,
+   "expectativa": {
+    "n": 429,
+    "bloco": 8,
+    "media": -1.7331220644666827,
+    "ic": [
+     -3.032259956643294,
+     -0.3799801585466808
+    ]
+   },
+   "segundos": 418.1
+  },
+  "C": {
+   "operacoes": 261,
+   "resultado_liquido": -370.42,
+   "taxas": 253.14,
+   "retorno_pct": -3.7,
+   "queda_max_pct": -4.35,
+   "expectativa": {
+    "n": 261,
+    "bloco": 6,
+    "media": -1.4192273389644885,
+    "ic": [
+     -3.0096666786895416,
+     0.6121318982856084
+    ]
+   },
+   "segundos": 302.6,
+   "conselho": {
+    "APOIAR": 349,
+    "ABSTER": 1620,
+    "consenso_artificial": 111,
+    "contradicoes": 475,
+    "erro_conhecido": 323,
+    "segundos": 81.3,
+    "calibracao": {
+     "agente": "MEGA_BRAIN",
+     "casos": 1969,
+     "brier": 0.2727,
+     "faixas": [
+      {
+       "faixa": [
+        0.0,
+        0.2
+       ],
+       "casos": 15,
+       "confianca_media": 0.167,
+       "acerto": 0.333
+      },
+      {
+       "faixa": [
+        0.2,
+        0.4
+       ],
+       "casos": 410,
+       "confianca_media": 0.283,
+       "acerto": 0.441
+      },
+      {
+       "faixa": [
+        0.4,
+        0.6
+       ],
+       "casos": 714,
+       "confianca_media": 0.465,
+       "acerto": 0.408
+      },
+      {
+       "faixa": [
+        0.6,
+        0.8
+       ],
+       "casos": 733,
+       "confianca_media": 0.683,
+       "acerto": 0.502
+      },
+      {
+       "faixa": [
+        0.8,
+        1.0
+       ],
+       "casos": 97,
+       "confianca_media": 0.805,
+       "acerto": 0.485
+      }
+     ]
+    },
+    "memoria_integra": true
+   }
+  },
+  "sem_VOLUME": {
+   "operacoes": 468,
+   "resultado_liquido": -869.58,
+   "taxas": 439.71,
+   "retorno_pct": -8.7,
+   "queda_max_pct": -9.52,
+   "expectativa": {
+    "n": 468,
+    "bloco": 8,
+    "media": -1.8580763716939077,
+    "ic": [
+     -3.195941996358455,
+     -0.534801262188777
+    ]
+   },
+   "segundos": 288.4
+  },
+  "sem_objecao_SMA100": {
+   "operacoes": 574,
+   "resultado_liquido": -882.87,
+   "taxas": 537.5,
+   "retorno_pct": -8.83,
+   "queda_max_pct": -9.82,
+   "expectativa": {
+    "n": 574,
+    "bloco": 8,
+    "media": -1.5381061451490148,
+    "ic": [
+     -2.782775007802666,
+     -0.4601462930457775
+    ]
+   },
+   "segundos": 347.3
+  },
+  "sem_SENTINEL": {
+   "operacoes": 429,
+   "resultado_liquido": -743.51,
+   "taxas": 405.29,
+   "retorno_pct": -7.44,
+   "queda_max_pct": -8.09,
+   "expectativa": {
+    "n": 429,
+    "bloco": 8,
+    "media": -1.7331220644666827,
+    "ic": [
+     -3.032259956643294,
+     -0.3799801585466808
+    ]
+   },
+   "segundos": 277.0
+  },
+  "sem_TREND": {
+   "operacoes": 0,
+   "resultado_liquido": 0,
+   "taxas": 0,
+   "retorno_pct": 0.0,
+   "queda_max_pct": 0.0,
+   "expectativa": null,
+   "segundos": 27.8
+  },
+  "D_trend_puro": {
+   "operacoes": 598,
+   "resultado_liquido": -906.96,
+   "taxas": 561.77,
+   "retorno_pct": -9.07,
+   "queda_max_pct": -10.05,
+   "expectativa": {
+    "n": 598,
+    "bloco": 8,
+    "media": -1.5166552674366653,
+    "ic": [
+     -2.7610512456303695,
+     -0.37464295377582046
+    ]
+   },
+   "segundos": 441.6
+  }
+ },
+ "referencias": {
+  "caixa_retorno_pct": 0.0,
+  "comprar_e_manter_50_50_retorno_pct": -42.42,
+  "entradas_aleatorias_por_operacao_pct": {
+   "rodadas": 200,
+   "media": -0.34845826286518505,
+   "p2_5": -0.604733231921827,
+   "p97_5": -0.09687937715706037
+  },
+  "nota": "entradas aleatórias em % do valor da posição (não do patrimônio), com o mesmo custo"
+ },
+ "testes_pareados_contra_A": {
+  "C": {
+   "diferenca_media": 6.008579981956369e-05,
+   "p": 0.0613938606139386,
+   "n": 654
+  },
+  "sem_VOLUME": {
+   "diferenca_media": -2.062285683081616e-05,
+   "p": 0.1434856514348565,
+   "n": 654
+  },
+  "sem_objecao_SMA100": {
+   "diferenca_media": -2.2749300921112825e-05,
+   "p": 0.46095390460953906,
+   "n": 654
+  },
+  "sem_SENTINEL": {
+   "diferenca_media": 0.0,
+   "p": 1.0,
+   "n": 654
+  },
+  "sem_TREND": {
+   "diferenca_media": 0.00011720825429899094,
+   "p": 0.026197380261973803,
+   "n": 654
+  },
+  "D_trend_puro": {
+   "diferenca_media": -2.646449822440643e-05,
+   "p": 0.4647535246475352,
+   "n": 654
+  }
+ },
+ "p_holm": {
+  "sem_TREND": 0.15718428157184283,
+  "C": 0.306969303069693,
+  "sem_VOLUME": 0.573942605739426,
+  "sem_objecao_SMA100": 1.0,
+  "D_trend_puro": 1.0,
+  "sem_SENTINEL": 1.0
+ },
+ "C_supera_A": {
+  "resultado_maior": true,
+  "p_holm_menor_0_05": false,
+  "queda_nao_pior": true,
+  "conclusao": false
+ }
+}

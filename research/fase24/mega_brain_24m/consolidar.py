@@ -52,6 +52,15 @@ def main(reunioes_p: Path, chamadas_p: Path, snapshot_p: Path):
                    and v["resultado_liquido"] == base["resultado_liquido"],
                    "piora_significativa": bool(piora and p < 0.05)}
         prec = reg["precisao_24h"].get(PRECISAO_DE.get(a, ""), None) if reg else None
+        if prec and prec["casos"]:
+            prec = {**prec, "margem_95_pp": AV.margem_pp(prec["casos"], 4)}
+        if a == "TREND" and abcd:
+            v = abcd["variantes"]["sem_objecao_SMA100"]
+            extra_sma = {"variante": "sem_objecao_SMA100", "operacoes": v["operacoes"],
+                         "resultado_liquido": v["resultado_liquido"], "queda_max_pct": v["queda_max_pct"],
+                         "p_holm": abcd["p_holm"]["sem_objecao_SMA100"]}
+        else:
+            extra_sma = None
         calc = reg["execucao_calculo"].get(a) if reg else None
         out[a] = {
             "producao_desde_16_12": prod[a],
@@ -61,9 +70,10 @@ def main(reunioes_p: Path, chamadas_p: Path, snapshot_p: Path):
             "calculo_historico": calc,
             "precisao_24h": prec,
             "ablacao": abl,
+            "ablacao_objecao_sma100": extra_sma,
             "fonte_externa_sem_historico": a in FONTE_EXTERNA,
             "veredito": AV.veredito(a, abl, a in TRAVAS, prec["vantagem_pp"] if prec else None,
-                                    0 if a in AV.IA else None),
+                                    0 if a in AV.IA else None, prec.get("margem_95_pp") if prec else None),
         }
     resumo = {"reunioes_oficiais": len(oficiais), "decisoes": dict(decisoes),
               "reunioes_com_conselho": len(conselho_reunioes),
