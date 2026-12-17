@@ -38,7 +38,9 @@ AVISO = "observação descritiva — a hipótese B continua REPROVADA (RESULTADO
 def configuracao_atual() -> dict:
     return {"hipotese": "B", "M": M_B, "inicio_utc": "2027-01-11", "limites_risco": dict(RV.LIMITES),
             "custos": {"taxa": V.TAXA, "deslizamento": V.DESLIZ, "impacto": V.IMPACTO, "banda": V.BANDA,
-                       "participacao": V.PARTICIPACAO, "capital_ref_usd": V.CAPITAL_REF, "n_top": V.N_TOP}}
+                       "participacao": V.PARTICIPACAO, "capital_ref_usd": V.CAPITAL_REF, "n_top": V.N_TOP},
+            "exclusao_atrelados": {"lista": sorted(S3.ESTAVEIS_FIAT), "janela": M.ATRELADO_JANELA,
+                                   "limiar": M.ATRELADO_LIMIAR, "fracao": M.ATRELADO_FRACAO}}
 
 
 def conferir_congelamento(arq: Path):
@@ -56,6 +58,7 @@ def atualizar(dados: Path, agora_ms: int, get=S3._get, pausa=0.1) -> dict:
     pares = {s["symbol"] for s in info["symbols"] if elegivel(s["baseAsset"], s["quoteAsset"])}
     pasta = dados / "d1"; pasta.mkdir(parents=True, exist_ok=True)
     conhecidos = {a.name[:-len("_1d.csv")] for a in pasta.glob("*_1d.csv")}
+    conhecidos = {s for s in conhecidos if not (s.endswith("USDT") and not elegivel(s[:-4], "USDT"))}
     r = {"pares_exchangeinfo": len(pares), "novos": 0, "linhas": 0}
     for s in sorted(conhecidos | pares):
         arq = pasta / f"{s}_1d.csv"; t = S3.DESDE

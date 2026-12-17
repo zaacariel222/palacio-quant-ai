@@ -71,11 +71,24 @@ def volatilidade(c, n=30):
     return np.sqrt(np.maximum(m2 - m * m, 0) * n / (n - 1))
 
 
+ATRELADO_JANELA, ATRELADO_LIMIAR, ATRELADO_FRACAO = 60, 0.003, 0.9     # Emenda 2 do V3
+
+
+def atrelados(c) -> np.ndarray:
+    """Emenda 2: ativo com ≥ 90% dos últimos 60 dias com variação diária < 0,3% é tratado como moeda atrelada
+    (stablecoin ou fiat). Causal: só usa fechamentos até i."""
+    c = np.asarray(c, float)
+    r = np.vstack([np.full((1, c.shape[1]), np.nan), np.abs(c[1:] / c[:-1] - 1)])
+    calmo = np.where(np.isfinite(r), (r < ATRELADO_LIMIAR).astype(float), np.nan)
+    frac = media(calmo, ATRELADO_JANELA)
+    return np.nan_to_num(frac) >= ATRELADO_FRACAO
+
+
 def elegiveis(p: Painel) -> tuple[np.ndarray, np.ndarray]:
-    """(elegível[i, j], liquidez[i, j]) com informação até o fechamento de i."""
+    """(elegível[i, j], liquidez[i, j]) com informação até o fechamento de i. Exclui moedas atreladas (Emenda 2)."""
     hist = np.cumsum(np.isfinite(p.c), axis=0)
     liq = mediana_movel(p.vq, JANELA_LIQ)
-    ok = (hist >= HIST_MIN) & np.isfinite(p.c) & (np.nan_to_num(liq) >= LIQ_MIN)
+    ok = (hist >= HIST_MIN) & np.isfinite(p.c) & (np.nan_to_num(liq) >= LIQ_MIN) & ~atrelados(p.c)
     return ok, liq
 
 

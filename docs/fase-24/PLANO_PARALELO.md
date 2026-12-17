@@ -85,3 +85,4 @@ Uma estratégia é eliminada automaticamente, e o registro fica visível, se aco
 - Nenhum sucesso financeiro será declarado sem evidência.
 | 24-I (obs. B) | Observação descritiva da hipótese B (reprovada) em sombra | 🟡 instalada em 17/12 (timer palacio-v4-sombra-b, 02:10 UTC); começa em 11/01/2027 |
 | 24-I (auditoria) | Agentes de IA, 72 reuniões sem ordens, viabilidade e plano da Fase 25 | ✅ `docs/fase-24/AUDITORIA_24I.md`, `docs/fase-24/PLANO_FASE_25.md`; 8 inconsistências registradas |
+| 24-I (emenda 2) | Exclusão de moedas atreladas (U, USDE, RWUSD, KGST, USDSOLD + regra causal) no V3 e na observação B, autorizada pelo dono em 17/12 | ✅ H2 recongelada em K5 L28; demais escolhas iguais; arquivos movidos para `excluidos_emenda2/` (nada apagado) |

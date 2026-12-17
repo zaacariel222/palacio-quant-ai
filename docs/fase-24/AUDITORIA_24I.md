@@ -63,7 +63,7 @@ O período tem 67 chamadas de IA, que custaram **US$ 0,137**. O conselho (Sonnet
    - Com volatilidade perto de zero, recebem peso enorme no peso inverso à volatilidade. A U ficou 187 dias entre os 20 líquidos.
    - **V4:** sem as duas, a decisão não muda. B vai de Sharpe 0,76 para 0,82 (p Holm 0,17) e D de 0,47 para 0,62; nenhuma passa nos critérios.
    - **V3 (diagnóstico em dados já examinados):** sem as duas, **a escolha da H2 mudaria de K3 L14 para K5 L28**; H1, H3, H4 e H6 não mudam.
-   - A sombra do V3 também baixa esses pares. **Pendente de decisão do dono** antes de 04/01: até lá não há nenhum dado de confirmação, então corrigir não contamina nada.
+   - A sombra do V3 também baixava esses pares. **Corrigido em 17/12 com autorização do dono** (Emenda 2 do V3, `research/fase24/lab_v3/PRE_REGISTRO_V3.md`), antes de qualquer dado de confirmação.
 2. **O portão de oportunidade só dispara na virada do TREND para BUY.**
    - Em 17/12 às 11:00, o ETH teve a primeira hora com TREND BUY **sem nenhuma objeção de cálculo**: preço acima da SMA100, volume 1,54× a média, dados íntegros.
    - Mesmo assim não houve análise, porque a virada tinha sido às 05:00 (com objeções).

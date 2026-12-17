@@ -34,7 +34,8 @@ JA_EXAMINADOS = {"BTC", "ETH", "SOL", "BNB", "XRP", "ADA"}
 ESTAVEIS_FIAT = {
     "USDC", "BUSD", "TUSD", "USDP", "PAX", "DAI", "FDUSD", "UST", "USTC", "USDS", "USDSB", "SUSD", "AEUR", "EUR",
     "EURI", "GBP", "AUD", "TRY", "BRL", "RUB", "UAH", "NGN", "ZAR", "PLN", "RON", "ARS", "JPY", "MXN", "COP", "CZK",
-    "IDRT", "BIDR", "BKRW", "XUSD", "USD1", "BFUSD", "RLUSD", "PYUSD", "PAXG", "WBTC", "WBETH", "BETH"}   # = Fase 22
+    "IDRT", "BIDR", "BKRW", "XUSD", "USD1", "BFUSD", "RLUSD", "PYUSD", "PAXG", "WBTC", "WBETH", "BETH",   # = Fase 22
+    "U", "USDE", "RWUSD", "KGST", "USDSOLD"}                         # Emenda 2 do V3 (17/12/2026)
 DIAS_MIN, OPS_MIN = 180, 30
 
 
@@ -69,6 +70,7 @@ def atualizar(dados: Path, agora_ms: int, get=_get, pausa=0.1) -> dict:
     for iv in ("1d", "4h"):
         pasta = dados / iv; pasta.mkdir(parents=True, exist_ok=True)
         conhecidos = {a.name[:-len(f"_{iv}.csv")] for a in pasta.glob(f"*_{iv}.csv")}
+        conhecidos = {s for s in conhecidos if not (s.endswith("USDT") and s[:-4] in ESTAVEIS_FIAT)}   # Emenda 2
         for s in sorted(conhecidos | elegiveis):
             arq = pasta / f"{s}_{iv}.csv"
             t = DESDE

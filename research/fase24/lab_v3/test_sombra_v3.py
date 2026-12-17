@@ -52,3 +52,16 @@ def test_registro_encadeado_e_deteccao_de_divergencia(tmp_path):
     txt = (tmp_path / "registro.jsonl").read_text(encoding="utf-8").replace("1.01", "1.05", 1)
     (tmp_path / "registro.jsonl").write_text(txt, encoding="utf-8")
     assert not S.verificar_cadeia(tmp_path / "registro.jsonl")
+
+
+def test_emenda2_estaveis_novas_fora(tmp_path):
+    for b in ("U", "USDE", "RWUSD", "KGST", "USDSOLD"):
+        assert not S.base_elegivel(b, "USDT")
+    (tmp_path / "1d").mkdir(); (tmp_path / "1d" / "UUSDT_1d.csv").write_text("1,1,1,1,1,1,1\n")
+    chamadas = []
+
+    def falso(c):
+        chamadas.append(c)
+        return {"symbols": []} if c == "exchangeInfo" else []
+    S.atualizar(tmp_path, S.DESDE + 5 * 86_400_000, get=falso, pausa=0)
+    assert not any("UUSDT" in c for c in chamadas)

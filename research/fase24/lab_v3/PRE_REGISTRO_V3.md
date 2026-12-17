@@ -107,3 +107,19 @@ Detalhes de implementação que o texto original deixava abertos. Foram fixados 
 8. **Carteira:** contabilidade em unidades com caixa explícito. Uma posição mantida só é reajustada quando o valor se afasta mais de 20% do alvo (banda), para evitar giro inútil. As compras são limitadas ao caixa disponível. Ativo sem abertura na execução é vendido ao último fechamento.
 9. **Operação completa:** cada saída total de uma posição (a quantidade volta a zero). Os ajustes dentro da banda não contam.
 10. **Exploração:** ver `explorar_v3.py`. H4 usa o M escolhido em H3. H5 usa as escolhas de H1, H2 e H3. H6 escolhe V sobre a H5 escolhida. Total: 24 configurações.
+
+---
+## Emenda 2 (17/12/2026, autorizada pelo dono, ANTES de qualquer dado de confirmação; a confirmação começa em 2027-01-04)
+**Motivo:** o pré-registro exclui stablecoins e fiat, mas a lista herdada da Fase 22 não incluía moedas atreladas listadas depois (encontrado na auditoria 24-I, `docs/fase-24/AUDITORIA_24I.md` §3.1).
+- **U** e **USDE** chegaram a ficar entre os 20 mais líquidos.
+- Com volatilidade quase zero, recebiam peso enorme nas regras de peso inverso à volatilidade.
+
+**Correção (restaura a regra pré-registrada; nenhum outro parâmetro, grade ou critério muda):**
+1. **Lista de exclusão:** passam a ser excluídos U, USDE, RWUSD, KGST e USDSOLD. São os 5 pares com comportamento atrelado em todo o histórico baixado.
+2. **Regra causal para moedas atreladas listadas no futuro:** um ativo é inelegível no dia i se ≥ 90% dos últimos 60 dias tiveram variação diária < 0,3% (`motor_v3.atrelados`). Em 2018–2026, a regra marca **apenas** U e USDE entre os ativos que seriam elegíveis, sem nenhum falso positivo.
+3. **Escolhas:** a exploração (mesmos dados examinados, mesma regra de escolha) foi refeita com a correção.
+   - O resultado substitui `ESCOLHAS_V3.json`; a versão original fica preservada em `ESCOLHAS_V3_ORIGINAL.json`.
+   - Única mudança esperada: **H2 de K3 L14 para K5 L28**. H1, H3, H4 e H6 não mudam.
+4. **Dados da sombra:** os arquivos desses pares na pasta da sombra são **movidos** (não apagados) para `excluidos_emenda2/`.
+
+**Por que não há contaminação:** em 17/12 não existe nenhum dia de confirmação, e o registro da sombra só contém linhas de "aguardando".

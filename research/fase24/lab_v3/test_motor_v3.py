@@ -60,7 +60,8 @@ def test_caixa_nunca_negativo_com_pesos_acima_de_1():
 
 def test_universo_pontual_exige_90_dias_e_liquidez():
     T = 150
-    c = np.full((T, 2), 100.0); vq = np.full((T, 2), 5e6)
+    c = 100 * np.exp(np.cumsum(np.random.default_rng(4).normal(0, 0.03, (T, 2)), axis=0))  # preço que se move
+    vq = np.full((T, 2), 5e6)                         # (preço constante agora é "atrelado", Emenda 2)
     c[:50, 1] = np.nan; vq[:50, 1] = np.nan          # listado no dia 50
     vq[:, 0] = 1e6                                   # ilíquido
     ok, liq = M.elegiveis(_painel(c, vq))
@@ -131,3 +132,14 @@ def test_freio_de_queda_do_h6():
     assert f(10, pl2) == 0.5
     pl3 = np.concatenate([pl2, [0.93]])           # recuperou mais de 50% da queda (0,84 → 0,92)
     assert f(11, pl3) == 1.0
+
+
+def test_emenda2_atrelados_causal():
+    import numpy as np
+    rng = np.random.default_rng(9)
+    T = 200
+    c = np.column_stack([1 + rng.normal(0, 0.0005, T), np.exp(np.cumsum(rng.normal(0, 0.03, T)))])
+    a = M.atrelados(c)
+    assert a[100:, 0].all() and not a[:, 1].any() and not a[:59, 0].any()
+    c2 = c.copy(); c2[150:, 0] *= np.exp(np.cumsum(rng.normal(0, 0.05, T - 150)))
+    assert np.array_equal(M.atrelados(c2)[:150], a[:150])
