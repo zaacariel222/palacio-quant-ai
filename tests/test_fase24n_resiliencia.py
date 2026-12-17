@@ -60,6 +60,13 @@ def test_estados_running_degraded_blocked_recovering():
     assert c.estado("TREND") == M.BLOCKED and c.ficha("TREND")["dependencias_indisponiveis"] == ["dados_mercado"]
 
 
+def test_historico_do_monitor_e_limitado():
+    c = M.Central(clock=Rel())
+    for i in range(5000):
+        c.dependencia("banco", i % 2 == 0)
+    assert len(c.historico) == 1000
+
+
 def test_coletivo_critico_com_problema_e_nao_confiavel():
     rel = Rel()
     c = M.Central(clock=rel)
@@ -152,6 +159,16 @@ def test_idempotencia_sobrevive_a_reinicio_e_efeito_externo_exige_chave(tmp_path
     with pytest.raises(R.OperacaoNaoIdempotente):
         R.efeito_externo(lambda: ef.append(1), chave=None, idem=i2)
     assert ef == [1]
+
+
+def test_idempotencia_nao_cresce_para_sempre(tmp_path):
+    cp = R.Checkpoint(tmp_path / "j.json", fsync=False)
+    i = R.Idempotencia(cp, max_chaves=50)
+    for n in range(500):
+        i.uma_vez(f"{n}:A", lambda: "ok")
+    assert len(i.vistas) == 50 and "499:A" in i.vistas and "0:A" not in i.vistas
+    assert (tmp_path / "j.json").stat().st_size < 10_000                   # arquivo de estado limitado
+    assert len(R.Idempotencia(cp, max_chaves=50).vistas) == 50
 
 
 def test_falha_de_um_agente_nao_derruba_os_outros():

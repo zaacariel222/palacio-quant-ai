@@ -151,6 +151,7 @@ class Idempotencia:
     """Impede processamento duplicado: cada chave (ex.: id do ciclo + agente) produz efeito no máximo uma vez, mesmo após reinício."""
     checkpoint: Checkpoint | None = None
     vistas: dict = field(default_factory=dict)
+    max_chaves: int = 500            # janela: o estado em disco NÃO cresce para sempre (chaves antigas saem; só o ciclo em curso precisa ser lembrado)
 
     def __post_init__(self):
         if self.checkpoint:
@@ -161,6 +162,8 @@ class Idempotencia:
             return self.vistas[chave]
         resultado = fn()
         self.vistas[chave] = resultado if isinstance(resultado, (str, int, float, bool, type(None))) else "feito"
+        while len(self.vistas) > self.max_chaves:
+            self.vistas.pop(next(iter(self.vistas)))
         if self.checkpoint:
             self.checkpoint.salvar({"vistas": self.vistas})
         return resultado
