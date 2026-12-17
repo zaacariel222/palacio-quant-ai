@@ -15,7 +15,7 @@
 ### Instruções de revogação e substituição (dono)
 1. No console da Anthropic, abra **API Keys**. Encontre a chave pelos caracteres parciais que o painel mostra, compare com o início visível no histórico da VPS, e **desative-a ou apague-a**. Se ela não aparecer entre as chaves de API (o prefixo dela não é o usual das chaves de API), trate-a como credencial de usuário: encerre as sessões e troque a senha da conta.
 2. Em **Usage**, confira o consumo desde o início de dezembro e procure uso fora do padrão (o Palácio gasta no máximo US$ 0,50 por dia).
-3. Depois de revogar, peça para eu **remover as 3 linhas** do `/root/.bash_history`. Não apaguei porque a regra é não excluir dados sem autorização.
+3. **Feito em 17/12, com autorização do dono:** as 3 linhas foram removidas do `/root/.bash_history` (16 → 13 linhas; nenhuma ocorrência restante; nenhum outro arquivo na VPS contém a chave). Para você reconhecer a chave no console, ficaram só o início (12 caracteres), o fim (4) e a impressão em `/root/chave-exposta-identificacao.txt` (permissão 600, só root). No momento não havia nenhuma sessão de shell aberta que pudesse regravar o histórico.
 4. Daqui para a frente, nunca cole chaves no terminal. Use o `.env` (permissão 600) ou, para comandos pontuais, `read -s VAR`.
 
 ### Impacto da rotação sobre o teste oficial
