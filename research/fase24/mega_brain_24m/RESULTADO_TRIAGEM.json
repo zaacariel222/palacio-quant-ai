@@ -1,0 +1,20 @@
+{
+ "titulos_distintos": 188,
+ "identificadores_exatos": 188,
+ "grupos_apos_deduplicacao_semantica": 187,
+ "duplicatas_semanticas": 1,
+ "reunioes_com_resposta_ia": 78,
+ "sinais_do_haiku": {
+  "WAIT": 78
+ },
+ "manchetes_citadas_pelo_haiku": 56,
+ "citadas_que_as_regras_poem_no_top3": 21,
+ "concordancia_destaque": 0.375,
+ "referencia_ao_acaso_top3": 0.25,
+ "assuntos_do_resumo_detectados_por_regras": 0.964,
+ "limitacoes": [
+  "o Haiku resumia 12 manchetes de uma vez; não há rótulo por manchete para comparar item a item",
+  "'citada' = ao menos 2 nomes próprios ou números do título (1, se o título só tem 1) aparecem no resumo em português",
+  "títulos truncados em 160 caracteres na ata"
+ ]
+}

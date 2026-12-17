@@ -1,0 +1,264 @@
+{
+ "amostra": "a cada 6 h, 01/03/2025 a 14/12/2026, BTC e ETH",
+ "instantes": 5232,
+ "execucao_calculo": {
+  "ATLAS": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.55,
+   "latencia_p95_ms": 0.83
+  },
+  "VISION": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.53,
+   "latencia_p95_ms": 0.78
+  },
+  "TREND": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.2754,
+   "latencia_mediana_ms": 0.7,
+   "latencia_p95_ms": 1.05
+  },
+  "VOLUME": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.6705,
+   "latencia_mediana_ms": 0.19,
+   "latencia_p95_ms": 0.33
+  },
+  "LEVELS": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.05,
+   "latencia_p95_ms": 0.07
+  },
+  "EINSTEIN": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.18,
+   "latencia_p95_ms": 0.28
+  },
+  "CHRONOS": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 1.91,
+   "latencia_p95_ms": 2.6
+  },
+  "MULTIVERSE": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 10.28,
+   "latencia_p95_ms": 14.49
+  },
+  "NEURAL": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 28.38,
+   "latencia_p95_ms": 36.54
+  },
+  "GUARDIAN": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.05,
+   "latencia_p95_ms": 0.08
+  },
+  "CAPITAL": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.03,
+   "latencia_p95_ms": 0.04
+  },
+  "SHIELD": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.02,
+   "latencia_p95_ms": 0.02
+  },
+  "SENTINEL": {
+   "execucoes": 5232,
+   "taxa_sucesso": 1.0,
+   "fracao_com_objecao": 0.0,
+   "latencia_mediana_ms": 0.09,
+   "latencia_p95_ms": 0.16
+  }
+ },
+ "precisao_24h": {
+  "TREND": {
+   "casos": 5232,
+   "acerto": 0.4807,
+   "taxa_base": 0.5001,
+   "vantagem_pp": -1.94
+  },
+  "VISION_MACD": {
+   "casos": 5232,
+   "acerto": 0.5063,
+   "taxa_base": 0.5001,
+   "vantagem_pp": 0.62
+  },
+  "VOLUME": {
+   "casos": 5232,
+   "acerto": 0.5164,
+   "taxa_base": 0.4977,
+   "vantagem_pp": 1.88
+  },
+  "EINSTEIN": {
+   "casos": 283,
+   "acerto": 0.5406,
+   "taxa_base": 0.5093,
+   "vantagem_pp": 3.14
+  },
+  "LEVELS": {
+   "casos": 434,
+   "acerto": 0.4424,
+   "taxa_base": 0.499,
+   "vantagem_pp": -5.66
+  },
+  "NEURAL": {
+   "casos": 5232,
+   "acerto": 0.4996,
+   "taxa_base": 0.4999,
+   "vantagem_pp": -0.03
+  },
+  "MULTIVERSE": {
+   "casos": 5229,
+   "acerto": 0.5011,
+   "taxa_base": 0.4998,
+   "vantagem_pp": 0.13
+  }
+ },
+ "precisao_1h": {
+  "TREND": {
+   "casos": 5232,
+   "acerto": 0.4964,
+   "taxa_base": 0.4997,
+   "vantagem_pp": -0.34
+  },
+  "VISION_MACD": {
+   "casos": 5232,
+   "acerto": 0.4906,
+   "taxa_base": 0.4999,
+   "vantagem_pp": -0.92
+  },
+  "VOLUME": {
+   "casos": 5232,
+   "acerto": 0.4958,
+   "taxa_base": 0.5046,
+   "vantagem_pp": -0.88
+  },
+  "EINSTEIN": {
+   "casos": 283,
+   "acerto": 0.4841,
+   "taxa_base": 0.492,
+   "vantagem_pp": -0.79
+  },
+  "LEVELS": {
+   "casos": 434,
+   "acerto": 0.4631,
+   "taxa_base": 0.5008,
+   "vantagem_pp": -3.77
+  },
+  "NEURAL": {
+   "casos": 5232,
+   "acerto": 0.5011,
+   "taxa_base": 0.5002,
+   "vantagem_pp": 0.1
+  },
+  "MULTIVERSE": {
+   "casos": 5229,
+   "acerto": 0.4984,
+   "taxa_base": 0.5004,
+   "vantagem_pp": -0.2
+  }
+ },
+ "calibracao": {
+  "NEURAL_prob_alta_1h": {
+   "casos": 5232,
+   "brier": 0.2615,
+   "brier_referencia": 0.2498,
+   "habilidade": -0.0466
+  },
+  "MULTIVERSE_prob_queda_24h": {
+   "casos": 5232,
+   "brier": 0.2664,
+   "brier_referencia": 0.25,
+   "habilidade": -0.066
+  }
+ },
+ "redundancia_correlacao": {
+  "EINSTEIN": {
+   "EINSTEIN": 1.0,
+   "LEVELS": 0.07,
+   "MULTIVERSE": 0.236,
+   "NEURAL": 0.043,
+   "TREND": 0.143,
+   "VISION_MACD": -0.0,
+   "VOLUME": -0.022
+  },
+  "LEVELS": {
+   "EINSTEIN": 0.07,
+   "LEVELS": 1.0,
+   "MULTIVERSE": 0.091,
+   "NEURAL": -0.158,
+   "TREND": 0.211,
+   "VISION_MACD": 0.278,
+   "VOLUME": -0.02
+  },
+  "MULTIVERSE": {
+   "EINSTEIN": 0.236,
+   "LEVELS": 0.091,
+   "MULTIVERSE": 1.0,
+   "NEURAL": 0.152,
+   "TREND": 0.17,
+   "VISION_MACD": 0.009,
+   "VOLUME": 0.035
+  },
+  "NEURAL": {
+   "EINSTEIN": 0.043,
+   "LEVELS": -0.158,
+   "MULTIVERSE": 0.152,
+   "NEURAL": 1.0,
+   "TREND": -0.204,
+   "VISION_MACD": -0.159,
+   "VOLUME": -0.005
+  },
+  "TREND": {
+   "EINSTEIN": 0.143,
+   "LEVELS": 0.211,
+   "MULTIVERSE": 0.17,
+   "NEURAL": -0.204,
+   "TREND": 1.0,
+   "VISION_MACD": 0.223,
+   "VOLUME": 0.019
+  },
+  "VISION_MACD": {
+   "EINSTEIN": -0.0,
+   "LEVELS": 0.278,
+   "MULTIVERSE": 0.009,
+   "NEURAL": -0.159,
+   "TREND": 0.223,
+   "VISION_MACD": 1.0,
+   "VOLUME": -0.019
+  },
+  "VOLUME": {
+   "EINSTEIN": -0.022,
+   "LEVELS": -0.02,
+   "MULTIVERSE": 0.035,
+   "NEURAL": -0.005,
+   "TREND": 0.019,
+   "VISION_MACD": -0.019,
+   "VOLUME": 1.0
+  }
+ }
+}
