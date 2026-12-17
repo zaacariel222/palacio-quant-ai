@@ -12,4 +12,9 @@ ENV PYTHONUNBUFFERED=1
 
 VOLUME ["/lab/results"]
 
-CMD ["python", "-m", "pytest", "test_modules.py", "-v"]
+# Comandos independentes:
+# docker run quant-lab pytest          # testes
+# docker run quant-lab experiment      # experimentos
+# docker run quant-lab evaluate        # avaliação de agentes
+ENTRYPOINT ["python", "-m"]
+CMD ["pytest", "test_modules.py", "test_evaluator.py", "-v"]
