@@ -60,6 +60,13 @@ def test_estados_running_degraded_blocked_recovering():
     assert c.estado("TREND") == M.BLOCKED and c.ficha("TREND")["dependencias_indisponiveis"] == ["dados_mercado"]
 
 
+def test_historico_do_monitor_e_limitado():
+    c = M.Central(clock=Rel())
+    for i in range(5000):
+        c.dependencia("banco", i % 2 == 0)
+    assert len(c.historico) == 1000
+
+
 def test_coletivo_critico_com_problema_e_nao_confiavel():
     rel = Rel()
     c = M.Central(clock=rel)
@@ -152,6 +159,16 @@ def test_idempotencia_sobrevive_a_reinicio_e_efeito_externo_exige_chave(tmp_path
     with pytest.raises(R.OperacaoNaoIdempotente):
         R.efeito_externo(lambda: ef.append(1), chave=None, idem=i2)
     assert ef == [1]
+
+
+def test_idempotencia_nao_cresce_para_sempre(tmp_path):
+    cp = R.Checkpoint(tmp_path / "j.json", fsync=False)
+    i = R.Idempotencia(cp, max_chaves=50)
+    for n in range(500):
+        i.uma_vez(f"{n}:A", lambda: "ok")
+    assert len(i.vistas) == 50 and "499:A" in i.vistas and "0:A" not in i.vistas
+    assert (tmp_path / "j.json").stat().st_size < 10_000                   # arquivo de estado limitado
+    assert len(R.Idempotencia(cp, max_chaves=50).vistas) == 50
 
 
 def test_falha_de_um_agente_nao_derruba_os_outros():
@@ -419,3 +436,15 @@ def test_simulacao_e_deterministica(tmp_path):
     a = Simulacao(1, TODAS[:6], seed=7, pasta=tmp_path / "a").rodar().resumo()
     b = Simulacao(1, TODAS[:6], seed=7, pasta=tmp_path / "b").rodar().resumo()
     assert a == b
+
+
+# ----------------------------------------------------------------- 24 agentes, um teste específico por agente
+from palacio.resiliencia import verificacao as V  # noqa: E402
+
+
+@pytest.mark.parametrize("agente", list(M.INVENTARIO))
+def test_agente_individual(agente):
+    r = V.verificar_agente(agente)
+    ruins = {k: v[1] for k, v in r.items() if v[0] == V.FALHOU}
+    assert not ruins, f"{agente}: {ruins}"
+    assert r["ciclo_de_vida"][0] == V.OK and r["contrato_de_saida"][0] == V.OK and r["contrato_de_entrada"][0] == V.OK

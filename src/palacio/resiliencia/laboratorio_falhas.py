@@ -195,12 +195,12 @@ class Simulacao:
             self.t = n * CICLO
             if n in corromper:                                  # arquivo incompleto: truncado no meio
                 self.cp.caminho.write_text('{"sha256": "x", "estado": "{\\"vistas\\": {', encoding="utf-8")
-                antes = len(self.idem.vistas)
+                antes = set(self.idem.vistas)
                 self.idem = Idempotencia(self.cp)               # reabertura lê o .bak se o principal está corrompido
-                self.res.perda_de_estado += max(0, antes - len(self.idem.vistas) - 24)  # no máx. o ciclo em curso
+                self.res.perda_de_estado += max(0, len(antes - set(self.idem.vistas)) - 1)  # o .bak está 1 gravação atrás: tolera 1 chave
             if n in reinicios:
-                antes = dict(self.idem.vistas)
                 if self._ciclo(n, reinicia_no_meio=True) == "caiu":
+                    antes = dict(self.idem.vistas)              # estado em memória no instante da queda
                     self._novo_processo()
                     self.idem = Idempotencia(self.cp)
                     self.res.perda_de_estado += len([k for k in antes if k not in self.idem.vistas])

@@ -9,6 +9,7 @@ Princípios:
 from __future__ import annotations
 
 import time
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -79,7 +80,7 @@ class Central:
     registros: dict[str, Registro] = field(default_factory=lambda: {a: Registro(a) for a in INVENTARIO})
     dependencias: dict[str, bool] = field(default_factory=dict)       # nome -> disponível (True) / indisponível
     bloqueados: set[str] = field(default_factory=set)                  # disjuntor aberto / isolado
-    historico: list[dict] = field(default_factory=list)
+    historico: deque = field(default_factory=lambda: deque(maxlen=1000))      # limitado: sem crescimento ilimitado
 
     # ---- entradas (observações)
     def inicio(self, agente: str) -> None:
