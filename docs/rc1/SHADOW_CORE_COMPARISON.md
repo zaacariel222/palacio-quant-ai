@@ -35,6 +35,8 @@ Também são registrados: exposição (atual e máxima), ordens, custos (taxa e 
 ## 4. Estado inicial (17/12/2026)
 - Ciclo de instalação (vela das 19:00 de 17/12): os dois lados ficaram em **WAIT** pelo mesmo motivo (volume abaixo da média), com registro encadeado íntegro, reconciliação ok e trilhas íntegras. Tempo: núcleo 2 a 3 ms por ativo; pipeline24j 160 a 260 ms.
 - Esse ciclo é anterior à janela e fica **fora** da comparação oficial.
+- Ciclo automático das 21:07 UTC (vela das 20:00): rodou sozinho pelo timer, sem hora perdida. Os dois lados decidiram **igual**: BUY em BTC e WAIT em ETH. Tempo: 9 ms no núcleo e 335 ms no pipeline24j.
+- **Declarado:** os ciclos de instalação (17/12, das 19:00 às 23:00) ficam fora da contagem, mas a carteira simulada da sombra **segue a partir deles**. A sombra pode entrar na janela já com uma posição em BTC aberta em 17/12. Não zerei a carteira para não mexer no estado depois do congelamento. Divergências causadas por isso aparecem como `carteira_diferente`.
 
 ## 5. Resultado histórico (mesmos dados e condições, 24-J)
 Em 15.720 horas (01/03/2025 a 15/12/2026, BTC e ETH, sem IA): **0 decisões diferentes** em 31.440 ciclos, e o mesmo resultado nos dois lados: −7,44%, 429 operações fechadas e 30,5% ganhadoras. Tempo: 227,8 ms contra 1,74 ms por ciclo. Avaliações de IA pedidas pelo portão: 4.399 contra 430. Detalhes em `research/fase24/comparacao_24j/COMPARACAO_24J.json`.
