@@ -118,3 +118,9 @@ Esclarece a implementação. Nenhum parâmetro, grade ou critério muda.
 9. **DSR:** a variância dos Sharpes das tentativas é estimada pelas 10 configurações do V4. N continua 130.
 10. **Desempate pelo giro:** giro somado nos anos de treino.
 11. **Benchmarks:** calculados de 2021-01-01 até o fim. A cesta de 20 usa os 20 líquidos no início desse período, sem rebalanceamento.
+
+## Emenda 2 (17/12/2026, depois da primeira execução em dados reais: correção de métrica, sem efeito na decisão)
+1. **"Expectativa por operação"** passa a ser a **média do resultado líquido de cada operação fechada, em % do capital inicial**. É a definição usual, coerente com o profit factor.
+   - A primeira versão usava a média simples de resultado/custo de cada operação, o que dava a operações minúsculas o mesmo peso das grandes. Ela continua informada como `media_simples_das_razoes_pct`.
+   - O critério 4 também exige p (Holm) < 0,05. Na primeira execução nenhuma hipótese teve p (Holm) < 0,226, então **a correção não pode mudar a aprovação de nenhuma delas**.
+2. **Os critérios passam a ser gravados como booleanos.** Antes, alguns saíam como texto `"False"` no JSON. Os valores não mudam.

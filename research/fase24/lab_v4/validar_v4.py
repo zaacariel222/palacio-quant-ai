@@ -73,7 +73,9 @@ def metricas_ops(ops):
         return {"operacoes": 0, "profit_factor": None, "expectativa_por_operacao_pct": None, "acerto_pct": None}
     g, l = pnl[pnl > 0].sum(), -pnl[pnl < 0].sum()
     return {"operacoes": int(len(pnl)), "profit_factor": round(float(g / l), 3) if l > 0 else None,
-            "expectativa_por_operacao_pct": round(float(np.mean(pnl / np.maximum(cus, 1e-12))) * 100, 3),
+            "expectativa_por_operacao_pct": round(float(np.mean(pnl)) * 100, 4),          # % do capital inicial (Emenda 2)
+            "retorno_medio_sobre_custo_pct": round(float(pnl.sum() / cus.sum()) * 100, 3),
+            "media_simples_das_razoes_pct": round(float(np.mean(pnl / np.maximum(cus, 1e-12))) * 100, 3),
             "acerto_pct": round(float((pnl > 0).mean()) * 100, 1)}
 
 
@@ -249,8 +251,8 @@ def main(d1, saida):
             rob, rob_ok = "não executado: reprovada nos critérios 1–3 (Emenda 1, item 6)", False
         crit["5_robustez_dobras_e_regime"] = crit["5_robustez_dobras_e_regime"] and rob_ok
         resumo[h]["robustez"] = rob
-        resumo[h]["criterios"] = crit
-        resumo[h]["candidata_a_confirmacao"] = bool(all(crit.values()))
+        resumo[h]["criterios"] = {k: bool(v) for k, v in crit.items()}
+        resumo[h]["candidata_a_confirmacao"] = bool(all(bool(v) for v in crit.values()))
 
     # ---------------- tabela da grade inteira (2019–2026, pesquisa) — todas as configurações, nenhuma omitida
     grade = {}

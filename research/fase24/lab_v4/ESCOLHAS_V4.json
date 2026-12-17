@@ -1,0 +1,35 @@
+{
+ "congelado_em": "2026-12-17T10:44:09Z",
+ "regra": "Sharpe líquido mediano anual 2019–2026, desempate pelo menor giro (PRE_REGISTRO_V4 §4.2)",
+ "escolhas": {
+  "A": {
+   "L": 30,
+   "K": 3
+  },
+  "B": {
+   "M": 50
+  },
+  "C": {
+   "z": -1.5
+  },
+  "D": {
+   "N": 55
+  },
+  "F": {
+   "A": {
+    "L": 30,
+    "K": 3
+   },
+   "B": {
+    "M": 50
+   },
+   "C": {
+    "z": -1.5
+   },
+   "D": {
+    "N": 55
+   }
+  }
+ },
+ "configuracoes_avaliadas": 11
+}
