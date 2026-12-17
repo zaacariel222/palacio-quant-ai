@@ -148,6 +148,8 @@ def rodar(pasta: Path, saida: Path, inicio="2025-03-01", fim="2026-12-15T23:00")
             eq = br.mark(quotes, agora) if set(br.portfolio.positions) <= set(quotes) else None
             if n % 24 == 0 or n == len(horas) - 1:
                 r["curva"].append([agora.isoformat()[:13], float(eq)])
+        if n % 720 == 0:
+            print(f"progresso {n}/{len(horas)}", file=sys.stderr, flush=True)
         for s in ATIVOS:
             if acoes.get(("atual", s)) != acoes.get(("nucleo", s)):
                 diferentes.append([t, s, acoes.get(("atual", s)), acoes.get(("nucleo", s))])
