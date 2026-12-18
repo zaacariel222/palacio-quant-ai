@@ -1,0 +1,48 @@
+# Fase 24-R: validação em Linux ISOLADA. Só testes: não faz deploy, não usa segredos, não publica nada.
+# Dispara apenas em push da branch experimental; repositório público (minutos gratuitos).
+name: Validação 24-R (Linux, somente testes)
+on:
+  push:
+    branches: ["claude/fase-24r-validacao"]
+permissions:
+  contents: read
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: teste}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      PALACIO_TEST_DATABASE_URL: postgresql://postgres:teste@127.0.0.1:5432/postgres
+      PALACIO_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[server,dev]"
+      - name: Suíte completa
+        run: python -m pytest -q -rs -p no:cacheprovider -W ignore --junitxml=junit.xml 2>&1 | tee saida.txt; test ${PIPESTATUS[0]} -eq 0
+      - name: Resumo anotado
+        if: always()
+        run: python research/fase24/excelencia_24r/resultado_suite.py junit.xml saida.txt
+      - name: Nenhum teste pode ser pulado
+        run: "! grep -qE '[0-9]+ skipped' saida.txt"
+  conteiner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest
+      - name: Constrói a imagem descartável (única etapa com rede)
+        run: docker build -t palacio-sandbox:24r -f infra/sandbox/Dockerfile infra/sandbox
+      - name: Valida restrições do contêiner
+        run: python research/fase24/excelencia_24r/validar_container.py
