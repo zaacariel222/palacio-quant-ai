@@ -40,3 +40,7 @@ Documentos: `DUPLICATAS_OPORTUNIDADES.md` (M1), `VPS_INTEGRIDADE_CAPACIDADE.md` 
 4. Host na partida: carga média < 1,0, RAM disponível > 2 GB, Ollama < 1 CPU médio por 1 h.
 5. Hash de parâmetros registrado; V3 congelado; teste de 30 dias intacto.
 6. Parada obrigatória por: parada automática, hash de diário inválido, credencial detectada, qualquer tentativa externa bloqueada, ou efeito na produção.
+
+## Evidência de testes
+* Local (Windows, PostgreSQL 16 e Redis 5 descartáveis): **804 passed, 0 skipped, 0 falhas**.
+* **Linux CI** (run 50235325386, commit `1e3a03e`; PostgreSQL 17 + Redis 7): **804 passed, 0 ignorados, 0 falhas**; contêiner 16/16 sondas. (754 de 24-R + 50 novos de 24-S.)
