@@ -1,0 +1,36 @@
+# Inteligência dos agentes — dimensões avaliadas separadamente (Fase 24-Q)
+
+Nenhuma dimensão é somada às outras. **Respostas de IA simuladas não são evidência de inteligência**: servem para testar o *tratamento* de respostas (formato inválido, contradição, falha), nunca a qualidade da análise.
+
+| Agente | Funcional (v4, 39 cenários) | Analítica | Operacional (produção 16–17/12) | Confiabilidade | Reconhece incerteza | Contribuição mensurável (ablação 24-M) | Financeira |
+|---|---|---|---|---|---|---|---|
+| ATLAS | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| ORACLE | SATISFATÓRIA/SATISFATÓRIA | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 60/92 ok, 32 erro | 0 exceções; consistente; 2 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| PULSE | SATISFATÓRIA/SATISFATÓRIA | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 92/92 ok | 0 exceções; consistente; 1 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| LEVIATHAN | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 1 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| MACRO | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 1 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| VISION | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| TREND | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | sem_TREND: sem piora significativa (p Holm 0.16), decisões diferentes | NÃO COMPROVADA |
+| VOLUME | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | sem_VOLUME: sem piora significativa (p Holm 0.57), decisões diferentes | NÃO COMPROVADA |
+| FLOW | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 1 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| LEVELS | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| EINSTEIN | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| CHRONOS | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| MULTIVERSE | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| NEURAL | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| GUARDIAN | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 1 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| CAPITAL | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 2 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| SHIELD | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | não medida | NÃO COMPROVADA |
+| SENTINEL | SATISFATÓRIA/SATISFATÓRIA | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | 0 exceções; consistente; 0 exceção(ões) nuas na v1 | 100% | sem_SENTINEL: sem piora significativa (p Holm 1.00), decisões idênticas | NÃO COMPROVADA |
+| SUPERVISOR | SATISFATÓRIA (testes do conselho com provedor simulado) | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 3/92 ok, 89 sem evento | formato inválido → `erro` + WAIT; 3 falhas → pausa | propagada (teste) | não medida | NÃO COMPROVADA |
+| CHALLENGER | SATISFATÓRIA (testes do conselho com provedor simulado) | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 3/92 ok, 89 sem evento | formato inválido → `erro` + WAIT; 3 falhas → pausa | propagada (teste) | não medida | NÃO COMPROVADA |
+| STRATEGIST | SATISFATÓRIA (testes do conselho com provedor simulado) | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 3/92 ok, 89 sem evento | formato inválido → `erro` + WAIT; 3 falhas → pausa | propagada (teste) | não medida | NÃO COMPROVADA |
+| MAGNUS | SATISFATÓRIA (testes do conselho com provedor simulado) | NÃO VERIFICADA (só 3 chamadas reais; qualidade da análise de IA nunca medida) | 3/92 ok, 89 sem evento | formato inválido → `erro` + WAIT; 3 falhas → pausa | propagada (teste) | não medida | NÃO COMPROVADA |
+| EXECUTOR | SATISFATÓRIA (12 testes de falha) | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | falha fechada, registrada | n/a | não medida | NÃO COMPROVADA |
+| AUDITOR | SATISFATÓRIA (testes do conselho com provedor simulado) | determinística (regra/estatística); poder preditivo NÃO comprovado (24-M: nenhuma estratégia supera o caixa) | 92/92 ok | formato inválido → `erro` + WAIT; 3 falhas → pausa | propagada (teste) | não medida | NÃO COMPROVADA |
+
+## Leitura
+- **Competência financeira: NÃO COMPROVADA para os 24.** Testes de funcionamento não a demonstram.
+- **Analítica:** para agentes de regra, o cálculo é verificável e determinístico; para os de IA, só haveria evidência com chamadas reais e amostra suficiente (fora do orçamento/escopo desta fase).
+- **Contribuição mensurável:** a ablação da 24-M mostra, para os agentes com ablação, nenhuma piora significativa ao removê-los — ou seja, **nenhuma contribuição estatisticamente demonstrada**.
+- Nenhum agente é EXCELENTE.

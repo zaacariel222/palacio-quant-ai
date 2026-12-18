@@ -33,7 +33,12 @@ def main(argv):
                 print("PRONTO", flush=True)
                 time.sleep(60)
 
-    amb = Ambiente(pasta, clock=lambda: C.AGORA.timestamp(), max_chaves=int(opc.get("--max-chaves", 500)), gancho=gancho)
+    from palacio.homologacao.trava import OutroEscritorAtivo
+    try:
+        amb = Ambiente(pasta, clock=lambda: C.AGORA.timestamp(), max_chaves=int(opc.get("--max-chaves", 500)), gancho=gancho)
+    except OutroEscritorAtivo as exc:
+        print("RECUSADO", exc, flush=True)
+        sys.exit(3)
     for i in range(ini, fim):
         ctx = replace(C.contexto_na_hora(i), portfolio=amb.broker.portfolio)
         r = amb.ciclo(ctx)

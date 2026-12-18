@@ -70,15 +70,43 @@ class PipelineHomologacao(Pipeline):
             by_rules = self.v3.get(by_rules.__name__.upper(), by_rules)
         return super()._external(name, ctx, items, by_rules)
 
+    refresh_timeout_s: float = 10.0
+
+    def _refresh_seguro(self, ctx):
+        """Executa `ctx.refresh()` com prazo e valida o formato do que volta. Devolve (cotas, None) ou (None, motivo). Nunca levanta."""
+        import threading
+        saida: dict = {}
+
+        def alvo():
+            try:
+                saida["v"] = ctx.refresh()
+            except BaseException as exc:  # noqa: BLE001
+                saida["e"] = exc
+        t = threading.Thread(target=alvo, daemon=True)
+        t.start()
+        t.join(self.refresh_timeout_s)
+        if t.is_alive():
+            return None, f"prazo de {self.refresh_timeout_s:g}s excedido"
+        if "e" in saida:
+            return None, type(saida["e"]).__name__
+        v = saida.get("v")
+        if not (isinstance(v, tuple) and len(v) == 2):
+            return None, "resposta fora do formato (quotes, agora)"
+        quotes, agora = v
+        if not isinstance(quotes, dict) or ctx.symbol not in quotes or getattr(quotes[ctx.symbol], "price", 0) <= 0:
+            return None, "cotação do ativo ausente na resposta"
+        if getattr(agora, "tzinfo", None) is None:
+            return None, "horário da atualização inválido"
+        return v, None
+
     def execute(self, state):
         ctx, decision = state["ctx"], state["decision"]
         if decision.action in ORDER_ACTIONS and ctx.refresh is not None:
-            try:
-                cotas = ctx.refresh()
-            except Exception as exc:  # noqa: BLE001  (defeito da produção: aqui falha FECHADO, sem ordem)
-                self.store.log("agent_error", {"agent": "EXECUTOR", "error": f"atualização da cotação falhou: {type(exc).__name__}"})
+            cotas, motivo = self._refresh_seguro(ctx)
+            if motivo is not None:                              # defeito da produção: aqui falha FECHADO, sem ordem
+                self.store.log("agent_error", {"agent": "EXECUTOR", "error": f"atualização da cotação falhou: {motivo}"})
                 novo = decision.model_copy(update={"action": Action.WAIT, "quantity": None, "price": None, "dedupe_key": None,
-                                                   "rationale": f"WAIT: cotação atual indisponível ({type(exc).__name__}); ordem não enviada"})
+                                                   "rationale": f"WAIT: cotação atual indisponível ({motivo}); ordem não enviada"})
                 out = super().execute({**state, "decision": novo, "ctx": replace(ctx, refresh=None)})
                 return {**out, "decision": novo, "tipo_wait": "falha_tecnica"}
             state = {**state, "ctx": replace(ctx, refresh=lambda c=cotas: c)}
@@ -100,10 +128,14 @@ class Ambiente:
     sondas: int = 0
     fila_engenheiro: list = field(default_factory=list)     # casos de causa desconhecida (nível AMARELO): só enfileira; nada é alterado
     batimentos: dict = field(default_factory=dict)
+    versao: str = "v4"
+    quarentenas: list = field(default_factory=list)         # bancos auxiliares corrompidos preservados em quarentena
 
     def __post_init__(self):
         self.pasta = Path(self.pasta)
         self.pasta.mkdir(parents=True, exist_ok=True)
+        from palacio.homologacao.trava import TravaEscritor
+        self.trava = TravaEscritor(self.pasta / "ESCRITOR.lock").adquirir()      # 24-Q: um único processo opera a pasta
         self.store = Store(self.pasta / "palacio.db")
         eng = RiskEngine(limites())
         self.engine = eng
@@ -115,13 +147,13 @@ class Ambiente:
             self.store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0}})
         self.gateway = Gateway(ROOT / "config/models.yaml", self.store, provs, max_daily_usd=2.0)
         self.pipe = PipelineHomologacao(load_agents(ROOT / "config"), self.gateway, self.broker, self.store, self.regras)
-        self.pipe.v3 = M.funcoes_v3()
+        self.pipe.v3 = M.funcoes_v4() if self.versao == "v4" else M.funcoes_v3()      # 24-Q: v4 é o padrão; v3 mantida para comparação
         self.central = MON.Central(clock=self.clock)
         self.alertas = AL.Alertas(enviar=self.telegram.append, clock=self.clock, janela_s=0.0)
         self.ck = REC.Checkpoint(self.pasta / "estado.json", fsync=True)
         self.idem = REC.Idempotencia(REC.Checkpoint(self.pasta / "idem.json", fsync=True), max_chaves=self.max_chaves)
-        self.mem = MEM.MemoriaExperimental(self.pasta / "mega.db")
-        self.inc = INC.MemoriaIncidentes(self.pasta / "incidentes.db", clock=self.clock)
+        self.mem = self._abrir_auxiliar(MEM.MemoriaExperimental, "mega.db")
+        self.inc = self._abrir_auxiliar(INC.MemoriaIncidentes, "incidentes.db", clock=self.clock)
         self.parada = PAR.Parada(self.pasta / "PARAR")
         self.mensal = OB.OrcamentoMensal(self.tokens_mes, clock=self.clock)
         nucleo = OracleOtimizado(self.analisador_oracle, tokens_dia=self.tokens_dia, clock=self.clock)
@@ -281,3 +313,25 @@ class Ambiente:
         return {"coletivo": self.central.coletivo(), "contadores": dict(self.contadores), "alertas_enviados": self.alertas.enviados,
                 "alertas_suprimidos": self.alertas.suprimidos, "oracle": self.oracle.situacao(), "incidentes": self.inc.resumo(),
                 "auditoria_integra": self.store.verify_audit(), "chaves_na_janela": len(self.idem.vistas)}
+
+    def _abrir_auxiliar(self, classe, nome: str, **kw):
+        """Bancos auxiliares (memória experimental, incidentes) corrompidos NÃO derrubam a operação: o arquivo ruim é preservado em
+        quarentena (renomeado, nunca apagado), um novo é criado e o fato vira alerta. A trilha oficial (palacio.db) não é auxiliar."""
+        import sqlite3
+        caminho = self.pasta / nome
+        try:
+            return classe(caminho, **kw)
+        except sqlite3.DatabaseError:
+            pass                                           # sai do bloco: dentro dele o traceback ainda segura a conexão aberta
+        import gc
+        gc.collect()
+        destino = self.pasta / f"{nome}.corrompido-{int(self.clock())}-{len(self.quarentenas)}"
+        for ext in ("", "-wal", "-shm"):
+            if (self.pasta / (nome + ext)).exists():
+                (self.pasta / (nome + ext)).replace(destino.with_name(destino.name + ext))
+        self.quarentenas.append(destino.name)
+        return classe(caminho, **kw)
+
+    def fechar(self) -> None:
+        """Libera a trava de escritor (processo que morre a libera sozinho; este método é para encerramento limpo)."""
+        self.trava.liberar()

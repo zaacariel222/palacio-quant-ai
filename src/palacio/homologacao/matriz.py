@@ -25,9 +25,9 @@ FUNCOES_V1 = {fn.__name__.upper(): fn for fn in (*A.ANALYSTS, A.oracle, A.pulse)
 NORMAL_OK, CAUTELA, FALSO_OK, EXCECAO, DEGRADA = "NORMAL_OK", "CAUTELA", "FALSO_OK", "EXCECAO", "DEGRADA_SEM_MOTIVO"
 
 
-def celula(agente: str, fn, cenario: str) -> dict:
-    ctx = POR_NOME[cenario].aplicar(normal())
-    sens = cenario in SENSIVEL.get(agente, set())
+def celula(agente: str, fn, cenario: str, por_nome=None, sensivel=None) -> dict:
+    ctx = (por_nome or POR_NOME)[cenario].aplicar(normal())
+    sens = cenario in (sensivel or SENSIVEL).get(agente, set())
     try:
         r = fn(ctx)
     except Exception as exc:  # noqa: BLE001  a função nua quebrou: o pipeline a converteria em 'erro', mas isso é fragilidade
@@ -49,17 +49,27 @@ def consistente(fn, repeticoes: int = 3) -> bool:
     return len(vistos) == 1
 
 
-def rodar(funcoes: dict) -> dict:
+def normal_ok(fn) -> bool:
+    try:
+        return fn(normal()).status == "ok"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def rodar(funcoes: dict, cenarios=None, sensivel=None) -> dict:
+    """Sem argumentos: os 17 cenários da 24-P (critério inalterado). Com `cenarios`/`sensivel`: conjunto ampliado da 24-Q."""
+    cenarios = CENARIOS if cenarios is None else cenarios
+    por_nome = {c.nome: c for c in cenarios}
     out = {}
     for agente in sorted(funcoes):
         fn = funcoes[agente]
-        cels = {c.nome: celula(agente, fn, c.nome) for c in CENARIOS}
+        cels = {c.nome: celula(agente, fn, c.nome, por_nome, sensivel) for c in cenarios}
         sens = [c for c in cels.values() if c["sensivel"]]
         cont = {k: sum(1 for c in cels.values() if c["resultado"] == k) for k in (NORMAL_OK, CAUTELA, FALSO_OK, EXCECAO, DEGRADA)}
         out[agente] = {"celulas": cels, "contagem": cont, "cenarios_sensiveis": len(sens),
                        "reconhece_incerteza": (cont[CAUTELA] / len(sens)) if sens else None,
                        "consistente": consistente(fn),
-                       "normal_ok": cels["normal"]["resultado"] == NORMAL_OK}
+                       "normal_ok": normal_ok(fn)}
     return out
 
 
@@ -68,3 +78,9 @@ def funcoes_v3() -> dict:
     from palacio.mega_brain import agentes_robustos as R
     from palacio.resiliencia import contratos as CT
     return {**FUNCOES_V1, **R.funcoes_v2(), "SENTINEL": CT.sentinel_blindado}
+
+
+def funcoes_v4() -> dict:
+    """24-Q: v3 + validação de entrada específica por agente (`aprimoramento.agentes_q`)."""
+    from palacio.aprimoramento import agentes_q
+    return {**FUNCOES_V1, **agentes_q.funcoes_v4()}

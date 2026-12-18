@@ -1,0 +1,427 @@
+{
+ "agentes": {
+  "ATLAS": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "LEVIATHAN": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "SATISFATÓRIA",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [],
+   "falhas_antes_ampliado": [
+    "onchain_lixo"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 1
+  },
+  "MACRO": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "SATISFATÓRIA",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [],
+   "falhas_antes_ampliado": [
+    "macro_lixo"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 1
+  },
+  "VISION": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "poucos_candles",
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "TREND": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "VOLUME": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "FLOW": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "SATISFATÓRIA",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "livro_lixo"
+   ],
+   "falhas_antes_ampliado": [],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 1
+  },
+  "LEVELS": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "EINSTEIN": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "CHRONOS": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "MULTIVERSE": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "lacuna_20h",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "NEURAL": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "nan_no_meio",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "candles_duplicados",
+    "candles_fora_de_ordem",
+    "volume_negativo",
+    "preco_infinito",
+    "candle_no_futuro",
+    "volume_zero_sempre",
+    "intervalo_errado",
+    "spike_impossivel"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "GUARDIAN": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "posicao_sem_cotacao",
+    "patrimonio_zero"
+   ],
+   "falhas_antes_ampliado": [
+    "pico_inconsistente"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 1
+  },
+  "CAPITAL": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "posicao_sem_cotacao",
+    "patrimonio_zero"
+   ],
+   "falhas_antes_ampliado": [
+    "patrimonio_negativo",
+    "quantidade_negativa",
+    "pico_inconsistente"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 2
+  },
+  "SHIELD": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "posicao_sem_cotacao",
+    "patrimonio_zero"
+   ],
+   "falhas_antes_ampliado": [
+    "patrimonio_negativo",
+    "quantidade_negativa",
+    "pico_inconsistente"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "SENTINEL": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "poucos_candles",
+    "cotacao_diverge_5pct",
+    "sem_cotacao",
+    "sem_candles",
+    "nan_no_meio",
+    "ultimo_sem_volume",
+    "candles_3_dias"
+   ],
+   "falhas_antes_ampliado": [
+    "preco_negativo",
+    "high_menor_que_low",
+    "volume_negativo",
+    "preco_infinito",
+    "volume_zero_sempre",
+    "spike_impossivel",
+    "cotacao_no_futuro",
+    "cotacao_outro_ativo"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 0
+  },
+  "ORACLE": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "sem_fontes",
+    "noticia_malformada"
+   ],
+   "falhas_antes_ampliado": [
+    "noticia_futura"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 2
+  },
+  "PULSE": {
+   "antes_17": "SATISFATÓRIA",
+   "antes_ampliado": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "depois_ampliado": "SATISFATÓRIA",
+   "falhas_antes_17": [
+    "sem_fontes"
+   ],
+   "falhas_antes_ampliado": [
+    "social_lixo"
+   ],
+   "falhas_depois": [],
+   "incerteza_depois": 1.0,
+   "excecoes_antes": 1
+  },
+  "EXECUTOR": {
+   "antes_17": "PRECISA DE MELHORIAS",
+   "depois_17": "SATISFATÓRIA",
+   "testes_24q": 12,
+   "todos_passaram": true
+  }
+ },
+ "treze": [
+  "ATLAS",
+  "VISION",
+  "TREND",
+  "VOLUME",
+  "LEVELS",
+  "EINSTEIN",
+  "CHRONOS",
+  "MULTIVERSE",
+  "NEURAL",
+  "GUARDIAN",
+  "SHIELD",
+  "SENTINEL",
+  "EXECUTOR"
+ ],
+ "suite": {
+  "ok": 748,
+  "skipped": 0,
+  "failure": 0,
+  "error": 0
+ },
+ "total_testes": 748,
+ "cenarios": {
+  "p24p": 17,
+  "q": 22
+ }
+}
