@@ -36,3 +36,4 @@ Ver rodapé "Testes" (preenchido após a execução da suíte completa).
 
 ## Testes
 Local (Windows, PostgreSQL 16 + Redis 5 descartáveis): **833 passed, 0 skipped, 0 falhas** (804 de 24-S + 29 novos).
+- Linux CI (run 50238591502, commit `35978ef`; PostgreSQL 17 + Redis 7): **833 passed, 0 ignorados, 0 falhas**; contêiner 16/16.
