@@ -6,7 +6,7 @@
 1. Peça ao assistente de código: "consulte o consumo da produção" → ele devolve dois números (hoje e mês, em US$; leitura somente).
 2. No PowerShell, na pasta do projeto, rode **um** comando:
 ```powershell
-cd "C:\Users\rhmen\AppData\Local\Temp\claude\s\429343612289\scratchpad\fase24j"; ..\venv24q\Scripts\python.exe research/fase24/excelencia_24t/assistente_24t.py
+cd "<pasta do projeto>"; ..\venv24q\Scripts\python.exe research/fase24/excelencia_24t/assistente_24t.py
 ```
 (ou dê duplo clique em `research/fase24/excelencia_24t/Avaliar_24T.bat`).
 3. O assistente mostra o progresso e o orçamento, pede os dois números, pede "SIM" e pede a chave por entrada protegida (não aparece na tela, não vai para histórico, arquivo, log nem variável de ambiente). Mostra o andamento a cada 10 chamadas e termina com a verificação do livro.
