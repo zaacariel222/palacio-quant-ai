@@ -23,9 +23,9 @@ def main():
     ap.add_argument("--autorizado-24t", action="store_true", help="confirma a autorização do fundador (Haiku, 1 repetição, US$ 0,84)")
     ap.add_argument("--producao-hoje-usd", type=float, required=True)
     ap.add_argument("--producao-mes-usd", type=float, required=True)
-    ap.add_argument("--teto-dia-avaliacao", type=float, default=0.03)
+    ap.add_argument("--teto-dia-avaliacao", type=float, default=0.03)  # o assistente_24t.py (recomendado) fixa 0,03 sem opção
     ap.add_argument("--pedir-chave", action="store_true", help="lê a chave por entrada protegida (sem eco, fora do histórico) e a mantém só na memória deste processo")
-    ap.add_argument("--livro", default=str(Path(__file__).parent / "livro_pago_t.jsonl"))
+    ap.add_argument("--livro", default=str(Path.home() / "PalacioAvaliacao24T" / "livro_pago_t.jsonl"))
     ap.add_argument("--ensaio", action="store_true")
     a = ap.parse_args()
     if not a.autorizado_24t:
@@ -49,7 +49,7 @@ def main():
             os.environ["ANTHROPIC_API_KEY"] = chave
             del chave
         transporte = P.transporte_anthropic
-        v = P.verificar_livro(Path(a.livro))
+        v = P.verificar_livro(Path(a.livro), teto_dia=a.teto_dia_avaliacao)
         if not v["ok"]:
             sys.exit(f"livro de gastos com problemas, execução recusada: {v['problemas'][:3]}")
     lock = Path(a.livro).with_suffix(".lock")

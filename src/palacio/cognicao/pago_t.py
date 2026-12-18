@@ -59,9 +59,10 @@ class Guarda:
     margem_dia: float = 0.10                 # reserva para a produção crescer durante a execução
 
     def _linhas(self):
-        if not self.livro.exists():
-            return []
-        return [json.loads(x) for x in self.livro.read_text(encoding="utf-8").splitlines() if x.strip()]
+        """Lido do disco UMA vez por Guarda e depois mantido em memória (o livro só cresce por `registrar`)."""
+        if getattr(self, "_cache", None) is None:
+            self._cache = [json.loads(x) for x in self.livro.read_text(encoding="utf-8").splitlines() if x.strip()] if self.livro.exists() else []
+        return self._cache
 
     def gasto(self, dia: str | None = None) -> float:
         return sum(r["custo_usd"] for r in self._linhas() if r.get("status") != "pulado" and (dia is None or r["dia"] == dia))
@@ -86,6 +87,7 @@ class Guarda:
             f.write(json.dumps(reg, ensure_ascii=False) + "\n")
             f.flush()
             os.fsync(f.fileno())
+        linhas.append(reg)
 
 
 def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | None = None) -> dict:
@@ -118,8 +120,8 @@ def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | Non
     return {"linhas": len(linhas), "total_usd": round(total, 6), "por_dia_usd": {d: round(v, 6) for d, v in por_dia.items()}, "ok": not problemas, "problemas": problemas}
 
 
-def transporte_anthropic(system: str, user: str, modelo: str = MODELO) -> dict:
-    chave = os.environ.get("ANTHROPIC_API_KEY")
+def transporte_anthropic(system: str, user: str, modelo: str = MODELO, chave: str | None = None) -> dict:
+    chave = chave or os.environ.get("ANTHROPIC_API_KEY")
     if not chave:
         raise ChaveAusente("ANTHROPIC_API_KEY ausente no ambiente de quem executa")
     corpo = {"model": modelo, "max_tokens": MAX_TOKENS, "system": system, "output_config": {"effort": "low"}, "thinking": {"type": "disabled"},
@@ -131,7 +133,12 @@ def transporte_anthropic(system: str, user: str, modelo: str = MODELO) -> dict:
             "stop": d.get("stop_reason")}
 
 
-def executar(itens, guarda: Guarda, transporte, dia: str, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic) -> dict:
+def transporte_com_chave(chave: str):
+    """Transporte que guarda a chave só em memória (fechamento): não toca em variável de ambiente, arquivo nem log."""
+    return lambda system, user: transporte_anthropic(system, user, chave=chave)
+
+
+def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic, progresso=None) -> dict:
     """Ordem item-major (todos os agentes respondem ao mesmo item antes do próximo) ⇒ parada por orçamento deixa amostra balanceada."""
     if modelo != MODELO:
         raise ModeloProibido(f"somente {MODELO} é autorizado (pedido: {modelo})")
@@ -139,6 +146,7 @@ def executar(itens, guarda: Guarda, transporte, dia: str, agentes=AGENTES_IA, mo
     feitos = {(r["agente"], r["chamada"]) for r in guarda._linhas() if r.get("status") != "pulado"}
     n = 0
     parou = None
+    dia0 = dia() if callable(dia) else dia                       # `dia` pode ser uma função (relógio UTC): a virada de dia invalida o consumo informado da produção
     for it in itens:
         prompts = [("a", it.prompt)] + ([("b", it.prompt_b)] if it.prompt_b else [])
         for ag in agentes:
@@ -147,22 +155,28 @@ def executar(itens, guarda: Guarda, transporte, dia: str, agentes=AGENTES_IA, mo
                 chamada = f"{it.id}:{sufixo}"
                 if (ag, chamada) in feitos:
                     continue
+                agora_dia = dia() if callable(dia) else dia
+                if agora_dia != dia0:
+                    return {"chamadas_nesta_execucao": n, "parou_por": f"virada de dia UTC ({dia0} -> {agora_dia}): o consumo da produção informado deixou de valer; informe os novos valores e retome",
+                            "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
                 try:
-                    guarda.reservar(estimar_maximo(sistema, user), dia)
+                    guarda.reservar(estimar_maximo(sistema, user), dia0)
                 except LimiteExcedido as e:
                     parou = str(e)
-                    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia), 6)}
+                    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
                 t0 = relogio()
                 try:
                     r = transporte(sistema, user)
                     status = "ok" if r.get("stop") != "max_tokens" else "max_tokens"
-                    reg = {"dia": dia, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
+                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
                            "custo_usd": round(custo_usd(r["entrada"], r["saida"], modelo), 8), "latencia_s": round(relogio() - t0, 3), "stop": r.get("stop")}
                 except ChaveAusente:
                     raise
                 except Exception as e:  # noqa: BLE001 — falha de rede/HTTP: pode ter sido cobrada; reserva o máximo no livro por prudência
-                    reg = {"dia": dia, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
+                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
                            "custo_usd": round(estimar_maximo(sistema, user), 8), "latencia_s": round(relogio() - t0, 3), "stop": None}
                 guarda.registrar(reg)
                 n += 1
-    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia), 6)}
+                if progresso:
+                    progresso(n, ag, chamada, reg)
+    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
