@@ -1,6 +1,7 @@
 """24-T: execução PAGA controlada (somente Claude Haiku, 1 repetição). Nada roda sem: chave no ambiente de QUEM EXECUTA, flag explícita, preço conhecido,
 orçamento disponível (avaliação + consumo da produção informado) e reserva do custo MÁXIMO antes de cada chamada. Sem chave: zero chamadas, zero rede.
 O custo é recalculado a partir do `usage` devolvido pela API (não do estimado) e gravado em um livro-razão append-only; a execução é retomável por dia."""
+import hashlib
 import json
 import os
 import time
@@ -78,10 +79,43 @@ class Guarda:
 
     def registrar(self, reg: dict) -> None:
         self.livro.parent.mkdir(parents=True, exist_ok=True)
+        linhas = self._linhas()
+        reg = {**reg, "prev": linhas[-1]["hash"] if linhas else ""}
+        reg["hash"] = hashlib.sha256((reg["prev"] + json.dumps({k: v for k, v in reg.items() if k != "hash"}, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()
         with self.livro.open("a", encoding="utf-8") as f:
             f.write(json.dumps(reg, ensure_ascii=False) + "\n")
             f.flush()
             os.fsync(f.fileno())
+
+
+def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | None = None) -> dict:
+    """Integridade do livro de gastos: cadeia de hash, JSON íntegro, sem chamada duplicada, custo recalculado do `usage`, tetos respeitados, só Haiku."""
+    problemas, vistos, por_dia, prev = [], set(), {}, ""
+    linhas = Path(livro).read_text(encoding="utf-8").splitlines() if Path(livro).exists() else []
+    for n, x in enumerate(linhas, 1):
+        try:
+            r = json.loads(x)
+        except ValueError:
+            problemas.append(f"linha {n}: JSON inválido"); continue
+        esperado = hashlib.sha256((prev + json.dumps({k: v for k, v in r.items() if k != "hash"}, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()
+        if r.get("prev") != prev or r.get("hash") != esperado:
+            problemas.append(f"linha {n}: cadeia de hash quebrada")
+        prev = r.get("hash", "")
+        chave = (r.get("agente"), r.get("chamada"))
+        if chave in vistos:
+            problemas.append(f"linha {n}: chamada duplicada {chave}")
+        vistos.add(chave)
+        if r.get("modelo") != MODELO:
+            problemas.append(f"linha {n}: modelo {r.get('modelo')}")
+        if not str(r.get("status", "")).startswith("erro") and abs(r.get("custo_usd", 0) - custo_usd(r.get("entrada", 0), r.get("saida", 0))) > 1e-7:
+            problemas.append(f"linha {n}: custo não bate com o usage")
+        por_dia[r.get("dia")] = por_dia.get(r.get("dia"), 0) + r.get("custo_usd", 0)
+    total = sum(por_dia.values())
+    if total > teto_total + 1e-9:
+        problemas.append(f"total {total:.4f} > {teto_total}")
+    if teto_dia is not None:
+        problemas += [f"dia {d}: {v:.4f} > {teto_dia}" for d, v in por_dia.items() if v > teto_dia + 1e-9]
+    return {"linhas": len(linhas), "total_usd": round(total, 6), "por_dia_usd": {d: round(v, 6) for d, v in por_dia.items()}, "ok": not problemas, "problemas": problemas}
 
 
 def transporte_anthropic(system: str, user: str, modelo: str = MODELO) -> dict:

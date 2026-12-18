@@ -100,3 +100,28 @@ def test_estimativa_maxima_de_toda_a_bateria_cabe_no_orcamento():
             s = P.prompt_do_papel(ag)
             total += P.estimar_maximo(s, it.prompt) + (P.estimar_maximo(s, it.prompt_b) if it.prompt_b else 0)
     assert total < 0.84, total
+
+
+def test_livro_com_cadeia_de_hash_detecta_adulteracao_e_confere_custo(tmp_path):
+    g = guarda(tmp_path)
+    P.executar(ITENS[:2], g, falso(ent=1000, sai=100), "2026-12-19", agentes=("ORACLE", "MAGNUS"))
+    assert P.verificar_livro(g.livro)["ok"]
+    L = g.livro.read_text(encoding="utf-8").splitlines()
+    r = json.loads(L[1]); r["custo_usd"] = 0.0
+    adult = tmp_path / "adult.jsonl"
+    adult.write_text("\n".join([L[0], json.dumps(r)] + L[2:]), encoding="utf-8")
+    v = P.verificar_livro(adult)
+    assert not v["ok"] and any("hash" in x for x in v["problemas"]) and any("custo" in x for x in v["problemas"])
+    dup = tmp_path / "dup.jsonl"
+    dup.write_text("\n".join([L[0], L[0]]), encoding="utf-8")
+    assert any("duplicada" in x for x in P.verificar_livro(dup)["problemas"])
+
+
+def test_verificador_aponta_estouro_do_teto_diario(tmp_path):
+    g = guarda(tmp_path, teto_dia_avaliacao=10.0)
+    P.executar(ITENS[:2], g, falso(ent=1000, sai=100), "2026-12-19", agentes=("ORACLE",))
+    assert not P.verificar_livro(g.livro, teto_dia=0.0001)["ok"]
+
+
+def test_pior_dia_observado_da_producao_mais_parcela_da_avaliacao_cabe_no_teto_diario():
+    assert 0.454 + 0.03 <= 0.50

@@ -23,7 +23,8 @@ def main():
     ap.add_argument("--autorizado-24t", action="store_true", help="confirma a autorização do fundador (Haiku, 1 repetição, US$ 0,84)")
     ap.add_argument("--producao-hoje-usd", type=float, required=True)
     ap.add_argument("--producao-mes-usd", type=float, required=True)
-    ap.add_argument("--teto-dia-avaliacao", type=float, default=0.10)
+    ap.add_argument("--teto-dia-avaliacao", type=float, default=0.03)
+    ap.add_argument("--pedir-chave", action="store_true", help="lê a chave por entrada protegida (sem eco, fora do histórico) e a mantém só na memória deste processo")
     ap.add_argument("--livro", default=str(Path(__file__).parent / "livro_pago_t.jsonl"))
     ap.add_argument("--ensaio", action="store_true")
     a = ap.parse_args()
@@ -39,9 +40,30 @@ def main():
         transporte = lambda s, u: {"texto": "{}", "entrada": 1000, "saida": 100, "stop": "end_turn"}  # noqa: E731
         g = P.Guarda(Path(a.livro).with_suffix(".ensaio.jsonl"), a.producao_hoje_usd, a.producao_mes_usd, teto_dia_avaliacao=a.teto_dia_avaliacao)
     else:
+        if a.pedir_chave:
+            import getpass
+            chave = getpass.getpass("Cole a chave Anthropic NOVA (não aparece na tela): ").strip()
+            if not chave.startswith("sk-ant-"):
+                sys.exit("entrada não parece uma chave Anthropic; nada foi executado")
+            import os
+            os.environ["ANTHROPIC_API_KEY"] = chave
+            del chave
         transporte = P.transporte_anthropic
+        v = P.verificar_livro(Path(a.livro))
+        if not v["ok"]:
+            sys.exit(f"livro de gastos com problemas, execução recusada: {v['problemas'][:3]}")
+    lock = Path(a.livro).with_suffix(".lock")
+    try:
+        import os as _os
+        _os.close(_os.open(lock, _os.O_CREAT | _os.O_EXCL))
+    except FileExistsError:
+        sys.exit("outra execução em andamento (ou travada): se tiver certeza de que não há, apague o arquivo .lock do livro")
     dia = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    print(json.dumps(P.executar(itens, g, transporte, dia), ensure_ascii=False, indent=1))
+    try:
+        print(json.dumps(P.executar(itens, g, transporte, dia), ensure_ascii=False, indent=1))
+    finally:
+        lock.unlink(missing_ok=True)
+    print(json.dumps(P.verificar_livro(g.livro, teto_dia=a.teto_dia_avaliacao), ensure_ascii=False))
 
 
 if __name__ == "__main__":
