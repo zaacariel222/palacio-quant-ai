@@ -12,6 +12,7 @@ Os resultados foram lidos pela API pública do GitHub (anotações do run), não
 | Plataforma | Linux 7.0 azure x86_64, glibc 2.43, Python 3.12.16 |
 | Serviços | **PostgreSQL 17 (alpine) e Redis 7 (alpine)**, os mesmos do CI do projeto |
 | Resultado | **748 passed, 0 skipped, 0 failed** em 158,8 s |
+| Commit final da 24-R (748 + 6 testes novos) | **754 passed, 0 skipped, 0 failed** em 168 s (run 50217838895; contêiner 16/16 de novo) |
 | Windows (24-Q, local) | 748 passed, 0 skipped, 0 failed, ~8 min (PostgreSQL 16.2 e Redis 5.0.14 descartáveis) |
 | Critério | inalterado: nenhum teste removido, pulado ou enfraquecido; o workflow falha se aparecer qualquer "skipped" |
 
