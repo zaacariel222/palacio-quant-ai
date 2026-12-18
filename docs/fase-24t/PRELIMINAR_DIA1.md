@@ -41,3 +41,10 @@ Média medida: US$ 0,000187/chamada. Faltam 1.010 chamadas: ≈ US$ 0,19 (até �
 1. Subir o teto de saída de 400 para **700** (o mesmo da produção). Muda o instrumento de coleta, **não** os critérios de acerto, itens ou corretores.
 2. Refazer as 70 chamadas de "contexto", **preservando** as originais no livro e relatando as duas.
 3. Intercalar as dimensões na ordem das chamadas, para qualquer parada dar uma amostra representativa.
+
+## Correção aplicada (18/12, autorizada; sem chamadas pagas)
+* Teto de saída 400 → **700** (o da produção). Itens, corretores e critérios congelados **não mudaram** (hash conferido).
+* As 70 respostas cortadas são **refeitas primeiro**; as originais ficam no livro (só acréscimo) e a análise as reporta à parte (`coleta_original_cortada`, com o custo delas). Uma resposta cortada também no teto novo **não** é refeita.
+* A coleta passa a **intercalar as 12 dimensões**.
+* Atenção metodológica: "contexto" terá sido coletada duas vezes, com tetos diferentes; vale a segunda, e as demais 90 respostas do dia 1 (instruções, nenhuma cortada) foram coletadas com teto 400 e permanecem.
+* Verificado em ensaio sobre uma **cópia** do livro real; o livro real não foi alterado.

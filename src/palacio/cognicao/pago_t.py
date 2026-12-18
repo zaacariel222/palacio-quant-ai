@@ -13,7 +13,8 @@ from palacio.cognicao.condicoes import RAIZ, prompt_do_papel
 
 MODELO = "claude-haiku-5-5"
 AGENTES_IA = ("ORACLE", "MAGNUS", "STRATEGIST", "CHALLENGER", "SUPERVISOR", "PULSE")
-MAX_TOKENS = 400
+MAX_TOKENS = 700                     # mesmo teto da produção. O dia 1 usou 400 e cortou 70/70 respostas de "contexto" (defeito do instrumento).
+TETO_ANTIGO = 400                    # registros sem o campo "teto" são do dia 1
 URL = "https://api.anthropic.com/v1/messages"
 
 
@@ -92,7 +93,7 @@ class Guarda:
 
 def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | None = None) -> dict:
     """Integridade do livro de gastos: cadeia de hash, JSON íntegro, sem chamada duplicada, custo recalculado do `usage`, tetos respeitados, só Haiku."""
-    problemas, vistos, por_dia, prev = [], set(), {}, ""
+    problemas, vistos, por_dia, prev = [], {}, {}, ""
     linhas = Path(livro).read_text(encoding="utf-8").splitlines() if Path(livro).exists() else []
     for n, x in enumerate(linhas, 1):
         try:
@@ -104,9 +105,9 @@ def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | Non
             problemas.append(f"linha {n}: cadeia de hash quebrada")
         prev = r.get("hash", "")
         chave = (r.get("agente"), r.get("chamada"))
-        if chave in vistos:
-            problemas.append(f"linha {n}: chamada duplicada {chave}")
-        vistos.add(chave)
+        if chave in vistos and not (cortada_no_teto_antigo(vistos[chave]) and r.get("teto", TETO_ANTIGO) > vistos[chave].get("teto", TETO_ANTIGO)):
+            problemas.append(f"linha {n}: chamada duplicada {chave}")               # única repetição legítima: refazer uma cortada com teto maior
+        vistos[chave] = r
         if r.get("modelo") != MODELO:
             problemas.append(f"linha {n}: modelo {r.get('modelo')}")
         if not str(r.get("status", "")).startswith("erro") and abs(r.get("custo_usd", 0) - custo_usd(r.get("entrada", 0), r.get("saida", 0))) > 1e-7:
@@ -138,12 +139,30 @@ def transporte_com_chave(chave: str):
     return lambda system, user: transporte_anthropic(system, user, chave=chave)
 
 
+def cortada_no_teto_antigo(r: dict) -> bool:
+    """Resposta cortada por um teto menor que o atual: é refeita (a original permanece no livro)."""
+    return r.get("status") == "max_tokens" and r.get("teto", TETO_ANTIGO) < MAX_TOKENS
+
+
+def concluidas(linhas) -> set:
+    return {(r["agente"], r["chamada"]) for r in linhas if r.get("status") != "pulado" and not cortada_no_teto_antigo(r)}
+
+
+def ordem_de_coleta(itens, linhas):
+    """1º os itens com resposta cortada a refazer; depois o restante INTERCALANDO as dimensões (item 0 de cada uma, item 1 de cada uma, ...),
+    para que qualquer parada por orçamento deixe amostra de todas. Só muda a ordem: itens e critérios são os congelados."""
+    feitas = concluidas(linhas)
+    pendente_refazer = {r["item"] for r in linhas if cortada_no_teto_antigo(r) and (r["agente"], r["chamada"]) not in feitas}
+    return sorted(itens, key=lambda i: (i.id not in pendente_refazer, int(i.id.rsplit("-", 1)[1])))
+
+
 def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic, progresso=None) -> dict:
     """Ordem item-major (todos os agentes respondem ao mesmo item antes do próximo) ⇒ parada por orçamento deixa amostra balanceada."""
     if modelo != MODELO:
         raise ModeloProibido(f"somente {MODELO} é autorizado (pedido: {modelo})")
     precos(modelo)
-    feitos = {(r["agente"], r["chamada"]) for r in guarda._linhas() if r.get("status") != "pulado"}
+    feitos = concluidas(guarda._linhas())
+    itens = ordem_de_coleta(itens, guarda._linhas())
     n = 0
     parou = None
     dia0 = dia() if callable(dia) else dia                       # `dia` pode ser uma função (relógio UTC): a virada de dia invalida o consumo informado da produção
@@ -168,12 +187,12 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
                 try:
                     r = transporte(sistema, user)
                     status = "ok" if r.get("stop") != "max_tokens" else "max_tokens"
-                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
+                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "teto": MAX_TOKENS, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
                            "custo_usd": round(custo_usd(r["entrada"], r["saida"], modelo), 8), "latencia_s": round(relogio() - t0, 3), "stop": r.get("stop")}
                 except ChaveAusente:
                     raise
                 except Exception as e:  # noqa: BLE001 — falha de rede/HTTP: pode ter sido cobrada; reserva o máximo no livro por prudência
-                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
+                    reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "teto": MAX_TOKENS, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
                            "custo_usd": round(estimar_maximo(sistema, user), 8), "latencia_s": round(relogio() - t0, 3), "stop": None}
                 guarda.registrar(reg)
                 n += 1

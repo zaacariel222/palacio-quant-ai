@@ -19,3 +19,6 @@ Pasta persistente `C:\Users\<você>\PalacioAvaliacao24T\` (fora de `%TEMP%` e fo
 ## Garantias verificadas por testes (sem rede/sem chave)
 Teto diário de US$ 0,03 verificado **antes** (livro existente) e **depois** da execução; parcela diária respeitada e retomada no dia seguinte sem repetir; **virada do dia UTC durante a execução interrompe** (o consumo informado da produção deixa de valer); recusa iniciar a < 10 min da virada; margem da produção e limite mensal bloqueiam; livro adulterado recusa a execução; trava contra duas execuções simultâneas (e limpeza de trava órfã); chave inválida ou cancelamento não gastam nada; a chave não aparece no livro, na saída nem em arquivos.
 Se parar por qualquer motivo, nada se perde: rode de novo.
+
+## Atualização 18/12 (após o dia 1)
+Teto de saída 700 tokens (o da produção). As respostas cortadas no teto antigo (400) são refeitas primeiro, preservando as originais; a ordem passa a intercalar as dimensões. O comando diário é o mesmo.

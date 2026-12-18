@@ -125,3 +125,63 @@ def test_verificador_aponta_estouro_do_teto_diario(tmp_path):
 
 def test_pior_dia_observado_da_producao_mais_parcela_da_avaliacao_cabe_no_teto_diario():
     assert 0.454 + 0.03 <= 0.50
+
+
+def _dia1(tmp_path, itens, agentes=("ORACLE", "MAGNUS")):
+    """Livro como o do dia 1: teto 400 (sem o campo "teto"), com as respostas de 'contexto' cortadas."""
+    g = guarda(tmp_path)
+    for it in itens:
+        for ag in agentes:
+            g.registrar({"dia": "2026-12-18", "agente": ag, "chamada": f"{it.id}:a", "item": it.id, "modelo": P.MODELO, "status": "max_tokens" if it.dim == "contexto" else "ok",
+                         "texto": "cortado", "entrada": 500, "saida": 400, "custo_usd": round(P.custo_usd(500, 400), 8), "latencia_s": 1, "stop": "max_tokens"})
+    return g
+
+
+def test_teto_de_saida_e_o_da_producao():
+    assert P.MAX_TOKENS == 700
+
+
+def test_cortadas_sao_refeitas_primeiro_uma_unica_vez_e_a_original_fica_no_livro(tmp_path):
+    dia1 = [i for i in ITENS if i.dim in ("instrucoes", "contexto")]
+    g = _dia1(tmp_path, dia1)
+    antes = g.livro.read_text(encoding="utf-8")
+    t = falso(ent=500, sai=100)
+    P.executar(ITENS, guarda(tmp_path, teto_dia_avaliacao=1.0), t, "2026-12-19", agentes=("ORACLE", "MAGNUS"))
+    depois = g.livro.read_text(encoding="utf-8")
+    assert depois.startswith(antes)                                                     # originais preservadas, byte a byte
+    novas = [json.loads(x) for x in depois[len(antes):].splitlines()]
+    n_cortadas = 2 * sum(i.dim == "contexto" for i in dia1)
+    assert all(r["item"].startswith("contexto") and r["teto"] == 700 for r in novas[:n_cortadas])
+    assert not any(r["item"].startswith("instrucoes") for r in novas)                    # o que estava certo não é repetido
+    assert P.verificar_livro(g.livro)["ok"]
+    n = len(t.chamadas)
+    P.executar(ITENS, guarda(tmp_path, teto_dia_avaliacao=1.0), t, "2026-12-20", agentes=("ORACLE", "MAGNUS"))
+    assert len(t.chamadas) == n
+
+
+def test_resposta_cortada_de_novo_no_teto_novo_nao_e_refeita(tmp_path):
+    def cortado(s, u):
+        return {"texto": "x", "entrada": 500, "saida": 700, "stop": "max_tokens"}
+    g = guarda(tmp_path, teto_dia_avaliacao=1.0)
+    P.executar(ITENS[:2], g, cortado, "2026-12-19", agentes=("ORACLE",))
+    r = P.executar(ITENS[:2], guarda(tmp_path, teto_dia_avaliacao=1.0), cortado, "2026-12-20", agentes=("ORACLE",))
+    assert r["chamadas_nesta_execucao"] == 0
+
+
+def test_ordem_intercala_dimensoes(tmp_path):
+    ordem = P.ordem_de_coleta(B.gerar_t("24t-A", 15), [])
+    assert [i.dim for i in ordem[:12]] == list(B.DIMENSOES_T) and len(ordem) == 180
+
+
+def test_repeticao_sem_corte_continua_sendo_duplicata(tmp_path):
+    g = _dia1(tmp_path, [i for i in ITENS if i.dim == "instrucoes"][:1], agentes=("ORACLE",))
+    r = json.loads(g.livro.read_text(encoding="utf-8").splitlines()[0])
+    g.registrar({**{k: v for k, v in r.items() if k not in ("prev", "hash")}, "teto": 700})
+    assert any("duplicada" in x for x in P.verificar_livro(g.livro)["problemas"])
+
+
+def test_pior_caso_total_com_teto_700_e_refeitas_cabe_em_084():
+    itens = B.gerar_t("24t-A", 15)
+    total = sum(P.estimar_maximo(P.prompt_do_papel(a), p) for i in itens for a in P.AGENTES_IA for p in [i.prompt] + ([i.prompt_b] if i.prompt_b else []))
+    ref = sum(P.estimar_maximo(P.prompt_do_papel(a), i.prompt) for i in itens if i.dim == "contexto" for a in P.AGENTES_IA)
+    assert total + ref + 0.03 < 0.84, total + ref

@@ -64,7 +64,7 @@ def _numero(txt: str) -> float:
 def estado(pasta: Path, agora: datetime, total_previsto: int, itens) -> dict:
     g = P.Guarda(pasta / "livro_pago_t.jsonl", 0, 0)
     linhas = g._linhas()
-    feitas = sum(1 for r in linhas if not r["status"].startswith("erro"))
+    feitas = len(P.concluidas(linhas))
     dia = agora.strftime("%Y-%m-%d")
     return {"feitas": feitas, "previstas": total_previsto, "gasto_total": round(g.gasto(), 6), "restante_total": round(TETO_AVALIACAO - g.gasto(), 6), "gasto_hoje": round(g.gasto(dia), 6),
             "restante_hoje": round(max(0.0, TETO_DIA - g.gasto(dia)), 6), "dia": dia}
