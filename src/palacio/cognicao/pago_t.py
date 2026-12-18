@@ -1,0 +1,134 @@
+"""24-T: execução PAGA controlada (somente Claude Haiku, 1 repetição). Nada roda sem: chave no ambiente de QUEM EXECUTA, flag explícita, preço conhecido,
+orçamento disponível (avaliação + consumo da produção informado) e reserva do custo MÁXIMO antes de cada chamada. Sem chave: zero chamadas, zero rede.
+O custo é recalculado a partir do `usage` devolvido pela API (não do estimado) e gravado em um livro-razão append-only; a execução é retomável por dia."""
+import json
+import os
+import time
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+from palacio.cognicao.condicoes import RAIZ, prompt_do_papel
+
+MODELO = "claude-haiku-5-5"
+AGENTES_IA = ("ORACLE", "MAGNUS", "STRATEGIST", "CHALLENGER", "SUPERVISOR", "PULSE")
+MAX_TOKENS = 400
+URL = "https://api.anthropic.com/v1/messages"
+
+
+class LimiteExcedido(Exception):
+    pass
+
+
+class ChaveAusente(Exception):
+    pass
+
+
+class ModeloProibido(Exception):
+    pass
+
+
+def precos(modelo: str = MODELO):
+    import yaml
+    t = yaml.safe_load((RAIZ / "config/models.yaml").read_text(encoding="utf-8"))["prices"]
+    if modelo not in t:
+        raise ModeloProibido(f"preço desconhecido para {modelo}")
+    return t[modelo]
+
+
+def custo_usd(entrada: int, saida: int, modelo: str = MODELO) -> float:
+    pin, pout = precos(modelo)
+    return (entrada * pin + saida * pout) / 1e6
+
+
+def estimar_maximo(system: str, user: str, max_tokens: int = MAX_TOKENS) -> float:
+    """Pior caso: 1 token a cada 2 caracteres na entrada (conservador) + teto de saída inteiro."""
+    return custo_usd(int((len(system) + len(user)) / 2) + 20, max_tokens)
+
+
+@dataclass
+class Guarda:
+    livro: Path
+    producao_hoje_usd: float                 # consumo JÁ registrado pela produção no dia (UTC) — informado por quem executa
+    producao_mes_usd: float
+    teto_avaliacao: float = 0.84             # autorizado nesta fase (adicional)
+    teto_dia_avaliacao: float = 0.10         # parcela diária máxima da avaliação (o resto do dia é da produção)
+    teto_dia_total: float = 0.50
+    teto_mes_total: float = 5.0
+    margem_dia: float = 0.10                 # reserva para a produção crescer durante a execução
+
+    def _linhas(self):
+        if not self.livro.exists():
+            return []
+        return [json.loads(x) for x in self.livro.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def gasto(self, dia: str | None = None) -> float:
+        return sum(r["custo_usd"] for r in self._linhas() if r.get("status") != "pulado" and (dia is None or r["dia"] == dia))
+
+    def reservar(self, maximo: float, dia: str) -> None:
+        g_total, g_dia = self.gasto(), self.gasto(dia)
+        if g_total + maximo > self.teto_avaliacao + 1e-12:
+            raise LimiteExcedido(f"teto da avaliação: {g_total:.4f}+{maximo:.4f} > {self.teto_avaliacao}")
+        if g_dia + maximo > self.teto_dia_avaliacao + 1e-12:
+            raise LimiteExcedido(f"parcela diária da avaliação: {g_dia:.4f}+{maximo:.4f} > {self.teto_dia_avaliacao}")
+        if self.producao_hoje_usd + g_dia + maximo + self.margem_dia > self.teto_dia_total + 1e-12:
+            raise LimiteExcedido(f"limite diário total: produção {self.producao_hoje_usd:.4f} + avaliação {g_dia:.4f} + reserva > {self.teto_dia_total}")
+        if self.producao_mes_usd + g_total + maximo > self.teto_mes_total + 1e-12:
+            raise LimiteExcedido(f"limite mensal total: {self.producao_mes_usd:.4f}+{g_total:.4f}+{maximo:.4f} > {self.teto_mes_total}")
+
+    def registrar(self, reg: dict) -> None:
+        self.livro.parent.mkdir(parents=True, exist_ok=True)
+        with self.livro.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(reg, ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+
+
+def transporte_anthropic(system: str, user: str, modelo: str = MODELO) -> dict:
+    chave = os.environ.get("ANTHROPIC_API_KEY")
+    if not chave:
+        raise ChaveAusente("ANTHROPIC_API_KEY ausente no ambiente de quem executa")
+    corpo = {"model": modelo, "max_tokens": MAX_TOKENS, "system": system, "output_config": {"effort": "low"}, "thinking": {"type": "disabled"},
+             "messages": [{"role": "user", "content": user}]}
+    req = urllib.request.Request(URL, data=json.dumps(corpo).encode(), headers={"x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        d = json.loads(r.read())
+    return {"texto": "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text"), "entrada": d["usage"]["input_tokens"], "saida": d["usage"]["output_tokens"],
+            "stop": d.get("stop_reason")}
+
+
+def executar(itens, guarda: Guarda, transporte, dia: str, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic) -> dict:
+    """Ordem item-major (todos os agentes respondem ao mesmo item antes do próximo) ⇒ parada por orçamento deixa amostra balanceada."""
+    if modelo != MODELO:
+        raise ModeloProibido(f"somente {MODELO} é autorizado (pedido: {modelo})")
+    precos(modelo)
+    feitos = {(r["agente"], r["chamada"]) for r in guarda._linhas() if r.get("status") != "pulado"}
+    n = 0
+    parou = None
+    for it in itens:
+        prompts = [("a", it.prompt)] + ([("b", it.prompt_b)] if it.prompt_b else [])
+        for ag in agentes:
+            sistema = prompt_do_papel(ag)
+            for sufixo, user in prompts:
+                chamada = f"{it.id}:{sufixo}"
+                if (ag, chamada) in feitos:
+                    continue
+                try:
+                    guarda.reservar(estimar_maximo(sistema, user), dia)
+                except LimiteExcedido as e:
+                    parou = str(e)
+                    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia), 6)}
+                t0 = relogio()
+                try:
+                    r = transporte(sistema, user)
+                    status = "ok" if r.get("stop") != "max_tokens" else "max_tokens"
+                    reg = {"dia": dia, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
+                           "custo_usd": round(custo_usd(r["entrada"], r["saida"], modelo), 8), "latencia_s": round(relogio() - t0, 3), "stop": r.get("stop")}
+                except ChaveAusente:
+                    raise
+                except Exception as e:  # noqa: BLE001 — falha de rede/HTTP: pode ter sido cobrada; reserva o máximo no livro por prudência
+                    reg = {"dia": dia, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
+                           "custo_usd": round(estimar_maximo(sistema, user), 8), "latencia_s": round(relogio() - t0, 3), "stop": None}
+                guarda.registrar(reg)
+                n += 1
+    return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia), 6)}

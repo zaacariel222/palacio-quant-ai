@@ -1,5 +1,6 @@
 """Condições comparadas: baseline SEM IA (software determinístico; executável agora), cadeias de agentes de IA (conselho completo/reduzido,
 agente individual, ablação) sobre um `Modelo` plugável. Nenhum modelo pago roda sem autorização explícita; modelo local só em loopback."""
+import functools
 import json
 import re
 from pathlib import Path
@@ -43,6 +44,7 @@ class OllamaLocal:
             return json.loads(r.read())["message"]["content"]
 
 
+@functools.lru_cache(maxsize=None)
 def prompt_do_papel(papel: str) -> str:
     for f in (RAIZ / "config/agents").glob("*.yaml"):
         d = yaml.safe_load(f.read_text(encoding="utf-8"))

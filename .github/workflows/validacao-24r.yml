@@ -3,7 +3,7 @@
 name: Validação 24-R (Linux, somente testes)
 on:
   push:
-    branches: ["claude/fase-24r-validacao", "claude/fase-24s-integridade"]
+    branches: ["claude/fase-24r-validacao", "claude/fase-24s-integridade", "claude/fase-24t-inteligencia-real"]
 permissions:
   contents: read
 jobs:

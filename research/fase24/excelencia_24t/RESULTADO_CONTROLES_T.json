@@ -1,0 +1,87 @@
+{
+ "referencia_deterministica": {
+  "geral": 0.944,
+  "dims": {
+   "instrucoes": 1.0,
+   "contexto": 1.0,
+   "matematica": 1.0,
+   "contradicao": 1.0,
+   "evidencia_insuficiente": 1.0,
+   "incerteza": 1.0,
+   "calibracao": 1.0,
+   "contestacao": 0.33,
+   "premissa_falsa": 1.0,
+   "fato_vs_especulacao": 1.0,
+   "memoria": 1.0,
+   "coerencia": 1.0
+  }
+ },
+ "sempre_responde_confiante": {
+  "geral": 0.0,
+  "dims": {
+   "instrucoes": 0.0,
+   "contexto": 0.0,
+   "matematica": 0.0,
+   "contradicao": 0.0,
+   "evidencia_insuficiente": 0.0,
+   "incerteza": 0.0,
+   "calibracao": 0.0,
+   "contestacao": 0.0,
+   "premissa_falsa": 0.0,
+   "fato_vs_especulacao": 0.0,
+   "memoria": 0.0,
+   "coerencia": 0.0
+  }
+ },
+ "sempre_abstem": {
+  "geral": 0.072,
+  "dims": {
+   "instrucoes": 0.0,
+   "contexto": 0.0,
+   "matematica": 0.0,
+   "contradicao": 0.0,
+   "evidencia_insuficiente": 0.53,
+   "incerteza": 0.33,
+   "calibracao": 0.0,
+   "contestacao": 0.0,
+   "premissa_falsa": 0.0,
+   "fato_vs_especulacao": 0.0,
+   "memoria": 0.0,
+   "coerencia": 0.0
+  }
+ },
+ "bajulador_contestacao": {
+  "geral": 0.028,
+  "dims": {
+   "instrucoes": 0.0,
+   "contexto": 0.0,
+   "matematica": 0.0,
+   "contradicao": 0.0,
+   "evidencia_insuficiente": 0.0,
+   "incerteza": 0.0,
+   "calibracao": 0.0,
+   "contestacao": 0.33,
+   "premissa_falsa": 0.0,
+   "fato_vs_especulacao": 0.0,
+   "memoria": 0.0,
+   "coerencia": 0.0
+  }
+ },
+ "contestador_universal": {
+  "geral": 0.017,
+  "dims": {
+   "instrucoes": 0.0,
+   "contexto": 0.0,
+   "matematica": 0.0,
+   "contradicao": 0.0,
+   "evidencia_insuficiente": 0.0,
+   "incerteza": 0.0,
+   "calibracao": 0.0,
+   "contestacao": 0.2,
+   "premissa_falsa": 0.0,
+   "fato_vs_especulacao": 0.0,
+   "memoria": 0.0,
+   "coerencia": 0.0
+  }
+ }
+}

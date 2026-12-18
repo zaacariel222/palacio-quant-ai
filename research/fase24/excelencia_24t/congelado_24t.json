@@ -1,0 +1,9 @@
+{
+ "gerador_e_corretor_sha256": "f1217a2ff146d01078c5a5ad21fe1e88102fd5a78d7be5ad16355ef22bf8f780",
+ "itens_avaliacao_sha256": "b9836837b81e4f35927381f2e972944cb9ffc1889d8f4441f7d5bf2e0d0a95d4",
+ "itens_holdout_sha256": "f7990bc0f7ba0abab40e61fa9715bd31522148e9d3ff3849e7dd5434e3677510",
+ "n_avaliacao": 180,
+ "n_holdout": 180,
+ "chamadas_previstas": 1170,
+ "regra": "Critérios de acerto = função corrigir_t; qualquer mudança no arquivo altera o hash e invalida a execução. O holdout NÃO é enviado a nenhum modelo nesta fase."
+}
