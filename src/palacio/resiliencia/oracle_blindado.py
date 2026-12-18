@@ -7,6 +7,7 @@ Nenhuma chamada de rede aqui: o analisador é injetado (nos testes, simulado).
 from __future__ import annotations
 
 import math
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -80,8 +81,13 @@ class OracleBlindado:
     motivo: str = "nenhuma atualização ainda"
     ultima_atualizacao_ok: float | None = None
     descartes: list = field(default_factory=list)
+    _trava: threading.RLock = field(default_factory=threading.RLock, repr=False, compare=False)
 
     def atualizar(self, itens, agora: float | None = None) -> dict:
+        with self._trava:            # 24-P: serializa a contabilização (sem isso, duas threads somavam o mesmo gasto duas vezes)
+            return self._atualizar(itens, agora)
+
+    def _atualizar(self, itens, agora: float | None = None) -> dict:
         bons, motivos = itens_validos(itens)
         self.descartes = motivos
         if not bons:

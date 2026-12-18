@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from palacio.autonomo import niveis
+from palacio.autonomo.limites import Limites, executar
 
 
 class CaminhoProibido(Exception):
@@ -40,7 +41,8 @@ def _env(raiz: Path) -> dict:
 
 
 class Sandbox:
-    def __init__(self, arquivos: dict[str, str]):
+    def __init__(self, arquivos: dict[str, str], limites: Limites = Limites()):
+        self.limites = limites                 # 24-P: CPU, memória e processos limitados (Job Object no Windows, rlimit no Linux)
         self.raiz = Path(tempfile.mkdtemp(prefix="sandbox24o_"))
         for caminho, conteudo in arquivos.items():
             self.escrever(caminho, conteudo)
@@ -67,28 +69,28 @@ class Sandbox:
                 and ".pytest_cache" not in p.parts}
 
     def testes(self, timeout_s: float = 90.0) -> ResultadoTestes:
-        try:
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-header", "-rf"], cwd=self.raiz,
-                               env=_env(self.raiz), capture_output=True, text=True, timeout=timeout_s)
-            saida = (r.stdout or "") + (r.stderr or "")
-        except subprocess.TimeoutExpired as e:
+        codigo, saida, motivo = executar([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-header", "-rf"],
+                                         cwd=self.raiz, env=_env(self.raiz), timeout_s=timeout_s, lim=self.limites)
+        if motivo == "timeout":
             return ResultadoTestes(False, 0, 1, ("TIMEOUT",), f"timeout {timeout_s}s")
         passou = int(m.group(1)) if (m := re.search(r"(\d+) passed", saida)) else 0
         falhou = int(m.group(1)) if (m := re.search(r"(\d+) failed", saida)) else 0
         erros = int(m.group(1)) if (m := re.search(r"(\d+) error", saida)) else 0
         falhas = tuple(sorted(set(re.findall(r"^FAILED (\S+)", saida, re.M) + re.findall(r"^ERROR (\S+)", saida, re.M))))
-        return ResultadoTestes(r.returncode == 0, passou, falhou + erros, falhas, saida[-1500:])
+        return ResultadoTestes(codigo == 0, passou, falhou + erros, falhas, saida[-1500:])
 
     def avaliar(self, expressao: str, timeout_s: float = 20.0) -> str:
         """Avalia `modulo.func(args)` no sandbox e devolve repr; erro vira 'EXC:Tipo'. Usado para comparar comportamento."""
         codigo = ("import json,sys,importlib\nexpr=sys.argv[1]\nmod=expr.split('.')[0]\nglobals()[mod]=importlib.import_module(mod)\n"
                   "try:\n  print(json.dumps(repr(eval(expr))))\nexcept Exception as e:\n  print(json.dumps('EXC:'+type(e).__name__))\n")
-        try:
-            r = subprocess.run([sys.executable, "-c", codigo, expressao], cwd=self.raiz, env=_env(self.raiz), capture_output=True,
-                               text=True, timeout=timeout_s)
-            return json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else "EXC:SemSaida"
-        except (subprocess.TimeoutExpired, ValueError):
+        rc, saida, motivo = executar([sys.executable, "-c", codigo, expressao], cwd=self.raiz, env=_env(self.raiz),
+                                     timeout_s=timeout_s, lim=self.limites)
+        if motivo == "timeout":
             return "EXC:Timeout"
+        try:
+            return json.loads(saida.strip().splitlines()[-1]) if saida.strip() else "EXC:SemSaida"
+        except ValueError:
+            return "EXC:SaidaInvalida"
 
     def limpar(self) -> None:
         shutil.rmtree(self.raiz, ignore_errors=True)

@@ -1,0 +1,463 @@
+{
+ "agentes": {
+  "ATLAS": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "ORACLE": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 2,
+    "reconhece_incerteza": 0.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "PULSE": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 1,
+    "reconhece_incerteza": 0.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "LEVIATHAN": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "MACRO": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "VISION": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 5,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.16666666666666666,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "TREND": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "VOLUME": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 3,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.5,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "FLOW": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 1,
+    "reconhece_incerteza": 0.6666666666666666,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "LEVELS": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "EINSTEIN": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "CHRONOS": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "MULTIVERSE": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 4,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.3333333333333333,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "NEURAL": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 3,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.5,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "GUARDIAN": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 1,
+    "excecoes_nuas": 1,
+    "reconhece_incerteza": 0.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "CAPITAL": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "SATISFATÓRIA",
+    "falso_ok": 0,
+    "excecoes_nuas": 2,
+    "reconhece_incerteza": 0.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "SHIELD": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 2,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.0,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "SENTINEL": {
+   "tipo": "matriz",
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS",
+    "falso_ok": 7,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 0.2222222222222222,
+    "consistente": true
+   },
+   "candidato_v3": {
+    "classe": "SATISFATÓRIA (não integrado)",
+    "falso_ok": 0,
+    "excecoes_nuas": 0,
+    "reconhece_incerteza": 1.0
+   }
+  },
+  "SUPERVISOR": {
+   "tipo": "testes_diretos",
+   "testes": 17,
+   "passaram": 17,
+   "defeito_conhecido": false,
+   "producao": {
+    "classe": "SATISFATÓRIA"
+   }
+  },
+  "CHALLENGER": {
+   "tipo": "testes_diretos",
+   "testes": 17,
+   "passaram": 17,
+   "defeito_conhecido": false,
+   "producao": {
+    "classe": "SATISFATÓRIA"
+   }
+  },
+  "STRATEGIST": {
+   "tipo": "testes_diretos",
+   "testes": 17,
+   "passaram": 17,
+   "defeito_conhecido": false,
+   "producao": {
+    "classe": "SATISFATÓRIA"
+   }
+  },
+  "MAGNUS": {
+   "tipo": "testes_diretos",
+   "testes": 17,
+   "passaram": 17,
+   "defeito_conhecido": false,
+   "producao": {
+    "classe": "SATISFATÓRIA"
+   }
+  },
+  "EXECUTOR": {
+   "tipo": "testes_diretos",
+   "testes": 6,
+   "passaram": 6,
+   "defeito_conhecido": true,
+   "producao": {
+    "classe": "PRECISA DE MELHORIAS"
+   }
+  },
+  "AUDITOR": {
+   "tipo": "testes_diretos",
+   "testes": 3,
+   "passaram": 3,
+   "defeito_conhecido": false,
+   "producao": {
+    "classe": "SATISFATÓRIA"
+   }
+  }
+ },
+ "contagem_producao": {
+  "PRECISA DE MELHORIAS": 13,
+  "SATISFATÓRIA": 11
+ },
+ "excelente": 0,
+ "testes_24p_agentes": {
+  "passou": 54
+ },
+ "suite": {
+  "ignorado": 17,
+  "passou": 495
+ },
+ "ignorados": [
+  {
+   "arquivo": "",
+   "nome": "tests.test_access",
+   "resultado": "ignorado",
+   "motivo": "collection skipped"
+  },
+  {
+   "arquivo": "",
+   "nome": "tests.test_fase064_multiusuario",
+   "resultado": "ignorado",
+   "motivo": "collection skipped"
+  },
+  {
+   "arquivo": "",
+   "nome": "tests.test_fase10_testnet",
+   "resultado": "ignorado",
+   "motivo": "collection skipped"
+  },
+  {
+   "arquivo": "",
+   "nome": "tests.test_fase16_telegram",
+   "resultado": "ignorado",
+   "motivo": "collection skipped"
+  },
+  {
+   "arquivo": "",
+   "nome": "tests.test_fase18_19",
+   "resultado": "ignorado",
+   "motivo": "collection skipped"
+  },
+  {
+   "arquivo": "tests.test_fase063_agentes",
+   "nome": "test_rotas_novas_exigem_login_e_painel_exige_admin",
+   "resultado": "ignorado",
+   "motivo": "could not import 'fastapi': No module named 'fastapi'"
+  },
+  {
+   "arquivo": "tests.test_fase24",
+   "nome": "test_central_inclui_o_bloco",
+   "resultado": "ignorado",
+   "motivo": "could not import 'fastapi': No module named 'fastapi'"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_store_round_trip[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_transaction_rolls_back_everything[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_parallel_writers_keep_the_audit_chain[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_only_one_service_operates_the_wallet[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_lease_expires_when_the_owner_dies[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_cycle_emits_the_contract_events_live[postgres]",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_DATABASE_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_redis_wakes_another_process",
+   "resultado": "ignorado",
+   "motivo": "PALACIO_TEST_REDIS_URL ausente"
+  },
+  {
+   "arquivo": "tests.test_platform",
+   "nome": "test_dead_redis_never_breaks_the_system",
+   "resultado": "ignorado",
+   "motivo": "could not import 'redis': No module named 'redis'"
+  },
+  {
+   "arquivo": "tests.test_service_api",
+   "nome": "test_api",
+   "resultado": "ignorado",
+   "motivo": "could not import 'fastapi': No module named 'fastapi'"
+  },
+  {
+   "arquivo": "tests.test_service_api",
+   "nome": "test_langgraph_matches_pipeline",
+   "resultado": "ignorado",
+   "motivo": "could not import 'langgraph': No module named 'langgraph'"
+  }
+ ],
+ "falhas": []
+}

@@ -21,12 +21,7 @@ IDADE_COTACAO_MAX = timedelta(minutes=10)
 def problemas_de_dados(ctx: Context) -> list[str]:
     """Todas as verificações de integridade do mercado. Lista vazia = íntegro."""
     out = list(validar_candles(ctx, MIN_CANDLES))
-    velas = ctx.candles or []
-    if velas:
-        # candle incompleto/atual: volume zero na última vela com preço mexendo
-        ultima = velas[-1]
-        if math.isfinite(ultima.volume) and ultima.volume == 0 and len(velas) > 1 and velas[-2].volume > 0:
-            out.append("último candle sem volume (possivelmente incompleto)")
+    velas = ctx.candles or []     # (o teste de último candle sem volume passou a ser feito em validar_candles, 24-P)
     q = (ctx.quotes or {}).get(ctx.symbol)
     if q is None:
         out.append("sem cotação para o ativo")

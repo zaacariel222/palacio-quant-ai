@@ -12,13 +12,14 @@ from __future__ import annotations
 
 import math
 
-from palacio.data.binance import INTERVAL_MS
+from palacio.data.binance import INTERVAL_MS, find_gaps
 from palacio.orchestrator import analysts as A
 from palacio.orchestrator.analysts import Context, missing, report
 
 
 MIN_CANDLES = 100   # a maior janela usada pelo núcleo (SMA100); a produção entrega 200
-FATAIS = ("sem candles", "preço não finito", "duplicados", "fora de ordem", "no futuro", "insuficientes")
+FATAIS = ("sem candles", "preço não finito", "duplicados", "fora de ordem", "no futuro", "insuficientes",
+          "lacunas", "velho demais", "sem volume")   # 24-P: lacuna, dado velho e candle sem volume também invalidam o cálculo
 
 
 def validar_candles(ctx: Context, minimo: int = MIN_CANDLES) -> list[str]:
@@ -47,6 +48,10 @@ def validar_candles(ctx: Context, minimo: int = MIN_CANDLES) -> list[str]:
         problemas.append("candle no futuro")
     elif agora_ms - tempos[-1] > 3 * passo:
         problemas.append("último candle velho demais")
+    if find_gaps(velas[-200:], ctx.interval):                       # 24-P: a v2 da 24-M não via lacunas
+        problemas.append("lacunas nos candles")
+    if len(velas) > 1 and math.isfinite(velas[-1].volume) and velas[-1].volume == 0 and velas[-2].volume > 0:
+        problemas.append("último candle sem volume (possivelmente incompleto)")
     return problemas
 
 
@@ -86,6 +91,9 @@ def seguro(fn, ctx: Context):
 def oracle_regras_v2(ctx: Context):
     if not ctx.news:
         return missing(ctx, "ORACLE", "sem manchetes no período")
+    obrigatorios = ("category", "title", "source", "url")       # 24-P: manchete malformada derrubava a função (KeyError)
+    if any(not isinstance(i, dict) or any(not i.get(k) for k in obrigatorios) for i in ctx.news):
+        return missing(ctx, "ORACLE", "manchetes malformadas (campos obrigatórios ausentes): triagem por regras recusada")
     return A.oracle(ctx)
 
 
@@ -124,6 +132,19 @@ def _carteira_valida(fn, nome: str):
 USAM_CANDLES = ("atlas", "vision", "trend", "volume", "levels", "einstein", "chronos", "multiverse", "neural")
 
 
+def flow_v2(ctx: Context):
+    """FLOW endurecido (24-P): livro com valores não numéricos, NaN, negativos ou cruzado vira 'sem_dados' honesto, nunca exceção."""
+    from palacio.orchestrator.analysts import missing
+    try:
+        for lado in ("bids", "asks"):
+            for p, q in (ctx.book or {}).get(lado, []):
+                if not (math.isfinite(float(p)) and math.isfinite(float(q)) and float(p) > 0 and float(q) >= 0):
+                    return missing(ctx, "FLOW", "livro de ofertas com valores inválidos")
+    except (TypeError, ValueError):
+        return missing(ctx, "FLOW", "livro de ofertas ilegível (valores não numéricos)")
+    return A.flow(ctx)
+
+
 def funcoes_v2() -> dict:
     """Mapa nome -> função endurecida (SENTINEL/ORACLE/PULSE trocados; agentes de candles envolvidos)."""
     out = {n.upper(): endurecer(getattr(A, n)) for n in USAM_CANDLES}
@@ -131,6 +152,7 @@ def funcoes_v2() -> dict:
     out["MACRO"] = _exige_fonte(A.macro, "macro", "MACRO")
     for n in ("guardian", "capital", "shield"):
         out[n.upper()] = _carteira_valida(getattr(A, n), n.upper())
+    out["FLOW"] = flow_v2
     out["SENTINEL"] = sentinel_v2
     out["ORACLE"] = oracle_regras_v2
     out["PULSE"] = pulse_v2

@@ -1,0 +1,60 @@
+{
+ "ciclos": 500,
+ "ciclos_com_dado_ruim_injetado": 176,
+ "compras_em_ciclo_com_dado_ruim": 0,
+ "resultados": {
+  "processado": 471,
+  "ignorado": 29
+ },
+ "reunioes_gravadas": 471,
+ "reunioes_duplicadas": 0,
+ "fills": 1,
+ "auditoria_integra": true,
+ "chaves_na_janela": 100,
+ "contadores": {
+  "processados": 471,
+  "ignorados_duplicados": 0,
+  "ignorados_antigos": 29,
+  "recuperados_sem_reprocessar": 0,
+  "bloqueados_por_dados": 147,
+  "parados": 0,
+  "recuperacoes": 0,
+  "sondas_gratuitas": 0
+ },
+ "alertas_enviados": 147,
+ "alertas_suprimidos": 0,
+ "telegram_simulado": 147,
+ "tempo_por_ciclo_ms": {
+  "media": 716.9,
+  "p95": 904.5,
+  "max": 1195.1
+ },
+ "memoria_python_mb": {
+  "atual_em_20pct": 1.99,
+  "atual_no_fim": 2.08,
+  "pico": 17.36
+ },
+ "tamanho_arquivos_kb": {
+  "estado.json": 0.3,
+  "estado.json.bak": 0.3,
+  "idem.json": 3.6,
+  "idem.json.bak": 3.6,
+  "incidentes.db": 16.0,
+  "mega.db": 44.0,
+  "palacio.db": 33736.0,
+  "palacio.db-shm": 32.0,
+  "palacio.db-wal": 4055.7
+ },
+ "oracle": {
+  "estado": "DEGRADADO",
+  "motivo": "sem notícia nova; análises por regras, não apresentadas como IA"
+ },
+ "incidentes": {
+  "incidentes": 0,
+  "resolvidos": 0,
+  "nao_resolvidos": 0,
+  "assinaturas_recorrentes": 0,
+  "tempo_total_medio_s": null
+ },
+ "classificacao": "tempo real de máquina; ciclos simulados; mercado sintético (nunca prova de rentabilidade ou disponibilidade)"
+}

@@ -41,11 +41,11 @@ def diagnosticar(s: Sintoma) -> Diagnostico:
     if s.dependencia:
         grave = "CRITICA" if s.dependencia in ("banco", "dados_mercado") else "MEDIA"
         return Diagnostico(f"dependencia_indisponivel:{s.dependencia}", grave, "reconectar_dependencia", afetados_por(s.dependencia, s.agente))
-    if s.qualidade == "tokens" or "cota" in e or "quota" in e:
+    if s.qualidade == "tokens" or "cota" in e or "quota" in e or "orçamento" in e:
         return Diagnostico("cota_esgotada", "MEDIA", "modo_degradado_ate_virada", ())
     if s.qualidade == "formato_invalido" or "malformad" in e or "json" in e:
         return Diagnostico("resposta_malformada", "BAIXA", "reexecutar_ciclo_idempotente", ())
-    if "timeout" in e or "temporar" in e or "connection" in e:
+    if any(m in e for m in ("timeout", "temporar", "connection", "http 5", "http 429", "overload", "sobrecarga", "falha de rede")):   # 24-P: 5xx/429 também são transitórios
         return Diagnostico("falha_transitoria", "BAIXA", "reexecutar_ciclo_idempotente", ())
     if "checkpoint" in e or "arquivo incompleto" in e or "corrompid" in e:
         return Diagnostico("estado_corrompido", "ALTA", "restaurar_checkpoint", ())

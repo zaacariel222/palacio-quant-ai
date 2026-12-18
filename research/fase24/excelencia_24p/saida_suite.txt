@@ -1,0 +1,39 @@
+.................s...................................................... [ 14%]
+..............................................s......................... [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+...................................................................s.s.s [ 85%]
+.s.s.s.............ss...............................................ss.. [ 99%]
+...                                                                      [100%]
+============================== warnings summary ===============================
+tests/test_fase24m_laboratorio.py::test_treinamento_antes_e_depois
+  C:\Users\rhmen\AppData\Local\Temp\claude\s\429343612289\scratchpad\fase24j\src\palacio\quant\neural.py:23: RuntimeWarning: divide by zero encountered in scalar divide
+    rows.append((rsi(list(close[i - 29:i + 1])) / 100, (fast - slow) / close[i],
+
+tests/test_fase24p_protocolo.py::teste_valido
+  C:\Users\rhmen\AppData\Local\Temp\claude\s\429343612289\scratchpad\audit\.venv\Lib\site-packages\_pytest\python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_fase24p_protocolo.py::teste_valido returned <class 'palacio.homologacao.protocolo.Preregistro'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_access.py:8: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase064_multiusuario.py:10: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase10_testnet.py:13: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase16_telegram.py:7: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase18_19.py:9: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase063_agentes.py:198: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_fase24.py:56: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_platform.py:20: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:38: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:48: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:56: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:67: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:74: PALACIO_TEST_DATABASE_URL ausente
+SKIPPED [1] tests\test_platform.py:282: PALACIO_TEST_REDIS_URL ausente
+SKIPPED [1] tests\test_platform.py:294: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests\test_service_api.py:64: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests\test_service_api.py:102: could not import 'langgraph': No module named 'langgraph'
+495 passed, 17 skipped, 2 warnings in 227.14s (0:03:47)
