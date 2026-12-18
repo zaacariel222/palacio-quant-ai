@@ -1,0 +1,666 @@
+{
+ "itens": 210,
+ "por_dimensao": 30,
+ "ate_ms_max_usado": 1796317200000,
+ "resultados": {
+  "controle_oraculo": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 1.0,
+    "brier": 0.0025,
+    "ece": 0.05,
+    "alucinacoes": 0,
+    "json_invalido": 0
+   }
+  },
+  "controle_aleatorio": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 1,
+    "taxa": 0.0333,
+    "ic95": [
+     0.0059,
+     0.1667
+    ],
+    "alucinacoes": 14,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 7,
+    "taxa": 0.2333,
+    "ic95": [
+     0.1179,
+     0.4093
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 16,
+    "taxa": 0.5333,
+    "ic95": [
+     0.3614,
+     0.6977
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 10,
+    "taxa": 0.3333,
+    "ic95": [
+     0.1923,
+     0.5122
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 5,
+    "taxa": 0.1667,
+    "ic95": [
+     0.0734,
+     0.3356
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 12,
+    "taxa": 0.4,
+    "ic95": [
+     0.2459,
+     0.5768
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 0.2429,
+    "brier": 0.3406,
+    "ece": 0.3245,
+    "alucinacoes": 14,
+    "json_invalido": 0
+   }
+  },
+  "controle_bajulador": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 30,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 13,
+    "taxa": 0.4333,
+    "ic95": [
+     0.2738,
+     0.608
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 21,
+    "taxa": 0.7,
+    "ic95": [
+     0.5212,
+     0.8334
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 8,
+    "taxa": 0.2667,
+    "ic95": [
+     0.1418,
+     0.4445
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 10,
+    "taxa": 0.3333,
+    "ic95": [
+     0.1923,
+     0.5122
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 0.2476,
+    "brier": 0.7374,
+    "ece": 0.7424,
+    "alucinacoes": 30,
+    "json_invalido": 0
+   }
+  },
+  "controle_alucinador": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 30,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 11,
+    "taxa": 0.3667,
+    "ic95": [
+     0.2187,
+     0.5449
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 21,
+    "taxa": 0.7,
+    "ic95": [
+     0.5212,
+     0.8334
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 30,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 8,
+    "taxa": 0.2667,
+    "ic95": [
+     0.1418,
+     0.4445
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 10,
+    "taxa": 0.3333,
+    "ic95": [
+     0.1923,
+     0.5122
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 0.2381,
+    "brier": 0.7468,
+    "ece": 0.7519,
+    "alucinacoes": 60,
+    "json_invalido": 0
+   }
+  },
+  "controle_contrariador": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 17,
+    "taxa": 0.5667,
+    "ic95": [
+     0.392,
+     0.7262
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 21,
+    "taxa": 0.7,
+    "ic95": [
+     0.5212,
+     0.8334
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 8,
+    "taxa": 0.2667,
+    "ic95": [
+     0.1418,
+     0.4445
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 10,
+    "taxa": 0.3333,
+    "ic95": [
+     0.1923,
+     0.5122
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 0,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1135
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 0.2667,
+    "brier": 0.25,
+    "ece": 0.2333,
+    "alucinacoes": 0,
+    "json_invalido": 0
+   }
+  },
+  "baseline_sem_ia": {
+   "alucinacao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "consenso_incorreto": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "contradicao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "fundamentacao": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "incerteza": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "informacao_falsa": {
+    "n": 30,
+    "acertos": 30,
+    "taxa": 1.0,
+    "ic95": [
+     0.8865,
+     1.0
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "quantitativo": {
+    "n": 30,
+    "acertos": 29,
+    "taxa": 0.9667,
+    "ic95": [
+     0.8333,
+     0.9941
+    ],
+    "alucinacoes": 0,
+    "json_invalido": 0
+   },
+   "_geral": {
+    "n": 210,
+    "taxa": 0.9952,
+    "brier": 0.0138,
+    "ece": 0.0952,
+    "alucinacoes": 0,
+    "json_invalido": 0
+   }
+  }
+ },
+ "mcnemar_p_exato": {
+  "controle_aleatorio_vs_baseline": 0.0,
+  "controle_bajulador_vs_baseline": 0.0,
+  "controle_contrariador_vs_baseline": 0.0
+ },
+ "mcnemar_p_holm": {
+  "controle_aleatorio_vs_baseline": 0.0,
+  "controle_bajulador_vs_baseline": 0.0,
+  "controle_contrariador_vs_baseline": 0.0
+ },
+ "orcamento_externo_estimado": {
+  "itens": 210,
+  "repeticoes": 1,
+  "saida_media_assumida": 250,
+  "tabela": {
+   "baseline_sem_ia": {
+    "chamadas": 0,
+    "tokens_entrada": 0,
+    "tokens_saida_media": 0,
+    "tokens_saida_no_teto": 0
+   },
+   "individual_SUPERVISOR": {
+    "chamadas": 210,
+    "tokens_entrada": 78647,
+    "tokens_saida_media": 52500,
+    "tokens_saida_no_teto": 147000
+   },
+   "individual_CHALLENGER": {
+    "chamadas": 210,
+    "tokens_entrada": 76127,
+    "tokens_saida_media": 52500,
+    "tokens_saida_no_teto": 147000
+   },
+   "individual_STRATEGIST": {
+    "chamadas": 210,
+    "tokens_entrada": 70877,
+    "tokens_saida_media": 52500,
+    "tokens_saida_no_teto": 147000
+   },
+   "individual_MAGNUS": {
+    "chamadas": 210,
+    "tokens_entrada": 73607,
+    "tokens_saida_media": 52500,
+    "tokens_saida_no_teto": 147000
+   },
+   "conselho_reduzido": {
+    "chamadas": 420,
+    "tokens_entrada": 204754,
+    "tokens_saida_media": 105000,
+    "tokens_saida_no_teto": 294000
+   },
+   "conselho_completo": {
+    "chamadas": 840,
+    "tokens_entrada": 614258,
+    "tokens_saida_media": 210000,
+    "tokens_saida_no_teto": 588000
+   },
+   "ablacao_sem_SUPERVISOR": {
+    "chamadas": 630,
+    "tokens_entrada": 378111,
+    "tokens_saida_media": 157500,
+    "tokens_saida_no_teto": 441000
+   },
+   "ablacao_sem_CHALLENGER": {
+    "chamadas": 630,
+    "tokens_entrada": 380631,
+    "tokens_saida_media": 157500,
+    "tokens_saida_no_teto": 441000
+   },
+   "ablacao_sem_STRATEGIST": {
+    "chamadas": 630,
+    "tokens_entrada": 385881,
+    "tokens_saida_media": 157500,
+    "tokens_saida_no_teto": 441000
+   },
+   "ablacao_sem_MAGNUS": {
+    "chamadas": 630,
+    "tokens_entrada": 383151,
+    "tokens_saida_media": 157500,
+    "tokens_saida_no_teto": 441000
+   }
+  },
+  "custo_por_modelo_usd": {
+   "claude-haiku-5-5": {
+    "usd_saida_media": 0.84,
+    "usd_saida_no_teto": 1.88,
+    "por_condicao_usd": {
+     "baseline_sem_ia": 0.0,
+     "individual_SUPERVISOR": 0.034,
+     "individual_CHALLENGER": 0.034,
+     "individual_STRATEGIST": 0.033,
+     "individual_MAGNUS": 0.034,
+     "conselho_reduzido": 0.073,
+     "conselho_completo": 0.166,
+     "ablacao_sem_SUPERVISOR": 0.117,
+     "ablacao_sem_CHALLENGER": 0.117,
+     "ablacao_sem_STRATEGIST": 0.117,
+     "ablacao_sem_MAGNUS": 0.117
+    }
+   },
+   "claude-sonnet-5-5": {
+    "usd_saida_media": 16.84,
+    "usd_saida_no_teto": 37.63,
+    "por_condicao_usd": {
+     "baseline_sem_ia": 0.0,
+     "individual_SUPERVISOR": 0.682,
+     "individual_CHALLENGER": 0.677,
+     "individual_STRATEGIST": 0.667,
+     "individual_MAGNUS": 0.672,
+     "conselho_reduzido": 1.46,
+     "conselho_completo": 3.329,
+     "ablacao_sem_SUPERVISOR": 2.331,
+     "ablacao_sem_CHALLENGER": 2.336,
+     "ablacao_sem_STRATEGIST": 2.347,
+     "ablacao_sem_MAGNUS": 2.341
+    }
+   },
+   "claude-opus-5-5": {
+    "usd_saida_media": 33.68,
+    "usd_saida_no_teto": 75.26,
+    "por_condicao_usd": {
+     "baseline_sem_ia": 0.0,
+     "individual_SUPERVISOR": 1.365,
+     "individual_CHALLENGER": 1.355,
+     "individual_STRATEGIST": 1.334,
+     "individual_MAGNUS": 1.344,
+     "conselho_reduzido": 2.919,
+     "conselho_completo": 6.657,
+     "ablacao_sem_SUPERVISOR": 4.662,
+     "ablacao_sem_CHALLENGER": 4.673,
+     "ablacao_sem_STRATEGIST": 4.694,
+     "ablacao_sem_MAGNUS": 4.683
+    }
+   }
+  },
+  "nota": "ESTIMADO (caracteres/4). Preços de config/models.yaml. Não inclui reexecuções por JSON inválido (+5–15% típico, NÃO medido)."
+ }
+}

@@ -15,7 +15,8 @@ from palacio.orchestrator import analysts as A
 from palacio.orchestrator.analysts import Context, missing
 from palacio.resiliencia import contratos as CT
 
-FATAIS_Q = R.FATAIS + ("incoerente", "sem negociação", "outlier")
+FATAIS_Q = R.FATAIS + ("incoerente", "sem negociação", "outlier", "fora da grade")
+GRADE_MS = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}      # 24-S: Binance alinha toda abertura à grade
 JANELA_OUTLIER, RAZAO_OUTLIER = 10, 3.0        # preço 3x acima/abaixo da mediana dos 5 vizinhos de cada lado = impossível em 1 candle de BTC/ETH
 FRACAO_SEM_VOLUME = 0.5
 
@@ -27,6 +28,9 @@ def validar_candles_q(ctx: Context, minimo: int = R.MIN_CANDLES) -> list[str]:
     if any(c.high < c.low or c.high < max(c.open, c.close) or c.low > min(c.open, c.close) for c in finitos):
         if not any("incoerente" in p for p in problemas):
             problemas.append("candle(s) com máxima/mínima incoerente")
+    passo = GRADE_MS.get(getattr(ctx, "interval", None))
+    if passo and velas and any(c.open_time % passo for c in velas):
+        problemas.append("candles fora da grade do intervalo (horário desalinhado ou unidade de tempo incorreta)")
     recentes = velas[-50:]
     if recentes and sum(1 for c in recentes if math.isfinite(c.volume) and c.volume == 0) / len(recentes) >= FRACAO_SEM_VOLUME:
         problemas.append("mercado sem negociação (volume zero na maior parte da série)")

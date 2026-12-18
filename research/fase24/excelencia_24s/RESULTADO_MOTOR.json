@@ -1,0 +1,104 @@
+{
+ "base/FULL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 287.8,
+  "ms_desvio": 7.5,
+  "ms_min": 281.4,
+  "ms_max": 302.0,
+  "ms_p95_media": 357.4,
+  "commits_ciclo": 187.1,
+  "gravacoes_agent_state_ciclo": 90.0,
+  "selects_agent_state_ciclo": 115.0,
+  "sql_total_ciclo": 494.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ },
+ "leitura/FULL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 235.0,
+  "ms_desvio": 5.2,
+  "ms_min": 227.1,
+  "ms_max": 241.8,
+  "ms_p95_media": 292.1,
+  "commits_ciclo": 187.1,
+  "gravacoes_agent_state_ciclo": 90.0,
+  "selects_agent_state_ciclo": 0.0,
+  "sql_total_ciclo": 379.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ },
+ "coalescido/FULL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 292.0,
+  "ms_desvio": 129.9,
+  "ms_min": 211.8,
+  "ms_max": 547.4,
+  "ms_p95_media": 372.2,
+  "commits_ciclo": 167.1,
+  "gravacoes_agent_state_ciclo": 70.0,
+  "selects_agent_state_ciclo": 0.0,
+  "sql_total_ciclo": 359.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ },
+ "atomico/FULL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 224.3,
+  "ms_desvio": 75.0,
+  "ms_min": 170.6,
+  "ms_max": 363.9,
+  "ms_p95_media": 278.5,
+  "commits_ciclo": 97.0,
+  "gravacoes_agent_state_ciclo": 70.0,
+  "selects_agent_state_ciclo": 0.0,
+  "sql_total_ciclo": 359.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ },
+ "base/NORMAL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 154.0,
+  "ms_desvio": 0.8,
+  "ms_min": 153.1,
+  "ms_max": 155.0,
+  "ms_p95_media": 191.0,
+  "commits_ciclo": 187.1,
+  "gravacoes_agent_state_ciclo": 90.0,
+  "selects_agent_state_ciclo": 115.0,
+  "sql_total_ciclo": 494.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ },
+ "atomico/NORMAL": {
+  "repeticoes": 5,
+  "ciclos": 100,
+  "ms_media": 109.2,
+  "ms_desvio": 1.7,
+  "ms_min": 107.8,
+  "ms_max": 112.3,
+  "ms_p95_media": 146.8,
+  "commits_ciclo": 97.0,
+  "gravacoes_agent_state_ciclo": 70.0,
+  "selects_agent_state_ciclo": 0.0,
+  "sql_total_ciclo": 359.4,
+  "auditoria_integra_em_todas": true,
+  "reunioes_por_rodada": [
+   100
+  ]
+ }
+}

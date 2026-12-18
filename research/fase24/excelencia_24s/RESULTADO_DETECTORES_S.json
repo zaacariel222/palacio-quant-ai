@@ -1,0 +1,180 @@
+{
+ "a_causa_dos_10_3_pct": {
+  "total": 600,
+  "corruptor_criou_lacuna_real": 563,
+  "corruptor_so_encurtou_a_janela": 37,
+  "v1_flag_com_lacuna_real": 563,
+  "v1_flag_sem_lacuna_real": 0,
+  "v1_nao_flag_com_lacuna_real": 0,
+  "v3_flag_com_lacuna_real": 563,
+  "v3_flag_sem_lacuna_real": 0,
+  "v3_nao_flag_com_lacuna_real": 0,
+  "v4_flag_com_lacuna_real": 563,
+  "v4_flag_sem_lacuna_real": 0,
+  "v4_nao_flag_com_lacuna_real": 0,
+  "taxa_corruptor_nao_criou_lacuna": 0.0617,
+  "recall_v1_sobre_lacunas_reais": 1.0,
+  "recall_v3_sobre_lacunas_reais": 1.0,
+  "recall_v4_sobre_lacunas_reais": 1.0,
+  "janelas_sem_lacuna_que_o_v4_sinalizou": 0
+ },
+ "b1_regimes_janelas_limpas": {
+  "queda": {
+   "janelas": 510,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  },
+  "vol_alta": {
+   "janelas": 640,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  },
+  "alta": {
+   "janelas": 522,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  },
+  "vol_media": {
+   "janelas": 641,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  },
+  "lateral": {
+   "janelas": 891,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  },
+  "vol_baixa": {
+   "janelas": 642,
+   "v1_falso_positivo": 0,
+   "v3_falso_positivo": 0,
+   "v4_falso_positivo": 0,
+   "taxa_fp_v1": 0.0,
+   "taxa_fp_v3": 0.0,
+   "taxa_fp_v4": 0.0
+  }
+ },
+ "b2_eventos_extremos_reais": {
+  "janelas": 280,
+  "v1_bloqueou_evento_real": 0,
+  "v3_bloqueou_evento_real": 0,
+  "v4_bloqueou_evento_real": 0,
+  "exemplos_bloqueados_v4": []
+ },
+ "b3_dados_atrasados_horas_de_atraso": {
+  "0": {
+   "v1": 0.0,
+   "v3": 0.0,
+   "v4": 0.0
+  },
+  "1": {
+   "v1": 0.0,
+   "v3": 0.0,
+   "v4": 0.0
+  },
+  "2": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "3": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "6": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "24": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  }
+ },
+ "b4_inconsistencias_temporais_taxa_de_deteccao": {
+  "desalinhado_30min": {
+   "v1": 0.0,
+   "v3": 0.0,
+   "v4": 1.0
+  },
+  "unidade_em_segundos": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "trecho_invertido": {
+   "v1": 1.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "ultimo_repetido": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "trecho_volta_3h": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  },
+  "janela_do_futuro_+5d": {
+   "v1": 0.0,
+   "v3": 1.0,
+   "v4": 1.0
+  }
+ },
+ "b5_historico_real": {
+  "BTCUSDT": {
+   "candles": 81564,
+   "lacunas_reais": 28,
+   "duplicados": 0
+  },
+  "ETHUSDT": {
+   "candles": 81564,
+   "lacunas_reais": 28,
+   "duplicados": 0
+  },
+  "BNBUSDT": {
+   "candles": 79627,
+   "lacunas_reais": 27,
+   "duplicados": 0
+  },
+  "ADAUSDT": {
+   "candles": 75772,
+   "lacunas_reais": 25,
+   "duplicados": 0
+  },
+  "SOLUSDT": {
+   "candles": 55510,
+   "lacunas_reais": 10,
+   "duplicados": 0
+  },
+  "XRPUSDT": {
+   "candles": 75360,
+   "lacunas_reais": 25,
+   "duplicados": 0
+  }
+ }
+}

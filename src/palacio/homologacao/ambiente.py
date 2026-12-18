@@ -131,6 +131,7 @@ class Ambiente:
     versao: str = "v4"
     quarentenas: list = field(default_factory=list)         # bancos auxiliares corrompidos preservados em quarentena
     indice_reunioes: bool = True                            # 24-R: índice em memória das reuniões gravadas (False = consulta LIKE original, para comparação)
+    motor: str = "base"                                     # 24-S: persistência do estado dos agentes: base | leitura | coalescido | atomico (ciclo_unico foi REPROVADO: deadlock, ver docs/fase-24s)
     sincrono: str = "FULL"                                  # 24-R: PRAGMA synchronous do banco experimental (FULL = durabilidade integral; NORMAL só medido, nunca padrão)
 
     def __post_init__(self):
@@ -152,6 +153,9 @@ class Ambiente:
             self.store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0}})
         self.gateway = Gateway(ROOT / "config/models.yaml", self.store, provs, max_daily_usd=2.0)
         self.pipe = PipelineHomologacao(load_agents(ROOT / "config"), self.gateway, self.broker, self.store, self.regras)
+        if self.motor in ("leitura", "coalescido", "atomico"):
+            from palacio.aprimoramento.office_s import OfficeS
+            self.pipe.office = OfficeS(self.store, self.pipe.agents, self.gateway, motor=self.motor)
         self.pipe.v3 = M.funcoes_v4() if self.versao == "v4" else M.funcoes_v3()      # 24-Q: v4 é o padrão; v3 mantida para comparação
         self.central = MON.Central(clock=self.clock)
         self.alertas = AL.Alertas(enviar=self.telegram.append, clock=self.clock, janela_s=0.0)
@@ -355,4 +359,6 @@ class Ambiente:
 
     def fechar(self) -> None:
         """Libera a trava de escritor (processo que morre a libera sozinho; este método é para encerramento limpo)."""
+        if hasattr(self.pipe.office, "fechar"):
+            self.pipe.office.fechar()                          # 24-S: descarrega o que o motor "coalescido" ainda guarda só no cache
         self.trava.liberar()

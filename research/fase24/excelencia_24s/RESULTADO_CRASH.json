@@ -1,0 +1,227 @@
+{
+ "base@emit3": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 1,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "base@emit40": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 15,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "base@emit100": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 12,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "base@emit350": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 23,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "base@emit560": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 22,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "leitura@emit3": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 1,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "leitura@emit40": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 15,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "leitura@emit100": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 12,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "leitura@emit350": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 23,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "leitura@emit560": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 22,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "coalescido@emit3": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 1,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "coalescido@emit40": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 15,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "coalescido@emit100": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 12,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "coalescido@emit350": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 23,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "coalescido@emit560": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 22,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "atomico@emit3": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 0,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "atomico@emit40": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 15,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "atomico@emit100": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 12,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "atomico@emit350": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 22,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "atomico@emit560": {
+  "filho_morreu_codigo": 9,
+  "auditoria_integra": true,
+  "reunioes": 8,
+  "reunioes_unicas": 8,
+  "seq_estritamente_crescente": true,
+  "agentes_presos_antes_da_recuperacao": 22,
+  "agentes_presos_depois": 0,
+  "ordens": 1,
+  "ok": true
+ },
+ "_resumo": {
+  "casos": 20,
+  "ok": 20,
+  "queda_real_confirmada": 20
+ }
+}

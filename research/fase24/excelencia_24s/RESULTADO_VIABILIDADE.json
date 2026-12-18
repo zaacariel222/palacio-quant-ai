@@ -1,0 +1,138 @@
+{
+ "premissas": {
+  "vps_brl_mes": 108.99,
+  "cambio_implicito": 5.72,
+  "ia_teto_usd_mes": 5.0,
+  "custo_por_lado": 0.0015,
+  "ops_mes": 20,
+  "posicao_max": 0.1,
+  "exposicao_max": 0.3,
+  "nota": "premissas herdadas de 24-M/24-P; câmbio e preço futuro da VPS NÃO VERIFICADOS; nenhuma é projeção de rentabilidade"
+ },
+ "com_ia_paga_no_teto": [
+  {
+   "capital_brl": 500,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 1.5,
+   "custo_total_mensal_brl": 139.09,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 27.82,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 92.73,
+   "retorno_bruto_minimo_ano_composto_pct": 1801.5
+  },
+  {
+   "capital_brl": 2000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 6.0,
+   "custo_total_mensal_brl": 143.59,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 7.18,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 23.93,
+   "retorno_bruto_minimo_ano_composto_pct": 129.8
+  },
+  {
+   "capital_brl": 10000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 30.0,
+   "custo_total_mensal_brl": 167.59,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 1.68,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 5.59,
+   "retorno_bruto_minimo_ano_composto_pct": 22.1
+  },
+  {
+   "capital_brl": 50000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 150.0,
+   "custo_total_mensal_brl": 287.59,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.58,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.92,
+   "retorno_bruto_minimo_ano_composto_pct": 7.1
+  },
+  {
+   "capital_brl": 100000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 300.0,
+   "custo_total_mensal_brl": 437.59,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.44,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.46,
+   "retorno_bruto_minimo_ano_composto_pct": 5.4
+  },
+  {
+   "capital_brl": 500000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 28.6,
+   "custo_negociacao_brl_20ops": 1500.0,
+   "custo_total_mensal_brl": 1637.59,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.33,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.09,
+   "retorno_bruto_minimo_ano_composto_pct": 4.0
+  }
+ ],
+ "sem_ia_paga": [
+  {
+   "capital_brl": 500,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 1.5,
+   "custo_total_mensal_brl": 110.49,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 22.1,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 73.66,
+   "retorno_bruto_minimo_ano_composto_pct": 997.7
+  },
+  {
+   "capital_brl": 2000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 6.0,
+   "custo_total_mensal_brl": 114.99,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 5.75,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 19.16,
+   "retorno_bruto_minimo_ano_composto_pct": 95.6
+  },
+  {
+   "capital_brl": 10000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 30.0,
+   "custo_total_mensal_brl": 138.99,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 1.39,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 4.63,
+   "retorno_bruto_minimo_ano_composto_pct": 18.0
+  },
+  {
+   "capital_brl": 50000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 150.0,
+   "custo_total_mensal_brl": 258.99,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.52,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.73,
+   "retorno_bruto_minimo_ano_composto_pct": 6.4
+  },
+  {
+   "capital_brl": 100000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 300.0,
+   "custo_total_mensal_brl": 408.99,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.41,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.36,
+   "retorno_bruto_minimo_ano_composto_pct": 5.0
+  },
+  {
+   "capital_brl": 500000,
+   "custo_fixo_vps_brl": 108.99,
+   "custo_ia_brl": 0.0,
+   "custo_negociacao_brl_20ops": 1500.0,
+   "custo_total_mensal_brl": 1608.99,
+   "retorno_bruto_minimo_mes_pct_do_patrimonio": 0.32,
+   "retorno_bruto_minimo_mes_pct_do_capital_exposto_max": 1.07,
+   "retorno_bruto_minimo_ano_composto_pct": 3.9
+  }
+ ],
+ "capital_para_custo_fixo_de_1pct_ao_mes_sem_ia": 10899,
+ "capital_para_custo_fixo_de_0_1pct_ao_mes_sem_ia": 108990
+}
