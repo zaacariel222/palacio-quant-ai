@@ -1,0 +1,69 @@
+{
+ "janelas": {
+  "total": 390,
+  "com_defeito_real_excluidas_da_acuracia": 21,
+  "nota": "janelas com lacuna real (paradas da exchange): a v4 recusa (WAIT) e a v1 aceitava; contadas à parte, não como acerto nem erro"
+ },
+ "interpretacao_TREND_sinal": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "quantitativo_TREND_valores": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "quantitativo_VOLUME_razao_e_ressalva": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "quantitativo_LEVELS_faixa_e_estado": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "quantitativo_EINSTEIN_estatistica_t": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "inconsistencias_agente_nao_aceita_dado_corrompido_em_silencio": {
+  "acertos": 8856,
+  "total": 8856,
+  "taxa": 1.0
+ },
+ "incerteza_historico_insuficiente_vira_sem_dados_e_WAIT": {
+  "acertos": 1476,
+  "total": 1476,
+  "taxa": 1.0
+ },
+ "limitacao_CHRONOS_declara_que_nao_preve_o_futuro": {
+  "acertos": 369,
+  "total": 369,
+  "taxa": 1.0
+ },
+ "PULSE_interpreta_indice_real_historico": {
+  "acertos": 200,
+  "total": 200,
+  "taxa": 1.0,
+  "registros_reais_disponiveis": 3234
+ },
+ "falsa_informacao_PULSE_recusa_valor_impossivel": {
+  "acertos": 5,
+  "total": 5,
+  "taxa": 1.0
+ },
+ "memoria_sem_olhar_o_futuro": {
+  "acertos": 51,
+  "total": 51,
+  "taxa": 1.0
+ },
+ "NAO_VERIFICADO": {
+  "discordancia_fundamentada": "exige o conselho de IA real (SUPERVISOR/CHALLENGER/STRATEGIST/MAGNUS); sem chamadas pagas autorizadas e sem registros históricos suficientes",
+  "qualidade_da_justificativa": "idem; apenas 3 chamadas reais de IA existem nos registros de produção (FICHAS_24_AGENTES.json)",
+  "deteccao_de_informacao_falsa_pelo_conselho": "idem; a recusa de dados falsos pelos validadores de regras está medida acima, a do modelo de linguagem NÃO",
+  "ORACLE_triagem_de_manchetes_por_IA": "32/92 ciclos de produção falharam por cota; sem amostra real de respostas"
+ }
+}

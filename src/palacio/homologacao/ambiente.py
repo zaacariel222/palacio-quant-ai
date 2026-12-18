@@ -130,6 +130,8 @@ class Ambiente:
     batimentos: dict = field(default_factory=dict)
     versao: str = "v4"
     quarentenas: list = field(default_factory=list)         # bancos auxiliares corrompidos preservados em quarentena
+    indice_reunioes: bool = True                            # 24-R: índice em memória das reuniões gravadas (False = consulta LIKE original, para comparação)
+    sincrono: str = "FULL"                                  # 24-R: PRAGMA synchronous do banco experimental (FULL = durabilidade integral; NORMAL só medido, nunca padrão)
 
     def __post_init__(self):
         self.pasta = Path(self.pasta)
@@ -137,6 +139,9 @@ class Ambiente:
         from palacio.homologacao.trava import TravaEscritor
         self.trava = TravaEscritor(self.pasta / "ESCRITOR.lock").adquirir()      # 24-Q: um único processo opera a pasta
         self.store = Store(self.pasta / "palacio.db")
+        if self.sincrono.upper() != "FULL":
+            self.store.db.execute(f"PRAGMA synchronous={ {'NORMAL': 'NORMAL', 'OFF': 'OFF'}[self.sincrono.upper()] }")
+        self._reunioes: dict | None = None
         eng = RiskEngine(limites())
         self.engine = eng
         self.broker = SimulatedBroker(eng, D("10000"), store=self.store)
@@ -194,6 +199,8 @@ class Ambiente:
     def _reuniao_existente(self, ctx) -> dict | None:
         """O banco é a fonte da verdade: se a reunião desta hora/ativo já está gravada, ela NÃO se repete (mesmo sem checkpoint)."""
         import json
+        if self.indice_reunioes:
+            return self._indice().get((ctx.now.isoformat(), ctx.symbol, ctx.interval))
         achou = self.store.db.execute("SELECT payload FROM audit WHERE event='meeting' AND payload LIKE ? AND payload LIKE ? "
                                       "ORDER BY id DESC LIMIT 1", (f'%"at": "{ctx.now.isoformat()}"%', f'%"symbol": "{ctx.symbol}"%'))
         for (corpo,) in achou:
@@ -201,6 +208,18 @@ class Ambiente:
             if m.get("interval") == ctx.interval:
                 return m
         return None
+
+    def _indice(self) -> dict:
+        """24-R: a consulta LIKE varria TODAS as reuniões a cada ciclo (O(n); 18 ms/ciclo após 300 ciclos e crescendo). O índice é montado UMA vez
+        a partir do banco (a fonte da verdade, relida após qualquer reinício) e atualizado a cada reunião gravada. Mesmo resultado, custo constante."""
+        if self._reunioes is None:
+            import json
+            self._reunioes = {}
+            for (corpo,) in self.store.db.execute("SELECT payload FROM audit WHERE event='meeting' ORDER BY id"):
+                m = json.loads(corpo)
+                if m.get("at") and m.get("symbol"):
+                    self._reunioes[(m["at"], m["symbol"], m.get("interval"))] = m          # a mais nova prevalece, como ORDER BY id DESC LIMIT 1
+        return self._reunioes
 
     def ciclo(self, ctx: Context) -> dict:
         if not ctx.candles:
@@ -244,6 +263,8 @@ class Ambiente:
             self.ck.salvar(est2)
             return {"resultado": "abortado", "motivo": f"{type(exc).__name__}: {exc}"}
         self.gancho("depois_do_pipeline")
+        if self.indice_reunioes and isinstance(reuniao, dict) and reuniao.get("at") and reuniao.get("symbol"):
+            self._indice()[(reuniao["at"], reuniao["symbol"], reuniao.get("interval"))] = reuniao
         self._observar(reuniao, ctx, problemas)
         self._conselho_em_sombra(ctx, reuniao)
         self._concluir(chave, mk, ot)

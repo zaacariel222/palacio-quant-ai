@@ -1,0 +1,126 @@
+{
+ "candles_lidos": {
+  "BTCUSDT": 81564,
+  "ETHUSDT": 81564,
+  "BNBUSDT": 79627,
+  "ADAUSDT": 75772,
+  "SOLUSDT": 55510,
+  "XRPUSDT": 75360
+ },
+ "ultimo_candle_lido": {
+  "BTCUSDT": "2026-12-11T23:00:00+00:00",
+  "ETHUSDT": "2026-12-11T23:00:00+00:00",
+  "BNBUSDT": "2026-12-11T23:00:00+00:00",
+  "ADAUSDT": "2026-12-11T23:00:00+00:00",
+  "SOLUSDT": "2026-12-11T23:00:00+00:00",
+  "XRPUSDT": "2026-12-11T23:00:00+00:00"
+ },
+ "janelas": 4627,
+ "matriz_confusao": {
+  "v1": {
+   "TP": 211,
+   "FP": 0,
+   "FN": 0,
+   "TN": 4416,
+   "taxa_falso_positivo": 0.0,
+   "taxa_falso_negativo": 0.0
+  },
+  "v3": {
+   "TP": 211,
+   "FP": 0,
+   "FN": 0,
+   "TN": 4416,
+   "taxa_falso_positivo": 0.0,
+   "taxa_falso_negativo": 0.0
+  },
+  "v4": {
+   "TP": 211,
+   "FP": 0,
+   "FN": 0,
+   "TN": 4416,
+   "taxa_falso_positivo": 0.0,
+   "taxa_falso_negativo": 0.0
+  }
+ },
+ "causas_flag_v4": {
+  "lacunas nos candles": 211
+ },
+ "causas_falso_positivo_v4": {},
+ "exemplos_falso_positivo_v4": [],
+ "extremos": {
+  "testados": 120,
+  "maior_movimento_pct": 33.7,
+  "bloqueados_indevidamente_v4": []
+ },
+ "injecao_em_dados_reais": {
+  "janelas_limpas_usadas": 300,
+  "taxa_de_deteccao_por_tipo": {
+   "nan": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "inf": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "negativo": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "zero": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "high_low": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "duplicado": {
+    "v1": 1.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "ordem": {
+    "v1": 1.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "volume_negativo": {
+    "v1": 0.0,
+    "v3": 1.0,
+    "v4": 1.0
+   },
+   "spike_alto": {
+    "v1": 0.0,
+    "v3": 0.0,
+    "v4": 1.0
+   },
+   "spike_baixo": {
+    "v1": 0.0,
+    "v3": 0.0,
+    "v4": 1.0
+   },
+   "lacuna": {
+    "v1": 0.897,
+    "v3": 0.897,
+    "v4": 0.897
+   },
+   "futuro": {
+    "v1": 1.0,
+    "v3": 1.0,
+    "v4": 1.0
+   }
+  }
+ },
+ "equivalencia_agentes": {
+  "janelas": 73,
+  "agentes_por_janela": 9,
+  "recusas_indevidas_v4": {},
+  "saidas_diferentes_da_v1": {}
+ }
+}

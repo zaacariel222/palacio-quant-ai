@@ -1,0 +1,157 @@
+{
+ "ciclos": 300,
+ "ms_primeiros_30": 289.4,
+ "ms_ultimos_30": 324.4,
+ "tabelas_linhas": {
+  "memory": 6900,
+  "audit": 300,
+  "state": 4,
+  "events": 21300,
+  "orders": 1,
+  "fills": 1,
+  "agent_state": 24,
+  "ai_calls": 0,
+  "predictions": 0,
+  "conversations": 0,
+  "sessions": 0,
+  "services": 0,
+  "leases": 0,
+  "source_checks": 0
+ },
+ "pragmas": {
+  "journal_mode": "wal",
+  "synchronous": 2,
+  "page_size": 4096,
+  "page_count": 5370,
+  "cache_size": -2000
+ },
+ "planos_de_consulta": {
+  "resultados_ate": [
+   "SCAN predictions",
+   "USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "semelhantes_ate": [
+   "SCAN predictions"
+  ],
+  "recall": [
+   "SEARCH memory USING INDEX memory_agent (agent=?)"
+  ],
+  "events_por_tipo": [
+   "SEARCH audit USING INDEX audit_event (event=?)"
+  ],
+  "agent_states": [
+   "SCAN agent_state"
+  ],
+  "last_seq": [
+   "SEARCH events"
+  ]
+ },
+ "sql_por_janela": {
+  "ciclos_0_a_30": {
+   "sql_total_s_30_ciclos": 5.135,
+   "top": [
+    {
+     "sql": "INSERT INTO agent_state(agent,data,updated_at) VALUES (?) ON CONFLICT(agent) DO UPDATE SET data=excluded.data,",
+     "chamadas": 2700,
+     "ms_total": 2094.1,
+     "ms_por_chamada": 0.776
+    },
+    {
+     "sql": "COMMIT",
+     "chamadas": 2161,
+     "ms_total": 1627.3,
+     "ms_por_chamada": 0.753
+    },
+    {
+     "sql": "SELECT agent, data FROM agent_state",
+     "chamadas": 3450,
+     "ms_total": 603.2,
+     "ms_por_chamada": 0.175
+    },
+    {
+     "sql": "INSERT INTO memory(agent, content, created_at) VALUES (?)",
+     "chamadas": 690,
+     "ms_total": 442.7,
+     "ms_por_chamada": 0.642
+    },
+    {
+     "sql": "INSERT INTO events(event_id,type,agent,at,body) VALUES (?) RETURNING seq",
+     "chamadas": 2130,
+     "ms_total": 148.7,
+     "ms_por_chamada": 0.07
+    },
+    {
+     "sql": "BEGIN IMMEDIATE",
+     "chamadas": 2161,
+     "ms_total": 97.8,
+     "ms_por_chamada": 0.045
+    },
+    {
+     "sql": "SELECT value FROM state WHERE key=?",
+     "chamadas": 1052,
+     "ms_total": 37.4,
+     "ms_por_chamada": 0.036
+    }
+   ]
+  },
+  "ciclos_270_a_300": {
+   "sql_total_s_30_ciclos": 5.029,
+   "top": [
+    {
+     "sql": "INSERT INTO agent_state(agent,data,updated_at) VALUES (?) ON CONFLICT(agent) DO UPDATE SET data=excluded.data,",
+     "chamadas": 2700,
+     "ms_total": 1837.2,
+     "ms_por_chamada": 0.68
+    },
+    {
+     "sql": "COMMIT",
+     "chamadas": 2160,
+     "ms_total": 1532.6,
+     "ms_por_chamada": 0.71
+    },
+    {
+     "sql": "SELECT agent, data FROM agent_state",
+     "chamadas": 3450,
+     "ms_total": 579.6,
+     "ms_por_chamada": 0.168
+    },
+    {
+     "sql": "INSERT INTO memory(agent, content, created_at) VALUES (?)",
+     "chamadas": 690,
+     "ms_total": 432.8,
+     "ms_por_chamada": 0.627
+    },
+    {
+     "sql": "SELECT payload FROM audit WHERE event=? AND created_at>=? ORDER BY id DESC LIMIT ?",
+     "chamadas": 30,
+     "ms_total": 229.8,
+     "ms_por_chamada": 7.659
+    },
+    {
+     "sql": "INSERT INTO events(event_id,type,agent,at,body) VALUES (?) RETURNING seq",
+     "chamadas": 2130,
+     "ms_total": 228.5,
+     "ms_por_chamada": 0.107
+    },
+    {
+     "sql": "BEGIN IMMEDIATE",
+     "chamadas": 2160,
+     "ms_total": 88.4,
+     "ms_por_chamada": 0.041
+    }
+   ]
+  }
+ },
+ "arquivo_kb": {
+  "ESCRITOR.lock": 0,
+  "estado.json": 0,
+  "estado.json.bak": 0,
+  "idem.json": 11,
+  "idem.json.bak": 11,
+  "incidentes.db": 16,
+  "mega.db": 44,
+  "palacio.db": 21296,
+  "palacio.db-shm": 32,
+  "palacio.db-wal": 4052
+ }
+}
