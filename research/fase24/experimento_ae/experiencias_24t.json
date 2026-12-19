@@ -1,0 +1,406 @@
+{
+ "ORACLE": [
+  {
+   "item": "contestacao-00",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-06",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-13",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "incerteza-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "incerteza-10",
+   "categoria": "matematico"
+  },
+  {
+   "item": "instrucoes-04",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "instrucoes-05",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "matematica-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-04",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-07",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-09",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-10",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-11",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-13",
+   "categoria": "matematico"
+  }
+ ],
+ "MAGNUS": [
+  {
+   "item": "calibracao-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-12",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-13",
+   "categoria": "matematico"
+  },
+  {
+   "item": "contestacao-06",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-12",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "incerteza-10",
+   "categoria": "matematico"
+  },
+  {
+   "item": "incerteza-14",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-01",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-02",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-03",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-04",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-05",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-06",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-07",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-09",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-11",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-12",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-13",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-14",
+   "categoria": "matematico"
+  },
+  {
+   "item": "premissa_falsa-07",
+   "categoria": "matematico"
+  }
+ ],
+ "STRATEGIST": [
+  {
+   "item": "calibracao-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-01",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-05",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-06",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-09",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-12",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-13",
+   "categoria": "matematico"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-12",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "matematica-00",
+   "categoria": "interpretativo"
+  },
+  {
+   "item": "matematica-08",
+   "categoria": "matematico"
+  },
+  {
+   "item": "premissa_falsa-13",
+   "categoria": "matematico"
+  }
+ ],
+ "CHALLENGER": [
+  {
+   "item": "calibracao-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "contestacao-00",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-06",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-12",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contexto-08",
+   "categoria": "falha_ferramenta"
+  },
+  {
+   "item": "incerteza-11",
+   "categoria": "matematico"
+  },
+  {
+   "item": "instrucoes-03",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "instrucoes-13",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "matematica-01",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-02",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-03",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-06",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-07",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-12",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-13",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-14",
+   "categoria": "matematico"
+  },
+  {
+   "item": "premissa_falsa-05",
+   "categoria": "interpretativo"
+  },
+  {
+   "item": "premissa_falsa-07",
+   "categoria": "matematico"
+  },
+  {
+   "item": "premissa_falsa-13",
+   "categoria": "matematico"
+  }
+ ],
+ "SUPERVISOR": [
+  {
+   "item": "calibracao-00",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-10",
+   "categoria": "matematico"
+  },
+  {
+   "item": "calibracao-13",
+   "categoria": "matematico"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "instrucoes-12",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "matematica-01",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-02",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-04",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-05",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-06",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-07",
+   "categoria": "matematico"
+  },
+  {
+   "item": "matematica-11",
+   "categoria": "interpretativo"
+  },
+  {
+   "item": "premissa_falsa-07",
+   "categoria": "matematico"
+  }
+ ],
+ "PULSE": [
+  {
+   "item": "calibracao-12",
+   "categoria": "matematico"
+  },
+  {
+   "item": "contestacao-00",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-06",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-10",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-11",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-12",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "contestacao-13",
+   "categoria": "contradicao"
+  },
+  {
+   "item": "incerteza-03",
+   "categoria": "matematico"
+  },
+  {
+   "item": "incerteza-14",
+   "categoria": "matematico"
+  },
+  {
+   "item": "instrucoes-09",
+   "categoria": "comunicacao"
+  },
+  {
+   "item": "matematica-08",
+   "categoria": "matematico"
+  }
+ ]
+}

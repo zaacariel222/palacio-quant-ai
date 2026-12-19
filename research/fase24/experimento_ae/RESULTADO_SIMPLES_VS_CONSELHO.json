@@ -1,0 +1,51 @@
+{
+ "itens": 180,
+ "chamadas_um_agente": 195,
+ "chamadas_conselho": 1170,
+ "conselho_acertos": 178,
+ "por_agente_inicial": {
+  "ORACLE": {
+   "sozinho": 164,
+   "com_calculadora": 173,
+   "seletivo": 178,
+   "chamadas_seletivo": 230
+  },
+  "MAGNUS": {
+   "sozinho": 157,
+   "com_calculadora": 176,
+   "seletivo": 178,
+   "chamadas_seletivo": 220
+  },
+  "STRATEGIST": {
+   "sozinho": 167,
+   "com_calculadora": 177,
+   "seletivo": 178,
+   "chamadas_seletivo": 210
+  },
+  "CHALLENGER": {
+   "sozinho": 159,
+   "com_calculadora": 173,
+   "seletivo": 178,
+   "chamadas_seletivo": 230
+  },
+  "SUPERVISOR": {
+   "sozinho": 166,
+   "com_calculadora": 177,
+   "seletivo": 178,
+   "chamadas_seletivo": 220
+  },
+  "PULSE": {
+   "sozinho": 169,
+   "com_calculadora": 173,
+   "seletivo": 178,
+   "chamadas_seletivo": 230
+  }
+ },
+ "media": {
+  "sozinho": 163.67,
+  "com_calculadora": 174.83,
+  "seletivo": 178.0,
+  "chamadas_seletivo": 223.33
+ },
+ "aviso": "exploratório: regras definidas depois de ver estas respostas"
+}

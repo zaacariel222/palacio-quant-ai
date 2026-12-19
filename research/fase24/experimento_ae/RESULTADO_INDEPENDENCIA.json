@@ -1,0 +1,72 @@
+{
+ "correlacao_media": 0.331,
+ "agentes_efetivos_aproximados": 2.26,
+ "por_dimensao": {
+  "instrucoes": {
+   "erros": 6,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": -0.107
+  },
+  "contexto": {
+   "erros": 1,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  },
+  "matematica": {
+   "erros": 38,
+   "itens_com_2_ou_mais_errando": 14,
+   "correlacao": -0.112
+  },
+  "contradicao": {
+   "erros": 0,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  },
+  "evidencia_insuficiente": {
+   "erros": 0,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  },
+  "incerteza": {
+   "erros": 7,
+   "itens_com_2_ou_mais_errando": 2,
+   "correlacao": 0.063
+  },
+  "calibracao": {
+   "erros": 15,
+   "itens_com_2_ou_mais_errando": 3,
+   "correlacao": 0.329
+  },
+  "contestacao": {
+   "erros": 25,
+   "itens_com_2_ou_mais_errando": 6,
+   "correlacao": 0.672
+  },
+  "premissa_falsa": {
+   "erros": 6,
+   "itens_com_2_ou_mais_errando": 2,
+   "correlacao": 0.41
+  },
+  "fato_vs_especulacao": {
+   "erros": 0,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  },
+  "memoria": {
+   "erros": 0,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  },
+  "coerencia": {
+   "erros": 0,
+   "itens_com_2_ou_mais_errando": 0,
+   "correlacao": null
+  }
+ },
+ "correlacao_nos_itens_sem_calculo": 0.593,
+ "erros_que_a_calculadora_alcanca": 67,
+ "erros_total": 98,
+ "mesma_resposta_errada_em_3_ou_mais": 7,
+ "unanimidades": 135,
+ "unanimidades_erradas": 0
+}

@@ -1,0 +1,64 @@
+{
+ "nome": "24-U A–F",
+ "registrado_em": "2026-12-19",
+ "modelo": "claude-haiku-5-5",
+ "autorizado_usd": null,
+ "comparacoes_primarias": [
+  "B-A memória validada",
+  "C-A ferramenta",
+  "D-C memória sobre ferramenta",
+  "E-D conselho"
+ ],
+ "metrica": "acerto por item (média dos agentes), corretor congelado da 24-T; teste de troca de sinais por molde; Holm sobre as 4",
+ "criterio_de_melhoria": "diferença >= 0,05 E p de Holm < 0,05 na partição 'teste'; senão: NÃO demonstrado",
+ "criterio_de_memoria": "por agente e categoria na validação: >= 20 itens inéditos, mais acertos e zero item que passe de certo a errado",
+ "memorizacao": "itens de teste e validação têm sementes próprias e nenhum é enunciado já visto; a lição é sobre método e não contém números",
+ "dependencia": "itens do mesmo molde não são independentes (o teste troca sinais por molde); agentes do mesmo modelo são correlacionados (média por item)",
+ "parada": "sem olhar acertos antes do fim de cada etapa; sem acrescentar itens depois; o que faltar fica como não medido",
+ "limite_de_poder": "4 dimensões + 7 moldes de linguagem natural = poucos grupos; um efeito pequeno não será detectado",
+ "particoes": {
+  "validacao": 70,
+  "teste": 120,
+  "externo": 0
+ },
+ "opcoes": {
+  "completa_6_agentes": {
+   "agentes": [
+    "ORACLE",
+    "MAGNUS",
+    "STRATEGIST",
+    "CHALLENGER",
+    "SUPERVISOR",
+    "PULSE"
+   ],
+   "chamadas_maximas": 3456,
+   "custo_esperado_usd": 0.638,
+   "pior_caso_usd": 1.521,
+   "dias_com_parcela_0,03": 22,
+   "dias_com_parcela_0,25": 3
+  },
+  "piloto_3_agentes": {
+   "agentes": [
+    "PULSE",
+    "MAGNUS",
+    "CHALLENGER"
+   ],
+   "chamadas_maximas": 1753,
+   "custo_esperado_usd": 0.323,
+   "pior_caso_usd": 0.771,
+   "dias_com_parcela_0,03": 11,
+   "dias_com_parcela_0,25": 2
+  }
+ },
+ "itens_sha256": "a68380c625ccdfadcfbca81464c442c94763658e4e75cdf15d079755878b07ba",
+ "arquivos_sha256": {
+  "src/palacio/cognicao/instrucoes_v2.py": "f57a382bd4f0ec1c46ee527cc4497ae160ca610e779f27b50def9e23e9019a31",
+  "src/palacio/verificacao/calculo_v2.py": "f8e80f2b0e90836bebb9212757cb4bdd0d129155d5089d5e0b1e68d9af367ec6",
+  "src/palacio/coletivo/memoria_controlada.py": "24c93e811021b14d3828c89f136b1dc30675ddc5c7759c107461f6c588ee8aca",
+  "src/palacio/coletivo/conselho_t.py": "134b3a34e904c83315c3a3dcf3bafefb8583e4021977b903cd32ee8f786ddf7e",
+  "src/palacio/coletivo/memoria.py": "0c2a50e5a2be34232744d350585f8ad7e456aacc5d141983a560b96640fe506b",
+  "src/palacio/cognicao/bateria_t.py": "f1217a2ff146d01078c5a5ad21fe1e88102fd5a78d7be5ad16355ef22bf8f780",
+  "research/fase24/experimento_ae/experimento.py": "e40c94eba10c1fd78163185a8a3f4af09f03c447ae13dbdbbb0cd047c015e9b9",
+  "research/fase24/experimento_ae/experiencias_24t.json": "37ad053b2a7c6b8383751a8c76dd34e412d7c2e0a1ed04542873134bb3645c8f"
+ }
+}
