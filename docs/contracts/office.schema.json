@@ -246,6 +246,11 @@
           "default": null,
           "title": "Next Run Note"
         },
+        "desatualizado": {
+          "default": false,
+          "title": "Desatualizado",
+          "type": "boolean"
+        },
         "unavailable_reason": {
           "anyOf": [
             {

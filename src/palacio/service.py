@@ -78,7 +78,9 @@ class Service:
         self.gateway = Gateway(config / "models.yaml", self.store,
                                max_daily_usd=float(env.get("PALACIO_AI_MAX_DAILY_USD") or 0),
                                max_monthly_usd=float(env.get("PALACIO_AI_MAX_MONTHLY_USD") or 0))
-        self.office = Office(self.store, self.agents, self.gateway, self.bus)
+        # 2 candles + 5 min sem execução: o estado gravado do agente é antigo, não atual
+        self.office = Office(self.store, self.agents, self.gateway, self.bus,
+                             stale_after_s=2 * INTERVAL_MS[self.interval] / 1000 + 300)
         self.owner = uuid4().hex
         self.lease = Lease(self.store.db, "carteira", self.owner)
         self._lease_lock, self._lease_users = threading.Lock(), 0
@@ -124,6 +126,7 @@ class Service:
         self._stop = threading.Event()
         self.last_progress = time.monotonic()
         self._protect_error = ""
+        self._ilegiveis: set[str] = set()
 
     # ---- escritor único ----
 
@@ -149,6 +152,8 @@ class Service:
             if mine:
                 if changed:
                     self.broker.reload()  # outro processo pode ter operado antes
+                    if self.contas:
+                        self.contas.recarregar()
                     self.office.recover()
                 self._lease_users += 1
         try:
@@ -221,6 +226,12 @@ class Service:
                 self.contas.proteger(self._quote)
             except Exception:  # nada nas contas pode impedir o stop-loss do sistema
                 log.exception("falha na proteção das carteiras de conta")
+            novas = self.contas.ilegiveis - self._ilegiveis
+            if novas:  # o dono precisa saber: essa carteira está sem stop-loss
+                self.office.emit(EventType.SYSTEM_HALTED, "SHIELD", status="blocked",
+                                 activity="Carteira de conta ilegível: sem stop-loss nem liquidação",
+                                 result=f"{len(novas)} carteira(s); verificar o arquivo e o backup")
+            self._ilegiveis = set(self.contas.ilegiveis)
         held = self._held()
         if not held:
             if self.store.get("liquidate", False):
@@ -274,7 +285,7 @@ class Service:
             self.contas.replicar(decision, quotes, now, equity, parado)
         if testnet and not (decision.action is Action.BUY and parado()):  # mesma decisão; o motor de risco de cada conta da Testnet decide de novo
             try:
-                for r in testnet.replicar(decision, quotes, now, equity):
+                for r in testnet.replicar(decision, quotes, now, equity, parado):
                     log.info("testnet: %s %s -> %s", r["acao"], r["symbol"], r["resultado"])
             except Exception:
                 log.exception("falha ao replicar a decisão na Testnet")
@@ -393,7 +404,7 @@ class Service:
         if not reconciliar:
             return None
         r = self.testnet.reconciliar_todas()
-        self.store.beat("testnet", "error" if r["divergentes"] else "ok", json.dumps(r))
+        self.store.beat("testnet", "error" if r["divergentes"] or r.get("ilegiveis") else "ok", json.dumps(r))
         return r
 
     def _monitor(self) -> None:
@@ -407,7 +418,9 @@ class Service:
                 log.warning("não foi possível conferir o relógio: %s", exc)
             try:
                 self.protect()
-                self.store.beat("monitor", "error" if self._protect_error else "ok", self._protect_error)
+                problema = self._protect_error or (
+                    f"{len(self._ilegiveis)} carteira(s) de conta ilegível(is)" if self._ilegiveis else "")
+                self.store.beat("monitor", "error" if problema else "ok", problema)
                 if self.stream:
                     self.store.beat("stream", "ok" if self.stream.healthy else "error",
                                     self.stream.last_error or f"reconexões: {self.stream.reconnects}")
@@ -494,7 +507,7 @@ class Service:
         self.bus.stop()
 
     # ---- comandos ----
-    def emergency_stop(self, by: str = "servidor", liquidate: bool = False) -> None:
+    def emergency_stop(self, by: str = "servidor", liquidate: bool = False) -> dict:
         """Bloqueia compras já. Com `liquidate`, o trabalhador encerra as posições simuladas."""
         with self.store.db.transaction():
             self.store.put("halt", True)
@@ -505,18 +518,36 @@ class Service:
                              activity="Parada de emergência acionada",
                              result="compras bloqueadas" + ("; posições serão encerradas" if liquidate else ""),
                              payload={"scope": "trading", "liquidate": liquidate})
-        if liquidate and self.contas:
-            self.contas.pedir_liquidacao()
+        falhas: list[str] = []
+        if self.contas:
+            try:
+                if liquidate:
+                    falhas = self.contas.pedir_liquidacao()
+                else:
+                    self.contas.todas()
+                    falhas = sorted(self.contas.ilegiveis)
+            except Exception:  # a parada do sistema já está gravada; a falha é informada, não escondida
+                log.exception("falha ao alcançar as carteiras de conta na parada")
+                falhas = ["todas"]
+        # Fatos para quem parou: liquidação pendente (inclusive pedida por outro operador), o que ficou de fora e se há
+        # trabalhador vivo para executar as saídas. A Testnet tem parada e liquidação próprias, por conta.
+        return {"halted": bool(self.store.get("halt", False)),
+                "liquidating": liquidate or bool(self.store.get("liquidate", False)),
+                "carteiras_com_falha": falhas, "trabalhador_ativo": self.worker_alive(), "testnet_liquidada": False}
 
-    def resume(self) -> None:
+    def worker_alive(self) -> bool:
+        item = self.store.services().get("worker")
+        return bool(item) and (utcnow() - datetime.fromisoformat(item["at"])).total_seconds() < BEAT_LIMIT
+
+    def resume(self) -> dict:
         problem = self.broker.reconcile()
         if problem:
             raise RuntimeError(f"não é possível retomar: {problem}")
         self.store.put("liquidate", False)
         self.store.put("halt", False)
-        if self.contas:
-            self.contas.retomar()
-        self.store.log("resume", {"at": utcnow().isoformat()})
+        paradas = self.contas.retomar() if self.contas else {}
+        self.store.log("resume", {"at": utcnow().isoformat(), "carteiras_paradas": len(paradas)})
+        return {"halted": False, "carteiras_paradas": paradas}
 
     # ---- leitura (qualquer processo) ----
     def portfolio(self, conta=None) -> dict:
@@ -524,7 +555,8 @@ class Service:
         saved = store.get("broker")
         current = saved["portfolio"] if saved else json.loads(
             json.dumps(asdict(broker.snapshot()), default=str))
-        return {**current, "mode": "simulacao", "halted": store.get("halt", False)}
+        halted = store.get("halt", False) or self.store.get("halt", False)  # a parada do sistema vale para as contas
+        return {**current, "mode": "simulacao", "halted": bool(halted)}
 
     def _patrimonio_contas(self) -> None:
         """Fase 09.4: curva de patrimônio de CADA conta (antes só a carteira do sistema tinha), uma vez por ciclo."""
@@ -585,6 +617,7 @@ class Service:
                 "slippage_paid": sum(float(f["slippage"]) for f in fills),
                 "ai_cost_usd": float(self.store.db.execute("SELECT COALESCE(SUM(cost_usd),0) FROM ai_calls")[0][0]),
                 "drawdown_pct": (peak - equity) / peak * 100 if peak else 0.0, "trades": len(fills),
+                "ai_cost_scope": "sistema",  # as contas não geram chamadas próprias: o custo é o total do sistema
                 "open_positions": positions, "halted": p["halted"], "mode": "simulacao",
                 "carteira": "conta" if conta else "sistema"}
 

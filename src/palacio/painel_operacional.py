@@ -156,7 +156,8 @@ def operational_health(svc, env=None, now: datetime | None = None) -> dict:
         "agentes": {
             # Fase 14.1: "funcionais" = execução concluída com sucesso no último ciclo ou executando agora.
             # Conectado sem execução, aguardando evento e indisponível são contados à parte (soma = 24).
-            "funcionais": _grupo(agents, "idle", "working"),
+            "funcionais": _grupo([a for a in agents if not a.get("desatualizado")], "idle", "working"),
+            "desatualizados": _grupo([a for a in agents if a.get("desatualizado")], *{a["status"] for a in agents}),
             "execucao_concluida": _grupo(agents, "idle"),
             "executando": _grupo(agents, "working"),
             "aguardando_evento": _grupo(agents, "waiting_event"),

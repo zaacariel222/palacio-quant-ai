@@ -263,7 +263,9 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         if not question:
             raise HTTPException(422, "mensagem vazia")
         chat_limit.check(principal.user_id)
-        return answer(svc, found, principal.user_id, question, allow_ai=principal.can("operador"))
+        # IA paga por conversa: mesma exigência dos demais comandos (operador com 2FA)
+        allow_ai = principal.can("operador") and (principal.mfa or not auth.require_mfa)
+        return answer(svc, found, principal.user_id, question, allow_ai=allow_ai)
 
     # ---- IA ----
     @api.get("/ai/config")
@@ -454,7 +456,9 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     @api.get("/risk")
     def risk():
         return {"limits": svc.limits.model_dump(mode="json"), "halted": svc.store.get("halt", False),
-                "liquidating": svc.store.get("liquidate", False)}
+                "liquidating": svc.store.get("liquidate", False),
+                "carteiras_liquidando": svc.contas.liquidando() if svc.contas else 0,
+                "trabalhador_ativo": svc.worker_alive()}
 
     @api.post("/risk/emergency-stop")
     def emergency_stop(request: StopRequest | None = None, principal: Principal = Depends(need("operador"))):
@@ -462,8 +466,8 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
         liquidate = bool(request and request.liquidate)
         if liquidate:
             auth.require(principal, "operador", mfa=True)
-        svc.emergency_stop(principal.user_id, liquidate)
-        return {"halted": True, "liquidating": liquidate}
+        result = svc.emergency_stop(principal.user_id, liquidate)
+        return {**result, "carteiras_com_falha": len(result["carteiras_com_falha"])}
 
     @api.get("/audit")
     def audit(event: str = "meeting", limit: int = Query(50, ge=1, le=500), principal: Principal = Depends(admin)):

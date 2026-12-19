@@ -42,6 +42,9 @@ TAXA_PCT = custos.TAXA_PCT + custos.DERRAPAGEM_PCT
 PREFIXO = "pq"                      # identifica as ordens do Palácio na corretora
 FINAIS = {"FILLED", "CANCELED", "REJECTED", "EXPIRED", "EXPIRED_IN_MATCH"}
 PENDENTES = ("enviando", "incerta", "aberta")
+SEM_CONCLUIR = ("nao_enviada", "rejeitada", "cancelada", "expirada", "parcial")  # encerrada sem vender tudo
+SAIDAS_DE_PROTECAO = ("stop_loss", "take_profit", "liquidacao")
+REPETIR_APOS_S = 60  # passado o recvWindow, a tentativa anterior não pode mais executar
 ORIGENS_TESTE = {"teste_controlado"}
 
 SCHEMA = (
@@ -272,7 +275,7 @@ class ContaTestnet:
         return out
 
     def executar(self, decision: Decision, quote: Quote, now: datetime, origem: str = "conselho",
-                 escala: Decimal | None = None) -> dict:
+                 escala: Decimal | None = None, parado=lambda: False) -> dict:
         """decisão → ajuste à carteira da conta → regras da corretora → motor de risco → registro → envio."""
         with self.lock:
             if not self.conectada:
@@ -281,6 +284,8 @@ class ContaTestnet:
                 return self._decidir(decision, origem, "ignorada", [f"{decision.action} não gera ordem"])
             dedupe = decision.dedupe_key or decision.id
             cid = client_id(self.conta, dedupe)
+            if origem in SAIDAS_DE_PROTECAO:
+                cid = self._nova_tentativa(dedupe, cid)
             if self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (cid,)):
                 return self._decidir(decision, origem, "recusada", ["ordem duplicada"], client_id=cid)
             if self._pendentes():
@@ -340,6 +345,9 @@ class ContaTestnet:
                     return self._decidir(ajustada, origem, "recusada", [f"saldo indisponível: {exc.message}"])
                 if livres.get(regras["quote"], ZERO) < qty * preco * (1 + TAXA_PCT / 100):
                     return self._decidir(ajustada, origem, "recusada", ["saldo de teste insuficiente na corretora"])
+            # relido agora: a parada (da conta ou do sistema) pode ter chegado durante as consultas à corretora
+            if comprando and (self.parada or parado()):
+                return self._decidir(ajustada, origem, "recusada", ["parada de emergência"], client_id=cid)
             side = "BUY" if comprando else "SELL"
             agora = utcnow().isoformat()
             with self.store.db.transaction():  # trava local gravada ANTES do envio
@@ -367,6 +375,19 @@ class ContaTestnet:
             self._registrar(cid, resposta, trades)
             return self._decidir(ajustada, origem, "enviada", [], client_id=cid, status=self._status(cid),
                                  order_id=resposta.get("orderId"), executada=resposta.get("executedQty"))
+
+    def _nova_tentativa(self, dedupe: str, cid: str) -> str:
+        """Stop-loss, alvo ou liquidação que não se concluiu (rede, recusa) precisa poder ser reenviado; com o mesmo
+        identificador a posição ficaria desprotegida para sempre. No máximo uma tentativa por minuto."""
+        n = 0
+        while True:
+            row = self.store.db.execute("SELECT status, criada_em FROM tn_ordens WHERE client_id=?", (cid,))
+            if not row or row[0][0] not in SEM_CONCLUIR:
+                return cid
+            if (utcnow() - datetime.fromisoformat(row[0][1])).total_seconds() < REPETIR_APOS_S:
+                return cid
+            n += 1
+            cid = client_id(self.conta, f"{dedupe}#{n}")
 
     def _status(self, cid: str) -> str:
         row = self.store.db.execute("SELECT status FROM tn_ordens WHERE client_id=?", (cid,))
@@ -650,6 +671,7 @@ class ContasTestnet:
         self._lock = threading.RLock()
         kw = {"clock": clock} if clock else {}
         self.publico = TestnetClient(transport=transport, **kw)
+        self.ilegiveis: set[str] = set()
 
     @classmethod
     def do_ambiente(cls, pasta: Path, oficiais: RiskLimits, env, transport=http) -> "ContasTestnet":
@@ -677,7 +699,12 @@ class ContasTestnet:
 
     def todas(self) -> list[ContaTestnet]:
         for f in sorted(self.pasta.glob("*.db")):
-            self._abrir(f.stem)
+            try:  # um banco ilegível não pode desligar a proteção das outras contas
+                self._abrir(f.stem)
+                self.ilegiveis.discard(f.stem)
+            except Exception:
+                self.ilegiveis.add(f.stem)
+                log.exception("conta da Testnet ilegível: %s", f.name)
         with self._lock:
             return list(self._abertas.values())
 
@@ -687,7 +714,7 @@ class ContasTestnet:
                      observed_at=utcnow(), source="binance spot testnet")
 
     def replicar(self, decision: Decision, quotes: Mapping[str, Quote], now: datetime,
-                 equity_sistema: Decimal) -> list[dict]:
+                 equity_sistema: Decimal, parado=lambda: False) -> list[dict]:
         """Decisão do conselho → cada conta conectada com execução automática ligada."""
         if not self.disponivel or decision.action not in (Action.BUY, Action.SELL, Action.CLOSE):
             return []
@@ -709,7 +736,7 @@ class ContasTestnet:
                         continue
                     eq = conta.equity({s: quote.price for s in [decision.symbol]}) or conta.carteira().cash
                     escala = eq / equity_sistema
-                out.append(conta.executar(decision, quote, now, "conselho", escala))
+                out.append(conta.executar(decision, quote, now, "conselho", escala, parado))
             except Exception:  # uma conta com problema não impede as outras
                 log.exception("falha ao executar a decisão numa conta da Testnet")
         return out
@@ -745,4 +772,6 @@ class ContasTestnet:
             r["pendentes"] += res.get("pendentes", 0)
             r["paradas"] += conta.parada
             r["automaticas"] += conta.automatico
+        if self.ilegiveis:
+            r["ilegiveis"] = len(self.ilegiveis)
         return r

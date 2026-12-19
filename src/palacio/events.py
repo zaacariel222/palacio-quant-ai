@@ -96,6 +96,7 @@ class AgentState(BaseModel):
     last_run_at: datetime | None = None      # última vez que o agente terminou um trabalho (qualquer status)
     next_run_at: datetime | None = None      # próximo ciclo: fechamento do próximo candle de 1 h
     next_run_note: str | None = None
+    desatualizado: bool = False              # o estado gravado é antigo (trabalhador parado?): não é o de agora
     unavailable_reason: str | None = None    # motivo informado pelo próprio agente quando não está operacional
 
 
@@ -104,7 +105,9 @@ REPORT_STATUS = {"ok": AgentStatus.IDLE, "erro": AgentStatus.ERROR, "desconectad
 
 
 class Office:
-    def __init__(self, store: Store, agents: dict[str, AgentConfig], gateway=None, bus=None):
+    def __init__(self, store: Store, agents: dict[str, AgentConfig], gateway=None, bus=None,
+                 stale_after_s: float = 7500):
+        self.stale_after_s = stale_after_s
         self.store, self.agents, self.gateway, self.bus = store, agents, gateway, bus
         self._lock = threading.Lock()
 
@@ -237,6 +240,8 @@ class Office:
                 last_duration_ms=data.get("last_duration_ms"), analyses_total=data.get("analyses_total", 0),
                 memories_total=int(memories.get(name, 0)), last_run_at=data.get("last_run_at"),
                 next_run_at=next_run,
+                desatualizado=bool(data.get("last_run_at")) and
+                (now - datetime.fromisoformat(data["last_run_at"])).total_seconds() > self.stale_after_s,
                 next_run_note=("ciclo horário; a IA só é chamada em hora com evento relevante" if uses_ai
                                else "ciclo horário, a cada candle de 1 h fechado"),
                 unavailable_reason=(None if status in (AgentStatus.IDLE, AgentStatus.WORKING, AgentStatus.READY, AgentStatus.WAITING_EVENT)

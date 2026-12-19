@@ -45,6 +45,7 @@ class Contas:
         self.pasta.mkdir(parents=True, exist_ok=True)
         self._abertas: dict[str, Conta] = {}
         self._lock = threading.RLock()
+        self.ilegiveis: set[str] = set()  # arquivos que não abriram: estão SEM proteção até alguém resolver
 
     def de(self, user_id: str) -> Conta:
         """Carteira da conta; criada na primeira consulta com o capital virtual inicial."""
@@ -60,9 +61,25 @@ class Contas:
                 if f.stem not in self._abertas:
                     try:  # um banco ilegível não pode impedir a proteção das outras carteiras nem a do sistema
                         self._abertas[f.stem] = Conta(f, self.limits, self.capital, self.guard)
+                        self.ilegiveis.discard(f.stem)
                     except Exception:
+                        self.ilegiveis.add(f.stem)
                         log.exception("carteira de conta ilegível: %s", f.name)
             return list(self._abertas.values())
+
+    def recarregar(self) -> None:
+        """Outro processo operou: as cópias em memória ficaram velhas."""
+        with self._lock:
+            self._abertas.clear()
+
+    def _com_chave(self) -> list[tuple[str, Conta]]:
+        with self._lock:
+            self.todas()
+            return list(self._abertas.items())
+
+    def liquidando(self) -> int:
+        """Carteiras com pedido de liquidação ainda não concluído."""
+        return sum(bool(conta.store.get("liquidate", False)) for conta in self.todas())
 
     def replicar(self, decision: Decision, quotes, now, equity_sistema: Decimal, parado=lambda: False) -> int:
         """Aplica a decisão do conselho em cada carteira; o motor de risco de cada conta decide. Devolve execuções."""
@@ -101,26 +118,35 @@ class Contas:
             return None
         return decision.model_copy(update={"quantity": min(held, decision.quantity or held)})
 
-    def pedir_liquidacao(self) -> None:
-        """Parada de emergência com liquidação: cada carteira encerra as próprias posições em `proteger`."""
-        for conta in self.todas():
+    def pedir_liquidacao(self) -> list[str]:
+        """Parada de emergência com liquidação: cada carteira encerra as próprias posições em `proteger`.
+        Devolve as carteiras (identificador do arquivo) que NÃO receberam o pedido."""
+        falhas = []
+        for k, conta in self._com_chave():
             try:
                 conta.store.put("liquidate", True)
             except Exception:
+                falhas.append(k)
                 log.exception("falha ao pedir a liquidação de uma carteira de conta")
+        return sorted({*falhas, *self.ilegiveis})
 
-    def retomar(self) -> None:
-        """A retomada do servidor vale para todas as carteiras (inclusive as paradas por decisão HALT)."""
-        for conta in self.todas():
+    def retomar(self) -> dict[str, str]:
+        """A retomada do servidor vale para todas as carteiras (inclusive as paradas por decisão HALT).
+        Devolve as que continuaram paradas, com o motivo."""
+        paradas = {}
+        for k, conta in self._com_chave():
             try:
                 problema = conta.broker.reconcile()
                 if problema:  # mesma exigência da carteira do sistema: livro divergente continua parado
+                    paradas[k] = problema
                     log.error("carteira de conta continua parada: %s", problema)
                     continue
                 conta.store.put("liquidate", False)
                 conta.store.put("halt", False)
-            except Exception:
+            except Exception as exc:
+                paradas[k] = f"falha ao retomar: {type(exc).__name__}"
                 log.exception("falha ao retomar uma carteira de conta")
+        return {**paradas, **{k: "ilegível" for k in self.ilegiveis}}
 
     def proteger(self, quote) -> None:
         """Stop-loss, take profit e liquidação em todas as carteiras de conta."""

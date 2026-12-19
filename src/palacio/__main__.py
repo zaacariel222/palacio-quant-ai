@@ -99,11 +99,8 @@ def main() -> int:
         if args.command == "cycle":
             out = service.run_once() or {"sem_novas_reunioes": True, "erros": service.errors}
         else:
-            if args.command == "halt":
-                service.emergency_stop(liquidate=args.liquidate)
-            else:
-                service.resume()
-            out = {"halted": args.command == "halt"}
+            out = (service.emergency_stop(liquidate=args.liquidate) if args.command == "halt"
+                   else service.resume())
     print(json.dumps(out, indent=2, ensure_ascii=False, default=str))
     return 0
 
