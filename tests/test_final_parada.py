@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from conftest import ROOT, order, quote  # noqa: E402
 from palacio.api.app import create_app  # noqa: E402
 from palacio.auth import Auth  # noqa: E402
+from palacio.exchange.testnet import TestnetClient, TestnetError  # noqa: E402
 from palacio.schemas import Action, utcnow  # noqa: E402
 from palacio.service import Service  # noqa: E402
 from test_access import URL, bearer, client, jwks, service  # noqa: E402,F401
@@ -362,3 +363,36 @@ def test_estado_antigo_de_agente_nao_vale_como_atual(client, service):
     saude = client.get("/api/operations/health", headers=cab).json()["agentes"]
     antigos = {a["name"] for a in agentes if a["desatualizado"]}
     assert antigos == set(saude["desatualizados"]["nomes"]) and not antigos & set(saude["funcionais"]["nomes"])
+
+
+def test_venda_aceita_que_a_consulta_nao_achou_nao_e_vendida_de_novo(svc, fake, monkeypatch):
+    """Revisão M1: resposta perdida + consulta atrasada (-2013). Antes de reenviar, pergunta de novo."""
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+    original = TestnetClient.ordem
+
+    def nao_conhece(self, symbol, cid):
+        raise TestnetError(400, -2013, "ordem não existe")
+    monkeypatch.setattr(TestnetClient, "ordem", nao_conhece)
+    fake.falhar = "depois"
+    svc.testnet.vigiar()
+    envelhecer(conta)
+    conta.reconciliar()
+    monkeypatch.setattr(TestnetClient, "ordem", original)
+    envelhecer(conta)
+    svc.testnet.vigiar()
+    assert [o["side"] for o in fake.enviadas] == ["BUY", "SELL"]
+    assert not conta.carteira().positions
+
+
+def test_recusa_repetida_espaca_as_tentativas(svc, fake):
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+    for _ in range(3):
+        fake.falhar = "rejeitar"
+        envelhecer(conta, 70)
+        svc.testnet.vigiar()
+    n = conta.store.db.execute("SELECT COUNT(*) FROM tn_ordens WHERE side='SELL'")[0][0]
+    assert n == 2, "a 3ª tentativa espera 2 minutos, não 70 s"

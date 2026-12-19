@@ -45,6 +45,8 @@ PENDENTES = ("enviando", "incerta", "aberta")
 SEM_CONCLUIR = ("nao_enviada", "rejeitada", "cancelada", "expirada", "parcial")  # encerrada sem vender tudo
 SAIDAS_DE_PROTECAO = ("stop_loss", "take_profit", "liquidacao")
 REPETIR_APOS_S = 60  # passado o recvWindow, a tentativa anterior não pode mais executar
+REPETIR_MAX_S = 900
+ALERTAR_APOS = 5
 ORIGENS_TESTE = {"teste_controlado"}
 
 SCHEMA = (
@@ -285,7 +287,7 @@ class ContaTestnet:
             dedupe = decision.dedupe_key or decision.id
             cid = client_id(self.conta, dedupe)
             if origem in SAIDAS_DE_PROTECAO:
-                cid = self._nova_tentativa(dedupe, cid)
+                cid = self._nova_tentativa(dedupe, cid, decision.symbol)
             if self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (cid,)):
                 return self._decidir(decision, origem, "recusada", ["ordem duplicada"], client_id=cid)
             if self._pendentes():
@@ -376,18 +378,39 @@ class ContaTestnet:
             return self._decidir(ajustada, origem, "enviada", [], client_id=cid, status=self._status(cid),
                                  order_id=resposta.get("orderId"), executada=resposta.get("executedQty"))
 
-    def _nova_tentativa(self, dedupe: str, cid: str) -> str:
+    def _nova_tentativa(self, dedupe: str, cid: str, symbol: str) -> str:
         """Stop-loss, alvo ou liquidação que não se concluiu (rede, recusa) precisa poder ser reenviado; com o mesmo
-        identificador a posição ficaria desprotegida para sempre. No máximo uma tentativa por minuto."""
-        n = 0
+        identificador a posição ficaria desprotegida para sempre. Espera dobra a cada tentativa (1, 2, 4... até 15 min)
+        e, antes de reenviar, pergunta de novo à corretora por cada ordem dada como não enviada (senão vende duas vezes)."""
+        n, nao_enviadas = 0, []
         while True:
             row = self.store.db.execute("SELECT status, criada_em FROM tn_ordens WHERE client_id=?", (cid,))
-            if not row or row[0][0] not in SEM_CONCLUIR:
+            if not row:
+                break
+            status, criada = row[0]
+            if status not in SEM_CONCLUIR:
                 return cid
-            if (utcnow() - datetime.fromisoformat(row[0][1])).total_seconds() < REPETIR_APOS_S:
-                return cid
+            if status == "nao_enviada":
+                nao_enviadas.append(cid)
+            ultima, ultima_cid = criada, cid
             n += 1
             cid = client_id(self.conta, f"{dedupe}#{n}")
+        if not n:
+            return cid
+        if (utcnow() - datetime.fromisoformat(ultima)).total_seconds() < min(REPETIR_APOS_S * 2 ** (n - 1), REPETIR_MAX_S):
+            return ultima_cid
+        if nao_enviadas:
+            try:
+                client = self.cliente()
+                for antiga in nao_enviadas:
+                    if self._resolver(client, antiga, symbol) != "nao_enviada":  # ela existe: não reenviar
+                        return antiga
+            except (TestnetError, CofreIndisponivel):
+                return ultima_cid
+        if n == ALERTAR_APOS:
+            self.registrar("testnet_protecao_repetida", {"symbol": symbol, "tentativas": n})
+            log.error("Testnet: saída de proteção de %s falhou %d vezes; continua tentando", symbol, n)
+        return cid
 
     def _status(self, cid: str) -> str:
         row = self.store.db.execute("SELECT status FROM tn_ordens WHERE client_id=?", (cid,))
