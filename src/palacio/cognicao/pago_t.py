@@ -15,6 +15,7 @@ MODELO = "claude-haiku-5-5"
 AGENTES_IA = ("ORACLE", "MAGNUS", "STRATEGIST", "CHALLENGER", "SUPERVISOR", "PULSE")
 MAX_TOKENS = 700                     # mesmo teto da produção. O dia 1 usou 400 e cortou 70/70 respostas de "contexto" (defeito do instrumento).
 MAX_FALHAS_SEGUIDAS = 5
+PAUSAS_S = (10, 30, 60, 120)        # espera crescente entre falhas seguidas (queda curta de internet se resolve sozinha)
 TETO_ANTIGO = 400                    # registros sem o campo "teto" são do dia 1
 URL = "https://api.anthropic.com/v1/messages"
 
@@ -92,6 +93,26 @@ class Guarda:
         linhas.append(reg)
 
 
+def isolar_linha_incompleta(livro: Path) -> bool:
+    """Queda de energia no meio da gravação deixa a última linha pela metade (sem quebra de linha). Ela é guardada à parte e retirada,
+    para que a execução possa retomar. Linhas completas nunca são tocadas; adulteração continua sendo recusada pela verificação."""
+    livro = Path(livro)
+    dados = livro.read_bytes() if livro.exists() else b""
+    if not dados or dados.endswith(b"\n"):
+        return False
+    corte = dados.rfind(b"\n") + 1
+    try:
+        json.loads(dados[corte:])
+        return False
+    except ValueError:
+        pass
+    with livro.with_suffix(".incompleta").open("ab") as f:
+        f.write(dados[corte:] + b"\n")
+    with livro.open("r+b") as f:
+        f.truncate(corte)
+    return True
+
+
 def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia=None) -> dict:
     """`teto_dia`: valor fixo ou função dia -> teto (para exceções autorizadas em dias específicos)."""
     """Integridade do livro de gastos: cadeia de hash, JSON íntegro, sem chamada duplicada, custo recalculado do `usage`, tetos respeitados, só Haiku."""
@@ -164,7 +185,7 @@ def ordem_de_coleta(itens, linhas):
     return sorted(itens, key=lambda i: (i.id not in pendente_refazer, int(i.id.rsplit("-", 1)[1])))
 
 
-def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic, progresso=None) -> dict:
+def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo: str = MODELO, relogio=time.monotonic, progresso=None, esperar=time.sleep) -> dict:
     """Ordem item-major (todos os agentes respondem ao mesmo item antes do próximo) ⇒ parada por orçamento deixa amostra balanceada."""
     if modelo != MODELO:
         raise ModeloProibido(f"somente {MODELO} é autorizado (pedido: {modelo})")
@@ -211,4 +232,6 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
                 if falhas_seguidas >= MAX_FALHAS_SEGUIDAS:
                     return {"chamadas_nesta_execucao": n, "parou_por": f"{falhas_seguidas} falhas seguidas ({reg['status']}): verifique a internet e a chave e rode de novo",
                             "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
+                if falhas_seguidas:
+                    esperar(PAUSAS_S[min(falhas_seguidas, len(PAUSAS_S)) - 1])
     return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}

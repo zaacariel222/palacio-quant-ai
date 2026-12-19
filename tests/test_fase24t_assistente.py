@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from palacio.cognicao import assistente_t as A, pago_t as P
+from palacio.cognicao import assistente_t as A, bateria_t as B, pago_t as P
 
 CHAVE = "sk-ant-FAKE-NAO-E-CHAVE-123456"
 
@@ -18,6 +18,7 @@ def dt(h, m=0, dia=19):
 @pytest.fixture(autouse=True)
 def sem_excecoes(monkeypatch):
     monkeypatch.setattr(A, "EXCECOES_AUTORIZADAS", {})
+    monkeypatch.setattr(P, "PAUSAS_S", (0,))
 
 
 def io_falso(respostas):
@@ -179,3 +180,23 @@ def test_falha_de_rede_nao_conta_como_concluida_para_apos_5_e_e_refeita(tmp_path
     linhas = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()]
     primeira = (linhas[0]["agente"], linhas[0]["chamada"])
     assert primeira in P.concluidas(linhas) and P.verificar_livro(f, 0.84, A.teto_do_dia)["ok"]
+
+
+def test_linha_pela_metade_e_isolada_e_a_execucao_retoma(tmp_path):
+    rodar(tmp_path, lambda: dt(12), factory=transporte_falso_factory([], ent=100, sai=20))
+    f = tmp_path / "livro_pago_t.jsonl"
+    inteiro = f.read_bytes()
+    f.write_bytes(inteiro + b'{"dia": "2026-12-19", "agen')
+    rc, out = rodar(tmp_path, lambda: dt(12, dia=20))
+    assert rc == 0 and "pela metade" in out and f.read_bytes().startswith(inteiro) and (tmp_path / "livro_pago_t.incompleta").exists()
+    assert not P.isolar_linha_incompleta(f)
+
+
+def test_espera_cresce_entre_falhas_seguidas(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "PAUSAS_S", (10, 30, 60, 120))
+    esperas = []
+
+    def quebrado(s, u):
+        raise OSError("sem rede")
+    r = P.executar(B.gerar_t("24t-A", 1), P.Guarda(tmp_path / "l.jsonl", 0, 0), quebrado, "2026-12-19", esperar=esperas.append)
+    assert esperas == [10, 30, 60, 120] and "falhas seguidas" in r["parou_por"]
