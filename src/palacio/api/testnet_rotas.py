@@ -146,7 +146,7 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
     @router.get("/historico")
     def historico(tipo: str = Query("testnet_decisao"), limit: int = Query(100, ge=1, le=1000), c=Depends(conta)):
         permitidos = {"testnet_decisao", "testnet_ordem", "testnet_reconciliacao", "testnet_parada",
-                      "testnet_parada_emergencia", "testnet_retomada", "testnet_limites", "testnet_conectada",
+                      "testnet_parada_emergencia", "testnet_protecao_repetida", "testnet_retomada", "testnet_limites", "testnet_conectada",
                       "testnet_desconectada", "testnet_automatico"}
         if tipo not in permitidos:
             raise ErroTestnet(422, "tipo_invalido", "tipo inválido; use " + ", ".join(sorted(permitidos)))

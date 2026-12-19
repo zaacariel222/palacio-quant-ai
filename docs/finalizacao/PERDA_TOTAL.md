@@ -38,7 +38,7 @@ Janela de dados neste ensaio: banco ~5 h 30 atrás; carteiras ~26 h; pesquisa ~2
 | Dados de mercado das sombras e da pesquisa (~1,3 GB) | o instantâneo usado | baixável em princípio; idêntico não é garantido |
 | Units, cron, `/usr/local/bin/palacio-*`, alterações locais de Caddy, compose e `configs.json` | refazer à mão | parcialmente, pelo Git (instalado nunca comparado) |
 | Imagens Docker | reconstruir | sim, mas as dependências não têm versões travadas: pode sair diferente |
-| SaveFlow (mesma VPS) | outro produto fora | nenhuma cópia vista aqui |
+| SaveFlow | não encontrado nesta VPS (leitura de 19/12); não faz parte desta perda | onde roda: NÃO VERIFICADO |
 | Supabase (externo) | não se perde com a VPS | URL e chave publicável constam no Git do frontend (não verificado se são as de produção) |
 
 Dependências externas na reconstrução: registro de imagens, PyPI e npm. No ensaio foram usados pacotes Python e

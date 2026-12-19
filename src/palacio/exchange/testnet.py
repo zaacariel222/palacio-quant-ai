@@ -151,7 +151,10 @@ class TestnetClient:
     def ordem(self, symbol: str, client_id: str) -> dict:
         return self._request("GET", "/api/v3/order", {"symbol": symbol, "origClientOrderId": client_id})
 
-    def negocios(self, symbol: str, order_id: int) -> list[dict]:
+    def ordem_por_id(self, symbol: str, order_id: int) -> dict:
+        return self._request("GET", "/api/v3/order", {"symbol": symbol, "orderId": order_id})
+
+    def negocios(self, symbol: str, order_id: int | None) -> list[dict]:
         return self._request("GET", "/api/v3/myTrades", {"symbol": symbol, "orderId": order_id})
 
     # ---- escrita (somente Spot de teste) ----

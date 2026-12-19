@@ -1,3 +1,5 @@
+> **Correção (19/12):** o ensaio de `PERDA_TOTAL.md` restaurou o dump do PostgreSQL 17 neste PC com um leitor próprio (contorno de ensaio, não substitui o `pg_restore` 17).
+
 # Finalização — Recuperação de desastres (19/12/2026, somente simulação)
 
 VPS lida em modo somente leitura. Nada foi alterado, reiniciado ou transferido da VPS para este PC.

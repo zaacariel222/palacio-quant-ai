@@ -396,3 +396,75 @@ def test_recusa_repetida_espaca_as_tentativas(svc, fake):
         svc.testnet.vigiar()
     n = conta.store.db.execute("SELECT COUNT(*) FROM tn_ordens WHERE side='SELL'")[0][0]
     assert n == 2, "a 3ª tentativa espera 2 minutos, não 70 s"
+
+
+def vendas(fake):
+    return [o for o in fake.enviadas if o["side"] == "SELL"]
+
+
+def recusar(svc, fake, conta, vezes):
+    for _ in range(vezes):
+        fake.falhar = "rejeitar"
+        envelhecer(conta, 1000)
+        svc.testnet.vigiar()
+
+
+def test_parar_e_liquidar_nao_herda_a_espera_do_stop_loss(svc, fake):
+    """Reauditoria R1."""
+    conta = comprada(svc, fake)
+    fake.precos["BTCUSDT"] = D("40000")
+    recusar(svc, fake, conta, 6)
+    conta.parada_emergencia("conta-a", liquidar=True)
+    svc.testnet.vigiar()
+    assert not conta.carteira().positions
+
+
+def test_recusas_nunca_deixam_a_posicao_mais_de_dois_minutos_sem_tentar(svc, fake):
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+    recusar(svc, fake, conta, 6)
+    assert conta.resumo()["protecao_falhando"]
+    antes = len(conta.historico("testnet_decisao", 1000)) if hasattr(conta, "historico") else None
+    envelhecer(conta, 121)
+    svc.testnet.vigiar()
+    assert not conta.carteira().positions
+    svc.testnet.vigiar()
+    assert not conta.resumo()["protecao_falhando"], antes
+
+
+def test_consulta_que_continua_atrasada_nao_causa_venda_dupla(svc, fake, monkeypatch):
+    """Reauditoria R2: o -2013 persiste na hora do reenvio; os negócios da conta denunciam a venda."""
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+
+    def nao_conhece(self, symbol, cid):
+        raise TestnetError(400, -2013, "ordem não existe")
+    monkeypatch.setattr(TestnetClient, "ordem", nao_conhece)
+    fake.falhar = "depois"
+    svc.testnet.vigiar()
+    envelhecer(conta)
+    conta.reconciliar()
+    for _ in range(3):
+        envelhecer(conta, 1000)
+        svc.testnet.vigiar()
+    assert len(vendas(fake)) == 1
+    assert not conta.carteira().positions, "a venda achada pelos negócios é registrada na carteira"
+
+
+def test_venda_manual_do_dono_nao_bloqueia_a_protecao(svc, fake):
+    """Reauditoria 2, G1: venda feita fora do Palácio não pode impedir o reenvio para sempre."""
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+    fake.falhar = "antes"
+    svc.testnet.vigiar()
+    manual = dict(next(o for o in fake.enviadas if o["side"] == "BUY"), side="SELL", orderId=999999,
+                  clientOrderId="manual", transactTime=10**14)
+    fake.contas[KA]["ordens"].append(manual)
+    envelhecer(conta)
+    conta.reconciliar()
+    envelhecer(conta)
+    svc.testnet.vigiar()
+    assert not conta.carteira().positions

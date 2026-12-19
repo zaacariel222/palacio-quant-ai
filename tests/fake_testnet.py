@@ -74,12 +74,16 @@ class FakeTestnet:
         if rota == ("POST", "/api/v3/order"):
             return self._ordem(conta, q)
         if rota == ("GET", "/api/v3/order"):
-            achadas = [o for o in conta["ordens"] if o["clientOrderId"] == q["origClientOrderId"]]
+            achadas = [o for o in conta["ordens"] if o["clientOrderId"] == q.get("origClientOrderId")
+                       or str(o["orderId"]) == q.get("orderId")]
             return self._ok(achadas[-1]) if achadas else self._erro(400, -2013, "Order does not exist.")
         if rota == ("GET", "/api/v3/myTrades"):
-            o = next(o for o in conta["ordens"] if o["orderId"] == int(q["orderId"]))
             return self._ok([{"id": f["tradeId"], "orderId": o["orderId"], "price": f["price"], "qty": f["qty"],
-                              "commission": f["commission"], "commissionAsset": f["commissionAsset"]} for f in o["fills"]])
+                              "commission": f["commission"], "commissionAsset": f["commissionAsset"],
+                              "isBuyer": o["side"] == "BUY", "time": o.get("transactTime", 0)}
+                             for o in conta["ordens"]
+                             if o["symbol"] == q["symbol"] and q.get("orderId") in (None, str(o["orderId"]))
+                             for f in o["fills"]])
         if rota == ("GET", "/api/v3/openOrders"):
             return self._ok([o for o in conta["ordens"] if o["status"] == "NEW" and o["symbol"] == q.get("symbol", o["symbol"])])
         if rota == ("DELETE", "/api/v3/order"):

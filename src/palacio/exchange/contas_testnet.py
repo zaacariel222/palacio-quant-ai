@@ -45,7 +45,7 @@ PENDENTES = ("enviando", "incerta", "aberta")
 SEM_CONCLUIR = ("nao_enviada", "rejeitada", "cancelada", "expirada", "parcial")  # encerrada sem vender tudo
 SAIDAS_DE_PROTECAO = ("stop_loss", "take_profit", "liquidacao")
 REPETIR_APOS_S = 60  # passado o recvWindow, a tentativa anterior não pode mais executar
-REPETIR_MAX_S = 900
+REPETIR_MAX_S = 120  # teto curto: é o tempo que uma posição pode ficar sem proteção
 ALERTAR_APOS = 5
 ORIGENS_TESTE = {"teste_controlado"}
 
@@ -287,7 +287,10 @@ class ContaTestnet:
             dedupe = decision.dedupe_key or decision.id
             cid = client_id(self.conta, dedupe)
             if origem in SAIDAS_DE_PROTECAO:
-                cid = self._nova_tentativa(dedupe, cid, decision.symbol)
+                cid = self._nova_tentativa(dedupe, cid, decision.symbol, origem)
+                # já há uma tentativa em curso ou na espera: não é uma decisão nova (encheria o histórico)
+                if cid is None or self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (cid,)):
+                    return {"origem": origem, "symbol": decision.symbol, "resultado": "aguardando", "motivos": []}
             if self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (cid,)):
                 return self._decidir(decision, origem, "recusada", ["ordem duplicada"], client_id=cid)
             if self._pendentes():
@@ -378,39 +381,72 @@ class ContaTestnet:
             return self._decidir(ajustada, origem, "enviada", [], client_id=cid, status=self._status(cid),
                                  order_id=resposta.get("orderId"), executada=resposta.get("executedQty"))
 
-    def _nova_tentativa(self, dedupe: str, cid: str, symbol: str) -> str:
-        """Stop-loss, alvo ou liquidação que não se concluiu (rede, recusa) precisa poder ser reenviado; com o mesmo
-        identificador a posição ficaria desprotegida para sempre. Espera dobra a cada tentativa (1, 2, 4... até 15 min)
-        e, antes de reenviar, pergunta de novo à corretora por cada ordem dada como não enviada (senão vende duas vezes)."""
-        n, nao_enviadas = 0, []
+    def _nova_tentativa(self, dedupe: str, cid: str, symbol: str, origem: str) -> str | None:
+        """Identificador para (re)enviar uma saída de proteção, ou None enquanto não for hora. Stop-loss, alvo ou
+        liquidação que não se concluiu precisa ser reenviado; com o mesmo identificador a posição ficaria
+        desprotegida para sempre. Só recusa da corretora espaça as tentativas (até 2 min); resto de execução parcial
+        sai já; pedido de liquidação posterior à última tentativa não espera."""
+        n, recusas, nao_enviadas, ultima, status = 0, 0, [], None, None
         while True:
             row = self.store.db.execute("SELECT status, criada_em FROM tn_ordens WHERE client_id=?", (cid,))
             if not row:
                 break
-            status, criada = row[0]
+            status, ultima = row[0]
             if status not in SEM_CONCLUIR:
                 return cid
+            recusas = recusas + 1 if status == "rejeitada" else 0
             if status == "nao_enviada":
-                nao_enviadas.append(cid)
-            ultima, ultima_cid = criada, cid
+                nao_enviadas.append((cid, ultima))
             n += 1
             cid = client_id(self.conta, f"{dedupe}#{n}")
         if not n:
             return cid
-        if (utcnow() - datetime.fromisoformat(ultima)).total_seconds() < min(REPETIR_APOS_S * 2 ** (n - 1), REPETIR_MAX_S):
-            return ultima_cid
-        if nao_enviadas:
-            try:
-                client = self.cliente()
-                for antiga in nao_enviadas:
-                    if self._resolver(client, antiga, symbol) != "nao_enviada":  # ela existe: não reenviar
-                        return antiga
-            except (TestnetError, CofreIndisponivel):
-                return ultima_cid
-        if n == ALERTAR_APOS:
-            self.registrar("testnet_protecao_repetida", {"symbol": symbol, "tentativas": n})
-            log.error("Testnet: saída de proteção de %s falhou %d vezes; continua tentando", symbol, n)
+        espera = (0 if status == "parcial" else REPETIR_APOS_S if not recusas
+                  else min(REPETIR_APOS_S * 2 ** min(recusas - 1, 8), REPETIR_MAX_S))
+        if origem == "liquidacao" and ultima <= (self.store.get("liquidar_desde") or ""):
+            espera = 0
+        if (utcnow() - datetime.fromisoformat(ultima)).total_seconds() < espera:
+            return None
+        if nao_enviadas and self._venda_sem_registro(symbol, nao_enviadas):
+            return None
+        if n >= ALERTAR_APOS:
+            self._alertar(symbol, f"a saída de proteção falhou {n} vezes; continua tentando")
         return cid
+
+    def _venda_sem_registro(self, symbol: str, nao_enviadas: list[tuple[str, str]]) -> bool:
+        """Antes de reenviar uma venda dada como não enviada: a corretora pode tê-la executado e só a consulta por
+        identificador estar atrasada. Procura também pelos negócios da conta; a ordem é reconhecida pelo nosso
+        identificador (venda manual não conta). True = não reenviar agora. Se as DUAS consultas estiverem atrasadas,
+        ainda pode vender duas vezes: preferimos esse risco, na Testnet, a deixar a posição sem proteção."""
+        antigas = {c for c, _ in nao_enviadas}
+        try:
+            client = self.cliente()
+            for antiga in antigas:
+                if self._resolver(client, antiga, symbol) != "nao_enviada":
+                    return True  # ela existe
+            conhecidas = {str(r[0]) for r in self.store.db.execute(
+                "SELECT order_id FROM tn_ordens WHERE order_id IS NOT NULL")}
+            negocios = client.negocios(symbol, None)
+            estranhas = sorted({t["orderId"] for t in negocios
+                                if not t.get("isBuyer") and str(t.get("orderId")) not in conhecidas})
+            for order_id in estranhas[-20:]:
+                ordem = client.ordem_por_id(symbol, order_id)
+                if ordem.get("clientOrderId") in antigas:
+                    self._registrar(ordem["clientOrderId"], ordem, [t for t in negocios if t["orderId"] == order_id])
+                    return True
+        except TestnetError:
+            return True
+        except CofreIndisponivel:
+            return True
+        return False
+
+    def _alertar(self, symbol: str, motivo: str) -> None:
+        falhas = self.store.get("protecao_falhando") or {}
+        if symbol not in falhas:
+            self.registrar("testnet_protecao_repetida", {"symbol": symbol, "motivo": motivo})
+            log.error("Testnet, %s: %s", symbol, motivo)
+        falhas[symbol] = motivo
+        self.store.put("protecao_falhando", falhas)
 
     def _status(self, cid: str) -> str:
         row = self.store.db.execute("SELECT status FROM tn_ordens WHERE client_id=?", (cid,))
@@ -531,6 +567,8 @@ class ContaTestnet:
         trades = []
         if Decimal(ordem.get("executedQty") or "0") > 0:
             trades = client.negocios(symbol, ordem["orderId"])
+            if sum(Decimal(str(t["qty"])) for t in trades) < Decimal(ordem["executedQty"]):
+                return "pendente"
         self._registrar(cid, ordem, trades)
         return self._status(cid)
 
@@ -558,6 +596,9 @@ class ContaTestnet:
             perda = (p.day_start_equity - equity) / p.day_start_equity * 100 if p.day_start_equity else ZERO
             if perda >= lim.max_daily_loss_pct and not self.parada:
                 self.parar(f"limite diário de perda atingido ({perda:.2f}% ≥ {lim.max_daily_loss_pct}%)")
+        falhas = self.store.get("protecao_falhando") or {}
+        if set(falhas) - set(p.positions):  # posição saiu: o alerta dela acabou
+            self.store.put("protecao_falhando", {s: m for s, m in falhas.items() if s in p.positions})
         liquidar = bool(self.store.get("liquidar", False))
         for symbol, qty in list(p.positions.items()):
             quote = quotes.get(symbol)
@@ -652,6 +693,7 @@ class ContaTestnet:
                 erros.append(str(exc))
         if liquidar:
             self.store.put("liquidar", True)
+            self.store.put("liquidar_desde", utcnow().isoformat())
         self.registrar("testnet_parada_emergencia", {"por": por, "liquidar": liquidar, "canceladas": canceladas,
                                                      "erros": erros})
         return {"parada": True, "canceladas": canceladas, "liquidar": liquidar, "erros": erros}
@@ -676,6 +718,7 @@ class ContaTestnet:
                 "saque_reportado_pela_corretora": info.get("saque_reportado_pela_corretora") if conectada else None,
                 "automatico": self.automatico, "parada": self.parada, "motivo_parada": self.store.get("halt_motivo") or None,
                 "liquidando": bool(self.store.get("liquidar", False)),
+                "protecao_falhando": self.store.get("protecao_falhando") or {},
                 "reconciliacao": self.store.get("reconciliacao"),
                 "pendentes": len(self._pendentes()),
                 "limites": {**self.limites().model_dump(mode="json"), "capital_usdt": str(self.capital()),
