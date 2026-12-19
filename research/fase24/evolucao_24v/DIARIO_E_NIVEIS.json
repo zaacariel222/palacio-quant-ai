@@ -1,0 +1,106 @@
+{
+ "aviso": "exploratório: regras escolhidas depois de ver estas respostas; valores são a média por agente inicial",
+ "itens": 180,
+ "niveis": {
+  "1 especialista": {
+   "acertos": 163.67,
+   "chamadas": 195.0,
+   "corrigidos": 0.0,
+   "estragados": 0.0
+  },
+  "2 + verificação": {
+   "acertos": 174.83,
+   "chamadas": 195.0,
+   "corrigidos": 11.17,
+   "estragados": 0.0
+  },
+  "3 + contestação": {
+   "acertos": 175.33,
+   "chamadas": 204.33,
+   "corrigidos": 0.83,
+   "estragados": 0.33
+  },
+  "4 + conselho": {
+   "acertos": 178.0,
+   "chamadas": 223.33,
+   "corrigidos": 2.67,
+   "estragados": 0.0
+  },
+  "5 + veto de risco": {
+   "acertos": 178.0,
+   "chamadas": 223.33,
+   "corrigidos": 0.0,
+   "estragados": 0.0
+  },
+  "6 + auditoria": {
+   "acertos": 178.0,
+   "chamadas": 223.33,
+   "corrigidos": 0.0,
+   "estragados": 0.0
+  }
+ },
+ "diario_24t": {
+  "ORACLE": {
+   "erros": 16,
+   "reincidentes": {
+    "comunicacao": 2,
+    "contradicao": 5,
+    "matematico": 9
+   },
+   "licoes_em_hipotese": 3,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  },
+  "MAGNUS": {
+   "erros": 23,
+   "reincidentes": {
+    "contradicao": 4,
+    "matematico": 19
+   },
+   "licoes_em_hipotese": 2,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  },
+  "STRATEGIST": {
+   "erros": 13,
+   "reincidentes": {
+    "contradicao": 3,
+    "matematico": 9
+   },
+   "licoes_em_hipotese": 3,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  },
+  "CHALLENGER": {
+   "erros": 21,
+   "reincidentes": {
+    "comunicacao": 2,
+    "contradicao": 5,
+    "matematico": 12
+   },
+   "licoes_em_hipotese": 5,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  },
+  "SUPERVISOR": {
+   "erros": 14,
+   "reincidentes": {
+    "contradicao": 2,
+    "matematico": 10
+   },
+   "licoes_em_hipotese": 4,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  },
+  "PULSE": {
+   "erros": 11,
+   "reincidentes": {
+    "contradicao": 6,
+    "matematico": 4
+   },
+   "licoes_em_hipotese": 3,
+   "licoes_que_chegam_a_decisao": 0,
+   "evidencias_de_melhoria": 0
+  }
+ }
+}
