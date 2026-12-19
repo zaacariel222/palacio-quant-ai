@@ -4,6 +4,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 from palacio.cognicao import assistente_t as A, pago_t as P
 
 CHAVE = "sk-ant-FAKE-NAO-E-CHAVE-123456"
@@ -11,6 +13,11 @@ CHAVE = "sk-ant-FAKE-NAO-E-CHAVE-123456"
 
 def dt(h, m=0, dia=19):
     return datetime(2026, 12, dia, h, m, tzinfo=timezone.utc)
+
+
+@pytest.fixture(autouse=True)
+def sem_excecoes(monkeypatch):
+    monkeypatch.setattr(A, "EXCECOES_AUTORIZADAS", {})
 
 
 def io_falso(respostas):
@@ -136,3 +143,24 @@ def test_ao_concluir_informa_e_nao_chama_mais(tmp_path, monkeypatch):
         rodar(tmp_path, lambda d=d: dt(12, dia=d), chamadas=ch)
     rc, out = rodar(tmp_path, lambda: dt(12, dia=31), chamadas=ch)
     assert "CONCLUÍDA" in out and P.verificar_livro(tmp_path / "livro_pago_t.jsonl", 0.84, 0.20)["ok"]
+
+
+def test_excecao_de_030_vale_so_no_dia_autorizado_e_o_livro_continua_valido(tmp_path, monkeypatch):
+    assert A.TETO_DIA == 0.03
+    monkeypatch.setattr(A, "EXCECOES_AUTORIZADAS", {"2026-12-19": 0.30})
+    assert A.teto_do_dia("2026-12-19") == 0.30 and A.teto_do_dia("2026-12-20") == 0.03 and A.teto_do_dia("2026-12-18") == 0.03
+    ch = []
+    rc, out = rodar(tmp_path, lambda: dt(12), chamadas=ch)
+    f = tmp_path / "livro_pago_t.jsonl"
+    v = P.verificar_livro(f, 0.84, A.teto_do_dia)
+    assert rc == 0 and v["ok"] and 0.03 < v["por_dia_usd"]["2026-12-19"] <= 0.30
+    assert not P.verificar_livro(f, 0.84, 0.03)["ok"]                          # sem a exceção, o dia 19 acusaria
+    rc, out2 = rodar(tmp_path, lambda: dt(12, dia=20), chamadas=ch)             # dia seguinte: volta a 0,03 e o livro é aceito
+    assert rc == 0 and "RECUSADO" not in out2 and P.verificar_livro(f, 0.84, A.teto_do_dia)["por_dia_usd"].get("2026-12-20", 0) <= 0.03
+
+
+def test_com_030_producao_acima_de_010_bloqueia(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "EXCECOES_AUTORIZADAS", {"2026-12-19": 0.30})
+    ch = []
+    rc, out = rodar(tmp_path, lambda: dt(12), respostas=("0.11", "0.7", "SIM"), chamadas=ch)
+    assert not ch and "margem" in out

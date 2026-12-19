@@ -91,7 +91,8 @@ class Guarda:
         linhas.append(reg)
 
 
-def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | None = None) -> dict:
+def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia=None) -> dict:
+    """`teto_dia`: valor fixo ou função dia -> teto (para exceções autorizadas em dias específicos)."""
     """Integridade do livro de gastos: cadeia de hash, JSON íntegro, sem chamada duplicada, custo recalculado do `usage`, tetos respeitados, só Haiku."""
     problemas, vistos, por_dia, prev = [], {}, {}, ""
     linhas = Path(livro).read_text(encoding="utf-8").splitlines() if Path(livro).exists() else []
@@ -117,7 +118,8 @@ def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia: float | Non
     if total > teto_total + 1e-9:
         problemas.append(f"total {total:.4f} > {teto_total}")
     if teto_dia is not None:
-        problemas += [f"dia {d}: {v:.4f} > {teto_dia}" for d, v in por_dia.items() if v > teto_dia + 1e-9]
+        teto = teto_dia if callable(teto_dia) else (lambda _d: teto_dia)
+        problemas += [f"dia {d}: {v:.4f} > {teto(d)}" for d, v in por_dia.items() if v > teto(d) + 1e-9]
     return {"linhas": len(linhas), "total_usd": round(total, 6), "por_dia_usd": {d: round(v, 6) for d, v in por_dia.items()}, "ok": not problemas, "problemas": problemas}
 
 
