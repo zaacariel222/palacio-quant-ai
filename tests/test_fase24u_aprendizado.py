@@ -196,15 +196,49 @@ def test_itens_novos_nao_repetem_a_24t_e_estatistica():
     assert E.holm({"a": 0.01, "b": 0.04, "c": 0.03}) == {"a": 0.03, "c": 0.06, "b": 0.06}
 
 
-def test_coleta_paga_recusa_sem_autorizacao(tmp_path):
-    import coletar_ae
-    assert json.loads(E.PROTOCOLO.read_text(encoding="utf-8"))["autorizado_usd"] is None
-    saida = []
+def _protocolo(tmp_path, monkeypatch, **mudancas):
+    d_ = {**json.loads(E.PROTOCOLO.read_text(encoding="utf-8")), **mudancas}
+    arq = tmp_path / "protocolo.json"
+    arq.write_text(json.dumps(d_), encoding="utf-8")
+    monkeypatch.setattr(E, "PROTOCOLO", arq)
 
-    def proibido(*a):
-        raise AssertionError("não deveria pedir nada nem chamar")
-    assert coletar_ae.main(["validacao"], pasta=tmp_path, entrada=proibido, senha=proibido, saida=saida.append, transporte_factory=proibido) == 2
-    assert "RECUSADO" in saida[0] and not list(tmp_path.iterdir())
+
+def _proibido(*a):
+    raise AssertionError("não deveria pedir chave nem chamar")
+
+
+def test_coleta_paga_recusa_sem_autorizacao(tmp_path, monkeypatch):
+    import coletar_ae
+    _protocolo(tmp_path, monkeypatch, autorizado_usd=None)
+    saida = []
+    assert coletar_ae.main(["validacao"], pasta=tmp_path / "x", entrada=_proibido, senha=_proibido, saida=saida.append, transporte_factory=_proibido) == 2
+    assert "RECUSADO" in saida[0] and not (tmp_path / "x").exists()
+
+
+def test_coleta_soma_gasto_de_outras_avaliacoes_e_exige_validacao_completa(tmp_path, monkeypatch):
+    import coletar_ae
+    from datetime import datetime, timezone
+    _protocolo(tmp_path, monkeypatch, autorizado_usd=0.5, parcela_diaria_usd=0.25, agentes=["PULSE"])
+    outro = tmp_path / "outro.jsonl"
+    outro.write_text(json.dumps({"dia": "2026-12-19", "custo_usd": 0.32}) + "\n", encoding="utf-8")
+    agora = lambda: datetime(2026, 12, 19, 13, tzinfo=timezone.utc)
+    saida = []
+    assert coletar_ae.main(["validacao"], pasta=tmp_path / "x", entrada=lambda *_: "0,1", senha=_proibido, saida=saida.append,
+                           transporte_factory=_proibido, outras=(outro,), relogio=agora) == 0
+    assert any("Sem folga" in s for s in saida)
+    assert coletar_ae.main(["teste"], pasta=tmp_path / "x", entrada=_proibido, senha=_proibido, saida=saida.append, transporte_factory=_proibido) == 2
+    assert "faltam" in saida[-1]
+
+
+def test_coleta_autorizada_roda_com_provedor_de_ensaio(tmp_path, monkeypatch):
+    import coletar_ae
+    from datetime import datetime, timezone
+    _protocolo(tmp_path, monkeypatch, autorizado_usd=0.5, parcela_diaria_usd=0.25, agentes=["PULSE"])
+    respostas = iter(["0", "0", "SIM"])
+    saida = []
+    assert coletar_ae.main(["validacao"], pasta=tmp_path / "x", entrada=lambda *_: next(respostas), senha=lambda *_: "sk-ant-FAKE", saida=saida.append,
+                           transporte_factory=lambda chave: E.respondedor_de_ensaio, outras=(), relogio=lambda: datetime(2026, 12, 20, 1, tzinfo=timezone.utc)) == 0
+    assert '"parou_por": null' in saida[-2] and "sk-ant" not in (tmp_path / "x" / "livro_ae.jsonl").read_text(encoding="utf-8")
 
 
 def test_protocolo_registrado_confere():

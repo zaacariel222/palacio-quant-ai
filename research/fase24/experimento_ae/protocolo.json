@@ -2,7 +2,7 @@
  "nome": "24-U A–F",
  "registrado_em": "2026-12-19",
  "modelo": "claude-haiku-5-5",
- "autorizado_usd": null,
+ "autorizado_usd": 0.5,
  "comparacoes_primarias": [
   "B-A memória validada",
   "C-A ferramenta",
@@ -60,5 +60,12 @@
   "src/palacio/cognicao/bateria_t.py": "f1217a2ff146d01078c5a5ad21fe1e88102fd5a78d7be5ad16355ef22bf8f780",
   "research/fase24/experimento_ae/experimento.py": "79c1e1b2ad585e5841e8fa7a23f4c7ce60cf05c73345cc356186c0cbe03f05ca",
   "research/fase24/experimento_ae/experiencias_24t.json": "37ad053b2a7c6b8383751a8c76dd34e412d7c2e0a1ed04542873134bb3645c8f"
- }
+ },
+ "parcela_diaria_usd": 0.25,
+ "agentes": [
+  "PULSE",
+  "MAGNUS",
+  "CHALLENGER"
+ ],
+ "autorizacao": "fundador, 2026-12-19: piloto, teto total US$ 0,50 e até US$ 0,25 por dia"
 }

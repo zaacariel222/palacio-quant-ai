@@ -88,6 +88,8 @@ Estimativa pelo tamanho dos textos; a saída da v2 (420 tokens) é suposição. 
 
 O custo com eles está no campo `opcoes` do protocolo; a tabela acima é anterior.
 
+**Autorização (19/12):** o fundador autorizou o piloto (PULSE, MAGNUS, CHALLENGER), teto total US$ 0,50 e até US$ 0,25 por dia. O coletor soma sozinho o gasto da 24-T aos limites diário e mensal e só começa o teste com a validação completa. Ainda sem resultados.
+
 ## 6. Competência financeira
 **Não há relação demonstrada** entre acertar esta bateria e analisar bem o mercado. São três coisas separadas:
 
