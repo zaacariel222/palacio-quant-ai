@@ -1,0 +1,118 @@
+{
+ "erros_novos": 0,
+ "erros_total": 56,
+ "integra": true,
+ "agentes": {
+  "CHALLENGER": {
+   "erros": 14,
+   "por_categoria": {
+    "matematico": 8,
+    "contradicao": 2,
+    "falha_ferramenta": 1,
+    "comunicacao": 2,
+    "interpretativo": 1
+   },
+   "por_tarefa": {
+    "calibracao": 1,
+    "contestacao": 2,
+    "contexto": 1,
+    "instrucoes": 2,
+    "matematica": 6,
+    "premissa_falsa": 2
+   }
+  },
+  "MAGNUS": {
+   "erros": 13,
+   "por_categoria": {
+    "matematico": 12,
+    "contradicao": 1
+   },
+   "por_tarefa": {
+    "calibracao": 1,
+    "contestacao": 1,
+    "incerteza": 1,
+    "matematica": 9,
+    "premissa_falsa": 1
+   }
+  },
+  "ORACLE": {
+   "erros": 8,
+   "por_categoria": {
+    "contradicao": 2,
+    "matematico": 4,
+    "comunicacao": 2
+   },
+   "por_tarefa": {
+    "contestacao": 2,
+    "incerteza": 1,
+    "instrucoes": 2,
+    "matematica": 3
+   }
+  },
+  "PULSE": {
+   "erros": 6,
+   "por_categoria": {
+    "contradicao": 2,
+    "matematico": 3,
+    "comunicacao": 1
+   },
+   "por_tarefa": {
+    "contestacao": 2,
+    "incerteza": 2,
+    "instrucoes": 1,
+    "matematica": 1
+   }
+  },
+  "STRATEGIST": {
+   "erros": 6,
+   "por_categoria": {
+    "matematico": 5,
+    "interpretativo": 1
+   },
+   "por_tarefa": {
+    "calibracao": 4,
+    "matematica": 2
+   }
+  },
+  "SUPERVISOR": {
+   "erros": 9,
+   "por_categoria": {
+    "matematico": 8,
+    "comunicacao": 1
+   },
+   "por_tarefa": {
+    "calibracao": 1,
+    "instrucoes": 1,
+    "matematica": 6,
+    "premissa_falsa": 1
+   }
+  }
+ },
+ "testes_de_regressao": {
+  "calculadora reproduz o gabarito": 43,
+  "calculadora NÃO reproduz o gabarito": 0,
+  "sem teste automático": 13
+ },
+ "licoes": [
+  {
+   "id": "licao-matematico",
+   "status": "hipotese"
+  },
+  {
+   "id": "licao-contradicao",
+   "status": "hipotese"
+  },
+  {
+   "id": "licao-comunicacao",
+   "status": "hipotese"
+  },
+  {
+   "id": "licao-interpretativo",
+   "status": "hipotese"
+  },
+  {
+   "id": "licao-falha_ferramenta",
+   "status": "hipotese"
+  }
+ ]
+}

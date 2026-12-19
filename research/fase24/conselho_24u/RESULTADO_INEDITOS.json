@@ -1,0 +1,252 @@
+[
+ {
+  "semente": "24u-noturna-1",
+  "casos": 322,
+  "resultado": {
+   "v1": {
+    "n": 322,
+    "erradas": 203,
+    "vp": 15,
+    "fp": 3,
+    "fn": 188,
+    "vn": 116,
+    "precisao": 0.8333333333333334,
+    "revocacao": 0.07389162561576355,
+    "falsos_positivos": 0.025210084033613446
+   },
+   "v2_generico": {
+    "n": 322,
+    "erradas": 203,
+    "vp": 103,
+    "fp": 0,
+    "fn": 100,
+    "vn": 119,
+    "precisao": 1.0,
+    "revocacao": 0.5073891625615764,
+    "falsos_positivos": 0.0
+   },
+   "v2_com_calculo": {
+    "n": 322,
+    "erradas": 203,
+    "vp": 176,
+    "fp": 0,
+    "fn": 27,
+    "vn": 119,
+    "precisao": 1.0,
+    "revocacao": 0.8669950738916257,
+    "falsos_positivos": 0.0
+   }
+  },
+  "alertas_por_tipo": {
+   "certa": {
+    "n": 73,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "ordem": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "quantidade": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "palavras": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "certa_sem_conta": {
+    "n": 30,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "campo_difere_da_justificativa": {
+    "n": 43,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 43,
+    "v2_com_calculo": 43
+   },
+   "errada_sem_conta": {
+    "n": 43,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 43
+   },
+   "errada_coerente": {
+    "n": 45,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 30
+   },
+   "certa_com_numeros_intermediarios": {
+    "n": 13,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "veredito_contrario": {
+    "n": 15,
+    "errada": true,
+    "v1": 15,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "veredito_contrario_sutil": {
+    "n": 12,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "certa_adversarial": {
+    "n": 3,
+    "errada": false,
+    "v1": 3,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   }
+  }
+ },
+ {
+  "semente": "24u-noturna-2",
+  "casos": 326,
+  "resultado": {
+   "v1": {
+    "n": 326,
+    "erradas": 201,
+    "vp": 15,
+    "fp": 7,
+    "fn": 186,
+    "vn": 118,
+    "precisao": 0.6818181818181818,
+    "revocacao": 0.07462686567164178,
+    "falsos_positivos": 0.056
+   },
+   "v2_generico": {
+    "n": 326,
+    "erradas": 201,
+    "vp": 104,
+    "fp": 0,
+    "fn": 97,
+    "vn": 125,
+    "precisao": 1.0,
+    "revocacao": 0.5174129353233831,
+    "falsos_positivos": 0.0
+   },
+   "v2_com_calculo": {
+    "n": 326,
+    "erradas": 201,
+    "vp": 178,
+    "fp": 0,
+    "fn": 23,
+    "vn": 125,
+    "precisao": 1.0,
+    "revocacao": 0.8855721393034826,
+    "falsos_positivos": 0.0
+   }
+  },
+  "alertas_por_tipo": {
+   "certa": {
+    "n": 74,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "ordem": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "quantidade": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "palavras": {
+    "n": 15,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "certa_sem_conta": {
+    "n": 30,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "campo_difere_da_justificativa": {
+    "n": 44,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 44,
+    "v2_com_calculo": 44
+   },
+   "errada_sem_conta": {
+    "n": 44,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 44
+   },
+   "errada_coerente": {
+    "n": 45,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 30
+   },
+   "certa_com_numeros_intermediarios": {
+    "n": 14,
+    "errada": false,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "certa_adversarial": {
+    "n": 7,
+    "errada": false,
+    "v1": 7,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   },
+   "veredito_contrario": {
+    "n": 15,
+    "errada": true,
+    "v1": 15,
+    "v2_generico": 15,
+    "v2_com_calculo": 15
+   },
+   "veredito_contrario_sutil": {
+    "n": 8,
+    "errada": true,
+    "v1": 0,
+    "v2_generico": 0,
+    "v2_com_calculo": 0
+   }
+  }
+ }
+]

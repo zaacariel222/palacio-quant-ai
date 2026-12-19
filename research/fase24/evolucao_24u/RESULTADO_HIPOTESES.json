@@ -1,0 +1,179 @@
+{
+ "aviso": "exploratório; dados já examinados antes; não é evidência de rentabilidade",
+ "regimes_por_ano": {
+  "2019": {
+   "dias": 163,
+   "retorno_cesta": -0.3992302698104542,
+   "volatilidade_anual": 0.5816054275337084
+  },
+  "2020": {
+   "dias": 366,
+   "retorno_cesta": 3.284020015699798,
+   "volatilidade_anual": 0.9018575210027385
+  },
+  "2021": {
+   "dias": 365,
+   "retorno_cesta": 8.380056265667859,
+   "volatilidade_anual": 1.0392223920165962
+  },
+  "2022": {
+   "dias": 365,
+   "retorno_cesta": -0.7499589189757789,
+   "volatilidade_anual": 0.8204900560457585
+  },
+  "2023": {
+   "dias": 365,
+   "retorno_cesta": 1.9640886878208557,
+   "volatilidade_anual": 0.5397328463608351
+  },
+  "2024": {
+   "dias": 366,
+   "retorno_cesta": 0.9269040924009322,
+   "volatilidade_anual": 0.6189425576166189
+  },
+  "2025": {
+   "dias": 365,
+   "retorno_cesta": -0.2561371710005931,
+   "volatilidade_anual": 0.7034512537298626
+  },
+  "2026": {
+   "dias": 349,
+   "retorno_cesta": -0.5267961646340865,
+   "volatilidade_anual": 0.5702327481853913
+  }
+ },
+ "hipoteses": {
+  "H1": {
+   "texto": "volatilidade se agrupa: correlação entre |retorno| de um dia e do anterior > 0",
+   "desenvolvimento": {
+    "estatistica": 0.21916807879527156,
+    "ic95": [
+     0.12053249577549749,
+     0.2957618422547692
+    ],
+    "p": 0.0005,
+    "p_holm": 0.003
+   },
+   "validacao": {
+    "estatistica": 0.12135952380725046,
+    "ic95": [
+     0.03744063855594585,
+     0.19779804907525167
+    ],
+    "p": 0.004,
+    "p_holm": 0.024
+   },
+   "veredito": "sustentada (exploratória)"
+  },
+  "H2": {
+   "texto": "retorno diário tem memória: correlação entre retorno de um dia e do anterior != 0",
+   "desenvolvimento": {
+    "estatistica": -0.11112602310264676,
+    "ic95": [
+     -0.18726587750113702,
+     -0.03704594236099582
+    ],
+    "p": 0.003,
+    "p_holm": 0.015
+   },
+   "validacao": {
+    "estatistica": -0.007987140966178832,
+    "ic95": [
+     -0.08928381324674213,
+     0.07864311440640175
+    ],
+    "p": 0.937,
+    "p_holm": 1.0
+   },
+   "veredito": "rejeitada ou não demonstrada"
+  },
+  "H3": {
+   "texto": "acima da média de 200 dias o dia seguinte rende mais do que abaixo",
+   "desenvolvimento": {
+    "estatistica": 0.0025355707140094965,
+    "ic95": [
+     -0.0009363044592845799,
+     0.005867097533318167
+    ],
+    "p": 0.17,
+    "p_holm": 0.51
+   },
+   "validacao": {
+    "estatistica": 0.0007456462993880373,
+    "ic95": [
+     -0.002821264054484818,
+     0.0038918064771180025
+    ],
+    "p": 0.789,
+    "p_holm": 1.0
+   },
+   "veredito": "rejeitada ou não demonstrada"
+  },
+  "H4": {
+   "texto": "alvo de volatilidade (50% a.a., janela 20d, custo 0,15%) melhora o Sharpe contra comprar e manter",
+   "desenvolvimento": {
+    "estatistica": -0.1982941304589053,
+    "ic95": [
+     -0.5211177185934874,
+     0.09513753474320123
+    ],
+    "p": 0.195,
+    "p_holm": 0.51
+   },
+   "validacao": {
+    "estatistica": -0.09851572036637335,
+    "ic95": [
+     -0.3529065655848482,
+     0.14515684238651985
+    ],
+    "p": 0.445,
+    "p_holm": 1.0
+   },
+   "veredito": "rejeitada ou não demonstrada"
+  },
+  "H5": {
+   "texto": "após queda > 2 desvios (60d) o dia seguinte é positivo mesmo após 0,30% de custo",
+   "desenvolvimento": {
+    "estatistica": 0.009710693661313783,
+    "ic95": [
+     -0.002987822321278036,
+     0.024916793129137534
+    ],
+    "p": 0.124,
+    "p_holm": 0.496
+   },
+   "validacao": {
+    "estatistica": -0.00021284701245270673,
+    "ic95": [
+     -0.012203892557867737,
+     0.01417294634898181
+    ],
+    "p": 0.952,
+    "p_holm": 1.0
+   },
+   "veredito": "rejeitada ou não demonstrada"
+  },
+  "H6": {
+   "texto": "fim de semana rende diferente dos dias úteis",
+   "desenvolvimento": {
+    "estatistica": 0.0005193657611204687,
+    "ic95": [
+     -0.0032183204444348763,
+     0.004596610962937412
+    ],
+    "p": 0.734,
+    "p_holm": 0.734
+   },
+   "validacao": {
+    "estatistica": 0.001452161108257757,
+    "ic95": [
+     -0.002924161086400227,
+     0.005853381726329391
+    ],
+    "p": 0.548,
+    "p_holm": 1.0
+   },
+   "veredito": "rejeitada ou não demonstrada"
+  }
+ }
+}

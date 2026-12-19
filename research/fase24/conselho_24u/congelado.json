@@ -1,0 +1,11 @@
+{
+ "linhas_vistas": 1240,
+ "codigo": {
+  "src/palacio/verificacao/calculadora.py": "2bc223847f4d1ae1319c11a48834f3253bb9f6bed6264ff13b4b3eb43050e4b8",
+  "src/palacio/verificacao/leitor_t.py": "359ef1a8a2e6b95266b198f18391581b3095e647d40a8a633c5fb62eaa37516f",
+  "src/palacio/verificacao/revisor.py": "517a077fa92729a40896ce502c27c24fbb67cc1cb48a377c30b7ff77e700c9a8",
+  "src/palacio/verificacao/coerencia.py": "209f8fa36fabe45b07ef4c8bccfc137784df5d42bfc327fed8cf27c9cd1cd552",
+  "src/palacio/verificacao/validador.py": "98d4b8711c0502682a4ac33eee0c2346fb81d24f3ac1edf6503da459bff72bb9",
+  "src/palacio/coletivo/conselho_t.py": "134b3a34e904c83315c3a3dcf3bafefb8583e4021977b903cd32ee8f786ddf7e"
+ }
+}
