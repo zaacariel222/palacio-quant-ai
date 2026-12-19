@@ -11,7 +11,7 @@
 | Total avaliação 0,84 | máximo 0,46 | ok |
 
 **Risco:** a chave da avaliação é separada, então o limite da produção não enxerga esse gasto. Em 15/12 a produção gastou US$ 0,454 num dia (causa não investigada); repetido hoje, o total passaria de 0,50. Nos dias 16–18 foi 0,05–0,09.
-**Execução:** após autorização, mudar uma constante (`TETO_DIA`) e testes (~20 min com CI); o mesmo comando. Pode ser hoje, até 00:00 UTC (21:00 de Brasília). A 1 repetição continua sendo 1 repetição.
+**AUTORIZADO pelo fundador em 18/12, 21h25 BRT; aplicado só para o dia 19/12 UTC (branch 24-T, 28cb49f, CI 855 ok).** Plano original: mudar uma constante (`TETO_DIA`) e testes (~20 min com CI); o mesmo comando. Pode ser hoje, até 00:00 UTC (21:00 de Brasília). A 1 repetição continua sendo 1 repetição.
 
 ## B. Impedimentos reais
 ### Para concluir o produto (A)
