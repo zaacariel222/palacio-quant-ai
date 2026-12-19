@@ -1,0 +1,638 @@
+{
+ "periodo_curto": [
+  "2026-10-12",
+  "2026-12-12"
+ ],
+ "periodo_longo": [
+  "2025-03-01",
+  "2026-12-12"
+ ],
+ "commit_producao": "82f58e3",
+ "janela": 300,
+ "regras_24j": {
+  "base": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "sem": {
+   "ATLAS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "ORACLE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "PULSE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "LEVIATHAN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MACRO": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "VISION": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "TREND": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 649,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.937
+   },
+   "VOLUME": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 110,
+    "erros": 0,
+    "compras": 36,
+    "retorno_pct": -2.187,
+    "delta_retorno_pp_ao_retirar": -0.25
+   },
+   "FLOW": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "LEVELS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "EINSTEIN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CHRONOS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MULTIVERSE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "NEURAL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "GUARDIAN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CAPITAL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SHIELD": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SENTINEL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SUPERVISOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CHALLENGER": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 649,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.937
+   },
+   "STRATEGIST": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MAGNUS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 649,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.937
+   },
+   "EXECUTOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "AUDITOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 32,
+    "retorno_pct": -1.937,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CHALLENGER_SEM_OBJECAO": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 647,
+    "erros": 0,
+    "compras": 59,
+    "retorno_pct": -1.946,
+    "delta_retorno_pp_ao_retirar": -0.009
+   },
+   "TREND_SEM_OBJECAO": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 341,
+    "erros": 0,
+    "compras": 49,
+    "retorno_pct": -1.861,
+    "delta_retorno_pp_ao_retirar": 0.076
+   }
+  }
+ },
+ "producao": {
+  "base": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 57,
+   "retorno_pct": -1.885,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "sem": {
+   "ATLAS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "ORACLE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "PULSE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "LEVIATHAN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MACRO": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "VISION": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "TREND": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 537,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.885
+   },
+   "VOLUME": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "FLOW": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "LEVELS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "EINSTEIN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CHRONOS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MULTIVERSE": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "NEURAL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "GUARDIAN": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CAPITAL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SHIELD": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SENTINEL": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "SUPERVISOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "CHALLENGER": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 537,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.885
+   },
+   "STRATEGIST": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "MAGNUS": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 537,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 1.885
+   },
+   "EXECUTOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   },
+   "AUDITOR": {
+    "ciclos": 2928,
+    "decisoes_diferentes": 0,
+    "erros": 0,
+    "compras": 57,
+    "retorno_pct": -1.885,
+    "delta_retorno_pp_ao_retirar": 0.0
+   }
+  }
+ },
+ "longo": {
+  "base": {
+   "ciclos": 31248,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 427,
+   "retorno_pct": -7.408,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "sem": {
+   "TREND": {
+    "ciclos": 31248,
+    "decisoes_diferentes": 10844,
+    "erros": 0,
+    "compras": 0,
+    "retorno_pct": 0.0,
+    "delta_retorno_pp_ao_retirar": 7.408
+   },
+   "VOLUME": {
+    "ciclos": 31248,
+    "decisoes_diferentes": 2196,
+    "erros": 0,
+    "compras": 466,
+    "retorno_pct": -8.686,
+    "delta_retorno_pp_ao_retirar": -1.278
+   },
+   "TREND_SEM_OBJECAO": {
+    "ciclos": 31248,
+    "decisoes_diferentes": 3239,
+    "erros": 0,
+    "compras": 572,
+    "retorno_pct": -8.802,
+    "delta_retorno_pp_ao_retirar": -1.394
+   }
+  }
+ },
+ "falhas": {
+  "nenhuma": {
+   "completo": 60,
+   "sem_SENTINEL": 60,
+   "casos": 60
+  },
+  "lacuna_nas_velas": {
+   "completo": 0,
+   "sem_SENTINEL": 60,
+   "sem_ATLAS": 0,
+   "casos": 60
+  },
+  "queda_de_15pct_do_pico": {
+   "completo": 0,
+   "sem_GUARDIAN": 0,
+   "sem_CAPITAL": 0,
+   "sem_SHIELD": 0,
+   "casos": 60
+  }
+ },
+ "classificacao": {
+  "ATLAS": {
+   "classe": "operacional",
+   "le": "velas",
+   "produz_consome": "preço, ATR, qualidade -> conselho, dossiê, regime (aprendizado.py)",
+   "evidencia": "saída usada em dossiê e regime (aprendizado.py); 0 decisões diferentes; o bloqueio por lacuna é do SENTINEL"
+  },
+  "ORACLE": {
+   "classe": "desconhecida",
+   "le": "manchetes",
+   "produz_consome": "relatório -> ata e conselho",
+   "evidencia": "0 diferenças nas regras (dado sintético); 32 de 92 falhas por cota na produção (24-M); efeito sobre a IA não medido"
+  },
+  "PULSE": {
+   "classe": "desconhecida",
+   "le": "índice Fear & Greed",
+   "produz_consome": "relatório -> ata e conselho",
+   "evidencia": "0 diferenças (sintético); objetou em 72/72 reuniões sem mudar decisão (24-I); sem poder preditivo do índice (Fase 06, p Holm 0,986)"
+  },
+  "LEVIATHAN": {
+   "classe": "desconhecida",
+   "le": "estatísticas on-chain",
+   "produz_consome": "relatório -> ata e conselho",
+   "evidencia": "0 diferenças (sintético); Fase 06.2: on-chain não melhorou previsão"
+  },
+  "MACRO": {
+   "classe": "desconhecida",
+   "le": "CPI, juros, FOMC",
+   "produz_consome": "relatório -> ata e conselho",
+   "evidencia": "0 diferenças (sintético); nenhum medidor de utilidade"
+  },
+  "VISION": {
+   "classe": "desconhecida",
+   "le": "velas",
+   "produz_consome": "engolfo, RSI, MACD, Bollinger -> conselho",
+   "evidencia": "0 de 2.928; utilidade para a IA não medida"
+  },
+  "TREND": {
+   "classe": "desconhecida",
+   "le": "velas",
+   "produz_consome": "sinal SMA10/30 e nota SMA100 -> portão, regras, saída, previsões",
+   "evidencia": "revisto pela auditoria final: retirar TREND, CHALLENGER ou MAGNUS dá o mesmo resultado (só impede comprar); sem a objeção SMA100 o período longo piora 1,39 pp"
+  },
+  "VOLUME": {
+   "classe": "operacional",
+   "le": "velas",
+   "produz_consome": "volume/média, OBV, VWAP; objeção -> CHALLENGER por regras e núcleo",
+   "evidencia": "regras: retirar muda 2.196 decisões, +39 compras e -1,28 pp; produção: 0 de 2.928 (sem trava de código); controle aleatório não concluído"
+  },
+  "FLOW": {
+   "classe": "desconhecida",
+   "le": "livro de ofertas",
+   "produz_consome": "spread e desequilíbrio -> conselho",
+   "evidencia": "0 diferenças (livro sintético); sem histórico de livro"
+  },
+  "LEVELS": {
+   "classe": "desconhecida",
+   "le": "velas",
+   "produz_consome": "suporte, resistência, Fibonacci -> conselho",
+   "evidencia": "0 de 2.928; utilidade não medida"
+  },
+  "EINSTEIN": {
+   "classe": "desconhecida",
+   "le": "retornos",
+   "produz_consome": "teste t -> conselho",
+   "evidencia": "0 de 2.928; utilidade não medida"
+  },
+  "CHRONOS": {
+   "classe": "desconhecida",
+   "le": "velas",
+   "produz_consome": "backtest SMA10/30 -> conselho",
+   "evidencia": "0 de 2.928; mesma regra do TREND, dentro da amostra"
+  },
+  "MULTIVERSE": {
+   "classe": "desconhecida",
+   "le": "velas/operações simuladas",
+   "produz_consome": "cenários de perda -> conselho",
+   "evidencia": "0 de 2.928; habilidade de Brier -0,066 (24-M)"
+  },
+  "NEURAL": {
+   "classe": "desconhecida",
+   "le": "fechamentos",
+   "produz_consome": "probabilidade de alta -> conselho",
+   "evidencia": "0 de 2.928; habilidade de Brier -0,047 (24-M); declarado sem autoridade"
+  },
+  "GUARDIAN": {
+   "classe": "redundancia",
+   "le": "carteira, cotações",
+   "produz_consome": "drawdown e objeção -> CHALLENGER por regras, conselho",
+   "evidencia": "0 de 2.928; sem ele, motor de risco vetou 60/60 na queda injetada"
+  },
+  "CAPITAL": {
+   "classe": "redundancia",
+   "le": "carteira, cotações",
+   "produz_consome": "exposição -> conselho",
+   "evidencia": "0 de 2.928; limites de exposição já estão em risk/engine.py:111-114"
+  },
+  "SHIELD": {
+   "classe": "desconhecida",
+   "le": "posição e custo médio",
+   "produz_consome": "resultado da posição -> conselho, dossiê",
+   "evidencia": "revisto pela auditoria final: o teste usou carteira sem posição e não exercita o agente"
+  },
+  "SENTINEL": {
+   "classe": "operacional",
+   "le": "velas, idade das cotações",
+   "produz_consome": "objeção -> trava de compra em decide()",
+   "evidencia": "lacuna injetada: 0/60 compras com ele, 60/60 sem ele; dados íntegros: 0 diferenças"
+  },
+  "SUPERVISOR": {
+   "classe": "desconhecida",
+   "le": "relatórios dos 18 de campo",
+   "produz_consome": "consolidação -> CHALLENGER, STRATEGIST, MAGNUS",
+   "evidencia": "0 diferenças sem IA; com MAGNUS falso nada depende dele; efeito real não medido"
+  },
+  "CHALLENGER": {
+   "classe": "operacional",
+   "le": "SUPERVISOR e campo",
+   "produz_consome": "objeções/status -> decide()",
+   "evidencia": "sem resposta ok, nenhuma compra (537 diferenças na produção simulada); julgamento da IA não medido"
+  },
+  "STRATEGIST": {
+   "classe": "desconhecida",
+   "le": "SUPERVISOR, CHALLENGER, risco",
+   "produz_consome": "parecer -> MAGNUS",
+   "evidencia": "0 diferenças; efeito real não medido"
+  },
+  "MAGNUS": {
+   "classe": "operacional",
+   "le": "conselho e risco",
+   "produz_consome": "sinal -> decisão final",
+   "evidencia": "emite a decisão (retirar: 537 diferenças); 0 de 14 diferentes das regras (24-M)"
+  },
+  "EXECUTOR": {
+   "classe": "operacional",
+   "le": "resultado do broker",
+   "produz_consome": "registro -> ata, AUDITOR",
+   "evidencia": "0 diferenças: quem executa é o broker"
+  },
+  "AUDITOR": {
+   "classe": "operacional",
+   "le": "status dos relatórios",
+   "produz_consome": "resumo de falhas -> ata",
+   "evidencia": "0 diferenças: a trilha íntegra é do Store, não dele"
+  }
+ }
+}

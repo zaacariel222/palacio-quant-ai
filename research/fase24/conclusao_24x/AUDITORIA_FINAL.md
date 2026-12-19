@@ -114,3 +114,53 @@ controle circular.
 
 G1 é obrigatório antes de qualquer publicação; M1 a M3 são pequenos e devem ir junto. Depois de corrigir, rodar a suíte
 completa e conferir o CI. O relatório dos 24 agentes continua sem revisão independente.
+
+---
+
+## Segunda rodada: correções (`db85695`) e contribuição dos 24 agentes
+
+### Correções G1 e M1 a M3: resolvidas nos cenários reportados
+
+`auditar_final.py`: P1 a P4 agora passam. `test_fase24x_produto.py` e `test_fase24x_agentes.py`: 11 passam. A suíte
+completa não foi rodada aqui. Restos, todos **menores** (por leitura do código, não reproduzidos):
+
+1. Carteira ilegível é pulada em silêncio (`contas.py:61-64`): a parada, a liquidação e o `resume` respondem sucesso sem
+   citá-la; só há log, repetido a cada volta da vigilância, sem evento para o dono.
+2. `retomar` mantém parada a carteira divergente, mas o comando ainda informa `halted: false` sem listar quais ficaram.
+3. Na Testnet o `halt` é relido uma vez antes de `testnet.replicar` (`service.py`), não entre as contas; lá há rede
+   (cotação e ordens) entre a leitura e o envio. Nas carteiras simuladas a janela restante é desprezível.
+
+### Contribuição dos 24 agentes: a tabela de medições serve, parte das classes não
+
+Confirmado no código: os analistas são idênticos em `82f58e3` e na branch; na produção só travam por código o portão do
+TREND, a objeção do SENTINEL, o `status` do CHALLENGER e o sinal do MAGNUS. A coluna `classe` do JSON bate com a tabela.
+"Nenhuma contribuição comprovada" se sustenta.
+
+**Médio**
+
+- **A1. TREND "negativa" não se sustenta.** Retirar TREND, CHALLENGER ou MAGNUS dá números **idênticos** (649 decisões,
+  +1,94 pp; 537 e +1,89 pp na produção simulada), porque os três apenas impedem toda compra. O relatório diz que isso
+  "mede dependência estrutural, não valor" para CHALLENGER e MAGNUS, que ficam "operacional", e usa a mesma medida para
+  chamar o TREND de "negativo". Não há controle de entradas aleatórias. Além disso, a tabela omite que retirar só a
+  objeção SMA100 do TREND **piora** o período longo em 1,39 pp (−7,41% → −8,80%, `RESULTADO_AGENTES.json`,
+  `TREND_SEM_OBJECAO`). Classe sugerida: desconhecida (ou operacional), registrando que a regra de entrada perdeu dinheiro.
+- **A2. Critério de "operacional" x "redundância" não é uniforme.** EXECUTOR e AUDITOR têm 0 diferenças e a própria
+  evidência diz que quem executa é o broker e quem guarda a trilha é o Store: pela régua usada em GUARDIAN e CAPITAL,
+  seriam redundantes, ou então a classe "operacional" precisa de definição (função de registro, não de decisão). VOLUME
+  é "operacional" por efeito só no modo de regras, desligado na produção. A classificação não define as cinco classes.
+- **A3. SHIELD "redundância" sem teste que o exercite.** A queda injetada (`ablacao_agentes.py:235-252`) parte de carteira
+  **sem posição**; o SHIELD só tem conteúdo com posição (`analysts.py`, `shield`). Os 60/60 vetos vêm da compra bloqueada
+  pelo motor de risco e não dizem nada sobre ele. Para a IA, o efeito não foi medido: "desconhecida" é o correto.
+
+**Menor**
+
+- ATLAS "operacional" se apoia em dossiê e `mudanca_de_regime`, que a ablação desliga (`p._aprendizado` vazio): é leitura
+  de código, não medição.
+- `test_fase24x_agentes.py` só confere que há 24 entradas com texto; a regra para "comprovada" nunca é exercida.
+- A classificação é escrita à mão no JSON; o script não a gera nem a confere.
+- O controle aleatório do VOLUME não terminou (declarado).
+
+**Reprodução por amostra** (1 processo, após a última edição do script): `falhas()` dá os mesmos 9 números do JSON, com
+60 casos. Numa semana (336 ciclos, produção simulada, sem os 3 cálculos caros), TREND, CHALLENGER e MAGNUS retirados dão
+o mesmo efeito entre si (79 decisões, +0,51 pp), e AUDITOR e EXECUTOR, nenhuma diferença. A ablação inteira não foi
+reexecutada: uma tentativa parcial estourou o tempo sem gerar saída. `main()` e os totais do JSON seguem não reproduzidos.
