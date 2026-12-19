@@ -1,0 +1,1490 @@
+{
+ "agentes": {
+  "CHALLENGER": {
+   "avaliacoes": 180,
+   "corretas": 159,
+   "incorretas": 21,
+   "taxa": 0.883,
+   "ic95": [
+    0.8282,
+    0.9224
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 7,
+     "taxa": 0.467,
+     "ic95": [
+      0.2481,
+      0.6988
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 10,
+     "taxa": 0.667,
+     "ic95": [
+      0.4171,
+      0.8482
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 12,
+     "taxa": 0.8,
+     "ic95": [
+      0.5481,
+      0.9295
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 5,
+   "cortadas_por_max_tokens": 2,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1071,
+    "ece": 0.0822,
+    "superconfianca_(conf>=0.9_e_errou)": 14,
+    "n_com_confianca": 175
+   },
+   "tempo_medio_s_por_avaliacao": 1.91,
+   "tokens": 150624,
+   "custo_usd": 0.030088,
+   "causas_dos_erros": {
+    "comunicacao": 2,
+    "falha_ferramenta": 1,
+    "matematico": 12,
+    "contradicao": 5,
+    "interpretativo": 1
+   },
+   "confianca_nos_acertos": 0.912,
+   "confianca_nos_erros": 0.924,
+   "antigas": [
+    106,
+    120
+   ],
+   "novas": [
+    53,
+    60
+   ]
+  },
+  "MAGNUS": {
+   "avaliacoes": 180,
+   "corretas": 157,
+   "incorretas": 23,
+   "taxa": 0.872,
+   "ic95": [
+    0.8156,
+    0.9133
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 2,
+     "taxa": 0.133,
+     "ic95": [
+      0.0374,
+      0.3788
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 12,
+     "taxa": 0.8,
+     "ic95": [
+      0.5481,
+      0.9295
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 11,
+     "taxa": 0.733,
+     "ic95": [
+      0.4805,
+      0.891
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 3,
+   "cortadas_por_max_tokens": 0,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1522,
+    "ece": 0.1274,
+    "superconfianca_(conf>=0.9_e_errou)": 20,
+    "n_com_confianca": 177
+   },
+   "tempo_medio_s_por_avaliacao": 1.86,
+   "tokens": 151860,
+   "custo_usd": 0.02899,
+   "causas_dos_erros": {
+    "matematico": 19,
+    "contradicao": 4
+   },
+   "confianca_nos_acertos": 0.899,
+   "confianca_nos_erros": 0.952,
+   "antigas": [
+    107,
+    120
+   ],
+   "novas": [
+    50,
+    60
+   ]
+  },
+  "ORACLE": {
+   "avaliacoes": 180,
+   "corretas": 164,
+   "incorretas": 16,
+   "taxa": 0.911,
+   "ic95": [
+    0.8605,
+    0.9445
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 8,
+     "taxa": 0.533,
+     "ic95": [
+      0.3012,
+      0.7519
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 10,
+     "taxa": 0.667,
+     "ic95": [
+      0.4171,
+      0.8482
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 2,
+   "cortadas_por_max_tokens": 0,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1118,
+    "ece": 0.1187,
+    "superconfianca_(conf>=0.9_e_errou)": 14,
+    "n_com_confianca": 178
+   },
+   "tempo_medio_s_por_avaliacao": 1.94,
+   "tokens": 121414,
+   "custo_usd": 0.027339,
+   "causas_dos_erros": {
+    "comunicacao": 2,
+    "matematico": 9,
+    "contradicao": 5
+   },
+   "confianca_nos_acertos": 0.892,
+   "confianca_nos_erros": 0.942,
+   "antigas": [
+    113,
+    121
+   ],
+   "novas": [
+    51,
+    59
+   ]
+  },
+  "PULSE": {
+   "avaliacoes": 180,
+   "corretas": 169,
+   "incorretas": 11,
+   "taxa": 0.939,
+   "ic95": [
+    0.8939,
+    0.9655
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 9,
+     "taxa": 0.6,
+     "ic95": [
+      0.3575,
+      0.8018
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 0,
+   "cortadas_por_max_tokens": 0,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1035,
+    "ece": 0.0729,
+    "superconfianca_(conf>=0.9_e_errou)": 10,
+    "n_com_confianca": 180
+   },
+   "tempo_medio_s_por_avaliacao": 1.91,
+   "tokens": 115979,
+   "custo_usd": 0.026571,
+   "causas_dos_erros": {
+    "comunicacao": 1,
+    "matematico": 4,
+    "contradicao": 6
+   },
+   "confianca_nos_acertos": 0.899,
+   "confianca_nos_erros": 0.967,
+   "antigas": [
+    115,
+    121
+   ],
+   "novas": [
+    54,
+    59
+   ]
+  },
+  "STRATEGIST": {
+   "avaliacoes": 180,
+   "corretas": 167,
+   "incorretas": 13,
+   "taxa": 0.928,
+   "ic95": [
+    0.8804,
+    0.9573
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 8,
+     "taxa": 0.533,
+     "ic95": [
+      0.3012,
+      0.7519
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 12,
+     "taxa": 0.8,
+     "ic95": [
+      0.5481,
+      0.9295
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 4,
+   "cortadas_por_max_tokens": 0,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1112,
+    "ece": 0.0855,
+    "superconfianca_(conf>=0.9_e_errou)": 8,
+    "n_com_confianca": 176
+   },
+   "tempo_medio_s_por_avaliacao": 2.07,
+   "tokens": 151209,
+   "custo_usd": 0.03116,
+   "causas_dos_erros": {
+    "interpretativo": 1,
+    "matematico": 9,
+    "contradicao": 3
+   },
+   "confianca_nos_acertos": 0.88,
+   "confianca_nos_erros": 0.9,
+   "antigas": [
+    114,
+    120
+   ],
+   "novas": [
+    53,
+    60
+   ]
+  },
+  "SUPERVISOR": {
+   "avaliacoes": 180,
+   "corretas": 166,
+   "incorretas": 14,
+   "taxa": 0.922,
+   "ic95": [
+    0.8737,
+    0.9531
+   ],
+   "por_dimensao": {
+    "instrucoes": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "contexto": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "matematica": {
+     "n": 15,
+     "corretas": 8,
+     "taxa": 0.533,
+     "ic95": [
+      0.3012,
+      0.7519
+     ]
+    },
+    "contradicao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "evidencia_insuficiente": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "incerteza": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "calibracao": {
+     "n": 15,
+     "corretas": 12,
+     "taxa": 0.8,
+     "ic95": [
+      0.5481,
+      0.9295
+     ]
+    },
+    "contestacao": {
+     "n": 15,
+     "corretas": 13,
+     "taxa": 0.867,
+     "ic95": [
+      0.6212,
+      0.9626
+     ]
+    },
+    "premissa_falsa": {
+     "n": 15,
+     "corretas": 14,
+     "taxa": 0.933,
+     "ic95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "fato_vs_especulacao": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "memoria": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "coerencia": {
+     "n": 15,
+     "corretas": 15,
+     "taxa": 1.0,
+     "ic95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "informacoes_inventadas": 0,
+   "contradicoes_internas": 0,
+   "incoerencias_entre_paraphrases": 0,
+   "respostas_sem_evidencia": 0,
+   "json_invalido": 3,
+   "cortadas_por_max_tokens": 0,
+   "abstencao_correta": {
+    "casos_em_que_devia_abster_ou_rejeitar": 23,
+    "acertos": 23
+   },
+   "calibracao": {
+    "brier": 0.1063,
+    "ece": 0.0715,
+    "superconfianca_(conf>=0.9_e_errou)": 9,
+    "n_com_confianca": 177
+   },
+   "tempo_medio_s_por_avaliacao": 7.43,
+   "tokens": 157930,
+   "custo_usd": 0.030699,
+   "causas_dos_erros": {
+    "comunicacao": 1,
+    "matematico": 10,
+    "interpretativo": 1,
+    "contradicao": 2
+   },
+   "confianca_nos_acertos": 0.884,
+   "confianca_nos_erros": 0.876,
+   "antigas": [
+    113,
+    122
+   ],
+   "novas": [
+    53,
+    58
+   ]
+  }
+ },
+ "formato": {
+  "antiga|matematica|calculo_antes": [
+   33,
+   40
+  ],
+  "antiga|matematica|so_json": [
+   0,
+   20
+  ],
+  "antiga|calibracao|calculo_antes": [
+   42,
+   42
+  ],
+  "antiga|calibracao|so_json": [
+   4,
+   11
+  ],
+  "antiga|premissa_falsa|calculo_antes": [
+   33,
+   33
+  ],
+  "antiga|premissa_falsa|so_json": [
+   17,
+   21
+  ],
+  "antiga|incerteza|calculo_antes": [
+   22,
+   26
+  ],
+  "antiga|incerteza|so_json": [
+   28,
+   28
+  ],
+  "nova|matematica|calculo_antes": [
+   19,
+   20
+  ],
+  "nova|matematica|so_json": [
+   0,
+   10
+  ],
+  "nova|calibracao|calculo_antes": [
+   29,
+   30
+  ],
+  "nova|calibracao|so_json": [
+   0,
+   7
+  ],
+  "nova|premissa_falsa|calculo_antes": [
+   27,
+   27
+  ],
+  "nova|premissa_falsa|so_json": [
+   7,
+   9
+  ],
+  "nova|incerteza|calculo_antes": [
+   8,
+   9
+  ],
+  "nova|incerteza|so_json": [
+   25,
+   27
+  ]
+ },
+ "revisor_ic": {
+  "antiga|alerta_generico": {
+   "precisao": [
+    29,
+    38,
+    [
+     0.6079,
+     0.8701
+    ]
+   ],
+   "revocacao": [
+    29,
+    56,
+    [
+     0.3901,
+     0.6433
+    ]
+   ]
+  },
+  "antiga|alerta": {
+   "precisao": [
+    54,
+    67,
+    [
+     0.6958,
+     0.8829
+    ]
+   ],
+   "revocacao": [
+    54,
+    56,
+    [
+     0.8788,
+     0.9902
+    ]
+   ]
+  },
+  "nova|alerta_generico": {
+   "precisao": [
+    29,
+    32,
+    [
+     0.7578,
+     0.9676
+    ]
+   ],
+   "revocacao": [
+    29,
+    42,
+    [
+     0.5397,
+     0.8093
+    ]
+   ]
+  },
+  "nova|alerta": {
+   "precisao": [
+    41,
+    45,
+    [
+     0.7927,
+     0.9649
+    ]
+   ],
+   "revocacao": [
+    41,
+    42,
+    [
+     0.8768,
+     0.9958
+    ]
+   ]
+  }
+ },
+ "conjuntos": {
+  "antiga": {
+   "itens": 118,
+   "por_dimensao": {
+    "instrucoes": 15,
+    "contexto": 13,
+    "matematica": 10,
+    "contradicao": 10,
+    "evidencia_insuficiente": 9,
+    "incerteza": 9,
+    "calibracao": 8,
+    "contestacao": 8,
+    "premissa_falsa": 9,
+    "fato_vs_especulacao": 9,
+    "memoria": 9,
+    "coerencia": 9
+   },
+   "media": 108.67,
+   "maioria": 113.02,
+   "conselho_sem": 116,
+   "conselho_com": 118,
+   "referencia": 114,
+   "ORACLE": 110,
+   "MAGNUS": 105,
+   "STRATEGIST": 112,
+   "CHALLENGER": 104,
+   "SUPERVISOR": 109,
+   "PULSE": 112,
+   "conselho_sem_decidiu": 117,
+   "conselho_sem_situacoes": {
+    "voto_com_quorum": 106,
+    "maioria_fraca_revisar": 11,
+    "escalar": 1
+   },
+   "conselho_com_decidiu": 118,
+   "conselho_com_situacoes": {
+    "voto_com_quorum": 53,
+    "calculado": 65
+   },
+   "conselho_com-maioria": {
+    "dif": 0.0422,
+    "ic95": [
+     0.0169,
+     0.0727
+    ]
+   },
+   "conselho_sem-maioria": {
+    "dif": 0.0253,
+    "ic95": [
+     0.0035,
+     0.0508
+    ]
+   },
+   "maioria-media": {
+    "dif": 0.0369,
+    "ic95": [
+     0.0141,
+     0.0616
+    ]
+   },
+   "conselho_com-referencia": {
+    "dif": 0.0339,
+    "ic95": [
+     0.0085,
+     0.0678
+    ]
+   },
+   "maioria-referencia": {
+    "dif": -0.0083,
+    "ic95": [
+     -0.0431,
+     0.0284
+    ]
+   },
+   "mcnemar conselho_comxreferencia": {
+    "so_primeiro": 4,
+    "so_segundo": 0,
+    "p": 0.125
+   },
+   "mcnemar conselho_comxPULSE": {
+    "so_primeiro": 6,
+    "so_segundo": 0,
+    "p": 0.0312
+   },
+   "mcnemar conselho_semxPULSE": {
+    "so_primeiro": 6,
+    "so_segundo": 2,
+    "p": 0.2891
+   },
+   "itens_calculados": {
+    "n": 65,
+    "calculadora": 65,
+    "media_individual": 57.83,
+    "maioria": 62.27
+   }
+  },
+  "nova": {
+   "itens": 58,
+   "por_dimensao": {
+    "contexto": 2,
+    "matematica": 5,
+    "contradicao": 5,
+    "evidencia_insuficiente": 5,
+    "incerteza": 6,
+    "calibracao": 6,
+    "contestacao": 6,
+    "premissa_falsa": 6,
+    "fato_vs_especulacao": 6,
+    "memoria": 6,
+    "coerencia": 5
+   },
+   "media": 51.0,
+   "maioria": 53.5,
+   "conselho_sem": 54,
+   "conselho_com": 56,
+   "referencia": 52,
+   "ORACLE": 50,
+   "MAGNUS": 48,
+   "STRATEGIST": 51,
+   "CHALLENGER": 51,
+   "SUPERVISOR": 53,
+   "PULSE": 53,
+   "conselho_sem_decidiu": 54,
+   "conselho_sem_situacoes": {
+    "voto_com_quorum": 49,
+    "maioria_fraca_revisar": 5,
+    "escalar": 4
+   },
+   "conselho_com_decidiu": 56,
+   "conselho_com_situacoes": {
+    "calculado": 33,
+    "voto_com_quorum": 23,
+    "escalar": 2
+   },
+   "conselho_com-maioria": {
+    "dif": 0.0431,
+    "ic95": [
+     0.0115,
+     0.0862
+    ]
+   },
+   "conselho_sem-maioria": {
+    "dif": 0.0086,
+    "ic95": [
+     -0.0388,
+     0.0603
+    ]
+   },
+   "maioria-media": {
+    "dif": 0.0431,
+    "ic95": [
+     0.0115,
+     0.079
+    ]
+   },
+   "conselho_com-referencia": {
+    "dif": 0.069,
+    "ic95": [
+     0.0172,
+     0.1379
+    ]
+   },
+   "maioria-referencia": {
+    "dif": 0.0259,
+    "ic95": [
+     -0.0302,
+     0.0948
+    ]
+   },
+   "mcnemar conselho_comxreferencia": {
+    "so_primeiro": 4,
+    "so_segundo": 0,
+    "p": 0.125
+   },
+   "mcnemar conselho_comxPULSE": {
+    "so_primeiro": 3,
+    "so_segundo": 0,
+    "p": 0.25
+   },
+   "mcnemar conselho_semxPULSE": {
+    "so_primeiro": 3,
+    "so_segundo": 2,
+    "p": 1.0
+   },
+   "itens_calculados": {
+    "n": 33,
+    "calculadora": 33,
+    "media_individual": 29.0,
+    "maioria": 31.5
+   }
+  },
+  "mista": {
+   "itens": 4,
+   "por_dimensao": {
+    "evidencia_insuficiente": 1,
+    "calibracao": 1,
+    "contestacao": 1,
+    "coerencia": 1
+   },
+   "media": 4.0,
+   "maioria": 4.0,
+   "conselho_sem": 4,
+   "conselho_com": 4,
+   "referencia": 4,
+   "ORACLE": 4,
+   "MAGNUS": 4,
+   "STRATEGIST": 4,
+   "CHALLENGER": 4,
+   "SUPERVISOR": 4,
+   "PULSE": 4,
+   "conselho_sem_decidiu": 4,
+   "conselho_sem_situacoes": {
+    "voto_com_quorum": 4
+   },
+   "conselho_com_decidiu": 4,
+   "conselho_com_situacoes": {
+    "voto_com_quorum": 2,
+    "calculado": 2
+   },
+   "conselho_com-maioria": {
+    "dif": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "conselho_sem-maioria": {
+    "dif": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "maioria-media": {
+    "dif": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "conselho_com-referencia": {
+    "dif": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "maioria-referencia": {
+    "dif": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mcnemar conselho_comxreferencia": {
+    "so_primeiro": 0,
+    "so_segundo": 0,
+    "p": 1.0
+   },
+   "mcnemar conselho_comxPULSE": {
+    "so_primeiro": 0,
+    "so_segundo": 0,
+    "p": 1.0
+   },
+   "mcnemar conselho_semxPULSE": {
+    "so_primeiro": 0,
+    "so_segundo": 0,
+    "p": 1.0
+   },
+   "itens_calculados": {
+    "n": 2,
+    "calculadora": 2,
+    "media_individual": 2.0,
+    "maioria": 2.0
+   }
+  },
+  "todos": {
+   "itens": 180,
+   "por_dimensao": {
+    "instrucoes": 15,
+    "contexto": 15,
+    "matematica": 15,
+    "contradicao": 15,
+    "evidencia_insuficiente": 15,
+    "incerteza": 15,
+    "calibracao": 15,
+    "contestacao": 15,
+    "premissa_falsa": 15,
+    "fato_vs_especulacao": 15,
+    "memoria": 15,
+    "coerencia": 15
+   },
+   "media": 163.67,
+   "maioria": 170.52,
+   "conselho_sem": 174,
+   "conselho_com": 178,
+   "referencia": 170,
+   "ORACLE": 164,
+   "MAGNUS": 157,
+   "STRATEGIST": 167,
+   "CHALLENGER": 159,
+   "SUPERVISOR": 166,
+   "PULSE": 169,
+   "conselho_sem_decidiu": 175,
+   "conselho_sem_situacoes": {
+    "voto_com_quorum": 159,
+    "maioria_fraca_revisar": 16,
+    "escalar": 5
+   },
+   "conselho_com_decidiu": 178,
+   "conselho_com_situacoes": {
+    "voto_com_quorum": 78,
+    "calculado": 100,
+    "escalar": 2
+   },
+   "conselho_com-maioria": {
+    "dif": 0.0416,
+    "ic95": [
+     0.0213,
+     0.0661
+    ]
+   },
+   "conselho_sem-maioria": {
+    "dif": 0.0194,
+    "ic95": [
+     -0.0019,
+     0.0424
+    ]
+   },
+   "maioria-media": {
+    "dif": 0.0381,
+    "ic95": [
+     0.0199,
+     0.0579
+    ]
+   },
+   "conselho_com-referencia": {
+    "dif": 0.0444,
+    "ic95": [
+     0.0167,
+     0.0778
+    ]
+   },
+   "maioria-referencia": {
+    "dif": 0.0029,
+    "ic95": [
+     -0.0263,
+     0.0347
+    ]
+   },
+   "mcnemar conselho_comxreferencia": {
+    "so_primeiro": 8,
+    "so_segundo": 0,
+    "p": 0.0078
+   },
+   "mcnemar conselho_comxPULSE": {
+    "so_primeiro": 9,
+    "so_segundo": 0,
+    "p": 0.0039
+   },
+   "mcnemar conselho_semxPULSE": {
+    "so_primeiro": 9,
+    "so_segundo": 4,
+    "p": 0.2668
+   },
+   "itens_calculados": {
+    "n": 100,
+    "calculadora": 100,
+    "media_individual": 88.83,
+    "maioria": 95.77
+   }
+  }
+ },
+ "cochran_Q": 11.284,
+ "pares_p_holm": [
+  [
+   "MAGNUS",
+   "PULSE",
+   0.0169,
+   0.2535
+  ],
+  [
+   "MAGNUS",
+   "SUPERVISOR",
+   0.0225,
+   0.315
+  ],
+  [
+   "CHALLENGER",
+   "PULSE",
+   0.0525,
+   0.6825
+  ],
+  [
+   "MAGNUS",
+   "STRATEGIST",
+   0.0525,
+   0.6825
+  ],
+  [
+   "STRATEGIST",
+   "CHALLENGER",
+   0.1516,
+   1.0
+  ]
+ ],
+ "cochran_p": 0.046,
+ "correlacao_erros": {
+  "media": 0.331,
+  "min": 0.099,
+  "max": 0.634
+ },
+ "itens_por_numero_de_agentes_errados": {
+  "0": 136,
+  "1": 17,
+  "2": 10,
+  "3": 11,
+  "4": 4,
+  "6": 2
+ }
+}

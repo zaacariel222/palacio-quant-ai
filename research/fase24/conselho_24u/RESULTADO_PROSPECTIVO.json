@@ -1,0 +1,67 @@
+{
+ "conjunto": "prospectivo (respostas novas)",
+ "linhas": 390,
+ "respostas": 356,
+ "revisor": {
+  "v1": {
+   "n": 356,
+   "erradas": 42,
+   "vp": 29,
+   "fp": 51,
+   "fn": 13,
+   "vn": 263,
+   "precisao": 0.3625,
+   "revocacao": 0.6904761904761905,
+   "falsos_positivos": 0.1624203821656051
+  },
+  "v2_generico": {
+   "n": 356,
+   "erradas": 42,
+   "vp": 29,
+   "fp": 3,
+   "fn": 13,
+   "vn": 311,
+   "precisao": 0.90625,
+   "revocacao": 0.6904761904761905,
+   "falsos_positivos": 0.009554140127388535
+  },
+  "v2_com_calculo": {
+   "n": 356,
+   "erradas": 42,
+   "vp": 41,
+   "fp": 4,
+   "fn": 1,
+   "vn": 310,
+   "precisao": 0.9111111111111111,
+   "revocacao": 0.9761904761904762,
+   "falsos_positivos": 0.012738853503184714
+  }
+ },
+ "cobertura_calculo": 0.5702247191011236,
+ "itens_completos": 58,
+ "conselho": {
+  "maioria_simples": {
+   "acertos": 53.5
+  },
+  "conselho_sem_calculadora": {
+   "voto_com_quorum": 49,
+   "decididos": 54,
+   "acertos": 54,
+   "maioria_fraca_revisar": 5,
+   "escalar": 4
+  },
+  "conselho_com_calculadora": {
+   "voto_com_quorum": 23,
+   "decididos": 56,
+   "acertos": 56,
+   "calculado": 33,
+   "escalar": 2
+  },
+  "referencia_python": {
+   "acertos": 52
+  },
+  "media_individual": {
+   "acertos": 50.99999999999999
+  }
+ }
+}
