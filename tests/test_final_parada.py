@@ -5,9 +5,11 @@ Nada aqui toca produção.
 """
 import json
 import os
+import socket
 import subprocess
 import sys
 import threading
+import urllib.error
 from datetime import timedelta
 from decimal import Decimal as D
 
@@ -325,7 +327,7 @@ def envelhecer(conta, segundos=120):
     conta.store.db.execute("UPDATE tn_ordens SET criada_em=?", ((utcnow() - timedelta(seconds=segundos)).isoformat(),))
 
 
-@pytest.mark.parametrize("falha", ["antes", "rejeitar"])
+@pytest.mark.parametrize("falha", ["rejeitar"])
 def test_stop_loss_da_testnet_tenta_de_novo_depois_de_falha(svc, fake, falha):
     conta = comprada(svc, fake)
     conta.parada_emergencia("conta-a")
@@ -453,18 +455,203 @@ def test_consulta_que_continua_atrasada_nao_causa_venda_dupla(svc, fake, monkeyp
     assert not conta.carteira().positions, "a venda achada pelos negócios é registrada na carteira"
 
 
-def test_venda_manual_do_dono_nao_bloqueia_a_protecao(svc, fake):
-    """Reauditoria 2, G1: venda feita fora do Palácio não pode impedir o reenvio para sempre."""
+def desconhecida(svc, fake, falha="antes"):
+    """Venda enviada sem resposta, com a consulta já passada do prazo."""
     conta = comprada(svc, fake)
     conta.parada_emergencia("conta-a")
     fake.precos["BTCUSDT"] = D("40000")
-    fake.falhar = "antes"
+    fake.falhar = falha
     svc.testnet.vigiar()
-    manual = dict(next(o for o in fake.enviadas if o["side"] == "BUY"), side="SELL", orderId=999999,
-                  clientOrderId="manual", transactTime=10**14)
-    fake.contas[KA]["ordens"].append(manual)
     envelhecer(conta)
     conta.reconciliar()
+    return conta
+
+
+def insistir(svc, conta, vezes=3):
+    for _ in range(vezes):
+        envelhecer(conta, 1000)
+        conta.store.put("procurada_BTCUSDT", None)
+        svc.testnet.vigiar()
+
+
+def test_envio_sem_resposta_nao_e_reenviado_e_pede_conciliacao(svc, fake):
+    conta = desconhecida(svc, fake)
+    insistir(svc, conta)
+    assert vendas(fake) == []
+    r = conta.resumo()
+    assert [v["symbol"] for v in r["a_conciliar"]] == ["BTCUSDT"] and r["protecao_falhando"] and r["parada"]
+    assert conta.parada_emergencia("conta-a", liquidar=True)["erros"]
+    insistir(svc, conta)
+    assert vendas(fake) == []
+
+
+def test_close_do_conselho_tambem_respeita_a_venda_desconhecida(svc, fake):
+    conta = desconhecida(svc, fake)
+    out = svc.testnet.replicar(decisao(action=Action.CLOSE, key="conselho-fecha", price="40000"),
+                               cotacoes("40000"), utcnow(), D("10000"))
+    assert vendas(fake) == [] and out[0]["resultado"] == "recusada"
+
+
+def test_liberacao_humana_reenvia_uma_vez(svc, fake):
+    conta = desconhecida(svc, fake)
+    assert conta.liberar_reenvio("BTCUSDT", "conta-a")["liberadas"]
+    svc.testnet.vigiar()
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+    assert not conta.resumo()["a_conciliar"] and not conta.resumo()["protecao_falhando"]
+
+
+def test_venda_executada_e_escondida_se_resolve_sozinha_sem_reenvio(svc, fake, monkeypatch):
+    original = TestnetClient.ordem
+    original_negocios = TestnetClient.negocios
+
+    def nao_conhece(self, symbol, cid):
+        raise TestnetError(400, -2013, "ordem não existe")
+    monkeypatch.setattr(TestnetClient, "ordem", nao_conhece)
+    monkeypatch.setattr(TestnetClient, "negocios", lambda self, symbol, order_id: [])  # as DUAS consultas atrasadas
+    conta = desconhecida(svc, fake, "depois")
+    insistir(svc, conta)
+    assert len(vendas(fake)) == 1 and conta.resumo()["a_conciliar"]
+    monkeypatch.setattr(TestnetClient, "ordem", original)
+    monkeypatch.setattr(TestnetClient, "negocios", original_negocios)
+    insistir(svc, conta, 1)
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions and not conta.resumo()["a_conciliar"]
+
+
+def test_falha_que_comprovadamente_nao_saiu_e_reenviada(svc, fake, monkeypatch):
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+
+    def sem_dns(self, *a, **k):
+        raise urllib.error.URLError(socket.gaierror(11001, "sem DNS"))
+    with monkeypatch.context() as m:
+        m.setattr(type(fake), "_ordem", sem_dns)
+        svc.testnet.vigiar()
     envelhecer(conta)
     svc.testnet.vigiar()
-    assert not conta.carteira().positions
+    assert len(vendas(fake)) == 1
+
+
+def test_recusa_antes_do_envio_alerta_sem_encher_o_historico(svc, fake, monkeypatch):
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+
+    def fora(self, symbol, client=None):
+        raise TestnetError(503, None, "fora do ar")
+    monkeypatch.setattr(type(conta), "regras", fora)
+    for _ in range(5):
+        svc.testnet.vigiar()
+    assert conta.resumo()["protecao_falhando"]
+    n = conta.store.db.execute("SELECT COUNT(*) FROM audit WHERE event='testnet_decisao'")[0][0]
+    assert n <= 2
+
+
+@pytest.mark.parametrize("fracao", [D("0.5"), D("0")])
+def test_negocios_incompletos_nao_encerram_a_venda(svc, fake, monkeypatch, fracao):
+    """Auditoria G1: ordem achada pelos negócios só é registrada quando eles somam o executado."""
+    original = TestnetClient.negocios
+
+    def parciais(self, symbol, order_id):
+        todos = original(self, symbol, order_id)
+        return [{**t, "qty": str(D(t["qty"]) * fracao)} for t in todos]
+
+    def nao_conhece(self, symbol, cid):
+        raise TestnetError(400, -2013, "ordem não existe")
+    with monkeypatch.context() as m:
+        m.setattr(TestnetClient, "ordem", nao_conhece)
+        m.setattr(TestnetClient, "negocios", parciais)
+        conta = desconhecida(svc, fake, "depois")
+        insistir(svc, conta)
+        assert len(vendas(fake)) == 1 and conta.carteira().positions
+    insistir(svc, conta, 1)
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+
+
+def test_compra_desconhecida_nao_e_repetida(svc, fake):
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    fake.falhar = "antes"
+    svc.testnet.replicar(decisao(), cotacoes(), utcnow(), D("10000"))
+    envelhecer(conta)
+    conta.reconciliar()
+    assert conta.resumo()["a_conciliar"] and conta.resumo()["protecao_falhando"]
+    svc.testnet.replicar(decisao(key="outra"), cotacoes(), utcnow(), D("10000"))
+    assert fake.enviadas == []
+    with pytest.raises(ValueError):
+        conta.retomar("conta-a")
+
+
+def test_ordem_sem_resultado_alerta(svc, fake, monkeypatch):
+    conta = comprada(svc, fake)
+    conta.parada_emergencia("conta-a")
+    fake.precos["BTCUSDT"] = D("40000")
+
+    def fora(self, *a, **k):
+        raise TestnetError(503, None, "fora do ar")
+    monkeypatch.setattr(TestnetClient, "ordem", fora)
+    fake.falhar = "depois"
+    svc.testnet.vigiar()
+    envelhecer(conta, 36000)
+    svc.testnet.vigiar()
+    assert conta.resumo()["protecao_falhando"] and len(vendas(fake)) == 1
+
+
+def test_nao_libera_com_a_corretora_fora_do_ar(svc, fake, monkeypatch):
+    conta = desconhecida(svc, fake)
+
+    def fora(self, *a, **k):
+        raise TestnetError(503, None, "fora do ar")
+    monkeypatch.setattr(TestnetClient, "ordem", fora)
+    monkeypatch.setattr(TestnetClient, "negocios", fora)
+    with pytest.raises(ValueError):
+        conta.liberar_reenvio("BTCUSDT", "conta-a")
+    assert conta.resumo()["a_conciliar"]
+
+
+def test_redirecionamento_nao_e_seguido():
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    from palacio.exchange.testnet import http
+
+    class Redireciona(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(302)
+            self.send_header("location", "http://127.0.0.1:1/")
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+    servidor = HTTPServer(("127.0.0.1", 0), Redireciona)
+    threading.Thread(target=servidor.handle_request, daemon=True).start()
+    assert http("POST", f"http://127.0.0.1:{servidor.server_port}/x", {}, 5)[0] == 302
+    servidor.server_close()
+
+
+@pytest.mark.parametrize("consulta", ["achada", "fora"])
+def test_nao_libera_venda_que_a_corretora_mostra_ou_nao_responde(svc, fake, monkeypatch, consulta):
+    """Auditoria, item A: myTrades vazio não basta para liberar."""
+    original = TestnetClient.ordem
+
+    def nao_conhece(self, symbol, cid):
+        raise TestnetError(400, -2013, "ordem não existe")
+
+    def fora(self, symbol, cid):
+        raise TestnetError(503, None, "fora do ar")
+    monkeypatch.setattr(TestnetClient, "negocios", lambda self, symbol, order_id: [])
+    monkeypatch.setattr(TestnetClient, "ordem", nao_conhece)
+    conta = desconhecida(svc, fake, "depois")
+    monkeypatch.setattr(TestnetClient, "ordem", original if consulta == "achada" else fora)
+    with pytest.raises(ValueError):
+        conta.liberar_reenvio("BTCUSDT", "conta-a")
+    insistir(svc, conta)
+    assert len(vendas(fake)) == 1
+
+
+def test_ordem_ja_aplicada_por_outro_caminho_nao_e_aplicada_de_novo(svc, fake, monkeypatch):
+    """Auditoria, item B."""
+    conta = comprada(svc, fake)
+    cid = conta.store.db.execute("SELECT client_id FROM tn_ordens")[0][0]
+    ordem = conta.cliente().ordem("BTCUSDT", cid)
+    caixa = conta.carteira().cash
+    conta._registrar(cid, ordem, conta.cliente().negocios("BTCUSDT", ordem["orderId"]))
+    assert conta.carteira().cash == caixa

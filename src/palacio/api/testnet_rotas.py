@@ -31,6 +31,11 @@ class Parada(BaseModel):
     liquidar: bool = False
 
 
+class Liberar(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    symbol: str = Field(pattern=r"^[A-Z0-9]{5,20}$")
+
+
 class ErroTestnet(Exception):
     def __init__(self, status: int, code: str, message: str):
         self.status, self.code, self.message = status, code, message
@@ -187,6 +192,16 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
             return c.retomar(principal.user_id)
         except ValueError as exc:
             raise ErroTestnet(409, "retomada_bloqueada", str(exc)) from None
+
+    @router.post("/liberar-reenvio")
+    def liberar_reenvio(body: Liberar, principal: Principal = Depends(user), c=Depends(conta)):
+        """Depois de conferir na corretora que a venda desconhecida NÃO foi executada."""
+        com_2fa(principal)
+        conectada(c)
+        try:
+            return c.liberar_reenvio(body.symbol, principal.user_id)
+        except ValueError as exc:
+            raise ErroTestnet(409, "conciliacao_impossivel", str(exc)) from None
 
     @router.post("/reconciliar")
     def reconciliar(c=Depends(conta)):

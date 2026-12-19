@@ -1,0 +1,14 @@
+# Implantação por imagem pronta, sem construir na produção e sem tocar em palacio-quant-ai:latest,
+# usada pela sombra do núcleo (ambiente congelado). Usar como ÚLTIMO arquivo -f, com --no-build.
+# PALACIO_RELEASE = commit implantado. Não usado em produção até autorização do fundador.
+services:
+  api:
+    image: palacio-quant-ai:${PALACIO_RELEASE:?defina PALACIO_RELEASE}
+  worker:
+    image: palacio-quant-ai:${PALACIO_RELEASE:?defina PALACIO_RELEASE}
+  telegram:
+    image: palacio-quant-ai:${PALACIO_RELEASE:?defina PALACIO_RELEASE}
+  backup-contas:
+    image: palacio-quant-ai:${PALACIO_RELEASE:?defina PALACIO_RELEASE}
+  frontend:
+    image: palacio-quant-ai-frontend:${PALACIO_FRONT_RELEASE:?defina PALACIO_FRONT_RELEASE}

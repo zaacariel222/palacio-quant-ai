@@ -28,3 +28,22 @@ O Lovable sincroniza com ela e a VPS passa a ser construída de um commit dela. 
 ## Riscos
 - A publicação leva as Fases 15–24 inteiras ao Lovable, não só a correção.
 - Telas autenticadas com conta real: NÃO VERIFICADAS.
+
+## Compatibilidade entre versões
+| Tela × servidor | Resultado | Como foi verificado |
+|---|---|---|
+| Antiga (`b6d9d48`) × backend novo | funciona; o servidor só acrescenta campos. Chat sem 2FA responde sem IA paga. O botão "Parar sistema" antigo continua parando só o navegador | leitura do diff da API; **não executado** |
+| Antiga × backend antigo | situação atual, com os defeitos conhecidos | — |
+| Nova × backend antigo (`82f58e3`) | funciona; campos novos ausentes são ignorados; a parada não alcança contas nem Testnet (a tela avisa) | cenários da reauditoria por HTTP real (antes da regra de conciliação) |
+| Nova × backend novo | alvo | testes dos dois lados e reauditoria; sem navegador com conta real |
+
+## Publicação (cada passo exige o dono)
+1. Antes de 15/01: só a tela pode ir ao Lovable (não toca na VPS nem no teste). Conferir antes a que backend o Lovable aponta.
+2. PR → `main` (avanço simples). No Lovable, anotar a versão publicada, conferir e só então Publish.
+3. VPS: depois do teste, imagem do frontend construída fora, etiquetada com o commit, conforme `PACOTE_IMPLANTACAO.md`.
+4. Conferir no celular e no computador: entrar, estado do sistema, carteira, Testnet. Não acionar a parada para testar.
+
+## Reversão
+- Lovable: restaurar a versão anterior pelo histórico do Lovable e publicar de novo; no GitHub, `revert` do merge (sem reescrever histórico). NÃO VERIFICADO neste projeto.
+- VPS: subir `palacio-quant-ai-frontend:pre-final`.
+- Migração em `drizzle/` (da `main`): já está na `main`; não há reversão de banco neste plano.

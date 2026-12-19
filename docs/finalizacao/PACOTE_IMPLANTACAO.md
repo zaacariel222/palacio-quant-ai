@@ -23,20 +23,42 @@ Dependências Python: iguais (`pyproject.toml` sem mudança). Compose e Caddy: s
 - Outros na VPS: `/opt/palacio-binance`, projetos `deploy` (pesquisa) e `palacio-laboratorio`: não entram nos comandos abaixo.
 - O proxy (portas 80/443) é do próprio Palácio e não precisa reiniciar.
 
+## Sombras e testes: datas (confirmadas em 19/12)
+| Item | Início | Fim / avaliação mínima | Depende de |
+|---|---|---|---|
+| Teste oficial | 16/12/2026 | avaliação a partir de 15/01/2027 00:00 UTC; com menos de 20 operações, extensão de ≈72 dias (≈ 26/02) | produção intocada |
+| Sombra do núcleo | 18/12/2026 | 17/01/2027 (30 dias) | **imagem `palacio-quant-ai:latest`** + código em `/var/lib/palacio-24k` |
+| Sombra V3 | 04/01/2027 | ≥180 dias e ≥30 operações (≈ 03/07/2027 ou depois) | imagem `palacio-pesquisa` |
+| Sombra B (observação) | 11/01/2027 | 60 dias (≈ 12/03/2027) | imagem `palacio-pesquisa` |
+
+A VPS precisa existir pelo menos até julho de 2027 para a sombra V3; renovar só um mês não basta.
+
+## Ambiente congelado
+A sombra do núcleo roda `palacio-quant-ai:latest` (imagem `sha256:91ac394c4647…`, de 16/12) com o código montado só para leitura.
+O código está congelado; Python e bibliotecas vêm da imagem. Estratégia:
+1. Não construir na produção e não mover a etiqueta `:latest` até 17/01.
+2. Guardar a imagem com nome fixo: `docker tag palacio-quant-ai:latest palacio-quant-ai:congelada-91ac394c` e `docker save` para fora da VPS (precisa de autorização).
+3. Construir a imagem nova fora da VPS, a partir do commit aprovado, e levá-la com `docker save` / `docker load`, com a etiqueta do commit.
+4. Implantar com `infra/docker-compose.release.yml` por último e `--no-build`. Nunca publicar `:latest` nova.
+5. Não usar `docker image prune` nem `docker system prune` enquanto houver sombra.
+`palacio-pesquisa` (V3 e B) pertence ao projeto `deploy` e não entra nesta implantação.
+Não ensaiado: não há Docker no PC do fundador; o primeiro ensaio deve ser num ambiente descartável.
+
 ## Antes
-1. CI Linux verde nos dois commits alvo; reauditoria sem achado grave aberto.
-2. Teste oficial encerrado e resultado arquivado.
-3. Backup do dia completo e copiado para fora; `.env` guardado fora da VPS.
-4. Restauração testada (`palacio-teste-restauracao`).
-5. Anotar contagens de posições, ordens e cadeia de auditoria.
-6. `docker tag palacio-quant-ai:latest palacio-quant-ai:pre-final` e o mesmo para `palacio-quant-ai-frontend`.
-7. Anotar `git rev-parse HEAD` e copiar `frontend-build` para `frontend-build.pre-final`.
+1. CI verde nos dois commits; auditoria sem achado grave aberto.
+2. Teste oficial avaliado (ou extensão decidida: se estendido, a implantação espera).
+3. Backup do dia copiado para fora; `.env` guardado fora da VPS; restauração testada.
+4. Anotar contagens de posições, ordens e cadeia de auditoria; `git rev-parse HEAD`.
+5. `docker tag palacio-quant-ai-frontend:latest palacio-quant-ai-frontend:pre-final`; `docker tag palacio-quant-ai:latest palacio-quant-ai:pre-final`.
+6. Imagens novas carregadas com etiqueta de commit; `config` do compose conferido.
+
+7. Conferir que nenhuma carteira de Testnet tem ordem `nao_enviada` antiga: pela regra nova ela suspende compras e para a conta até ser conciliada.
 
 ## Ordem
-1. Backend: `git fetch`; `git checkout <alvo>`; `docker compose` com os **quatro** arquivos atuais (`docker-compose.yml`, `infra/docker-compose.vps.yml`, `infra/docker-compose.frontend.yml`, `infra/docker-compose.sombra.yml`): `build api`, depois `up -d --no-deps api`; conferir; `up -d --no-deps worker telegram`.
-2. Frontend: atualizar `frontend-build` com o commit alvo; `build frontend`; `up -d --no-deps frontend`.
-Backend primeiro: a tela nova usa campos que o backend antigo não envia.
-`--no-deps` evita recriar banco, Redis, proxy e Ollama.
+Sempre com os cinco arquivos (`docker-compose.yml`, `infra/docker-compose.vps.yml`, `infra/docker-compose.frontend.yml`,
+`infra/docker-compose.sombra.yml`, `infra/docker-compose.release.yml`) e `up -d --no-build --no-deps`:
+`api` → conferir `/health` → `worker telegram` → `frontend`. `backup-contas` por último.
+`git checkout <alvo>` atualiza os arquivos de configuração (nunca `reset --hard` nem `clean`).
 
 ## Depois
 - `/health` ok; 11 contêineres do projeto no ar; trabalhador ativo.
@@ -48,10 +70,10 @@ Backend primeiro: a tela nova usa campos que o backend antigo não envia.
 Build falhar; `/health` não voltar em 5 min; cadeia de auditoria quebrada; carteira ou posição diferente; ordem repetida; erro em laço no trabalhador; memória disponível abaixo de 1 GB.
 
 ## Rollback (meta: 10 min, estimada, não medida)
-1. `git checkout 82f58e3`.
-2. `docker tag palacio-quant-ai:pre-final palacio-quant-ai:latest` (idem frontend) e `up -d --no-deps api worker telegram frontend`, sem build.
-3. Banco: não restaurar por padrão (sem migração). Restaurar só se houver dado corrompido, o que perde o que veio depois do backup.
-4. Atenção: voltar ao código antigo reabre os defeitos de parada e stop-loss. Compatibilidade do código antigo com ordens criadas pelo novo: NÃO TESTADA.
+1. `git checkout 82f58e3` (o arquivo `release.yml` não existe lá: copiá-lo antes para fora do repositório).
+2. Repetir a ordem acima com `PALACIO_RELEASE=pre-final` e `PALACIO_FRONT_RELEASE=pre-final`.
+3. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
+4. Antes de voltar, conciliar vendas com resultado desconhecido: o código antigo não as trata. Voltar também reabre os defeitos de parada e stop-loss.
 
 ## Anexo: commits que mudam código de execução (ordem de aplicação)
 ```

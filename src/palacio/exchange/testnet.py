@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import json
 import time
+import socket
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -57,10 +58,20 @@ class TestnetError(RuntimeError):
         return self.code in (-2014, -2015, -1022) or self.status == 401
 
 
+class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
+    """Redirecionamento levaria a chave para outro host e faria um envio recebido parecer "não saiu"."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_abrir = urllib.request.build_opener(_SemRedirecionar).open
+
+
 def http(method: str, url: str, headers: dict, timeout: float) -> tuple[int, bytes]:
     request = urllib.request.Request(url, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as r:
+        with _abrir(request, timeout=timeout) as r:
             return r.status, r.read(2_000_000)
     except urllib.error.HTTPError as e:
         return e.code, e.read(200_000)
@@ -112,12 +123,15 @@ class TestnetClient:
         try:
             status, body = self._transport(method, url, headers, self._timeout)
         except Exception as exc:  # rede: para uma ordem, não se sabe se chegou
-            raise TestnetError(0, None, f"falha de rede: {type(exc).__name__}", incerto=uncertain_on_fail) from None
+            # sem DNS ou conexão recusada o pedido comprovadamente não saiu; qualquer outra falha é desconhecida
+            nao_saiu = isinstance(getattr(exc, "reason", None), (socket.gaierror, ConnectionRefusedError))
+            raise TestnetError(0, None, f"falha de rede: {type(exc).__name__}",
+                               incerto=uncertain_on_fail and not nao_saiu) from None
         try:
             data = json.loads(body or b"null")
         except ValueError:
             data = None
-        if status == 200:
+        if status == 200 and data is not None:
             return data
         code = data.get("code") if isinstance(data, dict) else None
         message = data.get("msg") if isinstance(data, dict) else f"HTTP {status}"

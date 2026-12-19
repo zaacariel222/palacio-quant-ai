@@ -274,7 +274,9 @@ def test_tempo_esgotado_antes_bloqueia_ate_reconciliar(api, svc, fake):
     assert out[0]["motivos"] == ["há ordem com resultado pendente de reconciliação"] and fake.enviadas == []
     conta = svc.testnet.de("conta-a")
     r = conta.reconciliar(idade_min=0)
-    assert r["ok"] and conta.ordens()[0]["status"] == "nao_enviada" and not conta.carteira().positions
+    # resultado desconhecido não é "conferido": a conta para e pede conciliação
+    assert not r["ok"] and conta.parada and conta.resumo()["a_conciliar"]
+    assert conta.ordens()[0]["status"] == "nao_enviada" and not conta.carteira().positions
 
 
 def test_rejeicao_da_corretora_fica_registrada(api, svc, fake):
