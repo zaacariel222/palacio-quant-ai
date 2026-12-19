@@ -10,7 +10,7 @@ from pathlib import Path
 from palacio.cognicao import bateria_t as B, pago_t as P
 
 TETO_DIA = 0.03                      # parcela diária da avaliação (fixa: o assistente não aceita valor maior)
-EXCECOES_AUTORIZADAS = {"2026-12-19": 0.30}   # autorizado pelo fundador em 18/12 (21h25 BRT): só este dia UTC; depois volta a 0,03
+EXCECOES_AUTORIZADAS = {"2026-12-19": 0.33}   # autorizado pelo fundador: 0,30 em 18/12 e 0,33 em 19/12; só este dia UTC, depois volta a 0,03
 TETO_AVALIACAO = 0.84
 TETO_DIA_TOTAL = 0.50
 TETO_MES_TOTAL = 5.0
