@@ -159,3 +159,33 @@ def test_copia_externa_envia_script_sem_retorno_de_carro():
     """Em checkout Windows o .ps1 é CRLF; sem a limpeza, o bash do servidor recebe '\\r' e o backup falha."""
     texto = (Path(ROOT) / "infra" / "puxar_backups.ps1").read_text("utf-8")
     assert '$remoto = $remoto -replace "`r", ""' in texto
+
+
+# ---- achados da auditoria final: G1, M1, M2, M3 ----
+def test_banco_de_conta_ilegivel_nao_impede_as_outras_protecoes(service, cotado):
+    conta = service.contas.de("conta-a")
+    _conselho(service)
+    (service.contas.pasta / "0000estragado.db").write_bytes(b"isto nao e um banco" * 50)
+    service.emergency_stop("teste", liquidate=True)
+    service.protect()
+    assert not _posicoes(conta)
+
+
+def test_retomada_nao_libera_carteira_com_livro_divergente_e_segue_as_outras(service, cotado, monkeypatch):
+    a, b = service.contas.de("conta-a"), service.contas.de("conta-b")
+    for c in (a, b):
+        c.store.put("halt", True)
+    monkeypatch.setattr(a.broker, "reconcile", lambda: "livro divergente")
+    service.resume()
+    assert a.store.get("halt") and not b.store.get("halt")
+
+
+def test_parada_durante_a_recotacao_nao_compra(service, cotado, monkeypatch):
+    conta = service.contas.de("conta-a")
+
+    def recotar(symbol, candles):
+        service.emergency_stop("teste")
+        return quote("100", at=utcnow()), utcnow()
+    monkeypatch.setattr(service, "_requote", recotar)
+    _conselho(service)
+    assert not _posicoes(conta)

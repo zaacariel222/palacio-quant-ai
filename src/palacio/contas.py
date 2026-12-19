@@ -58,16 +58,21 @@ class Contas:
         with self._lock:
             for f in sorted(self.pasta.glob("*.db")):
                 if f.stem not in self._abertas:
-                    self._abertas[f.stem] = Conta(f, self.limits, self.capital, self.guard)
+                    try:  # um banco ilegível não pode impedir a proteção das outras carteiras nem a do sistema
+                        self._abertas[f.stem] = Conta(f, self.limits, self.capital, self.guard)
+                    except Exception:
+                        log.exception("carteira de conta ilegível: %s", f.name)
             return list(self._abertas.values())
 
-    def replicar(self, decision: Decision, quotes, now, equity_sistema: Decimal) -> int:
+    def replicar(self, decision: Decision, quotes, now, equity_sistema: Decimal, parado=lambda: False) -> int:
         """Aplica a decisão do conselho em cada carteira; o motor de risco de cada conta decide. Devolve execuções."""
         if decision.action not in (Action.BUY, Action.SELL, Action.CLOSE, Action.HALT):
             return 0
         feitas = 0
         for conta in self.todas():
             try:
+                if decision.action is Action.BUY and parado():   # a parada pode chegar no meio da volta
+                    break
                 d = self._ajustar(decision, conta, quotes, equity_sistema)
                 if d is None:
                     continue
@@ -99,30 +104,44 @@ class Contas:
     def pedir_liquidacao(self) -> None:
         """Parada de emergência com liquidação: cada carteira encerra as próprias posições em `proteger`."""
         for conta in self.todas():
-            conta.store.put("liquidate", True)
+            try:
+                conta.store.put("liquidate", True)
+            except Exception:
+                log.exception("falha ao pedir a liquidação de uma carteira de conta")
 
     def retomar(self) -> None:
         """A retomada do servidor vale para todas as carteiras (inclusive as paradas por decisão HALT)."""
         for conta in self.todas():
-            conta.store.put("liquidate", False)
-            conta.store.put("halt", False)
+            try:
+                problema = conta.broker.reconcile()
+                if problema:  # mesma exigência da carteira do sistema: livro divergente continua parado
+                    log.error("carteira de conta continua parada: %s", problema)
+                    continue
+                conta.store.put("liquidate", False)
+                conta.store.put("halt", False)
+            except Exception:
+                log.exception("falha ao retomar uma carteira de conta")
 
     def proteger(self, quote) -> None:
         """Stop-loss, take profit e liquidação em todas as carteiras de conta."""
         for conta in self.todas():
-            held = list(conta.broker.snapshot().positions)
-            if not held:
-                if conta.store.get("liquidate", False):
-                    conta.store.put("liquidate", False)
-                continue
-            quotes = {}
-            for s in held:
-                try:
-                    quotes[s] = quote(s)
-                except Exception:  # sem cotação confiável não se opera às cegas
-                    log.warning("carteira de conta sem cotação para %s", s)
             try:
-                if quotes:
-                    conta.broker.protect(quotes, utcnow())
+                self._proteger_uma(conta, quote)
             except Exception:
                 log.exception("falha na proteção de uma carteira de conta")
+
+    @staticmethod
+    def _proteger_uma(conta: Conta, quote) -> None:
+        held = list(conta.broker.snapshot().positions)
+        if not held:
+            if conta.store.get("liquidate", False):
+                conta.store.put("liquidate", False)
+            return
+        quotes = {}
+        for s in held:
+            try:
+                quotes[s] = quote(s)
+            except Exception:  # sem cotação confiável não se opera às cegas
+                log.warning("carteira de conta sem cotação para %s", s)
+        if quotes:
+            conta.broker.protect(quotes, utcnow())

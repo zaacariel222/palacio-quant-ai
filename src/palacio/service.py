@@ -217,7 +217,10 @@ class Service:
     def protect(self) -> list:
         """Reavalia as posições com preço atual e aciona stop-loss, take profit ou liquidação."""
         if self.contas:  # antes do retorno abaixo: uma conta pode ter posição quando o sistema não tem
-            self.contas.proteger(self._quote)
+            try:
+                self.contas.proteger(self._quote)
+            except Exception:  # nada nas contas pode impedir o stop-loss do sistema
+                log.exception("falha na proteção das carteiras de conta")
         held = self._held()
         if not held:
             if self.store.get("liquidate", False):
@@ -262,11 +265,14 @@ class Service:
             quotes, now = self._requote(symbol, candles)
         except Exception:
             log.warning("sem cotação nova para replicar nas contas; usando a do ciclo")
+        parado = lambda: self.store.get("halt", False)
+        if decision.action is Action.BUY and parado():
+            return  # a parada chegou durante a recotação
         p = self.broker.snapshot()
         equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items() if s in quotes)
         if self.contas:
-            self.contas.replicar(decision, quotes, now, equity)
-        if testnet:  # mesma decisão; o motor de risco de cada conta da Testnet decide de novo
+            self.contas.replicar(decision, quotes, now, equity, parado)
+        if testnet and not (decision.action is Action.BUY and parado()):  # mesma decisão; o motor de risco de cada conta da Testnet decide de novo
             try:
                 for r in testnet.replicar(decision, quotes, now, equity):
                     log.info("testnet: %s %s -> %s", r["acao"], r["symbol"], r["resultado"])
