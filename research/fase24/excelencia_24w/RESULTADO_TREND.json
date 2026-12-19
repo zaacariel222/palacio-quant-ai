@@ -1,0 +1,841 @@
+{
+ "aviso": "exploratório: histórico já examinado por fases anteriores; não prova rentabilidade",
+ "periodos": {
+  "desenvolvimento_1h": "início dos dados a 28/02/2025",
+  "avaliacao_1h": "01/03/2025 a 12/12/2026",
+  "cenarios": "24-V: desenvolvimento antes de 2024; validação desde 2024"
+ },
+ "ultima_vela_1h_utc": {
+  "BTCUSDT": "2026-12-11T23:00",
+  "ETHUSDT": "2026-12-11T23:00"
+ },
+ "custo_por_lado": 0.0015,
+ "versao_final": {
+  "hipotese": "eficiencia",
+  "params": {
+   "n": 60,
+   "minimo": 0.25
+  }
+ },
+ "configuracoes_testadas": 18,
+ "desenvolvimento": {
+  "grade": [
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 30,
+     "minimo": 0.15
+    },
+    "direcao": 0.932,
+    "abstencao": 0.5167,
+    "liquido": {
+     "BTCUSDT": -0.7273,
+     "ETHUSDT": -0.7803
+    },
+    "operacoes": {
+     "BTCUSDT": 415,
+     "ETHUSDT": 395
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 30,
+     "minimo": 0.25
+    },
+    "direcao": 0.8252,
+    "abstencao": 0.75,
+    "liquido": {
+     "BTCUSDT": -0.3566,
+     "ETHUSDT": -0.6594
+    },
+    "operacoes": {
+     "BTCUSDT": 223,
+     "ETHUSDT": 216
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 30,
+     "minimo": 0.35
+    },
+    "direcao": 0.5534,
+    "abstencao": 0.95,
+    "liquido": {
+     "BTCUSDT": 0.6585,
+     "ETHUSDT": -0.3706
+    },
+    "operacoes": {
+     "BTCUSDT": 107,
+     "ETHUSDT": 114
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 40,
+     "minimo": 0.15
+    },
+    "direcao": 0.932,
+    "abstencao": 0.7667,
+    "liquido": {
+     "BTCUSDT": -0.6409,
+     "ETHUSDT": -0.765
+    },
+    "operacoes": {
+     "BTCUSDT": 385,
+     "ETHUSDT": 369
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 40,
+     "minimo": 0.25
+    },
+    "direcao": 0.835,
+    "abstencao": 0.95,
+    "liquido": {
+     "BTCUSDT": 0.5883,
+     "ETHUSDT": -0.0526
+    },
+    "operacoes": {
+     "BTCUSDT": 167,
+     "ETHUSDT": 164
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 40,
+     "minimo": 0.35
+    },
+    "direcao": 0.534,
+    "abstencao": 1.0,
+    "liquido": {
+     "BTCUSDT": 0.4058,
+     "ETHUSDT": -0.073
+    },
+    "operacoes": {
+     "BTCUSDT": 74,
+     "ETHUSDT": 70
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 60,
+     "minimo": 0.15
+    },
+    "direcao": 0.9612,
+    "abstencao": 1.0,
+    "liquido": {
+     "BTCUSDT": 0.3314,
+     "ETHUSDT": -0.6135
+    },
+    "operacoes": {
+     "BTCUSDT": 293,
+     "ETHUSDT": 299
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 60,
+     "minimo": 0.25
+    },
+    "direcao": 0.9612,
+    "abstencao": 1.0,
+    "liquido": {
+     "BTCUSDT": 0.3403,
+     "ETHUSDT": 0.5095
+    },
+    "operacoes": {
+     "BTCUSDT": 117,
+     "ETHUSDT": 110
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "eficiencia",
+    "params": {
+     "n": 60,
+     "minimo": 0.35
+    },
+    "direcao": 0.2913,
+    "abstencao": 1.0,
+    "liquido": {
+     "BTCUSDT": 0.6168,
+     "ETHUSDT": -0.0383
+    },
+    "operacoes": {
+     "BTCUSDT": 36,
+     "ETHUSDT": 32
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "adx",
+    "params": {
+     "minimo": 20
+    },
+    "direcao": 0.9417,
+    "abstencao": 0.4,
+    "liquido": {
+     "BTCUSDT": -0.4551,
+     "ETHUSDT": -0.8471
+    },
+    "operacoes": {
+     "BTCUSDT": 375,
+     "ETHUSDT": 393
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "adx",
+    "params": {
+     "minimo": 25
+    },
+    "direcao": 0.8835,
+    "abstencao": 0.6,
+    "liquido": {
+     "BTCUSDT": -0.5633,
+     "ETHUSDT": -0.7399
+    },
+    "operacoes": {
+     "BTCUSDT": 275,
+     "ETHUSDT": 269
+    },
+    "cumpre_cenarios": true
+   },
+   {
+    "hipotese": "adx",
+    "params": {
+     "minimo": 30
+    },
+    "direcao": 0.7573,
+    "abstencao": 0.8333,
+    "liquido": {
+     "BTCUSDT": 0.1795,
+     "ETHUSDT": -0.5328
+    },
+    "operacoes": {
+     "BTCUSDT": 178,
+     "ETHUSDT": 176
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 0.5,
+     "m": 1
+    },
+    "direcao": 0.9126,
+    "abstencao": 0.3333,
+    "liquido": {
+     "BTCUSDT": -0.4075,
+     "ETHUSDT": -0.687
+    },
+    "operacoes": {
+     "BTCUSDT": 348,
+     "ETHUSDT": 369
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 0.5,
+     "m": 3
+    },
+    "direcao": 0.8544,
+    "abstencao": 0.4167,
+    "liquido": {
+     "BTCUSDT": -0.5193,
+     "ETHUSDT": -0.5581
+    },
+    "operacoes": {
+     "BTCUSDT": 327,
+     "ETHUSDT": 350
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 1.0,
+     "m": 1
+    },
+    "direcao": 0.7379,
+    "abstencao": 0.6167,
+    "liquido": {
+     "BTCUSDT": -0.3948,
+     "ETHUSDT": -0.7889
+    },
+    "operacoes": {
+     "BTCUSDT": 227,
+     "ETHUSDT": 244
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 1.0,
+     "m": 3
+    },
+    "direcao": 0.6893,
+    "abstencao": 0.6833,
+    "liquido": {
+     "BTCUSDT": -0.2951,
+     "ETHUSDT": -0.6716
+    },
+    "operacoes": {
+     "BTCUSDT": 204,
+     "ETHUSDT": 223
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 1.5,
+     "m": 1
+    },
+    "direcao": 0.5437,
+    "abstencao": 0.9,
+    "liquido": {
+     "BTCUSDT": 0.664,
+     "ETHUSDT": -0.5626
+    },
+    "operacoes": {
+     "BTCUSDT": 124,
+     "ETHUSDT": 150
+    },
+    "cumpre_cenarios": false
+   },
+   {
+    "hipotese": "separacao",
+    "params": {
+     "k": 1.5,
+     "m": 3
+    },
+    "direcao": 0.4369,
+    "abstencao": 0.95,
+    "liquido": {
+     "BTCUSDT": 0.6539,
+     "ETHUSDT": -0.268
+    },
+    "operacoes": {
+     "BTCUSDT": 112,
+     "ETHUSDT": 129
+    },
+    "cumpre_cenarios": false
+   }
+  ],
+  "v1": {
+   "cenarios": {
+    "direcao_em_tendencia": {
+     "acertos": 99,
+     "n": 103,
+     "taxa": 0.9612,
+     "ic95_wilson": [
+      0.9044,
+      0.9848
+     ]
+    },
+    "abstencao_em_lateral": {
+     "acertos": 0,
+     "n": 60,
+     "taxa": 0.0,
+     "ic95_wilson": [
+      0.0,
+      0.0602
+     ]
+    },
+    "por_rotulo": {
+     "tendencia_alta": [
+      59,
+      60
+     ],
+     "tendencia_baixa": [
+      40,
+      43
+     ],
+     "lateralizacao": [
+      0,
+      60
+     ]
+    }
+   },
+   "financeiro": {
+    "BTCUSDT": {
+     "liquido": -0.5746484703277743,
+     "operacoes": 567,
+     "queda_max": -0.5936739446566293,
+     "media_por_operacao": -0.0010894089021729675,
+     "ic95_media": [
+      -0.0035313609288228393,
+      0.0013525431244769044
+     ],
+     "sinais": {
+      "BUY": 14340,
+      "SELL": 13849,
+      "WAIT": 29
+     },
+     "comprar_e_manter": 0.7328660264118767,
+     "mudancas_de_direcao": 1132,
+     "mudancas_de_estado": 1133
+    },
+    "ETHUSDT": {
+     "liquido": -0.7919968496053776,
+     "operacoes": 558,
+     "queda_max": -0.7946543620987713,
+     "media_por_operacao": -0.0022471026852360068,
+     "ic95_media": [
+      -0.005109352989260622,
+      0.0006151476187886088
+     ],
+     "sinais": {
+      "BUY": 14205,
+      "SELL": 13984,
+      "WAIT": 29
+     },
+     "comprar_e_manter": -0.4467442080962879,
+     "mudancas_de_direcao": 1114,
+     "mudancas_de_estado": 1115
+    }
+   }
+  }
+ },
+ "referencias": {
+  "caixa": 0.0,
+  "comprar_e_manter": "campo comprar_e_manter de cada bloco financeiro"
+ },
+ "avaliacao": {
+  "V1": {
+   "cenarios": {
+    "direcao_em_tendencia": {
+     "acertos": 63,
+     "n": 68,
+     "taxa": 0.9265,
+     "ic95_wilson": [
+      0.8391,
+      0.9682
+     ]
+    },
+    "abstencao_em_lateral": {
+     "acertos": 0,
+     "n": 60,
+     "taxa": 0.0,
+     "ic95_wilson": [
+      0.0,
+      0.0602
+     ]
+    },
+    "por_rotulo": {
+     "tendencia_alta": [
+      36,
+      38
+     ],
+     "tendencia_baixa": [
+      27,
+      30
+     ],
+     "lateralizacao": [
+      0,
+      60
+     ]
+    }
+   },
+   "financeiro": {
+    "BTCUSDT": {
+     "liquido": -0.6434192759238753,
+     "operacoes": 303,
+     "queda_max": -0.7050064431582799,
+     "media_por_operacao": -0.0031509250809638742,
+     "ic95_media": [
+      -0.005694256986129765,
+      -0.0006075931757979838
+     ],
+     "sinais": {
+      "BUY": 7966,
+      "SELL": 7657,
+      "WAIT": 0
+     },
+     "comprar_e_manter": -0.4416496067397816,
+     "mudancas_de_direcao": 605,
+     "mudancas_de_estado": 605
+    },
+    "ETHUSDT": {
+     "liquido": -0.6361147531180564,
+     "operacoes": 312,
+     "queda_max": -0.7546877951411202,
+     "media_por_operacao": -0.002516591078779436,
+     "ic95_media": [
+      -0.006885704795528889,
+      0.0018525226379700163
+     ],
+     "sinais": {
+      "BUY": 7857,
+      "SELL": 7766,
+      "WAIT": 0
+     },
+     "comprar_e_manter": -0.34783239474634153,
+     "mudancas_de_direcao": 623,
+     "mudancas_de_estado": 623
+    }
+   }
+  },
+  "eficiencia": {
+   "cenarios": {
+    "direcao_em_tendencia": {
+     "acertos": 63,
+     "n": 68,
+     "taxa": 0.9265,
+     "ic95_wilson": [
+      0.8391,
+      0.9682
+     ]
+    },
+    "abstencao_em_lateral": {
+     "acertos": 60,
+     "n": 60,
+     "taxa": 1.0,
+     "ic95_wilson": [
+      0.9398,
+      1.0
+     ]
+    },
+    "por_rotulo": {
+     "tendencia_alta": [
+      36,
+      38
+     ],
+     "tendencia_baixa": [
+      27,
+      30
+     ],
+     "lateralizacao": [
+      60,
+      60
+     ]
+    }
+   },
+   "financeiro": {
+    "BTCUSDT": {
+     "liquido": -0.458470348250935,
+     "operacoes": 63,
+     "queda_max": -0.5340026855692811,
+     "media_por_operacao": -0.008624673638591741,
+     "ic95_media": [
+      -0.0201233707406562,
+      0.0028740234634727184
+     ],
+     "sinais": {
+      "BUY": 1212,
+      "SELL": 1156,
+      "WAIT": 13255
+     },
+     "comprar_e_manter": -0.4416496067397816,
+     "mudancas_de_direcao": 125,
+     "mudancas_de_estado": 664
+    },
+    "ETHUSDT": {
+     "liquido": -0.4821086708634357,
+     "operacoes": 68,
+     "queda_max": -0.649124248717845,
+     "media_por_operacao": -0.005949923426292406,
+     "ic95_media": [
+      -0.02697879386607859,
+      0.015078947013493778
+     ],
+     "sinais": {
+      "BUY": 1339,
+      "SELL": 1316,
+      "WAIT": 12968
+     },
+     "comprar_e_manter": -0.34783239474634153,
+     "mudancas_de_direcao": 135,
+     "mudancas_de_estado": 675
+    }
+   }
+  },
+  "adx": {
+   "cenarios": {
+    "direcao_em_tendencia": {
+     "acertos": 55,
+     "n": 68,
+     "taxa": 0.8088,
+     "ic95_wilson": [
+      0.6999,
+      0.8847
+     ]
+    },
+    "abstencao_em_lateral": {
+     "acertos": 44,
+     "n": 60,
+     "taxa": 0.7333,
+     "ic95_wilson": [
+      0.6099,
+      0.8287
+     ]
+    },
+    "por_rotulo": {
+     "tendencia_alta": [
+      30,
+      38
+     ],
+     "tendencia_baixa": [
+      25,
+      30
+     ],
+     "lateralizacao": [
+      44,
+      60
+     ]
+    }
+   },
+   "financeiro": {
+    "BTCUSDT": {
+     "liquido": -0.38630479300529685,
+     "operacoes": 142,
+     "queda_max": -0.4999201344232521,
+     "media_por_operacao": -0.002938685840470347,
+     "ic95_media": [
+      -0.008209329873169946,
+      0.002331958192229252
+     ],
+     "sinais": {
+      "BUY": 3552,
+      "SELL": 4098,
+      "WAIT": 7973
+     },
+     "comprar_e_manter": -0.4416496067397816,
+     "mudancas_de_direcao": 283,
+     "mudancas_de_estado": 746
+    },
+    "ETHUSDT": {
+     "liquido": -0.3303179696963412,
+     "operacoes": 150,
+     "queda_max": -0.4907419717937215,
+     "media_por_operacao": -0.001124602315559015,
+     "ic95_media": [
+      -0.010464318122723849,
+      0.008215113491605818
+     ],
+     "sinais": {
+      "BUY": 3625,
+      "SELL": 4172,
+      "WAIT": 7826
+     },
+     "comprar_e_manter": -0.34783239474634153,
+     "mudancas_de_direcao": 299,
+     "mudancas_de_estado": 744
+    }
+   }
+  },
+  "separacao": {
+   "cenarios": {
+    "direcao_em_tendencia": {
+     "acertos": 32,
+     "n": 68,
+     "taxa": 0.4706,
+     "ic95_wilson": [
+      0.3567,
+      0.5876
+     ]
+    },
+    "abstencao_em_lateral": {
+     "acertos": 54,
+     "n": 60,
+     "taxa": 0.9,
+     "ic95_wilson": [
+      0.7985,
+      0.9534
+     ]
+    },
+    "por_rotulo": {
+     "tendencia_alta": [
+      16,
+      38
+     ],
+     "tendencia_baixa": [
+      16,
+      30
+     ],
+     "lateralizacao": [
+      54,
+      60
+     ]
+    }
+   },
+   "financeiro": {
+    "BTCUSDT": {
+     "liquido": -0.3731654153803792,
+     "operacoes": 86,
+     "queda_max": -0.46927651092367473,
+     "media_por_operacao": -0.004707371685068423,
+     "ic95_media": [
+      -0.012919443651504083,
+      0.003504700281367237
+     ],
+     "sinais": {
+      "BUY": 1834,
+      "SELL": 1956,
+      "WAIT": 11833
+     },
+     "comprar_e_manter": -0.4416496067397816,
+     "mudancas_de_direcao": 171,
+     "mudancas_de_estado": 679
+    },
+    "ETHUSDT": {
+     "liquido": -0.22315443355894404,
+     "operacoes": 84,
+     "queda_max": -0.45002788754941814,
+     "media_por_operacao": -0.0003634024236581966,
+     "ic95_media": [
+      -0.017130151981713658,
+      0.016403347134397263
+     ],
+     "sinais": {
+      "BUY": 1851,
+      "SELL": 1872,
+      "WAIT": 11900
+     },
+     "comprar_e_manter": -0.34783239474634153,
+     "mudancas_de_direcao": 166,
+     "mudancas_de_estado": 652
+    }
+   }
+  }
+ },
+ "criterios": {
+  "eficiencia": {
+   "direcao_>=80%": true,
+   "abstencao_>=50%": true,
+   "melhorou_vs_v1_nos_dois": true,
+   "vantagem_demonstrada": false
+  },
+  "adx": {
+   "direcao_>=80%": true,
+   "abstencao_>=50%": true,
+   "melhorou_vs_v1_nos_dois": true,
+   "vantagem_demonstrada": false
+  },
+  "separacao": {
+   "direcao_>=80%": false,
+   "abstencao_>=50%": true,
+   "melhorou_vs_v1_nos_dois": true,
+   "vantagem_demonstrada": false
+  }
+ },
+ "sem_custo_diagnostico": {
+  "V1": {
+   "BTCUSDT": -0.1144,
+   "ETHUSDT": -0.0715
+  },
+  "eficiencia": {
+   "BTCUSDT": -0.3457,
+   "ETHUSDT": -0.3648
+  },
+  "adx": {
+   "BTCUSDT": -0.0601,
+   "ETHUSDT": 0.0506
+  },
+  "separacao": {
+   "BTCUSDT": -0.1885,
+   "ETHUSDT": -0.0003
+  }
+ },
+ "saidas_trend_24k": {
+  "n_saidas": 349,
+  "analisadas": 347,
+  "sem_dados_no_csv": 2,
+  "liquido_usdt_das_saidas": -975.76,
+  "boa_saida": "preço 24 h depois abaixo do preço de execução (rótulo, não regra)",
+  "boas": 178,
+  "ruins": 169,
+  "retorno_medio_24h_depois": 0.00076,
+  "variaveis": {
+   "adx": {
+    "mediana_boas": 20.88865,
+    "mediana_ruins": 20.01096,
+    "auc": 0.5032
+   },
+   "eficiencia_40": {
+    "mediana_boas": 0.07672,
+    "mediana_ruins": 0.07394,
+    "auc": 0.5094
+   },
+   "separacao_atr": {
+    "mediana_boas": 0.08259,
+    "mediana_ruins": 0.0802,
+    "auc": 0.4894
+   },
+   "atr_pct": {
+    "mediana_boas": 0.62492,
+    "mediana_ruins": 0.64888,
+    "auc": 0.5062
+   },
+   "retorno_24h_antes": {
+    "mediana_boas": -0.0027,
+    "mediana_ruins": -0.0029,
+    "auc": 0.5162
+   },
+   "distancia_minima_20h_atr": {
+    "mediana_boas": 0.83967,
+    "mediana_ruins": 0.92348,
+    "auc": 0.4888
+   },
+   "volume_rel_20": {
+    "mediana_boas": 0.79922,
+    "mediana_ruins": 0.93197,
+    "auc": 0.4687
+   }
+  },
+  "por_versao": {
+   "V1": {
+    "confirma_venda": 347,
+    "confirma_nas_boas": 178,
+    "adiaria": 0,
+    "adiaria_nas_boas": 0,
+    "retorno_medio_24h_depois_se_confirma": 0.00076,
+    "retorno_medio_24h_depois_se_adia": null
+   },
+   "eficiencia": {
+    "confirma_venda": 7,
+    "confirma_nas_boas": 3,
+    "adiaria": 340,
+    "adiaria_nas_boas": 175,
+    "retorno_medio_24h_depois_se_confirma": 0.0015,
+    "retorno_medio_24h_depois_se_adia": 0.00074
+   },
+   "adx": {
+    "confirma_venda": 91,
+    "confirma_nas_boas": 46,
+    "adiaria": 256,
+    "adiaria_nas_boas": 132,
+    "retorno_medio_24h_depois_se_confirma": 0.00167,
+    "retorno_medio_24h_depois_se_adia": 0.00043
+   },
+   "separacao": {
+    "confirma_venda": 0,
+    "confirma_nas_boas": 0,
+    "adiaria": 347,
+    "adiaria_nas_boas": 178,
+    "retorno_medio_24h_depois_se_confirma": null,
+    "retorno_medio_24h_depois_se_adia": 0.00076
+   }
+  }
+ }
+}
