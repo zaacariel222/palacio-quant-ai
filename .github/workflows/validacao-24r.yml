@@ -28,12 +28,24 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -e ".[server,dev]"
       - name: Suíte completa
-        run: python -m pytest -q -rs -p no:cacheprovider -W ignore --junitxml=junit.xml 2>&1 | tee saida.txt; test ${PIPESTATUS[0]} -eq 0
+        # test_copia_externa só existe no Windows: roda no job "windows" abaixo, onde também não pode ser pulado
+        run: python -m pytest -q -rs -p no:cacheprovider -W ignore --ignore=tests/test_copia_externa.py --junitxml=junit.xml 2>&1 | tee saida.txt; test ${PIPESTATUS[0]} -eq 0
       - name: Resumo anotado
         if: always()
         run: python research/fase24/excelencia_24r/resultado_suite.py junit.xml saida.txt
       - name: Nenhum teste pode ser pulado
         run: "! grep -qE '[0-9]+ skipped' saida.txt"
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[server,dev]"
+      - name: Cópia externa dos backups (PowerShell), sem pular nenhum teste
+        shell: bash
+        run: python -m pytest tests/test_copia_externa.py -q -rs -p no:cacheprovider -W ignore 2>&1 | tee saida.txt; test ${PIPESTATUS[0]} -eq 0 && ! grep -qE '[0-9]+ skipped' saida.txt
   conteiner:
     runs-on: ubuntu-latest
     timeout-minutes: 20
