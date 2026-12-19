@@ -1,4 +1,6 @@
-"""24-W: TREND V2 experimental. NÃO é usado em produção: o V1 (`orchestrator/analysts.trend`) segue intacto.
+"""REPROVADO na auditoria 24-W (G1): critérios tautológicos e sem vantagem financeira. Não usar.
+
+24-W: TREND V2 experimental. NÃO é usado em produção: o V1 (`orchestrator/analysts.trend`) segue intacto.
 
 Parte da direção do V1 (SMA10 x SMA30) e se ABSTÉM (WAIT) quando o filtro da hipótese não passa. Só lê velas já fechadas
 (as últimas 300 recebidas); não guarda estado entre chamadas. Três hipóteses (ver RELATORIO_TREND.md):

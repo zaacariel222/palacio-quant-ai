@@ -1,0 +1,1728 @@
+{
+ "infra": {
+  "licao_sem_validacao_propria_chega_a_decisao": true,
+  "categoria_invalida_deixa_experiencia_orfa": true,
+  "reenvio_corrigido_aceito": false,
+  "evidencia_futura_com_outro_fuso_aceita": true,
+  "centro_causal_aprova_estrategia_que_ve_o_futuro": true
+ },
+ "segundos": {
+  "infra": 0.0,
+  "volume": 7.7,
+  "trend": 39.0,
+  "neural": 214.9
+ },
+ "volume": {
+  "reproducao_relatorio_identica": true,
+  "taxa_de_alarme_todos_os_dias_desde_2024": {
+   "pico_anormal": {
+    "k": 112,
+    "n": 8640,
+    "taxa": 0.013,
+    "ic95": [
+     0.0108,
+     0.0156
+    ]
+   },
+   "colapso": {
+    "k": 251,
+    "n": 8640,
+    "taxa": 0.0291,
+    "ic95": [
+     0.0257,
+     0.0328
+    ]
+   },
+   "divergencia": {
+    "k": 299,
+    "n": 8640,
+    "taxa": 0.0346,
+    "ic95": [
+     0.031,
+     0.0387
+    ]
+   },
+   "liquidez_insuficiente": {
+    "k": 148,
+    "n": 8640,
+    "taxa": 0.0171,
+    "ic95": [
+     0.0146,
+     0.0201
+    ]
+   },
+   "padrao_suspeito": {
+    "k": 18,
+    "n": 8640,
+    "taxa": 0.0021,
+    "ic95": [
+     0.0013,
+     0.0033
+    ]
+   },
+   "rompimento_sem_confirmacao": {
+    "k": 128,
+    "n": 8640,
+    "taxa": 0.0148,
+    "ic95": [
+     0.0125,
+     0.0176
+    ]
+   }
+  },
+  "taxa_de_alarme_1h_passo_7": {
+   "pico_anormal": {
+    "k": 386,
+    "n": 12510,
+    "taxa": 0.0309,
+    "ic95": [
+     0.028,
+     0.034
+    ]
+   },
+   "colapso": {
+    "k": 244,
+    "n": 12510,
+    "taxa": 0.0195,
+    "ic95": [
+     0.0172,
+     0.0221
+    ]
+   },
+   "divergencia": {
+    "k": 0,
+    "n": 12510,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0003
+    ]
+   },
+   "liquidez_insuficiente": {
+    "k": 359,
+    "n": 12510,
+    "taxa": 0.0287,
+    "ic95": [
+     0.0259,
+     0.0318
+    ]
+   },
+   "padrao_suspeito": {
+    "k": 0,
+    "n": 12510,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0003
+    ]
+   },
+   "rompimento_sem_confirmacao": {
+    "k": 82,
+    "n": 12510,
+    "taxa": 0.0066,
+    "ic95": [
+     0.0053,
+     0.0081
+    ]
+   }
+  },
+  "eventos_em_datas_novas": {
+   "n_bases": 786,
+   "alta_dentro_do_desenho (10-60%, vol 4-30x, devolve 65-100%, 1-2 velas)": {
+    "k": 781,
+    "n": 786,
+    "taxa": 0.9936,
+    "ic95": [
+     0.9852,
+     0.9973
+    ]
+   },
+   "alta_faixa_ampla (6-40%, vol 2-15x, devolve 40-100%, 1-4 velas)": {
+    "k": 184,
+    "n": 786,
+    "taxa": 0.2341,
+    "ic95": [
+     0.2058,
+     0.2649
+    ]
+   },
+   "alta_em_2_degraus (10-40%)": {
+    "k": 783,
+    "n": 786,
+    "taxa": 0.9962,
+    "ic95": [
+     0.9888,
+     0.9987
+    ]
+   },
+   "alta_em_3_degraus (10-40%)": {
+    "k": 670,
+    "n": 786,
+    "taxa": 0.8524,
+    "ic95": [
+     0.8259,
+     0.8755
+    ]
+   },
+   "inverso_derruba_e_recompra (10-40%)": {
+    "k": 1,
+    "n": 786,
+    "taxa": 0.0013,
+    "ic95": [
+     0.0002,
+     0.0072
+    ]
+   }
+  },
+  "pico_outras_definicoes": {
+   "3x_mediana": {
+    "k": 0,
+    "n": 786,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0049
+    ]
+   },
+   "3.5x_mediana": {
+    "k": 0,
+    "n": 786,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0049
+    ]
+   },
+   "4.5x_mediana": {
+    "k": 786,
+    "n": 786,
+    "taxa": 1.0,
+    "ic95": [
+     0.9951,
+     1.0
+    ]
+   },
+   "uniforme_3x_a_10x_mediana": {
+    "k": 688,
+    "n": 786,
+    "taxa": 0.8753,
+    "ic95": [
+     0.8504,
+     0.8966
+    ]
+   },
+   "5x_media_de_20": {
+    "k": 786,
+    "n": 786,
+    "taxa": 1.0,
+    "ic95": [
+     0.9951,
+     1.0
+    ]
+   },
+   "5x_volume_da_vespera": {
+    "k": 525,
+    "n": 786,
+    "taxa": 0.6679,
+    "ic95": [
+     0.6343,
+     0.7
+    ]
+   }
+  },
+  "liquidez_natural_em_todas_as_datas": {
+   "k": 99,
+   "n": 99,
+   "taxa": 1.0,
+   "ic95": [
+    0.9626,
+    1.0
+   ]
+  },
+  "liquidez_natural_so_regra_da_vela": {
+   "k": 99,
+   "n": 99,
+   "taxa": 1.0,
+   "ic95": [
+    0.9626,
+    1.0
+   ]
+  },
+  "suspeito_por_rotulo_nao_legitimo": {
+   "crise": {
+    "k": 0,
+    "n": 34,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.1015
+    ]
+   },
+   "volatilidade_extrema": {
+    "k": 1,
+    "n": 10,
+    "taxa": 0.1,
+    "ic95": [
+     0.0179,
+     0.4042
+    ]
+   },
+   "reversao": {
+    "k": 1,
+    "n": 55,
+    "taxa": 0.0182,
+    "ic95": [
+     0.0032,
+     0.0961
+    ]
+   },
+   "rompimento_falso": {
+    "k": 1,
+    "n": 60,
+    "taxa": 0.0167,
+    "ic95": [
+     0.0029,
+     0.0886
+    ]
+   }
+  }
+ },
+ "trend": {
+  "circularidade_h1": {
+   "limiar_h1": 0.25,
+   "menor_eficiencia60_em_tendencia": 0.3009,
+   "maior_eficiencia60_em_lateral": 0.0601
+  },
+  "cenarios_sinteticos_independentes": {
+   "tendencia_alta": {
+    "resposta_esperada": "BUY",
+    "V1": {
+     "k": 457,
+     "n": 500,
+     "taxa": 0.914,
+     "ic95": [
+      0.8862,
+      0.9355
+     ]
+    },
+    "H1": {
+     "k": 371,
+     "n": 500,
+     "taxa": 0.742,
+     "ic95": [
+      0.7019,
+      0.7784
+     ]
+    },
+    "H2": {
+     "k": 432,
+     "n": 500,
+     "taxa": 0.864,
+     "ic95": [
+      0.8312,
+      0.8913
+     ]
+    },
+    "H3": {
+     "k": 342,
+     "n": 500,
+     "taxa": 0.684,
+     "ic95": [
+      0.642,
+      0.7232
+     ]
+    }
+   },
+   "tendencia_baixa": {
+    "resposta_esperada": "SELL",
+    "V1": {
+     "k": 467,
+     "n": 500,
+     "taxa": 0.934,
+     "ic95": [
+      0.9088,
+      0.9526
+     ]
+    },
+    "H1": {
+     "k": 362,
+     "n": 500,
+     "taxa": 0.724,
+     "ic95": [
+      0.6832,
+      0.7614
+     ]
+    },
+    "H2": {
+     "k": 419,
+     "n": 500,
+     "taxa": 0.838,
+     "ic95": [
+      0.8031,
+      0.8677
+     ]
+    },
+    "H3": {
+     "k": 335,
+     "n": 500,
+     "taxa": 0.67,
+     "ic95": [
+      0.6276,
+      0.7098
+     ]
+    }
+   },
+   "lateral_reversao_a_media": {
+    "resposta_esperada": "WAIT",
+    "V1": {
+     "k": 0,
+     "n": 500,
+     "taxa": 0.0,
+     "ic95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "H1": {
+     "k": 500,
+     "n": 500,
+     "taxa": 1.0,
+     "ic95": [
+      0.9924,
+      1.0
+     ]
+    },
+    "H2": {
+     "k": 489,
+     "n": 500,
+     "taxa": 0.978,
+     "ic95": [
+      0.961,
+      0.9877
+     ]
+    },
+    "H3": {
+     "k": 494,
+     "n": 500,
+     "taxa": 0.988,
+     "ic95": [
+      0.9741,
+      0.9945
+     ]
+    }
+   },
+   "passeio_sem_direcao": {
+    "resposta_esperada": "WAIT",
+    "V1": {
+     "k": 0,
+     "n": 500,
+     "taxa": 0.0,
+     "ic95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "H1": {
+     "k": 448,
+     "n": 500,
+     "taxa": 0.896,
+     "ic95": [
+      0.8662,
+      0.9198
+     ]
+    },
+    "H2": {
+     "k": 274,
+     "n": 500,
+     "taxa": 0.548,
+     "ic95": [
+      0.5042,
+      0.5911
+     ]
+    },
+    "H3": {
+     "k": 320,
+     "n": 500,
+     "taxa": 0.64,
+     "ic95": [
+      0.597,
+      0.6809
+     ]
+    }
+   }
+  },
+  "diario_com_custo": {
+   "resumo": {
+    "desde_2024_V1": {
+     "ativos": 8,
+     "liquido_positivo": 5,
+     "melhor_que_v1": 0,
+     "melhor_que_manter": 7,
+     "liquido_mediano": 0.2195
+    },
+    "desde_2024_H1": {
+     "ativos": 8,
+     "liquido_positivo": 4,
+     "melhor_que_v1": 3,
+     "melhor_que_manter": 5,
+     "liquido_mediano": -0.0016
+    },
+    "desde_2024_H2": {
+     "ativos": 8,
+     "liquido_positivo": 4,
+     "melhor_que_v1": 5,
+     "melhor_que_manter": 7,
+     "liquido_mediano": 0.0975
+    },
+    "desde_2024_H3": {
+     "ativos": 8,
+     "liquido_positivo": 5,
+     "melhor_que_v1": 6,
+     "melhor_que_manter": 7,
+     "liquido_mediano": 0.2646
+    },
+    "antes_de_2024_V1": {
+     "ativos": 8,
+     "liquido_positivo": 8,
+     "melhor_que_v1": 0,
+     "melhor_que_manter": 6,
+     "liquido_mediano": 14.9014
+    },
+    "antes_de_2024_H1": {
+     "ativos": 8,
+     "liquido_positivo": 7,
+     "melhor_que_v1": 2,
+     "melhor_que_manter": 3,
+     "liquido_mediano": 10.7108
+    },
+    "antes_de_2024_H2": {
+     "ativos": 8,
+     "liquido_positivo": 8,
+     "melhor_que_v1": 2,
+     "melhor_que_manter": 3,
+     "liquido_mediano": 16.4421
+    },
+    "antes_de_2024_H3": {
+     "ativos": 8,
+     "liquido_positivo": 7,
+     "melhor_que_v1": 2,
+     "melhor_que_manter": 3,
+     "liquido_mediano": 11.6608
+    }
+   },
+   "por_ativo": {
+    "desde_2024": {
+     "ADAUSDT": {
+      "V1": {
+       "liquido": -0.5688,
+       "operacoes": 22,
+       "queda_max": -0.7672,
+       "comprar_e_manter": -0.8087,
+       "media_por_operacao": -0.0154
+      },
+      "H1": {
+       "liquido": -0.4718,
+       "operacoes": 5,
+       "queda_max": -0.6498,
+       "comprar_e_manter": -0.8087,
+       "media_por_operacao": -0.0612
+      },
+      "H2": {
+       "liquido": -0.7831,
+       "operacoes": 11,
+       "queda_max": -0.7947,
+       "comprar_e_manter": -0.8087,
+       "media_por_operacao": -0.1061
+      },
+      "H3": {
+       "liquido": 0.4837,
+       "operacoes": 4,
+       "queda_max": -0.517,
+       "comprar_e_manter": -0.8087,
+       "media_por_operacao": 0.2197
+      }
+     },
+     "AVAXUSDT": {
+      "V1": {
+       "liquido": -0.3684,
+       "operacoes": 19,
+       "queda_max": -0.6999,
+       "comprar_e_manter": -0.8692,
+       "media_por_operacao": -0.0121
+      },
+      "H1": {
+       "liquido": -0.9077,
+       "operacoes": 7,
+       "queda_max": -0.9077,
+       "comprar_e_manter": -0.8692,
+       "media_por_operacao": -0.2733
+      },
+      "H2": {
+       "liquido": -0.1897,
+       "operacoes": 7,
+       "queda_max": -0.6658,
+       "comprar_e_manter": -0.8692,
+       "media_por_operacao": -0.0063
+      },
+      "H3": {
+       "liquido": -0.1849,
+       "operacoes": 6,
+       "queda_max": -0.6036,
+       "comprar_e_manter": -0.8692,
+       "media_por_operacao": -0.0176
+      }
+     },
+     "BNBUSDT": {
+      "V1": {
+       "liquido": 0.2893,
+       "operacoes": 20,
+       "queda_max": -0.6093,
+       "comprar_e_manter": 0.3699,
+       "media_por_operacao": 0.0336
+      },
+      "H1": {
+       "liquido": 0.2603,
+       "operacoes": 5,
+       "queda_max": -0.5291,
+       "comprar_e_manter": 0.3699,
+       "media_por_operacao": 0.064
+      },
+      "H2": {
+       "liquido": 0.3848,
+       "operacoes": 9,
+       "queda_max": -0.5265,
+       "comprar_e_manter": 0.3699,
+       "media_por_operacao": 0.0882
+      },
+      "H3": {
+       "liquido": 1.0075,
+       "operacoes": 5,
+       "queda_max": -0.4772,
+       "comprar_e_manter": 0.3699,
+       "media_por_operacao": 0.207
+      }
+     },
+     "BTCUSDT": {
+      "V1": {
+       "liquido": 0.1497,
+       "operacoes": 22,
+       "queda_max": -0.382,
+       "comprar_e_manter": -0.0001,
+       "media_por_operacao": 0.0169
+      },
+      "H1": {
+       "liquido": 0.5532,
+       "operacoes": 6,
+       "queda_max": -0.4006,
+       "comprar_e_manter": -0.0001,
+       "media_por_operacao": 0.1162
+      },
+      "H2": {
+       "liquido": 0.4829,
+       "operacoes": 9,
+       "queda_max": -0.3292,
+       "comprar_e_manter": -0.0001,
+       "media_por_operacao": 0.0536
+      },
+      "H3": {
+       "liquido": 0.4067,
+       "operacoes": 4,
+       "queda_max": -0.387,
+       "comprar_e_manter": -0.0001,
+       "media_por_operacao": 0.1093
+      }
+     },
+     "ETHUSDT": {
+      "V1": {
+       "liquido": 0.5703,
+       "operacoes": 20,
+       "queda_max": -0.4473,
+       "comprar_e_manter": -0.4145,
+       "media_por_operacao": 0.0399
+      },
+      "H1": {
+       "liquido": 0.0647,
+       "operacoes": 7,
+       "queda_max": -0.4789,
+       "comprar_e_manter": -0.4145,
+       "media_por_operacao": 0.0336
+      },
+      "H2": {
+       "liquido": 1.0295,
+       "operacoes": 10,
+       "queda_max": -0.502,
+       "comprar_e_manter": -0.4145,
+       "media_por_operacao": 0.111
+      },
+      "H3": {
+       "liquido": 1.3188,
+       "operacoes": 4,
+       "queda_max": -0.3849,
+       "comprar_e_manter": -0.4145,
+       "media_por_operacao": 0.2576
+      }
+     },
+     "LINKUSDT": {
+      "V1": {
+       "liquido": -0.5287,
+       "operacoes": 24,
+       "queda_max": -0.6973,
+       "comprar_e_manter": -0.5555,
+       "media_por_operacao": -0.0151
+      },
+      "H1": {
+       "liquido": -0.321,
+       "operacoes": 4,
+       "queda_max": -0.6236,
+       "comprar_e_manter": -0.5555,
+       "media_por_operacao": -0.083
+      },
+      "H2": {
+       "liquido": -0.6001,
+       "operacoes": 12,
+       "queda_max": -0.7028,
+       "comprar_e_manter": -0.5555,
+       "media_por_operacao": -0.0472
+      },
+      "H3": {
+       "liquido": -0.1443,
+       "operacoes": 6,
+       "queda_max": -0.583,
+       "comprar_e_manter": -0.5555,
+       "media_por_operacao": 0.0174
+      }
+     },
+     "SOLUSDT": {
+      "V1": {
+       "liquido": 0.6126,
+       "operacoes": 19,
+       "queda_max": -0.4859,
+       "comprar_e_manter": -0.5022,
+       "media_por_operacao": 0.0467
+      },
+      "H1": {
+       "liquido": 0.0498,
+       "operacoes": 3,
+       "queda_max": -0.6344,
+       "comprar_e_manter": -0.5022,
+       "media_por_operacao": 0.0263
+      },
+      "H2": {
+       "liquido": -0.4544,
+       "operacoes": 10,
+       "queda_max": -0.7414,
+       "comprar_e_manter": -0.5022,
+       "media_por_operacao": -0.0461
+      },
+      "H3": {
+       "liquido": -0.2898,
+       "operacoes": 8,
+       "queda_max": -0.7327,
+       "comprar_e_manter": -0.5022,
+       "media_por_operacao": -0.0148
+      }
+     },
+     "XRPUSDT": {
+      "V1": {
+       "liquido": 0.532,
+       "operacoes": 21,
+       "queda_max": -0.6522,
+       "comprar_e_manter": 0.1744,
+       "media_por_operacao": 0.0902
+      },
+      "H1": {
+       "liquido": -0.0529,
+       "operacoes": 3,
+       "queda_max": -0.7867,
+       "comprar_e_manter": 0.1744,
+       "media_por_operacao": 0.3159
+      },
+      "H2": {
+       "liquido": 0.5934,
+       "operacoes": 8,
+       "queda_max": -0.5455,
+       "comprar_e_manter": 0.1744,
+       "media_por_operacao": 0.1814
+      },
+      "H3": {
+       "liquido": 0.1225,
+       "operacoes": 5,
+       "queda_max": -0.583,
+       "comprar_e_manter": 0.1744,
+       "media_por_operacao": 0.111
+      }
+     }
+    },
+    "antes_de_2024": {
+     "ADAUSDT": {
+      "V1": {
+       "liquido": 53.3905,
+       "operacoes": 30,
+       "queda_max": -0.7545,
+       "comprar_e_manter": 13.1173,
+       "media_por_operacao": 0.436
+      },
+      "H1": {
+       "liquido": 8.2431,
+       "operacoes": 10,
+       "queda_max": -0.7826,
+       "comprar_e_manter": 13.1173,
+       "media_por_operacao": 0.8289
+      },
+      "H2": {
+       "liquido": 16.1602,
+       "operacoes": 17,
+       "queda_max": -0.8122,
+       "comprar_e_manter": 13.1173,
+       "media_por_operacao": 0.5133
+      },
+      "H3": {
+       "liquido": 29.506,
+       "operacoes": 8,
+       "queda_max": -0.7567,
+       "comprar_e_manter": 13.1173,
+       "media_por_operacao": 1.5368
+      }
+     },
+     "AVAXUSDT": {
+      "V1": {
+       "liquido": 12.5834,
+       "operacoes": 22,
+       "queda_max": -0.8594,
+       "comprar_e_manter": 6.2138,
+       "media_por_operacao": 0.4455
+      },
+      "H1": {
+       "liquido": 8.3346,
+       "operacoes": 6,
+       "queda_max": -0.8128,
+       "comprar_e_manter": 6.2138,
+       "media_por_operacao": 0.7021
+      },
+      "H2": {
+       "liquido": 23.3693,
+       "operacoes": 12,
+       "queda_max": -0.7953,
+       "comprar_e_manter": 6.2138,
+       "media_por_operacao": 0.9519
+      },
+      "H3": {
+       "liquido": 16.825,
+       "operacoes": 6,
+       "queda_max": -0.7399,
+       "comprar_e_manter": 6.2138,
+       "media_por_operacao": 1.2621
+      }
+     },
+     "BNBUSDT": {
+      "V1": {
+       "liquido": 80.5981,
+       "operacoes": 32,
+       "queda_max": -0.6102,
+       "comprar_e_manter": 50.8887,
+       "media_por_operacao": 0.3873
+      },
+      "H1": {
+       "liquido": 19.6869,
+       "operacoes": 8,
+       "queda_max": -0.8774,
+       "comprar_e_manter": 50.8887,
+       "media_por_operacao": 1.8157
+      },
+      "H2": {
+       "liquido": 32.835,
+       "operacoes": 18,
+       "queda_max": -0.8022,
+       "comprar_e_manter": 50.8887,
+       "media_por_operacao": 1.1328
+      },
+      "H3": {
+       "liquido": 14.081,
+       "operacoes": 11,
+       "queda_max": -0.8357,
+       "comprar_e_manter": 50.8887,
+       "media_por_operacao": 1.5153
+      }
+     },
+     "BTCUSDT": {
+      "V1": {
+       "liquido": 8.6404,
+       "operacoes": 35,
+       "queda_max": -0.642,
+       "comprar_e_manter": 10.1043,
+       "media_por_operacao": 0.1134
+      },
+      "H1": {
+       "liquido": 2.2355,
+       "operacoes": 11,
+       "queda_max": -0.7611,
+       "comprar_e_manter": 10.1043,
+       "media_por_operacao": 0.1965
+      },
+      "H2": {
+       "liquido": 5.2631,
+       "operacoes": 19,
+       "queda_max": -0.6111,
+       "comprar_e_manter": 10.1043,
+       "media_por_operacao": 0.1713
+      },
+      "H3": {
+       "liquido": 9.2405,
+       "operacoes": 9,
+       "queda_max": -0.516,
+       "comprar_e_manter": 10.1043,
+       "media_por_operacao": 0.4245
+      }
+     },
+     "ETHUSDT": {
+      "V1": {
+       "liquido": 17.2194,
+       "operacoes": 30,
+       "queda_max": -0.5464,
+       "comprar_e_manter": 15.3554,
+       "media_por_operacao": 0.1716
+      },
+      "H1": {
+       "liquido": 29.0249,
+       "operacoes": 8,
+       "queda_max": -0.7228,
+       "comprar_e_manter": 15.3554,
+       "media_por_operacao": 1.0301
+      },
+      "H2": {
+       "liquido": 13.6023,
+       "operacoes": 17,
+       "queda_max": -0.528,
+       "comprar_e_manter": 15.3554,
+       "media_por_operacao": 0.268
+      },
+      "H3": {
+       "liquido": 5.6922,
+       "operacoes": 11,
+       "queda_max": -0.7859,
+       "comprar_e_manter": 15.3554,
+       "media_por_operacao": 1.0779
+      }
+     },
+     "LINKUSDT": {
+      "V1": {
+       "liquido": 10.295,
+       "operacoes": 32,
+       "queda_max": -0.8426,
+       "comprar_e_manter": 29.4315,
+       "media_por_operacao": 0.1756
+      },
+      "H1": {
+       "liquido": 13.0869,
+       "operacoes": 4,
+       "queda_max": -0.7603,
+       "comprar_e_manter": 29.4315,
+       "media_por_operacao": 1.3211
+      },
+      "H2": {
+       "liquido": 16.7241,
+       "operacoes": 14,
+       "queda_max": -0.85,
+       "comprar_e_manter": 29.4315,
+       "media_por_operacao": 0.5201
+      },
+      "H3": {
+       "liquido": 4.2343,
+       "operacoes": 11,
+       "queda_max": -0.7732,
+       "comprar_e_manter": 29.4315,
+       "media_por_operacao": 0.3127
+      }
+     },
+     "SOLUSDT": {
+      "V1": {
+       "liquido": 91.0985,
+       "operacoes": 23,
+       "queda_max": -0.7656,
+       "comprar_e_manter": 29.7458,
+       "media_por_operacao": 0.5379
+      },
+      "H1": {
+       "liquido": 70.5824,
+       "operacoes": 6,
+       "queda_max": -0.6212,
+       "comprar_e_manter": 29.7458,
+       "media_por_operacao": 4.5118
+      },
+      "H2": {
+       "liquido": 86.5199,
+       "operacoes": 11,
+       "queda_max": -0.7499,
+       "comprar_e_manter": 29.7458,
+       "media_por_operacao": 1.1033
+      },
+      "H3": {
+       "liquido": 84.7936,
+       "operacoes": 5,
+       "queda_max": -0.7468,
+       "comprar_e_manter": 29.7458,
+       "media_por_operacao": 8.6516
+      }
+     },
+     "XRPUSDT": {
+      "V1": {
+       "liquido": 2.6326,
+       "operacoes": 32,
+       "queda_max": -0.5207,
+       "comprar_e_manter": 0.7022,
+       "media_por_operacao": 0.0736
+      },
+      "H1": {
+       "liquido": -0.7779,
+       "operacoes": 8,
+       "queda_max": -0.8914,
+       "comprar_e_manter": 0.7022,
+       "media_por_operacao": -0.1422
+      },
+      "H2": {
+       "liquido": 0.2732,
+       "operacoes": 19,
+       "queda_max": -0.7075,
+       "comprar_e_manter": 0.7022,
+       "media_por_operacao": 0.0439
+      },
+      "H3": {
+       "liquido": -0.3194,
+       "operacoes": 11,
+       "queda_max": -0.7565,
+       "comprar_e_manter": 0.7022,
+       "media_por_operacao": -0.0044
+      }
+     }
+    }
+   }
+  },
+  "reproducao_1h": {
+   "V1": {
+    "BTCUSDT": {
+     "liquido": -0.6434,
+     "publicado": -0.6434
+    },
+    "ETHUSDT": {
+     "liquido": -0.6361,
+     "publicado": -0.6361
+    }
+   },
+   "H1": {
+    "BTCUSDT": {
+     "liquido": -0.4585,
+     "publicado": -0.4585
+    },
+    "ETHUSDT": {
+     "liquido": -0.4821,
+     "publicado": -0.4821
+    }
+   },
+   "H2": {
+    "BTCUSDT": {
+     "liquido": -0.3863,
+     "publicado": -0.3863
+    },
+    "ETHUSDT": {
+     "liquido": -0.3303,
+     "publicado": -0.3303
+    }
+   },
+   "H3": {
+    "BTCUSDT": {
+     "liquido": -0.3732,
+     "publicado": -0.3732
+    },
+    "ETHUSDT": {
+     "liquido": -0.2232,
+     "publicado": -0.2232
+    }
+   }
+  },
+  "h1_contra_filtro_aleatorio": {
+   "BTCUSDT": {
+    "h1": -0.4585,
+    "aleatorio_mediana": -0.3913,
+    "aleatorio_min_max": [
+     -0.6693,
+     0.0377
+    ],
+    "aleatorios_melhores_que_h1": 27,
+    "n": 40
+   },
+   "ETHUSDT": {
+    "h1": -0.4821,
+    "aleatorio_mediana": -0.3749,
+    "aleatorio_min_max": [
+     -0.7687,
+     0.8441
+    ],
+    "aleatorios_melhores_que_h1": 25,
+    "n": 40
+   }
+  },
+  "reproducao_349_saidas_identica": true
+ },
+ "neural": {
+  "nulas_n1000": {
+   "gauss": {
+    "k": 7,
+    "n": 1000,
+    "taxa": 0.007,
+    "ic95": [
+     0.0034,
+     0.0144
+    ],
+    "sobreajuste": 0.121,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5001,
+     "bruto_por_vela": 0.000103,
+     "liquido_por_vela_custo_0.15": -0.000605,
+     "comprar_e_manter_por_vela": 0.000275
+    },
+    "ms_mediana": 50.2
+   },
+   "t2": {
+    "k": 4,
+    "n": 1000,
+    "taxa": 0.004,
+    "ic95": [
+     0.0016,
+     0.0102
+    ],
+    "sobreajuste": 0.08,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.51,
+     "bruto_por_vela": 0.000707,
+     "liquido_por_vela_custo_0.15": 0.000103,
+     "comprar_e_manter_por_vela": 0.000692
+    },
+    "ms_mediana": 50.6
+   },
+   "t2.5": {
+    "k": 11,
+    "n": 1000,
+    "taxa": 0.011,
+    "ic95": [
+     0.0062,
+     0.0196
+    ],
+    "sobreajuste": 0.094,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4968,
+     "bruto_por_vela": 5.5e-05,
+     "liquido_por_vela_custo_0.15": -0.000486,
+     "comprar_e_manter_por_vela": 0.000174
+    },
+    "ms_mediana": 47.4
+   },
+   "t3": {
+    "k": 7,
+    "n": 1000,
+    "taxa": 0.007,
+    "ic95": [
+     0.0034,
+     0.0144
+    ],
+    "sobreajuste": 0.108,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5024,
+     "bruto_por_vela": -7e-06,
+     "liquido_por_vela_custo_0.15": -0.000602,
+     "comprar_e_manter_por_vela": 4.1e-05
+    },
+    "ms_mediana": 47.1
+   },
+   "assimetrica": {
+    "k": 0,
+    "n": 1000,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0038
+    ],
+    "sobreajuste": 0.0,
+    "ms_mediana": 48.1
+   },
+   "garch_forte": {
+    "k": 13,
+    "n": 1000,
+    "taxa": 0.013,
+    "ic95": [
+     0.0076,
+     0.0221
+    ],
+    "sobreajuste": 0.111,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4999,
+     "bruto_por_vela": -0.000139,
+     "liquido_por_vela_custo_0.15": -0.000695,
+     "comprar_e_manter_por_vela": -0.000215
+    },
+    "ms_mediana": 46.9
+   },
+   "ar_na_volatilidade": {
+    "k": 4,
+    "n": 1000,
+    "taxa": 0.004,
+    "ic95": [
+     0.0016,
+     0.0102
+    ],
+    "sobreajuste": 0.105,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.506,
+     "bruto_por_vela": 0.000392,
+     "liquido_por_vela_custo_0.15": -0.000142,
+     "comprar_e_manter_por_vela": 0.000723
+    },
+    "ms_mediana": 45.1
+   },
+   "quebra_volatilidade_x5": {
+    "k": 9,
+    "n": 1000,
+    "taxa": 0.009,
+    "ic95": [
+     0.0047,
+     0.017
+    ],
+    "sobreajuste": 0.133,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5009,
+     "bruto_por_vela": 0.000948,
+     "liquido_por_vela_custo_0.15": 0.000207,
+     "comprar_e_manter_por_vela": 0.001694
+    },
+    "ms_mediana": 44.6
+   },
+   "deriva_forte_0.25": {
+    "k": 5,
+    "n": 1000,
+    "taxa": 0.005,
+    "ic95": [
+     0.0021,
+     0.0117
+    ],
+    "sobreajuste": 0.006,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.592,
+     "bruto_por_vela": 0.005027,
+     "liquido_por_vela_custo_0.15": 0.004934,
+     "comprar_e_manter_por_vela": 0.005194
+    },
+    "ms_mediana": 44.3
+   },
+   "deriva_forte_0.5": {
+    "k": 0,
+    "n": 1000,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0038
+    ],
+    "sobreajuste": 0.0,
+    "ms_mediana": 44.3
+   },
+   "deriva_forte_-0.25": {
+    "k": 0,
+    "n": 1000,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0038
+    ],
+    "sobreajuste": 0.004,
+    "ms_mediana": 44.9
+   },
+   "deriva_t2": {
+    "k": 0,
+    "n": 1000,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0038
+    ],
+    "sobreajuste": 0.0,
+    "ms_mediana": 45.0
+   },
+   "preco_arredondado": {
+    "k": 867,
+    "n": 1000,
+    "taxa": 0.867,
+    "ic95": [
+     0.8445,
+     0.8866
+    ],
+    "sobreajuste": 0.09,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5688,
+     "bruto_por_vela": 0.000397,
+     "liquido_por_vela_custo_0.15": -0.000125,
+     "comprar_e_manter_por_vela": 5e-06
+    },
+    "ms_mediana": 16.8
+   }
+  },
+  "nulas_total": {
+   "k": 927,
+   "n": 13000,
+   "taxa": 0.0713,
+   "ic95": [
+    0.067,
+    0.0759
+   ]
+  },
+  "mudanca_de_deriva_n1000": {
+   "regime_inverte_0.15": {
+    "k": 24,
+    "n": 500,
+    "taxa": 0.048,
+    "ic95": [
+     0.0325,
+     0.0704
+    ],
+    "sobreajuste": 0.022,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5138,
+     "bruto_por_vela": -0.00104,
+     "liquido_por_vela_custo_0.15": -0.00161,
+     "comprar_e_manter_por_vela": -0.002799
+    },
+    "ms_mediana": 46.1
+   },
+   "regime_inverte_0.3": {
+    "k": 210,
+    "n": 500,
+    "taxa": 0.42,
+    "ic95": [
+     0.3775,
+     0.4637
+    ],
+    "sobreajuste": 0.004,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5438,
+     "bruto_por_vela": -0.00187,
+     "liquido_por_vela_custo_0.15": -0.002468,
+     "comprar_e_manter_por_vela": -0.005987
+    },
+    "ms_mediana": 47.5
+   },
+   "regime_deriva_so_no_fim": {
+    "k": 33,
+    "n": 500,
+    "taxa": 0.066,
+    "ic95": [
+     0.0474,
+     0.0912
+    ],
+    "sobreajuste": 0.032,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5925,
+     "bruto_por_vela": 0.005332,
+     "liquido_por_vela_custo_0.15": 0.005027,
+     "comprar_e_manter_por_vela": 0.006038
+    },
+    "ms_mediana": 44.5
+   },
+   "regime_markov_deriva": {
+    "k": 16,
+    "n": 500,
+    "taxa": 0.032,
+    "ic95": [
+     0.0198,
+     0.0513
+    ],
+    "sobreajuste": 0.086,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4959,
+     "bruto_por_vela": -5.8e-05,
+     "liquido_por_vela_custo_0.15": -0.000698,
+     "comprar_e_manter_por_vela": 8.8e-05
+    },
+    "ms_mediana": 47.8
+   }
+  },
+  "plantadas_n1000": {
+   "ar_0.2": {
+    "k": 430,
+    "n": 500,
+    "taxa": 0.86,
+    "ic95": [
+     0.8268,
+     0.8877
+    ],
+    "sobreajuste": 0.068,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5624,
+     "bruto_por_vela": 0.00162,
+     "liquido_por_vela_custo_0.15": 0.000981,
+     "comprar_e_manter_por_vela": 3.2e-05
+    },
+    "ms_mediana": 45.8
+   },
+   "ar_-0.1": {
+    "k": 128,
+    "n": 500,
+    "taxa": 0.256,
+    "ic95": [
+     0.2197,
+     0.296
+    ],
+    "sobreajuste": 0.086,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.529,
+     "bruto_por_vela": 0.000758,
+     "liquido_por_vela_custo_0.15": 1.2e-05,
+     "comprar_e_manter_por_vela": -5e-06
+    },
+    "ms_mediana": 49.9
+   },
+   "ar_-0.2": {
+    "k": 430,
+    "n": 500,
+    "taxa": 0.86,
+    "ic95": [
+     0.8268,
+     0.8877
+    ],
+    "sobreajuste": 0.066,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5624,
+     "bruto_por_vela": 0.001579,
+     "liquido_por_vela_custo_0.15": 0.000755,
+     "comprar_e_manter_por_vela": -5e-06
+    },
+    "ms_mediana": 48.9
+   },
+   "ar_-0.3": {
+    "k": 464,
+    "n": 500,
+    "taxa": 0.928,
+    "ic95": [
+     0.9019,
+     0.9475
+    ],
+    "sobreajuste": 0.072,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5956,
+     "bruto_por_vela": 0.002502,
+     "liquido_por_vela_custo_0.15": 0.001618,
+     "comprar_e_manter_por_vela": 1.5e-05
+    },
+    "ms_mediana": 53.4
+   },
+   "ar0.2_t3": {
+    "k": 462,
+    "n": 500,
+    "taxa": 0.924,
+    "ic95": [
+     0.8974,
+     0.9441
+    ],
+    "sobreajuste": 0.068,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5784,
+     "bruto_por_vela": 0.001321,
+     "liquido_por_vela_custo_0.15": 0.000703,
+     "comprar_e_manter_por_vela": 1e-06
+    },
+    "ms_mediana": 47.1
+   },
+   "ar0.2_garch": {
+    "k": 409,
+    "n": 500,
+    "taxa": 0.818,
+    "ic95": [
+     0.7818,
+     0.8494
+    ],
+    "sobreajuste": 0.068,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5582,
+     "bruto_por_vela": 0.00142,
+     "liquido_por_vela_custo_0.15": 0.000784,
+     "comprar_e_manter_por_vela": -6.1e-05
+    },
+    "ms_mediana": 45.5
+   },
+   "ar0.2_vol_baixa": {
+    "k": 446,
+    "n": 500,
+    "taxa": 0.892,
+    "ic95": [
+     0.8617,
+     0.9163
+    ],
+    "sobreajuste": 0.024,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5628,
+     "bruto_por_vela": 8e-05,
+     "liquido_por_vela_custo_0.15": -0.00056,
+     "comprar_e_manter_por_vela": 0.0
+    },
+    "ms_mediana": 46.6
+   }
+  },
+  "vantagem_que_muda_n1000": {
+   "vantagem_extinta_metade": {
+    "k": 66,
+    "n": 500,
+    "taxa": 0.132,
+    "ic95": [
+     0.1051,
+     0.1645
+    ],
+    "sobreajuste": 0.802,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4976,
+     "bruto_por_vela": -6.6e-05,
+     "liquido_por_vela_custo_0.15": -0.000781,
+     "comprar_e_manter_por_vela": -4.2e-05
+    },
+    "ms_mediana": 46.2
+   },
+   "vantagem_extinta_70": {
+    "k": 235,
+    "n": 500,
+    "taxa": 0.47,
+    "ic95": [
+     0.4266,
+     0.5138
+    ],
+    "sobreajuste": 0.512,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5009,
+     "bruto_por_vela": -1e-06,
+     "liquido_por_vela_custo_0.15": -0.000734,
+     "comprar_e_manter_por_vela": 2.7e-05
+    },
+    "ms_mediana": 47.8
+   },
+   "vantagem_invertida_60": {
+    "k": 0,
+    "n": 500,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.0076
+    ],
+    "sobreajuste": 0.986,
+    "ms_mediana": 48.2
+   },
+   "vantagem_recente_25": {
+    "k": 57,
+    "n": 500,
+    "taxa": 0.114,
+    "ic95": [
+     0.089,
+     0.1448
+    ],
+    "sobreajuste": 0.068,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5906,
+     "bruto_por_vela": 0.002306,
+     "liquido_por_vela_custo_0.15": 0.001736,
+     "comprar_e_manter_por_vela": -7.4e-05
+    },
+    "ms_mediana": 47.1
+   }
+  },
+  "tamanho_de_producao_300_velas": {
+   "gauss": {
+    "k": 2,
+    "n": 500,
+    "taxa": 0.004,
+    "ic95": [
+     0.0011,
+     0.0145
+    ],
+    "sobreajuste": 0.124,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4965,
+     "bruto_por_vela": -0.000435,
+     "liquido_por_vela_custo_0.15": -0.001176,
+     "comprar_e_manter_por_vela": -0.000498
+    },
+    "ms_mediana": 10.9
+   },
+   "ar_0.1": {
+    "k": 29,
+    "n": 500,
+    "taxa": 0.058,
+    "ic95": [
+     0.0407,
+     0.0821
+    ],
+    "sobreajuste": 0.132,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5269,
+     "bruto_por_vela": 0.000641,
+     "liquido_por_vela_custo_0.15": -4.4e-05,
+     "comprar_e_manter_por_vela": -0.000103
+    },
+    "ms_mediana": 10.9
+   },
+   "ar_0.2": {
+    "k": 128,
+    "n": 500,
+    "taxa": 0.256,
+    "ic95": [
+     0.2197,
+     0.296
+    ],
+    "sobreajuste": 0.088,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5623,
+     "bruto_por_vela": 0.001602,
+     "liquido_por_vela_custo_0.15": 0.000974,
+     "comprar_e_manter_por_vela": 4.5e-05
+    },
+    "ms_mediana": 10.8
+   },
+   "ar_0.3": {
+    "k": 336,
+    "n": 500,
+    "taxa": 0.672,
+    "ic95": [
+     0.6297,
+     0.7117
+    ],
+    "sobreajuste": 0.056,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.5929,
+     "bruto_por_vela": 0.002448,
+     "liquido_por_vela_custo_0.15": 0.001859,
+     "comprar_e_manter_por_vela": 3.9e-05
+    },
+    "ms_mediana": 11.3
+   },
+   "ar_-0.2": {
+    "k": 182,
+    "n": 500,
+    "taxa": 0.364,
+    "ic95": [
+     0.323,
+     0.4071
+    ],
+    "sobreajuste": 0.078,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.56,
+     "bruto_por_vela": 0.001539,
+     "liquido_por_vela_custo_0.15": 0.000744,
+     "comprar_e_manter_por_vela": 1.4e-05
+    },
+    "ms_mediana": 10.6
+   },
+   "vantagem_extinta_metade": {
+    "k": 26,
+    "n": 500,
+    "taxa": 0.052,
+    "ic95": [
+     0.0357,
+     0.0751
+    ],
+    "sobreajuste": 0.476,
+    "quando_declara_vantagem_nos_1000_seguintes": {
+     "acerto_medio": 0.4987,
+     "bruto_por_vela": 9e-05,
+     "liquido_por_vela_custo_0.15": -0.000624,
+     "comprar_e_manter_por_vela": 0.0002
+    },
+    "ms_mediana": 10.7
+   }
+  },
+  "reproducao_relatorio": {
+   "identica": true,
+   "falsa_vantagem_total": {
+    "k": 27,
+    "n": 4000,
+    "taxa": 0.0067,
+    "ic95": [
+     0.0046,
+     0.0098
+    ]
+   },
+   "deteccao": {
+    "ar_0.05": {
+     "k": 47,
+     "n": 1000,
+     "taxa": 0.047,
+     "ic95": [
+      0.0355,
+      0.0619
+     ]
+    },
+    "ar_0.1": {
+     "k": 259,
+     "n": 1000,
+     "taxa": 0.259,
+     "ic95": [
+      0.2328,
+      0.287
+     ]
+    },
+    "ar_0.2": {
+     "k": 867,
+     "n": 1000,
+     "taxa": 0.867,
+     "ic95": [
+      0.8445,
+      0.8866
+     ]
+    },
+    "ar_0.3": {
+     "k": 934,
+     "n": 1000,
+     "taxa": 0.934,
+     "ic95": [
+      0.9169,
+      0.9478
+     ]
+    }
+   }
+  },
+  "reais_diarios_janelas_de_300_sem_sobreposicao": {
+   "ADAUSDT_1d": [
+    1,
+    9
+   ],
+   "AVAXUSDT_1d": [
+    0,
+    7
+   ],
+   "BNBUSDT_1d": [
+    1,
+    9
+   ],
+   "BTCUSDT_1d": [
+    0,
+    9
+   ],
+   "ETHUSDT_1d": [
+    0,
+    9
+   ],
+   "LINKUSDT_1d": [
+    1,
+    9
+   ],
+   "SOLUSDT_1d": [
+    0,
+    7
+   ],
+   "XRPUSDT_1d": [
+    2,
+    9
+   ]
+  },
+  "nulas_total_sem_preco_arredondado": {
+   "k": 60,
+   "n": 12000,
+   "taxa": 0.005,
+   "ic95": [
+    0.0039,
+    0.0064
+   ]
+  }
+ }
+}

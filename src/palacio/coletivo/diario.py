@@ -11,16 +11,22 @@ from palacio.coletivo.memoria import Memoria
 REINCIDENCIA = 2                                                    # mesma categoria de erro 2 vezes ou mais
 
 
-def propor_licao(mem: Memoria, agente: str, categoria: str, texto: str, em: str, valido_ate: str) -> str:
-    """Só se o agente já errou nessa categoria; fica ligada ao primeiro desses erros."""
+def propor_licao(mem: Memoria, agente: str, categoria: str, texto: str, em: str, valido_ate: str, erro: str | None = None) -> str:
+    """Só se o agente já errou nessa categoria; fica ligada ao erro indicado ou ao primeiro ainda sem validação aprovada (24-W, achado G2 da auditoria)."""
     erros = [e for e in mem.erros(em, agente) if e["categoria"] == categoria]
     if not erros:
         raise ValueError(f"{agente} não tem erro registrado em '{categoria}': não há o que aprender")
+    if erro is not None and erro not in {e["id"] for e in erros}:
+        raise ValueError(f"erro {erro} não é deste agente nesta categoria")
     ident = f"licao-{agente}-{categoria}"
     n = len({r["id"] for r in mem._linhas("SELECT id FROM conhecimento WHERE id LIKE ?", ident + "%")})
     ident = f"{ident}-{n + 1}" if n else ident
-    mem.publicar(ident, em, "licao", texto, f"erros do próprio agente ({agente}/{categoria})", em[:10], valido_ate, erro=erros[0]["id"])
+    mem.publicar(ident, em, "licao", texto, f"erros do próprio agente ({agente}/{categoria})", em[:10], valido_ate, erro=erro or next((e["id"] for e in erros if not _aprovadas(mem, e["id"])), erros[-1]["id"]))
     return ident
+
+
+def _aprovadas(mem: Memoria, erro: str) -> list[str]:
+    return [v["criada_em"] for v in mem._linhas("SELECT criada_em FROM validacoes WHERE erro=? AND veredito='aprovada'", erro)]
 
 
 def _licoes(mem: Memoria, agente: str, ate: str) -> list[dict]:
@@ -30,8 +36,10 @@ def _licoes(mem: Memoria, agente: str, ate: str) -> list[dict]:
 
 
 def licoes_para_decisao(mem: Memoria, agente: str, ate: str) -> list[dict]:
-    """O ÚNICO caminho da lição até a decisão: validada, vigente na data e do próprio agente."""
-    return [r for r in _licoes(mem, agente, ate) if r["status"] == "validado" and r["valido_de"] <= ate[:10] <= r["valido_ate"]]
+    """O ÚNICO caminho da lição até a decisão: validada DEPOIS de escrita, vigente na data e do próprio agente."""
+    nasceu = {r["id"]: r["criada_em"] for r in mem._linhas("SELECT id, criada_em FROM conhecimento WHERE versao=1")}
+    return [r for r in _licoes(mem, agente, ate) if r["status"] == "validado" and r["valido_de"] <= ate[:10] <= r["valido_ate"]
+            and any(nasceu[r["id"]] <= v <= ate for v in _aprovadas(mem, r["erro"]))]
 
 
 def historico(mem: Memoria, agente: str, ate: str) -> dict:

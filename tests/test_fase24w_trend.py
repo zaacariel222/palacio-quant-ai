@@ -38,7 +38,7 @@ def test_abstem_em_vaivem_e_sem_dados(config):
 @pytest.mark.parametrize("config", CONFIGS)
 def test_causal_o_futuro_nao_muda_a_decisao(config):
     velas = serie(500, 0.001, 0.02, semente=7)
-    assert all(C.causal(lambda w: T.sinal_de(w, *config), velas, t) for t in range(40, 499, 17))
+    assert all(C.causal(lambda s, i: T.sinal_de(s[max(0, i + 1 - C.JANELA):i + 1], *config), velas, t) for t in range(40, 499, 17))
 
 
 def test_usa_no_maximo_300_velas():

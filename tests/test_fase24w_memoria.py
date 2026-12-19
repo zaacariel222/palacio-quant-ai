@@ -47,8 +47,25 @@ def test_replay_executa_na_abertura_seguinte_cobra_custo_e_nao_ve_o_futuro():
     assert vistos == [1, 2, 3] and r["operacoes"] == 1
     assert r["liquido"] == pytest.approx(1.10 * (1 - centro.CUSTO_POR_LADO) ** 2 - 1)
     assert centro.reproduzir(velas, lambda h: "WAIT")["liquido"] == 0
-    assert centro.causal(lambda h: "BUY" if h[-1].close > h[0].close else "WAIT", velas, 2)
+    assert centro.causal(lambda s, t: "BUY" if s[t].close > s[0].close else "WAIT", velas, 2)
+    assert not centro.causal(lambda s, t: "BUY" if s[t + 1].close > 200 else "WAIT", velas, 2)      # quem espia o futuro reprova
     with pytest.raises(ValueError):
         centro.reproduzir([velas[0].model_copy(update={"open_time": centro.RESERVADO})], comprar)
     lo, hi = centro.wilson(0, 1000)
     assert lo == 0 and 0.003 < hi < 0.005
+
+
+def test_achados_da_auditoria_licao_nova_nao_herda_validacao_e_registro_nao_fica_pela_metade():
+    mem = Memoria()
+    ME.registrar(mem, _erro(), "auditor", "2027-12-31")
+    mem.registrar_validacao("e-x1", "2026-12-03T00:00:00", "outro", 30, 10, 20, 0, "casos inéditos")
+    mem.promover("licao-TREND-logico", "2026-12-04T00:00:00")
+    ME.registrar(mem, _erro(id="x3", licao_proposta="outra lição"), "auditor", "2027-12-31")
+    with pytest.raises(PermissionError):
+        mem.promover("licao-TREND-logico-2", "2026-12-05T00:00:00")
+    assert [r["texto"] for r in diario.licoes_para_decisao(mem, "TREND", "2026-12-06")] == ["abster-se com força baixa"]
+    with pytest.raises(ValueError, match="categoria"):
+        ME.registrar(mem, _erro(id="x4", categoria="inventada"), "auditor", "2027-12-31")
+    ME.registrar(mem, _erro(id="x4"), "auditor", "2027-12-31")                                  # reenvio corrigido é aceito
+    with pytest.raises(ValueError, match="vazamento"):
+        ME.registrar(mem, _erro(id="x5", evidencias=(("depois", "2026-11-30T23:00:00-03:00"),)), "auditor", "2027-12-31")

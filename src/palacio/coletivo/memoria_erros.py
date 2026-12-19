@@ -6,10 +6,17 @@ validação independente. Reverter é invalidar (o histórico fica).
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 
 from palacio.coletivo import diario
 from palacio.coletivo.fichas import FICHAS
-from palacio.coletivo.memoria import Memoria
+from palacio.coletivo.memoria import CATEGORIAS, Memoria
+
+
+def _instante(texto: str) -> datetime:
+    """Sem fuso = UTC. Comparar texto aceitaria evidência futura escrita em outro fuso."""
+    t = datetime.fromisoformat(texto)
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 @dataclass(frozen=True)
@@ -38,16 +45,19 @@ def registrar(mem: Memoria, e: Erro, autor: str, valido_ate: str) -> str:
     vazios = [k for k, v in asdict(e).items() if not v]
     if vazios:
         raise ValueError(f"campos obrigatórios vazios: {', '.join(vazios)}")
-    futuras = [t for t, quando in e.evidencias if quando > e.decidido_em]
+    if e.categoria not in CATEGORIAS:          # antes de gravar qualquer coisa: o registro não pode ficar pela metade
+        raise ValueError(f"categoria desconhecida: {e.categoria}")
+    decidido = _instante(e.decidido_em)
+    futuras = [t for t, quando in e.evidencias if _instante(quando) > decidido]
     if futuras:
         raise ValueError(f"evidência posterior à decisão (vazamento): {futuras}")
-    if e.observado_em <= e.decidido_em:
+    if _instante(e.observado_em) <= decidido:
         raise ValueError("o resultado precisa ser observado depois da decisão")
     mem.registrar_experiencia(e.id, e.observado_em, e.agente, e.versao, "decisao", e.contexto, f"decidido_em={e.decidido_em}", e.decisao,
                               [f"{quando}: {t}" for t, quando in e.evidencias], None, e.resultado)
     mem.registrar_erro(f"e-{e.id}", e.observado_em, e.id, e.categoria, e.resultado, e.causa_provavel,
                        f"teste: {e.teste_de_validacao} | risco: {e.risco_de_regressao} | reversão: {e.reversao}", autor)
-    return diario.propor_licao(mem, e.agente, e.categoria, e.licao_proposta, e.observado_em, valido_ate)
+    return diario.propor_licao(mem, e.agente, e.categoria, e.licao_proposta, e.observado_em, valido_ate, erro=f"e-{e.id}")
 
 
 def coletivo(mem: Memoria, ate: str) -> dict:

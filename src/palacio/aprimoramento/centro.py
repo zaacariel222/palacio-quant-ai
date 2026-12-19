@@ -40,12 +40,10 @@ def reproduzir(velas: list[Candle], decidir: Callable[[list[Candle]], str], inic
             "comprar_e_manter": velas[idx[-1]].close * (1 - custo) / velas[idx[0] + 1].open * (1 - custo) - 1 if len(idx) > 1 else 0.0}
 
 
-def causal(decidir: Callable, velas: list[Candle], t: int) -> bool:
-    """A decisão em t não muda quando tudo depois de t é trocado."""
-    futuro = [v.model_copy(update={"close": v.close * 3, "high": v.high * 3}) for v in velas[t + 1:]]
-    a = decidir(velas[max(0, t + 1 - JANELA):t + 1])
-    b = decidir([*velas[:t + 1], *futuro][max(0, t + 1 - JANELA):t + 1])
-    return a == b
+def causal(decidir: Callable[[list[Candle], int], str], velas: list[Candle], t: int) -> bool:
+    """`decidir(serie, t)` recebe a série INTEIRA: a decisão em t não pode mudar quando tudo depois de t é trocado."""
+    futuro = [v.model_copy(update={"close": v.close * 3, "high": v.high * 3, "volume": v.volume * 50}) for v in velas[t + 1:]]
+    return decidir(velas, t) == decidir([*velas[:t + 1], *futuro], t)
 
 
 def wilson(acertos: int, n: int, z: float = 1.96) -> tuple[float, float]:
