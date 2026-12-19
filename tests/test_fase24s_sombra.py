@@ -10,7 +10,7 @@ from palacio.homologacao import cenarios as C
 from palacio.sombra import bloqueio as B
 from palacio.sombra.livro import CustosSombra, Livro, Referencia
 from palacio.sombra.motor import DadosReservados, Diario, MotorSombra, ParadaAutomatica
-from palacio.sombra.recursos import LimitesSombra
+from palacio.sombra.recursos import LimitesSombra, Monitor
 from palacio.sombra.relatorio import escrever, relatorio
 
 H = 3_600_000
@@ -20,6 +20,18 @@ ANTES = SERIE[:-40]
 
 def janela(i):
     return ANTES[max(0, i - 150):i]
+
+
+@pytest.fixture(autouse=True)
+def carga_do_hospedeiro_fixa(monkeypatch):
+    """A proteção por carga lê a máquina real; no CI ela passa do limite e derruba testes que não são sobre ela. O limite não muda."""
+    monkeypatch.setattr("os.getloadavg", lambda: (0.0, 0.0, 0.0), raising=False)
+
+
+def test_parada_por_carga_do_hospedeiro(tmp_path, monkeypatch):
+    monkeypatch.setattr("os.getloadavg", lambda: (2.5, 0.0, 0.0), raising=False)
+    mon = Monitor(tmp_path)
+    assert "carga do hospedeiro" in mon.avaliar(mon.amostrar(), 0.0, False)
 
 
 @pytest.fixture(autouse=True)
