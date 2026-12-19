@@ -23,6 +23,13 @@ def teto_do_dia(dia: str) -> float:
     return EXCECOES_AUTORIZADAS.get(dia, TETO_DIA)
 
 
+def manter_acordado(ligar: bool) -> None:
+    """Windows: impede a suspensão automática SÓ enquanto a avaliação roda (a suspensão derrubou a rede em 19/12). Tampa fechada ainda suspende."""
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | (0x00000001 if ligar else 0))
+
+
 def utcnow():
     return datetime.now(timezone.utc)
 
@@ -86,6 +93,8 @@ def main(pasta: Path = PASTA_PADRAO, entrada=input, senha=None, saida=print, ago
     itens = B.gerar_t("24t-A", 15)
     previstas = sum(2 if i.prompt_b else 1 for i in itens) * len(P.AGENTES_IA)
     livro = pasta / "livro_pago_t.jsonl"
+    if P.isolar_linha_incompleta(livro):
+        saida("Aviso: a última gravação tinha ficado pela metade; foi guardada em livro_pago_t.incompleta e a chamada será refeita.")
     v = P.verificar_livro(livro, TETO_AVALIACAO, teto_do_dia)
     if not v["ok"]:
         saida(f"RECUSADO: livro de gastos com problemas: {v['problemas'][:3]}"); return 2
@@ -128,6 +137,7 @@ def main(pasta: Path = PASTA_PADRAO, entrada=input, senha=None, saida=print, ago
     def prog(n, ag, chamada, reg):
         if n % 10 == 0 or n == 1:
             saida(f"  {ini + n}/{previstas} | {ag:<10} | hoje ${g.gasto(dia0):.4f}/{teto} | total ${g.gasto():.4f}/{TETO_AVALIACAO} | restante hoje ${max(0, teto - g.gasto(dia0)):.4f}")
+    manter_acordado(True)
     try:
         with Trava(pasta / "execucao.lock"):
             r = P.executar(itens, g, transporte, lambda: agora().strftime("%Y-%m-%d"), progresso=prog)
@@ -137,6 +147,8 @@ def main(pasta: Path = PASTA_PADRAO, entrada=input, senha=None, saida=print, ago
         saida("Chave ausente."); return 2
     except KeyboardInterrupt:
         saida("Interrompido pelo usuário: o progresso já está salvo no livro; rode de novo para retomar."); r = {"parou_por": "interrompido"}
+    finally:
+        manter_acordado(False)
     saida(f"Fim desta execução: {json.dumps(r, ensure_ascii=False)}")
     v2 = P.verificar_livro(g.livro, TETO_AVALIACAO, teto_do_dia)
     saida(f"Verificação posterior do livro: {'OK' if v2['ok'] else 'PROBLEMAS ' + str(v2['problemas'][:3])} | total ${v2['total_usd']:.4f} | por dia {v2['por_dia_usd']}")
