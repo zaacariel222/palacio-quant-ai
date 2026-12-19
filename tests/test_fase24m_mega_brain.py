@@ -283,7 +283,7 @@ def test_conselho_nao_toca_no_executor():
     fonte = (ROOT / "src" / "palacio" / "mega_brain" / "conselho.py").read_text(encoding="utf-8")
     for proibido in ("broker", "execute(", "SimulatedBroker", "risk_limits", "Decision("):
         assert proibido not in fonte
-    experimentais = ("mega_brain", "resiliencia", "autonomo", "homologacao", "aprimoramento", "sombra", "cognicao")      # pacotes experimentais das fases 24-M, 24-N, 24-O e 24-P
+    experimentais = ("mega_brain", "resiliencia", "autonomo", "homologacao", "aprimoramento", "sombra", "cognicao", "verificacao", "coletivo")      # pacotes experimentais das fases 24-M, 24-N, 24-O e 24-P
     oficiais = [p for p in (ROOT / "src" / "palacio").rglob("*.py") if not any(e in p.parts for e in experimentais)]
     for e in experimentais:                                        # nada OFICIAL importa nenhum pacote experimental
         assert not [p for p in oficiais if f"palacio.{e}" in p.read_text(encoding="utf-8")], e

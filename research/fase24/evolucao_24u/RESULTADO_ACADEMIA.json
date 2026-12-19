@@ -1,0 +1,438 @@
+{
+ "aviso": "exploratório: 2019–2026 já foi examinado; NÃO é confirmação nem evidência de rentabilidade",
+ "configuracoes_testadas": 10,
+ "custo_por_lado": 0.0015,
+ "qualidade": {
+  "BTCUSDT": {
+   "velas": 2906,
+   "primeira": "2019-01-01",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "ETHUSDT": {
+   "velas": 2906,
+   "primeira": "2019-01-01",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "SOLUSDT": {
+   "velas": 2318,
+   "primeira": "2020-08-11",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "BNBUSDT": {
+   "velas": 2906,
+   "primeira": "2019-01-01",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "XRPUSDT": {
+   "velas": 2906,
+   "primeira": "2019-01-01",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "ADAUSDT": {
+   "velas": 2906,
+   "primeira": "2019-01-01",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "LINKUSDT": {
+   "velas": 2891,
+   "primeira": "2019-01-16",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  },
+  "AVAXUSDT": {
+   "velas": 2276,
+   "primeira": "2020-09-22",
+   "ultima": "2026-12-15",
+   "lacunas_dias": 0,
+   "duplicadas": 0,
+   "fora_de_ordem": 0,
+   "incoerentes": 0,
+   "sem_volume": 0
+  }
+ },
+ "manifesto": {
+  "BTCUSDT": "e76db42a77c5e3bf99742557273f35e57eb34a612c3fd02562f8ba6d36606db8",
+  "ETHUSDT": "f213b9516c5b7875d54ef0b5a891c8498733dcf1b7502986d8982a7334866f18",
+  "SOLUSDT": "2f17e94aadb88d404ce27cf71b06ddd777dd14eb011ef0ed235ddb92d4ccf51f",
+  "BNBUSDT": "01e88e496aba0997765ac16e8bfd91da482d11826b48666d060ec95f90dd0917",
+  "XRPUSDT": "b3d50588987f4b9877c62b4443774b6f973fd9a62ac80137f53ec79991b3483e",
+  "ADAUSDT": "fc4653346917bbd348434d2aadeabc38d4fbf29f878d60911cb56564f3adc8c1",
+  "LINKUSDT": "31a5814e3ecbfa1fcd916de6da36d14bc1ce161a3bb22423c9ab73ab007aa6ac",
+  "AVAXUSDT": "ab3789479ddd4f256ce4f31c4f275a2eaa5c75eb3ad80325ce058944b78acbed"
+ },
+ "resultados": {
+  "caixa": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 0.0,
+    "sharpe": 0.0,
+    "queda_max": 0.0
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.0,
+    "sharpe": 0.0,
+    "queda_max": 0.0
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": 0.0,
+    "sharpe": 0.0,
+    "queda_max": 0.0
+   },
+   "operacoes": 0,
+   "vetos_por_memoria": 0,
+   "erros": {}
+  },
+  "comprar_manter": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 16.39125601254877,
+    "sharpe": 1.2041106297047515,
+    "queda_max": -0.8152753028032272
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": -0.31683907229714503,
+    "sharpe": 0.11530001174262271,
+    "queda_max": -0.7374331907727824
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.31683907229714503,
+    "sharpe": 0.11530001174262271,
+    "queda_max": -0.7374331907727824
+   },
+   "operacoes": 0,
+   "vetos_por_memoria": 0,
+   "erros": {}
+  },
+  "sma_20_50": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 20.459683099127936,
+    "sharpe": 1.5253443743555228,
+    "queda_max": -0.5864172409446039
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.29859798171746466,
+    "sharpe": 0.4236757393452813,
+    "queda_max": -0.38748614781263435,
+    "p_bootstrap": 0.2383808095952024,
+    "p_holm": 1.0,
+    "dsr": 0.5143718202057111
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": 0.2529901772563956,
+    "sharpe": 0.39101680154181895,
+    "queda_max": -0.39277692177519485
+   },
+   "operacoes": 214,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 125,
+    "custo_eliminou_ganho": 1
+   }
+  },
+  "sma_20_50+memoria": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 20.459683099127936,
+    "sharpe": 1.5253443743555228,
+    "queda_max": -0.5864172409446039
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.29859798171746466,
+    "sharpe": 0.4236757393452813,
+    "queda_max": -0.38748614781263435,
+    "p_bootstrap": 0.2383808095952024,
+    "p_holm": 1.0,
+    "dsr": 0.5143718202057111
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": 0.2529901772563956,
+    "sharpe": 0.39101680154181895,
+    "queda_max": -0.39277692177519485
+   },
+   "operacoes": 214,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 125,
+    "custo_eliminou_ganho": 1
+   }
+  },
+  "rsi_reversao": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 0.01790452532874598,
+    "sharpe": 0.23300443657361036,
+    "queda_max": -0.5521083457085803
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": -0.40643767801093467,
+    "sharpe": -0.304437478526076,
+    "queda_max": -0.6407300255481221,
+    "p_bootstrap": 0.719640179910045,
+    "p_holm": 1.0,
+    "dsr": 0.11394998353135666
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.4387476855177067,
+    "sharpe": -0.3563602109466495,
+    "queda_max": -0.6482513788553554
+   },
+   "operacoes": 327,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 121,
+    "custo_eliminou_ganho": 2
+   }
+  },
+  "rsi_reversao+memoria": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 0.01790452532874598,
+    "sharpe": 0.23300443657361036,
+    "queda_max": -0.5521083457085803
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": -0.40643767801093467,
+    "sharpe": -0.304437478526076,
+    "queda_max": -0.6407300255481221,
+    "p_bootstrap": 0.719640179910045,
+    "p_holm": 1.0,
+    "dsr": 0.11394998353135666
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.4387476855177067,
+    "sharpe": -0.3563602109466495,
+    "queda_max": -0.6482513788553554
+   },
+   "operacoes": 327,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 121,
+    "custo_eliminou_ganho": 2
+   }
+  },
+  "bollinger_reversao": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": -0.26406244952990654,
+    "sharpe": 0.055471896186983394,
+    "queda_max": -0.5325332972970511
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": -0.14366180637562354,
+    "sharpe": 0.020490658773054803,
+    "queda_max": -0.5533159781452578,
+    "p_bootstrap": 0.4802598700649675,
+    "p_holm": 1.0,
+    "dsr": 0.2554112534526664
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.19145320523484322,
+    "sharpe": -0.035205383199261045,
+    "queda_max": -0.5620485354989799
+   },
+   "operacoes": 329,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 122,
+    "custo_eliminou_ganho": 6,
+    "excesso_confianca": 2
+   }
+  },
+  "bollinger_reversao+memoria": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": -0.26406244952990654,
+    "sharpe": 0.055471896186983394,
+    "queda_max": -0.5325332972970511
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": -0.14366180637562354,
+    "sharpe": 0.020490658773054803,
+    "queda_max": -0.5533159781452578,
+    "p_bootstrap": 0.4802598700649675,
+    "p_holm": 1.0,
+    "dsr": 0.2554112534526664
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.19145320523484322,
+    "sharpe": -0.035205383199261045,
+    "queda_max": -0.5620485354989799
+   },
+   "operacoes": 329,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 122,
+    "custo_eliminou_ganho": 6,
+    "excesso_confianca": 2
+   }
+  },
+  "momentum_90": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 4.526858006872649,
+    "sharpe": 0.9704754111287422,
+    "queda_max": -0.6594095413146751
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.012891917492434235,
+    "sharpe": 0.21334738481836066,
+    "queda_max": -0.5014309534043713,
+    "p_bootstrap": 0.3638180909545227,
+    "p_holm": 1.0,
+    "dsr": 0.3728649642914017
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.04898434745717217,
+    "sharpe": 0.16020358479829486,
+    "queda_max": -0.5179826418001885
+   },
+   "operacoes": 421,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 296,
+    "custo_eliminou_ganho": 11
+   }
+  },
+  "momentum_90+memoria": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 4.526858006872649,
+    "sharpe": 0.9704754111287422,
+    "queda_max": -0.6594095413146751
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.008157334230732172,
+    "sharpe": 0.20895156341986743,
+    "queda_max": -0.503761425809224,
+    "p_bootstrap": 0.3638180909545227,
+    "p_holm": 1.0,
+    "dsr": 0.3700115869839682
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.05199276690091126,
+    "sharpe": 0.1569591813090801,
+    "queda_max": -0.519507443614702
+   },
+   "operacoes": 417,
+   "vetos_por_memoria": 24,
+   "erros": {
+    "previsao_incorreta": 294,
+    "custo_eliminou_ganho": 11
+   }
+  },
+  "donchian_20_10": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 25.430267531354872,
+    "sharpe": 1.8381680724379599,
+    "queda_max": -0.4912770110250302
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.03210713150104727,
+    "sharpe": 0.1874019713646456,
+    "queda_max": -0.4560351959396969,
+    "p_bootstrap": 0.37881059470264866,
+    "p_holm": 1.0,
+    "dsr": 0.3556381404018394
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.01691240133384231,
+    "sharpe": 0.1333511006725807,
+    "queda_max": -0.4699244520310669
+   },
+   "operacoes": 275,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 160
+   }
+  },
+  "donchian_20_10+memoria": {
+   "desenvolvimento": {
+    "dias": 1625,
+    "retorno": 25.430267531354872,
+    "sharpe": 1.8381680724379599,
+    "queda_max": -0.4912770110250302
+   },
+   "validacao": {
+    "dias": 1079,
+    "retorno": 0.03210713150104727,
+    "sharpe": 0.1874019713646456,
+    "queda_max": -0.4560351959396969,
+    "p_bootstrap": 0.37881059470264866,
+    "p_holm": 1.0,
+    "dsr": 0.3556381404018394
+   },
+   "custo_dobrado_validacao": {
+    "dias": 1079,
+    "retorno": -0.01691240133384231,
+    "sharpe": 0.1333511006725807,
+    "queda_max": -0.4699244520310669
+   },
+   "operacoes": 275,
+   "vetos_por_memoria": 0,
+   "erros": {
+    "previsao_incorreta": 160
+   }
+  }
+ },
+ "experiencias_com_erro_registradas": 844,
+ "memoria_integra": true,
+ "tempo_s": 7.6
+}
