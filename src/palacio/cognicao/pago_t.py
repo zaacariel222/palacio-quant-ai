@@ -14,6 +14,7 @@ from palacio.cognicao.condicoes import RAIZ, prompt_do_papel
 MODELO = "claude-haiku-5-5"
 AGENTES_IA = ("ORACLE", "MAGNUS", "STRATEGIST", "CHALLENGER", "SUPERVISOR", "PULSE")
 MAX_TOKENS = 700                     # mesmo teto da produção. O dia 1 usou 400 e cortou 70/70 respostas de "contexto" (defeito do instrumento).
+MAX_FALHAS_SEGUIDAS = 5
 TETO_ANTIGO = 400                    # registros sem o campo "teto" são do dia 1
 URL = "https://api.anthropic.com/v1/messages"
 
@@ -106,8 +107,8 @@ def verificar_livro(livro: Path, teto_total: float = 0.84, teto_dia=None) -> dic
             problemas.append(f"linha {n}: cadeia de hash quebrada")
         prev = r.get("hash", "")
         chave = (r.get("agente"), r.get("chamada"))
-        if chave in vistos and not (cortada_no_teto_antigo(vistos[chave]) and r.get("teto", TETO_ANTIGO) > vistos[chave].get("teto", TETO_ANTIGO)):
-            problemas.append(f"linha {n}: chamada duplicada {chave}")               # única repetição legítima: refazer uma cortada com teto maior
+        if chave in vistos and not (falhou(vistos[chave]) or cortada_no_teto_antigo(vistos[chave]) and r.get("teto", TETO_ANTIGO) > vistos[chave].get("teto", TETO_ANTIGO)):
+            problemas.append(f"linha {n}: chamada duplicada {chave}")               # repetição legítima: refazer falha de rede ou resposta cortada
         vistos[chave] = r
         if r.get("modelo") != MODELO:
             problemas.append(f"linha {n}: modelo {r.get('modelo')}")
@@ -146,8 +147,13 @@ def cortada_no_teto_antigo(r: dict) -> bool:
     return r.get("status") == "max_tokens" and r.get("teto", TETO_ANTIGO) < MAX_TOKENS
 
 
+def falhou(r: dict) -> bool:
+    """Erro de rede/HTTP: não há resposta do modelo. A linha (e a reserva de custo) permanece no livro, mas a chamada é refeita."""
+    return str(r.get("status", "")).startswith("erro")
+
+
 def concluidas(linhas) -> set:
-    return {(r["agente"], r["chamada"]) for r in linhas if r.get("status") != "pulado" and not cortada_no_teto_antigo(r)}
+    return {(r["agente"], r["chamada"]) for r in linhas if r.get("status") != "pulado" and not cortada_no_teto_antigo(r) and not falhou(r)}
 
 
 def ordem_de_coleta(itens, linhas):
@@ -166,6 +172,7 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
     feitos = concluidas(guarda._linhas())
     itens = ordem_de_coleta(itens, guarda._linhas())
     n = 0
+    falhas_seguidas = 0
     parou = None
     dia0 = dia() if callable(dia) else dia                       # `dia` pode ser uma função (relógio UTC): a virada de dia invalida o consumo informado da produção
     for it in itens:
@@ -200,4 +207,8 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
                 n += 1
                 if progresso:
                     progresso(n, ag, chamada, reg)
+                falhas_seguidas = falhas_seguidas + 1 if falhou(reg) else 0
+                if falhas_seguidas >= MAX_FALHAS_SEGUIDAS:
+                    return {"chamadas_nesta_execucao": n, "parou_por": f"{falhas_seguidas} falhas seguidas ({reg['status']}): verifique a internet e a chave e rode de novo",
+                            "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
     return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}

@@ -164,3 +164,18 @@ def test_com_030_producao_acima_de_010_bloqueia(tmp_path, monkeypatch):
     ch = []
     rc, out = rodar(tmp_path, lambda: dt(12), respostas=("0.11", "0.7", "SIM"), chamadas=ch)
     assert not ch and "margem" in out
+
+
+def test_falha_de_rede_nao_conta_como_concluida_para_apos_5_e_e_refeita(tmp_path):
+    def quebrado(_chave):
+        def t(s, u):
+            raise OSError("sem rede")
+        return t
+    rc, out = rodar(tmp_path, lambda: dt(12), factory=quebrado)
+    f = tmp_path / "livro_pago_t.jsonl"
+    linhas = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()]
+    assert len(linhas) == P.MAX_FALHAS_SEGUIDAS and not P.concluidas(linhas) and "falhas seguidas" in out
+    rc, out = rodar(tmp_path, lambda: dt(12))
+    linhas = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()]
+    primeira = (linhas[0]["agente"], linhas[0]["chamada"])
+    assert primeira in P.concluidas(linhas) and P.verificar_livro(f, 0.84, A.teto_do_dia)["ok"]
