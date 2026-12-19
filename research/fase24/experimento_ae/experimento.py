@@ -369,7 +369,8 @@ def analisar(linhas: list[dict], agentes) -> dict:
                 ps[nome] = comp[nome]["p_por_molde"]
         for k, v in holm(ps).items():
             comp[k]["p_holm"] = v
-            comp[k]["melhoria_demonstrada"] = comp[k]["diferenca"] >= 0.05 and v < 0.05
+            if part == "teste":                                    # validação e itens externos são descritivos
+                comp[k]["melhoria_demonstrada"] = comp[k]["diferenca"] >= 0.05 and v < 0.05
         bloco["comparacoes"] = comp
         # memória: recorrência, transferência, dano
         mem = Counter()

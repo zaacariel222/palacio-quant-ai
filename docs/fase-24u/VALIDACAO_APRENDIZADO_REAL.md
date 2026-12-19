@@ -84,7 +84,9 @@ Na releitura das 180 respostas da 24-T (exploratória; regras escolhidas depois 
 
 Estimativa pelo tamanho dos textos; a saída da v2 (420 tokens) é suposição. **Recomendo o piloto, com teto total de US$ 0,45 e parcela de US$ 0,25 por dia**, dentro dos limites de US$ 0,50/dia e US$ 5/mês. É orçamento novo: exige autorização. `coletar_ae.py` recusa rodar enquanto o protocolo não registrar o valor.
 
-**Problemas independentes de verdade:** os itens são meus. O avaliador aceita `itens_externos.json` escrito por um terceiro (Grok). Recomendo pedir 30 problemas **antes** da coleta; o protocolo é então regravado, ainda sem chamada alguma.
+**Itens externos (registrados em 19/12):** 30 problemas escritos pelo Grok, em `itens_externos.json` (partição `externo`). Na conferência da primeira versão, 6 gabaritos estavam errados e 2 mal arredondados; o fundador os devolveu ao Grok e os 9 itens reenviados conferem. Os outros 21 entraram sem alteração. Instruções, lições e calculadora não mudaram depois da leitura. **Limites:** são análise secundária (o critério de melhoria vale para a partição `teste`), 30 itens detectam pouco, e a conferência dos gabaritos foi feita por mim.
+
+O custo com eles está no campo `opcoes` do protocolo; a tabela acima é anterior.
 
 ## 6. Competência financeira
 **Não há relação demonstrada** entre acertar esta bateria e analisar bem o mercado. São três coisas separadas:

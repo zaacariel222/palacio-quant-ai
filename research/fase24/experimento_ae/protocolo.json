@@ -19,7 +19,7 @@
  "particoes": {
   "validacao": 70,
   "teste": 120,
-  "externo": 0
+  "externo": 30
  },
  "opcoes": {
   "completa_6_agentes": {
@@ -31,10 +31,10 @@
     "SUPERVISOR",
     "PULSE"
    ],
-   "chamadas_maximas": 3456,
-   "custo_esperado_usd": 0.638,
-   "pior_caso_usd": 1.521,
-   "dias_com_parcela_0,03": 22,
+   "chamadas_maximas": 3944,
+   "custo_esperado_usd": 0.738,
+   "pior_caso_usd": 1.739,
+   "dias_com_parcela_0,03": 25,
    "dias_com_parcela_0,25": 3
   },
   "piloto_3_agentes": {
@@ -43,14 +43,14 @@
     "MAGNUS",
     "CHALLENGER"
    ],
-   "chamadas_maximas": 1753,
-   "custo_esperado_usd": 0.323,
-   "pior_caso_usd": 0.771,
-   "dias_com_parcela_0,03": 11,
+   "chamadas_maximas": 1999,
+   "custo_esperado_usd": 0.374,
+   "pior_caso_usd": 0.88,
+   "dias_com_parcela_0,03": 13,
    "dias_com_parcela_0,25": 2
   }
  },
- "itens_sha256": "a68380c625ccdfadcfbca81464c442c94763658e4e75cdf15d079755878b07ba",
+ "itens_sha256": "917df81be024d81ca0fd544efceddd12696d8e260dccffcfff32d6e59181e2c4",
  "arquivos_sha256": {
   "src/palacio/cognicao/instrucoes_v2.py": "f57a382bd4f0ec1c46ee527cc4497ae160ca610e779f27b50def9e23e9019a31",
   "src/palacio/verificacao/calculo_v2.py": "f8e80f2b0e90836bebb9212757cb4bdd0d129155d5089d5e0b1e68d9af367ec6",
@@ -58,7 +58,7 @@
   "src/palacio/coletivo/conselho_t.py": "134b3a34e904c83315c3a3dcf3bafefb8583e4021977b903cd32ee8f786ddf7e",
   "src/palacio/coletivo/memoria.py": "0c2a50e5a2be34232744d350585f8ad7e456aacc5d141983a560b96640fe506b",
   "src/palacio/cognicao/bateria_t.py": "f1217a2ff146d01078c5a5ad21fe1e88102fd5a78d7be5ad16355ef22bf8f780",
-  "research/fase24/experimento_ae/experimento.py": "e40c94eba10c1fd78163185a8a3f4af09f03c447ae13dbdbbb0cd047c015e9b9",
+  "research/fase24/experimento_ae/experimento.py": "79c1e1b2ad585e5841e8fa7a23f4c7ce60cf05c73345cc356186c0cbe03f05ca",
   "research/fase24/experimento_ae/experiencias_24t.json": "37ad053b2a7c6b8383751a8c76dd34e412d7c2e0a1ed04542873134bb3645c8f"
  }
 }
