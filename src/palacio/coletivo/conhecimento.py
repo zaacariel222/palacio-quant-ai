@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from palacio.coletivo.diario import _ate, _quando
 from palacio.coletivo.memoria import _SEGREDO
 
 ESTADOS = ("observacao", "hipotese", "evidencia_parcial", "validado", "rejeitado", "desatualizado")
@@ -101,8 +102,9 @@ class Conhecimento:
     def para_agente(self, agente: str, agora: str) -> list[dict]:
         """No formato de memoria_controlada.filtrar. Só validado, vigente e com prova para ESTE agente."""
         out = []
-        for cid in dict.fromkeys(x["id"] for x in self.linhas):
-            x = self.atual(cid, agora)
-            if x["estado"] == "validado" and agente in x["agentes"] and x["valido_de"] <= agora[:10]:
+        limite = _quando(agora)
+        vistas = {x["id"]: x for x in self.linhas if _ate(x["quando"], limite)}      # revisão futura não conta (24-X)
+        for cid, x in vistas.items():
+            if x["estado"] == "validado" and x["valido_ate"] >= agora[:10] and agente in x["agentes"] and x["valido_de"] <= agora[:10]:
                 out.append({"id": cid, "texto": x["texto"], "status": "validado", "valido_de": x["valido_de"], "valido_ate": x["valido_ate"], "chave": x["contexto"], "orientacao": cid})
         return out

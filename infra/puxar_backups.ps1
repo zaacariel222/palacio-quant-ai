@@ -23,6 +23,8 @@ ls -t backups/contas/contas-*.tar.gz 2>/dev/null | head -1 | xargs -r -I{} cp {}
 docker compose -f research/fase063/deploy/docker-compose.pesquisa.yml exec -T backup sh -c 'ls -t /dados/backups/*.tar.gz | head -1' | xargs -I{} docker compose -f research/fase063/deploy/docker-compose.pesquisa.yml cp backup:{} "$T/"
 cd "$T" && sha256sum * > SHA256SUMS && echo "$T"
 '@
+# Em checkout Windows este arquivo é CRLF; o bash do servidor não aceita o retorno de carro.
+$remoto = $remoto -replace "`r", ""
 $tmp = (& ssh @ssh $Servidor $remoto | Select-Object -Last 1).Trim()
 if (-not $tmp.StartsWith("/root/exportar-")) { throw "pasta temporária inesperada: $tmp" }
 

@@ -216,6 +216,8 @@ class Service:
     # ---- proteção entre ciclos ----
     def protect(self) -> list:
         """Reavalia as posições com preço atual e aciona stop-loss, take profit ou liquidação."""
+        if self.contas:  # antes do retorno abaixo: uma conta pode ter posição quando o sistema não tem
+            self.contas.proteger(self._quote)
         held = self._held()
         if not held:
             if self.store.get("liquidate", False):
@@ -234,8 +236,6 @@ class Service:
                              activity="Proteção de posição sem cotação confiável", result=problem)
         self._protect_error = problem
         done = self.broker.protect(quotes, utcnow())
-        if self.contas:
-            self.contas.proteger(self._quote)
         left = self._held()
         if set(left) <= set(quotes):
             equity = self.broker.mark(quotes, utcnow())
@@ -256,6 +256,8 @@ class Service:
         decision = Decision.model_validate(meeting["decision"])
         if decision.action not in (Action.BUY, Action.SELL, Action.CLOSE, Action.HALT):
             return
+        if decision.action is Action.BUY and self.store.get("halt", False):
+            return  # parada de emergência do sistema: nenhuma carteira de conta (nem a Testnet) compra
         try:
             quotes, now = self._requote(symbol, candles)
         except Exception:
@@ -497,6 +499,8 @@ class Service:
                              activity="Parada de emergência acionada",
                              result="compras bloqueadas" + ("; posições serão encerradas" if liquidate else ""),
                              payload={"scope": "trading", "liquidate": liquidate})
+        if liquidate and self.contas:
+            self.contas.pedir_liquidacao()
 
     def resume(self) -> None:
         problem = self.broker.reconcile()
@@ -504,6 +508,8 @@ class Service:
             raise RuntimeError(f"não é possível retomar: {problem}")
         self.store.put("liquidate", False)
         self.store.put("halt", False)
+        if self.contas:
+            self.contas.retomar()
         self.store.log("resume", {"at": utcnow().isoformat()})
 
     # ---- leitura (qualquer processo) ----

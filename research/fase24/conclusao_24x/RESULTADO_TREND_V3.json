@@ -1,0 +1,2010 @@
+{
+ "protocolo": "research/fase24/conclusao_24x/PROTOCOLO_24X.md",
+ "custo_por_lado": 0.0015,
+ "dados": {
+  "ADAUSDT": {
+   "inicio": "2019-01-01",
+   "fim": "2026-12-15",
+   "velas": 2906,
+   "sha256": "fc4653346917bbd348434d2aadeabc38d4fbf29f878d60911cb56564f3adc8c1"
+  },
+  "AVAXUSDT": {
+   "inicio": "2020-09-22",
+   "fim": "2026-12-15",
+   "velas": 2276,
+   "sha256": "ab3789479ddd4f256ce4f31c4f275a2eaa5c75eb3ad80325ce058944b78acbed"
+  },
+  "BNBUSDT": {
+   "inicio": "2019-01-01",
+   "fim": "2026-12-15",
+   "velas": 2906,
+   "sha256": "01e88e496aba0997765ac16e8bfd91da482d11826b48666d060ec95f90dd0917"
+  },
+  "BTCUSDT": {
+   "inicio": "2019-01-01",
+   "fim": "2026-12-15",
+   "velas": 2906,
+   "sha256": "e76db42a77c5e3bf99742557273f35e57eb34a612c3fd02562f8ba6d36606db8"
+  },
+  "ETHUSDT": {
+   "inicio": "2019-01-01",
+   "fim": "2026-12-15",
+   "velas": 2906,
+   "sha256": "f213b9516c5b7875d54ef0b5a891c8498733dcf1b7502986d8982a7334866f18"
+  },
+  "LINKUSDT": {
+   "inicio": "2019-01-16",
+   "fim": "2026-12-15",
+   "velas": 2891,
+   "sha256": "31a5814e3ecbfa1fcd916de6da36d14bc1ce161a3bb22423c9ab73ab007aa6ac"
+  },
+  "SOLUSDT": {
+   "inicio": "2020-08-11",
+   "fim": "2026-12-15",
+   "velas": 2318,
+   "sha256": "2f17e94aadb88d404ce27cf71b06ddd777dd14eb011ef0ed235ddb92d4ccf51f"
+  },
+  "XRPUSDT": {
+   "inicio": "2019-01-01",
+   "fim": "2026-12-15",
+   "velas": 2906,
+   "sha256": "b3d50588987f4b9877c62b4443774b6f973fd9a62ac80137f53ec79991b3483e"
+  }
+ },
+ "desenvolvimento": {
+  "por_par": {
+   "ADAUSDT": {
+    "inicio": "2019-07-20",
+    "fim": "2025-02-28",
+    "dias": 2051,
+    "estrategias": {
+     "T1": {
+      "liquido": 8.592103350559134,
+      "sharpe": 0.90384221415654,
+      "queda_maxima": -0.7462215921392348,
+      "giro": 25.98052920619071,
+      "exposicao": 0.447098976109215,
+      "custos_pagos": 0.16739035376060685,
+      "trocas": 26,
+      "controles": {
+       "n": 500,
+       "p05": -0.7960577744446066,
+       "mediana": 1.3890700719183726,
+       "p95": 20.126152309572632,
+       "percentil_da_estrategia": 0.856,
+       "supera_p95": false,
+       "exposicao_media": 0.44709897610921506,
+       "trocas_min": 25,
+       "trocas_mediana": 26.0,
+       "trocas_max": 27,
+       "giro_medio": 26.859870194707934
+      }
+     },
+     "T2": {
+      "liquido": 4.645081032270044,
+      "sharpe": 0.9781001200062096,
+      "queda_maxima": -0.5228635386489728,
+      "giro": 20.15328143335097,
+      "exposicao": 0.22507590750208387,
+      "custos_pagos": 0.08682508839421402,
+      "trocas": 50,
+      "controles": {
+       "n": 500,
+       "p05": -0.39063146457721787,
+       "mediana": 1.2208647176146175,
+       "p95": 9.106994270841817,
+       "percentil_da_estrategia": 0.884,
+       "supera_p95": false,
+       "exposicao_media": 0.20677913222065783,
+       "trocas_min": 49,
+       "trocas_mediana": 50.0,
+       "trocas_max": 51,
+       "giro_medio": 20.171934834830473
+      }
+     },
+     "T3": {
+      "liquido": 34.66020093222239,
+      "sharpe": 1.2037302487034867,
+      "queda_maxima": -0.6023550994111382,
+      "giro": 13.989515726410385,
+      "exposicao": 0.4734275962944905,
+      "custos_pagos": 0.5612548682754751,
+      "trocas": 13,
+      "controles": {
+       "n": 500,
+       "p05": -0.8075937241314943,
+       "mediana": 2.027730726643062,
+       "p95": 106.49801941132446,
+       "percentil_da_estrategia": 0.932,
+       "supera_p95": false,
+       "exposicao_media": 0.4734275962944903,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.928811782326509
+      }
+     },
+     "V1": {
+      "liquido": 47.16760663561742,
+      "sharpe": 1.2812750238948265,
+      "queda_maxima": -0.7545246506055223,
+      "giro": 65.95057413879178,
+      "exposicao": 0.45538761579717213,
+      "custos_pagos": 2.336883571382087,
+      "trocas": 66
+     },
+     "MM2050": {
+      "liquido": 66.2902430389604,
+      "sharpe": 1.3739276221864645,
+      "queda_maxima": -0.6186447582315395,
+      "giro": 35.97304043934098,
+      "exposicao": 0.4378352023403218,
+      "custos_pagos": 2.556646300619606,
+      "trocas": 36
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 9.578545327548582,
+      "sharpe": 0.915780274700277,
+      "queda_maxima": -0.9183749157113958,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.01738940884447976,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "AVAXUSDT": {
+    "inicio": "2021-04-10",
+    "fim": "2025-02-28",
+    "dias": 1421,
+    "estrategias": {
+     "T1": {
+      "liquido": 1.3021733242829576,
+      "sharpe": 0.6594147877098383,
+      "queda_maxima": -0.6889213009016678,
+      "giro": 19.98502246630055,
+      "exposicao": 0.42997888810696694,
+      "custos_pagos": 0.05198873055845849,
+      "trocas": 20,
+      "controles": {
+       "n": 500,
+       "p05": -0.9425345145776534,
+       "mediana": -0.2186402473417568,
+       "p95": 27.751094606589092,
+       "percentil_da_estrategia": 0.754,
+       "supera_p95": false,
+       "exposicao_media": 0.42997888810696683,
+       "trocas_min": 19,
+       "trocas_mediana": 20.0,
+       "trocas_max": 21,
+       "giro_medio": 20.824393409885175
+      }
+     },
+     "T2": {
+      "liquido": 0.854238571305661,
+      "sharpe": 0.6644438626984105,
+      "queda_maxima": -0.4331488538342596,
+      "giro": 11.288804047930089,
+      "exposicao": 0.1711772833151824,
+      "custos_pagos": 0.023790294379020173,
+      "trocas": 34,
+      "controles": {
+       "n": 500,
+       "p05": -0.5889835556123852,
+       "mediana": 0.24534071952401948,
+       "p95": 5.7988435870469965,
+       "percentil_da_estrategia": 0.724,
+       "supera_p95": false,
+       "exposicao_media": 0.171768208487032,
+       "trocas_min": 33,
+       "trocas_mediana": 34.0,
+       "trocas_max": 35,
+       "giro_medio": 11.661619432222889
+      }
+     },
+     "T3": {
+      "liquido": -0.24812071019612014,
+      "sharpe": 0.3170093651705972,
+      "queda_maxima": -0.720678984747954,
+      "giro": 15.98801797304044,
+      "exposicao": 0.4236453201970443,
+      "custos_pagos": 0.016854840709230566,
+      "trocas": 16,
+      "controles": {
+       "n": 500,
+       "p05": -0.9390020071576999,
+       "mediana": -0.15582121678097438,
+       "p95": 15.772319110844585,
+       "percentil_da_estrategia": 0.484,
+       "supera_p95": false,
+       "exposicao_media": 0.4236453201970444,
+       "trocas_min": 15,
+       "trocas_mediana": 16.0,
+       "trocas_max": 17,
+       "giro_medio": 16.827388916625058
+      }
+     },
+     "V1": {
+      "liquido": 0.9332667746639469,
+      "sharpe": 0.6148704739744172,
+      "queda_maxima": -0.742828049719884,
+      "giro": 47.9640539191213,
+      "exposicao": 0.44968332160450386,
+      "custos_pagos": 0.10442011133466793,
+      "trocas": 48
+     },
+     "MM2050": {
+      "liquido": 0.8088716264062616,
+      "sharpe": 0.5993488867229964,
+      "queda_maxima": -0.7954414954498304,
+      "giro": 35.97304043934098,
+      "exposicao": 0.4489795918367347,
+      "custos_pagos": 0.08954662968344675,
+      "trocas": 36
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.2923684231060334,
+      "sharpe": 0.47985412487410184,
+      "queda_maxima": -0.9348857905665974,
+      "giro": 1.9985022466300548,
+      "exposicao": 0.9999999999999999,
+      "custos_pagos": 0.002560795298178382,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "BNBUSDT": {
+    "inicio": "2019-07-20",
+    "fim": "2025-02-28",
+    "dias": 2051,
+    "estrategias": {
+     "T1": {
+      "liquido": 3.321402626313934,
+      "sharpe": 0.7146158978141647,
+      "queda_maxima": -0.8244700257133175,
+      "giro": 37.97154268597103,
+      "exposicao": 0.590443686006826,
+      "custos_pagos": 0.19782339347912198,
+      "trocas": 37,
+      "controles": {
+       "n": 500,
+       "p05": -0.1582431692652412,
+       "mediana": 4.271720979107029,
+       "p95": 54.7013537563932,
+       "percentil_da_estrategia": 0.444,
+       "supera_p95": false,
+       "exposicao_media": 0.5904436860068258,
+       "trocas_min": 35,
+       "trocas_mediana": 37.0,
+       "trocas_max": 37,
+       "giro_medio": 37.12817473789315
+      }
+     },
+     "T2": {
+      "liquido": 1.3690070170659858,
+      "sharpe": 0.5825332648923618,
+      "queda_maxima": -0.6130801146859197,
+      "giro": 34.028286587918075,
+      "exposicao": 0.3959124862669412,
+      "custos_pagos": 0.09742720244555998,
+      "trocas": 80,
+      "controles": {
+       "n": 500,
+       "p05": 0.026278374004159784,
+       "mediana": 2.863238900203148,
+       "p95": 17.392206897636903,
+       "percentil_da_estrategia": 0.312,
+       "supera_p95": false,
+       "exposicao_media": 0.39259758805130307,
+       "trocas_min": 79,
+       "trocas_mediana": 81.0,
+       "trocas_max": 81,
+       "giro_medio": 34.00510339666142
+      }
+     },
+     "T3": {
+      "liquido": 2.837685358519697,
+      "sharpe": 0.6749684282920339,
+      "queda_maxima": -0.844711310674981,
+      "giro": 35.97304043934098,
+      "exposicao": 0.5928815212091663,
+      "custos_pagos": 0.19458727084340557,
+      "trocas": 35,
+      "controles": {
+       "n": 500,
+       "p05": -0.34458649122909357,
+       "mediana": 4.964941730419113,
+       "p95": 84.0687355398526,
+       "percentil_da_estrategia": 0.384,
+       "supera_p95": false,
+       "exposicao_media": 0.5928815212091663,
+       "trocas_min": 35,
+       "trocas_mediana": 37.0,
+       "trocas_max": 37,
+       "giro_medio": 37.14416275586618
+      }
+     },
+     "V1": {
+      "liquido": 17.115073576630383,
+      "sharpe": 1.0591257906765836,
+      "queda_maxima": -0.6102077482885485,
+      "giro": 79.94008986520215,
+      "exposicao": 0.5348610433934666,
+      "custos_pagos": 2.0675599115942807,
+      "trocas": 79
+     },
+     "MM2050": {
+      "liquido": 32.063703850438436,
+      "sharpe": 1.194932517221605,
+      "queda_maxima": -0.6144050876284848,
+      "giro": 41.96854717923114,
+      "exposicao": 0.5460750853242321,
+      "custos_pagos": 0.9942129655197177,
+      "trocas": 42
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 19.21648646971615,
+      "sharpe": 1.0374340750252156,
+      "queda_maxima": -0.7086445315388598,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.03186803850221771,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "BTCUSDT": {
+    "inicio": "2019-07-20",
+    "fim": "2025-02-28",
+    "dias": 2051,
+    "estrategias": {
+     "T1": {
+      "liquido": 3.5752348640821676,
+      "sharpe": 0.8086852247763486,
+      "queda_maxima": -0.6258339308574605,
+      "giro": 31.97603594608087,
+      "exposicao": 0.5972696245733788,
+      "custos_pagos": 0.10651626588578643,
+      "trocas": 31,
+      "controles": {
+       "n": 500,
+       "p05": -0.14541252326671017,
+       "mediana": 2.1757040602889415,
+       "p95": 19.018153010785174,
+       "percentil_da_estrategia": 0.706,
+       "supera_p95": false,
+       "exposicao_media": 0.5972696245733787,
+       "trocas_min": 29,
+       "trocas_mediana": 31.0,
+       "trocas_max": 31,
+       "giro_medio": 31.160647029455802
+      }
+     },
+     "T2": {
+      "liquido": 2.4846000190355726,
+      "sharpe": 0.8118461975786874,
+      "queda_maxima": -0.4567168627372675,
+      "giro": 30.417059257052014,
+      "exposicao": 0.4598295134475754,
+      "custos_pagos": 0.08971754712988662,
+      "trocas": 62,
+      "controles": {
+       "n": 500,
+       "p05": -0.1500935921531688,
+       "mediana": 1.6415724748052163,
+       "p95": 11.276632250757041,
+       "percentil_da_estrategia": 0.67,
+       "supera_p95": false,
+       "exposicao_media": 0.4559000880683416,
+       "trocas_min": 61,
+       "trocas_mediana": 63.0,
+       "trocas_max": 63,
+       "giro_medio": 30.80256602841292
+      }
+     },
+     "T3": {
+      "liquido": 3.7778669077908216,
+      "sharpe": 0.828387049471239,
+      "queda_maxima": -0.5687644723117686,
+      "giro": 25.98052920619071,
+      "exposicao": 0.6167723061921014,
+      "custos_pagos": 0.1029207343187341,
+      "trocas": 25,
+      "controles": {
+       "n": 500,
+       "p05": -0.2065572209660385,
+       "mediana": 2.2722196649118263,
+       "p95": 17.1906553248821,
+       "percentil_da_estrategia": 0.67,
+       "supera_p95": false,
+       "exposicao_media": 0.6167723061921015,
+       "trocas_min": 25,
+       "trocas_mediana": 27.0,
+       "trocas_max": 27,
+       "giro_medio": 27.203612581128304
+      }
+     },
+     "V1": {
+      "liquido": 4.244211989021931,
+      "sharpe": 0.8894573889407206,
+      "queda_maxima": -0.6419491527172518,
+      "giro": 79.94008986520215,
+      "exposicao": 0.5455875182837641,
+      "custos_pagos": 0.3398710358260955,
+      "trocas": 80
+     },
+     "MM2050": {
+      "liquido": 3.582071217834054,
+      "sharpe": 0.8284141547964523,
+      "queda_maxima": -0.5915672818860569,
+      "giro": 47.9640539191213,
+      "exposicao": 0.5421745490004876,
+      "custos_pagos": 0.19825756376734396,
+      "trocas": 48
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 7.004857248697446,
+      "sharpe": 0.9046544803058079,
+      "queda_maxima": -0.7662925431645935,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.013523077228779504,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "ETHUSDT": {
+    "inicio": "2019-07-20",
+    "fim": "2025-02-28",
+    "dias": 2051,
+    "estrategias": {
+     "T1": {
+      "liquido": 4.437847941554984,
+      "sharpe": 0.7945610388973524,
+      "queda_maxima": -0.7577264566046628,
+      "giro": 31.97603594608087,
+      "exposicao": 0.6084836665041443,
+      "custos_pagos": 0.17897090497489374,
+      "trocas": 32,
+      "controles": {
+       "n": 500,
+       "p05": -0.38756881241521174,
+       "mediana": 3.1585203061060816,
+       "p95": 26.65653448269859,
+       "percentil_da_estrategia": 0.616,
+       "supera_p95": false,
+       "exposicao_media": 0.6084836665041441,
+       "trocas_min": 31,
+       "trocas_mediana": 33.0,
+       "trocas_max": 33,
+       "giro_medio": 33.175137294058906
+      }
+     },
+     "T2": {
+      "liquido": 4.091912788526866,
+      "sharpe": 0.9634311332376261,
+      "queda_maxima": -0.4881596897703434,
+      "giro": 27.679888856503645,
+      "exposicao": 0.37173897639308273,
+      "custos_pagos": 0.1327012753438892,
+      "trocas": 69,
+      "controles": {
+       "n": 500,
+       "p05": -0.17947371442439755,
+       "mediana": 1.834419213321368,
+       "p95": 11.665932072541356,
+       "percentil_da_estrategia": 0.786,
+       "supera_p95": false,
+       "exposicao_media": 0.3649158650647302,
+       "trocas_min": 68,
+       "trocas_mediana": 70.0,
+       "trocas_max": 70,
+       "giro_medio": 28.720905041001586
+      }
+     },
+     "T3": {
+      "liquido": 7.018048540340221,
+      "sharpe": 0.8970628942123279,
+      "queda_maxima": -0.6218832193582325,
+      "giro": 19.98502246630055,
+      "exposicao": 0.6245733788395904,
+      "custos_pagos": 0.15139017746402542,
+      "trocas": 20,
+      "controles": {
+       "n": 500,
+       "p05": -0.5099615341262623,
+       "mediana": 3.442597595460583,
+       "p95": 38.93114983981978,
+       "percentil_da_estrategia": 0.674,
+       "supera_p95": false,
+       "exposicao_media": 0.6245733788395905,
+       "trocas_min": 19,
+       "trocas_mediana": 21.0,
+       "trocas_max": 21,
+       "giro_medio": 21.22409385921118
+      }
+     },
+     "V1": {
+      "liquido": 9.43213079172125,
+      "sharpe": 0.9990338118722624,
+      "queda_maxima": -0.5463848028623058,
+      "giro": 63.952071892161726,
+      "exposicao": 0.507557289127255,
+      "custos_pagos": 0.7357730987284409,
+      "trocas": 64
+     },
+     "MM2050": {
+      "liquido": 11.100337801572767,
+      "sharpe": 1.019057675737288,
+      "queda_maxima": -0.6218832193582324,
+      "giro": 41.96854717923114,
+      "exposicao": 0.5207215992198927,
+      "custos_pagos": 0.44845683302550043,
+      "trocas": 42
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 9.101826136904045,
+      "sharpe": 0.919927890144601,
+      "queda_maxima": -0.7930253453633335,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.016673255828989715,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "LINKUSDT": {
+    "inicio": "2019-08-04",
+    "fim": "2025-02-28",
+    "dias": 2036,
+    "estrategias": {
+     "T1": {
+      "liquido": 1.855560335325524,
+      "sharpe": 0.6595467464886167,
+      "queda_maxima": -0.8708448216558677,
+      "giro": 35.97304043934098,
+      "exposicao": 0.5839882121807466,
+      "custos_pagos": 0.08294582356743864,
+      "trocas": 35,
+      "controles": {
+       "n": 500,
+       "p05": -0.5723201708212797,
+       "mediana": 1.4943482902061442,
+       "p95": 22.00816091560792,
+       "percentil_da_estrategia": 0.562,
+       "supera_p95": false,
+       "exposicao_media": 0.5839882121807466,
+       "trocas_min": 33,
+       "trocas_mediana": 35.0,
+       "trocas_max": 35,
+       "giro_medio": 35.13366949575636
+      }
+     },
+     "T2": {
+      "liquido": 2.510302836783361,
+      "sharpe": 0.7908161535215666,
+      "queda_maxima": -0.500216959617781,
+      "giro": 21.68916165516943,
+      "exposicao": 0.26456703741514564,
+      "custos_pagos": 0.0573716031420478,
+      "trocas": 64,
+      "controles": {
+       "n": 500,
+       "p05": -0.2302300643583217,
+       "mediana": 1.2361588317304542,
+       "p95": 6.331263006850074,
+       "percentil_da_estrategia": 0.778,
+       "supera_p95": false,
+       "exposicao_media": 0.26232114801041834,
+       "trocas_min": 63,
+       "trocas_mediana": 65.0,
+       "trocas_max": 65,
+       "giro_medio": 22.15015738160022
+      }
+     },
+     "T3": {
+      "liquido": 0.20429018489320172,
+      "sharpe": 0.4781780645720414,
+      "queda_maxima": -0.9442387982575923,
+      "giro": 31.97603594608087,
+      "exposicao": 0.5422396856581533,
+      "custos_pagos": 0.07153316489312188,
+      "trocas": 31,
+      "controles": {
+       "n": 500,
+       "p05": -0.6250904965663261,
+       "mediana": 1.3882415657945941,
+       "p95": 26.49758021104287,
+       "percentil_da_estrategia": 0.282,
+       "supera_p95": false,
+       "exposicao_media": 0.5422396856581532,
+       "trocas_min": 31,
+       "trocas_mediana": 33.0,
+       "trocas_max": 33,
+       "giro_medio": 33.04723315027458
+      }
+     },
+     "V1": {
+      "liquido": 0.9429707416976132,
+      "sharpe": 0.567775059039846,
+      "queda_maxima": -0.8425907086396112,
+      "giro": 77.9415876185721,
+      "exposicao": 0.5397838899803536,
+      "custos_pagos": 0.28478086816772963,
+      "trocas": 78
+     },
+     "MM2050": {
+      "liquido": 0.07964638972452387,
+      "sharpe": 0.44543854313114245,
+      "queda_maxima": -0.9050740377041028,
+      "giro": 49.96255616575135,
+      "exposicao": 0.5270137524557956,
+      "custos_pagos": 0.10437858443210661,
+      "trocas": 50
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 5.105034542786002,
+      "sharpe": 0.8459757595302909,
+      "queda_maxima": -0.901796475922631,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.010669062147290104,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "SOLUSDT": {
+    "inicio": "2021-02-27",
+    "fim": "2025-02-28",
+    "dias": 1463,
+    "estrategias": {
+     "T1": {
+      "liquido": 17.060708764862838,
+      "sharpe": 1.2609083207632772,
+      "queda_maxima": -0.7450176400302257,
+      "giro": 25.98052920619071,
+      "exposicao": 0.5850991114149009,
+      "custos_pagos": 0.25793899386690006,
+      "trocas": 26,
+      "controles": {
+       "n": 500,
+       "p05": -0.5761485918573985,
+       "mediana": 2.4300547217423922,
+       "p95": 130.35601865249842,
+       "percentil_da_estrategia": 0.876,
+       "supera_p95": false,
+       "exposicao_media": 0.5850991114149008,
+       "trocas_min": 25,
+       "trocas_mediana": 27.0,
+       "trocas_max": 27,
+       "giro_medio": 27.1236724912631
+      }
+     },
+     "T2": {
+      "liquido": 3.101240133044646,
+      "sharpe": 1.071444528496548,
+      "queda_maxima": -0.5662789673174763,
+      "giro": 15.944257262941948,
+      "exposicao": 0.2753398721265196,
+      "custos_pagos": 0.049944499048264465,
+      "trocas": 43,
+      "controles": {
+       "n": 500,
+       "p05": -0.12153344608115622,
+       "mediana": 1.7769876887817029,
+       "p95": 13.977510052317575,
+       "percentil_da_estrategia": 0.708,
+       "supera_p95": false,
+       "exposicao_media": 0.25828809496459576,
+       "trocas_min": 42,
+       "trocas_mediana": 44.0,
+       "trocas_max": 44,
+       "giro_medio": 16.74808055151053
+      }
+     },
+     "T3": {
+      "liquido": 14.0929713557161,
+      "sharpe": 1.202680178130646,
+      "queda_maxima": -0.7960473506416706,
+      "giro": 17.986520219670496,
+      "exposicao": 0.5933014354066986,
+      "custos_pagos": 0.36796288597884097,
+      "trocas": 18,
+      "controles": {
+       "n": 500,
+       "p05": -0.5179657847425083,
+       "mediana": 2.228395182711168,
+       "p95": 115.379363858315,
+       "percentil_da_estrategia": 0.838,
+       "supera_p95": false,
+       "exposicao_media": 0.5933014354066986,
+       "trocas_min": 17,
+       "trocas_mediana": 19.0,
+       "trocas_max": 19,
+       "giro_medio": 19.153645531702445
+      }
+     },
+     "V1": {
+      "liquido": 22.04280084764067,
+      "sharpe": 1.3447290680373125,
+      "queda_maxima": -0.7655448354669789,
+      "giro": 57.956565152271565,
+      "exposicao": 0.5105946684894054,
+      "custos_pagos": 0.9802995976884122,
+      "trocas": 58
+     },
+     "MM2050": {
+      "liquido": 12.721024176005637,
+      "sharpe": 1.1983719801973187,
+      "queda_maxima": -0.6987666763437533,
+      "giro": 27.979031452820763,
+      "exposicao": 0.5099111414900889,
+      "custos_pagos": 0.46599999368615747,
+      "trocas": 28
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 9.873824251551776,
+      "sharpe": 1.0948050248790584,
+      "queda_maxima": -0.9626992725584275,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.01783299260612702,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "XRPUSDT": {
+    "inicio": "2019-07-20",
+    "fim": "2025-02-28",
+    "dias": 2051,
+    "estrategias": {
+     "T1": {
+      "liquido": 0.08963343610208652,
+      "sharpe": 0.42801061080985414,
+      "queda_maxima": -0.8875529058960605,
+      "giro": 47.9640539191213,
+      "exposicao": 0.5177961969770843,
+      "custos_pagos": 0.038545720719396895,
+      "trocas": 47,
+      "controles": {
+       "n": 500,
+       "p05": -0.747181819907211,
+       "mediana": 1.1130354710061894,
+       "p95": 34.10708671064628,
+       "percentil_da_estrategia": 0.294,
+       "supera_p95": false,
+       "exposicao_media": 0.5177961969770842,
+       "trocas_min": 47,
+       "trocas_mediana": 49.0,
+       "trocas_max": 49,
+       "giro_medio": 48.9752960559161
+      }
+     },
+     "T2": {
+      "liquido": 1.4915371361875356,
+      "sharpe": 0.6000932191522876,
+      "queda_maxima": -0.5162555139227524,
+      "giro": 37.094915576826196,
+      "exposicao": 0.27870305066820084,
+      "custos_pagos": 0.0648864207921197,
+      "trocas": 82,
+      "controles": {
+       "n": 500,
+       "p05": -0.4430423293567674,
+       "mediana": 1.1688145454633576,
+       "p95": 7.486575957745858,
+       "percentil_da_estrategia": 0.566,
+       "supera_p95": false,
+       "exposicao_media": 0.2756360361319068,
+       "trocas_min": 82,
+       "trocas_mediana": 83.0,
+       "trocas_max": 84,
+       "giro_medio": 37.425454463305186
+      }
+     },
+     "T3": {
+      "liquido": 0.007974138301359401,
+      "sharpe": 0.40977469513731546,
+      "queda_maxima": -0.9211631091228782,
+      "giro": 37.97154268597103,
+      "exposicao": 0.4666016577279376,
+      "custos_pagos": 0.03522525258273874,
+      "trocas": 37,
+      "controles": {
+       "n": 500,
+       "p05": -0.7095194510094718,
+       "mediana": 1.0787497661590857,
+       "p95": 22.501370244486708,
+       "percentil_da_estrategia": 0.276,
+       "supera_p95": false,
+       "exposicao_media": 0.46660165772793766,
+       "trocas_min": 37,
+       "trocas_mediana": 38.0,
+       "trocas_max": 39,
+       "giro_medio": 38.88285971043434
+      }
+     },
+     "V1": {
+      "liquido": 13.713981875078948,
+      "sharpe": 0.9936403604423243,
+      "queda_maxima": -0.5517264276161309,
+      "giro": 69.94757863205189,
+      "exposicao": 0.4485616772306192,
+      "custos_pagos": 0.4743171157043437,
+      "trocas": 70
+     },
+     "MM2050": {
+      "liquido": 3.69635283296424,
+      "sharpe": 0.7319370350359418,
+      "queda_maxima": -0.6719147251303155,
+      "giro": 43.96704942586119,
+      "exposicao": 0.47684056557776694,
+      "custos_pagos": 0.10976116243667143,
+      "trocas": 44
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": 5.711244867872336,
+      "sharpe": 0.8246522878017,
+      "queda_maxima": -0.8323958401465106,
+      "giro": 1.9985022466300548,
+      "exposicao": 1.0,
+      "custos_pagos": 0.011579743657184446,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   }
+  },
+  "carteira": {
+   "inicio": "2021-04-10",
+   "estrategias": {
+    "T1": {
+     "liquido": 1.1369520218872236,
+     "sharpe": 0.6317098607529311,
+     "queda_maxima": -0.5903866691022844,
+     "giro": 26.72996754867698,
+     "exposicao": 0.5253342716396904,
+     "custos_pagos": 0.04149038651489764,
+     "trocas": 26.25,
+     "controles": {
+      "n": 500,
+      "p05": -0.41255815430116993,
+      "mediana": 0.32345109518274406,
+      "p95": 19.956941736525504,
+      "percentil_da_estrategia": 0.746,
+      "supera_p95": false
+     }
+    },
+    "T2": {
+     "liquido": 0.7615602956365324,
+     "sharpe": 0.7069329248680816,
+     "queda_maxima": -0.3980329063326755,
+     "giro": 20.55539382836176,
+     "exposicao": 0.30738366049184795,
+     "custos_pagos": 0.031882310407664705,
+     "trocas": 47.0,
+     "controles": {
+      "n": 500,
+      "p05": -0.13652166207252336,
+      "mediana": 0.30501588447327943,
+      "p95": 3.8089985699566737,
+      "percentil_da_estrategia": 0.782,
+      "supera_p95": false
+     }
+    },
+    "T3": {
+     "liquido": 0.6377401446253022,
+     "sharpe": 0.5150620481840642,
+     "queda_maxima": -0.64379062559637,
+     "giro": 20.984273589615576,
+     "exposicao": 0.509588318085855,
+     "custos_pagos": 0.03945583061850369,
+     "trocas": 20.375,
+     "controles": {
+      "n": 500,
+      "p05": -0.4545948713884797,
+      "mediana": 0.355954296547233,
+      "p95": 13.640882045127809,
+      "percentil_da_estrategia": 0.628,
+      "supera_p95": false
+     }
+    },
+    "V1": {
+     "liquido": 1.8981592867282204,
+     "sharpe": 0.792375579663081,
+     "queda_maxima": -0.5416325155889775,
+     "giro": 53.709747878182704,
+     "exposicao": 0.46595707248416607,
+     "custos_pagos": 0.13957539619695924,
+     "trocas": 53.625
+    },
+    "MM2050": {
+     "liquido": 1.1776503605333541,
+     "sharpe": 0.6436538572356607,
+     "queda_maxima": -0.6153151271886146,
+     "giro": 33.22509985022465,
+     "exposicao": 0.47132301196340604,
+     "custos_pagos": 0.07671857541547919,
+     "trocas": 33.25
+    },
+    "COMPRAR_E_MANTER": {
+     "liquido": 0.6209846673035835,
+     "sharpe": 0.5597717800081105,
+     "queda_maxima": -0.8650873445915961,
+     "giro": 1.9985022466300548,
+     "exposicao": 0.9999999999999998,
+     "custos_pagos": 0.003932883065443706,
+     "trocas": 1.0
+    },
+    "CAIXA": {
+     "liquido": 0.0,
+     "sharpe": 0.0,
+     "queda_maxima": 0.0,
+     "giro": 0.0,
+     "exposicao": 0.0,
+     "custos_pagos": 0.0,
+     "trocas": 0.0
+    }
+   }
+  }
+ },
+ "avaliacao": {
+  "por_par": {
+   "ADAUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.48918751376048253,
+      "sharpe": -0.8144067906852547,
+      "queda_maxima": -0.5128653220484454,
+      "giro": 11.99101347978033,
+      "exposicao": 0.24580152671755726,
+      "custos_pagos": 0.014153665551455578,
+      "trocas": 12,
+      "controles": {
+       "n": 654,
+       "p05": -0.677707297898089,
+       "mediana": -0.4081726444215678,
+       "p95": 0.6916321145536325,
+       "percentil_da_estrategia": 0.36085626911314983,
+       "supera_p95": false,
+       "exposicao_media": 0.24580152671755723,
+       "trocas_min": 11,
+       "trocas_mediana": 12.0,
+       "trocas_max": 13,
+       "giro_medio": 12.464664623859319
+      }
+     },
+     "T2": {
+      "liquido": -0.3432390418903539,
+      "sharpe": -0.9351898719671988,
+      "queda_maxima": -0.3708768187089474,
+      "giro": 7.448340096704547,
+      "exposicao": 0.13641471955387288,
+      "custos_pagos": 0.009474109036369265,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.44771687815467415,
+       "mediana": -0.2339788807112868,
+       "p95": 0.40737618006408466,
+       "percentil_da_estrategia": 0.2415902140672783,
+       "supera_p95": false,
+       "exposicao_media": 0.13534990771622105,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 7.759583895185108
+      }
+     },
+     "T3": {
+      "liquido": -0.4685515131582304,
+      "sharpe": -0.21411399391439712,
+      "queda_maxima": -0.7032554595795752,
+      "giro": 13.989515726410385,
+      "exposicao": 0.2381679389312977,
+      "custos_pagos": 0.017557236787236474,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.6754889152458068,
+       "mediana": -0.36792974712480186,
+       "p95": 0.43960786442958,
+       "percentil_da_estrategia": 0.3577981651376147,
+       "supera_p95": false,
+       "exposicao_media": 0.23816793893129767,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.44483198749277
+      }
+     },
+     "V1": {
+      "liquido": -0.6522766218638654,
+      "sharpe": -1.1296350404869644,
+      "queda_maxima": -0.6743528812317194,
+      "giro": 27.979031452820763,
+      "exposicao": 0.37251908396946565,
+      "custos_pagos": 0.024050851116274155,
+      "trocas": 28
+     },
+     "MM2050": {
+      "liquido": -0.041227759352934656,
+      "sharpe": 0.15350887906724353,
+      "queda_maxima": -0.41191841885546543,
+      "giro": 11.99101347978033,
+      "exposicao": 0.35877862595419846,
+      "custos_pagos": 0.01690389728000698,
+      "trocas": 12
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.811564890338323,
+      "sharpe": -0.5316139287663844,
+      "queda_maxima": -0.8962995594713655,
+      "giro": 1.9985022466300544,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.0017808306503582173,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "AVAXUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.4566204497823452,
+      "sharpe": -0.410095542154291,
+      "queda_maxima": -0.5810731116215508,
+      "giro": 13.989515726410385,
+      "exposicao": 0.32061068702290074,
+      "custos_pagos": 0.015910429043967552,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.7205713837158895,
+       "mediana": -0.4351427879558756,
+       "p95": 0.8415939609806864,
+       "percentil_da_estrategia": 0.4617737003058104,
+       "supera_p95": false,
+       "exposicao_media": 0.3206106870229007,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.60984593446222
+      }
+     },
+     "T2": {
+      "liquido": -0.17520867813462537,
+      "sharpe": -0.23718348006095172,
+      "queda_maxima": -0.36065590701901573,
+      "giro": 9.342140178659477,
+      "exposicao": 0.1716452019808667,
+      "custos_pagos": 0.01255531735478764,
+      "trocas": 17,
+      "controles": {
+       "n": 654,
+       "p05": -0.48281052210401176,
+       "mediana": -0.23390265406439203,
+       "p95": 0.4298597065908143,
+       "percentil_da_estrategia": 0.5703363914373089,
+       "supera_p95": false,
+       "exposicao_media": 0.16754578802660267,
+       "trocas_min": 16,
+       "trocas_mediana": 17.0,
+       "trocas_max": 18,
+       "giro_medio": 9.621555290009
+      }
+     },
+     "T3": {
+      "liquido": -0.440045074465355,
+      "sharpe": -0.5944764899922018,
+      "queda_maxima": -0.5535283155839074,
+      "giro": 5.995506739890165,
+      "exposicao": 0.19236641221374046,
+      "custos_pagos": 0.007293871349641446,
+      "trocas": 6,
+      "controles": {
+       "n": 654,
+       "p05": -0.6721441535205972,
+       "mediana": -0.26933556207737913,
+       "p95": 0.876565439837263,
+       "percentil_da_estrategia": 0.27675840978593275,
+       "supera_p95": false,
+       "exposicao_media": 0.19236641221374046,
+       "trocas_min": 5,
+       "trocas_mediana": 6.0,
+       "trocas_max": 7,
+       "giro_medio": 6.371371841320586
+      }
+     },
+     "V1": {
+      "liquido": 0.033300710233033604,
+      "sharpe": 0.2822982221292043,
+      "queda_maxima": -0.4339385497586635,
+      "giro": 21.983524712930603,
+      "exposicao": 0.416793893129771,
+      "custos_pagos": 0.03011003709082048,
+      "trocas": 22
+     },
+     "MM2050": {
+      "liquido": -0.28855880897828856,
+      "sharpe": -0.07385388402294209,
+      "queda_maxima": -0.597273306115029,
+      "giro": 13.989515726410385,
+      "exposicao": 0.4152671755725191,
+      "custos_pagos": 0.015333434059851178,
+      "trocas": 14
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.7548919248473134,
+      "sharpe": -0.5362663268796267,
+      "queda_maxima": -0.8477692526285876,
+      "giro": 1.9985022466300544,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.001865967804325683,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "BNBUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.09845434450435231,
+      "sharpe": 0.022804373264510153,
+      "queda_maxima": -0.543658297213635,
+      "giro": 13.989515726410385,
+      "exposicao": 0.4732824427480916,
+      "custos_pagos": 0.022917045391912513,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.5104202204999202,
+       "mediana": -0.2551554966630477,
+       "p95": 1.154781417486957,
+       "percentil_da_estrategia": 0.6467889908256881,
+       "supera_p95": false,
+       "exposicao_media": 0.4732824427480916,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.915427317738988
+      }
+     },
+     "T2": {
+      "liquido": 0.061939181085732375,
+      "sharpe": 0.2602342509920442,
+      "queda_maxima": -0.40265706246335675,
+      "giro": 14.455822350943905,
+      "exposicao": 0.40645381778787837,
+      "custos_pagos": 0.026251708510579418,
+      "trocas": 22,
+      "controles": {
+       "n": 654,
+       "p05": -0.48744552809974245,
+       "mediana": -0.18525062251080626,
+       "p95": 0.8930829527686406,
+       "percentil_da_estrategia": 0.7415902140672783,
+       "supera_p95": false,
+       "exposicao_media": 0.4093711711651144,
+       "trocas_min": 21,
+       "trocas_mediana": 22.0,
+       "trocas_max": 23,
+       "giro_medio": 15.174826133326187
+      }
+     },
+     "T3": {
+      "liquido": -0.09029422066916426,
+      "sharpe": 0.0375826709065387,
+      "queda_maxima": -0.49737133605007133,
+      "giro": 11.99101347978033,
+      "exposicao": 0.4946564885496183,
+      "custos_pagos": 0.01832404290764986,
+      "trocas": 12,
+      "controles": {
+       "n": 654,
+       "p05": -0.527970311979277,
+       "mediana": -0.20496820485095074,
+       "p95": 0.8447255230533203,
+       "percentil_da_estrategia": 0.6192660550458715,
+       "supera_p95": false,
+       "exposicao_media": 0.49465648854961836,
+       "trocas_min": 11,
+       "trocas_mediana": 12.0,
+       "trocas_max": 13,
+       "giro_medio": 12.962762278600453
+      }
+     },
+     "V1": {
+      "liquido": 0.5404755323717021,
+      "sharpe": 0.8510358619431729,
+      "queda_maxima": -0.34397391448133174,
+      "giro": 17.986520219670496,
+      "exposicao": 0.5450381679389313,
+      "custos_pagos": 0.03446303678877294,
+      "trocas": 18
+     },
+     "MM2050": {
+      "liquido": 0.18998614332975805,
+      "sharpe": 0.44638739645254827,
+      "queda_maxima": -0.48232010930249436,
+      "giro": 13.989515726410385,
+      "exposicao": 0.48854961832061067,
+      "custos_pagos": 0.02194875145048963,
+      "trocas": 14
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.2697133241420371,
+      "sharpe": -0.09382953545733062,
+      "queda_maxima": -0.674827902707664,
+      "giro": 1.9985022466300548,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.002594828997172868,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "BTCUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.25965119405676207,
+      "sharpe": -0.5570438292405773,
+      "queda_maxima": -0.46445418986743714,
+      "giro": 7.994008986520219,
+      "exposicao": 0.4198473282442748,
+      "custos_pagos": 0.012458794788806698,
+      "trocas": 8,
+      "controles": {
+       "n": 654,
+       "p05": -0.5573404839022456,
+       "mediana": -0.2768118045361367,
+       "p95": 0.8373704406232749,
+       "percentil_da_estrategia": 0.5229357798165137,
+       "supera_p95": false,
+       "exposicao_media": 0.41984732824427484,
+       "trocas_min": 7,
+       "trocas_mediana": 8.0,
+       "trocas_max": 9,
+       "giro_medio": 8.82213453520026
+      }
+     },
+     "T2": {
+      "liquido": -0.24548653691059097,
+      "sharpe": -0.5453884363762259,
+      "queda_maxima": -0.44821895492133323,
+      "giro": 7.6625367653278245,
+      "exposicao": 0.40653770239789006,
+      "custos_pagos": 0.011961565874985973,
+      "trocas": 8,
+      "controles": {
+       "n": 654,
+       "p05": -0.5321980682203489,
+       "mediana": -0.2684199272858905,
+       "p95": 0.8044753216329775,
+       "percentil_da_estrategia": 0.5336391437308868,
+       "supera_p95": false,
+       "exposicao_media": 0.4061287868128009,
+       "trocas_min": 7,
+       "trocas_mediana": 8.0,
+       "trocas_max": 9,
+       "giro_medio": 8.469883781525116
+      }
+     },
+     "T3": {
+      "liquido": -0.14996315459783438,
+      "sharpe": -0.21393152363869108,
+      "queda_maxima": -0.30880181072652646,
+      "giro": 7.994008986520219,
+      "exposicao": 0.45190839694656487,
+      "custos_pagos": 0.011411784927692835,
+      "trocas": 8,
+      "controles": {
+       "n": 654,
+       "p05": -0.5325129530978858,
+       "mediana": -0.2909350556326863,
+       "p95": 0.4519502450262484,
+       "percentil_da_estrategia": 0.7125382262996942,
+       "supera_p95": false,
+       "exposicao_media": 0.45190839694656487,
+       "trocas_min": 7,
+       "trocas_mediana": 8.0,
+       "trocas_max": 9,
+       "giro_medio": 8.886306625688379
+      }
+     },
+     "V1": {
+      "liquido": -0.14584000466488123,
+      "sharpe": -0.25114117579657425,
+      "queda_maxima": -0.3819779554685738,
+      "giro": 27.979031452820763,
+      "exposicao": 0.45038167938931295,
+      "custos_pagos": 0.041991032095905344,
+      "trocas": 28
+     },
+     "MM2050": {
+      "liquido": 0.2195020348309873,
+      "sharpe": 0.5550152583447148,
+      "queda_maxima": -0.2897627812827903,
+      "giro": 13.989515726410385,
+      "exposicao": 0.5053435114503817,
+      "custos_pagos": 0.022594377758802405,
+      "trocas": 14
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.47630520195975123,
+      "sharpe": -0.5510355231440325,
+      "queda_maxima": -0.6544263232988289,
+      "giro": 1.9985022466300546,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.0022844756504261767,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "ETHUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.12219317150619913,
+      "sharpe": 0.015638388439677502,
+      "queda_maxima": -0.551900388220886,
+      "giro": 5.995506739890165,
+      "exposicao": 0.416793893129771,
+      "custos_pagos": 0.010562871497223012,
+      "trocas": 6,
+      "controles": {
+       "n": 654,
+       "p05": -0.6329193818248909,
+       "mediana": -0.26495923969321034,
+       "p95": 2.5642036571911957,
+       "percentil_da_estrategia": 0.6513761467889908,
+       "supera_p95": false,
+       "exposicao_media": 0.416793893129771,
+       "trocas_min": 5,
+       "trocas_mediana": 6.0,
+       "trocas_max": 7,
+       "giro_medio": 6.820576474737435
+      }
+     },
+     "T2": {
+      "liquido": -0.17431875574723743,
+      "sharpe": -0.24886296462854474,
+      "queda_maxima": -0.4815199163576197,
+      "giro": 6.066517098578548,
+      "exposicao": 0.28757364712208083,
+      "custos_pagos": 0.010619322715815095,
+      "trocas": 16,
+      "controles": {
+       "n": 654,
+       "p05": -0.4673929124022632,
+       "mediana": -0.17061501518330358,
+       "p95": 1.5247591395301001,
+       "percentil_da_estrategia": 0.4969418960244648,
+       "supera_p95": false,
+       "exposicao_media": 0.28664932683272215,
+       "trocas_min": 15,
+       "trocas_mediana": 16.0,
+       "trocas_max": 17,
+       "giro_medio": 6.738321909566049
+      }
+     },
+     "T3": {
+      "liquido": 0.03377553862103855,
+      "sharpe": 0.23008042786319863,
+      "queda_maxima": -0.4492731472995779,
+      "giro": 3.9970044932601096,
+      "exposicao": 0.32061068702290074,
+      "custos_pagos": 0.006652619431218413,
+      "trocas": 4,
+      "controles": {
+       "n": 654,
+       "p05": -0.7149913395400836,
+       "mediana": -0.139398369289445,
+       "p95": 1.6317610097198454,
+       "percentil_da_estrategia": 0.6422018348623854,
+       "supera_p95": false,
+       "exposicao_media": 0.3206106870229007,
+       "trocas_min": 3,
+       "trocas_mediana": 4.0,
+       "trocas_max": 5,
+       "giro_medio": 4.632613770475785
+      }
+     },
+     "V1": {
+      "liquido": 0.6068946985884314,
+      "sharpe": 0.8223340298324101,
+      "queda_maxima": -0.42654021246866347,
+      "giro": 25.980529206190706,
+      "exposicao": 0.46564885496183206,
+      "custos_pagos": 0.057588013774838694,
+      "trocas": 26
+     },
+     "MM2050": {
+      "liquido": 0.32157264117865436,
+      "sharpe": 0.5771970056693103,
+      "queda_maxima": -0.47199018723013475,
+      "giro": 9.992511233150275,
+      "exposicao": 0.46564885496183206,
+      "custos_pagos": 0.01716359653051687,
+      "trocas": 10
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.38455995679700294,
+      "sharpe": -0.04831546238562005,
+      "queda_maxima": -0.7248011721684495,
+      "giro": 1.9985022466300546,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.0024223002550772758,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "LINKUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.34907740807050114,
+      "sharpe": -0.17224524571585415,
+      "queda_maxima": -0.6874555991363118,
+      "giro": 13.989515726410385,
+      "exposicao": 0.38778625954198476,
+      "custos_pagos": 0.02181691081736786,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.6783138250624585,
+       "mediana": -0.3675218772259747,
+       "p95": 1.3714104760443007,
+       "percentil_da_estrategia": 0.5336391437308868,
+       "supera_p95": false,
+       "exposicao_media": 0.38778625954198465,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.744301743104002
+      }
+     },
+     "T2": {
+      "liquido": -0.24202907559248388,
+      "sharpe": -0.3488154805721718,
+      "queda_maxima": -0.4927320951271331,
+      "giro": 8.60212858593478,
+      "exposicao": 0.21630925594984804,
+      "custos_pagos": 0.013466912271028926,
+      "trocas": 21,
+      "controles": {
+       "n": 654,
+       "p05": -0.4342926173714708,
+       "mediana": -0.20224797844431525,
+       "p95": 0.6731387512593102,
+       "percentil_da_estrategia": 0.40825688073394495,
+       "supera_p95": false,
+       "exposicao_media": 0.2142823609931402,
+       "trocas_min": 20,
+       "trocas_mediana": 21.0,
+       "trocas_max": 22,
+       "giro_medio": 9.09429302030886
+      }
+     },
+     "T3": {
+      "liquido": -0.22384511642611649,
+      "sharpe": 2.59736667426446e-07,
+      "queda_maxima": -0.42499352834584525,
+      "giro": 7.994008986520219,
+      "exposicao": 0.30229007633587784,
+      "custos_pagos": 0.010305316711323877,
+      "trocas": 8,
+      "controles": {
+       "n": 654,
+       "p05": -0.713478319699219,
+       "mediana": -0.21070295917306975,
+       "p95": 1.23622961225782,
+       "percentil_da_estrategia": 0.48623853211009177,
+       "supera_p95": false,
+       "exposicao_media": 0.30229007633587784,
+       "trocas_min": 7,
+       "trocas_mediana": 8.0,
+       "trocas_max": 9,
+       "giro_medio": 8.586836870077148
+      }
+     },
+     "V1": {
+      "liquido": -0.31096047466107657,
+      "sharpe": -0.2024683199403367,
+      "queda_maxima": -0.5045174969763482,
+      "giro": 25.98052920619071,
+      "exposicao": 0.4213740458015267,
+      "custos_pagos": 0.028512786860090716,
+      "trocas": 26
+     },
+     "MM2050": {
+      "liquido": 0.5614846324850338,
+      "sharpe": 0.7545795441557615,
+      "queda_maxima": -0.34968115732670313,
+      "giro": 11.99101347978033,
+      "exposicao": 0.42442748091603055,
+      "custos_pagos": 0.0207917152603089,
+      "trocas": 12
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.5333399630466521,
+      "sharpe": -0.14439438323615966,
+      "queda_maxima": -0.7427771556550951,
+      "giro": 1.9985022466300546,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.0021987949878018893,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "SOLUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.5457942688553041,
+      "sharpe": -0.7783598422463717,
+      "queda_maxima": -0.6352141801777893,
+      "giro": 13.989515726410385,
+      "exposicao": 0.39541984732824426,
+      "custos_pagos": 0.015083105515921845,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.690569367555416,
+       "mediana": -0.4035353384482274,
+       "p95": 1.0661886424552633,
+       "percentil_da_estrategia": 0.28593272171253825,
+       "supera_p95": false,
+       "exposicao_media": 0.39541984732824437,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.759580812267837
+      }
+     },
+     "T2": {
+      "liquido": -0.45137490771485056,
+      "sharpe": -1.0519342871540358,
+      "queda_maxima": -0.5137397034891327,
+      "giro": 10.738143779808164,
+      "exposicao": 0.2574008564520393,
+      "custos_pagos": 0.012865776066512442,
+      "trocas": 21,
+      "controles": {
+       "n": 654,
+       "p05": -0.5146178397487735,
+       "mediana": -0.2576346748426925,
+       "p95": 0.6912664555637836,
+       "percentil_da_estrategia": 0.1345565749235474,
+       "supera_p95": false,
+       "exposicao_media": 0.25303816891893277,
+       "trocas_min": 20,
+       "trocas_mediana": 21.0,
+       "trocas_max": 22,
+       "giro_medio": 11.374532970261498
+      }
+     },
+     "T3": {
+      "liquido": -0.2774231669671303,
+      "sharpe": -0.25626869537143765,
+      "queda_maxima": -0.3999305191053475,
+      "giro": 5.995506739890164,
+      "exposicao": 0.2778625954198473,
+      "custos_pagos": 0.007651324661028769,
+      "trocas": 6,
+      "controles": {
+       "n": 654,
+       "p05": -0.7337646485803689,
+       "mediana": -0.16304198691802074,
+       "p95": 0.9091887231264577,
+       "percentil_da_estrategia": 0.38990825688073394,
+       "supera_p95": false,
+       "exposicao_media": 0.2778625954198473,
+       "trocas_min": 5,
+       "trocas_mediana": 6.0,
+       "trocas_max": 7,
+       "giro_medio": 6.542497415955577
+      }
+     },
+     "V1": {
+      "liquido": 0.29319332816909194,
+      "sharpe": 0.5506852884195869,
+      "queda_maxima": -0.42254952444158034,
+      "giro": 19.98502246630055,
+      "exposicao": 0.43206106870229005,
+      "custos_pagos": 0.03170278582114509,
+      "trocas": 20
+     },
+     "MM2050": {
+      "liquido": -0.35042033529178107,
+      "sharpe": -0.3344058088796545,
+      "queda_maxima": -0.6177947640193502,
+      "giro": 13.989515726410385,
+      "exposicao": 0.4366412213740458,
+      "custos_pagos": 0.016647036155063723,
+      "trocas": 14
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.6306817611347858,
+      "sharpe": -0.3761235011110353,
+      "queda_maxima": -0.7785548888888888,
+      "giro": 1.9985022466300544,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.002052562942601889,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   },
+   "XRPUSDT": {
+    "inicio": "2025-03-01",
+    "fim": "2026-12-15",
+    "dias": 655,
+    "estrategias": {
+     "T1": {
+      "liquido": -0.5224504186120658,
+      "sharpe": -0.5854628250377297,
+      "queda_maxima": -0.6718487486171982,
+      "giro": 13.989515726410385,
+      "exposicao": 0.3557251908396946,
+      "custos_pagos": 0.016390380475465868,
+      "trocas": 14,
+      "controles": {
+       "n": 654,
+       "p05": -0.6707685459305857,
+       "mediana": -0.344886878089125,
+       "p95": 0.5319496653215006,
+       "percentil_da_estrategia": 0.24464831804281345,
+       "supera_p95": false,
+       "exposicao_media": 0.35572519083969467,
+       "trocas_min": 13,
+       "trocas_mediana": 14.0,
+       "trocas_max": 15,
+       "giro_medio": 14.68012965261588
+      }
+     },
+     "T2": {
+      "liquido": -0.2540012851545571,
+      "sharpe": -0.4043158241356914,
+      "queda_maxima": -0.492002314163125,
+      "giro": 10.51463854129108,
+      "exposicao": 0.2204081222012789,
+      "custos_pagos": 0.016301922915189268,
+      "trocas": 23,
+      "controles": {
+       "n": 654,
+       "p05": -0.49333005137589475,
+       "mediana": -0.23478310099402078,
+       "p95": 0.4277108407968626,
+       "percentil_da_estrategia": 0.463302752293578,
+       "supera_p95": false,
+       "exposicao_media": 0.2216280865462994,
+       "trocas_min": 22,
+       "trocas_mediana": 23.0,
+       "trocas_max": 24,
+       "giro_medio": 10.925677181247279
+      }
+     },
+     "T3": {
+      "liquido": -0.29717107012087385,
+      "sharpe": -0.1169257032133644,
+      "queda_maxima": -0.4909035484033669,
+      "giro": 7.99400898652022,
+      "exposicao": 0.3984732824427481,
+      "custos_pagos": 0.01086285481493711,
+      "trocas": 8,
+      "controles": {
+       "n": 654,
+       "p05": -0.6594670186713357,
+       "mediana": -0.3544681887246529,
+       "p95": 0.20203302473654572,
+       "percentil_da_estrategia": 0.5749235474006116,
+       "supera_p95": false,
+       "exposicao_media": 0.3984732824427481,
+       "trocas_min": 7,
+       "trocas_mediana": 8.0,
+       "trocas_max": 9,
+       "giro_medio": 8.77935314154151
+      }
+     },
+     "V1": {
+      "liquido": -0.5184165517983348,
+      "sharpe": -1.1004109311092019,
+      "queda_maxima": -0.6488863763885703,
+      "giro": 25.98052920619071,
+      "exposicao": 0.32213740458015266,
+      "custos_pagos": 0.03140621534169915,
+      "trocas": 26
+     },
+     "MM2050": {
+      "liquido": -0.35292276964832126,
+      "sharpe": -0.5408279412474736,
+      "queda_maxima": -0.5195750275331924,
+      "giro": 11.99101347978033,
+      "exposicao": 0.29465648854961835,
+      "custos_pagos": 0.016285964642870465,
+      "trocas": 12
+     },
+     "COMPRAR_E_MANTER": {
+      "liquido": -0.655412122796508,
+      "sharpe": -0.4494652177955767,
+      "queda_maxima": -0.7928120775123929,
+      "giro": 1.9985022466300544,
+      "exposicao": 0.9999999999999998,
+      "custos_pagos": 0.0020154116732052103,
+      "trocas": 1
+     },
+     "CAIXA": {
+      "liquido": 0.0,
+      "sharpe": 0.0,
+      "queda_maxima": 0.0,
+      "giro": 0.0,
+      "exposicao": 0.0,
+      "custos_pagos": 0.0,
+      "trocas": 0
+     }
+    }
+   }
+  },
+  "carteira": {
+   "inicio": "2025-03-01",
+   "estrategias": {
+    "T1": {
+     "liquido": -0.35542859614350153,
+     "sharpe": -0.5408668163900426,
+     "queda_maxima": -0.5232121268329044,
+     "giro": 11.99101347978033,
+     "exposicao": 0.37690839694656486,
+     "custos_pagos": 0.016161650385265115,
+     "trocas": 12.0,
+     "controles": {
+      "n": 654,
+      "p05": -0.5901328221691214,
+      "mediana": -0.34959402417938934,
+      "p95": 1.118847089316386,
+      "percentil_da_estrategia": 0.4801223241590214,
+      "supera_p95": false
+     }
+    },
+    "T2": {
+     "liquido": -0.22796488750737087,
+     "sharpe": -0.5187056466184148,
+     "queda_maxima": -0.40634184225125347,
+     "giro": 9.35378342465604,
+     "exposicao": 0.2628429154307194,
+     "custos_pagos": 0.014187079343158503,
+     "trocas": 17.75,
+     "controles": {
+      "n": 654,
+      "p05": -0.43637309218054565,
+      "mediana": -0.22447480492162125,
+      "p95": 0.6996869101550522,
+      "percentil_da_estrategia": 0.4908256880733945,
+      "supera_p95": false
+     }
+    },
+    "T3": {
+     "liquido": -0.2391897222229583,
+     "sharpe": -0.26902688447665846,
+     "queda_maxima": -0.401845800645639,
+     "giro": 8.243821767348976,
+     "exposicao": 0.3345419847328244,
+     "custos_pagos": 0.0112573814488411,
+     "trocas": 8.25,
+     "controles": {
+      "n": 654,
+      "p05": -0.6090234484424305,
+      "mediana": -0.2176370525588151,
+      "p95": 0.7978949363188843,
+      "percentil_da_estrategia": 0.47706422018348627,
+      "supera_p95": false
+     }
+    },
+    "V1": {
+     "liquido": -0.01920367295323744,
+     "sharpe": 0.11875404382890305,
+     "queda_maxima": -0.34398928551884855,
+     "giro": 24.23183974038941,
+     "exposicao": 0.4282442748091603,
+     "custos_pagos": 0.034978094861193326,
+     "trocas": 24.25
+    },
+    "MM2050": {
+     "liquido": 0.0324269723191386,
+     "sharpe": 0.2166024876853769,
+     "queda_maxima": -0.3770365138193128,
+     "giro": 12.7404518222666,
+     "exposicao": 0.42366412213740456,
+     "custos_pagos": 0.01845859664223877,
+     "trocas": 12.75
+    },
+    "COMPRAR_E_MANTER": {
+     "liquido": -0.5645586431327967,
+     "sharpe": -0.4246863543225739,
+     "queda_maxima": -0.7311242412049417,
+     "giro": 1.9985022466300544,
+     "exposicao": 0.9999999999999998,
+     "custos_pagos": 0.0021518966201211514,
+     "trocas": 1.0
+    },
+    "CAIXA": {
+     "liquido": 0.0,
+     "sharpe": 0.0,
+     "queda_maxima": 0.0,
+     "giro": 0.0,
+     "exposicao": 0.0,
+     "custos_pagos": 0.0,
+     "trocas": 0.0
+    }
+   }
+  }
+ },
+ "criterio": {
+  "T1": {
+   "liquido_carteira": -0.35542859614350153,
+   "pares_acima_p95": 0,
+   "pares": [],
+   "vantagem_demonstrada": false
+  },
+  "T2": {
+   "liquido_carteira": -0.22796488750737087,
+   "pares_acima_p95": 0,
+   "pares": [],
+   "vantagem_demonstrada": false
+  },
+  "T3": {
+   "liquido_carteira": -0.2391897222229583,
+   "pares_acima_p95": 0,
+   "pares": [],
+   "vantagem_demonstrada": false
+  }
+ }
+}

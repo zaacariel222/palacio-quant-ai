@@ -96,11 +96,24 @@ class Contas:
             return None
         return decision.model_copy(update={"quantity": min(held, decision.quantity or held)})
 
+    def pedir_liquidacao(self) -> None:
+        """Parada de emergência com liquidação: cada carteira encerra as próprias posições em `proteger`."""
+        for conta in self.todas():
+            conta.store.put("liquidate", True)
+
+    def retomar(self) -> None:
+        """A retomada do servidor vale para todas as carteiras (inclusive as paradas por decisão HALT)."""
+        for conta in self.todas():
+            conta.store.put("liquidate", False)
+            conta.store.put("halt", False)
+
     def proteger(self, quote) -> None:
         """Stop-loss, take profit e liquidação em todas as carteiras de conta."""
         for conta in self.todas():
             held = list(conta.broker.snapshot().positions)
             if not held:
+                if conta.store.get("liquidate", False):
+                    conta.store.put("liquidate", False)
                 continue
             quotes = {}
             for s in held:
