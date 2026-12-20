@@ -404,7 +404,8 @@ class Service:
         if not reconciliar:
             return None
         r = self.testnet.reconciliar_todas()
-        self.store.beat("testnet", "error" if r["divergentes"] or r.get("ilegiveis") else "ok", json.dumps(r))
+        self.store.beat("testnet", "error" if r["divergentes"] or r.get("ilegiveis") or r.get("protecoes_falhando") else "ok",
+                        json.dumps(r))
         return r
 
     def _monitor(self) -> None:

@@ -655,3 +655,108 @@ def test_ordem_ja_aplicada_por_outro_caminho_nao_e_aplicada_de_novo(svc, fake, m
     caixa = conta.carteira().cash
     conta._registrar(cid, ordem, conta.cliente().negocios("BTCUSDT", ordem["orderId"]))
     assert conta.carteira().cash == caixa
+
+
+def test_central_mostra_agentes_protecoes_e_experimentos_sem_identificar_contas(svc, fake):
+    from palacio.central import central
+    conta = desconhecida(svc, fake)
+    c = central(svc, {})
+    assert len(c["agentes_um_a_um"]) == 24
+    assert c["protecoes"]["testnet"]["ordens_a_conciliar"] == len(conta.a_conciliar()) == 1
+    assert c["protecoes"]["testnet"]["protecao_falhando"] == ["BTCUSDT"]
+    assert "conta-a" not in json.dumps(c["protecoes"]) and len(c["experimentos"]) == 4
+
+
+# ---- revisão final: cópia restaurada, troca de chave, alerta velho, pendência de outro ativo ----
+def tabelas(conta):
+    return {n: conta.store.db.execute(f"SELECT * FROM {n}") for n in ("tn_ordens", "tn_execucoes")}
+
+
+def restaurar(conta, copia, carteira):
+    for nome, linhas in copia.items():
+        conta.store.db.execute(f"DELETE FROM {nome}")
+        for linha in linhas:
+            conta.store.db.execute(f"INSERT INTO {nome} VALUES ({','.join('?' * len(linha))})", tuple(linha))
+    conta.store.put("carteira", carteira)
+
+
+@pytest.mark.parametrize("caminho", ["trabalhador", "reconciliacao"])
+def test_copia_restaurada_nao_vende_de_novo(svc, fake, caminho):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    fake.precos["BTCUSDT"] = D("40000")
+    svc.testnet.vigiar()
+    assert not conta.carteira().positions
+    restaurar(conta, copia, carteira)
+    assert conta.carteira().positions
+    if caminho == "reconciliacao":
+        conta.reconciliar()
+    svc.testnet.vigiar()
+    assert len([o for o in fake.enviadas if o["side"] == "SELL"]) == 1
+    assert not conta.carteira().positions and conta.parada
+    assert "banco não registrava" in conta.store.get("halt_motivo")
+
+
+def test_copia_restaurada_sem_historico_nao_vende(svc, fake, monkeypatch):
+    conta = comprada(svc, fake)
+    monkeypatch.setattr(TestnetClient, "negocios", lambda *a: (_ for _ in ()).throw(TestnetError(503, None, "fora")))
+    fake.precos["BTCUSDT"] = D("40000")
+    svc.testnet.vigiar()
+    assert not [o for o in fake.enviadas if o["side"] == "SELL"]
+    assert conta.store.get("protecao_falhando")["BTCUSDT"]
+
+
+def test_outra_chave_e_desconexao_sao_recusadas_com_ordem_desconhecida(svc, fake):
+    conta = desconhecida(svc, fake)
+    fake.nova_conta(KB, SB)
+    with pytest.raises(ValueError, match="ordens anteriores"):
+        conta.conectar(KB, SB, "conta-a")
+    conta.conectar(KA, SA, "conta-a")  # a mesma conta continua entrando
+    with pytest.raises(ValueError):
+        conta.desconectar("conta-a")
+
+
+def test_alerta_some_quando_o_preco_volta_e_o_episodio_seguinte_e_registrado(svc, fake):
+    conta = comprada(svc, fake)
+
+    def episodios():
+        return len([e for e in conta.store.events("testnet_protecao_repetida", 50)])
+
+    normal = fake.precos["BTCUSDT"]
+    for esperado in (1, 2):
+        fake.precos["BTCUSDT"], fake.falhar = D("40000"), "rejeitar"
+        envelhecer(conta, 1000)
+        svc.testnet.vigiar()
+        assert conta.store.get("protecao_falhando") and episodios() == esperado
+        fake.precos["BTCUSDT"] = normal
+        svc.testnet.vigiar()
+        assert not conta.store.get("protecao_falhando")
+
+
+def test_pendencia_de_outro_ativo_nao_suspende_o_stop(svc, fake):
+    conta = comprada(svc, fake)
+    conta.store.db.execute("INSERT INTO tn_ordens(client_id,symbol,side,status,criada_em) VALUES "
+                           "('pqx','ETHUSDT','BUY','incerta',?)", (utcnow().isoformat(),))
+    fake.precos["BTCUSDT"] = D("40000")
+    svc.testnet.vigiar()
+    assert [o["symbol"] for o in fake.enviadas if o["side"] == "SELL"] == ["BTCUSDT"]
+
+
+def test_executada_sem_detalhe_dos_negocios_e_aplicada_depois_de_conferir(svc, fake, monkeypatch):
+    conta = comprada(svc, fake)
+    original = TestnetClient.enviar_mercado
+    monkeypatch.setattr(TestnetClient, "enviar_mercado", lambda self, *a: {**original(self, *a), "fills": []})
+    fake.precos["BTCUSDT"] = D("40000")
+    svc.testnet.vigiar()
+    assert not conta.carteira().positions
+
+
+def test_ordem_desconhecida_e_procurada_sozinha_e_o_aviso_escala(svc, fake):
+    conta = desconhecida(svc, fake)
+    conta.store.db.execute("UPDATE tn_ordens SET criada_em=? WHERE status='nao_enviada'",
+                           ((utcnow() - timedelta(minutes=45)).isoformat(),))
+    conta.store.put("procurada_BTCUSDT", None)
+    fake.precos["BTCUSDT"] = D("60000")
+    svc.testnet.vigiar()  # preço recuperado: nada a vender, mas a procura e o aviso continuam
+    assert "há mais de 30 min" in conta.store.get("protecao_falhando")["BTCUSDT"]
+    assert conta.a_conciliar()

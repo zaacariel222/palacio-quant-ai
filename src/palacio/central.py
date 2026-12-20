@@ -80,6 +80,38 @@ def _testnet(svc) -> dict:
             "evidencia": "arquivos de conta em contas/testnet (identificadores não expostos)"}
 
 
+# Datas pré-registradas (docs/finalizacao/PACOTE_IMPLANTACAO.md). É um calendário: o servidor não lê o estado das
+# sombras, que rodam fora deste serviço, e a tela precisa dizer isso.
+EXPERIMENTOS = (("Teste oficial", "2026-12-16", "2027-01-15"), ("Sombra do núcleo", "2026-12-18", "2027-01-17"),
+                ("Sombra V3", "2027-01-04", "2027-07-03"), ("Sombra B (observação)", "2027-01-11", "2027-03-12"))
+
+
+def _calendario(now: datetime) -> list[dict]:
+    hoje = now.date().isoformat()
+    return [{"nome": n, "inicio": i, "fim_minimo": f,
+             "fase": "não começou" if hoje < i else "no prazo previsto" if hoje < f else "prazo mínimo cumprido"}
+            for n, i, f in EXPERIMENTOS]
+
+
+def _agentes_um_a_um(svc) -> list[dict]:
+    return [{"nome": a["name"], "estado": a["status"], "desatualizado": bool(a.get("desatualizado")),
+             "ultima_execucao": a.get("last_run_at"), "falhas": a.get("errors_total", 0),
+             "ultima_falha": a.get("last_error_at")} for a in svc.office.snapshot()]
+
+
+def _protecoes(svc) -> dict:
+    """Só contagens e ativos; nenhum identificador de conta."""
+    out = {"sistema_parado": bool(svc.store.get("halt", False)), "liquidando": bool(svc.store.get("liquidate", False)),
+           "trabalhador_ativo": svc.worker_alive(), "testnet": None}
+    t = getattr(svc, "testnet", None)
+    if t is not None and t.disponivel:
+        contas = t.todas()
+        out["testnet"] = {"contas_paradas": sum(c.parada for c in contas),
+                          "protecao_falhando": sorted({s for c in contas for s in (c.store.get("protecao_falhando") or {})}),
+                          "ordens_a_conciliar": sum(len(c.a_conciliar()) for c in contas)}
+    return out
+
+
 def central(svc, env=None, now: datetime | None = None) -> dict:
     from palacio import aprendizado
     from palacio.painel_operacional import operational_health
@@ -109,6 +141,7 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
     alertas = [a["texto"] for a in detalhados]
     return {
         "gerado_em": now.isoformat(timespec="seconds"), "dinheiro_real": False,
+        "agentes_um_a_um": _agentes_um_a_um(svc), "protecoes": _protecoes(svc), "experimentos": _calendario(now),
         "agentes": {**op["agentes"], "aprendizado": aprendizado.desempenho_por_agente(svc.store, int(now.timestamp() * 1000))},
         "vps": _vps(),
         "disponibilidade": op["disponibilidade"], "trabalhador_pesquisa": op["trabalhador_pesquisa"],

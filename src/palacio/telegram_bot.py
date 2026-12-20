@@ -555,6 +555,9 @@ class Bot:
                     n += self.enfileirar(f"testnet:{estado}:{agora:%Y%m%d%H%M}", f"🔌 Binance Testnet: conta {estado}"
                                          + (f" — {conta.store.get('halt_motivo', '')}" if estado == "parada" else ""))
                 self._put("testnet_estado", estado)
+                for simbolo, motivo in (conta.store.get("protecao_falhando") or {}).items():
+                    n += self.enfileirar(f"protecao:{simbolo}:{motivo[:60]}:{agora:%Y%m%d%H}",
+                                         f"🛑 Testnet, proteção de {simbolo} falhando: {motivo}")
             except Exception as exc:  # noqa: BLE001
                 n += self.enfileirar(f"testnet_erro:{agora:%Y%m%d%H}", f"🔌 Binance Testnet indisponível: {type(exc).__name__}")
         # 7) consumo da IA: 50%, 80% e 100% do teto diário (uma vez por dia cada)
