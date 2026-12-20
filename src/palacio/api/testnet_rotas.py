@@ -202,6 +202,8 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
             return c.conciliar_posicao(body.symbol, principal.user_id, body.aceito_risco)
         except ValueError as exc:
             raise ErroTestnet(409, "conciliacao_recusada", str(exc)) from None
+        except (TestnetError, CofreIndisponivel) as exc:
+            raise corretora(exc) from None
 
     @router.post("/liberar-reenvio")
     def liberar_reenvio(body: Liberar, principal: Principal = Depends(user), c=Depends(conta)):

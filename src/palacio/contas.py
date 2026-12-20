@@ -131,6 +131,11 @@ class Contas:
                 log.exception("falha ao pedir a liquidação de uma carteira de conta")
         return sorted({*falhas, *self.ilegiveis})
 
+    def paradas_atuais(self) -> list[tuple[Conta, str]]:
+        """Pedidos ligados agora em cada carteira, para desfazer uma retomada interrompida."""
+        return [(conta, chave_) for _, conta in self._com_chave() for chave_ in ("halt", "liquidate")
+                if conta.store.get(chave_, False)]
+
     def retomar(self) -> dict[str, str]:
         """A retomada do servidor vale para todas as carteiras (inclusive as paradas por decisão HALT).
         Devolve as que continuaram paradas, com o motivo."""

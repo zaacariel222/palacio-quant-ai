@@ -108,13 +108,13 @@ A política de liquidação da Testnet **não foi alterada**: a parada do sistem
 
 Um revisor que não participou da implementação reprovou o commit: D1 a D5 "corrigidos em parte", com 13 defeitos
 reproduzidos, dois deles criados pela própria correção. Todos viraram teste em `tests/test_revisao_independente.py`;
-os 13 falham em `21c72ca`.
+os 13 falham em `21c72ca`. (S10 continua sem correção.)
 
 | # | Defeito | Tratamento |
 |---|---|---|
 | S1 | dois processos furavam os limites de risco | compra recusada se a carteira mudou |
 | S2 | uma conta adotava e vendia a posição de outra com a mesma chave | o identificador da ordem leva a marca da conta |
-| S3a/b | Testnet zerada: proteção desligada e compra perdida | recuo de numeração reconhecido ao reconectar; chave da tabela ampliada |
+| S3a/b | Testnet zerada: proteção desligada e compra perdida | recuo de numeração reconhecido ao reconectar **sem posição aberta**; chave da tabela ampliada |
 | S4 | stop-loss bloqueado sem saída | conciliação humana |
 | S5 | carteira por conta comprava com o sistema parado | relê a parada do sistema na gravação |
 | S6/S7 | `resume` apagava liquidação e paradas do vigia | toda parada é numerada; liquidação reaplicada |
@@ -124,7 +124,25 @@ os 13 falham em `21c72ca`.
 | S11 | histórico cortado em 500 bloqueava o stop | pede os negócios da ordem |
 | S12 | conferência lenta com banco travado | índice por ordem |
 
-Duas mudanças em testes da rodada anterior acompanham a nova chave da tabela de execuções.
+Mudanças em testes escritos na rodada anterior: dois acompanham a nova chave da tabela, um espera mais tempo pelos
+processos filhos (60 → 180 s) e um passou a substituir também o transporte da cotação pública, que ia à internet.
+
+### Segunda rodada, sobre `f17a719` (não aprovado)
+
+| # | Defeito | Tratamento |
+|---|---|---|
+| N1 | **impeditivo:** em banco já usado, saída recusada antes da atualização nunca mais era enviada | as tentativas antigas voltam a contar |
+| N2 | voltar à versão anterior quebrava o registro depois do envio | `infra/reverter_execucoes.py` (obrigatório antes de voltar) |
+| N3 | conciliar sem inconsistência vendia de novo | importa antes o que a corretora mostra; recusa se não há o que conciliar |
+| N4 | conciliar não fechava o caixa | o caixa gravado passa a valer junto com a posição |
+| N5 | zeramento sem execução local não reiniciava o marco | compara também com o marco |
+| N7/N8 | retomada recusada apagava parada ou liquidação das carteiras | restauradas |
+| N6 | Testnet zerada **com posição aberta**: não dá para reconectar nem desconectar | **não corrigido**; liquidar antes, se a chave ainda responder |
+
+Também só documentado: CLI sem `DATABASE_URL` num servidor PostgreSQL com um `palacio.db` antigo se julga liberada.
+
+**Voltar de versão:** parar API e trabalhador, rodar `python infra/reverter_execucoes.py PASTA_DAS_CONTAS_TESTNET`,
+só então subir a versão anterior. Ordens com marca da conta continuam reconhecidas pelo identificador gravado.
 
 ## Auditoria dos próprios testes
 

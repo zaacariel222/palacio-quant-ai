@@ -578,15 +578,18 @@ class Service:
         return bool(item) and (utcnow() - datetime.fromisoformat(item["at"])).total_seconds() < BEAT_LIMIT
 
     def resume(self) -> dict:
-        antes = self.store.get("halt_seq", 0)
+        antes, liquidacoes = self.store.get("halt_seq", 0), self.store.get("liquidate_seq", 0)
         problem = self.broker.reconcile()
         if problem:
             raise RuntimeError(f"não é possível retomar: {problem}")
+        ligadas = self.contas.paradas_atuais() if self.contas else []
         paradas = self.contas.retomar() if self.contas else {}  # antes: a parada do sistema ainda as cobre
         with self.store.db.transaction():
             self.store.db.serialize()
             if self.store.get("halt_seq", 0) != antes:
-                if self.contas and self.store.get("liquidate", False):
+                for conta, chave_ in ligadas:
+                    conta.store.put(chave_, True)
+                if self.contas and self.store.get("liquidate_seq", 0) != liquidacoes:
                     self.contas.pedir_liquidacao()
                 raise RuntimeError("chegou uma nova parada enquanto conferia; nada foi retomado")
             self.store.put("liquidate", False)

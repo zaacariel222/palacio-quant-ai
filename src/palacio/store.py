@@ -110,10 +110,10 @@ class Store:
         return json.loads(row[0][0]) if row else default
 
     def put(self, key: str, value) -> None:
-        if key == "halt" and value:  # toda parada, de qualquer origem, é numerada: quem retoma percebe a nova
+        if key in ("halt", "liquidate") and value:  # todo pedido é numerado: quem retoma percebe o novo
             with self.db.transaction():
                 self.db.serialize()
-                self._gravar("halt_seq", self.get("halt_seq", 0) + 1)
+                self._gravar(f"{key}_seq", self.get(f"{key}_seq", 0) + 1)
                 self._gravar(key, value)
             return
         self._gravar(key, value)

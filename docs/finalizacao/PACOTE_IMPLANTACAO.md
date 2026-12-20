@@ -74,6 +74,9 @@ Build falhar; `/health` não voltar em 5 min; cadeia de auditoria quebrada; cart
 2. Repetir a ordem acima com `PALACIO_RELEASE=pre-final` e `PALACIO_FRONT_RELEASE=pre-final`.
 3. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
 4. Antes de voltar, conciliar vendas com resultado desconhecido: o código antigo não as trata. Voltar também reabre os defeitos de parada e stop-loss.
+5. **Antes de subir a versão antiga**, com API e trabalhador parados: `python infra/reverter_execucoes.py <pasta dos bancos
+   Testnet>` (o diretório `testnet` dentro de `PALACIO_CONTAS_DIR`). Sem isso, a versão antiga envia a ordem e falha ao
+   registrá-la. Se o script recusar algum banco, não voltar essa conta sem conferir.
 
 ## Anexo: commits que mudam código de execução (ordem de aplicação)
 ```

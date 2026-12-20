@@ -1,14 +1,18 @@
 """Regressões dos defeitos que a revisão independente de 21c72ca reproduziu (S1 a S12; o S10 é limite documentado)."""
+import importlib.util
 import itertools
 import json
+import sqlite3
 from decimal import Decimal as D
+from pathlib import Path
 
 import pytest
 
 pytest.importorskip("fastapi")
 pytest.importorskip("cryptography")
 from palacio.exchange import cli  # noqa: E402
-from palacio.exchange.contas_testnet import ContasTestnet, LimitesConta  # noqa: E402
+from conftest import ROOT  # noqa: E402
+from palacio.exchange.contas_testnet import ContasTestnet, LimitesConta, _id_antigo, client_id  # noqa: E402
 from palacio.schemas import utcnow  # noqa: E402
 from palacio.vigia_trabalhador import escalar_no_servico  # noqa: E402
 from test_auditoria_externa import Atrasada, cair, vendas  # noqa: E402
@@ -218,3 +222,99 @@ def test_s12_busca_de_execucoes_por_ordem_usa_indice(svc, fake):
     conta = comprada(svc, fake)
     plano = conta.store.db.execute("EXPLAIN QUERY PLAN SELECT qty FROM tn_execucoes WHERE client_id=?", ("x",))
     assert "tn_execucoes_ordem" in plano[0][-1]
+
+
+# ---- segunda rodada da revisão (commit f17a719) ----
+def como_antes(conta):
+    """Regrava os identificadores no formato anterior (sem a marca da conta), como um banco já usado."""
+    for cid, dedupe in conta.store.db.execute("SELECT client_id, dedupe FROM tn_ordens"):
+        n, chave = 0, dedupe
+        while client_id(conta.conta, chave) != cid:
+            n += 1
+            chave = f"{dedupe}#{n}"
+        velho = _id_antigo(conta.conta, chave)
+        conta.store.db.execute("UPDATE tn_ordens SET client_id=? WHERE client_id=?", (velho, cid))
+        conta.store.db.execute("UPDATE tn_execucoes SET client_id=? WHERE client_id=?", (velho, cid))
+
+
+@pytest.mark.parametrize("liquidar", [False, True])
+def test_n1_saida_recusada_antes_da_atualizacao_continua_sendo_tentada(svc, fake, liquidar):
+    conta = comprada(svc, fake)
+    cair(fake)
+    fake.falhar = "rejeitar"
+    svc.testnet.vigiar()
+    como_antes(conta)
+    envelhecer(conta, 1000)
+    if liquidar:
+        conta.parada_emergencia("conta-a", liquidar=True)
+    antes = len(vendas(fake))
+    svc.testnet.vigiar()
+    assert len(vendas(fake)) == antes + 1 and not conta.carteira().positions
+
+
+def test_n2_reverter_o_banco_permite_gravar_como_a_versao_anterior(svc, fake):
+    conta = comprada(svc, fake)
+    caminho = Path(conta.store.db.url)
+    spec = importlib.util.spec_from_file_location("reverter", ROOT / "infra" / "reverter_execucoes.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    antes = conta.execucoes()
+    assert mod.reverter(caminho) == "revertido" and mod.reverter(caminho) == "nada a fazer"
+    nova = sqlite3.connect(caminho)  # a versão antiga sobe com os processos reiniciados
+    nova.execute("INSERT INTO tn_execucoes(trade_id,client_id,symbol) VALUES (1,'x','y') "
+                 "ON CONFLICT(trade_id) DO NOTHING")  # o SQL das versões anteriores
+    assert nova.execute("SELECT COUNT(*) FROM tn_execucoes").fetchone()[0] == len(antes) + 1
+    nova.close()
+
+
+def test_n3_conciliar_importa_o_que_a_corretora_mostra_e_nao_vende_de_novo(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    cair(fake)
+    svc.testnet.vigiar()
+    restaurar(conta, copia, carteira)
+    with pytest.raises(ValueError, match="não há o que conciliar"):
+        conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    svc.testnet.vigiar()
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+
+
+def test_n4_conciliar_fecha_o_caixa_e_a_conta_retoma(svc, fake):
+    conta = comprada(svc, fake)
+    cair(fake)
+    svc.testnet.vigiar()
+    conta.store.db.execute("DELETE FROM tn_execucoes WHERE side='SELL'")
+    assert not conta.reconciliar()["ok"]
+    conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    conta.retomar("conta-a")
+    assert not conta.parada and conta.reconciliar()["ok"]
+
+
+def test_n5_testnet_zerada_sem_execucoes_locais_reinicia_o_marco(svc, fake):
+    fake.contas[KA]["ordens"].append({
+        "symbol": "BTCUSDT", "orderId": 5000, "clientOrderId": "manual", "status": "FILLED", "executedQty": "0.001",
+        "side": "BUY", "fills": [{"price": "50000", "qty": "0.001", "commission": "0", "commissionAsset": "BTC",
+                                  "tradeId": 5000}]})
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    zerar_testnet(fake, 1)
+    conta.desconectar("conta-a")
+    conta.conectar(KA, SA, "conta-a")
+    assert conta.store.get("marco_BTCUSDT") == 0
+
+
+def test_n7_n8_retomada_recusada_devolve_a_parada_e_a_liquidacao_das_carteiras(svc, monkeypatch):
+    conta = svc.contas.de("conta-a")
+    svc.emergency_stop("antes")
+    conta.store.put("halt", True)
+    original = svc.contas.retomar
+
+    def retomar():
+        svc.emergency_stop("nova", True)
+        r = original()
+        svc.store.put("liquidate", False)  # o trabalhador já consumiu o pedido do sistema
+        return r
+
+    monkeypatch.setattr(svc.contas, "retomar", retomar)
+    with pytest.raises(RuntimeError, match="nova parada"):
+        svc.resume()
+    assert conta.store.get("halt") is True and conta.store.get("liquidate") is True
