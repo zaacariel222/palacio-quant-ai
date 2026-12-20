@@ -194,6 +194,15 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
         except ValueError as exc:
             raise ErroTestnet(409, "retomada_bloqueada", str(exc)) from None
 
+    @router.post("/conciliar-posicao")
+    def conciliar_posicao(body: Liberar, principal: Principal = Depends(user), c=Depends(conta)):
+        """Histórico que não fecha: depois de conferir na corretora, a posição gravada passa a valer."""
+        com_2fa(principal)
+        try:
+            return c.conciliar_posicao(body.symbol, principal.user_id, body.aceito_risco)
+        except ValueError as exc:
+            raise ErroTestnet(409, "conciliacao_recusada", str(exc)) from None
+
     @router.post("/liberar-reenvio")
     def liberar_reenvio(body: Liberar, principal: Principal = Depends(user), c=Depends(conta)):
         """Depois de conferir na corretora que a venda desconhecida NÃO foi executada."""

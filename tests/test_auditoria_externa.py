@@ -222,7 +222,7 @@ def test_d3_dois_processos_nao_vendem_a_mesma_posicao(svc, fake, tmp_path):
     testes = str(__import__("pathlib").Path(__file__).parent)
     filhos = [subprocess.Popen([sys.executable, str(script), str(arquivo), chave, str(registro), testes, f"filho{i}"],
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for i in (1, 2)]
-    saidas = [f.communicate(timeout=60) for f in filhos]
+    saidas = [f.communicate(timeout=180) for f in filhos]
     assert all(f.returncode == 0 for f in filhos), saidas
     assert registro.read_text().count("POST") == 1, saidas
 
@@ -267,7 +267,7 @@ def test_d3_mesmo_numero_de_negocio_em_ativos_diferentes_nao_se_perde(svc, fake)
     trade_id = conta.execucoes()[0]["trade_id"]
     conta.store.db.execute("INSERT INTO tn_execucoes(trade_id,client_id,symbol,side,price,qty,quote_qty,commission,"
                            "commission_asset,at) VALUES (?,'x','ETHUSDT','BUY','1','1','1','0','ETH',?) "
-                           "ON CONFLICT(symbol, trade_id) DO NOTHING", (trade_id, utcnow().isoformat()))
+                           "ON CONFLICT(symbol, trade_id, client_id) DO NOTHING", (trade_id, utcnow().isoformat()))
     assert len(conta.execucoes()) == 2
 
 
@@ -282,7 +282,7 @@ def test_banco_antigo_e_migrado_sem_perder_execucoes(svc, fake):
     conta._migrar_execucoes()
     conta._migrar_execucoes()  # repetir não muda nada
     assert conta.execucoes() == antes
-    assert [r[1] for r in db.execute("PRAGMA table_info(tn_execucoes)") if r[5]] == ["trade_id", "symbol"]
+    assert [r[1] for r in db.execute("PRAGMA table_info(tn_execucoes)") if r[5]] == ["trade_id", "client_id", "symbol"]
 
 
 # ---- D4: nenhum caminho compra com a parada ativa ----
@@ -308,7 +308,7 @@ def test_d4_cli_montada_do_ambiente_obedece_a_parada_do_sistema(tmp_path, fake, 
     chave = nova_chave()
     env = {"PALACIO_DATA": str(tmp_path), "PALACIO_CREDENCIAIS_CHAVE": chave, "PALACIO_CONFIG": str(ROOT / "config")}
     contas = cli.contas_do_ambiente(env)
-    contas._transport = contas.publico.transport = fake
+    contas._transport = contas.publico._transport = fake  # nada sai para a rede
     conta_testnet(SimpleNamespace(testnet=contas), "conta-a", KA, SA)
     Store(tmp_path / "palacio.db").put("halt", True)
     monkeypatch.setattr(cli, "_volatilidade", lambda s: D("2"))

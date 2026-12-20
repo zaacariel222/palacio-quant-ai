@@ -6,10 +6,10 @@ produção. **A produção (`82f58e3`) continua sem estas correções.**
 
 | Achado | Veredito | Situação na branch |
 |---|---|---|
-| D1 restauração de backup | **confirmado** | corrigido, com limite descrito abaixo |
-| D2 venda duplicada | **confirmado** | reenvio automático não existe; liberação manual continua sendo um risco assumido |
+| D1 restauração de backup | **confirmado** | corrigido nos casos testados; há limites descritos abaixo |
+| D2 venda duplicada | **confirmado** | não há reenvio automático; liberar e conciliar à mão continuam sendo riscos assumidos |
 | D3 concorrência | **confirmado** | corrigido para processos no mesmo servidor |
-| D4 parada global | **confirmado** | corrigido; ordem já em voo não pode ser desfeita |
+| D4 parada global | **confirmado** | corrigido nos caminhos testados; ordem já em voo não pode ser desfeita |
 | D5 stop-loss | **confirmado como risco** (não há proteção na corretora) | janela reduzida; risco permanece |
 
 Como repetir: `pytest tests/test_auditoria_externa.py`. Sobre o código anterior (`d7f17e0`), 22 dos 27 testes então
@@ -32,7 +32,13 @@ antes guardam comportamentos que já estavam certos.
   * conta conectada antes desta versão, sem nenhuma execução gravada: o ponto de partida é o primeiro histórico visto,
     então uma cópia anterior à primeira compra não é detectada;
   * a consulta traz no máximo os negócios mais recentes que a corretora devolve por padrão (500 na Binance);
-  * a Testnet é zerada periodicamente e a numeração recomeça: depois disso, reconectar a conta.
+  * a Testnet é zerada periodicamente e a numeração recomeça: reconectar a conta reconhece o recuo; sem reconectar, a
+    detecção de cópia fica desligada.
+  * ordem de outra instalação que use a mesma chave e o mesmo identificador de conta é tratada como desta conta: não
+    usar a mesma chave da Testnet em dois servidores.
+* **Saída quando a conta bloqueia:** posição que o histórico não explica, ou ordem antiga sem dono, suspende a venda
+  daquele ativo (inclusive o stop-loss). `conciliar-posicao` (2FA, risco declarado, saldo conferido) faz a posição
+  gravada passar a valer. Se ela já tiver sido vendida, será vendida de novo.
 * **Depois de restaurar um backup:** manter o trabalhador parado, conferir as ordens na corretora e só então iniciar.
 
 ## D2: venda duplicada
@@ -55,10 +61,12 @@ antes guardam comportamentos que já estavam certos.
   2 ordens enviadas. Resposta atrasada rebaixava uma ordem já aplicada.
 * **Causa:** `threading.RLock` só vale dentro de um processo; a decisão era tomada fora da transação que gravava.
 * **Correção:** tudo é relido dentro da transação de escrita (`BEGIN IMMEDIATE`); mudanças de estado só partem dos
-  estados esperados; ordem aplicada não muda mais; comparação e alerta também em transação.
+  estados esperados; ordem aplicada não muda mais; comparação e alerta também em transação; na compra, se a carteira
+  mudou desde a avaliação do risco, a ordem é recusada.
 * **Testes:** `test_d3_*` (dois processos reais; queda no meio da aplicação). Remover de propósito cada proteção
   (8 alterações) faz ao menos um teste falhar.
-* **Risco residual:** vale para API e trabalhador no mesmo servidor sobre o mesmo arquivo SQLite. Dois servidores com
+* **Risco residual:** vale para API e trabalhador no mesmo servidor sobre o mesmo arquivo SQLite; a ordem de travas no PostgreSQL entre
+  parada e retomada foi alinhada, sem teste que reproduza o impasse. Dois servidores com
   cópias separadas não são suportados.
 
 ## D4: parada global
@@ -96,6 +104,28 @@ A política de liquidação da Testnet **não foi alterada**: a parada do sistem
 * **Risco residual:** com servidor ou rede fora, a posição fica sem proteção. Venda desconhecida que nunca aparece deixa
   o ativo sem stop-loss até uma pessoa decidir.
 
+## Revisão independente de `21c72ca` e correções
+
+Um revisor que não participou da implementação reprovou o commit: D1 a D5 "corrigidos em parte", com 13 defeitos
+reproduzidos, dois deles criados pela própria correção. Todos viraram teste em `tests/test_revisao_independente.py`;
+os 13 falham em `21c72ca`.
+
+| # | Defeito | Tratamento |
+|---|---|---|
+| S1 | dois processos furavam os limites de risco | compra recusada se a carteira mudou |
+| S2 | uma conta adotava e vendia a posição de outra com a mesma chave | o identificador da ordem leva a marca da conta |
+| S3a/b | Testnet zerada: proteção desligada e compra perdida | recuo de numeração reconhecido ao reconectar; chave da tabela ampliada |
+| S4 | stop-loss bloqueado sem saída | conciliação humana |
+| S5 | carteira por conta comprava com o sistema parado | relê a parada do sistema na gravação |
+| S6/S7 | `resume` apagava liquidação e paradas do vigia | toda parada é numerada; liquidação reaplicada |
+| S8 | ordem liberada não procurada em conta sem marco | procurada |
+| S9 | CLI com pasta errada se julgava liberada | considera parado |
+| S10 | muitos negócios manuais atrasam o primeiro stop | **não corrigido** (uma consulta por ordem, só na primeira vez) |
+| S11 | histórico cortado em 500 bloqueava o stop | pede os negócios da ordem |
+| S12 | conferência lenta com banco travado | índice por ordem |
+
+Duas mudanças em testes da rodada anterior acompanham a nova chave da tabela de execuções.
+
 ## Auditoria dos próprios testes
 
 Subagente independente, sobre `d7f17e0`: nenhuma asserção afrouxada ou `skip` acrescentado no histórico. Defeitos:
@@ -113,6 +143,6 @@ Subagente independente, sobre `d7f17e0`: nenhuma asserção afrouxada ou `skip` 
 Mudança de desenho anterior, registrada: uma venda desconhecida passou a bloquear a proteção daquele ativo até uma
 pessoa liberar (antes havia reenvio automático).
 
-## Revisão independente do commit congelado
+## Revisão do código corrigido depois de `21c72ca`
 
-PENDENTE.
+PENDENTE. Nada acima está aprovado por revisão independente enquanto este item não for preenchido.

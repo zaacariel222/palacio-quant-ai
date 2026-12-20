@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from palacio.autonomo.incidentes import MemoriaIncidentes
+from palacio.incidentes import MemoriaIncidentes
 
 log = logging.getLogger(__name__)
 # segundos sem progresso. O ciclo principal mantém o prazo antigo; a thread do stop-loss tem prazo curto.

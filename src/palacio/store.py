@@ -110,6 +110,15 @@ class Store:
         return json.loads(row[0][0]) if row else default
 
     def put(self, key: str, value) -> None:
+        if key == "halt" and value:  # toda parada, de qualquer origem, é numerada: quem retoma percebe a nova
+            with self.db.transaction():
+                self.db.serialize()
+                self._gravar("halt_seq", self.get("halt_seq", 0) + 1)
+                self._gravar(key, value)
+            return
+        self._gravar(key, value)
+
+    def _gravar(self, key: str, value) -> None:
         self.db.execute("INSERT INTO state(key, value) VALUES (?,?) ON CONFLICT(key) "
                         "DO UPDATE SET value=excluded.value", (key, json.dumps(value, default=str)))
 

@@ -61,6 +61,8 @@ def _parada_do_sistema(env):
     def parado() -> bool:
         try:
             url = env.get("DATABASE_URL", "")
+            if not url and not (Path(env.get("PALACIO_DATA", "data")) / "palacio.db").is_file():
+                return True  # pasta errada: não cria um banco vazio para concluir que "não está parado"
             store = Store(Database(url)) if url else Store(Path(env.get("PALACIO_DATA", "data")) / "palacio.db")
             try:
                 return bool(store.get("halt", False))

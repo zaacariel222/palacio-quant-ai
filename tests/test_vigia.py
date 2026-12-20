@@ -8,7 +8,8 @@ pytest.importorskip("fastapi")
 pytest.importorskip("cryptography")
 
 from palacio.autonomo.incidentes import MemoriaIncidentes  # noqa: E402
-from palacio.recuperacao_operacional import Recuperador, resumo_incidentes  # noqa: E402
+from palacio.autonomo.operacional import Recuperador, ligar  # noqa: E402
+from palacio.incidentes import resumo_incidentes  # noqa: E402
 from palacio.vigia_trabalhador import PRAZOS, Vigia, escalar_no_servico  # noqa: E402
 from test_fase10_testnet import fake, svc  # noqa: E402,F401
 
@@ -151,3 +152,10 @@ def test_disco_memoria_e_orcamento_so_viram_incidente_para_uma_pessoa(svc, tmp_p
     resultados = rec.passo()
     assert len(resultados) == 3 and not any(r.resolvido for r in resultados)
     assert svc.store.get("halt", False) == antes and svc.gateway.cost_ceiling == 0.5
+
+
+def test_o_servico_oficial_nao_liga_a_autorrecuperacao_sozinho(svc, tmp_path, monkeypatch):
+    assert svc.recuperador is None
+    monkeypatch.setenv("PALACIO_INCIDENTES_DB", str(tmp_path / "l.db"))
+    ligar(svc)
+    assert isinstance(svc.recuperador, Recuperador) and svc.store.get("autorrecuperacao_ativa") is True

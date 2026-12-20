@@ -89,7 +89,8 @@ PostgreSQL e Redis usam `PALACIO_TEST_DATABASE_URL`/`PALACIO_TEST_REDIS_URL`, de
 * **Vigia do trabalhador** (`vigia_trabalhador.py`): ciclo principal (900 s) e thread do stop-loss (300 s); no máximo 3
   reinícios por hora (esperas 0, 60 e 300 s) e 6 por dia; depois disso não reinicia, bloqueia compras e pede uma pessoa.
   Ao assumir, concilia antes de operar. Nenhuma ordem é reenviada pelo vigia.
-* **Central de autorrecuperação** (`recuperacao_operacional.py`): desligada por padrão (`PALACIO_AUTORRECUPERACAO=1`).
+* **Central de autorrecuperação** (`autonomo/operacional.py`): continua experimental e **fora do trabalhador oficial**.
+  Só age se ele for iniciado por `python -m palacio.autonomo.operacional`; o serviço oficial não a importa.
 
 ## 7. Classificação das falhas (branch experimental)
 

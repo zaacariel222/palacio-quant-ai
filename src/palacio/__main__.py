@@ -16,8 +16,18 @@ from palacio.service import BEAT_LIMIT, JsonFormatter, Service
 
 
 
-def run_worker() -> int:
+def configurar_logs() -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter())
+    logging.basicConfig(level=logging.INFO, handlers=[handler])
+
+
+def run_worker(preparar=None) -> int:
+    """`preparar(service)`: ponto onde um lançador experimental anexa o que o código oficial não importa."""
     service = Service()
+    service.store.put("autorrecuperacao_ativa", False)
+    if preparar:
+        preparar(service)
     service.bus.start()
     for name in (signal.SIGTERM, signal.SIGINT):
         signal.signal(name, lambda *_: service.stop())
@@ -59,9 +69,7 @@ def main() -> int:
     adicionar_comandos(commands)
     args = parser.parse_args()
 
-    handler = logging.StreamHandler()
-    handler.setFormatter(JsonFormatter())
-    logging.basicConfig(level=logging.INFO, handlers=[handler])
+    configurar_logs()
 
     if args.command.startswith("testnet-"):
         from palacio.exchange.cli import executar

@@ -60,6 +60,7 @@ class SimulatedBroker:
         self._store = store or Store()
         self._capital, self._guard, self._on_order = cash, guard, on_order
         self._lock = threading.RLock()
+        self.parada_externa: Callable[[], bool] = lambda: False  # parada do sistema, para carteiras de conta
         self.reload()
 
     # ---- estado ----
@@ -175,7 +176,7 @@ class SimulatedBroker:
 
             with self._store.db.transaction():
                 self._store.db.serialize()
-                if decision.action is Action.BUY and self._store.get("halt", False):  # parada que chegou agora
+                if decision.action is Action.BUY and (self._store.get("halt", False) or self.parada_externa()):  # parada que chegou agora
                     return self._refused(decision, refuse("parada de emergência"), origin)
                 self._store.add_order(decision, "executada", (), origin, now.isoformat())
                 self._store.add_fill(fill.model_dump(mode="json"))

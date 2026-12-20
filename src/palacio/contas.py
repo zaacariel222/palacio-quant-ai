@@ -93,6 +93,7 @@ class Contas:
                 d = self._ajustar(decision, conta, quotes, equity_sistema)
                 if d is None:
                     continue
+                conta.broker.parada_externa = parado
                 _, fill = conta.broker.execute(d, quotes, now, origin="conselho")
                 feitas += fill is not None
             except Exception:  # uma carteira com problema não impede as outras

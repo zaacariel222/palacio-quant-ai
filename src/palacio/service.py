@@ -15,8 +15,6 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
-from palacio.recuperacao_operacional import Recuperador
-from palacio.vigia_trabalhador import abrir_memoria
 from palacio.agents.registry import load_agents
 from palacio.ai.gateway import Gateway
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
@@ -128,7 +126,7 @@ class Service:
         self.errors: dict[str, str] = {}
         self._stop = threading.Event()
         self.monitor_progress = time.monotonic()
-        self.recuperador = None  # experimental: ligado por PALACIO_AUTORRECUPERACAO=1
+        self.recuperador = None  # anexado de fora (experimental), nunca criado aqui
         self.last_progress = time.monotonic()
         self._protect_error = ""
         self._ilegiveis: set[str] = set()
@@ -485,8 +483,6 @@ class Service:
                     self.stream.start()
                 self.conciliar_ao_assumir()
                 self.last_progress = self.monitor_progress = time.monotonic()
-                if os.environ.get("PALACIO_AUTORRECUPERACAO") == "1":
-                    self.recuperador = Recuperador(self, abrir_memoria())
                 monitor = threading.Thread(target=self._monitor, daemon=True, name="vigilancia")
                 monitor.start()
                 try:
@@ -551,8 +547,8 @@ class Service:
     def emergency_stop(self, by: str = "servidor", liquidate: bool = False) -> dict:
         """Bloqueia compras já. Com `liquidate`, o trabalhador encerra as posições simuladas."""
         with self.store.db.transaction():
+            self.store.db.serialize()  # mesma ordem de travas do `resume` (PostgreSQL)
             self.store.put("halt", True)
-            self.store.put("halt_seq", self.store.get("halt_seq", 0) + 1)
             if liquidate:
                 self.store.put("liquidate", True)
             self.store.log("emergency_stop", {"at": utcnow().isoformat(), "by": by, "liquidate": liquidate})
@@ -586,13 +582,15 @@ class Service:
         problem = self.broker.reconcile()
         if problem:
             raise RuntimeError(f"não é possível retomar: {problem}")
+        paradas = self.contas.retomar() if self.contas else {}  # antes: a parada do sistema ainda as cobre
         with self.store.db.transaction():
             self.store.db.serialize()
             if self.store.get("halt_seq", 0) != antes:
+                if self.contas and self.store.get("liquidate", False):
+                    self.contas.pedir_liquidacao()
                 raise RuntimeError("chegou uma nova parada enquanto conferia; nada foi retomado")
             self.store.put("liquidate", False)
             self.store.put("halt", False)
-        paradas = self.contas.retomar() if self.contas else {}
         self.store.log("resume", {"at": utcnow().isoformat(), "carteiras_paradas": len(paradas)})
         return {"halted": False, "carteiras_paradas": paradas}
 

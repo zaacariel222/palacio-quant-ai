@@ -1,5 +1,6 @@
 """Central de autorrecuperação (Fase 24-O) ligada a ações reais do trabalhador. EXPERIMENTAL e desligada por padrão
-(`PALACIO_AUTORRECUPERACAO=1`).
+O código oficial NÃO importa este módulo: para usá-la, o trabalhador é iniciado por aqui
+(`python -m palacio.autonomo.operacional`), no lugar de `python -m palacio worker`.
 
 Só ações reversíveis e sem efeito financeiro: testar o banco, recriar o fluxo de preços, pedir um ciclo (que não
 repete decisão do mesmo candle) e destravar agente "trabalhando". Disco, memória, backup, orçamento e ordem com
@@ -13,6 +14,7 @@ import time
 from pathlib import Path
 
 from palacio.autonomo.autorrecuperacao import Autorrecuperacao, Procedimento, Sintoma
+from palacio.vigia_trabalhador import abrir_memoria
 
 log = logging.getLogger(__name__)
 INTERVALO_S = 60
@@ -108,23 +110,14 @@ class Recuperador:
         return feitos
 
 
-def resumo_incidentes(caminho: Path, limite: int = 20) -> dict | None:
-    """Leitura para o painel. None = nenhum registro neste servidor (não quer dizer que não houve falha)."""
-    import sqlite3
-    if not Path(caminho).is_file():
-        return None
-    db = sqlite3.connect(f"file:{Path(caminho).as_posix()}?mode=ro", uri=True)
-    try:
-        linhas = db.execute(
-            "SELECT i.aberto_em, i.agente, i.causa, i.severidade, "
-            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.procedimento NOT IN ('-','detectar','escalar','observar') AND t.resultado<>'recusado'), "
-            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.resultado='ok' AND t.procedimento<>'reiniciar_processo'), "
-            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.resultado='ok' AND t.procedimento='reiniciar_processo') "
-            "FROM incidentes i ORDER BY i.id DESC LIMIT ?", (limite,)).fetchall()
-    finally:
-        db.close()
-    itens = [{"em": em, "componente": ag, "causa": causa, "gravidade": grav, "tentativas": n,
-              # reiniciar não prova que voltou: só a validação posterior conta como resolvido
-              "situacao": "resolvido" if ok else "reiniciado, sem confirmação" if re else "pendente"}
-             for em, ag, causa, grav, n, ok, re in linhas]
-    return {"itens": itens, "pendentes": sum(i["situacao"] == "pendente" for i in itens)}
+def ligar(service) -> None:
+    """Anexa a autorrecuperação a um trabalhador oficial já montado."""
+    service.recuperador = Recuperador(service, abrir_memoria())
+    service.store.put("autorrecuperacao_ativa", True)
+
+
+if __name__ == "__main__":
+    from palacio.__main__ import configurar_logs, run_worker
+
+    configurar_logs()
+    raise SystemExit(run_worker(ligar))
