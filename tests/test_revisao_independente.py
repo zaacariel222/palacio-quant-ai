@@ -318,3 +318,51 @@ def test_n7_n8_retomada_recusada_devolve_a_parada_e_a_liquidacao_das_carteiras(s
     with pytest.raises(RuntimeError, match="nova parada"):
         svc.resume()
     assert conta.store.get("halt") is True and conta.store.get("liquidate") is True
+
+
+# ---- terceira rodada da revisão (commit 414acf9) ----
+def carregar_reversor():
+    spec = importlib.util.spec_from_file_location("reverter", ROOT / "infra" / "reverter_execucoes.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_r2_reversor_nao_diz_sucesso_em_pasta_errada(svc, fake, tmp_path):
+    mod = carregar_reversor()
+    conta = comprada(svc, fake)
+    pasta = Path(conta.store.db.url).parent
+    assert mod.principal(tmp_path / "nao-existe") == 1
+    (tmp_path / "vazia").mkdir()
+    assert mod.principal(tmp_path / "vazia") == 1
+    assert mod.principal(pasta.parent) == 1  # pasta `contas` em vez de `contas/testnet`
+    assert mod.principal(pasta) == 0
+
+
+def test_p5_reversor_avisa_sobre_conciliacao_de_caixa(svc, fake):
+    conta = comprada(svc, fake)
+    conta.store.put("ajuste_caixa", "-12.5")
+    assert carregar_reversor().principal(Path(conta.store.db.url).parent) == 1
+
+
+def test_p1_conciliar_importa_a_venda_que_vem_depois_de_uma_ordem_antiga(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    fake.contas[KA]["ordens"].append({  # ordem antiga sem dono, anterior à venda que ficou fora da cópia
+        "symbol": "BTCUSDT", "orderId": 9, "clientOrderId": "pq" + "c" * 32, "status": "FILLED",
+        "executedQty": "0.001", "side": "BUY",
+        "fills": [{"price": "50000", "qty": "0.001", "commission": "0", "commissionAsset": "BTC", "tradeId": 500000}]})
+    fake._ids = itertools.count(600000)
+    fake.falhar = None
+    cair(fake)
+    conta.store.put("marco_BTCUSDT", 10**7)  # o trabalhador não vê a ordem antiga e vende
+    svc.testnet.vigiar()
+    restaurar(conta, copia, carteira)
+    conta.store.put("marco_BTCUSDT", 0)
+    antes = len(vendas(fake))
+    try:
+        conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    except ValueError:
+        pass
+    svc.testnet.vigiar()
+    assert len(vendas(fake)) == antes and not conta.carteira().positions

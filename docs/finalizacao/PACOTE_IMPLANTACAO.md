@@ -70,13 +70,22 @@ Sempre com os cinco arquivos (`docker-compose.yml`, `infra/docker-compose.vps.ym
 Build falhar; `/health` não voltar em 5 min; cadeia de auditoria quebrada; carteira ou posição diferente; ordem repetida; erro em laço no trabalhador; memória disponível abaixo de 1 GB.
 
 ## Rollback (meta: 10 min, estimada, não medida)
-1. `git checkout 82f58e3` (o arquivo `release.yml` não existe lá: copiá-lo antes para fora do repositório).
-2. Repetir a ordem acima com `PALACIO_RELEASE=pre-final` e `PALACIO_FRONT_RELEASE=pre-final`.
-3. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
-4. Antes de voltar, conciliar vendas com resultado desconhecido: o código antigo não as trata. Voltar também reabre os defeitos de parada e stop-loss.
-5. **Antes de subir a versão antiga**, com API e trabalhador parados: `python infra/reverter_execucoes.py <pasta dos bancos
-   Testnet>` (o diretório `testnet` dentro de `PALACIO_CONTAS_DIR`). Sem isso, a versão antiga envia a ordem e falha ao
-   registrá-la. Se o script recusar algum banco, não voltar essa conta sem conferir.
+Nesta ordem. A versão antiga **não pode subir** antes do passo 3: ela enviaria a ordem e falharia ao registrá-la.
+1. Antes de trocar o código, guardar fora do repositório o que não existe em `82f58e3`:
+   `cp infra/reverter_execucoes.py infra/docker-compose.release.yml /root/rollback/`
+2. Conciliar vendas com resultado desconhecido (o código antigo não as trata) e parar quem grava nos bancos:
+   `docker compose <os cinco -f> stop api worker telegram backup-contas`
+3. Reverter os bancos Testnet, que estão no volume de dados (nome em `docker volume ls`, termina em `palacio-data`):
+   ```bash
+   docker run --rm -v <VOLUME>:/app/data -v /root/rollback/reverter_execucoes.py:/tmp/reverter.py:ro \
+     --entrypoint python palacio-quant-ai:pre-final /tmp/reverter.py /app/data/contas/testnet
+   ```
+   Seguir só se terminar sem erro e listar as contas como `revertido` ou `nada a fazer`. `ERRO`, `NÃO REVERTIDO` ou
+   `AVISO`: não subir a versão antiga para essa conta sem resolver.
+4. `git checkout 82f58e3` e repetir a ordem acima com `PALACIO_RELEASE=pre-final` e `PALACIO_FRONT_RELEASE=pre-final`.
+5. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
+
+Voltar reabre os defeitos de parada e stop-loss. **Este roteiro não foi ensaiado** (não há Docker no PC do fundador).
 
 ## Anexo: commits que mudam código de execução (ordem de aplicação)
 ```

@@ -141,8 +141,19 @@ processos filhos (60 → 180 s) e um passou a substituir também o transporte da
 
 Também só documentado: CLI sem `DATABASE_URL` num servidor PostgreSQL com um `palacio.db` antigo se julga liberada.
 
-**Voltar de versão:** parar API e trabalhador, rodar `python infra/reverter_execucoes.py PASTA_DAS_CONTAS_TESTNET`,
-só então subir a versão anterior. Ordens com marca da conta continuam reconhecidas pelo identificador gravado.
+**Voltar de versão:** seguir o rollback de `PACOTE_IMPLANTACAO.md` (reverter os bancos antes de subir a versão antiga;
+**não ensaiado**).
+
+### Terceira rodada, sobre `414acf9`
+
+Sem impeditivo para entrega como experimental. Não achou caminho em que atualizar um banco usado deixe a posição sem
+stop-loss. Achados tratados: o roteiro de rollback não funcionava como escrito (R1); o script dizia sucesso em pasta
+errada (R2) e não avisava sobre conciliação de caixa (P5); conciliar parava na primeira ordem antiga e podia vender de
+novo (P1).
+
+**Não corrigido (P2):** venda antiga de outra instalação com a mesma chave é descontada da posição na conciliação, e as
+moedas ficam na corretora sem stop-loss. Não compartilhar a chave entre instalações. **Não verificado:** histórico de
+negócios atrasado no momento de reconectar poderia ser tomado por zeramento.
 
 ## Auditoria dos próprios testes
 

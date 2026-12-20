@@ -628,10 +628,11 @@ class ContaTestnet:
         self.store.put(f"marco_{symbol}", ultimo)
         self.store.put(f"alheias_{symbol}", [])
 
-    def _recuperar(self, symbol: str) -> bool:
+    def _recuperar(self, symbol: str, revisando: bool = False) -> bool:
         """Confere o histórico da corretora ANTES de qualquer ordem. Ordem DESTA conta que o banco não registra (cópia
         restaurada) ou que foi liberada como não executada e aparece depois é registrada e a conta é parada.
-        False = não deu para conferir. Limite: se a corretora ainda não mostra a ordem, nada aqui a descobre."""
+        False = não deu para conferir. Limite: se a corretora ainda não mostra a ordem, nada aqui a descobre.
+        `revisando`: a conciliação humana vai tratar as ordens antigas sem dono; qualquer outra falha continua False."""
         local, marco = self._ultimo_local(symbol), self.store.get(f"marco_{symbol}")
         liberadas = {r[0]: r[1] for r in self.store.db.execute(
             "SELECT client_id, dedupe FROM tn_ordens WHERE symbol=? AND status='liberada'", (symbol,))}
@@ -641,7 +642,7 @@ class ContaTestnet:
             if marco is None and not local:  # conta anterior a este marco e sem histórico: o de agora é o ponto de partida
                 marco = max((int(t["id"]) for t in negocios), default=0)
                 self.store.put(f"marco_{symbol}", marco)
-            piso = max(local, marco or 0)
+            piso, sem_dono = max(local, marco or 0), False
             candidatas = negocios if liberadas else [t for t in negocios if int(t["id"]) > piso]
             for order_id, ordem in list(self._nao_registradas(client, symbol, candidatas)):
                 cid = ordem["clientOrderId"]
@@ -656,9 +657,11 @@ class ContaTestnet:
                 elif not any(int(t["id"]) > piso for t in dela):
                     continue
                 elif "-" not in cid:  # formato antigo não diz de quem é: não adota nem vende por cima
-                    if not self.parada:
-                        self.parar(f"{symbol}: {SEM_DONO}")
-                    return False
+                    if not revisando:
+                        sem_dono = True
+                        if not self.parada:
+                            self.parar(f"{symbol}: {SEM_DONO}")
+                    continue  # as ordens desta conta que vierem depois ainda precisam ser importadas
                 elif not cid.startswith(f"{PREFIXO}{_marca(self.conta)}-"):
                     self.store.put(f"alheias_{symbol}",
                                    sorted({*(self.store.get(f"alheias_{symbol}") or []), order_id}))
@@ -671,7 +674,7 @@ class ContaTestnet:
                 if ordem.get("status") not in FINAIS or not self._completos(ordem, dela):
                     return False
                 self._importar(cid, symbol, ordem, dela, motivo)
-            return True
+            return not sem_dono
         except (TestnetError, CofreIndisponivel):
             return False
 
@@ -693,9 +696,10 @@ class ContaTestnet:
             if any(o["symbol"] == symbol for o in self._pendentes() + self.a_conciliar()):
                 raise ValueError("há ordem sem resultado neste ativo: resolva-a antes")
             client = self.cliente()
-            conferido = self._recuperar(symbol)  # importa o que for desta conta antes de qualquer ajuste
+            # importa o que for desta conta antes de qualquer ajuste
+            conferido = self._recuperar(symbol, revisando=True)
             antigas = self._antigas_sem_dono(client, symbol)
-            if not conferido and not antigas:
+            if not conferido:
                 raise ValueError("não deu para conferir o histórico na corretora; nada foi alterado")
             vendidas = sum((Decimal(o.get("executedQty") or "0") for o in antigas if o.get("side") == "SELL"), ZERO)
             saldo = self._saldo(client, symbol)
