@@ -92,7 +92,8 @@ antiga=$(git rev-parse --verify "$VERSAO_ANTIGA^{commit}") || morrer "commit $VE
 w=$(conteiner worker)
 if [ -n "$w" ]; then
   docker inspect -f '{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Name}}{{end}}{{end}}' "$w" > "$GUARDA/volume"
-  atual=$(etiqueta api)
+  atual=$(etiqueta worker)  # numa implantação interrompida, a api pode ainda ser a antiga
+  [ "$atual" != "$ANTIGA_TAG" ] || atual=$(etiqueta api)
   front=$(etiqueta frontend)
   if [ -n "$atual" ] && [ "$atual" != "$ANTIGA_TAG" ]; then
     echo "$atual" > "$GUARDA/imagem_atual"

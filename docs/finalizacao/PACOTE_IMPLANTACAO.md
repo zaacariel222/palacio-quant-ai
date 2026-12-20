@@ -69,31 +69,38 @@ Sempre com os cinco arquivos (`docker-compose.yml`, `infra/docker-compose.vps.ym
 ## Interromper se
 Build falhar; `/health` não voltar em 5 min; cadeia de auditoria quebrada; carteira ou posição diferente; ordem repetida; erro em laço no trabalhador; memória disponível abaixo de 1 GB.
 
-## Rollback (meta: 10 min, estimada, não medida)
-Nesta ordem. A versão antiga **não pode subir** antes do passo 3: ela enviaria a ordem e falharia ao registrá-la.
-1. Antes de trocar o código, guardar fora do repositório o que não existe em `82f58e3`:
-   `mkdir -p /root/rollback && cp infra/reverter_execucoes.py infra/docker-compose.release.yml /root/rollback/`
-   e definir, na mesma sessão de terminal usada até o fim (o `release.yml` exige as duas em qualquer comando):
-   `export PALACIO_RELEASE=pre-final PALACIO_FRONT_RELEASE=pre-final`
-2. Conciliar vendas com resultado desconhecido (o código antigo não as trata) e parar quem grava nos bancos:
-   `docker compose <os cinco -f> stop api worker telegram backup-contas`
-3. Reverter os bancos Testnet, que estão no volume de dados (nome em `docker volume ls`, termina em `palacio-data`):
-   ```bash
-   docker run --rm -v <VOLUME>:/app/data -v /root/rollback/reverter_execucoes.py:/tmp/reverter.py:ro \
-     --entrypoint python palacio-quant-ai:pre-final /tmp/reverter.py /app/data/contas/testnet
-   ```
-   Cada conta precisa aparecer como `revertido` ou `nada a fazer`.
-   * `ERRO` ou `NÃO REVERTIDO` (nessas contas nada mudou): **não** subir a versão antiga. Religar a versão atual
-     (`docker compose <os cinco -f> up -d --no-build --no-deps api worker telegram backup-contas`) para o stop-loss
-     voltar, e só então investigar. Se outras contas já tinham sido revertidas, a versão atual as migra de novo ao abrir.
-   * `AVISO` (o script termina com código 1): o banco **foi** revertido e pode-se seguir, mas a versão antiga não
-     conhece a conciliação de caixa e vai manter essa conta parada, sem como retomar. Antes de seguir, conferir as
-     posições dela na corretora e protegê-las por lá.
-4. `git checkout 82f58e3`, devolver o arquivo que não existe lá (`cp /root/rollback/docker-compose.release.yml infra/`)
-   e repetir a ordem acima.
-5. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
+## Rollback (é o script `infra/rollback.sh`, ensaiado no CI: `ENSAIO_ROLLBACK.md`)
+A versão antiga **não pode** ser subida à mão sobre o banco migrado: ela envia a ordem e falha ao registrá-la (reproduzido
+no ensaio). Use só o script, na raiz do repositório, na versão atual, como quem opera o Docker:
 
-Voltar reabre os defeitos de parada e stop-loss. **Este roteiro não foi ensaiado** (não há Docker no PC do fundador).
+```bash
+bash infra/rollback.sh
+```
+
+Pré-requisito: as imagens `palacio-quant-ai:pre-final` e `palacio-quant-ai-frontend:pre-final` (passo 5 de "Antes").
+O script faz, nesta ordem, e para na primeira falha:
+1. Guarda em `/root/rollback` o que não existe em `82f58e3` (ele mesmo, o reversor e o `release.yml`) e lê dos contêineres
+   o volume de dados e a etiqueta da versão atual.
+2. Confere que o `git checkout` é possível (nunca `reset --hard` nem `clean`).
+3. Para `api worker telegram backup-contas` e confere que ninguém mais usa o volume.
+4. Reverte os bancos Testnet atrás de uma **barreira** (a pasta `testnet` vira `testnet.em-reversao` e um arquivo fica no
+   lugar: nenhuma versão consegue iniciar) e confere o formato antes de tirá-la.
+5. Só então `git checkout 82f58e3` e sobe `api` → `worker telegram` → `frontend` → `backup-contas`.
+
+**Se falhar** (banco com número de negócio repetido, ordem `nao_enviada`, defeito, interrupção): a barreira fica, a versão
+antiga não sobe nem à mão, e **tudo fica parado, inclusive o stop-loss**. Religar a versão atual na hora:
+
+```bash
+bash /root/rollback/rollback.sh --voltar-atual
+```
+
+Depois, investigar. Ordem `nao_enviada` se concilia na versão atual; só então repetir o rollback.
+**Conta com conciliação de caixa:** o script para (código 2). Proteja as posições dela na corretora e repita com
+`ACEITAR_CONTA_PARADA=1 bash infra/rollback.sh`.
+
+Banco Postgres: não restaurar por padrão (sem migração). Restaurar só com dado corrompido.
+Antes de reimplantar a versão nova, apagar `infra/docker-compose.release.yml` (fica solto na versão antiga e pode impedir o
+`git checkout`). Voltar reabre os defeitos de parada e stop-loss.
 
 ## Anexo: commits que mudam código de execução (ordem de aplicação)
 ```
