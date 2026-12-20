@@ -544,6 +544,9 @@ class Bot:
                                      f"(aviso de {limiar}%; limite oficial {self.svc.limits.max_drawdown_pct}%).")
         if w["halted"]:
             n += self.enfileirar(f"parada:{agora:%Y%m%d}", "⛔ Carteira simulada PARADA pelo motor de risco.")
+        vigia = self.svc.store.services().get("vigia")
+        if vigia and vigia["status"] == "error":
+            n += self.enfileirar(f"vigia:{vigia['at'][:13]}", f"🆘 {vigia['detail']}")
         # 6) Testnet: conta parada ou desconectada
         v = self._get("vinculo") or {}
         t = getattr(self.svc, "testnet", None)

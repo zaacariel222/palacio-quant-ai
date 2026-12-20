@@ -760,3 +760,26 @@ def test_ordem_desconhecida_e_procurada_sozinha_e_o_aviso_escala(svc, fake):
     svc.testnet.vigiar()  # preço recuperado: nada a vender, mas a procura e o aviso continuam
     assert "há mais de 30 min" in conta.store.get("protecao_falhando")["BTCUSDT"]
     assert conta.a_conciliar()
+
+
+@pytest.mark.parametrize("chegou", [True, False])
+def test_processo_morto_no_meio_do_envio_nao_reenvia_ao_voltar(svc, fake, monkeypatch, chegou):
+    conta = comprada(svc, fake)
+    original = TestnetClient.enviar_mercado
+
+    def morrer(self, *a):
+        if chegou:
+            original(self, *a)
+        raise KeyboardInterrupt  # o processo morre sem tratar a resposta
+    monkeypatch.setattr(TestnetClient, "enviar_mercado", morrer)
+    fake.precos["BTCUSDT"] = D("40000")
+    with pytest.raises(KeyboardInterrupt):
+        svc.testnet.vigiar()
+    monkeypatch.setattr(TestnetClient, "enviar_mercado", original)
+    envelhecer(conta)
+    svc.conciliar_ao_assumir()
+    for _ in range(3):
+        envelhecer(conta, 1000)
+        svc.testnet.vigiar()
+    assert len([o for o in fake.enviadas if o["side"] == "SELL"]) == (1 if chegou else 0)
+    assert bool(conta.a_conciliar()) is (not chegou)

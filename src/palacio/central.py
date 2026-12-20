@@ -12,6 +12,8 @@ import shutil
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from palacio.recuperacao_operacional import resumo_incidentes
+from palacio.vigia_trabalhador import caminho_incidentes
 
 
 def _vps() -> dict:
@@ -112,6 +114,16 @@ def _protecoes(svc) -> dict:
     return out
 
 
+def _recuperacao(env) -> dict:
+    try:
+        dados = resumo_incidentes(caminho_incidentes(env))
+    except Exception as erro:  # um registro ilegível não derruba a Central
+        return {"situacao": f"indisponível: {type(erro).__name__}"}
+    automatica = env.get("PALACIO_AUTORRECUPERACAO") == "1"
+    return {"automatica": automatica, **(dados or {"itens": [], "pendentes": 0,
+                                                    "situacao": "nenhum registro neste servidor"})}
+
+
 def central(svc, env=None, now: datetime | None = None) -> dict:
     from palacio import aprendizado
     from palacio.painel_operacional import operational_health
@@ -142,6 +154,9 @@ def central(svc, env=None, now: datetime | None = None) -> dict:
     return {
         "gerado_em": now.isoformat(timespec="seconds"), "dinheiro_real": False,
         "agentes_um_a_um": _agentes_um_a_um(svc), "protecoes": _protecoes(svc), "experimentos": _calendario(now),
+        "recuperacao": _recuperacao(env),
+        # o batimento externo roda fora deste processo; o servidor não tem como saber se alguém está olhando
+        "monitoramento_externo": {"situacao": "não verificado por este servidor"},
         "agentes": {**op["agentes"], "aprendizado": aprendizado.desempenho_por_agente(svc.store, int(now.timestamp() * 1000))},
         "vps": _vps(),
         "disponibilidade": op["disponibilidade"], "trabalhador_pesquisa": op["trabalhador_pesquisa"],

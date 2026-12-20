@@ -15,6 +15,8 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
+from palacio.recuperacao_operacional import Recuperador
+from palacio.vigia_trabalhador import abrir_memoria
 from palacio.agents.registry import load_agents
 from palacio.ai.gateway import Gateway
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
@@ -124,6 +126,8 @@ class Service:
         self.lock = threading.Lock()
         self.errors: dict[str, str] = {}
         self._stop = threading.Event()
+        self.monitor_progress = time.monotonic()
+        self.recuperador = None  # experimental: ligado por PALACIO_AUTORRECUPERACAO=1
         self.last_progress = time.monotonic()
         self._protect_error = ""
         self._ilegiveis: set[str] = set()
@@ -408,9 +412,35 @@ class Service:
                         json.dumps(r))
         return r
 
+    def progresso(self) -> dict[str, float]:
+        return {"ciclo": self.last_progress, "vigilancia": self.monitor_progress}
+
+    def recriar_fluxo(self) -> None:
+        antigo = self.stream
+        if antigo:
+            antigo.stop()
+            self.stream = type(antigo)(self.symbols, self.interval, antigo._on_close, url=antigo.url)
+            self.stream.start()
+
+    def conciliar_ao_assumir(self) -> None:
+        """Antes de retomar: carteira simulada x execuções e contas de teste x corretora. Nada é enviado aqui."""
+        try:
+            problema = self.broker.reconcile()
+            if problema:
+                log.error("conciliação ao assumir: %s", problema)
+                self.store.put("halt", True)
+        except Exception:
+            log.exception("falha na conciliação da carteira simulada")
+        try:
+            if self.testnet and self.testnet.disponivel:
+                self.testnet.reconciliar_todas()
+        except Exception:
+            log.exception("falha na conciliação da Testnet ao assumir")
+
     def _monitor(self) -> None:
         last_clock, last_reconcile = 0.0, 0.0
         while not self._stop.is_set():
+            self.monitor_progress = time.monotonic()
             try:
                 if time.monotonic() - last_clock > 600 or self.clock_skew is None:
                     last_clock = time.monotonic()
@@ -434,6 +464,11 @@ class Service:
                 self.vigiar_testnet(due)
             except Exception:
                 log.exception("falha na vigilância da Testnet")
+            try:
+                if self.recuperador:
+                    self.recuperador.passo()
+            except Exception:
+                log.exception("falha na autorrecuperação experimental")
             self._stop.wait(self.monitor_seconds)
 
     def run_forever(self) -> None:
@@ -441,12 +476,16 @@ class Service:
         while not self._stop.is_set():
             with self.writer() as mine:
                 if not mine:
-                    self.last_progress = time.monotonic()
+                    self.last_progress = self.monitor_progress = time.monotonic()
                     self._stop.wait(5)
                     continue
                 threading.Thread(target=self._renew_lease, daemon=True, name="concessao").start()
                 if self.stream:
                     self.stream.start()
+                self.conciliar_ao_assumir()
+                self.last_progress = self.monitor_progress = time.monotonic()
+                if os.environ.get("PALACIO_AUTORRECUPERACAO") == "1":
+                    self.recuperador = Recuperador(self, abrir_memoria())
                 monitor = threading.Thread(target=self._monitor, daemon=True, name="vigilancia")
                 monitor.start()
                 try:

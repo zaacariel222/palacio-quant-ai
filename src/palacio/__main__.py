@@ -9,11 +9,11 @@ import threading
 import time
 from pathlib import Path
 
+from palacio.vigia_trabalhador import Vigia, abrir_memoria, escalar_no_servico
 from palacio.data.binance import INTERVAL_MS, SYMBOLS, BinanceClient, CandleCache, sync
 from palacio.research import GRIDS, evaluate
 from palacio.service import BEAT_LIMIT, JsonFormatter, Service
 
-HUNG_AFTER = 900  # segundos sem progresso até o processo se encerrar para o Docker reiniciá-lo
 
 
 def run_worker() -> int:
@@ -23,11 +23,11 @@ def run_worker() -> int:
         signal.signal(name, lambda *_: service.stop())
     thread = threading.Thread(target=service.run_forever, daemon=True, name="worker")
     thread.start()
+    vigia = Vigia(abrir_memoria(), escalar_no_servico(service))
     while thread.is_alive():
         thread.join(timeout=5)
-        if time.monotonic() - service.last_progress > HUNG_AFTER:
-            logging.critical("trabalhador sem progresso; encerrando para reinício automático")
-            os._exit(1)
+        if vigia.passo(service.progresso()) == "reiniciar":
+            os._exit(1)  # o Docker recria o processo, que concilia antes de retomar
     return 0
 
 
