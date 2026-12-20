@@ -1,0 +1,24 @@
+# SÓ NO ENSAIO: rede sem saída (internal), corretora falsa e o desvio da Testnet. ENSAIO_DIR = cópia desta pasta.
+x-ensaio: &ensaio
+  environment:
+    PYTHONPATH: /ensaio
+    PALACIO_TESTNET_RECONCILIAR_S: "15"
+    PALACIO_ENSAIO_TRAVAR: ${PALACIO_ENSAIO_TRAVAR:-}
+  volumes: ["${ENSAIO_DIR:?}:/ensaio:ro"]
+
+services:
+  api: *ensaio
+  worker: *ensaio
+  telegram: *ensaio
+  backup-contas:
+    environment: {PYTHONPATH: /ensaio}
+    volumes: ["${ENSAIO_DIR:?}:/ensaio:ro"]
+  corretora:
+    image: palacio-quant-ai:pre-final
+    command: ["python", "-u", "/ensaio/corretora.py"]
+    volumes: ["${ENSAIO_DIR:?}:/ensaio:ro", "${TESTES_DIR:?}:/testes:ro"]
+    healthcheck: {disable: true}
+
+networks:
+  default:
+    internal: true
