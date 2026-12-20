@@ -366,3 +366,57 @@ def test_p1_conciliar_importa_a_venda_que_vem_depois_de_uma_ordem_antiga(svc, fa
         pass
     svc.testnet.vigiar()
     assert len(vendas(fake)) == antes and not conta.carteira().positions
+
+
+# ---- quarta rodada da revisão (commit 4c556cd) ----
+def ordem_externa(fake, n, cid, lado, qty):
+    fake.contas[KA]["ordens"].append({
+        "symbol": "BTCUSDT", "orderId": n, "clientOrderId": cid, "status": "FILLED", "executedQty": str(qty),
+        "side": lado, "fills": [{"price": "50000", "qty": str(qty), "commission": "0", "commissionAsset": "BTC",
+                                 "tradeId": n}]})
+
+
+def depois_da_copia(svc, fake, lado_novo, antiga, nova, antiga_primeiro=True):
+    """Fora da cópia restaurada: uma venda no formato antigo e uma ordem desta conta no formato atual."""
+    conta = comprada(svc, fake)
+    q = conta.carteira().positions["BTCUSDT"]
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    n_antiga, n_nova = (5000, 5001) if antiga_primeiro else (5001, 5000)
+    ordem_externa(fake, n_antiga, "pq" + "a" * 32, "SELL", antiga(q))
+    ordem_externa(fake, n_nova, client_id(conta.conta, "depois-da-copia"), lado_novo, nova(q))
+    fake.contas[KA]["ordens"].sort(key=lambda o: o["orderId"])
+    restaurar(conta, copia, carteira)
+    return conta, q
+
+
+@pytest.mark.parametrize("antiga_primeiro", [True, False])
+def test_q1_ordem_importada_nao_faz_a_antiga_ser_esquecida(svc, fake, antiga_primeiro):
+    conta, q = depois_da_copia(svc, fake, "BUY", lambda q: q, lambda q: D("0.001"), antiga_primeiro)
+    cair(fake)
+    for _ in range(3):
+        svc.testnet.vigiar()
+    assert conta.parada and not vendas(fake)
+
+
+@pytest.mark.parametrize("antiga_primeiro", [True, False])
+def test_q2_conciliar_desconta_a_venda_antiga_em_qualquer_ordem(svc, fake, antiga_primeiro):
+    conta, q = depois_da_copia(svc, fake, "SELL", lambda q: D("0.001"), lambda q: q - D("0.001"), antiga_primeiro)
+    conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    assert not conta.carteira().positions
+    cair(fake)
+    svc.testnet.vigiar()
+    assert not vendas(fake)
+
+
+def test_q2_conciliacao_interrompida_nao_esquece_a_venda_antiga(svc, fake, monkeypatch):
+    conta, q = depois_da_copia(svc, fake, "SELL", lambda q: D("0.001"), lambda q: q - D("0.001"))
+    original = conta._saldo
+    monkeypatch.setattr(conta, "_saldo", lambda *a: None)  # falha depois de importar
+    with pytest.raises(ValueError):
+        conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    monkeypatch.setattr(conta, "_saldo", original)
+    cair(fake)
+    svc.testnet.vigiar()
+    assert not vendas(fake)
+    conta.conciliar_posicao("BTCUSDT", "conta-a", aceito_risco=True)
+    assert not conta.carteira().positions

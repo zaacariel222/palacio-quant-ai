@@ -151,6 +151,13 @@ stop-loss. Achados tratados: o roteiro de rollback não funcionava como escrito 
 errada (R2) e não avisava sobre conciliação de caixa (P5); conciliar parava na primeira ordem antiga e podia vender de
 novo (P1).
 
+### Quarta rodada, sobre `4c556cd` (não aprovado)
+
+A correção de P1 piorou o caso comum: ao importar uma ordem nova, a ordem antiga sem dono anterior a ela era
+esquecida, e o stop vendia de novo o que já tinha sido vendido (Q1/Q2). Agora o ponto de partida da conferência não
+passa de uma ordem antiga enquanto ela não for revisada. O roteiro de rollback também foi completado (diretório,
+variáveis, arquivo ausente na versão antiga e o que fazer em caso de aviso).
+
 **Não corrigido (P2):** venda antiga de outra instalação com a mesma chave é descontada da posição na conciliação, e as
 moedas ficam na corretora sem stop-loss. Não compartilhar a chave entre instalações. **Não verificado:** histórico de
 negócios atrasado no momento de reconectar poderia ser tomado por zeramento.

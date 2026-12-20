@@ -72,7 +72,9 @@ Build falhar; `/health` não voltar em 5 min; cadeia de auditoria quebrada; cart
 ## Rollback (meta: 10 min, estimada, não medida)
 Nesta ordem. A versão antiga **não pode subir** antes do passo 3: ela enviaria a ordem e falharia ao registrá-la.
 1. Antes de trocar o código, guardar fora do repositório o que não existe em `82f58e3`:
-   `cp infra/reverter_execucoes.py infra/docker-compose.release.yml /root/rollback/`
+   `mkdir -p /root/rollback && cp infra/reverter_execucoes.py infra/docker-compose.release.yml /root/rollback/`
+   e definir, na mesma sessão de terminal usada até o fim (o `release.yml` exige as duas em qualquer comando):
+   `export PALACIO_RELEASE=pre-final PALACIO_FRONT_RELEASE=pre-final`
 2. Conciliar vendas com resultado desconhecido (o código antigo não as trata) e parar quem grava nos bancos:
    `docker compose <os cinco -f> stop api worker telegram backup-contas`
 3. Reverter os bancos Testnet, que estão no volume de dados (nome em `docker volume ls`, termina em `palacio-data`):
@@ -81,8 +83,11 @@ Nesta ordem. A versão antiga **não pode subir** antes do passo 3: ela enviaria
      --entrypoint python palacio-quant-ai:pre-final /tmp/reverter.py /app/data/contas/testnet
    ```
    Seguir só se terminar sem erro e listar as contas como `revertido` ou `nada a fazer`. `ERRO`, `NÃO REVERTIDO` ou
-   `AVISO`: não subir a versão antiga para essa conta sem resolver.
-4. `git checkout 82f58e3` e repetir a ordem acima com `PALACIO_RELEASE=pre-final` e `PALACIO_FRONT_RELEASE=pre-final`.
+   `ERRO` ou `NÃO REVERTIDO`: não subir a versão antiga; voltar ao passo 2 só depois de entender o motivo.
+   `AVISO`: o banco **foi** revertido, mas a versão antiga não conhece a conciliação de caixa e vai manter essa conta
+   parada, sem como retomar. Conferir as posições dela na corretora e protegê-las por lá antes de seguir.
+4. `git checkout 82f58e3`, devolver o arquivo que não existe lá (`cp /root/rollback/docker-compose.release.yml infra/`)
+   e repetir a ordem acima.
 5. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
 
 Voltar reabre os defeitos de parada e stop-loss. **Este roteiro não foi ensaiado** (não há Docker no PC do fundador).

@@ -627,6 +627,21 @@ class ContaTestnet:
         self.store.put(f"epoca_{symbol}", utcnow().isoformat())
         self.store.put(f"marco_{symbol}", ultimo)
         self.store.put(f"alheias_{symbol}", [])
+        self.store.put(f"revisar_{symbol}", None)
+
+    def _piso(self, symbol: str) -> int:
+        """Até que negócio o histórico já está visto. Nunca passa de uma ordem antiga sem dono ainda não revisada:
+        importar uma ordem mais nova não pode fazê-la ser esquecida."""
+        visto = max(self._ultimo_local(symbol), self.store.get(f"marco_{symbol}") or 0)
+        revisar = self.store.get(f"revisar_{symbol}")
+        return visto if revisar is None else min(visto, revisar)
+
+    def _sem_dono(self, lista: list, negocios: list[dict], piso: int) -> list[dict]:
+        """Ordens de formato antigo (não dizem de qual conta são) que o banco não conhece."""
+        return [ordem for order_id, ordem in lista
+                if "-" not in ordem["clientOrderId"]
+                and not self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (ordem["clientOrderId"],))
+                and any(t["orderId"] == order_id and int(t["id"]) > piso for t in negocios)]
 
     def _recuperar(self, symbol: str, revisando: bool = False) -> bool:
         """Confere o histórico da corretora ANTES de qualquer ordem. Ordem DESTA conta que o banco não registra (cópia
@@ -642,9 +657,18 @@ class ContaTestnet:
             if marco is None and not local:  # conta anterior a este marco e sem histórico: o de agora é o ponto de partida
                 marco = max((int(t["id"]) for t in negocios), default=0)
                 self.store.put(f"marco_{symbol}", marco)
-            piso, sem_dono = max(local, marco or 0), False
+            piso = self._piso(symbol)
             candidatas = negocios if liberadas else [t for t in negocios if int(t["id"]) > piso]
-            for order_id, ordem in list(self._nao_registradas(client, symbol, candidatas)):
+            lista = list(self._nao_registradas(client, symbol, candidatas))
+            antigas = {o["orderId"] for o in self._sem_dono(lista, negocios, piso)}
+            if antigas:  # anotado ANTES de importar qualquer coisa: vale também se algo falhar no meio
+                self.store.put(f"revisar_{symbol}",
+                               min(int(t["id"]) for t in negocios if t["orderId"] in antigas) - 1)
+                if not revisando:
+                    if not self.parada:
+                        self.parar(f"{symbol}: {SEM_DONO}")
+                    return False
+            for order_id, ordem in lista:
                 cid = ordem["clientOrderId"]
                 dela = [t for t in negocios if t["orderId"] == order_id]
                 if cid in liberadas:
@@ -656,12 +680,8 @@ class ContaTestnet:
                     continue  # enviada por nós e ainda sem order_id: quem resolve é a conciliação
                 elif not any(int(t["id"]) > piso for t in dela):
                     continue
-                elif "-" not in cid:  # formato antigo não diz de quem é: não adota nem vende por cima
-                    if not revisando:
-                        sem_dono = True
-                        if not self.parada:
-                            self.parar(f"{symbol}: {SEM_DONO}")
-                    continue  # as ordens desta conta que vierem depois ainda precisam ser importadas
+                elif "-" not in cid:  # antiga sem dono: quem trata é a conciliação humana
+                    continue
                 elif not cid.startswith(f"{PREFIXO}{_marca(self.conta)}-"):
                     self.store.put(f"alheias_{symbol}",
                                    sorted({*(self.store.get(f"alheias_{symbol}") or []), order_id}))
@@ -674,16 +694,15 @@ class ContaTestnet:
                 if ordem.get("status") not in FINAIS or not self._completos(ordem, dela):
                     return False
                 self._importar(cid, symbol, ordem, dela, motivo)
-            return not sem_dono
+            return True
         except (TestnetError, CofreIndisponivel):
             return False
 
     def _antigas_sem_dono(self, client: TestnetClient, symbol: str) -> list[dict]:
         """Ordens do Palácio no formato antigo, que o banco não conhece e que ninguém revisou."""
-        piso = max(self._ultimo_local(symbol), self.store.get(f"marco_{symbol}") or 0)
-        novos = [t for t in client.negocios(symbol, None) if int(t["id"]) > piso]
-        return [ordem for _, ordem in self._nao_registradas(client, symbol, novos)
-                if "-" not in ordem["clientOrderId"]]
+        piso, negocios = self._piso(symbol), client.negocios(symbol, None)
+        novos = [t for t in negocios if int(t["id"]) > piso]
+        return self._sem_dono(list(self._nao_registradas(client, symbol, novos)), negocios, piso)
 
     def conciliar_posicao(self, symbol: str, por: str, aceito_risco: bool = False) -> dict:
         """Saída humana para histórico que não fecha, depois de conferir na corretora. Primeiro busca o que a
