@@ -28,8 +28,9 @@ fases não age em produção. O que recupera a produção hoje é Docker, a conc
 
 **Três lacunas reais em produção:**
 
-1. **Trabalhador travado não é reiniciado.** O Docker só reage ao fim do processo; `unhealthy` apenas marca. Um ciclo
-   preso para o batimento `worker` (o laço do stop-loss, em outra thread, continua) e só gera aviso.
+1. **Trabalhador travado: coberto só em parte** (correção de 20/12; a versão anterior deste texto estava errada). O
+   próprio processo se encerra após 900 s sem avanço do ciclo principal (`__main__.py`, `HUNG_AFTER`) e o Docker o
+   recria. Faltam: vigiar a thread do stop-loss e limitar a quantidade de reinícios (feito na branch, §7).
 2. **Vigia da pesquisa não avisa ninguém:** `PALACIO_ALERTA_WEBHOOK` está vazio em `deploy-vigia-1`; só grava
    `alertas.jsonl`. Da mesma forma, falta `/root/palacio-alertas.env` para o `alertas.sh` (a supervisão repassa).
 3. **Nada vigia de fora** (ver `MONITORAMENTO.md`).
@@ -83,8 +84,28 @@ com erro e depende do reinício do Docker. Funciona, mas é reinício por queda,
 Não cobrem: Docker/systemd reais, reinício da VPS, disco cheio, corrupção de arquivo do banco, Testnet. Os testes com
 PostgreSQL e Redis usam `PALACIO_TEST_DATABASE_URL`/`PALACIO_TEST_REDIS_URL`, definidos no CI.
 
-## 6. Menor próximo passo (não feito; exige autorização)
+## 6. O que a branch experimental acrescenta (não instalado)
 
-Reiniciar o `worker` quando ficar `unhealthy` (um timer no host com `docker restart`, limitado a poucas tentativas
-por hora). É seguro pelo que os testes mostram para a carteira simulada; para a Testnet, só depois de instalar o
-tratamento de ordem com resultado desconhecido.
+* **Vigia do trabalhador** (`vigia_trabalhador.py`): ciclo principal (900 s) e thread do stop-loss (300 s); no máximo 3
+  reinícios por hora (esperas 0, 60 e 300 s) e 6 por dia; depois disso não reinicia, bloqueia compras e pede uma pessoa.
+  Ao assumir, concilia antes de operar. Nenhuma ordem é reenviada pelo vigia.
+* **Central de autorrecuperação** (`recuperacao_operacional.py`): desligada por padrão (`PALACIO_AUTORRECUPERACAO=1`).
+
+## 7. Classificação das falhas (branch experimental)
+
+"Testado" = há teste automatizado com mundo falso ou descartável. Nada disto foi provado em produção.
+
+| Falha | Resolve sozinho | Precisa de uma pessoa | Testado |
+|---|---|---|---|
+| Processo morre | Docker recria; concessão expira; ordem em voo é conciliada | resultado que a corretora não mostra | sim |
+| Processo vivo sem progresso | reinício com limite | acima de 3/hora ou 6/dia | sim (sem Docker real) |
+| Banco fora | reconecta; escrita nunca é repetida às cegas | se não voltar; corrupção | sim; corrupção **não** |
+| Rede / fluxo de preços | websocket reconecta; fluxo recriado | queda longa | sim |
+| Redis | ouvinte reassina | — | sim |
+| API da corretora fora ou atrasada | consulta de novo; compra e venda esperam o histórico | liberar ordem desconhecida (2FA e risco declarado) | sim |
+| API de IA | pausa após 3 falhas; regras seguem | saldo ou chave | sim |
+| Memória ≥ 90% | nada (vira incidente); o contêiner morto é recriado | investigar | só a detecção |
+| Disco ≥ 90% | nada (vira incidente) | liberar espaço | só a detecção; disco cheio real **não** |
+| Agente com erro | um ciclo novo é pedido (não refaz decisão do candle) | erro que persiste | sim |
+| Orçamento de IA esgotado | nada: bloqueia a IA paga até o período virar | aumentar cota (só o dono) | sim |
+| Backup atrasado ou VPS fora | nada | tudo; depende do vigia externo, **não instalado** | não |

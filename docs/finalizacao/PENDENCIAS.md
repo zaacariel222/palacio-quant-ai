@@ -11,7 +11,7 @@ Substitui a lista de `PARECER_DEFINITIVO.md`. Datas são **prazos propostos**, n
 | 4 | Instalar a cópia retomável no PC (`BACKUP_AUTONOMO.md`) | Executor prepara, dono instala | 22/12/2026 | sim |
 | 5 | Backup 24 h (`BACKUP_24H.md`): provedor, chave pública, monitor externo, instalação | Dono decide; Executor instala | 31/12/2026 | sim (conta, dados a terceiro, VPS) |
 | 6 | Guardar cópia da imagem das sombras fora da VPS | Executor, com o dono | 31/12/2026 | sim |
-| 7 | Reauditar as correções posteriores à `REVISAO_FINAL.md` (cópia restaurada, troca de chave, alertas) | Revisor (Grok) | 31/12/2026 | — |
+| 7 | Reauditar o commit com as correções D1–D5 (`RESPOSTA_AUDITORIA_GROK.md`) | Revisor (Grok) | 31/12/2026 | — |
 | 8 | Frontend: PR para `main`, decidir publicação no Lovable | Dono; Gestor revisa | 31/12/2026 | sim |
 | 9 | Ensaiar imagem pronta + `release.yml` em ambiente descartável com Docker | Executor | 10/01/2027 | ambiente a definir |
 | 10 | Avaliar o teste oficial (menos de 20 operações: inconclusivo, estender ≈72 dias) | Gestor e dono | a partir de 15/01/2027 | — |
@@ -22,8 +22,8 @@ Substitui a lista de `PARECER_DEFINITIVO.md`. Datas são **prazos propostos**, n
 | 15 | Sombra V3: avaliação mínima | Gestor e dono | ≈03/07/2027 ou depois | — |
 | 16 | Decidir se a parada do sistema deve liquidar a Testnet | Dono | antes do item 12 | — |
 | 17 | Localizar o SaveFlow e a cópia dele | Dono | 31/12/2026 | — |
-| 18 | Vigia externo da VPS (`MONITORAMENTO.md`): criar conta gratuita e instalar o batimento | Dono cria; Executor instala | 31/12/2026 | sim (conta de terceiro, VPS) |
-| 19 | Reiniciar o trabalhador travado, com limite de tentativas (`AUTORRECUPERACAO.md`) | Executor | com o item 12 | sim |
+| 18 | Vigia externo da VPS (`INSTALACAO_MONITOR_E_BACKUP.md`): criar conta gratuita e instalar o batimento | Dono cria; Executor instala | 31/12/2026 | sim (conta de terceiro, VPS) |
+| 19 | Trabalhador travado: **feito e testado na branch** (vigia com limite); falta instalar | Executor | com o item 12 | sim |
 | 20 | Proteção nativa na corretora (`AUTONOMIA.md`) | Executor avalia na Testnet; Gestor decide | depois de 17/01/2027 | sim |
 | 21 | Conferir o painel da Central num celular, depois de publicado | Dono | com o item 8 | — |
 
@@ -36,10 +36,12 @@ A operação em si (teste oficial, sombras, dumps) roda na VPS e **não depende 
 1. **A VPS vence em 14/01/2027** sem renovação automática (item 1). É o único item que para tudo.
 2. **Nada fora da VPS avisa se ela cair** (item 18).
 3. **A cópia dos backups para fora depende do PC ligado** (itens 4 e 5).
-4. **Trabalhador travado não é reiniciado sozinho** (item 19); reinício do Docker cobre só processo que morre.
+4. **Na produção, só o ciclo principal travado é reiniciado**, sem limite; a thread do stop-loss não é vigiada (item 19).
 
 ## Situações que ainda exigem você
-- Ordem que a corretora nunca mostra: conferir e liberar com 2FA; até lá o stop-loss daquele ativo fica suspenso.
+- Ordem que a corretora nunca mostra: conferir e liberar com 2FA, aceitando o risco de executar duas vezes; até lá o
+  stop-loss daquele ativo fica suspenso.
+- Posição que o histórico gravado não explica (banco restaurado ou incompleto): a conta para e não vende sozinha.
 - Conta de Testnet parada (divergência, cópia restaurada, limite diário): conferir e retomar.
 - Retomar o sistema depois de uma parada (`python -m palacio resume` no servidor).
 - Restaurar um backup ou montar servidor novo.

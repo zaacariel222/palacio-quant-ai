@@ -50,7 +50,25 @@ def contas_do_ambiente(env=os.environ):
     from palacio.risk.limits import load_limits
     base = Path(env["PALACIO_CONTAS_DIR"]) if env.get("PALACIO_CONTAS_DIR") else Path(env.get("PALACIO_DATA", "data")) / "contas"
     limits = load_limits(Path(env.get("PALACIO_CONFIG", "config")) / "risk_limits.yaml")
-    return ContasTestnet.do_ambiente(base / "testnet", limits, env)
+    return ContasTestnet.do_ambiente(base / "testnet", limits, env, parada_global=_parada_do_sistema(env))
+
+
+def _parada_do_sistema(env):
+    """A CLI também obedece à parada do sistema. Se não der para ler, conta como parado."""
+    from palacio.db import Database
+    from palacio.store import Store
+
+    def parado() -> bool:
+        try:
+            url = env.get("DATABASE_URL", "")
+            store = Store(Database(url)) if url else Store(Path(env.get("PALACIO_DATA", "data")) / "palacio.db")
+            try:
+                return bool(store.get("halt", False))
+            finally:
+                store.db.close()
+        except Exception:  # noqa: BLE001
+            return True
+    return parado
 
 
 def _volatilidade(symbol: str) -> Decimal | None:
@@ -118,7 +136,8 @@ def validar(contas, user: str, symbol: str = "BTCUSDT", usdt: Decimal = Decimal(
 
     resultado = {"rotulo": "VALIDAÇÃO TÉCNICA CONTROLADA (não é decisão dos agentes)", "ambiente": "binance spot testnet",
                  "origem": "teste_controlado", "etapas": etapas}
-    if not etapa("conta conectada e não parada", conta.conectada and not conta.parada, conta.resumo()):
+    if not etapa("conta conectada e não parada", conta.conectada and not conta.parada and not contas.parada_global(),
+                 conta.resumo()):
         return resultado | {"ok": False}
     if symbol in conta.carteira().positions:
         etapa("sem posição prévia no ativo", False, "a conta já tem posição gerida; validação não mexe nela")

@@ -34,6 +34,7 @@ class Parada(BaseModel):
 class Liberar(BaseModel):
     model_config = ConfigDict(extra="forbid")
     symbol: str = Field(pattern=r"^[A-Z0-9]{5,20}$")
+    aceito_risco: bool = False  # quem libera declara que a ordem pode acabar executada duas vezes
 
 
 class ErroTestnet(Exception):
@@ -199,7 +200,7 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
         com_2fa(principal)
         conectada(c)
         try:
-            return c.liberar_reenvio(body.symbol, principal.user_id)
+            return c.liberar_reenvio(body.symbol, principal.user_id, body.aceito_risco)
         except ValueError as exc:
             raise ErroTestnet(409, "conciliacao_impossivel", str(exc)) from None
 

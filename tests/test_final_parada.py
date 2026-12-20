@@ -494,7 +494,7 @@ def test_close_do_conselho_tambem_respeita_a_venda_desconhecida(svc, fake):
 
 def test_liberacao_humana_reenvia_uma_vez(svc, fake):
     conta = desconhecida(svc, fake)
-    assert conta.liberar_reenvio("BTCUSDT", "conta-a")["liberadas"]
+    assert conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)["liberadas"]
     svc.testnet.vigiar()
     assert len(vendas(fake)) == 1 and not conta.carteira().positions
     assert not conta.resumo()["a_conciliar"] and not conta.resumo()["protecao_falhando"]
@@ -604,7 +604,7 @@ def test_nao_libera_com_a_corretora_fora_do_ar(svc, fake, monkeypatch):
     monkeypatch.setattr(TestnetClient, "ordem", fora)
     monkeypatch.setattr(TestnetClient, "negocios", fora)
     with pytest.raises(ValueError):
-        conta.liberar_reenvio("BTCUSDT", "conta-a")
+        conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)
     assert conta.resumo()["a_conciliar"]
 
 
@@ -642,7 +642,7 @@ def test_nao_libera_venda_que_a_corretora_mostra_ou_nao_responde(svc, fake, monk
     conta = desconhecida(svc, fake, "depois")
     monkeypatch.setattr(TestnetClient, "ordem", original if consulta == "achada" else fora)
     with pytest.raises(ValueError):
-        conta.liberar_reenvio("BTCUSDT", "conta-a")
+        conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)
     insistir(svc, conta)
     assert len(vendas(fake)) == 1
 

@@ -98,7 +98,8 @@ class Service:
         self.testnet = None
         if contas_dir is not None:
             from palacio.exchange.contas_testnet import ContasTestnet
-            self.testnet = ContasTestnet.do_ambiente(contas_dir / "testnet", self.limits, env)
+            self.testnet = ContasTestnet.do_ambiente(contas_dir / "testnet", self.limits, env,
+                                                     parada_global=lambda: bool(self.store.get("halt", False)))
         self.testnet_reconciliar_s = min(80, max(15, int(env.get("PALACIO_TESTNET_RECONCILIAR_S") or 60)))
         self.pipeline = Pipeline(self.agents, self.gateway, self.broker, self.store,
                                  env.get("PALACIO_RULES_FALLBACK") == "1", self.office,
@@ -551,6 +552,7 @@ class Service:
         """Bloqueia compras já. Com `liquidate`, o trabalhador encerra as posições simuladas."""
         with self.store.db.transaction():
             self.store.put("halt", True)
+            self.store.put("halt_seq", self.store.get("halt_seq", 0) + 1)
             if liquidate:
                 self.store.put("liquidate", True)
             self.store.log("emergency_stop", {"at": utcnow().isoformat(), "by": by, "liquidate": liquidate})
@@ -580,11 +582,16 @@ class Service:
         return bool(item) and (utcnow() - datetime.fromisoformat(item["at"])).total_seconds() < BEAT_LIMIT
 
     def resume(self) -> dict:
+        antes = self.store.get("halt_seq", 0)
         problem = self.broker.reconcile()
         if problem:
             raise RuntimeError(f"não é possível retomar: {problem}")
-        self.store.put("liquidate", False)
-        self.store.put("halt", False)
+        with self.store.db.transaction():
+            self.store.db.serialize()
+            if self.store.get("halt_seq", 0) != antes:
+                raise RuntimeError("chegou uma nova parada enquanto conferia; nada foi retomado")
+            self.store.put("liquidate", False)
+            self.store.put("halt", False)
         paradas = self.contas.retomar() if self.contas else {}
         self.store.log("resume", {"at": utcnow().isoformat(), "carteiras_paradas": len(paradas)})
         return {"halted": False, "carteiras_paradas": paradas}

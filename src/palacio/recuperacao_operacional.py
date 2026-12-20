@@ -118,10 +118,13 @@ def resumo_incidentes(caminho: Path, limite: int = 20) -> dict | None:
         linhas = db.execute(
             "SELECT i.aberto_em, i.agente, i.causa, i.severidade, "
             "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.procedimento NOT IN ('-','detectar','escalar','observar') AND t.resultado<>'recusado'), "
-            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.resultado='ok') "
+            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.resultado='ok' AND t.procedimento<>'reiniciar_processo'), "
+            "(SELECT COUNT(*) FROM tentativas t WHERE t.incidente_id=i.id AND t.resultado='ok' AND t.procedimento='reiniciar_processo') "
             "FROM incidentes i ORDER BY i.id DESC LIMIT ?", (limite,)).fetchall()
     finally:
         db.close()
-    itens = [{"em": em, "componente": ag, "causa": causa, "gravidade": grav, "tentativas": n, "resolvido": ok > 0}
-             for em, ag, causa, grav, n, ok in linhas]
-    return {"itens": itens, "pendentes": sum(not i["resolvido"] for i in itens)}
+    itens = [{"em": em, "componente": ag, "causa": causa, "gravidade": grav, "tentativas": n,
+              # reiniciar não prova que voltou: só a validação posterior conta como resolvido
+              "situacao": "resolvido" if ok else "reiniciado, sem confirmação" if re else "pendente"}
+             for em, ag, causa, grav, n, ok, re in linhas]
+    return {"itens": itens, "pendentes": sum(i["situacao"] == "pendente" for i in itens)}

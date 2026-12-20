@@ -174,6 +174,9 @@ class SimulatedBroker:
                 return self._refused(decision, refuse(*(f"verificação independente: {p}" for p in problems)), origin)
 
             with self._store.db.transaction():
+                self._store.db.serialize()
+                if decision.action is Action.BUY and self._store.get("halt", False):  # parada que chegou agora
+                    return self._refused(decision, refuse("parada de emergência"), origin)
                 self._store.add_order(decision, "executada", (), origin, now.isoformat())
                 self._store.add_fill(fill.model_dump(mode="json"))
                 self._save(after)
