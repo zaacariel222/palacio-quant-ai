@@ -87,14 +87,14 @@ O script faz, nesta ordem, e para na primeira falha:
    lugar: nenhuma versão consegue iniciar) e confere o formato antes de tirá-la.
 5. Só então `git checkout 82f58e3` e sobe `api` → `worker telegram` → `frontend` → `backup-contas`.
 
-**Se falhar** (banco com número de negócio repetido, ordem `nao_enviada`, defeito, interrupção): a barreira fica, a versão
+**Se falhar** (banco com número de negócio repetido, ordem sem resultado, recuperação de backup pendente, defeito, interrupção): a barreira fica, a versão
 antiga não sobe nem à mão, e **tudo fica parado, inclusive o stop-loss**. Religar a versão atual na hora:
 
 ```bash
 bash /root/rollback/rollback.sh --voltar-atual
 ```
 
-Depois, investigar. Ordem `nao_enviada` se concilia na versão atual; só então repetir o rollback.
+Depois, investigar. Ordem sem resultado ou recuperação pendente se resolve na versão atual; só então repetir o rollback.
 **Conta com conciliação de caixa:** o script para (código 2). Proteja as posições dela na corretora e repita com
 `ACEITAR_CONTA_PARADA=1 bash infra/rollback.sh`.
 

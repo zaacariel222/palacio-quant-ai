@@ -51,9 +51,9 @@ sai quando todos os bancos foram revertidos.
 ## Riscos que continuam
 - **Subir a antiga à mão sem ter rodado o `rollback.sh` não é impedido** (é o cenário "incompatível"). Não há como impedir
   sem alterar o código antigo ou fazer a versão nova sabotar o próprio banco.
-- Ordem `enviando`/`incerta` não bloqueia a reversão: a antiga a consulta na corretora (ensaiado com a ordem que chegou).
-  Se a ordem **não tiver chegado**, o código antigo a marca `nao_enviada` e não a repete (lido no código, não ensaiado):
-  num stop-loss, a posição ficaria sem proteção. Conferir na corretora depois do rollback.
+- Desde 20/12, ordem sem resultado (`enviando`, `incerta`, `aberta`, `nao_enviada`) ou recuperação de backup pendente
+  **recusa a reversão**: resolver na versão atual (`--voltar-atual`) e só então repetir. A tabela acima descreve o run de
+  `fc86b8e`, anterior a essa regra; o run do commit final é o que vale para ela.
 - Voltar reabre os defeitos de parada e stop-loss da versão antiga.
 
 ## Não verificado

@@ -244,6 +244,13 @@ def principal():
     assert [o[3] for o in meio[d]["ordens"]] == ["enviando"] and not meio[d]["execucoes"], meio[d]
     log("morto no meio do envio: ordem 'enviando' no banco, executada na corretora, sem execução local")
 
+    r = rollback()                                                           # ordem sem resultado: recusa
+    assert r.returncode == 1 and "ordem sem resultado" in r.tudo, r.tudo
+    assert rollback("--voltar-atual").returncode == 0                        # a versão atual resolve antes de voltar
+    ate("versão atual resolve a ordem interrompida",
+        lambda: [o[3] for o in estado()[d]["ordens"]] == ["executada"])
+    meio = estado()
+    NOTAS.append("principal: rollback recusado com ordem sem resultado; resolvida na versão atual antes de voltar")
     t = time.time()
     r = rollback()                                                           # 6 e 7
     TEMPOS["rollback"] = time.time() - t
@@ -254,7 +261,7 @@ def principal():
         imagem = rodar(["docker", "inspect", "-f", "{{.Config.Image}}", cid]).stdout.strip()
         assert imagem == f"palacio-quant-ai:{ANTIGA}", (servico, imagem)
     assert rodar(["git", "rev-parse", "--short=7", "HEAD"]).stdout.strip() == "82f58e3"
-    ate("versão antiga resolve a ordem interrompida",
+    ate("versão antiga mantém a ordem resolvida",
         lambda: [o[3] for o in estado()[d]["ordens"]] == ["executada"])
     depois = estado()                                                        # 8
     assert all(x["chave"] == ["trade_id"] for x in depois.values()), depois
