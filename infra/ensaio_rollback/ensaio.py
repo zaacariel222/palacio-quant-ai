@@ -110,7 +110,7 @@ def preparar(nome):
     (palco / ".env").write_text(
         f"POSTGRES_PASSWORD={secrets.token_hex(24)}\nPALACIO_API_TOKEN={secrets.token_hex(24)}\n"
         f"PALACIO_CREDENCIAIS_CHAVE={base64.b64encode(secrets.token_bytes(32)).decode()}\n"
-        "FRONT_API_URL=http://localhost\nSUPABASE_URL=http://localhost\nFRONT_SUPABASE_PUBLISHABLE_KEY=ficticia\n")
+        "FRONT_API_URL=http://localhost\nSUPABASE_URL=https://ficticio.invalid\nFRONT_SUPABASE_PUBLISHABLE_KEY=ficticia\n")
     (palco / "backups" / "contas").mkdir(parents=True)
     rodar(["sudo", "chown", "1000", str(palco / "backups" / "contas")])
     dc("up", "-d", "--wait", "postgres", "redis", tag=ANTIGA)
