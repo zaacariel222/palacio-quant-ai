@@ -1,0 +1,51 @@
+# Ensaio do rollback em Linux com Docker. Só testes: dados fictícios, corretora falsa, rede sem saída, sem segredos,
+# sem deploy. A versão antiga é a de produção (82f58e3), construída sem alterações.
+name: Ensaio de rollback (somente testes)
+on:
+  push:
+    branches: ["claude/rollback-ensaio"]
+permissions:
+  contents: read
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Imagens da versão antiga (82f58e3) e da nova
+        run: |
+          git worktree add /tmp/antiga 82f58e3
+          docker build -q -t palacio-quant-ai:pre-final /tmp/antiga
+          docker build -q -t palacio-quant-ai:ensaio-novo .
+          printf 'FROM alpine:3\nCMD ["sleep","infinity"]\n' | docker build -q -t palacio-quant-ai-frontend:pre-final -
+          docker pull -q postgres:17-alpine && docker pull -q redis:7-alpine
+      - name: Ensaio
+        run: python3 -u infra/ensaio_rollback/ensaio.py
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: teste}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      PALACIO_TEST_DATABASE_URL: postgresql://postgres:teste@127.0.0.1:5432/postgres
+      PALACIO_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[server,dev]"
+      - name: Suíte completa
+        run: python -m pytest -q -rs -p no:cacheprovider -W ignore --ignore=tests/test_copia_externa.py --junitxml=junit.xml 2>&1 | tee saida.txt; test ${PIPESTATUS[0]} -eq 0
+      - name: Resumo anotado
+        if: always()
+        run: python research/fase24/excelencia_24r/resultado_suite.py junit.xml saida.txt
+      - name: Nenhum teste pode ser pulado
+        run: "! grep -qE '[0-9]+ skipped' saida.txt"
