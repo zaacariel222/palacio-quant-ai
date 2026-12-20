@@ -12,8 +12,9 @@ BARREIRA: antes de tocar em qualquer banco, a pasta vira `<pasta>.em-reversao` e
 versão antiga faz `mkdir` nesse caminho ao iniciar e não sobe (nem a atual, até `--liberar`). A barreira só sai quando
 TODOS os bancos foram revertidos; falha, interrupção (kill) ou queda de energia a deixam no lugar. Nada é apagado:
 cada banco revertido é copiado antes para `<arquivo>.antes-reverter`. Não reverte o banco com dois negócios de mesmo
-número, com ordem de resultado desconhecido (`nao_enviada`) ou com defeito. Conciliação de caixa é avisada: a versão
+número, com ordem sem resultado, com recuperação de backup pendente ou com defeito. Conciliação de caixa é avisada: a versão
 antiga não a conhece e deixaria a conta parada (só segue com `--aceitar-conta-parada`)."""
+import json
 import os
 import sqlite3
 import sys
@@ -34,6 +35,14 @@ def _tem(db, tabela: str) -> bool:
     return bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tabela,)).fetchone())
 
 
+def _recuperacao_pendente(db, pasta: Path) -> bool:
+    marcador = pasta / "RESTAURADO"
+    if not marcador.is_file() or not _tem(db, "tn_ordens") or not db.execute("SELECT 1 FROM tn_ordens").fetchone():
+        return False
+    feito = db.execute("SELECT value FROM state WHERE key='recuperado'").fetchone()
+    return not feito or json.loads(feito[0]) != (marcador.read_text(encoding="utf-8").strip() or "restaurado")
+
+
 def reverter(arquivo: Path) -> str:
     db = sqlite3.connect(arquivo, isolation_level=None)
     try:
@@ -49,9 +58,12 @@ def reverter(arquivo: Path) -> str:
             return "nada a fazer" + aviso
         if db.execute("SELECT 1 FROM tn_execucoes GROUP BY trade_id HAVING COUNT(*)>1").fetchone():
             return "NÃO REVERTIDO: há dois negócios com o mesmo número; a versão antiga não os representa"
-        if _tem(db, "tn_ordens") and db.execute("SELECT 1 FROM tn_ordens WHERE status='nao_enviada'").fetchone():
-            return ("NÃO REVERTIDO: há ordem com resultado desconhecido, que a versão antiga não trata; "
+        if _tem(db, "tn_ordens") and db.execute(
+                "SELECT 1 FROM tn_ordens WHERE status IN ('nao_enviada','enviando','incerta','aberta')").fetchone():
+            return ("NÃO REVERTIDO: há ordem sem resultado, que a versão antiga não trata; "
                     "concilie na versão atual")
+        if _recuperacao_pendente(db, arquivo.parent):
+            return "NÃO REVERTIDO: backup restaurado e recuperação não concluída; a versão antiga não a conhece"
         temporaria = Path(f"{arquivo}.antes-reverter.tmp")
         temporaria.unlink(missing_ok=True)  # sobra de uma cópia interrompida
         copia = sqlite3.connect(temporaria)

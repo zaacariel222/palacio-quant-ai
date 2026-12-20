@@ -3,7 +3,7 @@
 name: Ensaio de rollback (somente testes)
 on:
   push:
-    branches: ["claude/rollback-ensaio"]
+    branches: ["claude/rollback-ensaio", "claude/finalizacao-seguranca"]
 permissions:
   contents: read
 jobs:

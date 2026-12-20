@@ -104,3 +104,19 @@ def test_pasta_errada_nao_instala_barreira(tmp_path):
     assert mod.proteger(tmp_path / "contas") == 1 and (tmp_path / "contas").is_dir()
     (tmp_path / "testnet").mkdir()
     assert mod.proteger(tmp_path / "testnet") == 0  # nenhuma conta Testnet: nada impede
+
+
+def test_ordem_em_andamento_e_recuperacao_pendente_bloqueiam(tmp_path):
+    for i, status in enumerate(("enviando", "incerta", "aberta")):
+        pasta = tmp_path / str(i) / "testnet"
+        banco(pasta, "a", status=status)
+        assert mod.proteger(pasta) == 1 and barrada(pasta)
+    pasta = tmp_path / "r" / "testnet"
+    banco(pasta, "a")
+    (pasta / "RESTAURADO").write_text("marca-1", encoding="utf-8")
+    assert mod.proteger(pasta) == 1 and barrada(pasta)
+    mod.liberar(pasta)
+    db = sqlite3.connect(pasta / "a.db", isolation_level=None)
+    db.execute("INSERT INTO state VALUES ('recuperado', '\"marca-1\"')")  # concluída por uma pessoa
+    db.close()
+    assert mod.proteger(pasta) == 0
