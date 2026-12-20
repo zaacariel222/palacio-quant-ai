@@ -829,8 +829,17 @@ class ContaTestnet:
         with self.lock:
             if confirmacao != f"ENCERRAR {symbol}":
                 raise ValueError(f"para confirmar, escreva ENCERRAR {symbol}: o sistema deixa de proteger esta posição")
-            if any(o["symbol"] == symbol for o in self._pendentes()):
-                raise ValueError("há ordem em andamento neste ativo; aguarde a consulta à corretora")
+            em_andamento = {o["client_id"] for o in self._pendentes() if o["symbol"] == symbol}
+            if em_andamento:
+                try:
+                    self.cliente().conta()
+                    morta = False
+                except TestnetError as exc:
+                    morta = exc.credencial_invalida  # só a chave morta: fora do ar passa, aguarde
+                except CofreIndisponivel:
+                    morta = False
+                if not morta:
+                    raise ValueError("há ordem em andamento neste ativo; aguarde a consulta à corretora")
             desconhecidas = {p["client_id"] for p in self.a_conciliar(symbol)}
             if desconhecidas:
                 self._localizar(symbol, desconhecidas)
@@ -854,16 +863,20 @@ class ContaTestnet:
                 ultimo = None
             # incerto: ordem desconhecida, histórico que não fecha ou corretora sem as moedas (Testnet zerada)
             falta = saldo is not None and Decimal(saldo) < gravada * Decimal("0.999999")
+            if sem_acesso:  # com a chave morta, ordem em andamento nunca será consultada: é entregue junto
+                desconhecidas |= em_andamento
             if (not desconhecidas and not falta and not sem_acesso and not sem_dono
                     and gravada == self._recalcular().positions.get(symbol, ZERO)):
                 raise ValueError("não há incerteza neste ativo: use a parada com liquidação")
             with self.store.db.transaction():
                 p = self.carteira()  # o trabalhador pode ter agido durante as consultas
-                if (p.positions.get(symbol, ZERO) != gravada or any(o["symbol"] == symbol for o in self._pendentes())
-                        or {o["client_id"] for o in self.a_conciliar(symbol)} != desconhecidas):
+                incertas = {o["client_id"] for o in self.a_conciliar(symbol)} | {
+                    o["client_id"] for o in self._pendentes() if o["symbol"] == symbol}
+                if p.positions.get(symbol, ZERO) != gravada or incertas != desconhecidas:
                     raise ValueError("a posição mudou durante a conferência; nada foi entregue. Confira de novo")
                 for cid in desconhecidas:
-                    self._atualizar(cid, "entregue", de=("nao_enviada",), motivo=f"entregue a {por}, sem reenvio")
+                    self._atualizar(cid, "entregue", de=("nao_enviada", *PENDENTES),
+                                    motivo=f"entregue a {por}, sem reenvio")
                 p.cash += gravada * p.avg_cost.get(symbol, ZERO)  # sai da carteira gerida ao custo médio
                 self._salvar(p)
                 self._ajustar(symbol, ZERO)
@@ -944,10 +957,11 @@ class ContaTestnet:
             r = self.verificar_recuperacao(outra_conta=confirmacao == "OUTRA CONTA")
             if not r["ok"]:
                 raise ValueError("recuperação bloqueada: " + "; ".join(r["problemas"]))
+            uid = self.cliente().conta().get("uid") if confirmacao == "OUTRA CONTA" else None
             with self.store.db.transaction():
                 self.store.put("recuperado", marca)
-                if confirmacao == "OUTRA CONTA":
-                    self.store.put("uid_corretora", self.cliente().conta().get("uid"))
+                if uid:
+                    self.store.put("uid_corretora", uid)
                 self.parar("recuperação concluída: proteções ativas; retome para voltar a comprar", por)
                 self.registrar("testnet_recuperacao_concluida", {"por": por, "marca": marca})
             for symbol in self.carteira().positions:
@@ -991,9 +1005,12 @@ class ContaTestnet:
             raise ValueError("para confirmar a liquidação, escreva LIQUIDAR")
         r = self.parada_emergencia(por, liquidar=True)
         estado = self.estado()
+        por_estado = estado["posicoes_estado"].items()
         return {"comando": "parar_e_liquidar", **r, **estado,
-                "nao_serao_liquidadas": [s for s, e in estado["posicoes_estado"].items()
-                                         if e["estado"] != "protegida_pelo_trabalhador"]}
+                "nao_serao_liquidadas": [s for s, e in por_estado
+                                         if e["estado"] not in ("protegida_pelo_trabalhador", "protecao_falhando")],
+                # o trabalhador ainda tenta: não venda na corretora sem conferir antes
+                "liquidacao_incerta": [s for s, e in por_estado if e["estado"] == "protecao_falhando"]}
 
     def estado(self) -> dict:
         """O que o sistema sabe de cada posição, sem consultar a corretora."""
@@ -1013,7 +1030,8 @@ class ContaTestnet:
                 bloqueada = True
             else:
                 bloqueada = False
-            if any(x.startswith("corretora indisponível") or x.startswith("cofre") for x in conferidas):
+            if any(x.startswith(("sem acesso: ", "cofre", f"corretora indisponível na reconciliação: {s} "))
+                   for x in conferidas):
                 falhas = {**falhas, s: falhas.get(s) or "sem acesso à corretora na última conferência"}
             if any(x.startswith(f"saldo de {s.removesuffix('USDT')} ") for x in conferidas):
                 falhas = {**falhas, s: falhas.get(s) or "a corretora não tem as moedas: conferir e encerrar"}
@@ -1424,7 +1442,8 @@ class ContaTestnet:
                             problemas.append(f"saldo de {base} na corretora ({saldos.get(base, ZERO)}) menor que a "
                                              f"posição registrada ({qty}); a Testnet pode ter sido reiniciada")
             except TestnetError as exc:
-                problemas.append(f"corretora indisponível na reconciliação: {exc.message}")
+                problemas.append(("sem acesso: " if exc.credencial_invalida else "")
+                                 + f"corretora indisponível na reconciliação: {exc.message}")
             except CofreIndisponivel as exc:
                 problemas.append(str(exc))
             with self.store.db.transaction():

@@ -407,3 +407,31 @@ def test_n4_chave_morta_nao_aparece_como_protegida(svc, fake):
     del fake.contas[KA]
     conta.reconciliar()
     assert conta.estado()["posicoes_estado"]["BTCUSDT"]["estado"] == "protecao_falhando"
+
+
+# ---- terceira revisão independente (8f54bc0) ----
+def test_n4b_falha_de_um_ativo_nao_marca_o_outro(svc, fake):
+    conta = comprada(svc, fake)
+    cotacao = cotacoes("2500", symbol="ETHUSDT")["ETHUSDT"]
+    conta.executar(decisao().model_copy(update={"symbol": "ETHUSDT", "price": cotacao.price}), cotacao, utcnow())
+    ordem_antiga_sem_dono(fake)
+    conta.reconciliar()
+    r = conta.parar_e_liquidar("conta-a", "LIQUIDAR")
+    assert r["posicoes_estado"]["ETHUSDT"]["estado"] == "protegida_pelo_trabalhador"
+    assert r["nao_serao_liquidadas"] == ["BTCUSDT"]
+
+
+def test_n2c_venda_incerta_com_chave_morta_tem_saida(svc, fake):
+    conta, _ = perdida(svc, fake)
+    conta.store.db.execute("UPDATE tn_ordens SET status='incerta' WHERE side='SELL'")
+    del fake.contas[KA]
+    assert not conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")["ordem_enviada"]
+    conta.conectar(KB, SB, "conta-a")
+    assert conta.conectada and not conta.carteira().positions and not conta.a_conciliar()
+
+
+def test_ordem_em_andamento_com_chave_viva_continua_recusada(svc, fake):
+    conta, _ = perdida(svc, fake)
+    conta.store.db.execute("UPDATE tn_ordens SET status='incerta' WHERE side='SELL'")
+    with pytest.raises(ValueError, match="em andamento"):
+        conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")

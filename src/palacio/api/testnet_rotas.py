@@ -35,6 +35,10 @@ class Confirmacao(BaseModel):
     confirmacao: str
 
 
+class Conclusao(BaseModel):
+    confirmacao: str | None = None
+
+
 class Entrega(BaseModel):
     symbol: str
     confirmacao: str
@@ -227,7 +231,7 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
         return c.verificar_recuperacao()
 
     @router.post("/recuperacao/concluir")
-    def concluir_recuperacao(dados: Confirmacao | None = None, principal: Principal = Depends(user),
+    def concluir_recuperacao(dados: Conclusao | None = None, principal: Principal = Depends(user),
                              c=Depends(conta)):
         com_2fa(principal)
         conectada(c)
