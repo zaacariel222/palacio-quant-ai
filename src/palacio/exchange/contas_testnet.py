@@ -273,10 +273,8 @@ class ContaTestnet:
         with self.store.db.transaction():
             self.store.put("credencial", self.cofre.cifrar(self.conta, {"api_key": api_key, "api_secret": api_secret}))
             self.store.put("credencial_info", detalhes)
-            if info.get("uid") and not self.store.get("uid_corretora"):
+            if info.get("uid") and not (self.em_recuperacao and self.store.get("uid_corretora")):
                 self.store.put("uid_corretora", info["uid"])
-            if self.em_recuperacao and not self.ordens(1) and not self.carteira().positions:
-                self.store.put("recuperado", self.em_recuperacao)  # conta sem nada a conferir
             for symbol, ultimo in marcos.items():
                 if ultimo < max(self._ultimo_local(symbol), self.store.get(f"marco_{symbol}") or 0):  # a numeração recuou: a Testnet foi zerada
                     self._nova_numeracao(symbol, ultimo)
@@ -422,6 +420,19 @@ class ContaTestnet:
                 regras = self.regras(symbol, client)
             except (TestnetError, CofreIndisponivel) as exc:
                 return self._decidir(decision, origem, "recusada", [f"corretora indisponível: {exc}"])
+            try:  # antes de qualquer envio: a corretora já tem uma ordem com este identificador?
+                chave_n = self._chave_tentativa if origem in SAIDAS_DE_PROTECAO else dedupe
+                for existente in (cid, _id_antigo(self.conta, chave_n)):
+                    try:  # defesa extra: se só a consulta falhar, vale o histórico já conferido (o stop não para)
+                        ordem = self._consultar(client, symbol, existente)
+                    except TestnetError:
+                        ordem = None
+                    if ordem is not None:
+                        self._adotar(client, symbol, existente, ordem)
+                        return self._decidir(decision, origem, "recusada",
+                                             ["a corretora já tem esta ordem: nada foi enviado"], client_id=existente)
+            except (TestnetError, CofreIndisponivel) as exc:
+                return self._decidir(decision, origem, "recusada", [f"corretora indisponível: {exc}"])
             step, preco = Decimal(regras["step"]), quote.price
             quotes = {symbol: quote}
             if comprando:
@@ -525,7 +536,7 @@ class ContaTestnet:
         operador liberou. Recusa repetida espaça as tentativas (até 2 min); resto parcial e liberação saem já; pedido
         de liquidação posterior à última tentativa não espera."""
         n, recusas, ultima, status = 0, 0, None, None
-        chave_n = dedupe
+        chave_n = self._chave_tentativa = dedupe
         while True:  # cada tentativa pode ter sido gravada no formato atual ou no anterior à atualização
             row = self.store.db.execute("SELECT status, criada_em, client_id FROM tn_ordens WHERE client_id IN (?,?) "
                                         "ORDER BY criada_em DESC LIMIT 1", (cid, _id_antigo(self.conta, chave_n)))
@@ -536,7 +547,7 @@ class ContaTestnet:
                 return gravado
             recusas = recusas + 1 if status == "rejeitada" else 0
             n += 1
-            chave_n = f"{dedupe}#{n}"
+            chave_n = self._chave_tentativa = f"{dedupe}#{n}"
             cid = client_id(self.conta, chave_n)
         if not n:
             return cid
@@ -669,6 +680,39 @@ class ContaTestnet:
                 and not self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (ordem["clientOrderId"],))
                 and any(t["orderId"] == order_id and int(t["id"]) > piso for t in negocios)]
 
+    def _historico(self, client: TestnetClient, symbol: str, piso: int) -> list[dict]:
+        """Negócios do ativo desde `piso`. A consulta simples traz só os 500 mais recentes: se cortou, pagina."""
+        negocios = client.negocios(symbol, None)
+        if len(negocios) < 500 or min(int(t["id"]) for t in negocios) <= piso + 1:
+            return negocios
+        todos, desde = {int(t["id"]): t for t in negocios}, piso + 1
+        for _ in range(50):
+            lote = client.negocios(symbol, None, desde)
+            todos.update({int(t["id"]): t for t in lote})
+            if len(lote) < 1000:
+                return [todos[i] for i in sorted(todos)]
+            desde = max(int(t["id"]) for t in lote) + 1
+        raise TestnetError(0, None, "histórico longo demais para conferir")
+
+    def _consultar(self, client: TestnetClient, symbol: str, cid: str) -> dict | None:
+        try:
+            return client.ordem(symbol, cid)
+        except TestnetError as exc:
+            if exc.code == -2013:
+                return None
+            raise
+
+    def _adotar(self, client: TestnetClient, symbol: str, cid: str, ordem: dict) -> bool:
+        """A corretora já tem uma ordem com este identificador e o banco não: registra em vez de enviar."""
+        dela = client.negocios(symbol, ordem["orderId"]) if Decimal(ordem.get("executedQty") or "0") > 0 else []
+        motivo = f"{symbol}: a corretora tinha uma ordem que o banco não registrava (cópia restaurada?)"
+        if ordem.get("status") not in FINAIS or not self._completos(ordem, dela):
+            self.parar(motivo)
+            return False
+        if dela or ordem.get("side"):
+            self._importar(cid, symbol, ordem, dela, motivo)
+        return True
+
     def _recuperar(self, symbol: str, revisando: bool = False) -> bool:
         """Confere o histórico da corretora ANTES de qualquer ordem. Ordem DESTA conta que o banco não registra (cópia
         restaurada) ou que foi liberada como não executada e aparece depois é registrada e a conta é parada.
@@ -681,12 +725,27 @@ class ContaTestnet:
             "SELECT client_id FROM tn_ordens WHERE symbol=? AND status='entregue'", (symbol,))}
         try:
             client = self.cliente()
-            negocios = client.negocios(symbol, None)
+            negocios = (self._historico(client, symbol, self._piso(symbol)) if marco is not None or local
+                        else client.negocios(symbol, None))
             if marco is None and not local:  # conta anterior a este marco e sem histórico: o de agora é o ponto de partida
                 marco = max((int(t["id"]) for t in negocios), default=0)
                 self.store.put(f"marco_{symbol}", marco)
             piso = self._piso(symbol)
-            candidatas = negocios if liberadas or entregues else [t for t in negocios if int(t["id"]) > piso]
+            for cid in entregues:  # já saiu da carteira gerida: registra a evidência, não aplica de novo
+                ordem = self._consultar(client, symbol, cid)
+                if ordem is None or Decimal(ordem.get("executedQty") or "0") <= 0:
+                    continue
+                dela = client.negocios(symbol, ordem["orderId"])
+                if not self._completos(ordem, dela):
+                    return False
+                with self.store.db.transaction():
+                    for t in dela:
+                        self._gravar_negocio(cid, symbol, ordem.get("side") or "SELL", t)
+                    self._atualizar(cid, "executada_fora", order_id=ordem["orderId"],
+                                    executed_qty=ordem.get("executedQty"))
+                    self.parar(f"{symbol}: a ordem entregue ao operador TINHA sido executada; "
+                               "confira se você não a vendeu de novo na corretora")
+            candidatas = negocios if liberadas else [t for t in negocios if int(t["id"]) > piso]
             lista = list(self._nao_registradas(client, symbol, candidatas))
             antigas = {o["orderId"] for o in self._sem_dono(lista, negocios, piso)}
             if antigas:  # anotado ANTES de importar qualquer coisa: vale também se algo falhar no meio
@@ -699,14 +758,7 @@ class ContaTestnet:
             for order_id, ordem in lista:
                 cid = ordem["clientOrderId"]
                 dela = [t for t in negocios if t["orderId"] == order_id]
-                if cid in entregues:  # já saiu da carteira gerida: registra a evidência, não aplica de novo
-                    with self.store.db.transaction():
-                        for t in dela:
-                            self._gravar_negocio(cid, symbol, ordem.get("side") or "SELL", t)
-                        self._atualizar(cid, "executada_fora", order_id=order_id,
-                                        executed_qty=ordem.get("executedQty"))
-                        self.parar(f"{symbol}: a ordem entregue ao operador TINHA sido executada; "
-                                   "confira se você não a vendeu de novo na corretora")
+                if cid in entregues:
                     continue
                 if cid in liberadas:
                     motivo = f"{symbol}: a ordem liberada como não executada tinha sido executada"
@@ -737,7 +789,8 @@ class ContaTestnet:
 
     def _antigas_sem_dono(self, client: TestnetClient, symbol: str) -> list[dict]:
         """Ordens do Palácio no formato antigo, que o banco não conhece e que ninguém revisou."""
-        piso, negocios = self._piso(symbol), client.negocios(symbol, None)
+        piso = self._piso(symbol)
+        negocios = self._historico(client, symbol, piso)
         novos = [t for t in negocios if int(t["id"]) > piso]
         return self._sem_dono(list(self._nao_registradas(client, symbol, novos)), negocios, piso)
 
@@ -783,18 +836,34 @@ class ContaTestnet:
                 self._localizar(symbol, desconhecidas)
                 desconhecidas = {p["client_id"] for p in self.a_conciliar(symbol)}
             gravada = self.carteira().positions.get(symbol, ZERO)
+            saldo, sem_acesso, sem_dono = None, False, self.store.get(f"revisar_{symbol}") is not None
             try:
-                saldo = self._saldo(self.cliente(), symbol)
-            except (TestnetError, CofreIndisponivel):
-                saldo = None
+                client = self.cliente()
+                client.conta()
+                saldo = self._saldo(client, symbol)
+                sem_dono = sem_dono or bool(self._antigas_sem_dono(client, symbol))
+                ultimo = max((int(t["id"]) for t in client.negocios(symbol, None)), default=0)
+            except TestnetError as exc:
+                sem_acesso, ultimo = exc.credencial_invalida, None  # chave morta: o sistema não vende mais por ela
+            except CofreIndisponivel:
+                ultimo = None
             # incerto: ordem desconhecida, histórico que não fecha ou corretora sem as moedas (Testnet zerada)
             falta = saldo is not None and Decimal(saldo) < gravada * Decimal("0.999999")
-            if not desconhecidas and not falta and gravada == self._recalcular().positions.get(symbol, ZERO):
+            if (not desconhecidas and not falta and not sem_acesso and not sem_dono
+                    and gravada == self._recalcular().positions.get(symbol, ZERO)):
                 raise ValueError("não há incerteza neste ativo: use a parada com liquidação")
             with self.store.db.transaction():
+                p = self.carteira()  # o trabalhador pode ter agido durante as consultas
+                if (p.positions.get(symbol, ZERO) != gravada or any(o["symbol"] == symbol for o in self._pendentes())
+                        or {o["client_id"] for o in self.a_conciliar(symbol)} != desconhecidas):
+                    raise ValueError("a posição mudou durante a conferência; nada foi entregue. Confira de novo")
                 for cid in desconhecidas:
                     self._atualizar(cid, "entregue", de=("nao_enviada",), motivo=f"entregue a {por}, sem reenvio")
+                p.cash += gravada * p.avg_cost.get(symbol, ZERO)  # sai da carteira gerida ao custo médio
+                self._salvar(p)
                 self._ajustar(symbol, ZERO)
+                if sem_dono and ultimo is not None:
+                    self._nova_numeracao(symbol, ultimo)  # as ordens antigas foram revisadas pela pessoa
                 self.registrar("testnet_posicao_entregue",
                                {"symbol": symbol, "por": por, "quantidade_gravada": str(gravada),
                                 "ordens_desconhecidas": sorted(desconhecidas), "saldo_na_corretora": saldo})
@@ -804,6 +873,21 @@ class ContaTestnet:
                     "protegida_pelo_sistema": False, "saldo_na_corretora": saldo}
 
     # ---- recuperação após restauração ----
+    def _procurar_saidas(self, client: TestnetClient) -> None:
+        """Para cada posição, pergunta pelas saídas que este sistema teria enviado, na ordem das tentativas."""
+        p = self.carteira()
+        for symbol in list(p.positions):
+            dedupe = f"saida:{symbol}:{p.entry_id.get(symbol, 'legado')}"
+            for n in range(30):
+                chave_n = dedupe if not n else f"{dedupe}#{n}"
+                ids = (client_id(self.conta, chave_n), _id_antigo(self.conta, chave_n))
+                if any(self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (c,)) for c in ids):
+                    continue
+                achada = next(((c, o) for c in ids if (o := self._consultar(client, symbol, c)) is not None), None)
+                if achada is None:
+                    break
+                self._adotar(client, symbol, *achada)
+
     def verificar_recuperacao(self) -> dict:
         """Confere identidade, ordens, histórico, posições e saldo. Não autoriza nada."""
         with self.lock:
@@ -820,6 +904,7 @@ class ContaTestnet:
                         problemas.append(f"identidade da conta não confirmada: {exc}")
                 if not problemas:
                     achados = self.store.get("parada_seq", 0)
+                    self._procurar_saidas(client)
                     problemas += self.reconciliar()["problemas"]
                     if self.store.get("parada_seq", 0) != achados:  # algo foi importado ou parou a conta agora
                         problemas.append(f"divergência encontrada, confira e verifique de novo: "
@@ -863,6 +948,7 @@ class ContaTestnet:
         self.parar("estratégia parada: proteções mantidas, pendências em reconciliação", por)
         with self.store.db.transaction():
             self.store.put("automatico", False)
+            self.store.put("liquidar", False)  # proteger não vende: retira a liquidação pendente
         canceladas, erros = [], []
         if self.conectada:
             try:
@@ -898,10 +984,24 @@ class ContaTestnet:
         desconhecidas = {o["symbol"] for o in self.a_conciliar()}
         andamento = {o["symbol"] for o in self._pendentes()}
         posicoes = {}
+        conferidas = (self.store.get("reconciliacao") or {}).get("problemas") or []
+        try:
+            refeita = self._recalcular().positions
+        except (TestnetError, CofreIndisponivel):
+            refeita = None
         for s in sorted(set(p.positions) | desconhecidas | andamento):
+            if self.store.get(f"revisar_{s}") is not None or (refeita is not None
+                                                              and refeita.get(s, ZERO) != p.positions.get(s, ZERO)):
+                falhas = {**falhas, s: falhas.get(s) or "bloqueada: conferir e encerrar sem reenviar"}
+                bloqueada = True
+            else:
+                bloqueada = False
+            if any(x.startswith(f"saldo de {s.removesuffix('USDT')} ") for x in conferidas):
+                falhas = {**falhas, s: falhas.get(s) or "a corretora não tem as moedas: conferir e encerrar"}
             estado = ("recuperacao_sem_protecao" if self.em_recuperacao or not self.conectada
                       else "aguardando_reconciliacao_sem_protecao" if s in desconhecidas
                       else "ordem_em_andamento" if s in andamento
+                      else "bloqueada_sem_protecao" if bloqueada
                       else "protecao_falhando" if s in falhas else "protegida_pelo_trabalhador")
             posicoes[s] = {"estado": estado, "quantidade": str(p.positions.get(s, ZERO)), "aviso": falhas.get(s)}
         for (s,) in self.store.db.execute("SELECT DISTINCT symbol FROM tn_ordens WHERE status='entregue'"):

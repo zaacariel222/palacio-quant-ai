@@ -170,8 +170,10 @@ class TestnetClient:
     def ordem_por_id(self, symbol: str, order_id: int) -> dict:
         return self._request("GET", "/api/v3/order", {"symbol": symbol, "orderId": order_id})
 
-    def negocios(self, symbol: str, order_id: int | None) -> list[dict]:
-        return self._request("GET", "/api/v3/myTrades", {"symbol": symbol, "orderId": order_id})
+    def negocios(self, symbol: str, order_id: int | None, desde: int | None = None) -> list[dict]:
+        """Sem `desde`, a corretora devolve só os mais recentes (500). Com `desde`, em ordem a partir daquele número."""
+        extra = {} if desde is None else {"fromId": desde, "limit": 1000}
+        return self._request("GET", "/api/v3/myTrades", {"symbol": symbol, "orderId": order_id, **extra})
 
     # ---- escrita (somente Spot de teste) ----
     def enviar_mercado(self, symbol: str, side: str, quantity: str, client_id: str) -> dict:

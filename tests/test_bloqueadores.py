@@ -13,7 +13,7 @@ from palacio.exchange.testnet import TestnetError
 from palacio.schemas import utcnow
 from test_auditoria_externa import cair, insistir, perdida, vendas
 from test_fase10_testnet import A, KA, KB, SA, SB, api, cotacoes, decisao, fake, h, svc  # noqa: F401
-from test_final_parada import comprada, restaurar, tabelas
+from test_final_parada import comprada, conta_testnet, restaurar, tabelas
 
 
 def marcar_restaurado(conta, marca="restauracao-1"):
@@ -199,7 +199,8 @@ def test_conta_nova_em_pasta_restaurada_nao_fica_presa(svc, fake):
     svc.testnet.pasta.joinpath(MARCADOR).write_text("antiga", "utf-8")
     conta = svc.testnet.de("conta-a")
     conta.conectar(KA, SA, "conta-a")
-    assert conta.em_recuperacao is None
+    assert conta.em_recuperacao  # nada é dispensado sozinho
+    assert conta.concluir_recuperacao("conta-a")["concluida"] and conta.em_recuperacao is None
 
 
 def test_rotas_novas_exigem_2fa_onde_ha_risco(api, svc, fake):
@@ -211,3 +212,135 @@ def test_rotas_novas_exigem_2fa_onde_ha_risco(api, svc, fake):
         assert api.post(f"/api/binance-testnet/{rota}", json=corpo, headers=h(A, "aal1")).status_code == 403
     r = api.post("/api/binance-testnet/parar-e-liquidar", json={"confirmacao": "x"}, headers=h(A))
     assert r.status_code == 422
+
+
+# ---- defeitos da revisão independente de 7be9efd ----
+def negocios_manuais(fake, n, primeiro=700_000):
+    fake.contas[KA]["ordens"] += [{
+        "symbol": "BTCUSDT", "orderId": primeiro + i, "clientOrderId": f"manual{i}", "status": "FILLED",
+        "executedQty": "0.00001", "side": "BUY",
+        "fills": [{"price": "50000", "qty": "0.00001", "commission": "0", "commissionAsset": "BTC",
+                   "tradeId": primeiro + i}]} for i in range(n)]
+
+
+def test_a1_mais_de_500_negocios_depois_da_venda_nao_vende_de_novo(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    cair(fake)
+    svc.testnet.vigiar()
+    fake._ids = itertools.count(900_000)
+    negocios_manuais(fake, 600)
+    restaurar(conta, copia, carteira)
+    insistir(svc, conta)
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+
+
+def test_a1_consulta_por_identificador_antes_de_enviar(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    cair(fake)
+    svc.testnet.vigiar()
+    restaurar(conta, copia, carteira)
+
+    def sem_historico(method, url, headers, timeout):  # myTrades não mostra nada: só a consulta da ordem
+        if "/api/v3/myTrades" in url and "orderId" not in url:
+            return 200, b"[]"
+        return fake(method, url, headers, timeout)
+
+    svc.testnet._transport = conta._transport = sem_historico
+    insistir(svc, conta)
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+
+
+def ordem_antiga_sem_dono(fake):
+    fake.contas[KA]["ordens"].append({
+        "symbol": "BTCUSDT", "orderId": 500_000, "clientOrderId": "pq" + "d" * 32, "status": "FILLED",
+        "executedQty": "0.001", "side": "BUY",
+        "fills": [{"price": "50000", "qty": "0.001", "commission": "0", "commissionAsset": "BTC", "tradeId": 500_000}]})
+
+
+def test_a2_ordem_antiga_sem_dono_tem_saida_no_padrao(svc, fake):
+    conta = comprada(svc, fake)
+    ordem_antiga_sem_dono(fake)
+    conta.reconciliar()
+    assert conta.estado()["posicoes_estado"]["BTCUSDT"]["estado"] == "bloqueada_sem_protecao"  # M1
+    conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    assert conta.reconciliar()["ok"] and not vendas(fake)
+    conta.retomar("conta-a")
+    assert not conta.parada
+
+
+def test_a3_reinformar_a_chave_nao_dispensa_a_recuperacao(svc, fake):
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    marcar_restaurado(conta)
+    conta.conectar(KA, SA, "conta-a")
+    assert conta.em_recuperacao
+    r = conta.executar(decisao(), cotacoes()["BTCUSDT"], utcnow())
+    assert r["resultado"] == "recusada" and not fake.enviadas
+
+
+def test_m1_saldo_zerado_nao_aparece_como_protegida(svc, fake):
+    conta = comprada(svc, fake)
+    fake.contas[KA]["saldo"]["BTC"] = D(0)
+    conta.reconciliar()
+    assert conta.estado()["posicoes_estado"]["BTCUSDT"]["estado"] != "protegida_pelo_trabalhador"
+
+
+def test_m2_trocar_de_conta_legitimamente_nao_prende_a_recuperacao(svc, fake):
+    conta = svc.testnet.de("conta-a")
+    conta.conectar(KA, SA, "conta-a")
+    conta.desconectar("conta-a")
+    conta.conectar(KB, SB, "conta-a")
+    marcar_restaurado(conta)
+    assert conta.concluir_recuperacao("conta-a")["concluida"]
+
+
+def test_m3_venda_registrada_durante_a_entrega_cancela_a_entrega(svc, fake, monkeypatch):
+    conta, mentira = perdida(svc, fake)
+    original = conta._saldo
+
+    def achou_no_meio(client, symbol):
+        mentira.ativa = False
+        monkeypatch.setattr(conta, "_saldo", original)
+        conta.reconciliar()
+        return original(client, symbol)
+
+    monkeypatch.setattr(conta, "_saldo", achou_no_meio)
+    with pytest.raises(ValueError, match="mudou|não há incerteza"):
+        conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    assert not conta.store.events("testnet_posicao_entregue", 5)
+
+
+def test_m4_parar_e_proteger_retira_a_liquidacao_pendente(svc, fake):
+    conta = comprada(svc, fake)
+    conta.parar_e_liquidar("conta-a", "LIQUIDAR")
+    conta.parar_e_proteger("conta-a")
+    svc.testnet.vigiar()
+    assert not vendas(fake) and conta.carteira().positions
+
+
+def test_m5_testnet_zerada_com_chave_antiga_invalida_tem_saida(svc, fake):
+    conta = comprada(svc, fake)
+    del fake.contas[KA]
+    conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    conta.conectar(KB, SB, "conta-a")
+    assert conta.conectada and not conta.carteira().positions
+
+
+def test_b1_ordem_entregue_e_avisada_mesmo_fora_dos_500(svc, fake):
+    conta, mentira = perdida(svc, fake)
+    conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    fake._ids = itertools.count(900_000)
+    negocios_manuais(fake, 600)
+    mentira.ativa = False
+    conta.reconciliar()
+    assert "TINHA sido executada" in conta.store.get("halt_motivo")
+
+
+def test_entregar_mantem_o_caixa_ao_custo_e_nao_cria_ajuste(svc, fake):
+    conta, _ = perdida(svc, fake)
+    p = conta.carteira()
+    esperado = p.cash + p.positions["BTCUSDT"] * p.avg_cost["BTCUSDT"]
+    conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    assert abs(conta.carteira().cash - esperado) < D("0.000001")
+    assert abs(D(conta.store.get("ajuste_caixa") or "0")) < D("0.000001")

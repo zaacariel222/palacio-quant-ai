@@ -68,7 +68,7 @@ class FakeTestnet:
         if conta is None:
             return self._erro(400, -1102, "Mandatory parameter 'signature' was not sent")
         if rota == ("GET", "/api/v3/account"):
-            return self._ok({"accountType": "SPOT", "canTrade": True, "canWithdraw": False, "canDeposit": False,
+            return self._ok({"uid": sum(map(ord, conta["secret"])), "accountType": "SPOT", "canTrade": True, "canWithdraw": False, "canDeposit": False,
                              "permissions": ["SPOT"], "balances": [
                                  {"asset": a, "free": str(v), "locked": "0"} for a, v in conta["saldo"].items()]})
         if rota == ("POST", "/api/v3/order"):
@@ -78,12 +78,16 @@ class FakeTestnet:
                        or str(o["orderId"]) == q.get("orderId")]
             return self._ok(achadas[-1]) if achadas else self._erro(400, -2013, "Order does not exist.")
         if rota == ("GET", "/api/v3/myTrades"):
-            return self._ok([{"id": f["tradeId"], "orderId": o["orderId"], "price": f["price"], "qty": f["qty"],
+            todos = sorted([{"id": f["tradeId"], "orderId": o["orderId"], "price": f["price"], "qty": f["qty"],
                               "commission": f["commission"], "commissionAsset": f["commissionAsset"],
                               "isBuyer": o["side"] == "BUY", "time": o.get("transactTime", 0)}
                              for o in conta["ordens"]
                              if o["symbol"] == q["symbol"] and q.get("orderId") in (None, str(o["orderId"]))
-                             for f in o["fills"]])
+                             for f in o["fills"]], key=lambda t: t["id"])
+            limite = int(q.get("limit") or 500)  # como a Binance: sem fromId vêm os mais recentes
+            if q.get("fromId"):
+                return self._ok([t for t in todos if t["id"] >= int(q["fromId"])][:limite])
+            return self._ok(todos[-limite:])
         if rota == ("GET", "/api/v3/openOrders"):
             return self._ok([o for o in conta["ordens"] if o["status"] == "NEW" and o["symbol"] == q.get("symbol", o["symbol"])])
         if rota == ("DELETE", "/api/v3/order"):

@@ -10,6 +10,12 @@ concluída, ela **não compra nem vende** (nem stop-loss, nem liquidação) e ca
 2. Resolver o que aparecer. Ordem importada na verificação conta como divergência: conferir e verificar de novo.
 3. `POST .../recuperacao/concluir` (2FA): devolve as proteções. Comprar ainda exige `retomar`.
 
+Nada dispensa a recuperação sozinho, nem conta nova nem reinformar a chave. A verificação pergunta à corretora, pelo
+identificador, por cada saída que o sistema teria enviado para cada posição, e lê o histórico inteiro (paginado).
+
+**Ainda pode vender de novo:** se a corretora atrasar e não mostrar a ordem em nenhuma consulta, ou se duas instalações
+usarem a mesma chave. Nenhuma das duas situações é eliminável só com dados locais.
+
 **Custo assumido:** entre a restauração e a conclusão não há stop-loss. Confira e proteja na corretora se demorar.
 
 **Limites:** copiar arquivos à mão, sem os dois procedimentos, não grava o marcador (crie o arquivo você mesmo). O banco
