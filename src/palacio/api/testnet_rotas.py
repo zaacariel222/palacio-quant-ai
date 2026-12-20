@@ -31,6 +31,15 @@ class Parada(BaseModel):
     liquidar: bool = False
 
 
+class Confirmacao(BaseModel):
+    confirmacao: str
+
+
+class Entrega(BaseModel):
+    symbol: str
+    confirmacao: str
+
+
 class Liberar(BaseModel):
     model_config = ConfigDict(extra="forbid")
     symbol: str = Field(pattern=r"^[A-Z0-9]{5,20}$")
@@ -152,7 +161,8 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
     @router.get("/historico")
     def historico(tipo: str = Query("testnet_decisao"), limit: int = Query(100, ge=1, le=1000), c=Depends(conta)):
         permitidos = {"testnet_decisao", "testnet_ordem", "testnet_reconciliacao", "testnet_parada",
-                      "testnet_parada_emergencia", "testnet_protecao_repetida", "testnet_retomada", "testnet_limites", "testnet_conectada",
+                      "testnet_parada_emergencia", "testnet_protecao_repetida", "testnet_reenvio_recusado", "testnet_posicao_entregue",
+                      "testnet_recuperacao", "testnet_recuperacao_concluida", "testnet_retomada", "testnet_limites", "testnet_conectada",
                       "testnet_desconectada", "testnet_automatico"}
         if tipo not in permitidos:
             raise ErroTestnet(422, "tipo_invalido", "tipo inválido; use " + ", ".join(sorted(permitidos)))
@@ -184,6 +194,46 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
         if liquidar:
             com_2fa(principal)
         return {**c.parada_emergencia(principal.user_id, liquidar), "status": c.resumo()}
+
+    @router.post("/pausar")
+    def pausar(principal: Principal = Depends(user), c=Depends(conta)):
+        return c.pausar(principal.user_id)
+
+    @router.post("/parar-e-proteger")
+    def parar_e_proteger(principal: Principal = Depends(user), c=Depends(conta)):
+        return c.parar_e_proteger(principal.user_id)
+
+    @router.post("/parar-e-liquidar")
+    def parar_e_liquidar(body: Confirmacao, principal: Principal = Depends(user), c=Depends(conta)):
+        com_2fa(principal)
+        try:
+            return c.parar_e_liquidar(principal.user_id, body.confirmacao)
+        except ValueError as exc:
+            raise ErroTestnet(422, "confirmacao_invalida", str(exc)) from None
+
+    @router.post("/encerrar-sem-reenviar")
+    def encerrar_sem_reenviar(body: Entrega, principal: Principal = Depends(user), c=Depends(conta)):
+        com_2fa(principal)
+        try:
+            return c.encerrar_sem_reenviar(body.symbol, principal.user_id, body.confirmacao)
+        except ValueError as exc:
+            raise ErroTestnet(409, "entrega_recusada", str(exc)) from None
+        except (TestnetError, CofreIndisponivel) as exc:
+            raise corretora(exc) from None
+
+    @router.post("/recuperacao/verificar")
+    def verificar_recuperacao(c=Depends(conta)):
+        conectada(c)
+        return c.verificar_recuperacao()
+
+    @router.post("/recuperacao/concluir")
+    def concluir_recuperacao(principal: Principal = Depends(user), c=Depends(conta)):
+        com_2fa(principal)
+        conectada(c)
+        try:
+            return c.concluir_recuperacao(principal.user_id)
+        except ValueError as exc:
+            raise ErroTestnet(409, "recuperacao_bloqueada", str(exc)) from None
 
     @router.post("/retomar")
     def retomar(principal: Principal = Depends(user), c=Depends(conta)):

@@ -492,6 +492,7 @@ def test_close_do_conselho_tambem_respeita_a_venda_desconhecida(svc, fake):
     assert vendas(fake) == [] and out[0]["resultado"] == "recusada"
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_liberacao_humana_reenvia_uma_vez(svc, fake):
     conta = desconhecida(svc, fake)
     assert conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)["liberadas"]

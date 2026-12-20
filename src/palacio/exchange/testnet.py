@@ -136,7 +136,9 @@ class TestnetClient:
         code = data.get("code") if isinstance(data, dict) else None
         message = data.get("msg") if isinstance(data, dict) else f"HTTP {status}"
         # 5xx, 429/418 sem código de rejeição, ou resposta ilegível: o envio pode ter sido processado.
-        incerto = uncertain_on_fail and (status >= 500 or code not in REJEICOES)
+        # "Duplicate order sent": já existe ordem viva com este identificador — não é uma recusa do que pedimos.
+        duplicada = code == -2010 and "duplicate" in str(message).lower()
+        incerto = uncertain_on_fail and (status >= 500 or code not in REJEICOES or duplicada)
         raise TestnetError(status, code, str(message)[:300], incerto=incerto)
 
     def sincronizar_relogio(self) -> int:

@@ -59,3 +59,11 @@ def redis_url():
     if not url:
         pytest.skip("PALACIO_TEST_REDIS_URL ausente")
     return url
+
+
+@pytest.fixture
+def comportamento_anterior(monkeypatch):
+    """Liga o que ficou desativado (liberar reenvio; manter à venda posição incerta) para continuar REPRODUZINDO o
+    comportamento anterior. O padrão é testado em `test_bloqueadores.py`."""
+    from palacio.exchange.contas_testnet import ContaTestnet
+    monkeypatch.setattr(ContaTestnet, "liberacao_manual", True)

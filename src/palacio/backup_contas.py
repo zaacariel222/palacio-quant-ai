@@ -18,6 +18,7 @@ import sqlite3
 import sys
 import tarfile
 import tempfile
+import uuid
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -112,6 +113,10 @@ def restaurar(pacote: Path, destino: Path) -> dict:
         for nome in man["carteiras"]:
             (destino / nome).parent.mkdir(parents=True, exist_ok=True)
             (destino / nome).write_bytes((raiz / nome).read_bytes())
+    # contas da Testnet restauradas só negociam depois de conferidas por uma pessoa
+    (destino / "testnet").mkdir(exist_ok=True)
+    (destino / "testnet" / "RESTAURADO").write_text(f"{datetime.now(timezone.utc).isoformat()} {uuid.uuid4().hex}",
+                                                    "utf-8")
     return man
 
 

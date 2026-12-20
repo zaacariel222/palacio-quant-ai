@@ -138,6 +138,7 @@ def test_d2_tudo_atrasado_nunca_reenvia_sozinho(svc, fake):
     assert len(vendas(fake)) == 1
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_d2_liberacao_sem_declarar_o_risco_e_recusada(svc, fake):
     conta, _ = perdida(svc, fake)
     with pytest.raises(ValueError, match="duas vezes"):
@@ -146,6 +147,7 @@ def test_d2_liberacao_sem_declarar_o_risco_e_recusada(svc, fake):
     assert len(vendas(fake)) == 1
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_d2_saldo_que_caiu_contradiz_o_2013_e_impede_a_liberacao(svc, fake):
     conta, _ = perdida(svc, fake)
     with pytest.raises(ValueError, match="saldo"):
@@ -153,6 +155,7 @@ def test_d2_saldo_que_caiu_contradiz_o_2013_e_impede_a_liberacao(svc, fake):
     assert len(vendas(fake)) == 1
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_d2_ordem_liberada_que_aparece_antes_do_reenvio_cancela_o_reenvio(svc, fake):
     conta, mentira = perdida(svc, fake, saldo=True)
     conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)
@@ -161,6 +164,7 @@ def test_d2_ordem_liberada_que_aparece_antes_do_reenvio_cancela_o_reenvio(svc, f
     assert len(vendas(fake)) == 1 and not conta.carteira().positions
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_d2_venda_em_dobro_descoberta_depois_e_registrada_e_para_a_conta(svc, fake):
     conta, mentira = perdida(svc, fake, saldo=True)
     conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)
@@ -411,6 +415,7 @@ def test_d3_queda_no_meio_da_aplicacao_nao_deixa_nada_pela_metade(svc, fake, mon
     assert not conta.carteira().positions and len(conta.execucoes()) == 2 and len(vendas(fake)) == 1
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_d2_liberacao_nao_sobrescreve_ordem_que_outro_processo_resolveu(svc, fake, monkeypatch):
     conta = comprada(svc, fake)
     cair(fake)

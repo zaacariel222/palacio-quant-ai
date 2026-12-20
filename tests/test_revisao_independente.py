@@ -62,6 +62,7 @@ def test_s2_uma_conta_nao_adota_a_ordem_de_outra_com_a_mesma_chave(svc, fake):
     assert not b.carteira().positions and not b.parada and not vendas(fake)
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_s2_ordem_antiga_sem_dono_para_a_conta_e_tem_saida(svc, fake):
     conta = comprada(svc, fake)
     fake.contas[KA]["ordens"].append({
@@ -114,6 +115,7 @@ def test_s3b_numeros_repetidos_apos_zeramento_nao_somem_com_a_compra(svc, fake):
     assert conta.carteira().positions
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_s4_historico_que_nao_fecha_bloqueia_e_tem_saida_humana(svc, fake):
     conta = comprada(svc, fake)
     conta.store.db.execute("DELETE FROM tn_execucoes")
@@ -173,6 +175,7 @@ def test_s7_retomar_nao_apaga_a_parada_do_vigia(svc, monkeypatch):
     assert svc.store.get("halt")
 
 
+@pytest.mark.usefixtures("comportamento_anterior")
 def test_s8_liberada_e_procurada_mesmo_sem_marco(svc, fake):
     conta = conta_testnet(svc, "conta-a", KA, SA)
     conta.store.db.execute("DELETE FROM state WHERE key LIKE 'marco_%'")
