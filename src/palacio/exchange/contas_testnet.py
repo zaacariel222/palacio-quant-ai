@@ -840,6 +840,11 @@ class ContaTestnet:
             try:
                 client = self.cliente()
                 client.conta()
+                sem_dono = sem_dono or bool(self._antigas_sem_dono(client, symbol))
+                # o que for desta conta entra antes: avançar o marco não pode esconder uma compra própria
+                if sem_dono and not self._recuperar(symbol, revisando=True):
+                    raise ValueError("não deu para conferir o histórico na corretora; nada foi alterado")
+                gravada = self.carteira().positions.get(symbol, ZERO)
                 saldo = self._saldo(client, symbol)
                 sem_dono = sem_dono or bool(self._antigas_sem_dono(client, symbol))
                 ultimo = max((int(t["id"]) for t in client.negocios(symbol, None)), default=0)
@@ -878,25 +883,35 @@ class ContaTestnet:
         p = self.carteira()
         for symbol in list(p.positions):
             dedupe = f"saida:{symbol}:{p.entry_id.get(symbol, 'legado')}"
-            for n in range(30):
+            ausentes = 0
+            for n in range(300):  # tentativas recusadas não ficam na corretora: um id ausente não encerra a busca
+                if ausentes >= 30:
+                    break
                 chave_n = dedupe if not n else f"{dedupe}#{n}"
                 ids = (client_id(self.conta, chave_n), _id_antigo(self.conta, chave_n))
                 if any(self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (c,)) for c in ids):
                     continue
                 achada = next(((c, o) for c in ids if (o := self._consultar(client, symbol, c)) is not None), None)
                 if achada is None:
-                    break
+                    ausentes += 1
+                    continue
+                ausentes = 0
                 self._adotar(client, symbol, *achada)
 
-    def verificar_recuperacao(self) -> dict:
-        """Confere identidade, ordens, histórico, posições e saldo. Não autoriza nada."""
+    def verificar_recuperacao(self, outra_conta: bool = False) -> dict:
+        """Confere identidade, ordens, histórico, posições e saldo. Não autoriza nada. `outra_conta`: a pessoa declara
+        que a conta anterior não existe mais; só vale sem posição nem ordem a conferir."""
         with self.lock:
             problemas = []
             try:
                 client = self.cliente()
                 uid, salvo = client.conta().get("uid"), self.store.get("uid_corretora")
                 if salvo and uid != salvo:
-                    problemas.append("a chave conectada é de outra conta da corretora")
+                    vazia = not (self.carteira().positions or self._pendentes() or self.a_conciliar())
+                    if not (outra_conta and vazia):
+                        problemas.append("a chave conectada é de outra conta da corretora" + (
+                            '; se a anterior não existe mais, conclua com a confirmação "OUTRA CONTA"' if vazia else
+                            "; reconecte a anterior ou encerre as posições sem reenviar"))
                 elif not salvo and (self.carteira().positions or self._pendentes() or self.a_conciliar()):
                     try:
                         self._mesma_conta(client)
@@ -920,17 +935,19 @@ class ContaTestnet:
             self.registrar("testnet_recuperacao", r)
             return r
 
-    def concluir_recuperacao(self, por: str) -> dict:
+    def concluir_recuperacao(self, por: str, confirmacao: str | None = None) -> dict:
         """Decisão humana, só com tudo conferido. Devolve as proteções; comprar continua exigindo retomar."""
         with self.lock:
             marca = self.em_recuperacao
             if not marca:
                 raise ValueError("não há recuperação pendente")
-            r = self.verificar_recuperacao()
+            r = self.verificar_recuperacao(outra_conta=confirmacao == "OUTRA CONTA")
             if not r["ok"]:
                 raise ValueError("recuperação bloqueada: " + "; ".join(r["problemas"]))
             with self.store.db.transaction():
                 self.store.put("recuperado", marca)
+                if confirmacao == "OUTRA CONTA":
+                    self.store.put("uid_corretora", self.cliente().conta().get("uid"))
                 self.parar("recuperação concluída: proteções ativas; retome para voltar a comprar", por)
                 self.registrar("testnet_recuperacao_concluida", {"por": por, "marca": marca})
             for symbol in self.carteira().positions:
@@ -996,6 +1013,8 @@ class ContaTestnet:
                 bloqueada = True
             else:
                 bloqueada = False
+            if any(x.startswith("corretora indisponível") or x.startswith("cofre") for x in conferidas):
+                falhas = {**falhas, s: falhas.get(s) or "sem acesso à corretora na última conferência"}
             if any(x.startswith(f"saldo de {s.removesuffix('USDT')} ") for x in conferidas):
                 falhas = {**falhas, s: falhas.get(s) or "a corretora não tem as moedas: conferir e encerrar"}
             estado = ("recuperacao_sem_protecao" if self.em_recuperacao or not self.conectada

@@ -13,7 +13,7 @@ from palacio.exchange.testnet import TestnetError
 from palacio.schemas import utcnow
 from test_auditoria_externa import cair, insistir, perdida, vendas
 from test_fase10_testnet import A, KA, KB, SA, SB, api, cotacoes, decisao, fake, h, svc  # noqa: F401
-from test_final_parada import comprada, conta_testnet, restaurar, tabelas
+from test_final_parada import comprada, conta_testnet, envelhecer, restaurar, tabelas
 
 
 def marcar_restaurado(conta, marca="restauracao-1"):
@@ -344,3 +344,66 @@ def test_entregar_mantem_o_caixa_ao_custo_e_nao_cria_ajuste(svc, fake):
     conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
     assert abs(conta.carteira().cash - esperado) < D("0.000001")
     assert abs(D(conta.store.get("ajuste_caixa") or "0")) < D("0.000001")
+
+
+# ---- segunda revisão independente (5138651) ----
+def test_n1_tentativa_recusada_antes_nao_interrompe_a_busca(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    fake.falhar = "rejeitar"
+    cair(fake)
+    svc.testnet.vigiar()
+    envelhecer(conta, 36000)
+    svc.testnet.vigiar()
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions  # a recusada não fica na corretora
+    restaurar(conta, copia, carteira)
+
+    def sem_historico(method, url, headers, timeout):
+        if "/api/v3/myTrades" in url and "orderId" not in url:
+            return 200, b"[]"
+        return fake(method, url, headers, timeout)
+
+    svc.testnet._transport = conta._transport = sem_historico
+    marcar_restaurado(conta)
+    conta.verificar_recuperacao()  # acha a venda pelo identificador da segunda tentativa
+    conta.concluir_recuperacao("conta-a")
+    insistir(svc, conta)
+    assert len(vendas(fake)) == 1 and not conta.carteira().positions
+
+
+def test_n2_conta_anterior_morta_tem_saida_quando_nada_a_conferir(svc, fake):
+    conta = svc.testnet.de("conta-a")
+    conta.conectar(KA, SA, "conta-a")
+    marcar_restaurado(conta)
+    del fake.contas[KA]
+    conta.conectar(KB, SB, "conta-a")
+    with pytest.raises(ValueError, match="OUTRA CONTA"):
+        conta.concluir_recuperacao("conta-a")
+    assert conta.concluir_recuperacao("conta-a", "OUTRA CONTA")["concluida"]
+    marcar_restaurado(conta, "outra-marca")
+    assert conta.concluir_recuperacao("conta-a")["concluida"]
+
+
+def test_n3_entregar_nao_esconde_compra_propria(svc, fake):
+    conta = comprada(svc, fake)
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    cotacao = cotacoes("2500", symbol="ETHUSDT")["ETHUSDT"]
+    pedido = decisao().model_copy(update={"symbol": "ETHUSDT", "price": cotacao.price})
+    r = conta.executar(pedido, cotacao, utcnow())
+    propria = conta.carteira().positions.get("ETHUSDT")
+    assert propria, r
+    fake.contas[KA]["ordens"].append({
+        "symbol": "ETHUSDT", "orderId": 500_001, "clientOrderId": "pq" + "e" * 32, "status": "FILLED",
+        "executedQty": "0.01", "side": "BUY",
+        "fills": [{"price": "2500", "qty": "0.01", "commission": "0", "commissionAsset": "ETH", "tradeId": 500_001}]})
+    restaurar(conta, copia, carteira)
+    conta.store.put("revisar_ETHUSDT", True)
+    saida = conta.encerrar_sem_reenviar("ETHUSDT", "conta-a", "ENCERRAR ETHUSDT")
+    assert D(saida["quantidade_entregue"]) == propria and not vendas(fake)
+
+
+def test_n4_chave_morta_nao_aparece_como_protegida(svc, fake):
+    conta = comprada(svc, fake)
+    del fake.contas[KA]
+    conta.reconciliar()
+    assert conta.estado()["posicoes_estado"]["BTCUSDT"]["estado"] == "protecao_falhando"

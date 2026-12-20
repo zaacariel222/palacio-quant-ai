@@ -227,11 +227,12 @@ def add_testnet_routes(app: FastAPI, svc, auth: Auth, user, reader) -> None:
         return c.verificar_recuperacao()
 
     @router.post("/recuperacao/concluir")
-    def concluir_recuperacao(principal: Principal = Depends(user), c=Depends(conta)):
+    def concluir_recuperacao(dados: Confirmacao | None = None, principal: Principal = Depends(user),
+                             c=Depends(conta)):
         com_2fa(principal)
         conectada(c)
         try:
-            return c.concluir_recuperacao(principal.user_id)
+            return c.concluir_recuperacao(principal.user_id, dados.confirmacao if dados else None)
         except ValueError as exc:
             raise ErroTestnet(409, "recuperacao_bloqueada", str(exc)) from None
 

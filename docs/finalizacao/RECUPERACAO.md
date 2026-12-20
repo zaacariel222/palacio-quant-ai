@@ -13,6 +13,16 @@ concluída, ela **não compra nem vende** (nem stop-loss, nem liquidação) e ca
 Nada dispensa a recuperação sozinho, nem conta nova nem reinformar a chave. A verificação pergunta à corretora, pelo
 identificador, por cada saída que o sistema teria enviado para cada posição, e lê o histórico inteiro (paginado).
 
+Se a conta conectada for outra (a anterior deixou de existir) e não houver posição nem ordem a conferir, conclua pela API
+com `{"confirmacao": "OUTRA CONTA"}` (2FA); o painel ainda não tem esse campo.
+
+O marcador de restauração é permanente: conta criada depois também nasce em recuperação e precisa ser concluída. A busca de
+saídas para após 30 identificadores seguidos sem resposta, e o histórico paginado tem teto de 50 mil negócios.
+"Parar e proteger" (sem 2FA) retira uma liquidação pedida antes: deixar de vender é o lado conservador.
+
+**Cópia sem marcador** (arquivos copiados à mão): se além disso a consulta da ordem falhar e o histórico atrasar, o
+stop-loss envia. É escolha: bloquear toda saída quando só uma consulta falha deixaria a posição sem stop.
+
 **Ainda pode vender de novo:** se a corretora atrasar e não mostrar a ordem em nenhuma consulta, ou se duas instalações
 usarem a mesma chave. Nenhuma das duas situações é eliminável só com dados locais.
 
