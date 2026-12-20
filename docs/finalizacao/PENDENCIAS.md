@@ -11,9 +11,9 @@ Substitui a lista de `PARECER_DEFINITIVO.md`. Datas são **prazos propostos**, n
 | 4 | Instalar a cópia retomável no PC (`BACKUP_AUTONOMO.md`) | Executor prepara, dono instala | 22/12/2026 | sim |
 | 5 | Backup 24 h (`BACKUP_24H.md`): provedor, chave pública, monitor externo, instalação | Dono decide; Executor instala | 31/12/2026 | sim (conta, dados a terceiro, VPS) |
 | 6 | Guardar cópia da imagem das sombras fora da VPS | Executor, com o dono | 31/12/2026 | sim |
-| 7 | Reauditar o commit com as correções D1–D5 (`RESPOSTA_AUDITORIA_GROK.md`) | Revisor (Grok) | 31/12/2026 | — |
+| 7 | Reauditar no Grok o código `47cb3d3` (`RESPOSTA_AUDITORIA_GROK.md`, com os riscos em aberto) | Revisor (Grok) | 31/12/2026 | — |
 | 8 | Frontend: PR para `main`, decidir publicação no Lovable | Dono; Gestor revisa | 31/12/2026 | sim |
-| 9 | Ensaiar imagem pronta + `release.yml` em ambiente descartável com Docker | Executor | 10/01/2027 | ambiente a definir |
+| 9 | Ensaiar imagem pronta, `release.yml` **e o rollback com reversão dos bancos** em ambiente descartável com Docker | Executor | 10/01/2027 | ambiente a definir |
 | 10 | Avaliar o teste oficial (menos de 20 operações: inconclusivo, estender ≈72 dias) | Gestor e dono | a partir de 15/01/2027 | — |
 | 11 | Encerrar a sombra do núcleo | Executor | 17/01/2027 | — |
 | 12 | Implantar backend e frontend (`PACOTE_IMPLANTACAO.md`) | Executor | depois de 17/01/2027; se o teste for estendido, depois de ≈26/02 | sim |

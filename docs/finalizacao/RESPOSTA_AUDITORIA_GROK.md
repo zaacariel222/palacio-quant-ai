@@ -32,13 +32,14 @@ antes guardam comportamentos que já estavam certos.
   * conta conectada antes desta versão, sem nenhuma execução gravada: o ponto de partida é o primeiro histórico visto,
     então uma cópia anterior à primeira compra não é detectada;
   * a consulta traz no máximo os negócios mais recentes que a corretora devolve por padrão (500 na Binance);
-  * a Testnet é zerada periodicamente e a numeração recomeça: reconectar a conta reconhece o recuo; sem reconectar, a
-    detecção de cópia fica desligada.
+  * a Testnet é zerada periodicamente e a numeração recomeça: reconectar uma conta **sem posição aberta** reconhece o
+    recuo; sem reconectar, a detecção de cópia fica desligada (com posição aberta, ver N6 abaixo).
   * ordem de outra instalação que use a mesma chave e o mesmo identificador de conta é tratada como desta conta: não
     usar a mesma chave da Testnet em dois servidores.
 * **Saída quando a conta bloqueia:** posição que o histórico não explica, ou ordem antiga sem dono, suspende a venda
-  daquele ativo (inclusive o stop-loss). `conciliar-posicao` (2FA, risco declarado, saldo conferido) faz a posição
-  gravada passar a valer. Se ela já tiver sido vendida, será vendida de novo.
+  daquele ativo (inclusive o stop-loss). `conciliar-posicao` (2FA, risco declarado, saldo conferido) primeiro importa o
+  que a corretora mostra, desconta vendas antigas sem dono e faz o restante da posição gravada passar a valer, com o
+  caixa. Se ela já tiver sido vendida sem a corretora mostrar, será vendida de novo.
 * **Depois de restaurar um backup:** manter o trabalhador parado, conferir as ordens na corretora e só então iniciar.
 
 ## D2: venda duplicada
@@ -179,6 +180,27 @@ Subagente independente, sobre `d7f17e0`: nenhuma asserção afrouxada ou `skip` 
 Mudança de desenho anterior, registrada: uma venda desconhecida passou a bloquear a proteção daquele ativo até uma
 pessoa liberar (antes havia reenvio automático).
 
-## Revisão do código corrigido depois de `21c72ca`
+### Quinta rodada, sobre `47cb3d3` (último código revisado)
 
-PENDENTE. Nada acima está aprovado por revisão independente enquanto este item não for preenchido.
+**Sem impeditivo para entregar como experimental. Não é aprovação para instalar em produção.** Os cenários das rodadas
+anteriores (Q1, Q2, N1 em bancos das duas versões anteriores) deixaram de se reproduzir; não achou venda em dobro nem
+atualização comum de banco usado que deixe posição sem stop-loss. Depois de `47cb3d3` mudaram **só documentos**
+(este e o roteiro de rollback, corrigido conforme as três observações do revisor e não revisado de novo).
+
+CI de `47cb3d3`: suíte Linux com 1.224 testes aprovados e nenhum pulado; contêiner e Windows aprovados.
+
+### O que continua em aberto
+
+| Item | Condição para acontecer | Efeito |
+|---|---|---|
+| Compra antiga sem dono depois da cópia | cópia restaurada e conciliação manual | só as vendas antigas são descontadas; a quantidade comprada fica sem stop-loss |
+| Venda antiga descontada não credita caixa | idem | patrimônio menor; a conta pode parar por perda diária até o dia seguinte |
+| P2: chave compartilhada entre instalações | conciliação manual | moedas podem ficar na corretora sem stop-loss |
+| N6: Testnet zerada com posição aberta | zeramento | não reconecta nem desconecta |
+| S10: muitos negócios manuais | primeira conferência | primeiro stop atrasado |
+| CLI sem `DATABASE_URL` com `palacio.db` antigo | uso incorreto da CLI | julga o sistema liberado |
+
+**Não verificado por ninguém:** Docker, compose e o rollback executados; PostgreSQL neste caminho de ordens; Binance
+real (limite de 500 negócios e histórico atrasado). O "22 dos 27" e as 8 alterações de concorrência são medições do
+autor, não repetidas pelo revisor. Na primeira versão (`21c72ca`), um teste da CLI consultava preço público na Testnet
+(sem credenciais), inclusive nas execuções locais; corrigido em `f17a719`.

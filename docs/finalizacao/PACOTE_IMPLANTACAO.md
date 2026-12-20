@@ -82,10 +82,13 @@ Nesta ordem. A versão antiga **não pode subir** antes do passo 3: ela enviaria
    docker run --rm -v <VOLUME>:/app/data -v /root/rollback/reverter_execucoes.py:/tmp/reverter.py:ro \
      --entrypoint python palacio-quant-ai:pre-final /tmp/reverter.py /app/data/contas/testnet
    ```
-   Seguir só se terminar sem erro e listar as contas como `revertido` ou `nada a fazer`. `ERRO`, `NÃO REVERTIDO` ou
-   `ERRO` ou `NÃO REVERTIDO`: não subir a versão antiga; voltar ao passo 2 só depois de entender o motivo.
-   `AVISO`: o banco **foi** revertido, mas a versão antiga não conhece a conciliação de caixa e vai manter essa conta
-   parada, sem como retomar. Conferir as posições dela na corretora e protegê-las por lá antes de seguir.
+   Cada conta precisa aparecer como `revertido` ou `nada a fazer`.
+   * `ERRO` ou `NÃO REVERTIDO` (nessas contas nada mudou): **não** subir a versão antiga. Religar a versão atual
+     (`docker compose <os cinco -f> up -d --no-build --no-deps api worker telegram backup-contas`) para o stop-loss
+     voltar, e só então investigar. Se outras contas já tinham sido revertidas, a versão atual as migra de novo ao abrir.
+   * `AVISO` (o script termina com código 1): o banco **foi** revertido e pode-se seguir, mas a versão antiga não
+     conhece a conciliação de caixa e vai manter essa conta parada, sem como retomar. Antes de seguir, conferir as
+     posições dela na corretora e protegê-las por lá.
 4. `git checkout 82f58e3`, devolver o arquivo que não existe lá (`cp /root/rollback/docker-compose.release.yml infra/`)
    e repetir a ordem acima.
 5. Banco: não restaurar por padrão (sem migração no Postgres). Restaurar só com dado corrompido.
