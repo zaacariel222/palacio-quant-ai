@@ -8,23 +8,25 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-_abrir = urllib.request.urlopen
+# `OpenerDirector.open` cobre o `urlopen` (versão antiga) e o `build_opener().open` (versão nova)
+_abrir = urllib.request.OpenerDirector.open
 
 
-def _urlopen(pedido, *args, **kwargs):
+def _open(self, pedido, *args, **kwargs):
     if isinstance(pedido, str):
         pedido = urllib.request.Request(pedido)
     destino = urllib.parse.urlsplit(pedido.full_url).hostname
     if destino in ("127.0.0.1", "localhost", "corretora"):
-        return _abrir(pedido, *args, **kwargs)
+        return _abrir(self, pedido, *args, **kwargs)
     if destino != "testnet.binance.vision":
         raise urllib.error.URLError(f"ensaio: rede fechada para {destino}")
     corpo = json.dumps({"method": pedido.get_method(), "url": pedido.full_url,
                         "headers": dict(pedido.header_items())}).encode()
-    return _abrir(urllib.request.Request("http://corretora:9000/binance", data=corpo, method="POST"), *args, **kwargs)
+    desvio = urllib.request.Request("http://corretora:9000/binance", data=corpo, method="POST")
+    return _abrir(self, desvio, *args, **kwargs)
 
 
-urllib.request.urlopen = _urlopen
+urllib.request.OpenerDirector.open = _open
 
 if os.environ.get("PALACIO_ENSAIO_TRAVAR"):
     _inicio, _vez = os.environ["PALACIO_ENSAIO_TRAVAR"].rsplit("|", 1)
