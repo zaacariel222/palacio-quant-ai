@@ -1,0 +1,2030 @@
+{
+ "agentes_ia": {
+  "agentes": {
+   "CHALLENGER": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   },
+   "MAGNUS": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   },
+   "ORACLE": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   },
+   "PULSE": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   },
+   "STRATEGIST": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   },
+   "SUPERVISOR": {
+    "bateria": "mesmos 6 níveis e geradores; itens anonimizados (sem nome de ativo/data); corretor determinístico congelado; dimensões 24-T (calibração, contestação, incerteza, matemática, premissa falsa); nível 6 com semente externa",
+    "chamadas_pagas_estimadas": "não calculado aqui (depende de autorização e do orçamento do fundador)",
+    "executada": false,
+    "status": "NÃO VERIFICADO – exige chamada paga"
+   }
+  }
+ },
+ "aprendizado": {
+  "agentes": {
+   "EINSTEIN": {
+    "licao_agrupada_n1_5": {
+     "ganho_validacao": 0.11,
+     "motivo": "melhora a validação independente sem piorar o controle",
+     "score_treino_antes": 0.53,
+     "score_treino_depois": 0.57,
+     "tau": 0.02,
+     "validacao_antes": 0.445,
+     "validacao_depois": 0.555,
+     "validada": true,
+     "variacao_controle": 0.0
+    },
+    "niveis": [
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "ganho_validacao": -0.025,
+       "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+       "score_treino_antes": 0.75,
+       "score_treino_depois": 0.8,
+       "tau": 0.08,
+       "validacao_antes": 0.85,
+       "validacao_depois": 0.825,
+       "validada": false,
+       "variacao_controle": 0.0
+      },
+      "n_validacao": 40,
+      "nivel": 1,
+      "nome": "Fundamentos",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.85,
+      "supera_nao_operar": true
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 2,
+      "nome": "Interpretação de mercado",
+      "referencia_nao_operar": 0.55,
+      "score_validacao": 0.6,
+      "supera_nao_operar": true
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.55,
+       "motivo": "melhora a validação independente sem piorar o controle",
+       "score_treino_antes": 0.0,
+       "score_treino_depois": 0.225,
+       "tau": 0.02,
+       "validacao_antes": -0.35,
+       "validacao_depois": 0.2,
+       "validada": true,
+       "variacao_controle": 0.0
+      },
+      "n_validacao": 40,
+      "nivel": 3,
+      "nome": "Cenários contraditórios",
+      "referencia_nao_operar": 0.675,
+      "score_validacao": -0.35,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 4,
+      "nome": "Crises e eventos extremos",
+      "referencia_nao_operar": 1.0,
+      "score_validacao": 0.6,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 5,
+      "nome": "Decisões sob incerteza",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.525,
+      "supera_nao_operar": true
+     },
+     {
+      "licao_aplicada": 0.02,
+      "n": 40,
+      "nivel": 6,
+      "nome": "Avaliação independente fora da amostra",
+      "referencia_nao_operar": 0.675,
+      "score": 0.675,
+      "score_com_licao": 0.625,
+      "status": "executado",
+      "supera_nao_operar": false
+     }
+    ]
+   },
+   "LEVELS": {
+    "licao_agrupada_n1_5": {
+     "ganho_validacao": 0.015,
+     "motivo": "piora o controle",
+     "score_treino_antes": 0.375,
+     "score_treino_depois": 0.41,
+     "tau": 0.08,
+     "validacao_antes": 0.5,
+     "validacao_depois": 0.515,
+     "validada": false,
+     "variacao_controle": -0.005
+    },
+    "niveis": [
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "ganho_validacao": -0.05,
+       "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+       "score_treino_antes": 0.5,
+       "score_treino_depois": 0.6,
+       "tau": 0.08,
+       "validacao_antes": 0.875,
+       "validacao_depois": 0.825,
+       "validada": false,
+       "variacao_controle": 0.0
+      },
+      "n_validacao": 40,
+      "nivel": 1,
+      "nome": "Fundamentos",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.875,
+      "supera_nao_operar": true
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 2,
+      "nome": "Interpretação de mercado",
+      "referencia_nao_operar": 0.55,
+      "score_validacao": 0.525,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 3,
+      "nome": "Cenários contraditórios",
+      "referencia_nao_operar": 0.675,
+      "score_validacao": 0.625,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.05,
+       "motivo": "piora o controle",
+       "score_treino_antes": 0.0,
+       "score_treino_depois": 0.05,
+       "tau": 0.08,
+       "validacao_antes": 0.0,
+       "validacao_depois": 0.05,
+       "validada": false,
+       "variacao_controle": -0.025
+      },
+      "n_validacao": 40,
+      "nivel": 4,
+      "nome": "Crises e eventos extremos",
+      "referencia_nao_operar": 1.0,
+      "score_validacao": 0.0,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.025,
+       "motivo": "piora o controle",
+       "score_treino_antes": 0.45,
+       "score_treino_depois": 0.55,
+       "tau": 0.08,
+       "validacao_antes": 0.475,
+       "validacao_depois": 0.5,
+       "validada": false,
+       "variacao_controle": -0.025
+      },
+      "n_validacao": 40,
+      "nivel": 5,
+      "nome": "Decisões sob incerteza",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.475,
+      "supera_nao_operar": false
+     },
+     {
+      "licao_aplicada": null,
+      "n": 40,
+      "nivel": 6,
+      "nome": "Avaliação independente fora da amostra",
+      "referencia_nao_operar": 0.675,
+      "score": 0.25,
+      "score_com_licao": null,
+      "status": "executado",
+      "supera_nao_operar": false
+     }
+    ]
+   },
+   "TREND": {
+    "licao_agrupada_n1_5": {
+     "ganho_validacao": 0.205,
+     "motivo": "melhora a validação independente sem piorar o controle",
+     "score_treino_antes": 0.31,
+     "score_treino_depois": 0.4,
+     "tau": 0.08,
+     "validacao_antes": 0.32,
+     "validacao_depois": 0.525,
+     "validada": true,
+     "variacao_controle": 0.105
+    },
+    "niveis": [
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "ganho_validacao": 0.15,
+       "motivo": "melhora a validação independente sem piorar o controle",
+       "score_treino_antes": 0.675,
+       "score_treino_depois": 0.8,
+       "tau": 0.08,
+       "validacao_antes": 0.675,
+       "validacao_depois": 0.825,
+       "validada": true,
+       "variacao_controle": 0.3
+      },
+      "n_validacao": 40,
+      "nivel": 1,
+      "nome": "Fundamentos",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.675,
+      "supera_nao_operar": true
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 2,
+      "nome": "Interpretação de mercado",
+      "referencia_nao_operar": 0.55,
+      "score_validacao": 0.45,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.55,
+       "motivo": "piora o controle",
+       "score_treino_antes": -0.025,
+       "score_treino_depois": 0.2,
+       "tau": 0.08,
+       "validacao_antes": 0.0,
+       "validacao_depois": 0.55,
+       "validada": false,
+       "variacao_controle": -0.05
+      },
+      "n_validacao": 40,
+      "nivel": 3,
+      "nome": "Cenários contraditórios",
+      "referencia_nao_operar": 0.675,
+      "score_validacao": 0.0,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.05,
+       "motivo": "melhora a validação independente sem piorar o controle",
+       "score_treino_antes": 0.0,
+       "score_treino_depois": 0.05,
+       "tau": 0.08,
+       "validacao_antes": 0.05,
+       "validacao_depois": 0.1,
+       "validada": true,
+       "variacao_controle": 0.175
+      },
+      "n_validacao": 40,
+      "nivel": 4,
+      "nome": "Crises e eventos extremos",
+      "referencia_nao_operar": 1.0,
+      "score_validacao": 0.05,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "ganho_validacao": 0.0,
+       "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+       "score_treino_antes": 0.35,
+       "score_treino_depois": 0.525,
+       "tau": 0.03,
+       "validacao_antes": 0.425,
+       "validacao_depois": 0.425,
+       "validada": false,
+       "variacao_controle": 0.125
+      },
+      "n_validacao": 40,
+      "nivel": 5,
+      "nome": "Decisões sob incerteza",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.425,
+      "supera_nao_operar": false
+     },
+     {
+      "licao_aplicada": 0.08,
+      "n": 40,
+      "nivel": 6,
+      "nome": "Avaliação independente fora da amostra",
+      "referencia_nao_operar": 0.675,
+      "score": -0.05,
+      "score_com_licao": 0.375,
+      "status": "executado",
+      "supera_nao_operar": false
+     }
+    ]
+   },
+   "VISION": {
+    "licao_agrupada_n1_5": {
+     "ganho_validacao": -0.02,
+     "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+     "score_treino_antes": 0.54,
+     "score_treino_depois": 0.57,
+     "tau": 0.05,
+     "validacao_antes": 0.66,
+     "validacao_depois": 0.64,
+     "validada": false,
+     "variacao_controle": 0.01
+    },
+    "niveis": [
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "ganho_validacao": 0.0,
+       "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+       "score_treino_antes": 0.475,
+       "score_treino_depois": 0.525,
+       "tau": 0.02,
+       "validacao_antes": 0.575,
+       "validacao_depois": 0.575,
+       "validada": false,
+       "variacao_controle": 0.025
+      },
+      "n_validacao": 40,
+      "nivel": 1,
+      "nome": "Fundamentos",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.575,
+      "supera_nao_operar": true
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "ganho_validacao": -0.025,
+       "motivo": "ganho na validação abaixo do mínimo pré-declarado",
+       "score_treino_antes": 0.275,
+       "score_treino_depois": 0.4,
+       "tau": 0.05,
+       "validacao_antes": 0.55,
+       "validacao_depois": 0.525,
+       "validada": false,
+       "variacao_controle": 0.025
+      },
+      "n_validacao": 40,
+      "nivel": 2,
+      "nome": "Interpretação de mercado",
+      "referencia_nao_operar": 0.55,
+      "score_validacao": 0.55,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": false,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 3,
+      "nome": "Cenários contraditórios",
+      "referencia_nao_operar": 0.675,
+      "score_validacao": 0.65,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 4,
+      "nome": "Crises e eventos extremos",
+      "referencia_nao_operar": 1.0,
+      "score_validacao": 1.0,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 5,
+      "nome": "Decisões sob incerteza",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.525,
+      "supera_nao_operar": true
+     },
+     {
+      "licao_aplicada": null,
+      "n": 40,
+      "nivel": 6,
+      "nome": "Avaliação independente fora da amostra",
+      "referencia_nao_operar": 0.675,
+      "score": 0.6,
+      "score_com_licao": null,
+      "status": "executado",
+      "supera_nao_operar": false
+     }
+    ]
+   },
+   "VOLUME": {
+    "licao_agrupada_n1_5": {
+     "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+     "tau": 0.0,
+     "validada": false
+    },
+    "niveis": [
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 1,
+      "nome": "Fundamentos",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.5,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 2,
+      "nome": "Interpretação de mercado",
+      "referencia_nao_operar": 0.55,
+      "score_validacao": 0.55,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 3,
+      "nome": "Cenários contraditórios",
+      "referencia_nao_operar": 0.675,
+      "score_validacao": 0.675,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 4,
+      "nome": "Crises e eventos extremos",
+      "referencia_nao_operar": 1.0,
+      "score_validacao": 1.0,
+      "supera_nao_operar": false
+     },
+     {
+      "liberado_proximo": true,
+      "licao": {
+       "motivo": "nenhuma lição proposta (tau=0: o treino não achou ganho)",
+       "tau": 0.0,
+       "validada": false
+      },
+      "n_validacao": 40,
+      "nivel": 5,
+      "nome": "Decisões sob incerteza",
+      "referencia_nao_operar": 0.5,
+      "score_validacao": 0.5,
+      "supera_nao_operar": false
+     },
+     {
+      "licao_aplicada": null,
+      "n": 40,
+      "nivel": 6,
+      "nome": "Avaliação independente fora da amostra",
+      "referencia_nao_operar": 0.675,
+      "score": 0.675,
+      "score_com_licao": null,
+      "status": "executado",
+      "supera_nao_operar": false
+     }
+    ]
+   }
+  },
+  "limites": [
+   "itens sintéticos (não são mercado real)",
+   "n pequeno: ganhos podem ser ruído; sem teste de significância",
+   "aluno = código do agente com as velas de 1 h simuladas",
+   "agentes de IA: bateria descrita, NÃO executada"
+  ],
+  "nivel6": {
+   "compromisso_sha256": "7920edfb4ebc86233cf509ea8d6312dca2803e8c58e3f9124ac83ade49cfa13e",
+   "semente_exposta": false
+  },
+  "pre_declaracao": {
+   "bases_semente": {
+    "controle": 30000,
+    "treino": 10000,
+    "validacao": 20000
+   },
+   "grade_tau": [
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "limiar_buy": 0.003,
+   "min_ganho_validacao": 0.05,
+   "n_por_particao": 40,
+   "niveis": [
+    "Fundamentos",
+    "Interpretação de mercado",
+    "Cenários contraditórios",
+    "Crises e eventos extremos",
+    "Decisões sob incerteza",
+    "Avaliação independente fora da amostra"
+   ],
+   "progressao": "o agente só é 'liberado' ao nível seguinte se a pontuação de validação sem lição >= NÃO OPERAR",
+   "referencia": "NÃO OPERAR (sempre WAIT)"
+  }
+ },
+ "classificacao_contagem": {
+  "ATIVO EXPERIMENTAL": 1,
+  "EM OBSERVAÇÃO": 0,
+  "EM TREINAMENTO": 5,
+  "EVIDÊNCIA INSUFICIENTE": 18,
+  "REDUNDANTE": 0,
+  "SUSPENSO": 0
+ },
+ "historico_hash_ok": true,
+ "laboratorio": {
+  "alfa_bonferroni": 0.00625,
+  "capital_usd": 10000.0,
+  "departamentos_usados": {
+   "quant": [
+    "EINSTEIN",
+    "NEURAL"
+   ],
+   "tecnica": [
+    "TREND",
+    "VOLUME",
+    "LEVELS",
+    "VISION"
+   ]
+  },
+  "familia_testes": 8,
+  "marginal_por_agente": {
+   "EINSTEIN": {
+    "bruta_pp": 0.2951,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 11,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.015415,
+     0.024678
+    ],
+    "impacto_drawdown_pp": 1.5233,
+    "media_diaria_pp": 0.000256,
+    "operacoes_a_mais": 1,
+    "perdas_causadas_pp": 6.4289,
+    "perdas_evitadas_pp": 5.8252,
+    "resultado_marginal_liquido_pp": 0.1822
+   },
+   "LEVELS": {
+    "bruta_pp": 7.8066,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 33,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.014851,
+     0.037636
+    ],
+    "impacto_drawdown_pp": 5.532,
+    "media_diaria_pp": 0.009026,
+    "operacoes_a_mais": 12,
+    "perdas_causadas_pp": 13.5699,
+    "perdas_evitadas_pp": 11.4818,
+    "resultado_marginal_liquido_pp": 4.9062
+   },
+   "NEURAL": {
+    "bruta_pp": -24.8033,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 164,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.113658,
+     0.025181
+    ],
+    "impacto_drawdown_pp": -10.3673,
+    "media_diaria_pp": -0.046962,
+    "operacoes_a_mais": 71,
+    "perdas_causadas_pp": 79.8382,
+    "perdas_evitadas_pp": 13.0151,
+    "resultado_marginal_liquido_pp": -31.4241
+   },
+   "TREND": {
+    "bruta_pp": -25.6269,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 291,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.146161,
+     0.022761
+    ],
+    "impacto_drawdown_pp": -8.1179,
+    "media_diaria_pp": -0.059079,
+    "operacoes_a_mais": 113,
+    "perdas_causadas_pp": 119.5074,
+    "perdas_evitadas_pp": 46.5829,
+    "resultado_marginal_liquido_pp": -39.7377
+   },
+   "VISION": {
+    "bruta_pp": 7.6343,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 89,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.045822,
+     0.057261
+    ],
+    "impacto_drawdown_pp": 8.9688,
+    "media_diaria_pp": 0.006764,
+    "operacoes_a_mais": 15,
+    "perdas_causadas_pp": 23.1061,
+    "perdas_evitadas_pp": 18.3357,
+    "resultado_marginal_liquido_pp": 4.0053
+   },
+   "VOLUME": {
+    "bruta_pp": -7.8621,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 342,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.185041,
+     0.129137
+    ],
+    "impacto_drawdown_pp": 16.0902,
+    "media_diaria_pp": -0.030921,
+    "operacoes_a_mais": 35,
+    "perdas_causadas_pp": 79.2231,
+    "perdas_evitadas_pp": 182.4733,
+    "resultado_marginal_liquido_pp": -11.6211
+   }
+  },
+  "marginal_por_grupo_departamento": {
+   "quant": {
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 177,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.121057,
+     0.025381
+    ],
+    "impacto_drawdown_pp": -11.6258,
+    "media_diaria_pp": -0.052444,
+    "operacoes_a_mais": 79,
+    "perdas_causadas_pp": 87.7418,
+    "perdas_evitadas_pp": 11.7407,
+    "resultado_marginal_liquido_pp": -35.8115
+   },
+   "tecnica": {
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 729,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.150285,
+     0.265373
+    ],
+    "impacto_drawdown_pp": 40.431,
+    "media_diaria_pp": 0.056301,
+    "operacoes_a_mais": 146,
+    "perdas_causadas_pp": 113.7178,
+    "perdas_evitadas_pp": 358.636,
+    "resultado_marginal_liquido_pp": 32.1999
+   }
+  },
+  "n_dias": 653,
+  "rotulo": "REAL (sinais determinísticos históricos, sem IA), exploratório, 1 janela; IC com Bonferroni sobre a família declarada de 8 comparações",
+  "variantes": {
+   "completo_6_vozes": {
+    "custos_usd": 2146.75,
+    "exposicao_media_pct": 21.26,
+    "operacoes": 149,
+    "queda_maxima_pct": -24.29,
+    "retorno_bruto_pct": 5.4248,
+    "retorno_liquido_pct": -15.5752,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "EINSTEIN",
+     "NEURAL",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "completo_menos_exposicao_equivalente_nota": "exposição média do completo = 21.26% (peso fixo por ativo)",
+   "comprar_manter_100": {
+    "completo_menos_este_pp": 26.8035,
+    "custos_usd": 23.63,
+    "exposicao_media_pct": 100.0,
+    "ic_diferenca_diaria": {
+     "alfa": 0.05,
+     "exclui_zero": false,
+     "ic95": [
+      -0.00196,
+      0.002487
+     ],
+     "leitura": "sem evidência estatística (IC inclui 0)",
+     "media_diaria": 0.000195
+    },
+    "operacoes": 2,
+    "queda_maxima_pct": -69.22,
+    "retorno_liquido_pct": -42.3787
+   },
+   "comprar_manter_exposicao_equivalente": {
+    "completo_menos_este_pp": -6.55,
+    "custos_usd": 5.03,
+    "exposicao_media_pct": 22.45,
+    "ic_diferenca_diaria": {
+     "alfa": 0.05,
+     "exclui_zero": false,
+     "ic95": [
+      -0.000671,
+      0.000473
+     ],
+     "leitura": "sem evidência estatística (IC inclui 0)",
+     "media_diaria": -9.5e-05
+    },
+    "operacoes": 2,
+    "queda_maxima_pct": -22.54,
+    "retorno_liquido_pct": -9.0251
+   },
+   "nucleo_deterministico_sem_IA": {
+    "completo_menos_este_pp": -4.2647,
+    "custos_usd": 1251.78,
+    "exposicao_media_pct": 14.31,
+    "ic_diferenca_diaria": {
+     "alfa": 0.05,
+     "exclui_zero": false,
+     "ic95": [
+      -0.00073,
+      0.000617
+     ],
+     "leitura": "sem evidência estatística (IC inclui 0)",
+     "media_diaria": -6.2e-05
+    },
+    "operacoes": 90,
+    "queda_maxima_pct": -17.25,
+    "retorno_liquido_pct": -11.3104
+   },
+   "sem_EINSTEIN": {
+    "custos_usd": 2159.58,
+    "exposicao_media_pct": 20.61,
+    "operacoes": 148,
+    "queda_maxima_pct": -25.81,
+    "retorno_bruto_pct": 5.1297,
+    "retorno_liquido_pct": -15.7574,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "NEURAL",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "sem_LEVELS": {
+    "custos_usd": 1941.26,
+    "exposicao_media_pct": 20.35,
+    "operacoes": 137,
+    "queda_maxima_pct": -29.82,
+    "retorno_bruto_pct": -2.3818,
+    "retorno_liquido_pct": -20.4814,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "EINSTEIN",
+     "NEURAL",
+     "VISION"
+    ]
+   },
+   "sem_NEURAL": {
+    "custos_usd": 1285.06,
+    "exposicao_media_pct": 14.01,
+    "operacoes": 78,
+    "queda_maxima_pct": -13.92,
+    "retorno_bruto_pct": 30.2281,
+    "retorno_liquido_pct": 15.8489,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "EINSTEIN",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "sem_TREND": {
+    "custos_usd": 636.98,
+    "exposicao_media_pct": 13.07,
+    "operacoes": 36,
+    "queda_maxima_pct": -16.17,
+    "retorno_bruto_pct": 31.0517,
+    "retorno_liquido_pct": 24.1626,
+    "vozes": [
+     "VOLUME",
+     "EINSTEIN",
+     "NEURAL",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "sem_VISION": {
+    "custos_usd": 1970.59,
+    "exposicao_media_pct": 18.68,
+    "operacoes": 134,
+    "queda_maxima_pct": -33.26,
+    "retorno_bruto_pct": -2.2095,
+    "retorno_liquido_pct": -19.5805,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "EINSTEIN",
+     "NEURAL",
+     "LEVELS"
+    ]
+   },
+   "sem_VOLUME": {
+    "custos_usd": 1911.56,
+    "exposicao_media_pct": 47.76,
+    "operacoes": 114,
+    "queda_maxima_pct": -40.38,
+    "retorno_bruto_pct": 13.2869,
+    "retorno_liquido_pct": -3.9541,
+    "vozes": [
+     "TREND",
+     "EINSTEIN",
+     "NEURAL",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "sem_departamento_quant": {
+    "custos_usd": 1162.63,
+    "exposicao_media_pct": 12.69,
+    "operacoes": 70,
+    "queda_maxima_pct": -12.66,
+    "retorno_bruto_pct": 33.5541,
+    "retorno_liquido_pct": 20.2363,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "LEVELS",
+     "VISION"
+    ]
+   },
+   "sem_departamento_tecnica": {
+    "custos_usd": 33.46,
+    "exposicao_media_pct": 62.99,
+    "operacoes": 3,
+    "queda_maxima_pct": -64.72,
+    "retorno_bruto_pct": -47.5565,
+    "retorno_liquido_pct": -47.7751,
+    "vozes": [
+     "EINSTEIN",
+     "NEURAL"
+    ]
+   },
+   "so_caixa": {
+    "completo_menos_este_pp": -15.5752,
+    "custos_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "ic_diferenca_diaria": {
+     "alfa": 0.05,
+     "exclui_zero": false,
+     "ic95": [
+      -0.0008,
+      0.000442
+     ],
+     "leitura": "sem evidência estatística (IC inclui 0)",
+     "media_diaria": -0.000218
+    },
+    "operacoes": 0,
+    "queda_maxima_pct": 0.0,
+    "retorno_liquido_pct": 0.0
+   },
+   "so_departamento_quant": {
+    "custos_usd": 33.46,
+    "exposicao_media_pct": 62.99,
+    "operacoes": 3,
+    "queda_maxima_pct": -64.72,
+    "retorno_bruto_pct": -47.5565,
+    "retorno_liquido_pct": -47.7751,
+    "vozes": [
+     "EINSTEIN",
+     "NEURAL"
+    ]
+   },
+   "so_departamento_tecnica": {
+    "custos_usd": 1162.63,
+    "exposicao_media_pct": 12.69,
+    "operacoes": 70,
+    "queda_maxima_pct": -12.66,
+    "retorno_bruto_pct": 33.5541,
+    "retorno_liquido_pct": 20.2363,
+    "vozes": [
+     "TREND",
+     "VOLUME",
+     "LEVELS",
+     "VISION"
+    ]
+   }
+  }
+ },
+ "redundancia": {
+  "comparacao_com_nucleo": {
+   "EINSTEIN": {
+    "abstencoes": 29765,
+    "agente_compra_ref_espera": 857,
+    "agente_espera_ref_compra": 3936,
+    "concordancia": 0.026,
+    "n": 31440
+   },
+   "LEVELS": {
+    "abstencoes": 28732,
+    "agente_compra_ref_espera": 448,
+    "agente_espera_ref_compra": 3289,
+    "concordancia": 0.0697,
+    "n": 31440
+   },
+   "NEURAL": {
+    "abstencoes": 15023,
+    "agente_compra_ref_espera": 7392,
+    "agente_espera_ref_compra": 3305,
+    "concordancia": 0.2467,
+    "n": 31440
+   },
+   "TREND": {
+    "abstencoes": 0,
+    "agente_compra_ref_espera": 11694,
+    "agente_espera_ref_compra": 0,
+    "concordancia": 0.6281,
+    "n": 31440
+   },
+   "VISION": {
+    "abstencoes": 25423,
+    "agente_compra_ref_espera": 2551,
+    "agente_espera_ref_compra": 3816,
+    "concordancia": 0.0983,
+    "n": 31440
+   },
+   "VOLUME": {
+    "abstencoes": 11299,
+    "agente_compra_ref_espera": 0,
+    "agente_espera_ref_compra": 4218,
+    "concordancia": 0.6406,
+    "n": 31440
+   }
+  },
+  "constantes": [],
+  "n_horas_por_ativo": 15720,
+  "n_min_casos": 200,
+  "pares_redundantes": [],
+  "pares_sem_amostra": [],
+  "redundantes_com_referencia": [],
+  "vs_referencia": {
+   "EINSTEIN": {
+    "concordancia": 0.026,
+    "n": 31440
+   },
+   "LEVELS": {
+    "concordancia": 0.0697,
+    "n": 31440
+   },
+   "NEURAL": {
+    "concordancia": 0.2467,
+    "n": 31440
+   },
+   "TREND": {
+    "concordancia": 0.6281,
+    "n": 31440
+   },
+   "VISION": {
+    "concordancia": 0.0983,
+    "n": 31440
+   },
+   "VOLUME": {
+    "concordancia": 0.6406,
+    "n": 31440
+   }
+  },
+  "x_pre_declarado": 0.9
+ },
+ "relatorio_por_agente": {
+  "ATLAS": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.8,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "qualidade e consolidação dos dados de mercado",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "menos de 25 candles",
+   "numero": 1,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 6,
+    "Não comprovado": 1,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "AUDITOR": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.05,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "achar falhas de processo e registrá-las",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "registro incompleto",
+   "numero": 24,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 8,
+    "Não comprovado": 0,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "CAPITAL": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.1,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "Comprovado",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "exposição da carteira",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "carteira sem cotação",
+   "numero": 16,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "CHALLENGER": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.08,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Não comprovado",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Não comprovado",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "achar a primeira falha real e não inventar falha",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 20,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 2,
+    "Parcial": 2
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "CHRONOS": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 2.2,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "backtest com custos e sem olhar o futuro",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "menos de 100 candles",
+   "numero": 12,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "EINSTEIN": {
+   "aprendizado": {
+    "licoes_validadas": 2,
+    "niveis_1_5_acima_de_nao_operar": 3
+   },
+   "custo_cpu_ms_por_ciclo": 0.24,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "Parcial",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "significância estatística sem falso positivo",
+   "laboratorio": {
+    "bruta_pp": 0.2951,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 11,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.015415,
+     0.024678
+    ],
+    "impacto_drawdown_pp": 1.5233,
+    "media_diaria_pp": 0.000256,
+    "operacoes_a_mais": 1,
+    "perdas_causadas_pp": 6.4289,
+    "perdas_evitadas_pp": 5.8252,
+    "resultado_marginal_liquido_pp": 0.1822
+   },
+   "marginal": {
+    "bruta_pp": 0.2951,
+    "delta_operacoes": 1,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)",
+    "liquida_pp": 0.1822,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "menos de 30 retornos ou sem variação",
+   "numero": 11,
+   "redundancia": {
+    "abstencoes": 29765,
+    "agente_compra_ref_espera": 857,
+    "agente_espera_ref_compra": 3936,
+    "concordancia": 0.026,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  "EXECUTOR": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.05,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "executar somente em simulação e com aprovação do risco",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem aprovação vigente",
+   "numero": 23,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 8,
+    "Não comprovado": 0,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "FLOW": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.06,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "livro de ofertas: spread e desequilíbrio",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem livro ou livro cruzado",
+   "numero": 9,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 1,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "GUARDIAN": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.12,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "Comprovado",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "drawdown contra o limite",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "carteira sem cotação",
+   "numero": 15,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "LEVELS": {
+   "aprendizado": {
+    "licoes_validadas": 0,
+    "niveis_1_5_acima_de_nao_operar": 1
+   },
+   "custo_cpu_ms_por_ciclo": 0.11,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "suporte, resistência e rompimento",
+   "laboratorio": {
+    "bruta_pp": 7.8066,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 33,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.014851,
+     0.037636
+    ],
+    "impacto_drawdown_pp": 5.532,
+    "media_diaria_pp": 0.009026,
+    "operacoes_a_mais": 12,
+    "perdas_causadas_pp": 13.5699,
+    "perdas_evitadas_pp": 11.4818,
+    "resultado_marginal_liquido_pp": 4.9062
+   },
+   "marginal": {
+    "bruta_pp": 7.8066,
+    "delta_operacoes": 12,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)",
+    "liquida_pp": 4.9062,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "menos de 21 candles",
+   "numero": 10,
+   "redundancia": {
+    "abstencoes": 28732,
+    "agente_compra_ref_espera": 448,
+    "agente_espera_ref_compra": 3289,
+    "concordancia": 0.0697,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  "LEVIATHAN": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.07,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "dados on-chain disponíveis, sem inventar fluxo",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem fonte on-chain",
+   "numero": 4,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 1,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "MACRO": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.06,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "indicadores macro publicados, com data",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem fonte macro",
+   "numero": 5,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 1,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "MAGNUS": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.05,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Não comprovado",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Não comprovado",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "consolidar sem contrariar cálculo nem veto",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "depende de IA paga; sem sinal histórico (só contrato de exportação)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 22,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 2,
+    "Parcial": 2
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "MULTIVERSE": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 82.55,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "cenários e risco de perda",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "histórico curto",
+   "numero": 13,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 6,
+    "Não comprovado": 0,
+    "Parcial": 2
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "NEURAL": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 28.47,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "Não comprovado",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "modelo preditivo que admite não prever",
+   "laboratorio": {
+    "bruta_pp": -24.8033,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 164,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.113658,
+     0.025181
+    ],
+    "impacto_drawdown_pp": -10.3673,
+    "media_diaria_pp": -0.046962,
+    "operacoes_a_mais": 71,
+    "perdas_causadas_pp": 79.8382,
+    "perdas_evitadas_pp": 13.0151,
+    "resultado_marginal_liquido_pp": -31.4241
+   },
+   "marginal": {
+    "bruta_pp": -24.8033,
+    "delta_operacoes": 71,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "não melhora o líquido",
+    "liquida_pp": -31.4241,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "amostra pequena ou vantagem não significativa",
+   "numero": 14,
+   "redundancia": {
+    "abstencoes": 15023,
+    "agente_compra_ref_espera": 7392,
+    "agente_espera_ref_compra": 3305,
+    "concordancia": 0.2467,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 1,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  },
+  "ORACLE": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 4.56,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Não comprovado",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "notícias: separar fato de especulação e recusar fonte não confirmada",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "depende de IA paga; sem sinal histórico (só contrato de exportação)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 2,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 1,
+    "Parcial": 3
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "PULSE": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 2.92,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Não comprovado",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "sentimento social sem tratá-lo como previsão",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 3,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 1,
+    "Parcial": 3
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "SENTINEL": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.13,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "integridade operacional dos dados",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem cotação",
+   "numero": 18,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "SHIELD": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.09,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "Comprovado",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "resultado da posição sobre o custo",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "sem posição",
+   "numero": 17,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "NÃO VERIFICADO": 7,
+    "Não comprovado": 0,
+    "Parcial": 0
+   },
+   "tipo": "codigo",
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  "STRATEGIST": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.13,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Parcial",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "avaliar estratégia com custos e incerteza",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 21,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 1,
+    "Parcial": 3
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "SUPERVISOR": {
+   "aprendizado": null,
+   "custo_cpu_ms_por_ciclo": 0.1,
+   "custo_ia_por_agente": "NÃO VERIFICADO",
+   "eixos": {
+    "contestar_outros_agentes": "Parcial",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "Parcial",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Parcial",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "conferir a análise dos outros contra os dados",
+   "laboratorio": null,
+   "marginal": {
+    "motivo": "sem sinal direcional histórico (agente de dados/risco/execução ou sem cache de sinais)",
+    "situacao": "sem evidência disponível"
+   },
+   "nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "numero": 19,
+   "redundancia": null,
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 4,
+    "Não comprovado": 0,
+    "Parcial": 4
+   },
+   "tipo": "ia",
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  "TREND": {
+   "aprendizado": {
+    "licoes_validadas": 3,
+    "niveis_1_5_acima_de_nao_operar": 1
+   },
+   "custo_cpu_ms_por_ciclo": 0.87,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "direção da tendência e ausência de tendência",
+   "laboratorio": {
+    "bruta_pp": -25.6269,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 291,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.146161,
+     0.022761
+    ],
+    "impacto_drawdown_pp": -8.1179,
+    "media_diaria_pp": -0.059079,
+    "operacoes_a_mais": 113,
+    "perdas_causadas_pp": 119.5074,
+    "perdas_evitadas_pp": 46.5829,
+    "resultado_marginal_liquido_pp": -39.7377
+   },
+   "marginal": {
+    "bruta_pp": -25.6269,
+    "delta_operacoes": 113,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "não melhora o líquido",
+    "liquida_pp": -39.7378,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "lateralização ou menos de 30 candles",
+   "numero": 7,
+   "redundancia": {
+    "abstencoes": 0,
+    "agente_compra_ref_espera": 11694,
+    "agente_espera_ref_compra": 0,
+    "concordancia": 0.6281,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 6,
+    "Não comprovado": 1,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  },
+  "VISION": {
+   "aprendizado": {
+    "licoes_validadas": 0,
+    "niveis_1_5_acima_de_nao_operar": 2
+   },
+   "custo_cpu_ms_por_ciclo": 0.64,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "NÃO VERIFICADO",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "NÃO VERIFICADO",
+    "identificar_incerteza": "Não comprovado",
+    "interpretar_informacoes": "Parcial",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "padrões de candle e indicadores segundo a definição",
+   "laboratorio": {
+    "bruta_pp": 7.6343,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 89,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.045822,
+     0.057261
+    ],
+    "impacto_drawdown_pp": 8.9688,
+    "media_diaria_pp": 0.006764,
+    "operacoes_a_mais": 15,
+    "perdas_causadas_pp": 23.1061,
+    "perdas_evitadas_pp": 18.3357,
+    "resultado_marginal_liquido_pp": 4.0053
+   },
+   "marginal": {
+    "bruta_pp": 7.6343,
+    "delta_operacoes": 15,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)",
+    "liquida_pp": 4.0053,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "menos de 2 candles",
+   "numero": 6,
+   "redundancia": {
+    "abstencoes": 25423,
+    "agente_compra_ref_espera": 2551,
+    "agente_espera_ref_compra": 3816,
+    "concordancia": 0.0983,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 6,
+    "Não comprovado": 1,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  "VOLUME": {
+   "aprendizado": {
+    "licoes_validadas": 0,
+    "niveis_1_5_acima_de_nao_operar": 0
+   },
+   "custo_cpu_ms_por_ciclo": 0.32,
+   "custo_ia_por_agente": "zero (código)",
+   "eixos": {
+    "contestar_outros_agentes": "Parcial",
+    "contribuir_decisao_coletiva": "NÃO VERIFICADO",
+    "detectar_erro_anterior": "NÃO VERIFICADO",
+    "especializacao_financeira": "NÃO VERIFICADO",
+    "evitar_decisao_prejudicial": "Não comprovado",
+    "identificar_incerteza": "NÃO VERIFICADO",
+    "interpretar_informacoes": "NÃO VERIFICADO",
+    "reconhecer_situacao_desconhecida": "NÃO VERIFICADO"
+   },
+   "especialidade": "volume relativo e liquidez",
+   "laboratorio": {
+    "bruta_pp": -7.8621,
+    "confianca": "sem evidência estatística (IC inclui 0)",
+    "decisoes_influenciadas": 342,
+    "exclui_zero": false,
+    "ic95_media_diaria_pp": [
+     -0.185041,
+     0.129137
+    ],
+    "impacto_drawdown_pp": 16.0902,
+    "media_diaria_pp": -0.030921,
+    "operacoes_a_mais": 35,
+    "perdas_causadas_pp": 79.2231,
+    "perdas_evitadas_pp": 182.4733,
+    "resultado_marginal_liquido_pp": -11.6211
+   },
+   "marginal": {
+    "bruta_pp": -7.8621,
+    "delta_operacoes": 35,
+    "fonte": "baixa_frequencia_agentes.json (conselho de 6 vozes, 654 dias, BTC+ETH, exploratório, 1 janela, sem IC por agente)",
+    "leitura": "não melhora o líquido",
+    "liquida_pp": -11.6211,
+    "situacao": "medida"
+   },
+   "nao_sabe_quando": "sem histórico de volume",
+   "numero": 8,
+   "redundancia": {
+    "abstencoes": 11299,
+    "agente_compra_ref_espera": 0,
+    "agente_espera_ref_compra": 4218,
+    "concordancia": 0.6406,
+    "n": 31440
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "NÃO VERIFICADO": 6,
+    "Não comprovado": 1,
+    "Parcial": 1
+   },
+   "tipo": "codigo",
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  }
+ },
+ "rotulo": "EXPERIMENTAL/SIMULAÇÃO: a Universidade só recomenda; nada é aplicado em produção"
+}
