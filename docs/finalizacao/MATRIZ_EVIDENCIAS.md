@@ -66,7 +66,7 @@ rollback), contêiner 16/16 sondas, Windows, e os 5 cenários do ensaio de rollb
 14. **Impasse no PostgreSQL entre `emergency_stop` e `resume`: NÃO VERIFICÁVEL no ambiente** (sem PostgreSQL local; Docker ausente). Leitura: as duas transações pegam a **mesma** trava consultiva logo no início e não há outra trava nas rotas lidas, então a inversão de ordem apontada pelo revisor não aparece. Leitura não prova ausência; nenhum teste do CI exercita as duas rotas ao mesmo tempo no PostgreSQL.
 15. **S1 (evidência, não prova):** 450 corridas reais (150 sem carga, 150 com 4 e 150 com 8 processos de carga) não furaram o limite de posições; a causa observada é a recusa "parada acionada ou outro processo já agiu nesta posição", que é genérica. Em 50 das 150 corridas de cada série as **duas** ordens foram recusadas (lado seguro; a causa não foi investigada). Instâncias em threads sobre o mesmo arquivo, não processos do sistema operacional.
 
-Os riscos 10 a 15 **não** estavam na aceitação do fundador (que cobre só 1 a 5).
+Os riscos 10 a 15 **não** estavam na primeira aceitação do fundador (que cobre 1 a 5); foram aceitos depois (ver abaixo).
 
 ## Reexecução das sondas do revisor contra `28a5d0a` (20/12/2026, autorizada pelo fundador)
 
@@ -111,13 +111,18 @@ Em 20/12/2026, o fundador respondeu no chat, à pergunta sobre os riscos 1 a 5 a
 "Aceito os riscos". Vale **somente** para a plataforma de simulação (Testnet, sem dinheiro real). Não vale para produção
 nem para dinheiro real, e não substitui a reauditoria externa do commit `28a5d0a`, que continua pendente.
 
+Em 20/12/2026, depois da reexecução das sondas, o fundador respondeu no chat à pergunta sobre os riscos 10 a 15:
+"Aceito 10 a 15". Mesmo alcance: **somente** a plataforma de simulação (Testnet, sem dinheiro real). O risco 14
+(PostgreSQL) foi aceito **como não verificável**, não como resolvido. Nada disso vale para produção ou dinheiro real,
+e a reauditoria externa de `28a5d0a` continua pendente.
+
 ## Classificação por ambiente
 
 | Ambiente | Situação |
 |---|---|
 | Laboratório | **Pronto**, sem impeditivo (revisor independente e CI). |
 | Homologação isolada | **Pode**, com uma instalação por chave, sem usuários reais e conferência manual na corretora após qualquer restauração. |
-| Plataforma de simulação (vários usuários) | **Riscos 1 a 5 aceitos pelo dono (20/12/2026). Ainda não aprovada:** falta a reauditoria externa conferir `28a5d0a`. Os riscos 10 a 15 (reexecução das sondas) ainda não foram aceitos. Implantar só depois (`PACOTE_IMPLANTACAO.md`). |
+| Plataforma de simulação (vários usuários) | **Riscos 1 a 5 e 10 a 15 aceitos pelo dono (20/12/2026). Ainda não aprovada:** falta a reauditoria externa conferir `28a5d0a`. Os riscos 10 a 15 (reexecução das sondas) também foram aceitos em 20/12/2026. Implantar só depois (`PACOTE_IMPLANTACAO.md`). |
 | Produção | **Não.** Versão em produção não tem estas correções; implantação só depois de 17/01/2027 e do teste oficial (`PACOTE_IMPLANTACAO.md`). |
 | Operações com dinheiro real | **Não.** O código as bloqueia; não há stop na corretora e o risco de venda duplicada não é zero. Nenhuma promessa de proteção absoluta. |
 
