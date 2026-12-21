@@ -10,12 +10,12 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 for p in (AQUI, AQUI.parent, AQUI.parent / "campeonato"):
     sys.path.insert(0, str(p))
-import competidores as C  # noqa: E402
+import cp_competidores as C  # noqa: E402
 import exits as X  # noqa: E402
 import campeonato as CP  # noqa: E402
 import estat as E  # noqa: E402
 from dados_locais import OPERACOES, ler, ms  # noqa: E402
-from motor import Sinal, simular  # noqa: E402
+from cp_motor import Sinal, simular  # noqa: E402
 
 ATIVOS = ("BTCUSDT", "ETHUSDT")
 HORIZONTES = (1, 4, 12, 24, 72)

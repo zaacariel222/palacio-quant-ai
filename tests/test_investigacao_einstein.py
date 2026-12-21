@@ -12,7 +12,7 @@ for p in ("research/homologacao", "research/homologacao/campeonato", "research/h
     sys.path.insert(0, str(ROOT / p))
 N = importlib.import_module("nucleo")
 inv = importlib.import_module("investigar")
-motor = importlib.import_module("motor")
+motor = importlib.import_module("cp_motor")
 from palacio.homologacao import nao_operar as NO  # noqa: E402
 
 H = 3_600_000

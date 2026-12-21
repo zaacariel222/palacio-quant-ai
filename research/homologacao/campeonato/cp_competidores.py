@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from motor import Sinal  # noqa: E402
+from cp_motor import Sinal  # noqa: E402
 
 from palacio.coletivo.conselho import deliberar  # noqa: E402
 from palacio.coletivo.replay import REGRAS  # noqa: E402

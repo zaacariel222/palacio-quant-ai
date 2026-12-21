@@ -13,11 +13,11 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 sys.path.insert(0, str(AQUI))
-from competidores import (SEMENTES_ALEATORIO, VOZES, aleatorio, codigos, com_nao_operar, referencias,  # noqa: E402
+from cp_competidores import (SEMENTES_ALEATORIO, VOZES, aleatorio, codigos, com_nao_operar, referencias,  # noqa: E402
                           regra_vetorial, shapley_exato, sinais_originais)
 from dados_locais import H, ler, ms  # noqa: E402
-from motor import PATRIMONIO, Sinal, simular  # noqa: E402
-import sinais as SG  # noqa: E402
+from cp_motor import PATRIMONIO, Sinal, simular  # noqa: E402
+import cp_sinais as SG  # noqa: E402
 
 SEMENTE_BOOT, B, BLOCO_DIAS = 20261222, 2000, 7
 ATIVOS = ("BTCUSDT", "ETHUSDT")

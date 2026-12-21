@@ -10,7 +10,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 sys.path.insert(0, str(AQUI.parent / "campeonato"))
 from dados_locais import H  # noqa: E402
-from motor import PATRIMONIO, Sinal, simular  # noqa: E402
+from cp_motor import PATRIMONIO, Sinal, simular  # noqa: E402
 
 from palacio.custos import CUSTO_LADO  # noqa: E402
 from palacio.data.binance import Candle  # noqa: E402

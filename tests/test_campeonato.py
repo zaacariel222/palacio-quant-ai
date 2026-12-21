@@ -11,9 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 for p in (ROOT / "research/homologacao", ROOT / "research/homologacao/campeonato"):
     sys.path.insert(0, str(p))
-motor = importlib.import_module("motor")
-comp = importlib.import_module("competidores")
-sinais = importlib.import_module("sinais")
+motor = importlib.import_module("cp_motor")
+comp = importlib.import_module("cp_competidores")
+sinais = importlib.import_module("cp_sinais")
 dados_locais = importlib.import_module("dados_locais")
 H = 3_600_000
 
