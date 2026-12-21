@@ -12,10 +12,10 @@ Código congelado `28a5d0a`: **nenhum arquivo de exchange, service, contas, risk
    avaliação dos 24 agentes em 8 eixos; pipeline de métricas do A/E com agentes falsos; diagnóstico de rentabilidade e hipóteses pré-registradas;
    auditoria da hierarquia do Mega Brain; registro de correção candidata + rollback do engenheiro autônomo; ciclo de aprendizado experimental;
    auditoria de complexidade; análise da experiência do fundador; plano definitivo A–D; duas revisões independentes.
-2. **Defeitos encontrados:** 7 + 11 confirmados pelos revisores (em código/documentos **desta** rodada) e 8 no código oficial preexistente (lista abaixo).
-3. **Corrigidos:** 6 de 7 no código novo e 11 de 11 nos documentos (errata). Os 8 do código oficial **não** foram corrigidos (exigiriam mexer em código congelado).
-4. **Abertos:** 1 de código novo (invariantes parcialmente vacuosos no soak, documentado), 8 suspeitas de menor gravidade não reproduzidas, e os 8 oficiais.
-5. **Testes:** TESTES_FINAIS
+2. **Defeitos encontrados:** 7 + 11 confirmados pelos revisores (em código/documentos **desta** rodada) e 9 no código oficial/testes preexistentes (lista abaixo).
+3. **Corrigidos:** 6 de 7 no código novo e 11 de 11 nos documentos (errata). Os 9 do código oficial/testes **não** foram corrigidos (exigiriam mexer em código congelado).
+4. **Abertos:** 1 de código novo (invariantes parcialmente vacuosos no soak, documentado), 8 suspeitas de menor gravidade não reproduzidas, e os 9 preexistentes.
+5. **Testes:** suíte completa local no commit `b1e79c0` (com as correções; depois só documentos): **1447 passaram, 1 falhou, 20 foram ignorados, 1 xfail** (22 min). Os 20 ignorados são os que exigem PostgreSQL/Redis, que só existem no CI (lá rodam). A falha foi `tests/test_fase10_testnet.py::test_stop_loss_e_limite_diario_param_a_conta` (origem da ordem "conselho" em vez de "stop_loss"): **teste intermitente que já existe no código congelado** — o arquivo falhou 1 vez em 15 execuções em `28a5d0a` e 0 em 15 no HEAD; o teste isolado, 0 em 12 em ambos. Não foi corrigido (tocaria teste/código congelado); registrado como defeito aberto D-9. **CI do GitHub no commit `b1e79c0`: verde (Validação 24-R, com PostgreSQL e Redis reais)**; `952a317`, `ef07d70`, `c432fc8`, `0de9817` e `66aea2a` também verdes. Commits seguintes só alteram documentos (`[skip ci]`).
 6. **Agentes que melhoraram individualmente:** **nenhum comprovado.** Não houve alteração dos agentes nem medição nova (exigiria IA paga). Há planos individuais, não resultados.
 7. **Excelência comprovada:** **nenhuma.** Os 3 "Comprovado" (CAPITAL, SHIELD, GUARDIAN) são aritmética determinística, sem relação com inteligência.
 8. **Aprendizado comprovado:** **não.** O experimento A/E pago não foi executado; o pipeline foi validado só com agentes falsos.
@@ -39,6 +39,7 @@ H-2 cotação 40% distante dos candles com IA pedindo BUY gera compra simulada (
 H-3 `engine.halt()` só em memória é desfeito por `sync_halt` (o HALT oficial funciona);
 B-1 `niveis.PROTEGIDOS` não cobre exchange, service, contas, auth, infra, CI, pipeline; B-2 teste de reprodução em caminho protegido lança exceção não tratada (falha fechada);
 B-3 `liberar_para_producao` assina alvo fixo; B-4 independência do revisor é nominal;
+D-9 teste intermitente do Testnet (acima: 1/15 em `28a5d0a`);
 A/E: `memoria_controlada.filtrar` (congelado) deixa passar texto com cara de código sem dígitos; guarda aditiva criada, **não ligada** (mudaria o hash do protocolo).
 **Código novo (revisor 1):** 7 confirmados: reversão dupla reinstalava lição rejeitada; guarda de risco contornável (português/inglês); promoção de hipótese montada à mão sem guarda; resumo do fundador tratava campo ausente como "tudo ok"; orçamento liquidado no dia errado; NaN falhava aberto — **todos corrigidos com teste** (commit `b1e79c0`); invariantes do soak parcialmente vacuosos (id de ordem sempre novo; gasto real = reservado) — **aberto, documentado**.
 **Documentos (revisor 2):** 11 confirmados (V3 dado como reprovado; memória atribuída ao componente errado; referência a hipótese inexistente; N do Sharpe deflacionado; classificações "Comprovada" excessivas; IC e custos incoerentes; pior caso do piloto acima do teto) — corrigidos por errata/edição (commit `bfe86b3`).
@@ -47,7 +48,7 @@ A/E: `memoria_controlada.filtrar` (congelado) deixa passar texto com cara de có
 | Item | Antes | Depois |
 |---|---|---|
 | Parecer externo registrado | não | sim (condições NÃO VERIFICADAS) |
-| Teste integrado dado→resultado em dois bancos | não existia | CI verde em `66aea2a`... (ver CI abaixo) |
+| Teste integrado dado→resultado em dois bancos | não existia | CI verde (`66aea2a` e seguintes) |
 | Autonomia 24 h/7 d/30 d | só em partes | simulada: 6/6 invariantes nas 4 janelas (tempo simulado) |
 | Avaliação por agente | 6 agentes de IA | 24 fichas × 8 eixos, sem nota numérica |
 | Diagnóstico de rentabilidade | espalhado | decomposição: custos 81,8% da perda (taxas 54,5%, deslizamento 27,3%), bruto 18,2% |
@@ -73,4 +74,4 @@ O que não funciona: **não há vantagem financeira demonstrada em nenhuma forma
 Viabilidade: como **plataforma de simulação e estudo**, viável e quase fechada (faltam itens operacionais seus). Como **produto de rentabilidade**, hoje **sem sustentação**; só vale insistir com hipóteses pré-registradas em dados prospectivos (sombras V3/B), aceitando que o resultado pode ser negativo. Oportunidade promissora: **nenhuma encontrada**; o Donchian no ETH (bruto positivo, líquido −19%) é 1 resultado em 4, sem correção de múltiplos testes — não é achado.
 
 ## Pontos exatos de retomada
-Branch `claude/homologacao-autonomia-inteligencia` publicada. Pendente nesta sessão: conferir o CI do último commit com código. Próximo passo técnico se autorizado: correção dirigida de H-1/H-2.
+Branch `claude/homologacao-autonomia-inteligencia` publicada. Nada pendente de execução. Próximo passo técnico se autorizado: correção dirigida de H-1/H-2.
