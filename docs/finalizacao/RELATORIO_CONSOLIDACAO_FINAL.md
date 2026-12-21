@@ -20,7 +20,7 @@ Umbrella: `claude/entrega-validacao-final` (backend, repositório público) e `c
 - 20 testes dependem de PostgreSQL/Redis e rodam só no CI.
 - Frontend (`npx vitest run`): **135 passaram, 0 falhas** (17 arquivos).
 - Intermitências: os agentes rodaram 5 vezes seguidas, sem repetição automática, H-1/H-2, B-1/B-3, D-9 e 7 arquivos de resiliência/soak, sem variação. `test_hml_engenheiro_candidata` (8 min) e `test_fase24o_autonomo` rodaram 1 vez. Nenhum teste intermitente foi encontrado; a meta de 5 execuções NÃO foi atingida nesses dois.
-- CI: `d03140d` (antes das correções de integração) falhou; `0c86fe0` em execução no momento da escrita. Estado final do CI deve ser lido no GitHub, não neste documento.
+- CI (GitHub Actions, com PostgreSQL, Linux e Windows): `d03140d` falhou só nas 2 falhas de integração acima (1791 passaram, 2 falharam); **`0c86fe0` e `321a223` passaram nos 3 trabalhos** (windows, contêiner, suíte completa).
 
 ## 3. Auditoria independente: achados e situação
 
