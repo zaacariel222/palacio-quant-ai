@@ -131,3 +131,11 @@ Total: 18 agentes de código a US$ 0; 6 de IA somam **1.490 chamadas** (US$ 0,28
 * Nenhuma medição de IA na própria especialidade, em situação desconhecida ou em decisão prejudicial (exige chamada paga e autorização).
 * A hipótese "informação nova + decisão melhor = vantagem" não tem teste; só dado prospectivo a decide (sombra V3 a partir de 04/01/2027).
 * Não rodei os medidores da 24-V (precisam de candles e livro fora do repositório).
+
+
+## Errata da revisão independente (21/12/2026)
+- **Ficar em caixa / entradas contra o acaso:** a evidência local mostra que as entradas são **indistinguíveis do acaso** (fração de sorteios ≥ produção 0,345 BTC e 0,639 ETH), não que "não sejam melhores". Onde este documento disser "Comprovada", leia "Parcial". A conclusão de que o sistema "perdeu menos que comprar e manter" não separa o efeito de ficar em caixa (exposição ≈ 30–35%, posição ≈ 4,7% do patrimônio por operação).
+- **"21 dos 24 agentes sem canal de decisão":** significa "fora do núcleo de 6 módulos", não "sem efeito": TREND, SENTINEL, CHALLENGER e MAGNUS alteram decisões por código (ver `COMPLEXIDADE.md` §4 e `HIERARQUIA_MEGA_BRAIN.md`).
+- **"V3":** designa duas coisas — a estratégia V3 (em confirmação, sombra a partir de 04/01/2027) e a versão 3 dos agentes TREND/VOLUME/NEURAL (reprovada na 24-X). Não são a mesma coisa.
+- **IC95% com n=180:** pela fórmula de Wilson, os acertos observados dão meia-largura de ±3,6 a ±4,9 pp (não ±5 a ±7).
+- **Números de tamanho** (182 módulos, 24.921 linhas) são anteriores aos merges finais; no HEAD há 185 arquivos .py em `src/palacio`.

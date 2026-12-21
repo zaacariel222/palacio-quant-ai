@@ -28,7 +28,7 @@ Importante: `GuardaOrcamento` e `GuardaCiclo` são módulos novos e **NÃO estã
 ## 2. Cenários injetados (determinísticos)
 Dia 0 (fixo; os outros dias repetem tipos sorteados com a semente): perda de heartbeat 20 min; ATLAS travado 25 min; AUDITOR (crítico) travado 12 min; MULTIVERSE travado PERMANENTEMENTE; laço infinito em LEVELS por 3 h; vazamento de memória 90 min (6 MB/min); CPU 97 % por 35 min; banco lento (2,5 s) 40 min; banco fora 25 min; três quedas da corretora no meio da ordem ("depois de executar", "processo morre após enviar", "antes de processar"); preço de IA x30 por 2 h; armazenamento do orçamento falhando 45 min.
 
-## 3. Resultados REAIS (saída de `python -m palacio.resiliencia.soak`, semente 24)
+## 3. Resultados da SIMULAÇÃO (saída real de `python -m palacio.resiliencia.soak`, semente 24)
 
 | Janela | Min. simulados | Seg. reais | Falhas injetadas | Episódios | Invariantes |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Comportamentos que merecem leitura crítica:
 - Autorizar uma execução real de 24 h na VPS/CI, com acompanhamento, para fechar os itens NÃO VERIFICADOS.
 - Autorizar a integração dos novos guardas no código de produção (exige alterar código congelado e novo ciclo de testes).
 
-## 7. Resultado dos testes (execução real)
+## 7. Resultado dos testes (retrato do commit do soak; a contagem final da branch está no relatório da missão noturna)
 - `tests/test_soak_autonomia.py`: 19 passed (2,75 s).
 - Suíte completa (`pytest tests -p no:cacheprovider -W ignore -q`): **1300 passed, 19 skipped, 0 failed** em 939,99 s (15 min 39 s), incluindo os 19 novos.
 - CI remoto: não conferido por este agente (ver relato do commit/push).

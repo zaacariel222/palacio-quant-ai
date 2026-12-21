@@ -39,7 +39,7 @@ Dinheiro real e rentabilidade comprovada **não fazem parte** deste fechamento: 
 | Item | Por quê |
 |---|---|
 | Novas rodadas de auditoria geral | ciclo encerrado pelo fundador; só auditorias dirigidas a mudanças |
-| Novas famílias de estratégia (V5, novos agentes) | V2, V3 e V4 reprovados; V5 proibido; sem evidência de necessidade |
+| Novas famílias de estratégia (V5, novos agentes) | V2 e V4 reprovados; V3 segue em confirmação por sombra (a partir de 04/01/2027) e não está reprovado; V5 proibido; sem evidência de necessidade |
 | Mais experimentos de rentabilidade sobre dados já examinados | dados 2019–2026 esgotados como teste inédito |
 | Mais um "painel" do zero | a Central do proprietário e as telas existentes cobrem; só faltam dados reais e a publicação (A5) |
 | Dinheiro real / rentabilidade prometida | sem evidência líquida positiva; fora de escopo |

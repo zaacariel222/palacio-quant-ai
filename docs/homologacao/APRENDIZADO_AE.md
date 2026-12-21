@@ -15,7 +15,7 @@ Branch `claude/hml-inteligencia-agentes`. Sem chamada paga, sem rede, sem dinhei
 | Integridade do congelado | impressões digitais (SHA-256) dos 8 arquivos do protocolo conferem, com normalização de fim de linha | `tests/test_comparacao_memoria.py::test_protocolo_ae_congelado_nao_foi_tocado` (passa) |
 | Braços | A original; B + memória validada; C + ferramenta (instruções v2); D = B + C; E conselho sobre D; F referência determinística; V lição errada de propósito (só validação) | `VALIDACAO_APRENDIZADO_REAL.md` §1 |
 | Partições | validação 70, teste 120, externo 30 itens (30 do Grok, em `itens_externos.json`) | `protocolo.json` |
-| Autorização | **piloto de 3 agentes (PULSE, MAGNUS, CHALLENGER), teto total US$ 0,50, até US$ 0,25 por dia** (fundador, 19/12/2026); custo esperado US$ 0,374, pior caso US$ 0,88 | `protocolo.json` (`autorizacao`, `opcoes.piloto_3_agentes`) |
+| Autorização | **piloto de 3 agentes (PULSE, MAGNUS, CHALLENGER), teto total US$ 0,50, até US$ 0,25 por dia** (fundador, 19/12/2026); custo esperado US$ 0,374, pior caso US$ 0,88 (**o pior caso excede o teto autorizado de US$ 0,50**; só o esperado cabe nele) | `protocolo.json` (`autorizacao`, `opcoes.piloto_3_agentes`) |
 | Execução | **não executado.** Não há livro de respostas do A/E nem arquivo de resultado no repositório; o coletor não foi acionado nesta missão | ausência de resultado em `git log`; nenhuma chamada feita aqui |
 | Resultado | **nenhum.** Todo "resultado de aprendizado" do projeto é, portanto, inexistente | |
 | Lições atuais | 5 por agente de IA, **todas em hipótese, 0 validadas** (24-V) | `research/fase24/memoria_24t/RESUMO.json` |

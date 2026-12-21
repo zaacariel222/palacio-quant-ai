@@ -14,7 +14,7 @@ sem Ollama e sem API; **não prova** o consumo contínuo em Linux/Docker nem o v
 
 ## Limites de memória configurados na VPS (arquivo `infra/docker-compose.vps.yml`, lido, não medido na VPS hoje)
 API 1 GB · trabalhador 1 GB · Redis 128 MB · backup 256 MB · backup-contas 256 MB · proxy 256 MB · Prometheus 512 MB ·
-um serviço de 1,5 GB (modelo local). A soma dos tetos passa de 5 GB dos 8 GB: sobra pouca folga se todos chegarem ao teto.
+PostgreSQL 1,5 GB (1536 MB) e Telegram 384 MB. Soma real dos tetos do arquivo: 5.376 MB (≈ 5,25 GiB) dos 8 GB: sobra pouca folga se todos chegarem ao teto. (Corrigido após revisão independente: a versão anterior atribuía os 1,5 GB a um modelo local e omitia o Telegram.)
 
 ## Custos de IA já medidos em produção (fontes existentes, não repetidas)
 - 15–18/12: US$ 0,60 no mês até 18/12; Sonnet = 90% do gasto com 48 de 182 chamadas (`docs/fase-24t/CUSTO_REAL.md`).

@@ -66,7 +66,7 @@ Controle com número e durações exatas das 429 operações de produção: reto
 
 **Leitura (incluindo o negativo):**
 - A tendência simples (sma_20_50) **não** se distingue de entradas aleatórias com a mesma frequência e as mesmas taxas (p unilateral 0,34 e 0,43). Ela perde para o caixa e, no BTC e ETH, perde também para comprar e manter no retorno líquido. A comparação com comprar e manter exige cautela: a regra opera a posição integral aqui.
-- **Donchian no ETH** tem bruto positivo (+0,279% por operação, +52,4% composto bruto) mas **líquido −19,35%**: o custo consome o sinal. Isso é 1 resultado em 4 combinações regra-ativo, sem correção de múltiplos testes, em janela já examinada. **Não é achado**; é, no máximo, motivo para uma hipótese pré-registrada em dados novos (H2 abaixo).
+- **Donchian no ETH** tem bruto positivo (+0,279% por operação, +52,4% composto bruto) mas **líquido −19,35%**: o custo consome o sinal. Isso é 1 resultado em 4 combinações regra-ativo, sem correção de múltiplos testes, em janela já examinada. **Não é achado**; é, no máximo, motivo para uma hipótese futura, que **ainda não está pré-registrada** (as hipóteses H-A, H-B e H-C não incluem Donchian).
 - Nenhuma referência tem retorno líquido positivo. A única que não perde é o caixa.
 - O controle aleatório perde ≈ 55–60% porque 0,30% por ida e volta × ≈ 180 operações compõe para cerca de −42%, mais a queda do mercado; custo é a principal força, como na decomposição.
 

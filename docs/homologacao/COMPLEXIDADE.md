@@ -95,7 +95,7 @@ Fonte: `docs/fase-24/AUDITORIA_24I.md` (36 h, 72 reuniões, 0 ordens), `RELATORI
 
 * O trio CHALLENGER + STRATEGIST + MAGNUS (Sonnet) é US$ 0,1104 do total, **80,4%**, em 9 chamadas; ORACLE + PULSE (Haiku) fazem 55 chamadas por US$ 0,025.
 * O PULSE objetou em 72 de 72 reuniões e o ORACLE ficou sem orçamento em 19 de 72: ruído sem efeito.
-* Economia possível ao tirar o conselho do laço de decisão: ~US$ 1,7 por mês (`RELATORIO_24L.md`); o gasto total é ~US$ 2,8 por mês projetado, ~10% do custo fixo (`AUDITORIA_24I.md`). **O ganho em dinheiro é pequeno; o ganho é simplicidade e reprodutibilidade.**
+* Economia possível ao tirar o conselho do laço de decisão: ~US$ 1,7 por mês segundo `RELATORIO_24L.md`; extrapolando o gasto medido do trio Sonnet (US$ 0,1104 em 36 h) dá ≈ US$ 2,2/mês — as duas estimativas não foram reconciliadas; o gasto total é ~US$ 2,8 por mês projetado, ~10% do custo fixo (`AUDITORIA_24I.md`). **O ganho em dinheiro é pequeno; o ganho é simplicidade e reprodutibilidade.**
 * Ressalva que impede de declarar a IA "inútil": 0 decisões mudadas em amostras de 3 a 14 reuniões do conselho. A amostra é pequena e o período foi de mercado em queda, quando regras e IA concordam em WAIT. **Evidência de ausência de efeito: Parcial.**
 * Custo de 15/12 (US$ 0,454) **segue não explicado** (`CUSTOS_E_MEMORIA.md`).
 
@@ -105,7 +105,7 @@ Cada uma preserva os 24 agentes (o agente continua existindo e produzindo relat�
 
 | # | Proposta | O que muda | Ganho esperado | Critério de aceitação (fixado antes) | Risco |
 |---|---|---|---|---|---|
-| O1 | Conselho de IA (CHALLENGER, STRATEGIST, MAGNUS) só como veto, decisão por regras (ideia já registrada em `RELATORIO_24L.md`) | chamadas de IA | até ~US$ 1,7/mês | em sombra, ≥ 30 dias: 0 compras que o conselho teria vetado e as regras permitiram, e vice-versa; custo de IA cai ≥ 70% | médio (muda quem decide) |
+| O1 | Conselho de IA (CHALLENGER, STRATEGIST, MAGNUS) só como veto, decisão por regras (ideia já registrada em `RELATORIO_24L.md`) | chamadas de IA | até ~US$ 1,7–2,2/mês (duas estimativas, não reconciliadas) | em sombra, ≥ 30 dias: 0 compras que o conselho teria vetado e as regras permitiram, e vice-versa; custo de IA cai ≥ 70% | médio (muda quem decide) |
 | O2 | ORACLE e PULSE com resumo numérico por regra e narrativa de IA só 1×/dia fora da decisão | 55 de 67 chamadas | ~US$ 0,02 por 36 h | 0 diferença nas decisões; relatório diário continua gerado | baixo |
 | O3 | Cache do MULTIVERSE e do NEURAL quando a vela e a carteira não mudaram desde o ciclo anterior | ~110 ms por ciclo | irrelevante em custo; só reduz CPU | saída idêntica byte a byte em 1.000 ciclos | baixo, ganho desprezível: **não recomendo** |
 | O4 | Unificar `_decimal`/`_dec` e `auth_failed`/`falhou` | ~60 linhas | manutenção | testes existentes passam sem alteração | baixo; **não** unificar `sanitizar`/`limpar` sem revisão de segurança |
