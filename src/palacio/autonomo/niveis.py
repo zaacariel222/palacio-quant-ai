@@ -47,7 +47,8 @@ def nivel(operacao: str) -> str:
 
 
 def protegido(caminho: str) -> bool:
-    c = caminho.replace("\\", "/").lower()
+    import posixpath
+    c = posixpath.normpath(caminho.replace("\\", "/")).lower()      # B-1: "./", "//" e "x/../" não contornam
     return any(p in c for p in PROTEGIDOS)
 
 

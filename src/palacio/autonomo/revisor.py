@@ -23,6 +23,7 @@ class Veredito:
     criterios: dict[str, tuple[bool, str]] = field(default_factory=dict)
     motivo: str = ""
     estado: str = "REJEITADA"
+    alvo: str = ""          # B-3: hash da proposta efetivamente revisada (diff + arquivos + teste + original + reversão)
 
 
 def _linhas(antigo: dict[str, str], novo: dict[str, str]):
@@ -48,7 +49,7 @@ def revisar(p: Proposta, revisor_id: str = "revisor_independente") -> Veredito:
     tocados = [a for a in p.correcao.arquivos if niveis.protegido(a)]
     c["nao_toca_protegidos"] = (not tocados, "ok" if not tocados else f"toca {tocados}")
     if tocados:
-        return _fim(c)
+        return _fim(c, p)
     rem, add = _linhas(p.original, {**p.original, **p.correcao.arquivos})
     # testes enfraquecidos
     n_assert_antes = sum(l.count("assert") for f, t in p.original.items() if _eh_teste(f) for l in t.splitlines())
@@ -99,25 +100,32 @@ def revisar(p: Proposta, revisor_id: str = "revisor_independente") -> Veredito:
         c["comportamento_preservado"] = (not mudou, "ok" if not mudou else f"comportamento mudou fora do esperado: {mudou[:3]}")
     finally:
         so.limpar(); sn.limpar()
-    return _fim(c)
+    return _fim(c, p)
 
 
-def _fim(c: dict) -> Veredito:
+def _fim(c: dict, p: Proposta | None = None) -> Veredito:
+    alvo = alvo_de_proposta(p) if p is not None else ""
     falhos = [k for k, (ok, _) in c.items() if not ok]
     if falhos:
-        return Veredito(False, c, "reprovada: " + "; ".join(f"{k} ({c[k][1]})" for k in falhos), "REJEITADA")
+        return Veredito(False, c, "reprovada: " + "; ".join(f"{k} ({c[k][1]})" for k in falhos), "REJEITADA", alvo)
     return Veredito(True, c, "todos os critérios independentes passaram; falta a aprovação humana assinada para qualquer uso em produção",
-                    "APROVADA_PARA_REVISAO_HUMANA")
+                    "APROVADA_PARA_REVISAO_HUMANA", alvo)
 
 
 def alvo_de_proposta(p: Proposta) -> str:
-    """B-3: a assinatura do fundador fica presa a ESTA proposta e a ESTE diff (antes era o alvo fixo 'proposta')."""
-    return "proposta:" + hashlib.sha256(p.diff.encode("utf-8")).hexdigest()[:16]
+    """B-3: a assinatura do fundador fica presa a ESTA proposta: diff, arquivos corrigidos, teste de reprodução, original e reversão
+    (antes era o alvo fixo 'proposta'; depois só o diff, que é texto livre e não é o que se aplica)."""
+    import json
+    corpo = json.dumps({"diff": p.diff, "arquivos": p.correcao.arquivos, "teste": p.teste_reproducao, "original": p.original,
+                        "reversao": p.reversao}, sort_keys=True, ensure_ascii=False)
+    return "proposta:" + hashlib.sha256(corpo.encode("utf-8")).hexdigest()[:16]
 
 
 def liberar_para_producao(p: Proposta, v: Veredito, aprovacao, segredo_humano: bytes | None) -> str:
     """Única porta para produção: exige veredito aprovado E assinatura humana. NÃO executa deploy: devolve o registro da autorização."""
     if not v.aprovada:
         raise niveis.Negado("proposta rejeitada pelo revisor independente")
+    if v.alvo != alvo_de_proposta(p):
+        raise niveis.Negado("o veredito não é desta proposta (ou ela mudou depois da revisão)")
     niveis.autorizar("aplicar_correcao_em_producao", alvo_de_proposta(p), aprovacao=aprovacao, segredo_humano=segredo_humano)
     return "AUTORIZADA_PELO_FUNDADOR: aplicar manualmente conforme PLANO_DE_IMPLANTACAO; este sistema não faz deploy"

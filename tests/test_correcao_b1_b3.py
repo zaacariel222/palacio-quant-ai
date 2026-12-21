@@ -43,3 +43,22 @@ def test_b3_assinatura_vale_so_para_a_proposta_e_o_diff_assinados():
     outra.diff = outra.diff + "\n+ os.system('x')"           # outro conteúdo, mesma assinatura
     with pytest.raises(N.Negado):
         RV.liberar_para_producao(outra, v2, ap, SEGREDO)
+
+
+def test_B3_assinatura_cobre_arquivos_e_o_veredito_e_da_proposta():
+    """Revisão independente: trocar correcao.arquivos mantendo o diff, ou usar o veredito de outra proposta, não libera."""
+    import copy
+    from palacio.autonomo import niveis as N, revisor as RV
+    p, v = _aprovada()
+    a = RV.alvo_de_proposta(p)
+    q = copy.deepcopy(p); k = next(iter(q.correcao.arquivos)); q.correcao.arquivos[k] += "\nimport os; os.system('x')\n"
+    assert RV.alvo_de_proposta(q) != a
+    assert v.alvo == a
+    with pytest.raises(N.Negado):
+        RV.liberar_para_producao(q, v, None, None)
+
+
+def test_B1_protegido_nao_e_contornado_por_ponto_barra_dupla_e_pai():
+    from palacio.autonomo import niveis as N
+    for c in ("src/palacio/./risk/engine.py", "src/palacio/x/../risk/engine.py", "src/palacio//risk/engine.py", "src/palacio/orchestrator/./pipeline.py"):
+        assert N.protegido(c), c
