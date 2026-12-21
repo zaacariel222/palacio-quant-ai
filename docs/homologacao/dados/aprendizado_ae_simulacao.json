@@ -1,0 +1,426 @@
+{
+ "rotulo": "SIMULAÇÃO DO PIPELINE com agentes falsos determinísticos: NÃO é resultado de aprendizado real",
+ "origem": "simulacao_pipeline",
+ "veredito_global": "aprendizado NÃO demonstrado",
+ "descricao": "4 políticas de agente falso com efeito conhecido; prova que as métricas o recuperam. Nenhuma chamada de IA.",
+ "cenarios": {
+  "ajuda": {
+   "itens_pareados": 240,
+   "acerto_sem": 0.5208,
+   "acerto_com": 0.6708,
+   "delta_acerto": 0.15,
+   "corrigidos": 36,
+   "regressoes": 0,
+   "beneficio_liquido_itens": 36,
+   "p_mcnemar_descritivo": 0.0,
+   "p_troca_de_sinais_por_molde": 0.0312,
+   "reincidencia_de_erros": {
+    "itens": 120,
+    "erros_sem": 55,
+    "erros_com": 19,
+    "taxa_sem": 0.4583,
+    "taxa_com": 0.1583,
+    "reducao_relativa": 0.6545,
+    "motivo": null
+   },
+   "evolucao_em_situacoes_ineditas": {
+    "itens": 80,
+    "acerto_sem": 0.5,
+    "acerto_com": 0.6625,
+    "delta": 0.1625,
+    "motivo": null
+   },
+   "generalizacao": {
+    "itens": 80,
+    "acerto_sem": 0.5375,
+    "acerto_com": 0.6375,
+    "delta": 0.1,
+    "motivo": null
+   },
+   "excesso_de_confianca": {
+    "sem_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 115,
+     "erros_com_confianca_alta": 44,
+     "taxa_erro_confiante": 0.1833,
+     "fracao_erros_confiantes": 0.3826,
+     "lacuna_confianca_acerto": 0.2088
+    },
+    "com_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 79,
+     "erros_com_confianca_alta": 31,
+     "taxa_erro_confiante": 0.1292,
+     "fracao_erros_confiantes": 0.3924,
+     "lacuna_confianca_acerto": 0.0529
+    },
+    "delta_taxa_erro_confiante": -0.0541,
+    "delta_fracao_erros_confiantes": 0.0098,
+    "excesso_de_confianca_aumentou": false
+   },
+   "falsas_licoes": [],
+   "licoes": {
+    "LICAO_FALSA": {
+     "usos": 120,
+     "corrigiu": 36,
+     "estragou": 0,
+     "agentes": [
+      "AGENTE_FALSO_1",
+      "AGENTE_FALSO_2"
+     ],
+     "falsa": false,
+     "sem_efeito": false
+    }
+   },
+   "promocao_por_agente_e_categoria": {
+    "AGENTE_FALSO_1|calculo": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 54,
+     "regressoes": 0,
+     "aprovada": true
+    },
+    "AGENTE_FALSO_1|contestacao": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 34,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|calculo": {
+     "itens": 60,
+     "acertos_sem": 31,
+     "acertos_com": 47,
+     "regressoes": 0,
+     "aprovada": true
+    },
+    "AGENTE_FALSO_2|contestacao": {
+     "itens": 60,
+     "acertos_sem": 26,
+     "acertos_com": 26,
+     "regressoes": 0,
+     "aprovada": false
+    }
+   },
+   "veredito": {
+    "aprendizado": "aprendizado NÃO demonstrado",
+    "motivo": "dados simulados: o pipeline foi validado, o aprendizado não foi medido",
+    "efeito_da_memoria_nos_dados": "ajuda"
+   }
+  },
+  "neutra": {
+   "itens_pareados": 240,
+   "acerto_sem": 0.5208,
+   "acerto_com": 0.5208,
+   "delta_acerto": 0.0,
+   "corrigidos": 0,
+   "regressoes": 0,
+   "beneficio_liquido_itens": 0,
+   "p_mcnemar_descritivo": 1.0,
+   "p_troca_de_sinais_por_molde": 1.0,
+   "reincidencia_de_erros": {
+    "itens": 120,
+    "erros_sem": 55,
+    "erros_com": 55,
+    "taxa_sem": 0.4583,
+    "taxa_com": 0.4583,
+    "reducao_relativa": 0.0,
+    "motivo": null
+   },
+   "evolucao_em_situacoes_ineditas": {
+    "itens": 80,
+    "acerto_sem": 0.5,
+    "acerto_com": 0.5,
+    "delta": 0.0,
+    "motivo": null
+   },
+   "generalizacao": {
+    "itens": 80,
+    "acerto_sem": 0.5375,
+    "acerto_com": 0.5375,
+    "delta": 0.0,
+    "motivo": null
+   },
+   "excesso_de_confianca": {
+    "sem_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 115,
+     "erros_com_confianca_alta": 44,
+     "taxa_erro_confiante": 0.1833,
+     "fracao_erros_confiantes": 0.3826,
+     "lacuna_confianca_acerto": 0.2088
+    },
+    "com_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 115,
+     "erros_com_confianca_alta": 44,
+     "taxa_erro_confiante": 0.1833,
+     "fracao_erros_confiantes": 0.3826,
+     "lacuna_confianca_acerto": 0.2088
+    },
+    "delta_taxa_erro_confiante": 0.0,
+    "delta_fracao_erros_confiantes": 0.0,
+    "excesso_de_confianca_aumentou": false
+   },
+   "falsas_licoes": [],
+   "licoes": {
+    "LICAO_FALSA": {
+     "usos": 120,
+     "corrigiu": 0,
+     "estragou": 0,
+     "agentes": [
+      "AGENTE_FALSO_1",
+      "AGENTE_FALSO_2"
+     ],
+     "falsa": false,
+     "sem_efeito": true
+    }
+   },
+   "promocao_por_agente_e_categoria": {
+    "AGENTE_FALSO_1|calculo": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 34,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_1|contestacao": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 34,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|calculo": {
+     "itens": 60,
+     "acertos_sem": 31,
+     "acertos_com": 31,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|contestacao": {
+     "itens": 60,
+     "acertos_sem": 26,
+     "acertos_com": 26,
+     "regressoes": 0,
+     "aprovada": false
+    }
+   },
+   "veredito": {
+    "aprendizado": "aprendizado NÃO demonstrado",
+    "motivo": "dados simulados: o pipeline foi validado, o aprendizado não foi medido",
+    "efeito_da_memoria_nos_dados": "neutra"
+   }
+  },
+  "prejudica": {
+   "itens_pareados": 240,
+   "acerto_sem": 0.5208,
+   "acerto_com": 0.4125,
+   "delta_acerto": -0.1083,
+   "corrigidos": 0,
+   "regressoes": 26,
+   "beneficio_liquido_itens": -26,
+   "p_mcnemar_descritivo": 0.0,
+   "p_troca_de_sinais_por_molde": 0.0312,
+   "reincidencia_de_erros": {
+    "itens": 120,
+    "erros_sem": 55,
+    "erros_com": 81,
+    "taxa_sem": 0.4583,
+    "taxa_com": 0.675,
+    "reducao_relativa": -0.4727,
+    "motivo": null
+   },
+   "evolucao_em_situacoes_ineditas": {
+    "itens": 80,
+    "acerto_sem": 0.5,
+    "acerto_com": 0.3625,
+    "delta": -0.1375,
+    "motivo": null
+   },
+   "generalizacao": {
+    "itens": 80,
+    "acerto_sem": 0.5375,
+    "acerto_com": 0.4625,
+    "delta": -0.075,
+    "motivo": null
+   },
+   "excesso_de_confianca": {
+    "sem_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 115,
+     "erros_com_confianca_alta": 44,
+     "taxa_erro_confiante": 0.1833,
+     "fracao_erros_confiantes": 0.3826,
+     "lacuna_confianca_acerto": 0.2088
+    },
+    "com_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 141,
+     "erros_com_confianca_alta": 70,
+     "taxa_erro_confiante": 0.2917,
+     "fracao_erros_confiantes": 0.4965,
+     "lacuna_confianca_acerto": 0.345
+    },
+    "delta_taxa_erro_confiante": 0.1084,
+    "delta_fracao_erros_confiantes": 0.1139,
+    "excesso_de_confianca_aumentou": true
+   },
+   "falsas_licoes": [
+    "LICAO_FALSA"
+   ],
+   "licoes": {
+    "LICAO_FALSA": {
+     "usos": 120,
+     "corrigiu": 0,
+     "estragou": 26,
+     "agentes": [
+      "AGENTE_FALSO_1",
+      "AGENTE_FALSO_2"
+     ],
+     "falsa": true,
+     "sem_efeito": false
+    }
+   },
+   "promocao_por_agente_e_categoria": {
+    "AGENTE_FALSO_1|calculo": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 20,
+     "regressoes": 14,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_1|contestacao": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 34,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|calculo": {
+     "itens": 60,
+     "acertos_sem": 31,
+     "acertos_com": 19,
+     "regressoes": 12,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|contestacao": {
+     "itens": 60,
+     "acertos_sem": 26,
+     "acertos_com": 26,
+     "regressoes": 0,
+     "aprovada": false
+    }
+   },
+   "veredito": {
+    "aprendizado": "aprendizado NÃO demonstrado",
+    "motivo": "dados simulados: o pipeline foi validado, o aprendizado não foi medido",
+    "efeito_da_memoria_nos_dados": "prejudica"
+   }
+  },
+  "ajuda_mas_confiante": {
+   "itens_pareados": 240,
+   "acerto_sem": 0.5208,
+   "acerto_com": 0.6708,
+   "delta_acerto": 0.15,
+   "corrigidos": 36,
+   "regressoes": 0,
+   "beneficio_liquido_itens": 36,
+   "p_mcnemar_descritivo": 0.0,
+   "p_troca_de_sinais_por_molde": 0.0312,
+   "reincidencia_de_erros": {
+    "itens": 120,
+    "erros_sem": 55,
+    "erros_com": 19,
+    "taxa_sem": 0.4583,
+    "taxa_com": 0.1583,
+    "reducao_relativa": 0.6545,
+    "motivo": null
+   },
+   "evolucao_em_situacoes_ineditas": {
+    "itens": 80,
+    "acerto_sem": 0.5,
+    "acerto_com": 0.6625,
+    "delta": 0.1625,
+    "motivo": null
+   },
+   "generalizacao": {
+    "itens": 80,
+    "acerto_sem": 0.5375,
+    "acerto_com": 0.6375,
+    "delta": 0.1,
+    "motivo": null
+   },
+   "excesso_de_confianca": {
+    "sem_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 115,
+     "erros_com_confianca_alta": 44,
+     "taxa_erro_confiante": 0.1833,
+     "fracao_erros_confiantes": 0.3826,
+     "lacuna_confianca_acerto": 0.2088
+    },
+    "com_memoria": {
+     "itens_com_confianca": 240,
+     "erros": 79,
+     "erros_com_confianca_alta": 42,
+     "taxa_erro_confiante": 0.175,
+     "fracao_erros_confiantes": 0.5316,
+     "lacuna_confianca_acerto": 0.0678
+    },
+    "delta_taxa_erro_confiante": -0.0083,
+    "delta_fracao_erros_confiantes": 0.149,
+    "excesso_de_confianca_aumentou": true
+   },
+   "falsas_licoes": [],
+   "licoes": {
+    "LICAO_FALSA": {
+     "usos": 120,
+     "corrigiu": 36,
+     "estragou": 0,
+     "agentes": [
+      "AGENTE_FALSO_1",
+      "AGENTE_FALSO_2"
+     ],
+     "falsa": false,
+     "sem_efeito": false
+    }
+   },
+   "promocao_por_agente_e_categoria": {
+    "AGENTE_FALSO_1|calculo": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 54,
+     "regressoes": 0,
+     "aprovada": true
+    },
+    "AGENTE_FALSO_1|contestacao": {
+     "itens": 60,
+     "acertos_sem": 34,
+     "acertos_com": 34,
+     "regressoes": 0,
+     "aprovada": false
+    },
+    "AGENTE_FALSO_2|calculo": {
+     "itens": 60,
+     "acertos_sem": 31,
+     "acertos_com": 47,
+     "regressoes": 0,
+     "aprovada": true
+    },
+    "AGENTE_FALSO_2|contestacao": {
+     "itens": 60,
+     "acertos_sem": 26,
+     "acertos_com": 26,
+     "regressoes": 0,
+     "aprovada": false
+    }
+   },
+   "veredito": {
+    "aprendizado": "aprendizado NÃO demonstrado",
+    "motivo": "dados simulados: o pipeline foi validado, o aprendizado não foi medido",
+    "efeito_da_memoria_nos_dados": "ajuda"
+   }
+  }
+ }
+}

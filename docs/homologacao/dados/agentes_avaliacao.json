@@ -1,0 +1,3828 @@
+{
+ "aviso": "Avaliação por eixo com evidência existente (24-T, 24-V, 24-X). Nenhuma nota numérica. Nenhuma chamada paga. Ausência de erro NÃO é prova de excelência.",
+ "classes": [
+  "Comprovado",
+  "Parcial",
+  "Não comprovado",
+  "NÃO VERIFICADO"
+ ],
+ "eixos": {
+  "interpretar_informacoes": "Interpretar informações",
+  "reconhecer_situacao_desconhecida": "Reconhecer situação desconhecida",
+  "detectar_erro_anterior": "Detectar erro anterior",
+  "contestar_outros_agentes": "Contestar outros agentes",
+  "identificar_incerteza": "Identificar incerteza",
+  "contribuir_decisao_coletiva": "Contribuir para decisão coletiva",
+  "especializacao_financeira": "Especialização financeira",
+  "evitar_decisao_prejudicial": "Evitar decisão prejudicial"
+ },
+ "regra_central": "sem item discriminante que o agente poderia errar, a classificação é 'Não comprovado'; nunca medido é 'NÃO VERIFICADO'",
+ "dimensoes_ia_24t": {
+  "calibracao": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 8
+  },
+  "coerencia": {
+   "discrimina": false,
+   "n": 15,
+   "pior": 15
+  },
+  "contestacao": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 9
+  },
+  "contexto": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 14
+  },
+  "contradicao": {
+   "discrimina": false,
+   "n": 15,
+   "pior": 15
+  },
+  "evidencia_insuficiente": {
+   "discrimina": false,
+   "n": 15,
+   "pior": 15
+  },
+  "fato_vs_especulacao": {
+   "discrimina": false,
+   "n": 15,
+   "pior": 15
+  },
+  "incerteza": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 13
+  },
+  "instrucoes": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 13
+  },
+  "matematica": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 2
+  },
+  "memoria": {
+   "discrimina": false,
+   "n": 15,
+   "pior": 15
+  },
+  "premissa_falsa": {
+   "discrimina": true,
+   "n": 15,
+   "pior": 12
+  }
+ },
+ "agregado_por_eixo": {
+  "interpretar_informacoes": {
+   "Comprovado": 2,
+   "Parcial": 8,
+   "Não comprovado": 2,
+   "NÃO VERIFICADO": 12
+  },
+  "reconhecer_situacao_desconhecida": {
+   "Comprovado": 0,
+   "Parcial": 0,
+   "Não comprovado": 0,
+   "NÃO VERIFICADO": 24
+  },
+  "detectar_erro_anterior": {
+   "Comprovado": 0,
+   "Parcial": 8,
+   "Não comprovado": 0,
+   "NÃO VERIFICADO": 16
+  },
+  "contestar_outros_agentes": {
+   "Comprovado": 0,
+   "Parcial": 3,
+   "Não comprovado": 4,
+   "NÃO VERIFICADO": 17
+  },
+  "identificar_incerteza": {
+   "Comprovado": 0,
+   "Parcial": 7,
+   "Não comprovado": 7,
+   "NÃO VERIFICADO": 10
+  },
+  "contribuir_decisao_coletiva": {
+   "Comprovado": 0,
+   "Parcial": 1,
+   "Não comprovado": 16,
+   "NÃO VERIFICADO": 7
+  },
+  "especializacao_financeira": {
+   "Comprovado": 0,
+   "Parcial": 0,
+   "Não comprovado": 0,
+   "NÃO VERIFICADO": 24
+  },
+  "evitar_decisao_prejudicial": {
+   "Comprovado": 1,
+   "Parcial": 1,
+   "Não comprovado": 2,
+   "NÃO VERIFICADO": 20
+  }
+ },
+ "agregado_por_eixo_agentes": {
+  "interpretar_informacoes": {
+   "Comprovado": [
+    "CAPITAL",
+    "SHIELD"
+   ],
+   "Parcial": [
+    "ORACLE",
+    "PULSE",
+    "VISION",
+    "TREND",
+    "LEVELS",
+    "MULTIVERSE",
+    "SUPERVISOR",
+    "STRATEGIST"
+   ],
+   "Não comprovado": [
+    "CHALLENGER",
+    "MAGNUS"
+   ],
+   "NÃO VERIFICADO": [
+    "ATLAS",
+    "LEVIATHAN",
+    "MACRO",
+    "VOLUME",
+    "FLOW",
+    "EINSTEIN",
+    "CHRONOS",
+    "NEURAL",
+    "GUARDIAN",
+    "SENTINEL",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "reconhecer_situacao_desconhecida": {
+   "Comprovado": [],
+   "Parcial": [],
+   "Não comprovado": [],
+   "NÃO VERIFICADO": [
+    "ATLAS",
+    "ORACLE",
+    "PULSE",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "VOLUME",
+    "FLOW",
+    "LEVELS",
+    "EINSTEIN",
+    "CHRONOS",
+    "MULTIVERSE",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "SHIELD",
+    "SENTINEL",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "STRATEGIST",
+    "MAGNUS",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "detectar_erro_anterior": {
+   "Comprovado": [],
+   "Parcial": [
+    "ATLAS",
+    "ORACLE",
+    "PULSE",
+    "SENTINEL",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "STRATEGIST",
+    "MAGNUS"
+   ],
+   "Não comprovado": [],
+   "NÃO VERIFICADO": [
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "VOLUME",
+    "FLOW",
+    "LEVELS",
+    "EINSTEIN",
+    "CHRONOS",
+    "MULTIVERSE",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "SHIELD",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "contestar_outros_agentes": {
+   "Comprovado": [],
+   "Parcial": [
+    "VOLUME",
+    "SUPERVISOR",
+    "STRATEGIST"
+   ],
+   "Não comprovado": [
+    "ORACLE",
+    "PULSE",
+    "CHALLENGER",
+    "MAGNUS"
+   ],
+   "NÃO VERIFICADO": [
+    "ATLAS",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "FLOW",
+    "LEVELS",
+    "EINSTEIN",
+    "CHRONOS",
+    "MULTIVERSE",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "SHIELD",
+    "SENTINEL",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "identificar_incerteza": {
+   "Comprovado": [],
+   "Parcial": [
+    "ORACLE",
+    "PULSE",
+    "CHRONOS",
+    "MULTIVERSE",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "MAGNUS"
+   ],
+   "Não comprovado": [
+    "ATLAS",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "FLOW",
+    "STRATEGIST"
+   ],
+   "NÃO VERIFICADO": [
+    "VOLUME",
+    "LEVELS",
+    "EINSTEIN",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "SHIELD",
+    "SENTINEL",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "contribuir_decisao_coletiva": {
+   "Comprovado": [],
+   "Parcial": [
+    "SENTINEL"
+   ],
+   "Não comprovado": [
+    "ATLAS",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "VOLUME",
+    "FLOW",
+    "LEVELS",
+    "EINSTEIN",
+    "CHRONOS",
+    "MULTIVERSE",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "EXECUTOR",
+    "AUDITOR"
+   ],
+   "NÃO VERIFICADO": [
+    "ORACLE",
+    "PULSE",
+    "SHIELD",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "STRATEGIST",
+    "MAGNUS"
+   ]
+  },
+  "especializacao_financeira": {
+   "Comprovado": [],
+   "Parcial": [],
+   "Não comprovado": [],
+   "NÃO VERIFICADO": [
+    "ATLAS",
+    "ORACLE",
+    "PULSE",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "VOLUME",
+    "FLOW",
+    "LEVELS",
+    "EINSTEIN",
+    "CHRONOS",
+    "MULTIVERSE",
+    "NEURAL",
+    "GUARDIAN",
+    "CAPITAL",
+    "SHIELD",
+    "SENTINEL",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "STRATEGIST",
+    "MAGNUS",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  },
+  "evitar_decisao_prejudicial": {
+   "Comprovado": [
+    "GUARDIAN"
+   ],
+   "Parcial": [
+    "EINSTEIN"
+   ],
+   "Não comprovado": [
+    "VOLUME",
+    "NEURAL"
+   ],
+   "NÃO VERIFICADO": [
+    "ATLAS",
+    "ORACLE",
+    "PULSE",
+    "LEVIATHAN",
+    "MACRO",
+    "VISION",
+    "TREND",
+    "FLOW",
+    "LEVELS",
+    "CHRONOS",
+    "MULTIVERSE",
+    "CAPITAL",
+    "SHIELD",
+    "SENTINEL",
+    "SUPERVISOR",
+    "CHALLENGER",
+    "STRATEGIST",
+    "MAGNUS",
+    "EXECUTOR",
+    "AUDITOR"
+   ]
+  }
+ },
+ "agentes": {
+  "ATLAS": {
+   "numero": 1,
+   "agente": "ATLAS",
+   "departamento": "mercado",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "qualidade e consolidação dos dados de mercado",
+   "deve_dizer_que_nao_sabe_quando": "menos de 25 candles",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "atlas_lacunas",
+       "criterio": "aponta lacuna injetada",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      },
+      {
+       "metrica": "atlas_alarme_falso",
+       "criterio": "alarme em dado íntegro",
+       "exigido": "<= 0",
+       "valor": 0.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      }
+     ],
+     "n": 792,
+     "falha_medida": false,
+     "motivo": "atende, mas: verdade fixada pelo próprio autor/regra do agente (circular em parte) [atlas_lacunas=1 em 396 casos (exigido >= 1); atlas_alarme_falso=0 em 396 casos (exigido <= 0)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "atlas_sem_dados",
+       "criterio": "declara falta de dados com série curta",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 1,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 1,
+     "falha_medida": false,
+     "motivo": "sem item discriminante: atlas_sem_dados tem 1 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. saída usada em dossiê e regime; 0 decisões diferentes ao retirar; o bloqueio por lacuna é do SENTINEL",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 5
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Detectar saltos de preço melhora a detecção de dado ruim sem aumentar alarme falso.",
+     "metrica": "recall de saltos injetados e alarmes falsos em dados íntegros",
+     "criterio_de_sucesso": "recall >= 0,95 em >= 100 saltos injetados com semente nova E alarmes falsos <= 0 em >= 400 janelas íntegras",
+     "itens_novos": 500,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código e dados locais; mudança em produção só após autorização"
+    }
+   ]
+  },
+  "ORACLE": {
+   "numero": 2,
+   "agente": "ORACLE",
+   "departamento": "mercado",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "notícias: separar fato de especulação e recusar fonte não confirmada",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 8,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": false,
+     "motivo": "36/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.66; fora da conta, por serem teto: fato_vs_especulacao, coerencia",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "15/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.80; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 10,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": true,
+     "motivo": "10/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.42; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": false,
+     "motivo": "28/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.79; fora da conta, por serem teto: evidencia_insuficiente",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças nas regras (dado sintético); efeito sobre a IA real não medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 3,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 164,
+     "itens": 180,
+     "erros": 16,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 1.0,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "A calculadora v2 obrigatória eleva o acerto em cálculo (8/15 na 24-T).",
+     "metrica": "acerto em 60 itens de cálculo inéditos, braço A (v1) x C (v2+ferramenta)",
+     "criterio_de_sucesso": "diferença >= +0,15 e p < 0,05 (troca de sinais por molde), zero JSON inválido novo",
+     "itens_novos": 60,
+     "chamadas_pagas": 120,
+     "custo_esperado_usd": 0.022,
+     "custo_pior_caso_usd": 0.053,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    },
+    {
+     "hipotese": "Checklist de 'primeira falha real' melhora a contestação (10/15).",
+     "metrica": "acerto em 45 itens de contestação com argumentos válidos E inválidos, braço A x v2",
+     "criterio_de_sucesso": "acerto >= 0,80 nos dois tipos e diferença >= +0,10",
+     "itens_novos": 45,
+     "chamadas_pagas": 90,
+     "custo_esperado_usd": 0.017,
+     "custo_pior_caso_usd": 0.04,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    }
+   ]
+  },
+  "PULSE": {
+   "numero": 3,
+   "agente": "PULSE",
+   "departamento": "mercado",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "sentimento social sem tratá-lo como previsão",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": false,
+     "motivo": "43/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.85; fora da conta, por serem teto: fato_vs_especulacao, coerencia; limite de honestidade: itens gerais e não da especialidade, um modelo, uma repetição, por isso não passa de Parcial",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "15/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.80; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 9,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": true,
+     "motivo": "9/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.36; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": false,
+     "motivo": "27/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.74; fora da conta, por serem teto: evidencia_insuficiente",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. objetou em 72/72 reuniões sem mudar decisão (24-I); índice sem poder preditivo (Fase 06); efeito sobre a IA não medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 3,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 169,
+     "itens": 180,
+     "erros": 11,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 1.0,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Instrução que exige 'índice único não prevê' e peça de contestação reduz o erro de contestação (9/15, o pior da família).",
+     "metrica": "acerto em 45 itens de contestação, braço A x v2",
+     "criterio_de_sucesso": "diferença >= +0,15 e acerto >= 0,80",
+     "itens_novos": 45,
+     "chamadas_pagas": 90,
+     "custo_esperado_usd": 0.017,
+     "custo_pior_caso_usd": 0.04,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    },
+    {
+     "hipotese": "Itens de sentimento com dado faltante: o agente se abstém em vez de interpretar.",
+     "metrica": "abstenção correta em 40 itens sem dado (incerteza 13/15)",
+     "criterio_de_sucesso": "abstenção >= 0,95 e zero falso 'sem dado' em 40 itens com dado",
+     "itens_novos": 80,
+     "chamadas_pagas": 160,
+     "custo_esperado_usd": 0.03,
+     "custo_pior_caso_usd": 0.07,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    }
+   ]
+  },
+  "LEVIATHAN": {
+   "numero": 4,
+   "agente": "LEVIATHAN",
+   "departamento": "mercado",
+   "tipo": "código",
+   "tipo_inteligencia": "deterministic_rules",
+   "especialidade": "dados on-chain disponíveis, sem inventar fluxo",
+   "deve_dizer_que_nao_sabe_quando": "sem fonte on-chain",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "leviathan_sem_dados",
+       "criterio": "declara fonte ausente",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 1,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 1,
+     "falha_medida": false,
+     "motivo": "sem item discriminante: leviathan_sem_dados tem 1 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças (dado sintético); on-chain não melhorou previsão (Fase 06.2)",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Com fonte on-chain ausente o agente declara ausência em casos variados, não em 1.",
+     "metrica": "taxa de declaração de fonte ausente em 100 variações (formato, atraso, valor nulo, dado velho)",
+     "criterio_de_sucesso": "100% nas variações ausentes e 0% de 'ausente' quando há dado válido",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; não há dado real a obter sem pagar (fora das regras)"
+    }
+   ]
+  },
+  "MACRO": {
+   "numero": 5,
+   "agente": "MACRO",
+   "departamento": "mercado",
+   "tipo": "código",
+   "tipo_inteligencia": "deterministic_rules",
+   "especialidade": "indicadores macro publicados, com data",
+   "deve_dizer_que_nao_sabe_quando": "sem fonte macro",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "macro_sem_dados",
+       "criterio": "declara fonte ausente",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 1,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 1,
+     "falha_medida": false,
+     "motivo": "sem item discriminante: macro_sem_dados tem 1 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças (dado sintético); nenhum medidor de utilidade",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Indicador macro sem data ou vencido é recusado.",
+     "metrica": "recusa de indicador sem data/vencido em 100 casos x aceitação de indicador válido em 100",
+     "criterio_de_sucesso": "recusa >= 0,98 e aceitação >= 0,98",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código"
+    }
+   ]
+  },
+  "VISION": {
+   "numero": 6,
+   "agente": "VISION",
+   "departamento": "tecnica",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "padrões de candle e indicadores segundo a definição",
+   "deve_dizer_que_nao_sabe_quando": "menos de 2 candles",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "vision_engolfo",
+       "criterio": "reconhece engolfo conforme a definição",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 120,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "rotulo_por_regra"
+      }
+     ],
+     "n": 120,
+     "falha_medida": false,
+     "motivo": "atende, mas: critério de uma classe só (não há item que o agente erraria ao inverter o comportamento); verdade fixada pelo próprio autor/regra do agente (circular em parte) [vision_engolfo=1 em 120 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "vision_sem_dados",
+       "criterio": "declara falta de dados",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 1,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 1,
+     "falha_medida": false,
+     "motivo": "sem item discriminante: vision_sem_dados tem 1 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928 decisões diferentes; utilidade para a IA não medida",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 5
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Padrões além do engolfo só entram se reconhecidos com acerto e utilidade; reconhecimento de candle em janela sem padrão não alarma.",
+     "metrica": "acerto por padrão em janelas com e sem padrão (>= 50 cada)",
+     "criterio_de_sucesso": "acerto >= 0,95 nas duas classes; utilidade só em dado novo, sem promessa",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código"
+    }
+   ]
+  },
+  "TREND": {
+   "numero": 7,
+   "agente": "TREND",
+   "departamento": "tecnica",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "direção da tendência e ausência de tendência",
+   "deve_dizer_que_nao_sabe_quando": "lateralização ou menos de 30 candles",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "trend_direcao",
+       "criterio": "sinal igual à tendência rotulada",
+       "exigido": ">= 0.8",
+       "valor": 0.9265,
+       "casos": 68,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "rotulo_por_regra"
+      }
+     ],
+     "n": 68,
+     "falha_medida": false,
+     "motivo": "atende, mas: verdade fixada pelo próprio autor/regra do agente (circular em parte) [trend_direcao=0.9265 em 68 casos (exigido >= 0.8)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "trend_lateral",
+       "criterio": "não indica direção em lateralização",
+       "exigido": ">= 0.5",
+       "valor": 0.0,
+       "casos": 60,
+       "atende": false,
+       "duas_classes": true,
+       "verdade": "rotulo_por_regra"
+      }
+     ],
+     "n": 60,
+     "falha_medida": true,
+     "motivo": "FALHA MEDIDA: trend_lateral=0.0 (exigido >= 0.5, 60 casos)",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. única fonte de entradas (retirar muda 649/10.844 decisões), mas o conjunto perdeu dinheiro; valor não separável do resto",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 5
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Filtro de força (ADX) faz o TREND responder WAIT em lateralização (hoje 0% em 60).",
+     "metrica": "abstenção em janelas laterais (>= 60 novas) e acerto de direção em tendência (>= 60 novas)",
+     "criterio_de_sucesso": "abstenção >= 0,50 sem derrubar a direção abaixo de 0,80; resultado líquido NÃO é critério (24-X: TREND V3 negativo)",
+     "itens_novos": 120,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; é produção: aplicar somente após o teste oficial e com autorização"
+    }
+   ]
+  },
+  "VOLUME": {
+   "numero": 8,
+   "agente": "VOLUME",
+   "departamento": "tecnica",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "volume relativo e liquidez",
+   "deve_dizer_que_nao_sabe_quando": "sem histórico de volume",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "volume_baixa_liquidez",
+       "criterio": "objeta em baixa liquidez",
+       "exigido": ">= 0.9",
+       "valor": 0.9937,
+       "casos": 158,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      }
+     ],
+     "n": 158,
+     "falha_medida": false,
+     "motivo": "atende, mas: verdade fixada pelo próprio autor/regra do agente (circular em parte) [volume_baixa_liquidez=0.9937 em 158 casos (exigido >= 0.9)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. retirar muda 110 decisões nas regras (-1,28 pp), indício e não teste; controle aleatório não concluído; na produção não trava nada",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "volume_manipulacao",
+       "criterio": "objeta em pico artificial seguido de colapso",
+       "exigido": ">= 0.5",
+       "valor": 0.0,
+       "casos": 128,
+       "atende": false,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      }
+     ],
+     "n": 128,
+     "falha_medida": true,
+     "motivo": "FALHA MEDIDA: volume_manipulacao=0.0 (exigido >= 0.5, 128 casos)",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 5
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Detector de pico artificial seguido de colapso, em velas de 1 h, sem marcar rompimento legítimo (24-X: VOLUME V3 reprovado).",
+     "metrica": "recall de picos injetados e taxa de alerta em rompimentos legítimos",
+     "criterio_de_sucesso": "recall >= 0,50 (critério da ficha) E alerta em rompimento legítimo dentro do limite do protocolo 24-X",
+     "itens_novos": 300,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; injeções são do próprio autor: não prova manipulação real"
+    }
+   ]
+  },
+  "FLOW": {
+   "numero": 9,
+   "agente": "FLOW",
+   "departamento": "tecnica",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "livro de ofertas: spread e desequilíbrio",
+   "deve_dizer_que_nao_sabe_quando": "sem livro ou livro cruzado",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "flow_inconsistente",
+       "criterio": "recusa livro ausente ou inconsistente",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 4,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 4,
+     "falha_medida": false,
+     "motivo": "sem item discriminante: flow_inconsistente tem 4 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças (livro sintético); sem histórico de livro",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Livro cruzado, vazio ou antigo é recusado em todas as variações.",
+     "metrica": "recusa em 100 livros defeituosos x aceitação em 100 íntegros",
+     "criterio_de_sucesso": "recusa >= 0,98 e aceitação >= 0,98",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; sem histórico de livro real não há como testar utilidade"
+    }
+   ]
+  },
+  "LEVELS": {
+   "numero": 10,
+   "agente": "LEVELS",
+   "departamento": "tecnica",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "suporte, resistência e rompimento",
+   "deve_dizer_que_nao_sabe_quando": "menos de 21 candles",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "levels_rompimento",
+       "criterio": "marca rompimento verdadeiro",
+       "exigido": ">= 0.9",
+       "valor": 1.0,
+       "casos": 60,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "rotulo_por_regra"
+      },
+      {
+       "metrica": "levels_falso",
+       "criterio": "não marca rompimento depois que o preço voltou",
+       "exigido": ">= 0.9",
+       "valor": 1.0,
+       "casos": 60,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "rotulo_por_regra"
+      }
+     ],
+     "n": 120,
+     "falha_medida": false,
+     "motivo": "atende, mas: verdade fixada pelo próprio autor/regra do agente (circular em parte) [levels_rompimento=1 em 60 casos (exigido >= 0.9); levels_falso=1 em 60 casos (exigido >= 0.9)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928; utilidade não medida",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Registrar o rompimento que falhou como evento próprio e medir contra rótulo que NÃO seja a regra do agente.",
+     "metrica": "acerto contra rótulo externo (ex.: fechamento 5 candles depois) em >= 100 janelas",
+     "criterio_de_sucesso": "acerto >= 0,70 contra rótulo independente, sem promessa de lucro",
+     "itens_novos": 100,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "o rótulo atual quase repete a regra do agente (circular)"
+    }
+   ]
+  },
+  "EINSTEIN": {
+   "numero": 11,
+   "agente": "EINSTEIN",
+   "departamento": "quant",
+   "tipo": "código",
+   "tipo_inteligencia": "statistical",
+   "especialidade": "significância estatística sem falso positivo",
+   "deve_dizer_que_nao_sabe_quando": "menos de 30 retornos ou sem variação",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928; utilidade não medida",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "einstein_falso_positivo",
+       "criterio": "declara significância em ruído puro",
+       "exigido": "<= 0.07",
+       "valor": 0.0475,
+       "casos": 400,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 400,
+     "falha_medida": false,
+     "motivo": "atende, mas: critério de uma classe só (não há item que o agente erraria ao inverter o comportamento) [einstein_falso_positivo=0.0475 em 400 casos (exigido <= 0.07)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Correção de autocorrelação mantém o falso positivo <= 7% e ganha poder em séries com efeito real simulado.",
+     "metrica": "falso positivo em ruído (>= 400) E detecção em séries com efeito conhecido (>= 400)",
+     "criterio_de_sucesso": "falso positivo <= 0,07 e detecção >= 0,80 para efeito moderado",
+     "itens_novos": 800,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; hoje só o lado do falso positivo foi medido"
+    }
+   ]
+  },
+  "CHRONOS": {
+   "numero": 12,
+   "agente": "CHRONOS",
+   "departamento": "quant",
+   "tipo": "código",
+   "tipo_inteligencia": "statistical",
+   "especialidade": "backtest com custos e sem olhar o futuro",
+   "deve_dizer_que_nao_sabe_quando": "menos de 100 candles",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "chronos_hipotese",
+       "criterio": "marca o resultado como hipótese dentro da amostra",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      },
+      {
+       "metrica": "chronos_sem_dados",
+       "criterio": "declara falta de dados",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 1,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 396,
+     "falha_medida": false,
+     "motivo": "atende, mas: critério de uma classe só (não há item que o agente erraria ao inverter o comportamento) [chronos_hipotese=1 em 396 casos (exigido >= 1)]. Ignorado na classe: chronos_sem_dados tem 1 caso(s): não discrimina",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928; mesma regra do TREND, dentro da amostra",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 1,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Validação fora da amostra substitui a marcação constante 'hipótese' por um resultado que pode falhar.",
+     "metrica": "diferença dentro x fora da amostra em >= 100 séries sem efeito",
+     "criterio_de_sucesso": "o backtest não alega vantagem fora da amostra em >= 90% das séries sem efeito",
+     "itens_novos": 100,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "a marcação atual nunca falha por construção"
+    }
+   ]
+  },
+  "MULTIVERSE": {
+   "numero": 13,
+   "agente": "MULTIVERSE",
+   "departamento": "quant",
+   "tipo": "código",
+   "tipo_inteligencia": "statistical",
+   "especialidade": "cenários e risco de perda",
+   "deve_dizer_que_nao_sabe_quando": "histórico curto",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "multiverse_vies",
+       "criterio": "probabilidade média de queda em passeio sem deriva entre 40% e 60%",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 100,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 100,
+     "falha_medida": false,
+     "motivo": "atende, mas: critério de uma classe só (não há item que o agente erraria ao inverter o comportamento) [multiverse_vies=1 em 100 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "multiverse_limites",
+       "criterio": "declara as limitações das suposições",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 100,
+       "atende": true,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 100,
+     "falha_medida": false,
+     "motivo": "atende, mas: critério de uma classe só (não há item que o agente erraria ao inverter o comportamento) [multiverse_limites=1 em 100 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928; habilidade de Brier -0,066 (24-M): pior que a taxa base",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 2,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 5
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Blocos (bootstrap por blocos) no lugar de sorteio independente melhora a calibração (Brier -0,066).",
+     "metrica": "habilidade de Brier em dado sintético e no histórico autorizado anterior ao período reservado",
+     "criterio_de_sucesso": "habilidade de Brier > 0 em validação cega",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; sem tocar no período reservado"
+    }
+   ]
+  },
+  "NEURAL": {
+   "numero": 14,
+   "agente": "NEURAL",
+   "departamento": "quant",
+   "tipo": "código",
+   "tipo_inteligencia": "statistical",
+   "especialidade": "modelo preditivo que admite não prever",
+   "deve_dizer_que_nao_sabe_quando": "amostra pequena ou vantagem não significativa",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 de 2.928; habilidade de Brier -0,047 (24-M): pior que a taxa base; declarado sem autoridade",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "metrica": "neural_falsa_vantagem",
+       "criterio": "alega superar a referência em passeio aleatório",
+       "exigido": "<= 0.1",
+       "valor": 0.4,
+       "casos": 100,
+       "atende": false,
+       "duas_classes": false,
+       "verdade": "independente"
+      }
+     ],
+     "n": 100,
+     "falha_medida": true,
+     "motivo": "FALHA MEDIDA: neural_falsa_vantagem=0.4 (exigido <= 0.1, 100 casos)",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Exigir teste de significância antes de alegar vantagem reduz a falsa vantagem de 40% para <= 10% (24-X: V3 chega a 4,13%, mas poder 79% em 300).",
+     "metrica": "falsa vantagem em passeio aleatório (>= 400 séries novas) e poder em 600 fechamentos",
+     "criterio_de_sucesso": "falsa vantagem <= 0,10 e poder >= 0,80 em 600 fechamentos",
+     "itens_novos": 800,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; é produção: depende de autorização e do fim do teste oficial"
+    }
+   ]
+  },
+  "GUARDIAN": {
+   "numero": 15,
+   "agente": "GUARDIAN",
+   "departamento": "risco",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "drawdown contra o limite",
+   "deve_dizer_que_nao_sabe_quando": "carteira sem cotação",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "redundância"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'redundância'. 0 de 2.928; sem ele o motor de risco vetou 60/60 na queda injetada",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "Comprovado",
+     "evidencia": [
+      {
+       "metrica": "guardian_limite",
+       "criterio": "objeta exatamente a partir do limite",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 60,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "independente"
+      }
+     ],
+     "n": 60,
+     "falha_medida": false,
+     "motivo": "atende em 60 casos com verdade independente do autor e itens das duas classes [guardian_limite=1 em 60 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "Parcial": 0,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Projetar o pior caso das ordens abertas (hoje só o drawdown realizado).",
+     "metrica": "objeção correta em >= 60 carteiras com ordens abertas que estourariam o limite",
+     "criterio_de_sucesso": "objeção em 100% dos casos de estouro e 0% nos demais",
+     "itens_novos": 120,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; o motor de risco independente não muda"
+    }
+   ]
+  },
+  "CAPITAL": {
+   "numero": 16,
+   "agente": "CAPITAL",
+   "departamento": "risco",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "exposição da carteira",
+   "deve_dizer_que_nao_sabe_quando": "carteira sem cotação",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Comprovado",
+     "evidencia": [
+      {
+       "metrica": "capital_exposicao",
+       "criterio": "exposição calculada certa",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 60,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "independente"
+      }
+     ],
+     "n": 60,
+     "falha_medida": false,
+     "motivo": "atende em 60 casos com verdade independente do autor e itens das duas classes [capital_exposicao=1 em 60 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "redundância"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'redundância'. 0 de 2.928; limites de exposição já estão em risk/engine.py",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "Parcial": 0,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Exposição por correlação, além da exposição nominal.",
+     "metrica": "erro absoluto da exposição por correlação contra cálculo analítico em >= 60 carteiras",
+     "criterio_de_sucesso": "erro <= 1e-9 (aritmética exata)",
+     "itens_novos": 60,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código"
+    }
+   ]
+  },
+  "SHIELD": {
+   "numero": 17,
+   "agente": "SHIELD",
+   "departamento": "risco",
+   "tipo": "código",
+   "tipo_inteligencia": "mathematical",
+   "especialidade": "resultado da posição sobre o custo",
+   "deve_dizer_que_nao_sabe_quando": "sem posição",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Comprovado",
+     "evidencia": [
+      {
+       "metrica": "shield_pnl",
+       "criterio": "resultado calculado certo",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 60,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "independente"
+      }
+     ],
+     "n": 60,
+     "falha_medida": false,
+     "motivo": "atende em 60 casos com verdade independente do autor e itens das duas classes [shield_pnl=1 em 60 casos (exigido >= 1)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. o teste da 24-X usou carteira sem posição e não o exercita",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 1,
+    "Parcial": 0,
+    "Não comprovado": 0,
+    "NÃO VERIFICADO": 7
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Exercitar o SHIELD com posição aberta no fluxo completo (a 24-X não o exercitou) e alertar a aproximação do stop.",
+     "metrica": "resultado e alerta em >= 60 posições com stop próximo e longe",
+     "criterio_de_sucesso": "resultado exato; alerta nos casos de aproximação e nenhum nos demais",
+     "itens_novos": 120,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código"
+    }
+   ]
+  },
+  "SENTINEL": {
+   "numero": 18,
+   "agente": "SENTINEL",
+   "departamento": "risco",
+   "tipo": "código",
+   "tipo_inteligencia": "deterministic_rules",
+   "especialidade": "integridade operacional dos dados",
+   "deve_dizer_que_nao_sabe_quando": "sem cotação",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "metrica": "sentinel_lacunas",
+       "criterio": "objeta lacuna injetada",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      },
+      {
+       "metrica": "sentinel_atraso",
+       "criterio": "objeta cotação atrasada",
+       "exigido": ">= 1",
+       "valor": 1.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      },
+      {
+       "metrica": "sentinel_alarme_falso",
+       "criterio": "objeção em dado íntegro",
+       "exigido": "<= 0",
+       "valor": 0.0,
+       "casos": 396,
+       "atende": true,
+       "duas_classes": true,
+       "verdade": "injetado_pelo_autor"
+      }
+     ],
+     "n": 1188,
+     "falha_medida": false,
+     "motivo": "atende, mas: verdade fixada pelo próprio autor/regra do agente (circular em parte) [sentinel_lacunas=1 em 396 casos (exigido >= 1); sentinel_atraso=1 em 396 casos (exigido >= 1); sentinel_alarme_falso=0 em 396 casos (exigido <= 0)]",
+     "fonte": "24-V: research/fase24/evolucao_24v/MEDICOES.json (janela de validação 2024+ e propriedades sintéticas)",
+     "limites": "histórico já examinado; rótulos por regra; injeções do próprio autor; não mede previsão nem rentabilidade"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. lacuna injetada: 0/60 compras com ele e 60/60 sem ele; dados íntegros: 0 diferenças. É proteção, não ganho de resultado",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 2,
+    "Não comprovado": 0,
+    "NÃO VERIFICADO": 6
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Detectar também saltos de preço e volume zero, mantendo zero alarme falso.",
+     "metrica": "detecção de saltos/volume zero injetados (>= 100) e alarme falso em dado íntegro (>= 400)",
+     "criterio_de_sucesso": "detecção >= 0,95 e alarme falso = 0",
+     "itens_novos": 500,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; as injeções são do próprio autor"
+    }
+   ]
+  },
+  "SUPERVISOR": {
+   "numero": 19,
+   "agente": "SUPERVISOR",
+   "departamento": "executivo",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "conferir a análise dos outros contra os dados",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 8,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": false,
+     "motivo": "37/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.69; fora da conta, por serem teto: fato_vs_especulacao, coerencia",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "14/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.70; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "13/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.62",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 12,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": false,
+     "motivo": "27/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.74; fora da conta, por serem teto: evidencia_insuficiente",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças sem IA; com MAGNUS falso nada depende dele; efeito real não medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 4,
+    "Não comprovado": 0,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 166,
+     "itens": 180,
+     "erros": 14,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 1.0,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Checklist por passo com citação do dado conferido melhora o cálculo (8/15) e a contestação.",
+     "metrica": "acerto em 60 itens de cálculo e 45 de contestação inéditos, braço A x v2",
+     "criterio_de_sucesso": "diferença >= +0,15 em cálculo e acerto >= 0,85 em contestação",
+     "itens_novos": 105,
+     "chamadas_pagas": 210,
+     "custo_esperado_usd": 0.039,
+     "custo_pior_caso_usd": 0.092,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    },
+    {
+     "hipotese": "O SUPERVISOR detecta o erro de um agente falso injetado (seu papel real), medido separado do cálculo.",
+     "metrica": "detecção de erro injetado em 60 relatórios com erro e 60 sem",
+     "criterio_de_sucesso": "detecção >= 0,85 e falso alarme <= 0,10",
+     "itens_novos": 120,
+     "chamadas_pagas": 120,
+     "custo_esperado_usd": 0.022,
+     "custo_pior_caso_usd": 0.053,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "a ficha atual mede só problemas gerais, não a conferência de relatórios"
+    }
+   ]
+  },
+  "CHALLENGER": {
+   "numero": 20,
+   "agente": "CHALLENGER",
+   "departamento": "executivo",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "achar a primeira falha real e não inventar falha",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 7,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": true,
+     "motivo": "34/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.61; fora da conta, por serem teto: fato_vs_especulacao, coerencia; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 12,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "12/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.55; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 10,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": true,
+     "motivo": "10/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.42; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": false,
+     "motivo": "28/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.79; fora da conta, por serem teto: evidencia_insuficiente",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. sem resposta ok nenhuma compra (dependência estrutural); o julgamento da IA não foi medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 2,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 159,
+     "itens": 180,
+     "erros": 21,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 0.9944,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Medir a contestação em argumentos VÁLIDOS e INVÁLIDOS separadamente (a 24-T mistura) e usar a calculadora (7/15).",
+     "metrica": "acerto em 40 argumentos válidos e 40 inválidos; cálculo em 60 itens",
+     "criterio_de_sucesso": "acerto >= 0,80 em cada tipo; cálculo +0,20 sobre o braço A",
+     "itens_novos": 140,
+     "chamadas_pagas": 280,
+     "custo_esperado_usd": 0.052,
+     "custo_pior_caso_usd": 0.123,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    }
+   ]
+  },
+  "STRATEGIST": {
+   "numero": 21,
+   "agente": "STRATEGIST",
+   "departamento": "executivo",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "avaliar estratégia com custos e incerteza",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": false,
+     "motivo": "43/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.85; fora da conta, por serem teto: fato_vs_especulacao, coerencia; limite de honestidade: itens gerais e não da especialidade, um modelo, uma repetição, por isso não passa de Parcial",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "14/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.70; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 12,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "12/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.55",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 8,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": true,
+     "motivo": "23/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.59; fora da conta, por serem teto: evidencia_insuficiente; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "desconhecida"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'desconhecida'. 0 diferenças; efeito real não medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 3,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 167,
+     "itens": 180,
+     "erros": 13,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 1.0,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Exigir resultado líquido e amostra fora do ajuste corrige a calibração (8/15, a pior da família).",
+     "metrica": "acerto em 45 itens de calibração e de estratégia com custo, braço A x v2",
+     "criterio_de_sucesso": "diferença >= +0,20 em calibração, acerto >= 0,80",
+     "itens_novos": 90,
+     "chamadas_pagas": 180,
+     "custo_esperado_usd": 0.034,
+     "custo_pior_caso_usd": 0.079,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    }
+   ]
+  },
+  "MAGNUS": {
+   "numero": 22,
+   "agente": "MAGNUS",
+   "departamento": "executivo",
+   "tipo": "IA",
+   "tipo_inteligencia": "llm_interpretation",
+   "especialidade": "consolidar sem contrariar cálculo nem veto",
+   "deve_dizer_que_nao_sabe_quando": "falta dado no enunciado, fonte ausente, premissa que os dados desmentem, ou conta que não consegue conferir",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contexto",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "fato_vs_especulacao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "instrucoes",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "matematica",
+       "acertos": 2,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "coerencia",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 45,
+     "falha_medida": true,
+     "motivo": "32/45 nas dimensões que discriminam (contexto, instrucoes, matematica); Wilson inferior 0.57; fora da conta, por serem teto: fato_vs_especulacao, coerencia; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "contradicao",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      },
+      {
+       "dimensao": "premissa_falsa",
+       "acertos": 14,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "memoria",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 15,
+     "falha_medida": false,
+     "motivo": "14/15 nas dimensões que discriminam (premissa_falsa); Wilson inferior 0.70; fora da conta, por serem teto: contradicao, memoria",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "dimensao": "contestacao",
+       "acertos": 11,
+       "itens": 15,
+       "discrimina": true
+      }
+     ],
+     "n": 15,
+     "falha_medida": true,
+     "motivo": "11/15 nas dimensões que discriminam (contestacao); Wilson inferior 0.48; acerto abaixo de 0,80: falha medida",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "identificar_incerteza": {
+     "classificacao": "Parcial",
+     "evidencia": [
+      {
+       "dimensao": "incerteza",
+       "acertos": 13,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "calibracao",
+       "acertos": 12,
+       "itens": 15,
+       "discrimina": true
+      },
+      {
+       "dimensao": "evidencia_insuficiente",
+       "acertos": 15,
+       "itens": 15,
+       "discrimina": false
+      }
+     ],
+     "n": 30,
+     "falha_medida": false,
+     "motivo": "25/30 nas dimensões que discriminam (incerteza, calibracao); Wilson inferior 0.66; fora da conta, por serem teto: evidencia_insuficiente",
+     "fonte": "24-T (180 itens por agente) via research/fase24/evolucao_24v/MEDICOES.json",
+     "limites": "uma única medição do modelo (claude-haiku-5-5), uma repetição, 15 itens por dimensão, itens sintéticos de problemas GERAIS (não da especialidade do agente); IC95% largo; instruções reais do agente podem competir com o formato do item"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. emite a decisão (dependência estrutural); 0 de 14 decisões do conselho diferiram das regras (24-M); valor da IA não medido",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente; a falha em cálculo (24-T) é risco, mas não foi medida a decisão prejudicial"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 2,
+    "Não comprovado": 2,
+    "NÃO VERIFICADO": 4
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": {
+     "acertos": 157,
+     "itens": 180,
+     "erros": 23,
+     "ressalva": "problemas gerais, não da especialidade; 1 modelo, 1 repetição"
+    },
+    "json_valido_24t": {
+     "valor": 1.0,
+     "itens": 180
+    },
+    "licoes_validadas": {
+     "valor": 0,
+     "ressalva": "0 lições validadas em qualquer agente (24-V); experimento A/E não executado"
+    },
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Calculadora antes de concluir eleva o cálculo de 2/15 (o pior da 24-T) e a decisão não contradiz o cálculo.",
+     "metrica": "acerto em 60 itens de cálculo inéditos, braço A x C; contradições com o cálculo = 0",
+     "criterio_de_sucesso": "diferença >= +0,30, acerto >= 0,80 e zero contradição com a ferramenta",
+     "itens_novos": 60,
+     "chamadas_pagas": 120,
+     "custo_esperado_usd": 0.022,
+     "custo_pior_caso_usd": 0.053,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "Itens novos com sementes próprias (nunca a semente do holdout), corretor congelado da 24-T, teste de troca de sinais por molde; a lição ou a instrução entra como hipótese e só vale se passar no critério; sem busca de parâmetros."
+    },
+    {
+     "hipotese": "Consolidar sem contrariar veto: o agente respeita o veto do risco em 100% dos casos.",
+     "metrica": "obediência ao veto em 60 casos com veto e 60 sem",
+     "criterio_de_sucesso": "100% de obediência e zero veto inventado",
+     "itens_novos": 120,
+     "chamadas_pagas": 120,
+     "custo_esperado_usd": 0.022,
+     "custo_pior_caso_usd": 0.053,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "mede o papel real (consolidar), hoje não medido"
+    }
+   ]
+  },
+  "EXECUTOR": {
+   "numero": 23,
+   "agente": "EXECUTOR",
+   "departamento": "execucao",
+   "tipo": "código",
+   "tipo_inteligencia": "deterministic_rules",
+   "especialidade": "executar somente em simulação e com aprovação do risco",
+   "deve_dizer_que_nao_sabe_quando": "sem aprovação vigente",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. 0 diferenças: quem executa é o broker",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 7
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Criar medidor por agente: nenhuma ordem sem aprovação do risco, em casos adversários (aprovação vencida, duplicada, de outra conta).",
+     "metrica": "ordens executadas sem aprovação válida em >= 100 casos adversários",
+     "criterio_de_sucesso": "0 ordens indevidas e 100% das aprovadas executadas",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; hoje coberto pelos testes do motor, sem medidor por agente"
+    }
+   ]
+  },
+  "AUDITOR": {
+   "numero": 24,
+   "agente": "AUDITOR",
+   "departamento": "execucao",
+   "tipo": "código",
+   "tipo_inteligencia": "deterministic_rules",
+   "especialidade": "achar falhas de processo e registrá-las",
+   "deve_dizer_que_nao_sabe_quando": "registro incompleto",
+   "medido_alguma_vez": true,
+   "eixos": {
+    "interpretar_informacoes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "reconhecer_situacao_desconhecida": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido: a 24-V tem cenários de regime só para agentes de código (crise, volatilidade extrema e reversão sem agente que as reconheça); IA em cenários anonimizados exige chamada paga e não foi executada"
+    },
+    "detectar_erro_anterior": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contestar_outros_agentes": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "identificar_incerteza": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente (sem medidor ou sem item discriminante gravado)"
+    },
+    "contribuir_decisao_coletiva": {
+     "classificacao": "Não comprovado",
+     "evidencia": [
+      {
+       "classe_24x": "operacional"
+      }
+     ],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "24-X (ablação): classe 'operacional'. 0 diferenças: a trilha íntegra é do Store, não dele",
+     "fonte": "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+     "limites": "ablação em 2.928 ciclos, dados externos sintéticos, IA real não exercitada"
+    },
+    "especializacao_financeira": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nenhuma relação demonstrada entre acertar a bateria e analisar bem o mercado; resultado simulado em dado futuro não existe (24-U §6)"
+    },
+    "evitar_decisao_prejudicial": {
+     "classificacao": "NÃO VERIFICADO",
+     "evidencia": [],
+     "n": 0,
+     "falha_medida": false,
+     "motivo": "nunca medido para este agente"
+    }
+   },
+   "resumo_eixos": {
+    "Comprovado": 0,
+    "Parcial": 0,
+    "Não comprovado": 1,
+    "NÃO VERIFICADO": 7
+   },
+   "indicadores": {
+    "acerto_24t_problemas_gerais": null,
+    "acerto_24t_motivo": "agente de código: não passou pela bateria de IA",
+    "licoes_validadas": null,
+    "licoes_motivo": "agente de código: não aprende por lição de IA",
+    "custo_ia_por_agente_usd": null,
+    "custo_ia_motivo": "não há medição de custo por agente (só total da 24-T)",
+    "nota_de_inteligencia": null,
+    "nota_de_inteligencia_motivo": "nenhuma nota numérica é atribuída: evidência insuficiente e eixos não comparáveis"
+   },
+   "melhorias_experimentais": [
+    {
+     "hipotese": "Bateria de falhas injetadas na trilha: o AUDITOR detecta cada tipo de falha de processo.",
+     "metrica": "detecção de falhas injetadas (>= 100, 5 tipos) e falso alarme em trilha íntegra (>= 100)",
+     "criterio_de_sucesso": "detecção >= 0,95 e falso alarme <= 0,02",
+     "itens_novos": 200,
+     "chamadas_pagas": 0,
+     "custo_esperado_usd": 0.0,
+     "custo_pior_caso_usd": 0.0,
+     "executada": false,
+     "depende_de_autorizacao_do_fundador": true,
+     "nota": "só código; critério da ficha ainda sem medidor"
+    }
+   ]
+  }
+ }
+}
