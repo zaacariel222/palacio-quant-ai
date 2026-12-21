@@ -1,0 +1,7 @@
+import multiprocessing, time, sys
+def q(fim):
+    while time.time() < fim: sum(i*i for i in range(10000))
+if __name__ == "__main__":
+    n, seg = int(sys.argv[1]), int(sys.argv[2]); fim = time.time()+seg
+    ps=[multiprocessing.Process(target=q,args=(fim,)) for _ in range(n)]
+    [p.start() for p in ps]; [p.join() for p in ps]

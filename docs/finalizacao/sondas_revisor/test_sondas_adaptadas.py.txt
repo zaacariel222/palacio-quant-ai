@@ -1,0 +1,165 @@
+"""Sondas adaptadas contra 28a5d0a (cópia isolada, corretora falsa, sem rede)."""
+import json
+import threading
+from decimal import Decimal as D
+
+import pytest
+
+from palacio.exchange import cli
+from palacio.schemas import utcnow
+from palacio.vigia_trabalhador import escalar_no_servico
+from test_auditoria_externa import Atrasada, cair, vendas
+from test_fase10_testnet import KA, SA, cotacoes, decisao, fake, svc  # noqa: F401
+from test_final_parada import comprada, conta_testnet, envelhecer
+import test_sondas_revisor as orig
+from test_sondas_revisor import compras, usar
+
+
+def test_S4_saida_depois_do_bloqueio(svc, fake):
+    conta = comprada(svc, fake)
+    conta.store.db.execute("DELETE FROM tn_execucoes")
+    cair(fake)
+    for _ in range(3):
+        svc.testnet.vigiar()
+    print("\nS4 estado:", conta.estado())
+    r = conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT")
+    print("S4 encerrar_sem_reenviar:", {k: r[k] for k in list(r)[:6]}, "| vendas:", len(vendas(fake)),
+          "| posições:", conta.carteira().positions, "| estado depois:", conta.estado())
+    for nome, f in (("retomar", lambda: conta.retomar("conta-a")), ("desconectar", lambda: conta.desconectar("conta-a"))):
+        try:
+            f(); print("S4", nome, "ok")
+        except ValueError as exc:
+            print("S4", nome, "ERRO:", str(exc)[:110])
+
+
+@pytest.mark.parametrize("ponto", ["antes_da_gravacao", "depois_do_parado"])
+def test_S5_variantes(svc, fake, monkeypatch, ponto):
+    conta = svc.contas.de("conta-a")
+    chamadas = []
+
+    def parado():
+        chamadas.append(1)
+        if ponto == "depois_do_parado" and len(chamadas) == 1:
+            r = False
+            svc.emergency_stop("teste")
+            return r  # a parada chega logo depois de responder "não parado"
+        return svc.store.get("halt", False)
+
+    svc.contas.replicar(decisao(qty="0.01"), cotacoes(), utcnow(), D("10000"), parado)
+    print(f"\nS5[{ponto}] halt:", svc.store.get("halt"), "| posições:", conta.broker.snapshot().positions, "| consultas a parado():", len(chamadas))
+
+
+def test_S6_estado_final(svc, fake, monkeypatch):
+    conta = svc.contas.de("conta-a")
+    svc.emergency_stop("antes")
+    original = svc.contas.retomar
+
+    def retomar():
+        svc.emergency_stop("nova", True)
+        return original()
+
+    monkeypatch.setattr(svc.contas, "retomar", retomar)
+    try:
+        svc.resume(); erro = None
+    except RuntimeError as exc:
+        erro = str(exc)
+    print("\nS6 erro:", erro, "| halt:", svc.store.get("halt"), "| liquidate sistema:", svc.store.get("liquidate"), "| liquidate conta:", conta.store.get("liquidate"), "| conta halt:", conta.store.get("halt"))
+
+
+def test_S7_estado_final(svc, fake, monkeypatch):
+    svc.emergency_stop("antes")
+
+    def reconcile():
+        escalar_no_servico(svc)("trabalhador travado")
+        for t in threading.enumerate():
+            if t.name == "escalada":
+                t.join()
+        return None
+
+    monkeypatch.setattr(svc.broker, "reconcile", reconcile)
+    try:
+        svc.resume(); erro = None
+    except RuntimeError as exc:
+        erro = str(exc)
+    print("\nS7 erro:", erro, "| halt depois:", svc.store.get("halt"))
+
+
+@pytest.mark.usefixtures("comportamento_anterior")
+def test_S8_com_liberacao_ligada(svc, fake):
+    try:
+        orig.test_S8_liberada_em_conta_sem_marco_primeira_conferencia_nao_procura_e_compra_de_novo(svc, fake)
+    except AssertionError as exc:
+        print('\nS8 com liberação ligada: duplicação NÃO ocorreu (compras:', len(compras(fake)), ')')
+
+
+def test_S8_padrao_liberacao_desativada(svc, fake):
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    atraso = Atrasada(fake, saldo=True)
+    usar(svc, atraso)
+    fake.falhar = "depois"
+    conta.executar(decisao(key="c1"), cotacoes()["BTCUSDT"], utcnow())
+    envelhecer(conta)
+    conta.reconciliar()
+    try:
+        conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True); out = "LIBEROU"
+    except ValueError as exc:
+        out = "recusado: " + str(exc)[:80]
+    atraso.ativa = False
+    envelhecer(conta)
+    r = conta.executar(decisao(key="c2"), cotacoes()["BTCUSDT"], utcnow())
+    print("\nS8 padrão:", out, "| nova compra:", r["resultado"], r.get("motivos"), "| compras na corretora:", len(compras(fake)))
+
+
+@pytest.mark.usefixtures("comportamento_anterior")
+def test_ativos_diferentes_liberada_btc_e_eth(svc, fake):
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    atraso = Atrasada(fake, saldo=True)
+    usar(svc, atraso)
+    fake.falhar = "depois"
+    conta.executar(decisao(key="c1"), cotacoes()["BTCUSDT"], utcnow())
+    envelhecer(conta)
+    conta.reconciliar()
+    print("\nAtivos: liberou BTC:", bool(conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)["liberadas"]))
+    atraso.ativa = False
+    if conta.parada:
+        conta.store.put("halt", False)
+    conta.executar(decisao(symbol="ETHUSDT", price="2500", qty="0.04", key="e1"), cotacoes("2500", symbol="ETHUSDT")["ETHUSDT"], utcnow())
+    print("Ativos: depois da compra de ETH parada=", conta.parada, conta.store.get("halt_motivo"), "| compras BTC:", sum(1 for o in compras(fake) if o["symbol"] == "BTCUSDT"))
+    conta.reconciliar()
+    print("Ativos: depois de reconciliar parada=", conta.parada, conta.store.get("halt_motivo"), "| estado:", conta.estado().get("posicoes_estado"))
+
+
+def test_S9_variantes(tmp_path):
+    from palacio.db import Database
+    from palacio.store import Store
+    out = {}
+    out["pasta vazia"] = cli._parada_do_sistema({"PALACIO_DATA": str(tmp_path / "nao_existe")})()
+    (tmp_path / "lixo").mkdir(); (tmp_path / "lixo" / "palacio.db").write_bytes(b"isto nao e sqlite" * 50)
+    out["banco corrompido"] = cli._parada_do_sistema({"PALACIO_DATA": str(tmp_path / "lixo")})()
+    out["DATABASE_URL invalida"] = cli._parada_do_sistema({"DATABASE_URL": "postgresql://x:y@127.0.0.1:1/z"})()
+    (tmp_path / "ok").mkdir(); s = Store(tmp_path / "ok" / "palacio.db"); s.put("halt", False); s.db.close()
+    out["banco ok, halt=False"] = cli._parada_do_sistema({"PALACIO_DATA": str(tmp_path / "ok")})()
+    (tmp_path / "ok2").mkdir(); s = Store(tmp_path / "ok2" / "palacio.db"); s.put("halt", True); s.db.close()
+    out["banco ok, halt=True"] = cli._parada_do_sistema({"PALACIO_DATA": str(tmp_path / "ok2")})()
+    print("\nS9:", out)
+
+
+def test_S11_saida(svc, fake):
+    orig.test_S11_ordem_maior_que_a_janela_do_myTrades_bloqueia_o_stop(svc, fake)
+    conta = svc.testnet.de("conta-a")
+    print("S11 estado:", conta.estado())
+    try:
+        r = conta.encerrar_sem_reenviar("BTCUSDT", "conta-a", "ENCERRAR BTCUSDT"); print("S11 encerrar: ok", r.get("estado"))
+    except ValueError as exc:
+        print("S11 encerrar ERRO:", str(exc)[:120])
+
+
+def test_S2_evidencia(svc, fake):
+    a = conta_testnet(svc, "conta-a", KA, SA)
+    b = conta_testnet(svc, "conta-b", KA, SA)
+    a.executar(decisao(), cotacoes()["BTCUSDT"], utcnow())
+    b.reconciliar()
+    fake.precos["BTCUSDT"] = D("40000")
+    b.vigiar(cotacoes("40000"), utcnow())
+    print("\nS2: B posições:", b.carteira().positions, "| alheias:", b.store.get("alheias_BTCUSDT"), "| parada B:", b.parada,
+          "| vendas na corretora:", len(vendas(fake)), "| ordens de A:", len(a.ordens()))

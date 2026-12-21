@@ -1,0 +1,257 @@
+"""Sondas da revisão independente de 21c72ca. Cada teste PASSA quando o defeito é reproduzido."""
+import itertools
+import threading
+import time
+from decimal import Decimal as D
+
+from palacio.exchange import cli
+from palacio.exchange.contas_testnet import ContasTestnet, LimitesConta
+from palacio.schemas import Action, utcnow
+from palacio.vigia_trabalhador import escalar_no_servico
+from test_auditoria_externa import Atrasada, cair, vendas
+from test_fase10_testnet import KA, SA, cotacoes, decisao, fake, svc  # noqa: F401
+from test_final_parada import comprada, conta_testnet, envelhecer, restaurar, tabelas
+
+
+def compras(fake):
+    return [o for o in fake.enviadas if o["side"] == "BUY"]
+
+
+def usar(svc, transporte):
+    svc.testnet._transport = transporte
+    for c in svc.testnet.todas():
+        c._transport = transporte
+
+
+def test_S1_dois_processos_furam_o_limite_de_posicoes_e_o_intervalo_entre_compras(svc, fake):
+    a = conta_testnet(svc, "conta-a", KA, SA)
+    a.definir_limites(LimitesConta(max_open_positions=1), "conta-a")
+    t2 = ContasTestnet(svc.testnet.pasta, svc.limits, svc.testnet.cofre, fake)
+    b = t2.de("conta-a")
+    feito = []
+
+    def transporte(method, url, headers, timeout):
+        if not feito and "/api/v3/account" in url:  # B já passou pelo motor de risco
+            feito.append(a.executar(decisao(), cotacoes()["BTCUSDT"], utcnow()))
+        return fake(method, url, headers, timeout)
+
+    b._transport = transporte
+    r = b.executar(decisao(symbol="ETHUSDT", price="2500", qty="0.04"),
+                   cotacoes("2500", symbol="ETHUSDT")["ETHUSDT"], utcnow())
+    print("\nA:", feito[0]["resultado"], "| B:", r["resultado"], "| posições:", sorted(a.carteira().positions),
+          "| max_open_positions=1, min_seconds_between_buys=", a.limites().min_seconds_between_buys)
+    assert len(compras(fake)) == 2 and len(a.carteira().positions) == 2
+
+
+def test_S2_mesma_chave_em_duas_contas_uma_importa_e_vende_a_posicao_da_outra(svc, fake):
+    a = conta_testnet(svc, "conta-a", KA, SA)
+    b = conta_testnet(svc, "conta-b", KA, SA)
+    a.executar(decisao(), cotacoes()["BTCUSDT"], utcnow())
+    b.reconciliar()
+    print("\nB posições:", b.carteira().positions, "| B parada:", b.parada, b.store.get("halt_motivo"))
+    assert b.carteira().positions and b.parada
+    fake.precos["BTCUSDT"] = D("40000")
+    b.vigiar(cotacoes("40000"), utcnow())
+    assert len(vendas(fake)) == 1 and vendas(fake)[0]["clientOrderId"] not in {o["client_id"] for o in a.ordens()}
+
+
+def zerar_testnet(fake, inicio):
+    fake._ids = itertools.count(inicio)
+    fake.contas[KA]["ordens"] = []
+
+
+def test_S3a_depois_de_zerar_a_testnet_reconectar_nao_reativa_a_protecao_contra_copia(svc, fake):
+    conta = comprada(svc, fake)
+    cair(fake)
+    svc.testnet.vigiar()
+    marco = conta.store.get("marco_BTCUSDT")
+    zerar_testnet(fake, 1)
+    conta.desconectar("conta-a")
+    conta.conectar(KA, SA, "conta-a")
+    conta.store.db.execute("UPDATE tn_ordens SET criada_em='2000-01-01T00:00:00+00:00'")
+    fake.precos["BTCUSDT"] = D("50000")
+    conta.store.put("carteira", None)
+    conta.store.db.execute("UPDATE tn_ordens SET aplicada=0")  # carteira nova, mesmas execuções antigas
+    conta.store.db.execute("DELETE FROM tn_ordens")
+    local = conta.store.db.execute("SELECT MAX(trade_id) FROM tn_execucoes")[0][0]
+    antes = len(vendas(fake))
+    conta.executar(decisao(key="pos-reset"), cotacoes()["BTCUSDT"], utcnow())
+    copia, carteira = tabelas(conta), conta.store.get("carteira")
+    cair(fake)
+    svc.testnet.vigiar()
+    restaurar(conta, copia, carteira)
+    svc.testnet.vigiar()
+    print(f"\nmarco antes={marco} depois={conta.store.get('marco_BTCUSDT')} maior local={local}; "
+          f"vendas após a cópia: {len(vendas(fake)) - antes}")
+    assert len(vendas(fake)) - antes == 2
+
+
+def test_S3b_testnet_zerada_colide_numeros_e_a_compra_some_da_carteira(svc, fake):
+    zerar_testnet(fake, 1000)
+    conta = comprada(svc, fake)
+    cair(fake)
+    svc.testnet.vigiar()
+    zerar_testnet(fake, 1000)
+    conta.desconectar("conta-a")
+    conta.conectar(KA, SA, "conta-a")
+    conta.store.db.execute("UPDATE tn_ordens SET criada_em='2000-01-01T00:00:00+00:00'")
+    conta.store.put("carteira", None)
+    fake.precos["BTCUSDT"] = D("50000")
+    r = conta.executar(decisao(key="pos-reset"), cotacoes()["BTCUSDT"], utcnow())
+    print("\n", r["resultado"], r.get("status"), "| posições:", conta.carteira().positions)
+    assert r["resultado"] == "enviada" and not conta.carteira().positions
+
+
+def test_S4_banco_antigo_com_execucao_perdida_fica_sem_stop_loss_e_sem_saida(svc, fake):
+    conta = comprada(svc, fake)
+    conta.store.db.execute("DELETE FROM tn_execucoes")  # o que a colisão da chave antiga deixava
+    cair(fake)
+    for _ in range(3):
+        svc.testnet.vigiar()
+    erros = {}
+    for nome, f in (("retomar", lambda: conta.retomar("conta-a")), ("desconectar", lambda: conta.desconectar("conta-a"))):
+        try:
+            f()
+        except ValueError as exc:
+            erros[nome] = str(exc)
+    conta.parada_emergencia("conta-a", liquidar=True)
+    svc.testnet.vigiar()
+    print("\n", erros, "| vendas:", len(vendas(fake)), "| posição:", conta.carteira().positions)
+    assert not vendas(fake) and set(erros) == {"retomar", "desconectar"}
+
+
+def test_S5_parada_do_sistema_no_meio_da_replicacao_carteira_por_conta_compra(svc, fake, monkeypatch):
+    conta = svc.contas.de("conta-a")
+    original = svc.contas._ajustar
+
+    def ajustar(*a):
+        d = original(*a)
+        svc.emergency_stop("teste")
+        return d
+
+    monkeypatch.setattr(svc.contas, "_ajustar", ajustar)
+    svc.contas.replicar(decisao(qty="0.01"), cotacoes(), utcnow(), D("10000"), lambda: svc.store.get("halt", False))
+    print("\nparada do sistema:", svc.store.get("halt"), "| carteira da conta:", conta.broker.snapshot().positions)
+    assert svc.store.get("halt") and conta.broker.snapshot().positions
+
+
+def test_S6_retomar_apaga_pedido_de_liquidacao_que_chegou_durante_a_retomada(svc, fake, monkeypatch):
+    conta = svc.contas.de("conta-a")
+    svc.emergency_stop("antes")
+    original = svc.contas.retomar
+
+    def retomar():
+        svc.emergency_stop("nova", True)
+        assert conta.store.get("liquidate") is True
+        return original()
+
+    monkeypatch.setattr(svc.contas, "retomar", retomar)
+    svc.resume()
+    print("\nsistema parado:", svc.store.get("halt"), "| liquidar da conta:", conta.store.get("liquidate"))
+    assert svc.store.get("halt") and not conta.store.get("liquidate")
+
+
+def test_S7_retomar_apaga_parada_que_nao_incrementa_halt_seq(svc, fake, monkeypatch):
+    svc.emergency_stop("antes")
+
+    def reconcile():
+        escalar_no_servico(svc)("trabalhador travado")
+        for t in threading.enumerate():
+            if t.name == "escalada":
+                t.join()
+        assert svc.store.get("halt")
+        return None
+
+    monkeypatch.setattr(svc.broker, "reconcile", reconcile)
+    svc.resume()
+    print("\nparada do vigia depois de resume:", svc.store.get("halt"))
+    assert svc.store.get("halt") is False
+
+
+def test_S8_liberada_em_conta_sem_marco_primeira_conferencia_nao_procura_e_compra_de_novo(svc, fake):
+    conta = conta_testnet(svc, "conta-a", KA, SA)
+    conta.store.db.execute("DELETE FROM state WHERE key LIKE 'marco_%'")  # conta conectada antes desta versão
+    atraso = Atrasada(fake, saldo=True)
+    usar(svc, atraso)
+    fake.falhar = "depois"
+    conta.executar(decisao(key="c1"), cotacoes()["BTCUSDT"], utcnow())
+    envelhecer(conta)
+    conta.reconciliar()
+    assert conta.liberar_reenvio("BTCUSDT", "conta-a", aceito_risco=True)["liberadas"]
+    conta.store.db.execute("DELETE FROM state WHERE key LIKE 'marco_%'")
+    atraso.ativa = False  # a corretora agora mostra tudo
+    if conta.parada:
+        conta.store.put("halt", False)
+    p = conta.carteira()
+    p.last_buy_at.clear()  # simula o intervalo mínimo entre compras já passado
+    conta._salvar(p)
+    r = conta.executar(decisao(key="c2"), cotacoes()["BTCUSDT"], utcnow())
+    print("\n", r["resultado"], r["motivos"], "| compras na corretora:", len(compras(fake)))
+    assert len(compras(fake)) == 2
+
+
+def test_S9_cli_com_pasta_errada_nao_considera_parado(tmp_path):
+    (tmp_path / "vazia").mkdir()
+    parado = cli._parada_do_sistema({"PALACIO_DATA": str(tmp_path / "vazia")})()
+    print("\nparado:", parado, "| criou banco novo:", (tmp_path / "vazia" / "palacio.db").exists())
+    assert parado is False
+
+
+def test_S10_negocios_manuais_viram_uma_consulta_cada_e_o_marco_nunca_avanca(svc, fake):
+    conta = comprada(svc, fake)
+    for i in range(400):
+        fake.contas[KA]["ordens"].append({"symbol": "BTCUSDT", "orderId": 100000 + i, "clientOrderId": f"manual{i}",
+                                          "status": "FILLED", "executedQty": "0.001", "side": "BUY", "fills": [
+                                              {"price": "50000", "qty": "0.001", "commission": "0",
+                                               "commissionAsset": "BTC", "tradeId": 200000 + i}]})
+    fake.chamadas.clear()
+    cair(fake)
+    svc.testnet.vigiar()
+    n = fake.chamadas.count("GET /api/v3/order")
+    print("\nGET /order antes da venda do stop-loss:", n)
+    assert n >= 400
+
+
+def test_S11_ordem_maior_que_a_janela_do_myTrades_bloqueia_o_stop(svc, fake):
+    """Emula o limite de 500 da Binance com janela de 2 negócios."""
+    conta = comprada(svc, fake)
+    o = {"symbol": "BTCUSDT", "orderId": 999999, "clientOrderId": "pq" + "a" * 32, "status": "FILLED",
+         "executedQty": "0.003", "side": "BUY", "fills": [{"price": "50000", "qty": "0.001", "commission": "0",
+                                                         "commissionAsset": "BTC", "tradeId": 500000 + i}
+                                                        for i in range(3)]}
+    fake.contas[KA]["ordens"].append(o)
+
+    def janela(method, url, headers, timeout):
+        status, corpo = fake(method, url, headers, timeout)
+        if "/api/v3/myTrades" in url:
+            import json
+            corpo = json.dumps(json.loads(corpo)[-2:]).encode()
+        return status, corpo
+
+    usar(svc, janela)
+    cair(fake)
+    for _ in range(3):
+        svc.testnet.vigiar()
+    print("\nvendas:", len(vendas(fake)), conta.store.get("protecao_falhando"))
+    assert not vendas(fake)
+
+
+def test_S12_custo_de_explicada_com_historico_grande(svc, fake):
+    conta = comprada(svc, fake)
+    db = conta.store.db
+    for n in (2000, 8000):
+        with db.transaction():
+            db.execute("DELETE FROM tn_ordens WHERE decision_id='s'")
+            db.execute("DELETE FROM tn_execucoes WHERE trade_id>=1000000")
+            for i in range(n):
+                lado = "BUY" if i % 2 == 0 else "SELL"
+                db.execute("INSERT INTO tn_ordens(client_id,decision_id,symbol,side,quantity,status,criada_em,aplicada)"
+                           " VALUES (?,'s','ETHUSDT',?,'0.04','executada','2000',?)", (f"s{i}", lado, i + 10))
+                db.execute("INSERT INTO tn_execucoes VALUES (?,?,'ETHUSDT',?,'2500','0.04','100','0','USDT','2000')",
+                           (1000000 + i, f"s{i}", lado))
+        conta.regras("ETHUSDT")
+        t = time.perf_counter()
+        conta._explicada("BTCUSDT")
+        dt = time.perf_counter() - t
+        plano = db.execute("EXPLAIN QUERY PLAN SELECT price FROM tn_execucoes WHERE client_id=?", ("s1",))
+        print(f"\n{n} ordens: _explicada em {dt:.2f}s com o banco travado para escrita; plano: {plano[0][-1]}")

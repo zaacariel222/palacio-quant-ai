@@ -1,0 +1,54 @@
+"""S5 em corrida real: parada do sistema contra compra por carteira de conta. Candidata a violação = execução
+concluída DEPOIS de a parada ter retornado e que gerou posição. Uma conta nova por volta."""
+import os
+import random
+import threading
+import time
+from decimal import Decimal as D
+
+from test_fase10_testnet import cotacoes, decisao, fake, svc  # noqa: F401
+from palacio.schemas import utcnow
+
+REPS = int(os.environ.get("REPS", "100"))
+
+
+def test_S5_corrida(svc, fake):
+    cand = compradas = recusadas = 0
+    for rep in range(REPS):
+        svc.store.put("halt", False)
+        conta = svc.contas.de(f"c{rep}")
+        original = conta.broker.execute
+        marcas = {}
+
+        def execute(*a, _o=original, _m=marcas, **k):
+            r = _o(*a, **k)
+            _m["fim"] = time.monotonic(); _m["fill"] = r[1] is not None
+            return r
+
+        conta.broker.execute = execute
+        # as contas anteriores já têm posição e saem sozinhas da volta ("mesma trava"): só a nova compra
+        barreira = threading.Barrier(2)
+        t_stop = {}
+
+        def comprar():
+            barreira.wait(5)
+            svc.contas.replicar(decisao(qty="0.001", key=f"s5-{rep}"), cotacoes(), utcnow(), D("10000"),
+                                lambda: svc.store.get("halt", False))
+
+        def parar():
+            barreira.wait(5)
+            time.sleep(random.random() * float(os.environ.get("JANELA", "0.06")))
+            svc.emergency_stop("corrida")
+            t_stop["fim"] = time.monotonic()
+
+        ts = [threading.Thread(target=comprar), threading.Thread(target=parar)]
+        [t.start() for t in ts]; [t.join(30) for t in ts]
+        if marcas.get("fill"):
+            compradas += 1
+            if marcas["fim"] > t_stop["fim"]:
+                cand += 1
+        else:
+            recusadas += 1
+    print(f"\nS5 corrida: reps={REPS} compras concluídas={compradas} sem compra={recusadas} "
+          f"candidatas a violação (compra concluída depois do retorno da parada)={cand}")
+    assert cand == 0

@@ -1,0 +1,75 @@
+"""S1 sob concorrência real e carga: dois 'processos' (instâncias separadas, mesmo arquivo) compram ao mesmo tempo."""
+import multiprocessing
+import os
+import threading
+import time
+from decimal import Decimal as D
+
+import pytest
+
+from test_fase10_testnet import KA, SA, cotacoes, decisao, fake, svc  # noqa: F401
+from test_final_parada import conta_testnet
+from palacio.exchange.contas_testnet import ContasTestnet, LimitesConta
+from palacio.schemas import utcnow
+
+REPS = int(os.environ.get("REPS", "40"))
+CARGA = int(os.environ.get("CARGA", "0"))
+
+
+def _queimar(fim):
+    while time.time() < fim:
+        sum(i * i for i in range(10000))
+
+
+@pytest.fixture
+def carga():
+    ps = []
+    if CARGA:
+        fim = time.time() + 600
+        ps = [multiprocessing.Process(target=_queimar, args=(fim,), daemon=True) for _ in range(CARGA)]
+        [p.start() for p in ps]
+    yield
+    [p.terminate() for p in ps]
+
+
+def test_S1_corrida_repetida(svc, fake, carga):
+    lock = threading.Lock()
+
+    def seguro(method, url, headers, timeout):
+        with lock:
+            return fake(method, url, headers, timeout)
+
+    furos, recusas, erros = 0, 0, []
+    for rep in range(REPS):
+        user = f"u{rep}"
+        a = conta_testnet(svc, user, KA, SA) if rep == 0 else None
+        if rep:
+            a = svc.testnet.de(user)
+            a.conectar(KA, SA, user)
+            a.definir_automatico(True, user)
+        a.definir_limites(LimitesConta(max_open_positions=1), user)
+        t2 = ContasTestnet(svc.testnet.pasta, svc.limits, svc.testnet.cofre, fake)
+        b = t2.de(user)
+        a._transport = b._transport = seguro
+        antes = sum(1 for o in fake.enviadas if o["side"] == "BUY")
+        barreira = threading.Barrier(2)
+        res = {}
+
+        def correr(nome, conta, dec, cot):
+            try:
+                barreira.wait(5)
+                res[nome] = conta.executar(dec, cot, utcnow())
+            except Exception as exc:  # noqa: BLE001
+                erros.append(f"{nome}:{type(exc).__name__}:{str(exc)[:80]}")
+
+        ts = [threading.Thread(target=correr, args=("a", a, decisao(key=f"k{rep}a"), cotacoes()["BTCUSDT"])),
+              threading.Thread(target=correr, args=("b", b, decisao(symbol="ETHUSDT", price="2500", qty="0.04", key=f"k{rep}b"),
+                                                    cotacoes("2500", symbol="ETHUSDT")["ETHUSDT"]))]
+        [t.start() for t in ts]; [t.join(30) for t in ts]
+        compras = sum(1 for o in fake.enviadas if o["side"] == "BUY") - antes
+        pos = len(a.carteira().positions)
+        if compras > 1 or pos > 1:
+            furos += 1
+        recusas += sum(1 for r in res.values() if r["resultado"] == "recusada")
+    print(f"\nS1 corrida: reps={REPS} carga={CARGA} furos_do_limite={furos} recusas={recusas} erros={erros[:3]} (n={len(erros)})")
+    assert furos == 0 and not erros

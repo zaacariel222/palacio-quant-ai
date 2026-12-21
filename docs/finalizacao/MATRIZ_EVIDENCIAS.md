@@ -26,6 +26,7 @@ rollback), contêiner 16/16 sondas, Windows, e os 5 cenários do ensaio de rollb
 | M5 | Parada global única | — | Três comandos: pausar, parar-e-proteger, parar-e-liquidar (2FA, `LIQUIDAR`); painel mostra estado por conta e posição | `test_bloqueadores.py` (M5), frontend 132 testes | Rotas de risco dão 403 sem 2FA | `parar-e-proteger` (sem 2FA) retira uma liquidação pedida antes; liquidação incerta listada à parte | Dono decide a pendência 16 (liquidar a Testnet na parada do sistema) |
 | M6 | Recuperação após backup | — | Modo obrigatório: sem negociar até verificar identidade, ordens, histórico, posições; humano (2FA) conclui | `test_bloqueadores.py` (M6), `test_n2_*`, `test_a3_*` | Nenhuma rota enviou ordem em recuperação | Entre restaurar e concluir não há stop-loss; marcador permanente (conta nova também nasce em recuperação) | Confirmar no painel após restaurar |
 | M7 | Revisão final | — | Esta matriz | — | — | — | — |
+| M8 | 13 achados do revisor sobre `21c72ca` (S1 a S12 e impasse PostgreSQL) | As 13 sondas do revisor, **13 de 13 reproduzem em `21c72ca`** (controle executado em 20/12/2026) | Correções das rodadas seguintes (ver seção abaixo) | Sondas originais, adaptadas e de corrida em `sondas_revisor/` | Reexecutadas em `28a5d0a`: 9 não reproduzem, 4 ainda reproduzem (S4, S10, S11 e S12 só como medição) | S4, S10, S11 e PostgreSQL (ver seção) | Grok conferir a classificação |
 
 ## Defeitos que o revisor independente achou e que foram corrigidos
 
@@ -58,6 +59,51 @@ rollback), contêiner 16/16 sondas, Windows, e os 5 cenários do ensaio de rollb
 7. **Rollback:** após falha, tudo fica parado (inclusive stop) até `--voltar-atual`. Decisão do dono.
 8. **PostgreSQL:** o caminho de ordens da Testnet é SQLite por conta (`<pasta>/<hash>.db`); não suporta PostgreSQL. Só a parada global usa o banco principal, coberta no CI com PostgreSQL real. Nada a testar no caminho de ordens.
 9. **Produção atual (`82f58e3`) não tem nenhuma destas correções.** Nada foi implantado.
+10. **S4 (resíduo):** posição que não bate com as execuções gravadas **não é vendida** e fica `bloqueada_sem_protecao` até um humano usar `encerrar-sem-reenviar` (entrega a posição, não envia ordem). Sem stop do sistema nesse intervalo.
+11. **S11:** ordem com mais negócios que a janela de `myTrades` bloqueia o stop (estado `bloqueada_sem_protecao`); a saída é a mesma de S4. Emulado com janela de 2; o limite real da Binance (500) **não foi verificado**.
+12. **S10 (baixo):** 400 negócios manuais viram 402 consultas `GET /order` antes de o stop vender (latência do stop; sem venda duplicada).
+13. **S5 (janela teórica):** a releitura da parada acontece dentro da transação da conta, mas o sistema e a conta são bancos SQLite distintos; uma parada que chegue entre a releitura e o commit não é impedida. Em 300 corridas reais houve 0 compras concluídas depois do retorno da parada; **não é prova** de que a janela não existe.
+14. **Impasse no PostgreSQL entre `emergency_stop` e `resume`: NÃO VERIFICÁVEL no ambiente** (sem PostgreSQL local; Docker ausente). Leitura: as duas transações pegam a **mesma** trava consultiva logo no início e não há outra trava nas rotas lidas, então a inversão de ordem apontada pelo revisor não aparece. Leitura não prova ausência; nenhum teste do CI exercita as duas rotas ao mesmo tempo no PostgreSQL.
+15. **S1 (evidência, não prova):** 450 corridas reais (150 sem carga, 150 com 4 e 150 com 8 processos de carga) não furaram o limite de posições; a causa observada é a recusa "parada acionada ou outro processo já agiu nesta posição", que é genérica. Em 50 das 150 corridas de cada série as **duas** ordens foram recusadas (lado seguro; a causa não foi investigada). Instâncias em threads sobre o mesmo arquivo, não processos do sistema operacional.
+
+Os riscos 10 a 15 **não** estavam na aceitação do fundador (que cobre só 1 a 5).
+
+## Reexecução das sondas do revisor contra `28a5d0a` (20/12/2026, autorizada pelo fundador)
+
+**O que foi feito:** cópia isolada de `28a5d0a` (`git archive`), corretora falsa, plugin que recusa qualquer conexão fora
+de 127.0.0.1, sem credenciais, sem alterar o código. As 13 sondas do revisor foram rodadas sem alteração; depois,
+sondas adaptadas (estado final), 450 corridas do S1, 300 do S5 e 12 repetições dos testes de concorrência da suíte com 8
+processos de carga em 8 núcleos. Arquivos e saída real em `sondas_revisor/` (`RESULTADOS.txt`).
+
+**Controle de sensibilidade:** as mesmas 13 sondas contra `21c72ca` **reproduzem as 13** (PASSED = defeito
+reproduzido). Logo, uma sonda que deixou de reproduzir em `28a5d0a` é capaz de ver o defeito; ainda assim, **ausência de
+reprodução não é prova de correção**, e a coluna "Classe" abaixo diz o que de fato foi comprovado.
+
+| Achado | Resultado em `28a5d0a` | Classe | Evidência e limite |
+|---|---|---|---|
+| S1 motor de risco em concorrência | B é recusada ("outro processo já agiu"); 0 furos em 450 corridas, com e sem carga | **Não reproduzido** | Mecanismo genérico; threads sobre o mesmo arquivo, não processos do SO; risco 15 |
+| S2 mesma chave em duas contas | B não importa a posição de A: registra a ordem em `alheias` (id 1000), 0 vendas | **Corrigido e comprovado** (nesta instalação) | Mesma conta em duas instalações não se distingue de cópia restaurada: risco 3 |
+| S3a Testnet zerada + cópia restaurada | 1 venda após a cópia (o defeito dava 2); o marco continua 0 | **Não reproduzido** | Não identifiquei qual mecanismo protege (o marco não é ele); não é prova |
+| S3b numeração repetida | `tn_execucoes` aceita dois negócios com id 1001 de ordens diferentes; posição 0,00199 preservada | **Corrigido e comprovado** | Mesma sonda perde a posição em `21c72ca` |
+| S4 posição sem execução gravada | Ainda não vende; estado `bloqueada_sem_protecao`; `encerrar-sem-reenviar` entrega a posição sem enviar ordem; depois `retomar` e `desconectar` funcionam | **Parcialmente corrigido** | Saída existe e é humana; posição sem stop do sistema até lá: risco 10 |
+| S5 parada do sistema × carteira por conta | Intercalação do revisor: parada preservada, 0 posições; 300 corridas: 0 compras concluídas depois do retorno da parada (218 compras, 82 recusas) | **Corrigido e comprovado na intercalação do revisor**; corrida **não reproduzida** | Janela teórica entre releitura e commit: risco 13 |
+| S6 `resume` apaga liquidação pedida durante a retomada | `resume` falha ("chegou uma nova parada"); parada e liquidação do sistema e da conta mantidas | **Corrigido e comprovado** | Mecanismo: `Store.put` conta `halt_seq`/`liquidate_seq` |
+| S7 `resume` apaga parada do vigia | `resume` falha; parada mantida | **Corrigido e comprovado** (nesta intercalação) | Vale para gravações de parada via `Store.put("halt", True)` |
+| S8 liberada em conta sem marco | Liberar reenvio está desativado por padrão e a nova compra é recusada (1 compra na corretora); com a liberação ligada só em teste também não houve compra em dobro | **Corrigido e comprovado** (por desativação, não por busca) | A busca de ordens liberadas só importa se a liberação for religada |
+| S9 CLI com pasta errada | Pasta inexistente, banco corrompido, `DATABASE_URL` inválida: considera **parado**; não cria banco; banco válido com `halt=False` → não parado | **Corrigido e comprovado** (5 casos) | Só a CLI; PostgreSQL real não exercitado |
+| S10 consultas antes do stop | 402 `GET /order` antes da venda | **Ainda reproduzível** (baixo) | Latência, não venda dupla: risco 12 |
+| S11 ordem maior que a janela de `myTrades` | Stop bloqueado (0 vendas, `protecao_falhando`); estado explícito; `encerrar-sem-reenviar` funciona | **Ainda reproduzível** | Janela emulada em 2; limite real 500 não verificado: risco 11 |
+| S12 custo de `_explicada` | 0,09 s (2.000 ordens) e 0,34 s (8.000), com índice; em `21c72ca`, 0,55 s e 7,85 s, varredura completa | **Corrigido e comprovado** | Medida em SQLite local, máquina de desenvolvimento |
+| Impasse PostgreSQL (`emergency_stop` × `resume`) | Não executado | **Não verificável no ambiente** | Sem PostgreSQL local; só leitura: risco 14 |
+| Recuperação de ordens de ativos diferentes | `_recuperar` é por ativo. Com BTC liberada (liberação ligada só em teste) e compra de ETH no meio, o BTC foi achado na reconciliação: conta parada, "a ordem liberada como não executada tinha sido executada", sem reenvio | **Não reproduzido** (a busca não é cruzada, mas a reconciliação cobre) | Dependia da liberação, hoje desativada |
+
+**Também conferido:** `test_conselho_nao_toca_no_executor`, que o revisor viu falhar desde `d7f17e0`, passa em
+`28a5d0a`. Nenhuma sonda abriu conexão externa (o plugin lançaria erro). Os testes de concorrência da suíte (5 testes,
+incluindo `test_d3_*`) passaram 12 de 12 repetições sob 8 processos de carga; a falha intermitente do `test_d3` no
+Windows continua **não reproduzida**, e isso não prova que não exista.
+
+**Não executado nesta rodada:** a suíte completa de novo (o código é idêntico ao do CI verde de `28a5d0a`); Binance
+real; PostgreSQL; processos do sistema operacional distintos no S1 e no S5.
 
 ## Aceitação dos riscos pelo fundador
 
@@ -71,7 +117,7 @@ nem para dinheiro real, e não substitui a reauditoria externa do commit `28a5d0
 |---|---|
 | Laboratório | **Pronto**, sem impeditivo (revisor independente e CI). |
 | Homologação isolada | **Pode**, com uma instalação por chave, sem usuários reais e conferência manual na corretora após qualquer restauração. |
-| Plataforma de simulação (vários usuários) | **Riscos 1 a 5 aceitos pelo dono (20/12/2026). Ainda não aprovada:** falta a reauditoria externa conferir `28a5d0a`. Implantar só depois (`PACOTE_IMPLANTACAO.md`). |
+| Plataforma de simulação (vários usuários) | **Riscos 1 a 5 aceitos pelo dono (20/12/2026). Ainda não aprovada:** falta a reauditoria externa conferir `28a5d0a`. Os riscos 10 a 15 (reexecução das sondas) ainda não foram aceitos. Implantar só depois (`PACOTE_IMPLANTACAO.md`). |
 | Produção | **Não.** Versão em produção não tem estas correções; implantação só depois de 17/01/2027 e do teste oficial (`PACOTE_IMPLANTACAO.md`). |
 | Operações com dinheiro real | **Não.** O código as bloqueia; não há stop na corretora e o risco de venda duplicada não é zero. Nenhuma promessa de proteção absoluta. |
 
@@ -79,4 +125,4 @@ nem para dinheiro real, e não substitui a reauditoria externa do commit `28a5d0
 
 Binance real (inclusive paginação por `fromId`, e se ordens recusadas são consultáveis); a VPS; dados reais; `pg_restore`
 real; frontend publicado; proxy, Telegram e Ollama no rollback; reinício do servidor; o revisor não executou o Docker
-(o CI executou).
+(o CI executou); concorrência entre `emergency_stop` e `resume` num PostgreSQL real.

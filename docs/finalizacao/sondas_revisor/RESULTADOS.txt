@@ -1,0 +1,90 @@
+## 1. Sondas originais do revisor contra 28a5d0a (PASSED = defeito reproduzido; FAILED = não reproduzido)
+PASSED tests/test_sondas_revisor.py::test_S4_banco_antigo_com_execucao_perdida_fica_sem_stop_loss_e_sem_saida
+PASSED tests/test_sondas_revisor.py::test_S10_negocios_manuais_viram_uma_consulta_cada_e_o_marco_nunca_avanca
+PASSED tests/test_sondas_revisor.py::test_S11_ordem_maior_que_a_janela_do_myTrades_bloqueia_o_stop
+PASSED tests/test_sondas_revisor.py::test_S12_custo_de_explicada_com_historico_grande
+FAILED tests/test_sondas_revisor.py::test_S1_dois_processos_furam_o_limite_de_posicoes_e_o_intervalo_entre_compras
+FAILED tests/test_sondas_revisor.py::test_S2_mesma_chave_em_duas_contas_uma_importa_e_vende_a_posicao_da_outra
+FAILED tests/test_sondas_revisor.py::test_S3a_depois_de_zerar_a_testnet_reconectar_nao_reativa_a_protecao_contra_copia
+FAILED tests/test_sondas_revisor.py::test_S3b_testnet_zerada_colide_numeros_e_a_compra_some_da_carteira
+FAILED tests/test_sondas_revisor.py::test_S5_parada_do_sistema_no_meio_da_replicacao_carteira_por_conta_compra
+FAILED tests/test_sondas_revisor.py::test_S6_retomar_apaga_pedido_de_liquidacao_que_chegou_durante_a_retomada
+FAILED tests/test_sondas_revisor.py::test_S7_retomar_apaga_parada_que_nao_incrementa_halt_seq
+FAILED tests/test_sondas_revisor.py::test_S8_liberada_em_conta_sem_marco_primeira_conferencia_nao_procura_e_compra_de_novo
+FAILED tests/test_sondas_revisor.py::test_S9_cli_com_pasta_errada_nao_considera_parado
+9 failed, 4 passed in 6.71s
+
+## 2. Controle: as mesmas sondas contra 21c72ca (commit revisado)
+PASSED tests/test_sondas_revisor.py::test_S1_dois_processos_furam_o_limite_de_posicoes_e_o_intervalo_entre_compras
+PASSED tests/test_sondas_revisor.py::test_S2_mesma_chave_em_duas_contas_uma_importa_e_vende_a_posicao_da_outra
+PASSED tests/test_sondas_revisor.py::test_S3a_depois_de_zerar_a_testnet_reconectar_nao_reativa_a_protecao_contra_copia
+PASSED tests/test_sondas_revisor.py::test_S3b_testnet_zerada_colide_numeros_e_a_compra_some_da_carteira
+PASSED tests/test_sondas_revisor.py::test_S4_banco_antigo_com_execucao_perdida_fica_sem_stop_loss_e_sem_saida
+PASSED tests/test_sondas_revisor.py::test_S5_parada_do_sistema_no_meio_da_replicacao_carteira_por_conta_compra
+PASSED tests/test_sondas_revisor.py::test_S6_retomar_apaga_pedido_de_liquidacao_que_chegou_durante_a_retomada
+PASSED tests/test_sondas_revisor.py::test_S7_retomar_apaga_parada_que_nao_incrementa_halt_seq
+PASSED tests/test_sondas_revisor.py::test_S8_liberada_em_conta_sem_marco_primeira_conferencia_nao_procura_e_compra_de_novo
+PASSED tests/test_sondas_revisor.py::test_S9_cli_com_pasta_errada_nao_considera_parado
+PASSED tests/test_sondas_revisor.py::test_S10_negocios_manuais_viram_uma_consulta_cada_e_o_marco_nunca_avanca
+PASSED tests/test_sondas_revisor.py::test_S11_ordem_maior_que_a_janela_do_myTrades_bloqueia_o_stop
+PASSED tests/test_sondas_revisor.py::test_S12_custo_de_explicada_com_historico_grande
+13 passed in 13.20s
+
+## 3. Sondas adaptadas ao 28a5d0a (saída impressa)
+S4 estado: {'estado_conta': 'parada', 'parada': True, 'automatico': True, 'posicoes_estado': {'BTCUSDT': {'estado': 'bloqueada_sem_protecao', 'quantidade': '0.00199', 'aviso': 'a posição não é explicada pelas execuções registradas: conciliar antes de vender'}}}
+S4 encerrar_sem_reenviar: {'symbol': 'BTCUSDT', 'quantidade_entregue': '0.00199', 'ordem_enviada': False, 'protegida_pelo_sistema': False, 'saldo_na_corretora': '1.00199'} | vendas: 0 | posições: {} | estado depois: {'estado_conta': 'parada', 'parada': True, 'automatico': True, 'posicoes_estado': {}}
+S4 retomar ok
+S4 desconectar ok
+S5[antes_da_gravacao] halt: None | posições: {'BTCUSDT': Decimal('0.01000000')} | consultas a parado(): 2
+S5[depois_do_parado] halt: True | posições: {} | consultas a parado(): 2
+S6 erro: chegou uma nova parada enquanto conferia; nada foi retomado | halt: True | liquidate sistema: True | liquidate conta: True | conta halt: False
+S7 erro: chegou uma nova parada enquanto conferia; nada foi retomado | halt depois: True
+S8 com liberação ligada: duplicação NÃO ocorreu (compras: 1 )
+S8 padrão: recusado: liberar o reenvio está desativado: nada prova que a ordem não foi executada. O a | nova compra: recusada ['ordem com resultado desconhecido: nada é reenviado até conciliar'] | compras na corretora: 1
+Ativos: liberou BTC: True
+Ativos: depois da compra de ETH parada= False divergência na reconciliação: BTCUSDT: ordem com resultado desconhecido: nada é reenviado até conciliar | compras BTC: 1
+Ativos: depois de reconciliar parada= True BTCUSDT: a ordem liberada como não executada tinha sido executada | estado: {'BTCUSDT': {'estado': 'protegida_pelo_trabalhador', 'quantidade': '0.00199', 'aviso': None}, 'ETHUSDT': {'estado': 'protegida_pelo_trabalhador', 'quantidade': '0.0399', 'aviso': None}}
+S9: {'pasta vazia': True, 'banco corrompido': True, 'DATABASE_URL invalida': True, 'banco ok, halt=False': False, 'banco ok, halt=True': True}
+S11 estado: {'estado_conta': 'parada', 'parada': True, 'automatico': True, 'posicoes_estado': {'BTCUSDT': {'estado': 'bloqueada_sem_protecao', 'quantidade': '0.00199', 'aviso': 'não deu para conferir na corretora o histórico deste ativo'}}}
+S11 encerrar: ok None
+S2: B posições: {} | alheias: [1000] | parada B: False | vendas na corretora: 0 | ordens de A: 1
+11 passed in 6.28s
+
+## 4. S1 em corrida real (duas instâncias, limite de 1 posição), com e sem carga de CPU (8 núcleos)
+S1 corrida: reps=150 carga=0 furos_do_limite=0 recusas=200 erros=[] (n=0)
+1 passed in 9.69s
+S1 corrida: reps=150 carga=4 furos_do_limite=0 recusas=200 erros=[] (n=0)
+1 passed in 11.66s
+S1 corrida: reps=150 carga=8 furos_do_limite=0 recusas=200 erros=[] (n=0)
+1 passed in 17.91s
+
+## 5. S5 em corrida real (parada do sistema x compra em carteira de conta)
+S5 corrida: reps=150 compras concluídas=83 sem compra=67 candidatas a violação (compra concluída depois do retorno da parada)=0
+1 passed in 7.68s
+S5 corrida: reps=150 compras concluídas=135 sem compra=15 candidatas a violação (compra concluída depois do retorno da parada)=0
+1 passed in 11.83s
+
+## 6. Testes de concorrência da suíte, 12 repetições sob 8 processos de carga
+  5 passed, 75 deselected in 10.66s
+  5 passed, 75 deselected in 10.76s
+  5 passed, 75 deselected in 10.77s
+  5 passed, 75 deselected in 10.81s
+  5 passed, 75 deselected in 11.17s
+  5 passed, 75 deselected in 11.47s
+  5 passed, 75 deselected in 11.65s
+  5 passed, 75 deselected in 11.77s
+  5 passed, 75 deselected in 12.15s
+  5 passed, 75 deselected in 12.31s
+  5 passed, 75 deselected in 12.49s
+  5 passed, 75 deselected in 12.78s
+
+## 7. S12 — custo de _explicada (segundos; mesma sonda nos dois commits)
+28a5d0a:
+2000 ordens: _explicada em 0.09s | plano: SEARCH tn_execucoes USING INDEX tn_execucoes_ordem (client_id=?)
+8000 ordens: _explicada em 0.34s | plano: SEARCH tn_execucoes USING INDEX tn_execucoes_ordem (client_id=?)
+21c72ca:
+2000 ordens: _explicada em 0.55s | plano: SCAN tn_execucoes
+8000 ordens: _explicada em 7.85s | plano: SCAN tn_execucoes
+
+## 8. Teste que o revisor viu falhar desde d7f17e0, em 28a5d0a
+1 passed, 22 deselected in 0.72s

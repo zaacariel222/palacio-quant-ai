@@ -1,0 +1,8 @@
+import socket
+_orig = socket.socket.connect
+def _c(self, addr, *a, **k):
+    host = addr[0] if isinstance(addr, tuple) else ""
+    if host not in ("127.0.0.1", "::1", "localhost") and not str(addr).startswith("/"):
+        raise OSError(f"rede externa bloqueada na sondagem: {host}")
+    return _orig(self, addr, *a, **k)
+socket.socket.connect = _c
