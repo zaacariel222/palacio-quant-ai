@@ -44,6 +44,28 @@ def missing(ctx, agent, why, status="sem_dados"):
                        created_at=ctx.now)
 
 
+_MEMO: dict = {}
+_MEMO_MAX = 32
+
+
+def _memo(nome, ctx, calcular):
+    """Economia (Missão 4): cálculo PURO e determinístico (semente fixa) sobre os mesmos candles não se repete.
+    Chave = nome + intervalo + todos os campos de todos os candles (candle revisado = chave nova = recalcula).
+    Nenhuma decisão muda: devolve exatamente o que `calcular()` devolveria."""
+    chave = (nome, ctx.interval, tuple((c.open_time, c.open, c.high, c.low, c.close, c.volume) for c in ctx.candles))
+    if chave in _MEMO:
+        return _MEMO[chave]
+    valor = calcular()
+    if len(_MEMO) >= _MEMO_MAX:
+        _MEMO.pop(next(iter(_MEMO)), None)
+    _MEMO[chave] = valor
+    return valor
+
+
+def _backtest_sma(ctx):
+    return _memo("bt_sma10_30", ctx, lambda: run_backtest(ctx.candles, sma_cross(10, 30), ctx.interval))
+
+
 def _closes(ctx):
     return [c.close for c in ctx.candles]
 
@@ -169,22 +191,22 @@ def einstein(ctx):
 def chronos(ctx):
     if len(ctx.candles) < 100:
         return missing(ctx, "CHRONOS", "menos de 100 candles")
-    m = run_backtest(ctx.candles, sma_cross(10, 30), ctx.interval).metrics
+    m = _backtest_sma(ctx).metrics
     return report(ctx, "CHRONOS", f"SMA 10/30 na janela: retorno {m['return_pct']:.2f}% vs comprar e "
                   f"manter {m['buy_hold_return_pct']:.2f}%, {m['trades']} operações",
                   kind=Kind.HYPOTHESIS, uncertainties=("dentro da amostra; não prevê o futuro",))
 
 
 def multiverse(ctx):
-    trades = run_backtest(ctx.candles, sma_cross(10, 30), ctx.interval).trades if len(ctx.candles) >= 100 else []
+    trades = _backtest_sma(ctx).trades if len(ctx.candles) >= 100 else []
     if len(trades) < 10:
         if len(ctx.candles) < 50:
             return missing(ctx, "MULTIVERSE", "histórico insuficiente")
-        s = market_scenarios(_closes(ctx))
+        s = _memo("mc_cenarios", ctx, lambda: market_scenarios(_closes(ctx)))
         return report(ctx, "MULTIVERSE", f"cenários de preço em 24 candles: p1 {s['p1']:.2f}%, p99 "
                       f"{s['p99']:.2f}%, prob. de queda {s['probability_of_loss']:.1%}",
                       kind=Kind.PREDICTION, uncertainties=(s["assumptions"]["limitations"],))
-    r = monte_carlo([t.return_pct for t in trades], simulations=10_000, seed=0)
+    r = _memo("mc_trades", ctx, lambda: monte_carlo([t.return_pct for t in trades], simulations=10_000, seed=0))
     return report(ctx, "MULTIVERSE", f"prob. estimada de perda {r['probability_of_loss']:.1%}; "
                   f"p5 {r['final_return_pct']['p5']:.2f}%; drawdown p95 {r['max_drawdown_pct']['p95']:.2f}%",
                   kind=Kind.PREDICTION, uncertainties=(r["assumptions"]["limitations"],))
@@ -272,7 +294,7 @@ def flow(ctx):
 def neural(ctx):
     if len(ctx.candles) < MIN_CANDLES:
         return missing(ctx, "NEURAL", f"menos de {MIN_CANDLES} candles")
-    r = logistic_baseline(_closes(ctx))
+    r = _memo("neural", ctx, lambda: logistic_baseline(_closes(ctx)))
     edge = r["test_accuracy"] > r["majority_baseline_accuracy"]
     return report(ctx, "NEURAL", f"logística: acerto no teste {r['test_accuracy']:.1%} (base "
                   f"{r['majority_baseline_accuracy']:.1%}), prob. de alta {r['next_up_probability']:.1%}",
