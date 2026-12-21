@@ -3,7 +3,7 @@ import pytest
 
 from palacio.autonomo import niveis as N
 from palacio.autonomo import revisor as RV
-from test_fase24o_autonomo import BOM, SEGREDO, investigar
+from test_fase24o_autonomo import BOM, ENT_REV, SEGREDO, investigar
 
 CRITICOS = ["src/palacio/exchange/contas_testnet.py", "src/palacio/service.py", "src/palacio/contas.py", "src/palacio/auth.py",
             "src/palacio/orchestrator/pipeline.py", "src/palacio/data/coerencia.py", "infra/docker-compose.vps.yml",
@@ -26,7 +26,7 @@ def test_b1_nao_bloqueia_o_que_o_engenheiro_pode_propor(caminho):
 
 def _aprovada():
     p = investigar(BOM)
-    return p, RV.revisar(p)
+    return p, RV.revisar(p, entradas=ENT_REV)
 
 
 def test_b3_assinatura_com_alvo_generico_nao_libera():

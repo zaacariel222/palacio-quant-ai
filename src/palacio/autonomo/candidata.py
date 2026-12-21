@@ -19,7 +19,7 @@ from typing import Callable
 
 from palacio.autonomo import niveis
 from palacio.autonomo.engenheiro import Engenheiro, Proposta
-from palacio.autonomo.revisor import Veredito, revisar
+from palacio.autonomo.revisor import EntradasRevisor, Veredito, revisar
 
 # Lacuna encontrada em niveis.PROTEGIDOS (não cobre exchange, service, contas, auth, infra, CI, pipeline, estratégias...).
 # Fica aqui, em lista própria, porque niveis.py é protegido e esta fase é aditiva. Conservador: falso positivo recusa, nunca libera.
@@ -109,7 +109,7 @@ def construir(p: Proposta, v: Veredito, revisor_id: str, agora: float) -> Candid
     return Candidata(ident, p.erro_sanitizado, list(p.componentes), p.diff, sorted(novos), sorted(p.teste_reproducao),
                      {"passou": p.antes.passou, "n_passou": p.antes.n_passou, "n_falhou": p.antes.n_falhou},
                      {"passou": p.depois.passou, "n_passou": p.depois.n_passou, "n_falhou": p.depois.n_falhou},
-                     {"aprovada": v.aprovada, "estado": v.estado, "motivo": v.motivo, "criterios": {k: list(x) for k, x in v.criterios.items()}},
+                     {"aprovada": v.aprovada, "estado": v.estado, "motivo": v.motivo, "criterios": {k: list(x) for k, x in v.criterios.items()}, "prova": v.prova},
                      revisor_id, p.autor, rb, "CANDIDATA_REGISTRADA" if v.aprovada else "REJEITADA_REGISTRADA", agora)
 
 
@@ -137,7 +137,7 @@ class RegistroCandidatas:
         if proibidos:
             self._evento("-", "recusada_caminho_protegido", ", ".join(proibidos))
             return f"RECUSADO: caminho protegido ({', '.join(proibidos)}); nenhuma candidata registrada"
-        if revisor_id == p.autor or not revisor_id:
+        if not (revisor_id or "").strip() or " ".join(revisor_id.split()).casefold() == " ".join(p.autor.split()).casefold():
             self._evento("-", "recusada_sem_revisor_independente", revisor_id)
             return "RECUSADO: o revisor precisa ser diferente do autor"
         c = construir(p, v, revisor_id, self._clock())
@@ -192,11 +192,12 @@ class RegistroCandidatas:
 
 
 def ciclo_completo(engenheiro: Engenheiro, registro: RegistroCandidatas, arquivos: dict[str, str], erro: str,
-                   casos_dourados: tuple[str, ...] = (), revisor_id: str = "revisor_independente") -> Candidata | str:
+                   casos_dourados: tuple[str, ...] = (), revisor_id: str = "revisor_independente",
+                   entradas: EntradasRevisor | None = None) -> Candidata | str:
     """Passos 3 a 9 em sequência (o passo 1-2 é do detector/diagnosticar): reproduz, propõe, testa, revisa de forma independente,
     registra a candidata e deixa o rollback pronto. Qualquer recusa devolve texto; nada é aplicado."""
     proposta = engenheiro.investigar(arquivos, erro, casos_dourados)
     if isinstance(proposta, str):
         registro._evento("-", "investigacao_encerrada", proposta[:200])
         return proposta
-    return registro.registrar(proposta, revisar(proposta, revisor_id), revisor_id)
+    return registro.registrar(proposta, revisar(proposta, revisor_id, entradas), revisor_id)

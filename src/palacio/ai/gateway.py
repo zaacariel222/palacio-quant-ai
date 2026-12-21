@@ -296,8 +296,12 @@ class Gateway:
         price = [0, 0] if provider == "local" else self.prices[model]
         return (tokens_in * price[0] + tokens_out * price[1]) / 1_000_000
 
-    def _reserve(self, agent: str, provider: Provider, model: str, tokens_in: int, tokens_out: int) -> int:
+    def _reserve(self, agent: str, provider: Provider, model: str, tokens_in: int, tokens_out: int) -> tuple[int, float]:
+        """Reserva atômica no banco (transação + serialização) do custo MÁXIMO. Devolve (id da chamada, custo reservado).
+        Se a gravação falhar, a exceção sobe ANTES de qualquer chamada ao provedor: sem registro, sem gasto."""
         config, budget = self.agent_config(agent), self.budget()
+        if provider.name != "local" and (trava := self.trava()):
+            raise AIError(f"IA paga travada: {trava}")
         tokens, cost = tokens_in + tokens_out, self._cost(provider.name, model, tokens_in, tokens_out)
         now = utcnow()
         with self.store.db.transaction():
@@ -317,7 +321,38 @@ class Gateway:
             return self.store.db.execute(
                 "INSERT INTO ai_calls(at,day,agent,provider,model,tokens,cost_usd,latency_ms,status) "
                 "VALUES (?,?,?,?,?,?,?,0,'reservada') RETURNING id",
-                (now.isoformat(), now.date().isoformat(), agent, provider.name, model, tokens, cost))[0][0]
+                (now.isoformat(), now.date().isoformat(), agent, provider.name, model, tokens, cost))[0][0], cost
+
+    # ---- trava de segurança (cobrança acima do reservado) ----
+    CHAVE_TRAVA = "ai_trava_reserva_excedida"
+
+    def trava(self) -> str | None:
+        """Motivo da trava, ou None. Persistida no banco: sobrevive a reinício e só sai por `liberar_trava` (decisão humana)."""
+        t = getattr(self, "_trava_memoria", None) or self.store.get(self.CHAVE_TRAVA, None)
+        return (f"{t['motivo']} (em {t['em']}); revise o provedor e libere manualmente") if t else None
+
+    def liberar_trava(self, by: str) -> None:
+        with self.store.db.transaction():
+            self.store.db.serialize()
+            self._trava_memoria = None
+            self.store.put(self.CHAVE_TRAVA, None)
+            self.store.log("ai_trava_liberada", {"at": utcnow().isoformat(), "by": by})
+
+    def _conferir_reserva(self, call: int, reservado: float, cost: float, reply, max_output: int) -> None:
+        """Reconciliação com o custo REAL: o provedor devolveu mais do que foi reservado (mais tokens de saída que max_tokens ou mais
+        entrada que o limite superior)? O custo real é gravado como está (nunca escondido) e o gateway TRAVA toda chamada paga seguinte."""
+        if cost <= reservado + 1e-12 and reply.output_tokens <= max_output:
+            return
+        motivo = (f"chamada {call} cobrada US$ {cost:.6f} > reservado US$ {reservado:.6f} "
+                  f"(saída {reply.output_tokens} > max_tokens {max_output})" if reply.output_tokens > max_output
+                  else f"chamada {call} cobrada US$ {cost:.6f} > reservado US$ {reservado:.6f}")
+        info = {"motivo": motivo, "em": utcnow().isoformat(), "chamada": call}
+        try:
+            self.store.put(self.CHAVE_TRAVA, info)
+            self.store.log("ai_reserva_excedida", info)
+        except Exception:  # noqa: BLE001 — falhou ao gravar a trava: o mínimo é não seguir nesta instância
+            self._trava_memoria = info
+            raise
 
     def _settle(self, call: int, tokens: int | None, cost: float | None, started: float, status: str) -> None:
         latency = round((time.perf_counter() - started) * 1000)
@@ -363,8 +398,10 @@ class Gateway:
             if provider.name != "local" and (pausa := self.pausa(agent)):
                 errors.append(f"{provider.name}: {pausa}")      # sem chamada e sem custo durante a pausa
                 continue
-            # Estimativa por cima (3 caracteres por token) para a reserva.
-            call = self._reserve(agent, provider, model, (len(system) + len(user)) // 3 + 1, max_output)
+            # LIMITE SUPERIOR da entrada: 1 token por BYTE UTF-8 (um tokenizador nunca produz mais tokens que bytes) + margem fixa para o
+            # envelope da mensagem. A estimativa antiga (3 caracteres por token) subestimava JSON denso em números e texto não latino.
+            entrada_max = len((system + user).encode("utf-8")) + 64
+            call, reservado = self._reserve(agent, provider, model, entrada_max, max_output)
             started = time.perf_counter()
             try:
                 reply = (provider.complete(system, user, max_output, self.limits["timeout_seconds"], model, schema=schema)
@@ -387,6 +424,7 @@ class Gateway:
                 result = parse(reply.text)
             except (ValidationError, ValueError):
                 self._settle(call, reply.input_tokens + reply.output_tokens, cost, started, "formato_invalido")
+                self._conferir_reserva(call, reservado, cost, reply, max_output)
                 motivo = {"max_tokens": "teto de saída atingido antes da resposta", "refusal": "modelo recusou"}.get(
                     getattr(reply, "stop_reason", None) or "", "resposta fora do formato")
                 trecho = re.sub(r"\s+", " ", reply.text or "")[:160]
@@ -395,6 +433,7 @@ class Gateway:
                 errors.append(f"{provider.name}: {motivo}")
                 continue
             self._settle(call, reply.input_tokens + reply.output_tokens, cost, started, "ok")
+            self._conferir_reserva(call, reservado, cost, reply, max_output)
             return result, f"{provider.name}:{model}"
         raise AIError("; ".join(errors))
 
