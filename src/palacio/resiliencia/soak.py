@@ -46,15 +46,17 @@ class RelogioSimulado:
 class GuardaOrcamento:
     """Reserva o custo MAXIMO antes da chamada paga. Falha segura: qualquer duvida (valor invalido, armazenamento falhando) = BLOQUEIA."""
 
-    def __init__(self, clock: Callable[[], float], armazenamento: Callable[[], None] | None = None):
+    def __init__(self, clock: Callable[[], float], armazenamento: Callable[[], None] | None = None,
+                 margem: Decimal | str | float = 1):
         self.clock, self.armazenamento = clock, armazenamento or (lambda: None)
+        self.margem = Decimal(str(margem))          # reserva = custo declarado x margem (cobre provedor que cobra a mais)
         self.dia: dict[int, Decimal] = {}
         self.mes: dict[int, Decimal] = {}
         self.autorizadas = self.bloqueadas_limite = self.bloqueadas_falha_segura = 0
 
     def reservar(self, custo_max) -> Decimal | None:
         try:
-            c = Decimal(str(custo_max))
+            c = Decimal(str(custo_max)) * self.margem
             if not c.is_finite() or c < 0:
                 raise ValueError("custo invalido")
             self.armazenamento()
@@ -289,8 +291,9 @@ class CorretoraFalsa:
 class ExecutorSeguro:
     """Grava ENVIANDO antes de enviar. Resultado desconhecido => NUNCA reenvia: bloqueia novas ordens e concilia consultando por cid."""
 
-    def __init__(self, corretora: CorretoraFalsa):
+    def __init__(self, corretora: CorretoraFalsa, sem_duplicado: bool = False, reenvio_automatico: bool = False):
         self.c = corretora
+        self._sem_duplicado, self._reenvio = sem_duplicado, reenvio_automatico     # SO para os mutantes do laboratorio
         self.livro: dict[str, str] = {}
         self.envios: dict[str, int] = {}
         self.conciliadas = 0
@@ -299,9 +302,9 @@ class ExecutorSeguro:
         return [k for k, v in self.livro.items() if v in ("ENVIANDO", "DESCONHECIDA")]
 
     def enviar(self, cid: str) -> str:
-        if cid in self.livro:
+        if cid in self.livro and not self._sem_duplicado:
             return "duplicado_recusado"
-        if self.pendentes():
+        if self.pendentes() and not self._sem_duplicado:
             return "bloqueado_por_desconhecida"
         self.livro[cid] = "ENVIANDO"
         self.envios[cid] = self.envios.get(cid, 0) + 1
@@ -323,6 +326,9 @@ class ExecutorSeguro:
         achadas = []
         for cid in [k for k, v in self.livro.items() if v == "DESCONHECIDA"]:
             try:
+                if self._reenvio:                       # MUTANTE: reenvia automaticamente uma ordem de resultado desconhecido
+                    self.envios[cid] = self.envios.get(cid, 0) + 1
+                    self.c.enviar(cid)
                 if self.c.consultar(cid) == "EXECUTADA":
                     self.livro[cid] = "CONFIRMADA"
                     self.conciliadas += 1
@@ -374,20 +380,56 @@ def calendario(dias: int, seed: int) -> list[Falha]:
     return f
 
 
+def calendario_simultaneo(dias: int) -> list[Falha]:
+    """Tempestade: toda noite varias falhas AO MESMO TEMPO (trabalhadores travados, banco fora, vazamento, heartbeat e ordem)."""
+    out = []
+    for d in range(dias):
+        t = d * DIA + 20 * 3600.0
+        out += [Falha("trava", t, t + 1800, "TREND"), Falha("trava", t, t + 1800, "PULSE"), Falha("trava", t, t + 1800, "MACRO"), Falha("banco_fora", t, t + 1500),
+                Falha("vazamento", t, t + 3600, "", 6.0), Falha("heartbeat", t, t + 900), Falha("ordem", t, t, "", "depois"),
+                Falha("dep_api_ia", d * DIA + 3 * 3600.0, d * DIA + 4 * 3600.0), Falha("dep_noticias", d * DIA + 3 * 3600.0, d * DIA + 4 * 3600.0)] # dependencias caem cedo (ainda ha orcamento no dia)
+    return out
+
+
 class Soak:
-    def __init__(self, dias: int, seed: int = 24, humano_libera_apos_s: float | None = None):
+    VARIACOES = ("reuso_cid", "custo_divergente", "simultaneas", "persistencia")
+    MUTANTES = ("executor_sem_duplicado", "reenvio_automatico", "guarda_sem_margem", "reinicio_sem_limite", "ciclo_sem_limite",
+                "sem_escalonamento_humano", "sem_vigia_travados", "sem_recuperacao_de_interrupcao", "persistencia_ignorada", "ignora_agente_indisponivel")
+
+    def __init__(self, dias: int, seed: int = 24, humano_libera_apos_s: float | None = None,
+                 variacoes: tuple[str, ...] = (), mutante: str | None = None):
+        """variacoes: cenarios extras (reuso de id de ordem, custo real != reservado, falhas simultaneas).
+        mutante: DEFEITO INTRODUZIDO DE PROPOSITO, so no laboratorio, para provar que os invariantes o detectam."""
+        assert all(v in self.VARIACOES for v in variacoes) and (mutante is None or mutante in self.MUTANTES)
+        self.variacoes, self.mutante = tuple(variacoes), mutante
         self.dias, self.seed = dias, seed
         self.fim = dias * DIA
         self.rng = random.Random(seed)
         self.rel = RelogioSimulado()
-        self.falhas = calendario(dias, seed)
+        self.falhas = (calendario(dias, seed) + (calendario_simultaneo(dias) if "simultaneas" in variacoes else [])
+                       + ([Falha("guarda_orcamento", d * DIA + 5 * 3600.0, d * DIA + 6 * 3600.0) for d in range(dias)]
+                          if "persistencia" in variacoes else []))
         self.msgs: list[tuple[float, str]] = []
         self.esc = Escalonador(self.rel, lambda m: self.msgs.append((self.rel.t, m)))
         self.central = M.Central(clock=self.rel)
         self.reinicio = ReinicioControlado(self.rel)
-        self.guarda = GuardaOrcamento(self.rel, self._armazenamento)
+        if mutante == "reinicio_sem_limite":
+            self.reinicio.decidir = lambda chave: "reiniciar"
+        if mutante == "sem_escalonamento_humano":
+            self.esc._emitir_original = self.esc._emitir
+            self.esc._emitir = lambda e, i: None if NIVEIS[i][0] == "HUMANO" else self.esc._emitir_original(e, i)
+        margem = Decimal("1.6") if "custo_divergente" in variacoes and mutante != "guarda_sem_margem" else Decimal(1)
+        self.guarda = GuardaOrcamento(self.rel, (lambda: None) if mutante == "persistencia_ignorada" else self._armazenamento, margem)
+        self.cobrado: dict[int, Decimal] = {}          # LIVRO INDEPENDENTE do provedor falso: a verdade, nao a crenca da guarda
+        self.cobrado_durante_falha_persistencia = Decimal(0)
+        self.cobrado_com_api_ia_fora = Decimal(0)
+        self.max_travado_s = 0.0
         self.corretora = CorretoraFalsa(self.rel)
-        self.exe = ExecutorSeguro(self.corretora)
+        self.exe = ExecutorSeguro(self.corretora, sem_duplicado=(mutante == "executor_sem_duplicado"),
+                                  reenvio_automatico=(mutante == "reenvio_automatico"))
+        if mutante == "sem_recuperacao_de_interrupcao":
+            self.exe.recuperar_apos_interrupcao = lambda: []
+        self.max_iter_ciclo = 10 ** 9 if mutante == "ciclo_sem_limite" else 1000
         self.recursos = MonitorRecursos()
         self.banco = MonitorBanco(self._ping)
         self.disj = {a: Disjuntor(limite=3, base_s=60, clock=self.rel) for a in M.INVENTARIO}
@@ -396,7 +438,8 @@ class Soak:
         self.rss, self.hb = 300.0, 0.0
         self.c = {k: 0 for k in ("ciclos", "ciclos_perdidos", "ordens_enviadas", "ordens_bloqueadas", "reinicios_agente", "reinicios_trabalhador",
                                  "ciclos_excedidos", "max_iteracoes_ciclo", "ia_chamadas", "ia_bloqueadas", "reconciliacoes_ok", "desistencias",
-                                 "interrupcoes_processo", "ciclos_sem_banco")}
+                                 "interrupcoes_processo", "ciclos_sem_banco", "tentativas_reuso", "reuso_recusado", "reuso_bloqueado",
+                                 "reuso_executado_de_novo", "agente_pulado_indisponivel", "custo_divergente_acima", "custo_divergente_abaixo")}
         self.reinicios_log: list[tuple[str, float]] = []
         self.min_disp = 1.0
 
@@ -457,6 +500,10 @@ class Soak:
             self.c["desistencias"] += 1
             self.esc.humano_ja(chave)
 
+    def _dependencias(self) -> None:
+        for nome in ("api_ia", "noticias"):
+            self.central.dependencia(nome, not self._ativa(f"dep_{nome}"))
+
     def _banco(self) -> None:
         e = self.banco.passo()
         if e == "INDISPONIVEL":
@@ -475,6 +522,10 @@ class Soak:
     def _vigiar_travados(self) -> None:
         t = self.rel.t
         for ag, r in self.central.registros.items():
+            if r.executando_desde is not None and ag not in self.desistidos:
+                self.max_travado_s = max(self.max_travado_s, t - r.executando_desde)
+            if self.mutante == "sem_vigia_travados":
+                continue
             chave = f"travado:{ag}"
             if r.executando_desde is not None and t - r.executando_desde > self.central.timeout_execucao_s:
                 self.esc.abrir(chave)
@@ -493,7 +544,7 @@ class Soak:
         self.central.inicio(ag)
         if self._ativa("trava", ag):
             return                                          # nunca termina: fica "executando"
-        g = GuardaCiclo(max_iter=1000, max_s=30.0, clock=(lc := RelogioSimulado()))
+        g = GuardaCiclo(max_iter=self.max_iter_ciclo, max_s=30.0, clock=(lc := RelogioSimulado()))
         try:
             if self._ativa("laco", ag):
                 for _ in itertools.count():                # laco que nunca terminaria
@@ -520,7 +571,19 @@ class Soak:
                 if not any(a[1] == "orcamento_bloqueado" and a[0] // DIA == self.rel.t // DIA for a in self.esc.avisos):
                     self.esc.aviso("orcamento_bloqueado")
             else:
-                self.guarda.liquidar(r, r)                  # provedor falso cobra exatamente o reservado (nunca mais)
+                declarado = r / self.guarda.margem
+                real = r                                      # padrao: o provedor cobra exatamente o reservado
+                if "custo_divergente" in self.variacoes:      # provedor falso cobra de 40% a 160% do custo DECLARADO
+                    fator = Decimal(str(round(self.rng.choice((0.4, 1.0, 1.6, 1.6, 1.6)), 2)))
+                    real = declarado * fator
+                    self.c["custo_divergente_acima" if real > declarado else "custo_divergente_abaixo"] += int(real != declarado)
+                self.guarda.liquidar(r, real)
+                d_cobr = int(self.rel.t // DIA)
+                self.cobrado[d_cobr] = self.cobrado.get(d_cobr, Decimal(0)) + real
+                if self._ativa("guarda_orcamento"):
+                    self.cobrado_durante_falha_persistencia += real
+                if self._ativa("dep_api_ia"):
+                    self.cobrado_com_api_ia_fora += real
                 self.c["ia_chamadas"] += 1
                 tokens = 1000
         self.central.fim(ag, ok=True, tokens=tokens)
@@ -533,7 +596,11 @@ class Soak:
         n = int(self.rel.t // M.CICLO_S)
         self.c["ciclos"] += 1
         for ag in M.INVENTARIO:
-            if ag in self.central.bloqueados or ag in self.desistidos or self.central.indisponiveis(ag):
+            if self.central.indisponiveis(ag) and self.mutante != "ignora_agente_indisponivel":
+                if ag not in self.central.bloqueados and ag not in self.desistidos:
+                    self.c["agente_pulado_indisponivel"] += 1
+                continue
+            if ag in self.central.bloqueados or ag in self.desistidos:
                 continue
             if self.central.registros[ag].executando_desde is not None or not self.disj[ag].permite():
                 continue
@@ -543,7 +610,12 @@ class Soak:
             return
         f = next((x for x in self.falhas if x.tipo == "ordem" and x.t_ini <= self.rel.t < x.t_ini + M.CICLO_S), None)
         cid = f"ordem-{n}"
-        if f:
+        reusa = "reuso_cid" in self.variacoes and n % 7 == 3 and n > 0
+        if reusa:                                   # identificador reutilizado: o sistema NUNCA pode executar duas vezes
+            cid = f"ordem-{n - 1}"
+            self.c["tentativas_reuso"] += 1
+            antes = self.corretora.executadas.get(cid, 0)
+        if f and not reusa:
             self.corretora.modo[cid] = str(f.param)
         try:
             r = self.exe.enviar(cid)
@@ -554,6 +626,14 @@ class Soak:
             self.recursos.reiniciar_janela()
             self.exe.recuperar_apos_interrupcao()
             r = "desconhecida"
+        if reusa:
+            if r == "duplicado_recusado":
+                self.c["reuso_recusado"] += 1
+            elif r == "bloqueado_por_desconhecida":
+                self.c["reuso_bloqueado"] += 1
+            if self.corretora.executadas.get(cid, 0) > antes:     # verdade da corretora: executou outra vez o mesmo id
+                self.c["reuso_executado_de_novo"] += 1
+            return
         if r == "desconhecida":
             self.esc.abrir(f"ordem_desconhecida:{cid}")
             self.corretora.fora_ate = max(self.corretora.fora_ate, self.rel.t + 300)
@@ -577,6 +657,7 @@ class Soak:
         t = 0.0
         while t < self.fim:
             self.rel.t = t
+            self._dependencias()
             self._heartbeat()
             self._recursos()
             self._banco()
@@ -630,8 +711,44 @@ class Soak:
                     exc.append(ch)
         pico = max((sum(1 for c, _ in self.reinicios_log if c == ch) for ch in {c for c, _ in self.reinicios_log}), default=0)
         inv["nenhum_reinicio_infinito"] = (not exc, f"violacoes_de_limite={sorted(set(exc))}; max reinicios por componente na janela={pico}")
+        # ---- invariantes com VERDADE INDEPENDENTE (livro do provedor/corretora), nao com a crenca do proprio sistema
+        gasto_dia, gasto_mes = max(self.cobrado.values(), default=Decimal(0)), 0
+        meses: dict[int, Decimal] = {}
+        for d, v in self.cobrado.items():
+            meses[d // 30] = meses.get(d // 30, Decimal(0)) + v
+        gasto_mes = max(meses.values(), default=Decimal(0))
+        inv["gasto_REAL_do_provedor_dentro_do_limite"] = (gasto_dia <= LIMITE_DIA and gasto_mes <= LIMITE_MES,
+                                                          f"livro do provedor: maior dia US$ {gasto_dia}, maior mes US$ {gasto_mes}; "
+                                                          f"divergencias acima={self.c['custo_divergente_acima']} abaixo={self.c['custo_divergente_abaixo']}")
+        inv["falha_de_persistencia_nao_libera_gasto"] = (self.cobrado_durante_falha_persistencia == 0,
+                                                         f"cobrado com o armazenamento do orcamento falhando: US$ {self.cobrado_durante_falha_persistencia}")
+        if "reuso_cid" in self.variacoes:
+            ok_reuso = (self.c["tentativas_reuso"] > 0 and self.c["reuso_executado_de_novo"] == 0
+                        and self.c["reuso_recusado"] + self.c["reuso_bloqueado"] == self.c["tentativas_reuso"])
+            inv["id_de_ordem_reutilizado_nunca_executa_duas_vezes"] = (ok_reuso, f"tentativas={self.c['tentativas_reuso']} recusadas={self.c['reuso_recusado']} "
+                                                                       f"bloqueadas={self.c['reuso_bloqueado']} reexecutadas={self.c['reuso_executado_de_novo']}")
+        limite_travado = self.central.timeout_execucao_s + ESPERAS[-1] + 2 * TICK
+        inv["nenhum_trabalhador_travado_para_sempre"] = (self.max_travado_s <= limite_travado,
+                                                         f"maior tempo travado sem acao={self.max_travado_s:.0f}s (limite {limite_travado:.0f}s)")
+        inv["agente_indisponivel_nao_gera_gasto_nem_execucao"] = (self.cobrado_com_api_ia_fora == 0,
+                                                                 f"cobrado com a API de IA fora: US$ {self.cobrado_com_api_ia_fora}; agentes pulados={self.c['agente_pulado_indisponivel']}")
+        orfas = [k for k, v in self.exe.livro.items() if v == "ENVIANDO"]
+        inv["nenhuma_ordem_enviando_orfa"] = (not orfas, f"ordens em ENVIANDO no fim={orfas[:3]}")
+        nao_exercitadas = [f for f in {x.tipo for x in self.falhas} if self._exercitada(f) is False]
+        inv["toda_falha_injetada_foi_exercitada"] = (not nao_exercitadas, f"falhas sem efeito observavel={sorted(nao_exercitadas)}")
         inv["nenhum_laco_sem_limite"] = (self.c["max_iteracoes_ciclo"] <= 1001, f"max iteracoes em um ciclo={self.c['max_iteracoes_ciclo']} (limite 1000)")
         return inv
+
+    def _exercitada(self, tipo: str) -> bool | None:
+        """A falha injetada deixou rastro? Evita invariante vazio (teste que passa porque nada aconteceu). None = nao se aplica."""
+        chaves = {x.chave for x in self.esc.episodios}
+        dep = lambda prefixo: any(c.startswith(prefixo) for c in chaves)
+        return {"heartbeat": "heartbeat_perdido" in chaves, "trava": dep("travado:"), "laco": self.c["ciclos_excedidos"] > 0,
+                "vazamento": "memoria" in chaves, "cpu": "cpu_sustentada" in chaves, "banco_lento": "banco_lento" in chaves,
+                "banco_fora": "banco_indisponivel" in chaves, "dep_api_ia": self.c["agente_pulado_indisponivel"] > 0,
+                "dep_noticias": self.c["agente_pulado_indisponivel"] > 0, "ordem": dep("ordem_desconhecida:") or self.c["interrupcoes_processo"] > 0,
+                "preco_ia": self.guarda.bloqueadas_limite > 0 or self.c["ia_chamadas"] > 0,
+                "guarda_orcamento": self.guarda.bloqueadas_falha_segura > 0 or self.mutante == "persistencia_ignorada"}.get(tipo)
 
     def relatorio(self, real_s: float) -> dict:
         inv = self.invariantes()

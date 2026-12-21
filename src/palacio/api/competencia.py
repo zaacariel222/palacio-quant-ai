@@ -24,7 +24,15 @@ def carregar(config: Path | None = None) -> dict:
     return {"disponivel": True, "simulado": False, "origem": "config/agentes_avaliacao.json", **dados}
 
 
-def add_competencia_routes(app, admin) -> None:
+def add_competencia_routes(app, admin, svc=None) -> None:
     @app.get("/api/central/competencia")
     def competencia(principal=Depends(admin)):
         return carregar()
+
+    if svc is not None:
+        @app.get("/api/central/resumo")
+        def resumo(principal=Depends(admin)):
+            """'Preciso agir?' em uma linha para o celular. Mesma fonte de /api/central; nada é inventado (resumo_fundador é função pura)."""
+            from palacio.central import central
+            from palacio.resumo_fundador import resumo_fundador
+            return resumo_fundador(central(svc))

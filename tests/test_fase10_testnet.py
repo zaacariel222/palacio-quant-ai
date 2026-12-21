@@ -495,3 +495,20 @@ def test_circuit_breaker_de_perdas_seguidas_na_conta(api, svc, fake, monkeypatch
     assert any("circuit breaker" in m for m in quarta["motivos"]), quarta
     relogio[0] += timedelta(minutes=241)                     # passado o resfriamento de 240 min, volta a comprar
     assert compra(4)["resultado"] != "recusada"
+
+
+def test_D9_ordens_mais_recente_primeiro_mesmo_com_relogio_sem_resolucao(api, svc, fake, monkeypatch):
+    """D-9: duas ordens com o MESMO instante (relógio de baixa resolução) saíam em ordem indefinida e o teste do stop-loss
+    oscilava. Causa: ORDER BY criada_em sem desempate. Correção: criada_em estritamente crescente por processo."""
+    from palacio.exchange import contas_testnet as ct
+    congelado = utcnow()
+    monkeypatch.setattr(ct, "utcnow", lambda: congelado)         # relógio parado: todas as leituras iguais
+    ligar(api, A, KA, SA)
+    svc.testnet.replicar(decisao(), cotacoes(), utcnow(), D("10000"))
+    conta = svc.testnet.de("conta-a")
+    svc.testnet.vigiar()
+    fake.precos["BTCUSDT"] = D("47000")
+    svc.testnet.vigiar()
+    ordens = conta.ordens()
+    assert [o["origem"] for o in ordens][:2] == ["stop_loss", "conselho"]
+    assert len({o["criada_em"] for o in ordens}) == len(ordens)   # instantes distintos

@@ -144,3 +144,21 @@ def test_rota_de_competencia_na_api(tmp_path):
     assert cliente.get("/api/central/competencia").status_code == 401
     r = cliente.get("/api/central/competencia", headers={"authorization": "Bearer t"})
     assert r.status_code == 200 and len(r.json()["agentes"]) == 24
+
+
+def test_resumo_do_fundador_na_central_vem_do_estado_real_e_exige_token(tmp_path):
+    """Missão 3: resumo_fundador ligado à Central. Mesma fonte de /api/central; sem token 401; nada inventado; simulação."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from palacio.api.app import create_app
+    service, _, _ = criar(tmp_path, str(tmp_path / "y.db"))
+    cliente = TestClient(create_app(service, token="t", start_worker=False))
+    assert cliente.get("/api/central/resumo").status_code == 401
+    h = {"authorization": "Bearer t"}
+    r = cliente.get("/api/central/resumo", headers=h)
+    assert r.status_code == 200
+    corpo = r.json()
+    assert corpo["dinheiro_real"] is False and corpo["nivel"] in ("agir_agora", "observar", "tudo_ok", "indeterminado")
+    central = cliente.get("/api/central", headers=h).json()
+    from palacio.resumo_fundador import resumo_fundador
+    assert corpo == resumo_fundador(central)          # idêntico ao calculado sobre o que a Central informa

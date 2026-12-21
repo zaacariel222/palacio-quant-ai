@@ -223,7 +223,7 @@ def test_correcao_boa_e_aprovada_para_revisao_humana_nunca_para_producao():
     assert all(ok for ok, _ in v.criterios.values()) and len(v.criterios) >= 8
     with pytest.raises(N.Negado):                                       # sem assinatura humana não vai a lugar nenhum
         RV.liberar_para_producao(p, v, None, SEGREDO)
-    ap = N.assinar(SEGREDO, "aplicar_correcao_em_producao", "proposta")
+    ap = N.assinar(SEGREDO, "aplicar_correcao_em_producao", RV.alvo_de_proposta(p))   # B-3: assinatura presa à proposta
     assert RV.liberar_para_producao(p, v, ap, SEGREDO).startswith("AUTORIZADA_PELO_FUNDADOR")
 
 

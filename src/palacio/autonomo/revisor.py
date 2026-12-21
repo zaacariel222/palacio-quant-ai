@@ -4,6 +4,7 @@ O revisor NÃO confia nos resultados que o engenheiro informou: monta sandboxes 
 Veredito máximo: APROVADA_PARA_REVISAO_HUMANA. Produção exige aprovação humana assinada (niveis.autorizar, nível AMARELO)."""
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 
@@ -109,9 +110,14 @@ def _fim(c: dict) -> Veredito:
                     "APROVADA_PARA_REVISAO_HUMANA")
 
 
+def alvo_de_proposta(p: Proposta) -> str:
+    """B-3: a assinatura do fundador fica presa a ESTA proposta e a ESTE diff (antes era o alvo fixo 'proposta')."""
+    return "proposta:" + hashlib.sha256(p.diff.encode("utf-8")).hexdigest()[:16]
+
+
 def liberar_para_producao(p: Proposta, v: Veredito, aprovacao, segredo_humano: bytes | None) -> str:
     """Única porta para produção: exige veredito aprovado E assinatura humana. NÃO executa deploy: devolve o registro da autorização."""
     if not v.aprovada:
         raise niveis.Negado("proposta rejeitada pelo revisor independente")
-    niveis.autorizar("aplicar_correcao_em_producao", "proposta", aprovacao=aprovacao, segredo_humano=segredo_humano)
+    niveis.autorizar("aplicar_correcao_em_producao", alvo_de_proposta(p), aprovacao=aprovacao, segredo_humano=segredo_humano)
     return "AUTORIZADA_PELO_FUNDADOR: aplicar manualmente conforme PLANO_DE_IMPLANTACAO; este sistema não faz deploy"

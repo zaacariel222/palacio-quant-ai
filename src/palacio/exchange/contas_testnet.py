@@ -35,6 +35,21 @@ from palacio.schemas import Action, Decision, Evidence, Frozen, Kind, Quote, utc
 from palacio.simulation.broker import _load_portfolio
 from palacio.store import Store
 
+_ULTIMO_INSTANTE: list = [None]
+_TRAVA_INSTANTE = threading.Lock()
+
+
+def _instante_unico() -> str:
+    """D-9: criada_em estritamente crescente neste processo. Relógios de baixa resolução devolviam o mesmo instante para duas
+    ordens seguidas e `ORDER BY criada_em DESC` ficava sem desempate (ordem indefinida). Não repete nem mascara: ordena."""
+    with _TRAVA_INSTANTE:
+        agora = utcnow()
+        ultimo = _ULTIMO_INSTANTE[0]
+        if ultimo is not None and agora <= ultimo:
+            agora = ultimo + timedelta(microseconds=1)
+        _ULTIMO_INSTANTE[0] = agora
+        return agora.isoformat()
+
 log = logging.getLogger(__name__)
 ZERO = Decimal(0)
 from palacio import custos  # noqa: E402
@@ -485,7 +500,7 @@ class ContaTestnet:
             if comprando and (self.parada or parado() or self.parada_global()):
                 return self._decidir(ajustada, origem, "recusada", ["parada de emergência"], client_id=cid)
             side = "BUY" if comprando else "SELL"
-            agora = utcnow().isoformat()
+            agora = _instante_unico()
             saldo = self._saldo(client, symbol)
             with self.store.db.transaction():  # trava local gravada ANTES do envio
                 # relido com o banco travado para escrita: outro processo pode ter agido enquanto consultávamos
@@ -646,7 +661,7 @@ class ContaTestnet:
     def _importar(self, cid: str, symbol: str, ordem: dict, dela: list[dict], motivo: str) -> None:
         with self.store.db.transaction():
             if not self.store.db.execute("SELECT 1 FROM tn_ordens WHERE client_id=?", (cid,)):
-                agora = utcnow().isoformat()
+                agora = _instante_unico()
                 self.store.db.execute(
                     "INSERT INTO tn_ordens(client_id,decision_id,dedupe,origem,symbol,side,quantity,status,"
                     "criada_em,atualizada_em) VALUES (?,'recuperada','recuperada','recuperada',?,?,?,'enviando',?,?)",
@@ -808,7 +823,7 @@ class ContaTestnet:
                     tabela.pop(symbol, None)
             self._salvar(p)
         if diferenca:
-            agora, numero = utcnow().isoformat(), time.time_ns()
+            agora, numero = _instante_unico(), time.time_ns()
             cid = f"{PREFIXO}{_marca(self.conta)}-aj{numero}"[:36]
             lado = "BUY" if diferenca > 0 else "SELL"
             seq = (self.store.db.execute("SELECT COALESCE(MAX(aplicada),0) FROM tn_ordens")[0][0] or 0) + 1
