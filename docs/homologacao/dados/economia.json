@@ -1,0 +1,1474 @@
+{
+ "rotulo": "ECONOMIA E EFICIÊNCIA — simulação; nenhuma chamada paga, nenhum dinheiro real, VPS não consultada",
+ "custos": {
+  "taxas_oficiais": {
+   "taxa_spot_VIP0_maker_bps": {
+    "valor": 10.0,
+    "fonte": "https://www.binance.com/en/fee/schedule (página oficial), lida em 2026-12-21; docs/homologacao/CUSTOS_REAIS_EXECUCAO.md",
+    "status": "VERIFICADO"
+   },
+   "taxa_spot_VIP0_taker_bps": {
+    "valor": 10.0,
+    "fonte": "idem",
+    "status": "VERIFICADO"
+   },
+   "desconto_BNB_bps_por_lado": {
+    "valor": 7.5,
+    "fonte": "premissa do simulador; a leitura de 21/12 mostrou rótulo promocional e coluna '0,095%' ambíguos",
+    "status": "NÃO VERIFICADO"
+   }
+  },
+  "slippage_observado": {
+   "fonte": "docs/homologacao/CUSTOS_REAIS_EXECUCAO.md (HF-3), medição de livro público, sem ordens",
+   "bps_vs_meio_mediana_ordem_500usd": {
+    "BTCUSDT": 0.001,
+    "ETHUSDT": 0.033
+   },
+   "bps_vs_meio_p95_ordem_500usd": {
+    "BTCUSDT": 0.054,
+    "ETHUSDT": 0.1
+   },
+   "bps_vs_meio_p95_ordem_10000usd": {
+    "BTCUSDT": 0.66,
+    "ETHUSDT": 0.62
+   },
+   "bps_maximo_observado_ate_50000usd": 1.2,
+   "limites": [
+    "~40 min em 2 horas UTC de um único dia calmo",
+    "estresse/crise/notícia NÃO medidos",
+    "latência sinal->execução (gap até a abertura seguinte) NÃO medida",
+    "p95 sobre 20 amostras é indicativo"
+   ]
+  },
+  "slippage_estimado": {
+   "premissa_simulador_bps_por_lado": 5.0,
+   "cenarios_baixa_frequencia_bps_por_lado": {
+    "baixo": 2.0,
+    "oficial": 5.0,
+    "elevado": 10.0,
+    "estresse": 20.0
+   },
+   "proxy_Corwin_Schultz_bps_mediana": {
+    "BTC": 8.4,
+    "ETH": 13.8,
+    "nota": "superestima muito o nível (mede volatilidade intrabarra); só padrão relativo"
+   }
+  },
+  "spread_observado_bps": {
+   "BTCUSDT": 0.0022,
+   "ETHUSDT": 0.067,
+   "nota": "mediana; 1 tick; já embutido no 'vs meio' do slippage observado (não somar)"
+  },
+  "infraestrutura": {
+   "vps_brl_mes": {
+    "valor": 108.99,
+    "status": "DOCUMENTADO (KVM 2: 2 vCPU, ~8 GB); pago até 14/01/2027, sem renovação automática; preço depois: NÃO VERIFICADO"
+   },
+   "dominio_brl_mes": {
+    "valor": 27.76,
+    "status": "DOCUMENTADO (R$ 333,08/ano, pago até 14/12/2027)"
+   },
+   "lovable_supabase_outros_brl_mes": {
+    "valor": null,
+    "status": "NÃO VERIFICADO"
+   },
+   "cambio_brl_usd": {
+    "valor": [
+     5.0,
+     5.5
+    ],
+    "status": "PARÂMETRO; câmbio atual NÃO VERIFICADO (docs herdam 5,72 de data antiga)"
+   }
+  },
+  "ia_usd_mes_planos": {
+   "zero_regras": 0.0,
+   "teto_atual_5": 5.0,
+   "plano_20": 20.0,
+   "plano_100": 100.0
+  },
+  "cenarios_definidos_antes_bps_por_lado": {
+   "conservador": {
+    "taxa": 10.0,
+    "slippage": 1.2,
+    "base": "taxa VERIFICADA + pior slippage observado ate US$ 50 mil (HF-3)"
+   },
+   "intermediario": {
+    "taxa": 10.0,
+    "slippage": 5.0,
+    "base": "premissa oficial dos experimentos (0,10% + 0,05%)"
+   },
+   "adverso": {
+    "taxa": 15.0,
+    "slippage": 20.0,
+    "base": "cenário 'estresse' pré-registrado (baixa_frequencia.json); taxa 0,15% hipotética"
+   }
+  },
+  "equilibrio_por_operacao": {
+   "conservador": {
+    "custo_por_lado_bps": 11.2,
+    "custo_ida_e_volta_bps": 22.4,
+    "retorno_bruto_minimo_por_operacao_pct": 0.224,
+    "custo_usd_ida_e_volta_nocional_500": 1.12
+   },
+   "intermediario": {
+    "custo_por_lado_bps": 15.0,
+    "custo_ida_e_volta_bps": 30.0,
+    "retorno_bruto_minimo_por_operacao_pct": 0.3,
+    "custo_usd_ida_e_volta_nocional_500": 1.5
+   },
+   "adverso": {
+    "custo_por_lado_bps": 35.0,
+    "custo_ida_e_volta_bps": 70.0,
+    "retorno_bruto_minimo_por_operacao_pct": 0.7,
+    "custo_usd_ida_e_volta_nocional_500": 3.5
+   }
+  },
+  "estrategias_bruto_liquido": {
+   "lf1": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 522213.21,
+      "custos_usd": 48199.45,
+      "bruto_aproximado_usd": 570412.66,
+      "taxa_usd": 38052.2,
+      "slippage_usd": 10147.25,
+      "operacoes": 219,
+      "nocional_usd": 50736261.0,
+      "queda_maxima_pct": -48.55,
+      "custo_por_nocional_bps": 9.5,
+      "custo_por_lado_de_equilibrio_historico_bps": 112.4,
+      "custo_medio_por_operacao_usd": 220.09,
+      "bruto_medio_por_operacao_usd": 2604.62
+     },
+     "elevado": {
+      "liquido_usd": 414913.54,
+      "custos_usd": 86985.21,
+      "bruto_aproximado_usd": 501898.75,
+      "taxa_usd": 43492.6,
+      "slippage_usd": 43492.6,
+      "operacoes": 219,
+      "nocional_usd": 43492604.0,
+      "queda_maxima_pct": -49.51,
+      "custo_por_nocional_bps": 20.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 115.4,
+      "custo_medio_por_operacao_usd": 397.19,
+      "bruto_medio_por_operacao_usd": 2291.78
+     },
+     "estresse": {
+      "liquido_usd": 298126.57,
+      "custos_usd": 122752.59,
+      "bruto_aproximado_usd": 420879.16,
+      "taxa_usd": 52608.25,
+      "slippage_usd": 70144.34,
+      "operacoes": 219,
+      "nocional_usd": 35072169.0,
+      "queda_maxima_pct": -50.92,
+      "custo_por_nocional_bps": 35.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 120.0,
+      "custo_medio_por_operacao_usd": 560.51,
+      "bruto_medio_por_operacao_usd": 1921.82
+     },
+     "oficial": {
+      "liquido_usd": 462994.5,
+      "custos_usd": 70180.3,
+      "bruto_aproximado_usd": 533174.8,
+      "taxa_usd": 46786.87,
+      "slippage_usd": 23393.43,
+      "operacoes": 219,
+      "nocional_usd": 46786868.0,
+      "queda_maxima_pct": -49.05,
+      "custo_por_nocional_bps": 15.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 114.0,
+      "custo_medio_por_operacao_usd": 320.46,
+      "bruto_medio_por_operacao_usd": 2434.59
+     }
+    },
+    "veredito_pre_registrado": "REPROVADA"
+   },
+   "lf2": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 175382.23,
+      "custos_usd": 16934.62,
+      "bruto_aproximado_usd": 192316.85,
+      "taxa_usd": 13369.44,
+      "slippage_usd": 3565.18,
+      "operacoes": 219,
+      "nocional_usd": 17825913.0,
+      "queda_maxima_pct": -33.42,
+      "custo_por_nocional_bps": 9.5,
+      "custo_por_lado_de_equilibrio_historico_bps": 107.9,
+      "custo_medio_por_operacao_usd": 77.33,
+      "bruto_medio_por_operacao_usd": 878.16
+     },
+     "elevado": {
+      "liquido_usd": 142510.51,
+      "custos_usd": 31358.33,
+      "bruto_aproximado_usd": 173868.84,
+      "taxa_usd": 15679.17,
+      "slippage_usd": 15679.17,
+      "operacoes": 219,
+      "nocional_usd": 15679165.0,
+      "queda_maxima_pct": -34.31,
+      "custo_por_nocional_bps": 20.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 110.9,
+      "custo_medio_por_operacao_usd": 143.19,
+      "bruto_medio_por_operacao_usd": 793.92
+     },
+     "estresse": {
+      "liquido_usd": 106360.29,
+      "custos_usd": 46104.87,
+      "bruto_aproximado_usd": 152465.16,
+      "taxa_usd": 19759.23,
+      "slippage_usd": 26345.64,
+      "operacoes": 219,
+      "nocional_usd": 13172820.0,
+      "queda_maxima_pct": -35.71,
+      "custo_por_nocional_bps": 35.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 115.7,
+      "custo_medio_por_operacao_usd": 210.52,
+      "bruto_medio_por_operacao_usd": 696.19
+     },
+     "oficial": {
+      "liquido_usd": 156925.68,
+      "custos_usd": 24950.25,
+      "bruto_aproximado_usd": 181875.94,
+      "taxa_usd": 16633.5,
+      "slippage_usd": 8316.75,
+      "operacoes": 219,
+      "nocional_usd": 16633502.0,
+      "queda_maxima_pct": -33.88,
+      "custo_por_nocional_bps": 15.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 109.3,
+      "custo_medio_por_operacao_usd": 113.93,
+      "bruto_medio_por_operacao_usd": 830.48
+     }
+    },
+    "veredito_pre_registrado": "REPROVADA"
+   },
+   "lf3": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 564796.46,
+      "custos_usd": 29152.02,
+      "bruto_aproximado_usd": 593948.48,
+      "taxa_usd": 23014.76,
+      "slippage_usd": 6137.27,
+      "operacoes": 70,
+      "nocional_usd": 30686342.0,
+      "queda_maxima_pct": -55.33,
+      "custo_por_nocional_bps": 9.5,
+      "custo_por_lado_de_equilibrio_historico_bps": 193.6,
+      "custo_medio_por_operacao_usd": 416.46,
+      "bruto_medio_por_operacao_usd": 8484.98
+     },
+     "elevado": {
+      "liquido_usd": 486218.16,
+      "custos_usd": 55420.17,
+      "bruto_aproximado_usd": 541638.33,
+      "taxa_usd": 27710.09,
+      "slippage_usd": 27710.09,
+      "operacoes": 70,
+      "nocional_usd": 27710085.0,
+      "queda_maxima_pct": -55.7,
+      "custo_por_nocional_bps": 20.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 195.5,
+      "custo_medio_por_operacao_usd": 791.72,
+      "bruto_medio_por_operacao_usd": 7737.69
+     },
+     "estresse": {
+      "liquido_usd": 392225.97,
+      "custos_usd": 83988.97,
+      "bruto_aproximado_usd": 476214.93,
+      "taxa_usd": 35995.27,
+      "slippage_usd": 47993.69,
+      "operacoes": 70,
+      "nocional_usd": 23996847.0,
+      "queda_maxima_pct": -56.23,
+      "custo_por_nocional_bps": 35.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 198.4,
+      "custo_medio_por_operacao_usd": 1199.84,
+      "bruto_medio_por_operacao_usd": 6803.07
+     },
+     "oficial": {
+      "liquido_usd": 522198.15,
+      "custos_usd": 43628.48,
+      "bruto_aproximado_usd": 565826.63,
+      "taxa_usd": 29085.65,
+      "slippage_usd": 14542.83,
+      "operacoes": 70,
+      "nocional_usd": 29085654.0,
+      "queda_maxima_pct": -55.52,
+      "custo_por_nocional_bps": 15.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 194.5,
+      "custo_medio_por_operacao_usd": 623.26,
+      "bruto_medio_por_operacao_usd": 8083.24
+     }
+    },
+    "veredito_pre_registrado": "REPROVADA"
+   },
+   "sma": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 190171.83,
+      "custos_usd": 5769.75,
+      "bruto_aproximado_usd": 195941.58,
+      "taxa_usd": 4555.06,
+      "slippage_usd": 1214.68,
+      "operacoes": 58,
+      "nocional_usd": 6073419.0,
+      "queda_maxima_pct": -55.13,
+      "custo_por_nocional_bps": 9.5,
+      "custo_por_lado_de_equilibrio_historico_bps": 322.6,
+      "custo_medio_por_operacao_usd": 99.48,
+      "bruto_medio_por_operacao_usd": 3378.3
+     },
+     "elevado": {
+      "liquido_usd": 178528.17,
+      "custos_usd": 11700.63,
+      "bruto_aproximado_usd": 190228.8,
+      "taxa_usd": 5850.31,
+      "slippage_usd": 5850.31,
+      "operacoes": 58,
+      "nocional_usd": 5850314.0,
+      "queda_maxima_pct": -56.07,
+      "custo_por_nocional_bps": 20.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 325.2,
+      "custo_medio_por_operacao_usd": 201.73,
+      "bruto_medio_por_operacao_usd": 3279.81
+     },
+     "estresse": {
+      "liquido_usd": 163064.35,
+      "custos_usd": 19418.21,
+      "bruto_aproximado_usd": 182482.56,
+      "taxa_usd": 8322.09,
+      "slippage_usd": 11096.12,
+      "operacoes": 58,
+      "nocional_usd": 5548060.0,
+      "queda_maxima_pct": -57.37,
+      "custo_por_nocional_bps": 35.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 328.9,
+      "custo_medio_por_operacao_usd": 334.8,
+      "bruto_medio_por_operacao_usd": 3146.25
+     },
+     "oficial": {
+      "liquido_usd": 183985.39,
+      "custos_usd": 8933.0,
+      "bruto_aproximado_usd": 192918.4,
+      "taxa_usd": 5955.33,
+      "slippage_usd": 2977.67,
+      "operacoes": 58,
+      "nocional_usd": 5955335.0,
+      "queda_maxima_pct": -55.63,
+      "custo_por_nocional_bps": 15.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 323.9,
+      "custo_medio_por_operacao_usd": 154.02,
+      "bruto_medio_por_operacao_usd": 3326.18
+     }
+    },
+    "veredito_pre_registrado": "n/a (benchmark)"
+   },
+   "bh_equiv_lf1": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 67295.53,
+      "custos_usd": 74.53,
+      "bruto_aproximado_usd": 67370.06,
+      "taxa_usd": 58.84,
+      "slippage_usd": 15.69,
+      "operacoes": 2,
+      "nocional_usd": 78449.0,
+      "queda_maxima_pct": -75.19,
+      "custo_por_nocional_bps": 9.5,
+      "custo_por_lado_de_equilibrio_historico_bps": 8587.8,
+      "custo_medio_por_operacao_usd": 37.27,
+      "bruto_medio_por_operacao_usd": 33685.03
+     },
+     "elevado": {
+      "liquido_usd": 67208.82,
+      "custos_usd": 156.89,
+      "bruto_aproximado_usd": 67365.71,
+      "taxa_usd": 78.44,
+      "slippage_usd": 78.44,
+      "operacoes": 2,
+      "nocional_usd": 78444.0,
+      "queda_maxima_pct": -75.19,
+      "custo_por_nocional_bps": 20.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 8587.7,
+      "custo_medio_por_operacao_usd": 78.44,
+      "bruto_medio_por_operacao_usd": 33682.86
+     },
+     "estresse": {
+      "liquido_usd": 67084.93,
+      "custos_usd": 274.53,
+      "bruto_aproximado_usd": 67359.46,
+      "taxa_usd": 117.65,
+      "slippage_usd": 156.87,
+      "operacoes": 2,
+      "nocional_usd": 78436.0,
+      "queda_maxima_pct": -75.2,
+      "custo_por_nocional_bps": 35.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 8587.8,
+      "custo_medio_por_operacao_usd": 137.26,
+      "bruto_medio_por_operacao_usd": 33679.73
+     },
+     "oficial": {
+      "liquido_usd": 67250.11,
+      "custos_usd": 117.67,
+      "bruto_aproximado_usd": 67367.78,
+      "taxa_usd": 78.45,
+      "slippage_usd": 39.22,
+      "operacoes": 2,
+      "nocional_usd": 78446.0,
+      "queda_maxima_pct": -75.19,
+      "custo_por_nocional_bps": 15.0,
+      "custo_por_lado_de_equilibrio_historico_bps": 8587.8,
+      "custo_medio_por_operacao_usd": 58.84,
+      "bruto_medio_por_operacao_usd": 33683.89
+     }
+    },
+    "veredito_pre_registrado": "n/a (benchmark)"
+   },
+   "caixa": {
+    "cenarios": {
+     "baixo": {
+      "liquido_usd": 0.0,
+      "custos_usd": 0.0,
+      "bruto_aproximado_usd": 0.0,
+      "taxa_usd": 0.0,
+      "slippage_usd": 0.0,
+      "operacoes": 0,
+      "nocional_usd": 0.0,
+      "queda_maxima_pct": 0.0
+     },
+     "elevado": {
+      "liquido_usd": 0.0,
+      "custos_usd": 0.0,
+      "bruto_aproximado_usd": 0.0,
+      "taxa_usd": 0.0,
+      "slippage_usd": 0.0,
+      "operacoes": 0,
+      "nocional_usd": 0.0,
+      "queda_maxima_pct": 0.0
+     },
+     "estresse": {
+      "liquido_usd": 0.0,
+      "custos_usd": 0.0,
+      "bruto_aproximado_usd": 0.0,
+      "taxa_usd": 0.0,
+      "slippage_usd": 0.0,
+      "operacoes": 0,
+      "nocional_usd": 0.0,
+      "queda_maxima_pct": 0.0
+     },
+     "oficial": {
+      "liquido_usd": 0.0,
+      "custos_usd": 0.0,
+      "bruto_aproximado_usd": 0.0,
+      "taxa_usd": 0.0,
+      "slippage_usd": 0.0,
+      "operacoes": 0,
+      "nocional_usd": 0.0,
+      "queda_maxima_pct": 0.0
+     }
+    },
+    "veredito_pre_registrado": "n/a (benchmark)"
+   },
+   "sistema_original_429_operacoes": {
+    "liquido_usd": -743.51,
+    "custos_usd": 607.93,
+    "bruto_aproximado_usd": -135.58,
+    "operacoes": 429,
+    "janela": [
+     "2025-03-02",
+     "2026-12-14"
+    ],
+    "nota": "bruto -135,58 do diagnóstico de rentabilidade; capital original ASSUMIDO em US$ 10.000; 1 amostra curta (~21 meses)"
+   },
+   "aviso_bruto": "bruto aproximado = líquido + custos (aditivo); não existe cenário sem custos nos arquivos e o efeito composto faz o contrafactual real diferir. Resultados históricos em-amostra; vereditos pré-registrados = REPROVADA."
+  },
+  "minimo_mensal_por_capital": {
+   "nota": "PISO: só custos fixos (VPS+domínio+IA); custo variável de negociação entra no retorno líquido simulado e soma por cima",
+   "linhas": [
+    {
+     "cambio": 5.0,
+     "ia": "zero_regras",
+     "custo_fixo_brl_mes": 136.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 27.35,
+      "1000": 13.68,
+      "5000": 2.73,
+      "10000": 1.37,
+      "50000": 0.27
+     }
+    },
+    {
+     "cambio": 5.0,
+     "ia": "teto_atual_5",
+     "custo_fixo_brl_mes": 161.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 32.35,
+      "1000": 16.18,
+      "5000": 3.23,
+      "10000": 1.62,
+      "50000": 0.32
+     }
+    },
+    {
+     "cambio": 5.0,
+     "ia": "plano_20",
+     "custo_fixo_brl_mes": 236.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 47.35,
+      "1000": 23.68,
+      "5000": 4.74,
+      "10000": 2.37,
+      "50000": 0.47
+     }
+    },
+    {
+     "cambio": 5.0,
+     "ia": "plano_100",
+     "custo_fixo_brl_mes": 636.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 127.35,
+      "1000": 63.67,
+      "5000": 12.73,
+      "10000": 6.37,
+      "50000": 1.27
+     }
+    },
+    {
+     "cambio": 5.5,
+     "ia": "zero_regras",
+     "custo_fixo_brl_mes": 136.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 27.35,
+      "1000": 13.68,
+      "5000": 2.73,
+      "10000": 1.37,
+      "50000": 0.27
+     }
+    },
+    {
+     "cambio": 5.5,
+     "ia": "teto_atual_5",
+     "custo_fixo_brl_mes": 164.25,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 32.85,
+      "1000": 16.43,
+      "5000": 3.29,
+      "10000": 1.64,
+      "50000": 0.33
+     }
+    },
+    {
+     "cambio": 5.5,
+     "ia": "plano_20",
+     "custo_fixo_brl_mes": 246.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 49.35,
+      "1000": 24.68,
+      "5000": 4.93,
+      "10000": 2.47,
+      "50000": 0.49
+     }
+    },
+    {
+     "cambio": 5.5,
+     "ia": "plano_100",
+     "custo_fixo_brl_mes": 686.75,
+     "retorno_mensal_minimo_pct_por_capital_brl": {
+      "500": 137.35,
+      "1000": 68.67,
+      "5000": 13.73,
+      "10000": 6.87,
+      "50000": 1.37
+     }
+    }
+   ]
+  },
+  "custo_minimo_mensal_sustentavel": {
+   "sem_ia_paga_brl_mes": 136.75,
+   "com_ia_us5_brl_mes": [
+    161.75,
+    164.25
+   ],
+   "premissas": [
+    "VPS atual KVM 2 R$ 108,99 (faixas menores: preço NÃO VERIFICADO)",
+    "domínio R$ 333,08/ano",
+    "IA US$ 0 (modo regras) a US$ 5 (teto atual)",
+    "câmbio 5,0-5,5 NÃO VERIFICADO",
+    "Lovable/Supabase/outros NÃO VERIFICADOS (fora da conta)",
+    "sem impostos nem custo de conversão"
+   ],
+   "pago_ate": {
+    "vps": "2027-01-14",
+    "dominio": "2027-12-14"
+   }
+  }
+ },
+ "vps": {
+  "tetos_do_arquivo_mb": {
+   "api": 1024,
+   "worker": 1024,
+   "telegram": 384,
+   "postgres": 1536,
+   "redis": 128,
+   "backup": 256,
+   "backup-contas": 256,
+   "proxy": 256,
+   "prometheus": 512
+  },
+  "soma_tetos_do_arquivo_mb": 5376,
+  "uso_documentado_producao_gb": 1.9,
+  "uso_documentado_fonte": "docs/fase-24m/CUSTOS.md (7,9 GB totais; ~6,0 GB disponíveis; leitura da Fase 24-M, NÃO reverificado)",
+  "so_e_docker_premissa_mb": 500,
+  "faixas": {
+   "8GB": {
+    "teto_proposto_mb": {
+     "api": 1024,
+     "worker": 1024,
+     "telegram": 384,
+     "postgres": 1536,
+     "redis": 128,
+     "backup": 256,
+     "backup-contas": 256,
+     "proxy": 256,
+     "prometheus": 512
+    },
+    "soma_tetos_mb": 5376,
+    "soma_tetos_mais_so_mb": 5876,
+    "ram_total_mb": 8192,
+    "tetos_cabem_na_ram": true,
+    "uso_real_documentado_cabe": true,
+    "folga_se_uso_documentado_mb": 6246,
+    "veredito": "confortável: tetos do arquivo (5.376 MB) + SO cabem; uso documentado ~1,9 GB deixa ~6 GB livres; comporta IA local de 3B (lenta em 2 vCPU)"
+   },
+   "4GB": {
+    "teto_proposto_mb": {
+     "api": 512,
+     "worker": 512,
+     "telegram": 256,
+     "postgres": 768,
+     "redis": 96,
+     "backup": 192,
+     "backup-contas": 192,
+     "proxy": 128,
+     "prometheus": 256
+    },
+    "soma_tetos_mb": 2912,
+    "soma_tetos_mais_so_mb": 3412,
+    "ram_total_mb": 4096,
+    "tetos_cabem_na_ram": true,
+    "uso_real_documentado_cabe": true,
+    "folga_se_uso_documentado_mb": 2150,
+    "veredito": "viável com os tetos propostos (soma 2912 MB + SO); uso documentado 1,9 GB deixa ~2,2 GB; sem IA local; exige MEDIR na VPS antes (NÃO VERIFICADO)"
+   },
+   "2GB": {
+    "teto_proposto_mb": {
+     "api": 384,
+     "worker": 384,
+     "telegram": 192,
+     "postgres": 384,
+     "redis": 64,
+     "backup": 128,
+     "backup-contas": 128,
+     "proxy": 64,
+     "prometheus": 0
+    },
+    "soma_tetos_mb": 1728,
+    "soma_tetos_mais_so_mb": 2228,
+    "ram_total_mb": 2048,
+    "tetos_cabem_na_ram": false,
+    "uso_real_documentado_cabe": false,
+    "folga_se_uso_documentado_mb": 102,
+    "veredito": "no limite: o uso documentado (~1,9 GB) JÁ consome quase tudo; só com Prometheus removido, PostgreSQL ≤ 384 MB, retenção curta e swap; NÃO RECOMENDADO sem medição na VPS"
+   }
+  },
+  "ia_local": {
+   "qwen2.5:3b": "88-200 s por papel em 2 vCPU (docs/fase-24m/CUSTOS.md); RAM ~2-3 GB para 3B quantizado (ESTIMATIVA, NÃO MEDIDA): inviável em 2/4 GB com a pilha, lento em 8 GB"
+  },
+  "disco": {
+   "nota": "crescimento do banco medido só em fixture SQLite (ver medicao); disco real e retenção na VPS: NÃO VERIFICADO"
+  }
+ },
+ "ia": {
+  "origem": "livro de IA de produção (cópia local somente leitura); só agregados aqui",
+  "auditoria": {
+   "janela": {
+    "primeira": "2026-12-15T04:00:09.056004+00:00",
+    "ultima": "2026-12-17T19:00:29.038268+00:00",
+    "linhas": 168,
+    "custo_total_usd": 0.5961
+   },
+   "por_agente": {
+    "CHALLENGER": {
+     "modelo": "claude-sonnet-5-5",
+     "chamadas": 16,
+     "ok": 14,
+     "invalidas": 2,
+     "tokens_total": 76834,
+     "custo_usd": 0.209484,
+     "parcela_do_custo_pct": 35.14,
+     "custo_medio_por_chamada_usd": 0.013093,
+     "custo_por_resposta_valida_usd": 0.014963,
+     "custo_desperdicado_formato_usd": 0.02738,
+     "tokens_entrada_medio": null,
+     "tokens_saida_medio": null,
+     "tokens_detalhe_n": 0,
+     "latencia_ms_mediana": 3686.5
+    },
+    "MAGNUS": {
+     "modelo": "claude-sonnet-5-5",
+     "chamadas": 16,
+     "ok": 14,
+     "invalidas": 2,
+     "tokens_total": 61703,
+     "custo_usd": 0.17263,
+     "parcela_do_custo_pct": 28.96,
+     "custo_medio_por_chamada_usd": 0.010789,
+     "custo_por_resposta_valida_usd": 0.012331,
+     "custo_desperdicado_formato_usd": 0.02165,
+     "tokens_entrada_medio": null,
+     "tokens_saida_medio": null,
+     "tokens_detalhe_n": 0,
+     "latencia_ms_mediana": 2884.0
+    },
+    "ORACLE": {
+     "modelo": "claude-haiku-5-5",
+     "chamadas": 76,
+     "ok": 73,
+     "invalidas": 3,
+     "tokens_total": 298739,
+     "custo_usd": 0.038738,
+     "parcela_do_custo_pct": 6.5,
+     "custo_medio_por_chamada_usd": 0.00051,
+     "custo_por_resposta_valida_usd": 0.000531,
+     "custo_desperdicado_formato_usd": 0.00173,
+     "tokens_entrada_medio": 3668.9,
+     "tokens_saida_medio": 281.8,
+     "tokens_detalhe_n": 70,
+     "latencia_ms_mediana": 2285.5
+    },
+    "PULSE": {
+     "modelo": "claude-haiku-5-5",
+     "chamadas": 28,
+     "ok": 25,
+     "invalidas": 3,
+     "tokens_total": 43859,
+     "custo_usd": 0.007266,
+     "parcela_do_custo_pct": 1.22,
+     "custo_medio_por_chamada_usd": 0.00026,
+     "custo_por_resposta_valida_usd": 0.000291,
+     "custo_desperdicado_formato_usd": 0.000847,
+     "tokens_entrada_medio": 1422.7,
+     "tokens_saida_medio": 235.2,
+     "tokens_detalhe_n": 22,
+     "latencia_ms_mediana": 1982.0
+    },
+    "STRATEGIST": {
+     "modelo": "claude-sonnet-5-5",
+     "chamadas": 16,
+     "ok": 14,
+     "invalidas": 2,
+     "tokens_total": 53932,
+     "custo_usd": 0.158376,
+     "parcela_do_custo_pct": 26.57,
+     "custo_medio_por_chamada_usd": 0.009898,
+     "custo_por_resposta_valida_usd": 0.011313,
+     "custo_desperdicado_formato_usd": 0.021102,
+     "tokens_entrada_medio": null,
+     "tokens_saida_medio": null,
+     "tokens_detalhe_n": 0,
+     "latencia_ms_mediana": 3032.5
+    },
+    "SUPERVISOR": {
+     "modelo": "claude-haiku-5-5",
+     "chamadas": 16,
+     "ok": 14,
+     "invalidas": 2,
+     "tokens_total": 71241,
+     "custo_usd": 0.009583,
+     "parcela_do_custo_pct": 1.61,
+     "custo_medio_por_chamada_usd": 0.000599,
+     "custo_por_resposta_valida_usd": 0.000685,
+     "custo_desperdicado_formato_usd": 0.001356,
+     "tokens_entrada_medio": 4476.1,
+     "tokens_saida_medio": 320.1,
+     "tokens_detalhe_n": 7,
+     "latencia_ms_mediana": 2043.0
+    }
+   },
+   "por_dia": {
+    "2026-12-15": {
+     "chamadas": 90,
+     "custo_usd": 0.454128,
+     "sonnet_usd": 0.43001,
+     "horas_com_chamada": 18,
+     "ultima": "2026-12-15T22:00:32.563856+00:00"
+    },
+    "2026-12-16": {
+     "chamadas": 37,
+     "custo_usd": 0.051416,
+     "sonnet_usd": 0.036136,
+     "horas_com_chamada": 14,
+     "ultima": "2026-12-16T20:00:33.903375+00:00"
+    },
+    "2026-12-17": {
+     "chamadas": 41,
+     "custo_usd": 0.090535,
+     "sonnet_usd": 0.074344,
+     "horas_com_chamada": 15,
+     "ultima": "2026-12-17T19:00:29.038268+00:00"
+    }
+   },
+   "por_decisao_hora_reuniao": {
+    "horas_com_chamada": 47,
+    "custo_por_hora_media_usd": 0.012683,
+    "custo_por_hora_mediana_usd": 0.001038,
+    "custo_por_hora_max_usd": 0.0701,
+    "horas_com_sonnet": 13,
+    "custo_hora_com_sonnet_media_usd": 0.043043,
+    "horas_so_haiku": 34,
+    "custo_hora_so_haiku_media_usd": 0.001074,
+    "chamadas_por_hora_media": 3.57
+   },
+   "chamadas_desnecessarias": {
+    "R1_entrada_identica_proxy": {
+     "n": 6,
+     "de": 99,
+     "custo_usd": 0.002094,
+     "nota": "proxy por contagem de tokens; igualdade real de entrada NÃO VERIFICADA"
+    },
+    "R2_falha_de_formato": {
+     "n": 14,
+     "de": 168,
+     "custo_usd": 0.074064,
+     "parcela_do_custo_pct": 12.43,
+     "por_agente": {
+      "CHALLENGER": {
+       "n": 2,
+       "custo_usd": 0.02738
+      },
+      "MAGNUS": {
+       "n": 2,
+       "custo_usd": 0.02165
+      },
+      "ORACLE": {
+       "n": 3,
+       "custo_usd": 0.00173
+      },
+      "PULSE": {
+       "n": 3,
+       "custo_usd": 0.000847
+      },
+      "STRATEGIST": {
+       "n": 2,
+       "custo_usd": 0.021102
+      },
+      "SUPERVISOR": {
+       "n": 2,
+       "custo_usd": 0.001356
+      }
+     },
+     "datas": [
+      "2026-12-15"
+     ]
+    },
+    "R3_repeticao_pos_falha": {
+     "n": 0,
+     "custo_usd": 0
+    },
+    "R4_hora_sem_evento": "NÃO VERIFICADO (livro sem coluna de evento)"
+   },
+   "cache_simulado": {
+    "ttl_s": 21600,
+    "acertos_proxy_estrito": 6,
+    "chamadas_avaliaveis": 99,
+    "taxa_acerto_proxy_estrita": 0.0606,
+    "economia_usd_na_janela": 0.002094,
+    "economia_pct_do_custo_total": 0.351,
+    "taxa_de_acerto_real": "NÃO VERIFICADO (exige hash da entrada por chamada; proposta: coluna `entrada_hash` no livro, mudança de produção NÃO feita aqui)"
+   },
+   "cadencia_observada": {
+    "dias_na_janela": 3,
+    "chamadas_por_dia_media": {
+     "CHALLENGER": 5.33,
+     "MAGNUS": 5.33,
+     "ORACLE": 25.33,
+     "PULSE": 9.33,
+     "STRATEGIST": 5.33,
+     "SUPERVISOR": 5.33
+    },
+    "custo_por_dia_media_usd": 0.1987,
+    "custo_mes_extrapolado_x30_usd": 5.96,
+    "nota": "3 dias (o último parcial); 15/12 teve gasto anômalo não explicado; extrapolação NÃO é previsão"
+   },
+   "custo_unitario_por_resposta_valida_usd": {
+    "ORACLE": 0.000531,
+    "PULSE": 0.000291,
+    "SUPERVISOR": 0.000685,
+    "CHALLENGER": 0.014963,
+    "STRATEGIST": 0.011313,
+    "MAGNUS": 0.012331
+   },
+   "cadencia_plena_todos_os_agentes_toda_hora_todo_ativo": {
+    "por_agente_usd_mes": {
+     "ORACLE": 0.76,
+     "PULSE": 0.42,
+     "SUPERVISOR": 0.99,
+     "CHALLENGER": 21.55,
+     "STRATEGIST": 16.29,
+     "MAGNUS": 17.76
+    },
+    "total_usd_mes": 57.76
+   },
+   "reroteamento_sonnet_para_haiku_estimado": {
+    "preco_medio_haiku_usd_por_mil_tokens": 0.00013,
+    "custo_sonnet_observado_usd": 0.5405,
+    "custo_estimado_se_haiku_usd": 0.0259,
+    "reducao_pct_estimada": 95.2,
+    "qualidade": "NÃO AVALIADA; ganho financeiro NÃO DEMONSTRADO; decisão do fundador"
+   }
+  }
+ },
+ "orcamentos_mensais_ia": {
+  "premissas": {
+   "horas_mes": 720,
+   "ativos": 2,
+   "reserva": 0.1,
+   "ativos_nota": "INFERIDO (2 chamadas ORACLE por hora no livro)",
+   "taxa_evento": "PARAMÉTRICA ilustrativa; a taxa real de eventos não está no livro (NÃO VERIFICADO)",
+   "politica": "evento primeiro, barato primeiro (pré-declarada em ec_livro.cenario_orcamento)",
+   "ganho_financeiro": "NÃO DEMONSTRADO: 24-J mediu 0 decisões mudadas pela IA; nenhum agente de IA tem marginal comprovada"
+  },
+  "cenarios": {
+   "5": {
+    "5pct_horas_com_evento": {
+     "orcamento_usd": 5,
+     "utilizavel_apos_reserva_usd": 4.5,
+     "taxa_evento_ilustrativa": 0.05,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 785,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 52.2,
+       "cobertura_total_slots_pct": 54.5,
+       "custo_mes_usd": 0.54
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 72,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": -0.0,
+       "cobertura_total_slots_pct": 5.0,
+       "custo_mes_usd": 0.81
+      },
+      "MAGNUS": {
+       "chamadas_mes": 72,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 5.0,
+       "custo_mes_usd": 0.89
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 72,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 5.0,
+       "custo_mes_usd": 1.08
+      }
+     },
+     "saldo_usd": 0.0
+    },
+    "10pct_horas_com_evento": {
+     "orcamento_usd": 5,
+     "utilizavel_apos_reserva_usd": 4.5,
+     "taxa_evento_ilustrativa": 0.1,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 0.04
+      },
+      "ORACLE": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 0.08
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 0.1
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 1.63
+      },
+      "MAGNUS": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 1.78
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 59,
+       "cobertura_eventos_pct": 40.8,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 4.1,
+       "custo_mes_usd": 0.88
+      }
+     },
+     "saldo_usd": 0.0
+    },
+    "25pct_horas_com_evento": {
+     "orcamento_usd": 5,
+     "utilizavel_apos_reserva_usd": 4.5,
+     "taxa_evento_ilustrativa": 0.25,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 360,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 25.0,
+       "custo_mes_usd": 0.1
+      },
+      "ORACLE": {
+       "chamadas_mes": 360,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 25.0,
+       "custo_mes_usd": 0.19
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 360,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 25.0,
+       "custo_mes_usd": 0.25
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 350,
+       "cobertura_eventos_pct": 97.2,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 24.3,
+       "custo_mes_usd": 3.96
+      },
+      "MAGNUS": {
+       "chamadas_mes": 0,
+       "cobertura_eventos_pct": 0.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 0.0,
+       "custo_mes_usd": 0.0
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 0,
+       "cobertura_eventos_pct": 0.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 0.0,
+       "custo_mes_usd": 0.0
+      }
+     },
+     "saldo_usd": 0.0
+    }
+   },
+   "20": {
+    "5pct_horas_com_evento": {
+     "orcamento_usd": 20,
+     "utilizavel_apos_reserva_usd": 18.0,
+     "taxa_evento_ilustrativa": 0.05,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 1226,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 84.3,
+       "cobertura_total_slots_pct": 85.1,
+       "custo_mes_usd": 13.87
+      },
+      "MAGNUS": {
+       "chamadas_mes": 72,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 5.0,
+       "custo_mes_usd": 0.89
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 72,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 5.0,
+       "custo_mes_usd": 1.08
+      }
+     },
+     "saldo_usd": 0.0
+    },
+    "10pct_horas_com_evento": {
+     "orcamento_usd": 20,
+     "utilizavel_apos_reserva_usd": 18.0,
+     "taxa_evento_ilustrativa": 0.1,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 1052,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 70.1,
+       "cobertura_total_slots_pct": 73.1,
+       "custo_mes_usd": 11.9
+      },
+      "MAGNUS": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 1.78
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 144,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 10.0,
+       "custo_mes_usd": 2.15
+      }
+     },
+     "saldo_usd": 0.0
+    },
+    "25pct_horas_com_evento": {
+     "orcamento_usd": 20,
+     "utilizavel_apos_reserva_usd": 18.0,
+     "taxa_evento_ilustrativa": 0.25,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 531,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 15.8,
+       "cobertura_total_slots_pct": 36.9,
+       "custo_mes_usd": 6.01
+      },
+      "MAGNUS": {
+       "chamadas_mes": 360,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 25.0,
+       "custo_mes_usd": 4.44
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 360,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 0.0,
+       "cobertura_total_slots_pct": 25.0,
+       "custo_mes_usd": 5.39
+      }
+     },
+     "saldo_usd": 0.0
+    }
+   },
+   "100": {
+    "5pct_horas_com_evento": {
+     "orcamento_usd": 100,
+     "utilizavel_apos_reserva_usd": 90.0,
+     "taxa_evento_ilustrativa": 0.05,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 16.29
+      },
+      "MAGNUS": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 17.76
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 21.55
+      }
+     },
+     "saldo_usd": 32.24
+    },
+    "10pct_horas_com_evento": {
+     "orcamento_usd": 100,
+     "utilizavel_apos_reserva_usd": 90.0,
+     "taxa_evento_ilustrativa": 0.1,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 16.29
+      },
+      "MAGNUS": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 17.76
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 21.55
+      }
+     },
+     "saldo_usd": 32.24
+    },
+    "25pct_horas_com_evento": {
+     "orcamento_usd": 100,
+     "utilizavel_apos_reserva_usd": 90.0,
+     "taxa_evento_ilustrativa": 0.25,
+     "por_agente": {
+      "PULSE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.42
+      },
+      "ORACLE": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.76
+      },
+      "SUPERVISOR": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 0.99
+      },
+      "STRATEGIST": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 16.29
+      },
+      "MAGNUS": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 17.76
+      },
+      "CHALLENGER": {
+       "chamadas_mes": 1440,
+       "cobertura_eventos_pct": 100.0,
+       "cobertura_horas_sem_evento_pct": 100.0,
+       "cobertura_total_slots_pct": 100.0,
+       "custo_mes_usd": 21.55
+      }
+     },
+     "saldo_usd": 32.24
+    }
+   }
+  }
+ },
+ "pipeline_fixture_ia_e_cache": {
+  "rotulo": "fixture sintética, provedor falso, 0 chamadas pagas; mede mecanismo, não mercado real",
+  "chamadas_ia_sem_evento_FLAT": 0,
+  "chamadas_ia_com_evento_UP": 4,
+  "cache_producao_2a_repeticao_chamadas_novas": 4,
+  "cache_producao_3a_repeticao_entrada_igual_chamadas_novas": 4,
+  "cache_producao_um_candle_a_mais_chamadas_novas": 4,
+  "agentes_que_chamaram_ia_com_evento": [
+   "CHALLENGER",
+   "MAGNUS",
+   "STRATEGIST",
+   "SUPERVISOR"
+  ],
+  "bytes_json_enviados_por_agente": {
+   "SUPERVISOR": 4212,
+   "CHALLENGER": 4356,
+   "STRATEGIST": 1472,
+   "MAGNUS": 1616
+  },
+  "bytes_compartilhados_por_agente": {
+   "SUPERVISOR": 567,
+   "CHALLENGER": 567,
+   "STRATEGIST": 567,
+   "MAGNUS": 567
+  },
+  "fracao_compartilhada_pct": {
+   "SUPERVISOR": 13.5,
+   "CHALLENGER": 13.0,
+   "STRATEGIST": 38.5,
+   "MAGNUS": 35.1
+  },
+  "chaves_comuns": [
+   "acertos_e_erros_recentes",
+   "aprendizado",
+   "has_position",
+   "shared_memory",
+   "situacoes_semelhantes",
+   "symbol"
+  ]
+ },
+ "medicao_local": {
+  "rotulo": "medido em máquina de desenvolvimento, não na VPS",
+  "so": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "reunioes": 48,
+  "candles_por_reuniao": 300,
+  "rss_mb_antes_de_criar_servico": 60.7,
+  "criar_servico_s": 3.691,
+  "rss_mb_apos_criar_servico": 96.7,
+  "rss_mb_apos_1_ciclo_servico_2_ativos": 99.2,
+  "armazenamento_servico_apos_1_ciclo_bytes": 3102176,
+  "tempo_reuniao_s_mediana": 0.374,
+  "tempo_reuniao_s_p95": 0.563,
+  "reunioes_cronometradas": 40,
+  "pico_python_alocado_por_reuniao_mb_max": 4.45,
+  "rss_mb_final": 38.4,
+  "banco_sqlite_pipeline_bytes": 7409264,
+  "bytes_por_reuniao": 154274,
+  "extrapolacao_mes_MB": 211.9,
+  "extrapolacao_nota": "= bytes_por_reuniao x 720 h x 2 ativos; SQLite em fixture sem IA e sem relatórios reais de produção; crescimento real (PostgreSQL, textos de IA, eventos) NÃO VERIFICADO"
+ },
+ "medicao_memo": {
+  "candles": 500,
+  "repeticoes": 20,
+  "ms_chronos_multiverse_neural_com_memo_mediana": 77.39,
+  "ms_sem_memo_mediana": 85.55,
+  "economia_ms_por_ciclo_dentro_do_ciclo": 8.16,
+  "nota": "economia garantida = 1 backtest SMA por ciclo (CHRONOS e MULTIVERSE calculavam o mesmo); repetição entre ciclos só ocorre se os candles forem idênticos (o serviço analisa 1x por candle fechado)"
+ }
+}
