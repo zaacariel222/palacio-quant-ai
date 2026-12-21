@@ -1,0 +1,153 @@
+{
+ "semente": 20260101,
+ "sorteios": 500,
+ "custo_por_lado": 0.0015,
+ "corte_exclusivo": "2026-12-16",
+ "aviso": "Janela já examinada; descritivo. Comprar e manter cobra só a entrada. Regras fixas: 4 (caixa, comprar_manter, sma_20_50, donchian_20_10); nenhuma escolhida a posteriori.",
+ "ativos": {
+  "BTCUSDT": {
+   "velas": 15624,
+   "ultima_vela": "2026-12-11T23:00:00+00:00",
+   "regras": {
+    "caixa": {
+     "retorno_liquido_pct": 0.0,
+     "queda_maxima_pct": 0.0,
+     "operacoes_fechadas": 0,
+     "bruto_medio_por_op_pct": null,
+     "liquido_medio_por_op_pct": null,
+     "bruto_composto_pct": 0.0,
+     "exposicao_pct": 0.0
+    },
+    "comprar_manter": {
+     "retorno_liquido_pct": -44.3,
+     "queda_maxima_pct": -67.2,
+     "operacoes_fechadas": 0,
+     "bruto_medio_por_op_pct": null,
+     "liquido_medio_por_op_pct": null,
+     "bruto_composto_pct": 0.0,
+     "exposicao_pct": 100.0
+    },
+    "sma_20_50": {
+     "retorno_liquido_pct": -54.1,
+     "queda_maxima_pct": -58.71,
+     "operacoes_fechadas": 176,
+     "bruto_medio_por_op_pct": -0.1052,
+     "liquido_medio_por_op_pct": -0.4052,
+     "bruto_composto_pct": -22.14,
+     "exposicao_pct": 51.2
+    },
+    "donchian_20_10": {
+     "retorno_liquido_pct": -56.88,
+     "queda_maxima_pct": -61.51,
+     "operacoes_fechadas": 227,
+     "bruto_medio_por_op_pct": -0.0473,
+     "liquido_medio_por_op_pct": -0.3473,
+     "bruto_composto_pct": -14.77,
+     "exposicao_pct": 38.1
+    }
+   },
+   "controle_aleatorio_sma_20_50": {
+    "n_operacoes": 176,
+    "duracao_media_h": 45,
+    "sorteios": 500,
+    "retorno_liquido_pct": {
+     "media": -57.32,
+     "mediana": -59.52,
+     "p5": -76.11,
+     "p95": -31.03
+    },
+    "bruto_medio_por_op_pct": -0.1576,
+    "fracao_sorteios_com_liquido_maior_ou_igual_ao_da_regra": 0.343,
+    "fracao_sorteios_com_liquido_positivo": 0.0
+   }
+  },
+  "ETHUSDT": {
+   "velas": 15624,
+   "ultima_vela": "2026-12-11T23:00:00+00:00",
+   "regras": {
+    "caixa": {
+     "retorno_liquido_pct": 0.0,
+     "queda_maxima_pct": 0.0,
+     "operacoes_fechadas": 0,
+     "bruto_medio_por_op_pct": null,
+     "liquido_medio_por_op_pct": null,
+     "bruto_composto_pct": 0.0,
+     "exposicao_pct": 0.0
+    },
+    "comprar_manter": {
+     "retorno_liquido_pct": -34.87,
+     "queda_maxima_pct": -74.03,
+     "operacoes_fechadas": 0,
+     "bruto_medio_por_op_pct": null,
+     "liquido_medio_por_op_pct": null,
+     "bruto_composto_pct": 0.0,
+     "exposicao_pct": 100.0
+    },
+    "sma_20_50": {
+     "retorno_liquido_pct": -55.22,
+     "queda_maxima_pct": -62.47,
+     "operacoes_fechadas": 180,
+     "bruto_medio_por_op_pct": -0.0398,
+     "liquido_medio_por_op_pct": -0.3398,
+     "bruto_composto_pct": -23.13,
+     "exposicao_pct": 51.3
+    },
+    "donchian_20_10": {
+     "retorno_liquido_pct": -19.35,
+     "queda_maxima_pct": -46.97,
+     "operacoes_fechadas": 212,
+     "bruto_medio_por_op_pct": 0.2786,
+     "liquido_medio_por_op_pct": -0.0214,
+     "bruto_composto_pct": 52.4,
+     "exposicao_pct": 35.6
+    }
+   },
+   "controle_aleatorio_sma_20_50": {
+    "n_operacoes": 180,
+    "duracao_media_h": 45,
+    "sorteios": 500,
+    "retorno_liquido_pct": {
+     "media": -54.25,
+     "mediana": -57.7,
+     "p5": -79.51,
+     "p95": -15.61
+    },
+    "bruto_medio_por_op_pct": -0.0663,
+    "fracao_sorteios_com_liquido_maior_ou_igual_ao_da_regra": 0.431,
+    "fracao_sorteios_com_liquido_positivo": 0.018
+   }
+  }
+ },
+ "controle_com_frequencia_e_duracoes_da_producao": {
+  "BTCUSDT": {
+   "n_operacoes": 211,
+   "producao_bruto_medio_por_op_pct": -0.0322,
+   "controle_bruto_medio_por_op_pct": {
+    "media": -0.0898,
+    "p5": -0.3053,
+    "p95": 0.1332
+   },
+   "fracao_sorteios_com_bruto_maior_ou_igual_ao_da_producao": 0.345,
+   "controle_retorno_composto_liquido_pct": {
+    "mediana": -58.23,
+    "p5": -73.92,
+    "p95": -33.61
+   }
+  },
+  "ETHUSDT": {
+   "n_operacoes": 218,
+   "producao_bruto_medio_por_op_pct": -0.103,
+   "controle_bruto_medio_por_op_pct": {
+    "media": -0.0336,
+    "p5": -0.3411,
+    "p95": 0.2787
+   },
+   "fracao_sorteios_com_bruto_maior_ou_igual_ao_da_producao": 0.639,
+   "controle_retorno_composto_liquido_pct": {
+    "mediana": -57.23,
+    "p5": -77.81,
+    "p95": -16.98
+   }
+  }
+ }
+}

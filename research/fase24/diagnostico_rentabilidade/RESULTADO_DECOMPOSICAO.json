@@ -1,0 +1,138 @@
+{
+ "n_operacoes": 429,
+ "conferencia": {
+  "bruto_soma": -135.58,
+  "bruto_json": -135.58,
+  "liquido_soma": -743.51,
+  "liquido_json": -743.51,
+  "taxas_soma": 405.29,
+  "taxas_json": 405.29,
+  "deslizamento_soma": 202.64,
+  "deslizamento_json": 202.64
+ },
+ "identidade_bruto_menos_custos": -743.51,
+ "custo_total": 607.93,
+ "custo_por_operacao_usd": 1.417,
+ "bruto_por_operacao_usd": -0.316,
+ "bruto_medio_pct_nocional": -0.0682,
+ "liquido_medio_pct_nocional": -0.3681,
+ "custo_medio_pct_nocional": 0.2999,
+ "custo_sobre_perda_liquida_pct": 81.8,
+ "periodo": [
+  "2025-03-02T09:00:00",
+  "2026-12-14T02:00:00"
+ ],
+ "horas_periodo": 15641,
+ "horas_em_posicao_somadas": 10149,
+ "exposicao_por_ativo_fracao_do_tempo": {
+  "BTCUSDT": 0.3496,
+  "ETHUSDT": 0.2993
+ },
+ "por_motivo_saida": {
+  "TREND virou baixa (decisão)": {
+   "n": 349,
+   "ganhadoras": 97,
+   "bruto": -482.27,
+   "custos": 493.49,
+   "liquido": -975.76,
+   "duracao_mediana_h": 23
+  },
+  "alvo": {
+   "n": 34,
+   "ganhadoras": 34,
+   "bruto": 1102.48,
+   "custos": 49.89,
+   "liquido": 1052.59,
+   "duracao_mediana_h": 22.5
+  },
+  "stop": {
+   "n": 46,
+   "ganhadoras": 0,
+   "bruto": -755.78,
+   "custos": 64.55,
+   "liquido": -820.33,
+   "duracao_mediana_h": 10.5
+  }
+ },
+ "por_duracao_h": {
+  "0-3": {
+   "n": 18,
+   "ganhadoras": 2,
+   "bruto": -117.98,
+   "custos": 25.54,
+   "liquido": -143.52,
+   "duracao_mediana_h": 2.0
+  },
+  "3-12": {
+   "n": 83,
+   "ganhadoras": 7,
+   "bruto": -425.77,
+   "custos": 117.1,
+   "liquido": -542.87,
+   "duracao_mediana_h": 7
+  },
+  "12-48": {
+   "n": 293,
+   "ganhadoras": 90,
+   "bruto": 10.42,
+   "custos": 414.76,
+   "liquido": -404.33,
+   "duracao_mediana_h": 24
+  },
+  "48-mais": {
+   "n": 35,
+   "ganhadoras": 32,
+   "bruto": 397.75,
+   "custos": 50.53,
+   "liquido": 347.22,
+   "duracao_mediana_h": 58
+  }
+ },
+ "por_tipo_entrada": {
+  "condições favoráveis depois do início": {
+   "n": 280,
+   "ganhadoras": 88,
+   "bruto": 57.9,
+   "custos": 396.25,
+   "liquido": -338.35,
+   "duracao_mediana_h": 21.0
+  },
+  "início da alta": {
+   "n": 149,
+   "ganhadoras": 43,
+   "bruto": -193.48,
+   "custos": 211.68,
+   "liquido": -405.16,
+   "duracao_mediana_h": 22
+  }
+ },
+ "por_regime_30d": {
+  "alta": {
+   "n": 177,
+   "ganhadoras": 42,
+   "bruto": -222.41,
+   "custos": 250.71,
+   "liquido": -473.13,
+   "duracao_mediana_h": 19
+  },
+  "baixa": {
+   "n": 129,
+   "ganhadoras": 40,
+   "bruto": -129.77,
+   "custos": 182.38,
+   "liquido": -312.15,
+   "duracao_mediana_h": 20
+  },
+  "lateral": {
+   "n": 123,
+   "ganhadoras": 49,
+   "bruto": 216.6,
+   "custos": 174.84,
+   "liquido": 41.76,
+   "duracao_mediana_h": 26
+  }
+ },
+ "meses_positivos": 5,
+ "meses": 22,
+ "aviso": "Cortes por duração/regime/tipo são descritivos e pós-hoc; NÃO usar para escolher regra."
+}
