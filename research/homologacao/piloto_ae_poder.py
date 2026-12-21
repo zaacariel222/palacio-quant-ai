@@ -177,10 +177,11 @@ def simular_guarda(k_saida: float | None, teto: float = TETO_ABSOLUTO_USD, parce
             for braco, ag, it in X.plano(agentes, etapa, todas):
                 s = X.sistema(braco, ag, it.prompt, None if etapa == "validacao" else todas)
                 maximo = P.estimar_maximo(s, it.prompt)
+                chave = f"{etapa}:{braco}:{it.id}"
                 while True:
                     dia = f"2027-01-{1 + dia_n:02d}"
                     try:
-                        g.reservar(maximo, dia)
+                        g.reservar(maximo, dia, ag, chave)
                         break
                     except P.LimiteExcedido as e:
                         if "parcela diária" in str(e) and dia_n < 30:
@@ -194,7 +195,7 @@ def simular_guarda(k_saida: float | None, teto: float = TETO_ABSOLUTO_USD, parce
                     custo = maximo
                 else:
                     custo = P.custo_usd(int((len(s) + len(it.prompt)) / 3.3), (420 if braco in ("C", "D") else 170) * k_saida)
-                g.registrar({"dia": dia, "custo_usd": round(custo, 8), "status": "ok"})
+                g.registrar({"dia": dia, "agente": ag, "chamada": chave, "custo_usd": round(custo, 8), "status": "ok"})
                 feitas += 1
                 if etapa == "teste":
                     itens_teste.add(it.id)

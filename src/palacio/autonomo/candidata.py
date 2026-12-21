@@ -137,7 +137,7 @@ class RegistroCandidatas:
         if proibidos:
             self._evento("-", "recusada_caminho_protegido", ", ".join(proibidos))
             return f"RECUSADO: caminho protegido ({', '.join(proibidos)}); nenhuma candidata registrada"
-        if not (revisor_id or "").strip() or " ".join(revisor_id.split()).casefold() == " ".join(p.autor.split()).casefold():
+        if not (revisor_id or "").strip() or niveis.normalizar_id(revisor_id) == niveis.normalizar_id(p.autor):
             self._evento("-", "recusada_sem_revisor_independente", revisor_id)
             return "RECUSADO: o revisor precisa ser diferente do autor"
         c = construir(p, v, revisor_id, self._clock())

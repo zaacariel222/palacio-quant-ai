@@ -46,6 +46,15 @@ def nivel(operacao: str) -> str:
     return CATALOGO.get(operacao, VERMELHO)
 
 
+def normalizar_id(x: str) -> str:
+    """Identidade comparável: NFKC, sem caracteres invisíveis (largura zero, controle, hífen suave), espaços colapsados, sem caixa.
+    Homoglifos de outros alfabetos (ex.: cirílico) NÃO são unificados: limite conhecido, documentado."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", x or "")
+    t = "".join(c for c in t if unicodedata.category(c) not in ("Cf", "Cc") or c.isspace())
+    return " ".join(t.split()).casefold()
+
+
 def protegido(caminho: str) -> bool:
     import posixpath
     c = posixpath.normpath(caminho.replace("\\", "/")).lower()      # B-1: "./", "//" e "x/../" não contornam

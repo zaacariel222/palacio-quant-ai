@@ -31,7 +31,7 @@ def _h(txt: str) -> str:
 
 
 def _id(x: str) -> str:
-    return " ".join((x or "").split()).casefold()
+    return niveis.normalizar_id(x)
 
 
 @dataclass

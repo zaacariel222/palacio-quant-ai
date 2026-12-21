@@ -145,7 +145,13 @@ def test_vps_tetos_lidos_do_compose_e_faixas():
 
 
 def test_executar_sem_livro_marca_nao_verificado_e_sem_medicao():
-    import executar
+    import importlib.util
+    import sys
+    caminho = Path(__file__).resolve().parents[1] / "research" / "homologacao" / "economia" / "executar.py"
+    spec = importlib.util.spec_from_file_location("ec_executar", caminho)      # nome único: há outros executar.py em research/
+    executar = importlib.util.module_from_spec(spec)
+    sys.modules["ec_executar"] = executar
+    spec.loader.exec_module(executar)
     d = executar.montar(None, medicao=False)
     assert d["ia"]["auditoria"].startswith("NÃO VERIFICADO") and d["orcamentos_mensais_ia"] == "NÃO VERIFICADO"
     assert "custos" in d and "vps" in d and "medicao_local" not in d

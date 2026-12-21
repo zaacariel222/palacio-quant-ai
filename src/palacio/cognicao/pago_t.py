@@ -176,6 +176,7 @@ class Guarda:
         Se não conseguir gravar, levanta exceção e a chamada paga NÃO acontece (falha fechada)."""
         with self.exclusivo():
             isolar_linha_incompleta(self.livro)
+            isolar_linha_incompleta(self._caminho_reservas())      # queda no meio da gravação da reserva não inutiliza a Guarda
             self._verificar_tetos(maximo, dia)
             reg = {"dia": dia, "agente": agente, "chamada": chamada, "maximo": round(maximo, 10), "em": time.time()}
             with self._caminho_reservas().open("a", encoding="utf-8") as f:

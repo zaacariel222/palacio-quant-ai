@@ -47,8 +47,8 @@ def ic_diferenca(dif, b=B, bloco=BLOCO, semente=SEMENTE, alfa=0.05) -> dict:
 def metricas_marginais(ret_completo, ret_sem, eq_completo, eq_sem, alvo_completo, alvo_sem, ops_completo, ops_sem, **ic_kw) -> dict:
     """Marginal de X = completo - sem_X. alvo_*: posição desejada por dia (concatenada entre ativos) -> decisões influenciadas."""
     dif = [a - b for a, b in zip(ret_completo, ret_sem)]
-    evitado = sum(max(0.0, a - b) for a, b in zip(ret_completo, ret_sem) if b < 0)        # dias em que sem X perde e com X perde menos/ganha
-    causado = sum(max(0.0, b - a) for a, b in zip(ret_completo, ret_sem) if a < 0)        # dias em que com X perde e sem X perde menos/ganha
+    evitado = sum(min(a - b, -b) for a, b in zip(ret_completo, ret_sem) if b < 0 and a > b)   # parte da perda de sem-X que X evitou (nunca conta ganho de X)
+    causado = sum(min(b - a, -a) for a, b in zip(ret_completo, ret_sem) if a < 0 and b > a)   # parte da perda de com-X que sem-X não teria
     ic = ic_diferenca(dif, **ic_kw)
     return {"decisoes_influenciadas": sum(1 for a, b in zip(alvo_completo, alvo_sem) if abs(a - b) > 1e-12),
             "resultado_marginal_liquido_pp": round(100 * (eq_completo[-1] / eq_completo[0] - eq_sem[-1] / eq_sem[0]), 4),
