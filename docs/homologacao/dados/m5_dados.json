@@ -1,0 +1,46 @@
+{
+ "dados_diarios": {
+  "BTCUSDT": {
+   "descartadas_pos_corte": 1,
+   "lacunas": 0,
+   "n_candles": 2905,
+   "primeira_data": "2019-01-01",
+   "sha256": "e76db42a77c5e3bf99742557273f35e57eb34a612c3fd02562f8ba6d36606db8",
+   "sha256_linhas_ate_o_corte": "81152ff80d531f01c5ca301fe039601428cea173b96699a569828d82c21ec6fc",
+   "ultima_data": "2026-12-14"
+  },
+  "ETHUSDT": {
+   "descartadas_pos_corte": 1,
+   "lacunas": 0,
+   "n_candles": 2905,
+   "primeira_data": "2019-01-01",
+   "sha256": "f213b9516c5b7875d54ef0b5a891c8498733dcf1b7502986d8982a7334866f18",
+   "sha256_linhas_ate_o_corte": "ec41a1ae06bed8f460675c8919bd10e5459093d8d1e69a8da19fb354625ff726",
+   "ultima_data": "2026-12-14"
+  },
+  "corte_data": "2026-12-14",
+  "corte_open_time_ms": 1797206400000
+ },
+ "funding": {
+  "BTCUSDT": {
+   "cobertura_desde_o_inicio": 1.0,
+   "n_liquidacoes": 7958,
+   "primeira": 1568102400000,
+   "sha256_arquivo_local": "fc287685f00ae0fc473b648fa0dbbd5b5721670719b9cc34c5da5e72b84841ba",
+   "ultima": 1797264000000
+  },
+  "ETHUSDT": {
+   "cobertura_desde_o_inicio": 1.0,
+   "n_liquidacoes": 7724,
+   "primeira": 1574841600000,
+   "sha256_arquivo_local": "40ab677086f6a6003486c534b96a99e1180d1f91b65d1cae3161d19c9e6903a8",
+   "ultima": 1797264000000
+  },
+  "estado": "disponível",
+  "fonte": "https://fapi.binance.com/fapi/v1/fundingRate",
+  "i0_janela_m54": 336,
+  "origem_BTCUSDT": "requisição pública única (GET), salva fora do git",
+  "origem_ETHUSDT": "requisição pública única (GET), salva fora do git",
+  "tentativas": 2
+ }
+}
