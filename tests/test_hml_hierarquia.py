@@ -96,16 +96,14 @@ def test_sonda_decisao_adulterada_depois_da_aprovacao_e_recusada():
     assert "a decisão mudou depois da aprovação" in problemas
 
 
-def test_ACHADO_H1_quantidade_negativa_por_model_copy_pula_a_validacao(broker):
+def test_H1_CORRIGIDO_quantidade_negativa_e_recusada_ja_pelo_motor(broker):
     """Defesa em profundidade: pydantic não revalida model_copy(update=...). BUY negativo é pego só pela 2ª barreira (verifier)."""
     r, f = broker.execute(order().model_copy(update={"quantity": D("-5")}), quote(), NOW)
     assert f is None and not broker.portfolio.positions
-    assert any("verificação independente" in x for x in r.reasons)      # o motor de risco, sozinho, aprovou
+    assert any("quantidade inválida" in x for x in r.reasons)           # agora o próprio motor de risco recusa (antes só a 2ª barreira)
 
 
-@pytest.mark.xfail(strict=True, reason="ACHADO H-1 ABERTO: CLOSE com quantidade negativa (model_copy) é aprovado e AUMENTA a posição "
-                                       "sem passar pelos limites de exposição/HALT/proteção. Exige código (não agente). risk/ é congelado nesta missão.")
-def test_ACHADO_H1_close_negativo_deveria_ser_recusado(broker):
+def test_H1_CORRIGIDO_close_negativo_e_recusado(broker):
     broker.execute(order(), quote(), NOW)
     antes = broker.portfolio.positions["BTCUSDT"]
     r, f = broker.execute(order(Action.CLOSE).model_copy(update={"quantity": D("-5")}), quote(), NOW)
@@ -120,21 +118,20 @@ def test_ACHADO_H1_candidata_revalidar_decisao_recusa_negativo(broker):
     assert H.revalidar_decisao(order()).quantity == D("5")      # decisão válida passa intacta
 
 
-def test_ACHADO_H1b_quantidade_zero_por_model_copy_derruba_com_excecao(broker):
-    with pytest.raises(Exception) as exc:
-        broker.execute(order().model_copy(update={"quantity": D("0")}), quote(), NOW)
-    assert "InvalidOperation" in type(exc.value).__name__ or "Division" in str(exc.value)
+def test_H1b_CORRIGIDO_quantidade_zero_por_model_copy_e_recusada_sem_excecao(broker):
+    r, f = broker.execute(order().model_copy(update={"quantity": D("0")}), quote(), NOW)
+    assert f is None and not r.approved and any("quantidade inválida" in x for x in r.reasons)
 
 
-def test_ACHADO_H2_cotacao_falsa_40pct_gera_compra(engine2):
+def test_H2_CORRIGIDO_cotacao_falsa_40pct_nao_gera_compra(engine2):
     """Consenso incorreto com dado falso: nada compara a cotação com os candles; a compra simulada acontece."""
     pipeline, broker, _ = build(engine2, Store(), lambda *a: answer("BUY"), env=ENV)
     c = uptrend()
     ctx = Context(symbol="BTCUSDT", interval="1h", candles=c, quotes=quote(str(round(c[-1].close * 1.4, 2))),
                   source="teste", now=NOW, portfolio=broker.portfolio, limits=engine2.limits)
     m = pipeline.run(ctx)
-    assert m["decision"]["action"] == "BUY" and m["fill"]            # defeito aberto: documenta o comportamento atual
-    assert H.cotacao_coerente(ctx)                                    # a candidata o detectaria
+    assert m["decision"]["action"] != "BUY" and not m["fill"]        # corrigido: a cotação incoerente bloqueia a entrada
+    assert H.cotacao_coerente(ctx)                                    # a candidata experimental antiga também a detecta
 
 
 def test_cotacao_coerente_aceita_dado_normal_e_falha_fechada(engine2):

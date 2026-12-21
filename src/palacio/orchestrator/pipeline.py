@@ -11,6 +11,7 @@ from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 from uuid import uuid4
 
+from palacio.data.coerencia import checar_cotacao
 from palacio.agents.registry import AI_AGENTS, AgentConfig
 from palacio.ai.gateway import Gateway
 from palacio.ai.providers import AIError
@@ -208,6 +209,11 @@ class Pipeline:
             elif challenger.status != "ok":
                 action, rationale = Action.WAIT, f"WAIT: entrada sem contestação válida (CHALLENGER {challenger.status}: {challenger.summary})"
                 tipo = "bloqueio_protecao"
+            else:   # H-2: a cotação precisa combinar com os candles (valor, horário, volatilidade); só bloqueia ENTRADA
+                incoerente = checar_cotacao(ctx.quotes.get(ctx.symbol), ctx.candles, ctx.interval)
+                if incoerente:
+                    action, rationale = Action.WAIT, "WAIT: cotação incoerente com os candles (" + "; ".join(incoerente) + ")"
+                    tipo = "bloqueio_protecao"
 
         price = ctx.quotes[ctx.symbol].price
         quantity = None

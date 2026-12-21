@@ -13,6 +13,11 @@ from palacio.risk.limits import RiskLimits
 from palacio.schemas import ORDER_ACTIONS, Action, Decision, Quote, RiskResult
 
 
+def _positivo_finito(valor) -> bool:
+    """H-1: Decimal finito e > 0. Rejeita None, NaN, infinitos, zero e negativos (inclusive os criados por model_copy)."""
+    return isinstance(valor, Decimal) and valor.is_finite() and valor > 0
+
+
 @dataclass
 class Portfolio:
     cash: Decimal
@@ -69,6 +74,10 @@ class RiskEngine:
         lim = self._limits
         if d.action not in ORDER_ACTIONS:
             return [f"{d.action} não gera ordem"]
+        if not _positivo_finito(d.quantity):
+            return ["quantidade inválida (precisa ser finita e maior que zero)"]
+        if not _positivo_finito(d.price):
+            return ["preço inválido (precisa ser finito e maior que zero)"]
         if now > d.valid_until:
             return ["decisão expirada"]
         if d.symbol not in lim.allowed_symbols:
@@ -82,6 +91,8 @@ class RiskEngine:
             quote = quotes.get(symbol)
             if quote is None or quote.symbol != symbol:
                 return [f"sem cotação de {symbol}"]
+            if not _positivo_finito(quote.price):
+                return [f"cotação inválida de {symbol}"]
             age = (now - quote.observed_at).total_seconds()
             if age > lim.max_data_age_seconds or age < -5:
                 return [f"cotação de {symbol} desatualizada ou no futuro"]
@@ -93,6 +104,8 @@ class RiskEngine:
 
         held = p.positions.get(d.symbol, Decimal(0))
         if reducing:
+            if held <= 0:
+                return ["sem posição para reduzir (sem venda a descoberto)"]
             return [] if d.quantity <= held else ["venda maior que a posição (sem venda a descoberto)"]
 
         equity = p.cash + sum(q * quotes[s].price for s, q in p.positions.items())

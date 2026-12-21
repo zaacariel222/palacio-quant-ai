@@ -10,6 +10,11 @@ TOLERANCE = Decimal("0.00000001")
 
 def verify(decision, approval, before, after, fill, quotes, limits, now, halted: bool) -> list[str]:
     problems = []
+    for nome, valor in (("quantidade", fill.quantity), ("preço", fill.price)):   # H-1: 2ª barreira também rejeita valores inválidos
+        if not (isinstance(valor, Decimal) and valor.is_finite() and valor > 0):
+            return [f"{nome} da execução inválida (não finita ou não positiva)"]
+    if not (isinstance(fill.fee, Decimal) and fill.fee.is_finite() and fill.fee >= 0):
+        return ["taxa da execução inválida"]
     if not approval.approved or approval.decision_id != decision.id:
         problems.append("aprovação não pertence a esta decisão")
     if approval.fingerprint != decision.fingerprint():
