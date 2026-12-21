@@ -577,5 +577,7 @@ def create_app(service: Service | None = None, token: str | None = None, start_w
     add_testnet_routes(app, svc, auth, user, reader)
     add_compat_routes(app, svc, reader, operator, carteira)
     add_live_routes(app, svc, auth, origins)
+    from palacio.api.competencia import add_competencia_routes
+    add_competencia_routes(app, admin)
     return app
 

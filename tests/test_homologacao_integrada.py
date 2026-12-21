@@ -122,3 +122,25 @@ def test_fluxo_completo_dado_a_resultado_e_painel_igual_ao_backend(tmp_path, alv
     assert api("portfolio")["halted"] is True
     mercado.fator = 1.0
     assert Service(env, BinanceClient(mercado, sleep=lambda s: None)).portfolio()["halted"] is True
+
+
+def test_rota_de_competencia_serve_o_arquivo_medido_sem_inventar(tmp_path):
+    pytest.importorskip("fastapi")
+    from palacio.api import competencia
+    dados = competencia.carregar(ROOT / "config")
+    assert dados["disponivel"] and dados["simulado"] is False and len(dados["agentes"]) == 24
+    assert json.loads((ROOT / "docs/homologacao/dados/agentes_avaliacao.json").read_text(encoding="utf-8")) == \
+        json.loads((ROOT / "config/agentes_avaliacao.json").read_text(encoding="utf-8"))
+    ausente = competencia.carregar(tmp_path)
+    assert ausente["disponivel"] is False and "não encontrado" in ausente["motivo"]
+
+
+def test_rota_de_competencia_na_api(tmp_path):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from palacio.api.app import create_app
+    service, _, _ = criar(tmp_path, str(tmp_path / "x.db"))
+    cliente = TestClient(create_app(service, token="t", start_worker=False))
+    assert cliente.get("/api/central/competencia").status_code == 401
+    r = cliente.get("/api/central/competencia", headers={"authorization": "Bearer t"})
+    assert r.status_code == 200 and len(r.json()["agentes"]) == 24
