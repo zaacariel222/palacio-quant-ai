@@ -1,0 +1,1117 @@
+{
+ "agentes": [
+  {
+   "agente": "ATLAS",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "qualidade e consolidação dos dados de mercado",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.8 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 1,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "ORACLE",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "notícias: separar fato de especulação e recusar fonte não confirmada",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 4.56 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 2,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "PULSE",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "sentimento social sem tratá-lo como previsão",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 2.92 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 3,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "LEVIATHAN",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "dados on-chain disponíveis, sem inventar fluxo",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.07 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 4,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "MACRO",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "indicadores macro publicados, com data",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.06 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 5,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "VISION",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "0 lição(ões) validada(s) em validação independente (bateria sintética, n pequeno)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "classificacao": "EM TREINAMENTO",
+   "especialidade": "padrões de candle e indicadores segundo a definição",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 18.3357 pp, causadas 23.1061 pp, drawdown 8.9688 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.64 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "89 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "bateria de aluno de código disponível (6 níveis)",
+   "numero": 6,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido 4.0053 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  {
+   "agente": "TREND",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "3 lição(ões) validada(s) em validação independente (bateria sintética, n pequeno)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "classificacao": "EM TREINAMENTO",
+   "especialidade": "direção da tendência e ausência de tendência",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 46.5829 pp, causadas 119.5074 pp, drawdown -8.1179 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.87 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "291 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "bateria de aluno de código disponível (6 níveis)",
+   "numero": 7,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido -39.7377 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  },
+  {
+   "agente": "VOLUME",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "0 lição(ões) validada(s) em validação independente (bateria sintética, n pequeno)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "classificacao": "EM TREINAMENTO",
+   "especialidade": "volume relativo e liquidez",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 182.4733 pp, causadas 79.2231 pp, drawdown 16.0902 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.32 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "342 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "bateria de aluno de código disponível (6 níveis)",
+   "numero": 8,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido -11.6211 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  },
+  {
+   "agente": "FLOW",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "livro de ofertas: spread e desequilíbrio",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.06 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 9,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "LEVELS",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "0 lição(ões) validada(s) em validação independente (bateria sintética, n pequeno)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "classificacao": "EM TREINAMENTO",
+   "especialidade": "suporte, resistência e rompimento",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 11.4818 pp, causadas 13.5699 pp, drawdown 5.532 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.11 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "33 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "bateria de aluno de código disponível (6 níveis)",
+   "numero": 10,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido 4.9062 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  {
+   "agente": "EINSTEIN",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "2 lição(ões) validada(s) em validação independente (bateria sintética, n pequeno)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "classificacao": "EM TREINAMENTO",
+   "especialidade": "significância estatística sem falso positivo",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 5.8252 pp, causadas 6.4289 pp, drawdown 1.5233 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.24 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "11 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "bateria de aluno de código disponível (6 níveis)",
+   "numero": 11,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido 0.1822 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "INDÍCIO EXPLORATÓRIO (sem confiança estatística)"
+  },
+  {
+   "agente": "CHRONOS",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "backtest com custos e sem olhar o futuro",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 2.2 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 12,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "MULTIVERSE",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "cenários e risco de perda",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 82.55 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 13,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "NEURAL",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "ATIVO EXPERIMENTAL",
+   "especialidade": "modelo preditivo que admite não prever",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "evitadas 13.0151 pp, causadas 79.8382 pp, drawdown -10.3673 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "gera_custos": {
+    "motivo": "CPU 28.47 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "164 decisões diárias (BTC+ETH) mudam sem o agente",
+    "origem": "simulação",
+    "valor": true
+   },
+   "motivo_classificacao": "contribuição marginal medida; nenhum mérito declarado",
+   "numero": 14,
+   "prejudica_resultado": {
+    "motivo": "marginal líquido -31.4241 pp; confiança: sem evidência estatística (IC inclui 0)",
+    "origem": "simulação",
+    "valor": false
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "NÃO AGREGA (marginal <= 0)"
+  },
+  {
+   "agente": "GUARDIAN",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "drawdown contra o limite",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.12 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 15,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "CAPITAL",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "exposição da carteira",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.1 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 16,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "SHIELD",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "resultado da posição sobre o custo",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.09 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 17,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "SENTINEL",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "integridade operacional dos dados",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.13 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 18,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "conferir a análise dos outros contra os dados",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.1 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 19,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "CHALLENGER",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "achar a primeira falha real e não inventar falha",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.08 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 20,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "STRATEGIST",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "avaliar estratégia com custos e incerteza",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.13 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 21,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "MAGNUS",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "exige chamada paga (agente de IA)",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "consolidar sem contrariar cálculo nem veto",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.05 ms/ciclo; custo de IA por agente NÃO VERIFICADO (só total documentado)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 22,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "ia",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "CONSOME RECURSO (IA paga) - VALOR NÃO DEMONSTRADO"
+  },
+  {
+   "agente": "EXECUTOR",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "executar somente em simulação e com aprovação do risco",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.05 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 23,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  },
+  {
+   "agente": "AUDITOR",
+   "aplicada_em_producao": false,
+   "aprendendo": {
+    "motivo": "sem bateria de aluno para este agente",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "classificacao": "EVIDÊNCIA INSUFICIENTE",
+   "especialidade": "achar falhas de processo e registrá-las",
+   "estado_maquina": "ativo",
+   "evidencia_insuficiente": {
+    "motivo": "sem medida disponível",
+    "origem": "NÃO VERIFICADO",
+    "valor": true
+   },
+   "evita_perdas": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "gera_custos": {
+    "motivo": "CPU 0.05 ms/ciclo; custo de IA zero (código)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "influencia_decisoes": {
+    "motivo": "sem sinal histórico direcional: não há como medir",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "motivo_classificacao": "sem medida disponível (sinal histórico ausente ou exige chamada paga)",
+   "numero": 24,
+   "prejudica_resultado": {
+    "motivo": "sem medida de contribuição marginal",
+    "origem": "NÃO VERIFICADO",
+    "valor": null
+   },
+   "tipo": "codigo",
+   "trabalhando": {
+    "motivo": "executado no ciclo simulado (mercado falso)",
+    "origem": "simulação",
+    "valor": true
+   },
+   "veredito": "SEM EVIDÊNCIA DISPONÍVEL"
+  }
+ ],
+ "aviso": "Painel experimental da Universidade. Campo sem dado = null + motivo. Nada aqui altera produção.",
+ "classes": [
+  "ATIVO EXPERIMENTAL",
+  "EM TREINAMENTO",
+  "EM OBSERVAÇÃO",
+  "REDUNDANTE",
+  "SUSPENSO",
+  "EVIDÊNCIA INSUFICIENTE"
+ ]
+}
