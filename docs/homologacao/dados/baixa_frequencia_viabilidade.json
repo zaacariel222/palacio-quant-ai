@@ -1,0 +1,694 @@
+{
+ "aviso": "Resultado histórico médio de uma simulação exploratória (sem execução real, dados já consultados); NÃO é projeção nem promessa. Taxas e slippage já estão dentro do retorno simulado; custos fixos não. Sem impostos, sem custo de conversão cambial e sem lote mínimo da corretora (NÃO VERIFICADOS).",
+ "cambio": "parâmetro; NÃO VERIFICADO o câmbio atual",
+ "capital_minimo_para_cobrir_custos": [
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 2818.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 4169.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 2676.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.391
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 3160.0,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 4674.0,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl_de_equilibrio": 3001.0,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.391
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 2833.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 4190.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 2690.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.391
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 3209.0,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 4747.0,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl_de_equilibrio": 3047.0,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.391
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 2847.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 4212.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 2704.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "retorno_mensal_historico_pct": 5.391
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 3257.0,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.119
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 4819.0,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 3.46
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl_de_equilibrio": 3093.0,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "retorno_mensal_historico_pct": 5.391
+  }
+ ],
+ "fontes_custos_fixos": {
+  "dominio_brl_mes": {
+   "fonte": "docs/fase-24m/CUSTOS.md (R$ 333,08/ano, já pago até 14/12/2027) / 12",
+   "valor": 27.756667
+  },
+  "ia_usd_mes_medido": {
+   "fonte": "docs/fase-24/AUDITORIA_24A_24B_24E.md (IA medida ≈ US$ 1,5/mês); outros documentos citam US$ 2 a US$ 2,8 (24I, 24L); medidas pontuais, não contínuas",
+   "valor": 1.5
+  },
+  "ia_usd_mes_teto": {
+   "fonte": "docs/homologacao/CUSTOS_E_MEMORIA.md (orçamento US$ 5/mês)",
+   "valor": 5.0
+  },
+  "vps_brl_mes": {
+   "fonte": "docs/fase-24/AUDITORIA_24A_24B_24E.md (linha 'VPS KVM 2') e docs/fase-24m/CUSTOS.md; pago até 14/01/2027, sem renovação automática; preço após essa data: NÃO VERIFICADO",
+   "valor": 108.99
+  }
+ },
+ "linhas": [
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -119.4,
+   "resultado_historico_medio_mensal_brl": 25.6
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -138.65,
+   "resultado_historico_medio_mensal_brl": 25.6
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -127.7,
+   "resultado_historico_medio_mensal_brl": 17.3
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -146.95,
+   "resultado_historico_medio_mensal_brl": 17.3
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -118.04,
+   "resultado_historico_medio_mensal_brl": 26.95
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -137.29,
+   "resultado_historico_medio_mensal_brl": 26.95
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -93.81,
+   "resultado_historico_medio_mensal_brl": 51.19
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -113.06,
+   "resultado_historico_medio_mensal_brl": 51.19
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -110.39,
+   "resultado_historico_medio_mensal_brl": 34.6
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -129.64,
+   "resultado_historico_medio_mensal_brl": 34.6
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": -91.09,
+   "resultado_historico_medio_mensal_brl": 53.91
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": -110.34,
+   "resultado_historico_medio_mensal_brl": 53.91
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 110.95,
+   "resultado_historico_medio_mensal_brl": 255.95
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 91.7,
+   "resultado_historico_medio_mensal_brl": 255.95
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 28.02,
+   "resultado_historico_medio_mensal_brl": 173.01
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 8.77,
+   "resultado_historico_medio_mensal_brl": 173.01
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 124.53,
+   "resultado_historico_medio_mensal_brl": 269.53
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 105.28,
+   "resultado_historico_medio_mensal_brl": 269.53
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 366.9,
+   "resultado_historico_medio_mensal_brl": 511.9
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 347.65,
+   "resultado_historico_medio_mensal_brl": 511.9
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 201.03,
+   "resultado_historico_medio_mensal_brl": 346.02
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 181.78,
+   "resultado_historico_medio_mensal_brl": 346.02
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 394.06,
+   "resultado_historico_medio_mensal_brl": 539.06
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 374.81,
+   "resultado_historico_medio_mensal_brl": 539.06
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf1",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 2414.51,
+   "resultado_historico_medio_mensal_brl": 2559.51
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf1",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 2395.26,
+   "resultado_historico_medio_mensal_brl": 2559.51
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf2",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 1585.12,
+   "resultado_historico_medio_mensal_brl": 1730.12
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf2",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 1565.87,
+   "resultado_historico_medio_mensal_brl": 1730.12
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 145.0,
+   "hipotese": "lf3",
+   "nivel_ia": "medido",
+   "resultado_apos_custos_fixos_brl_mes": 2550.29,
+   "resultado_historico_medio_mensal_brl": 2695.28
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 164.25,
+   "hipotese": "lf3",
+   "nivel_ia": "teto",
+   "resultado_apos_custos_fixos_brl_mes": 2531.04,
+   "resultado_historico_medio_mensal_brl": 2695.28
+  }
+ ],
+ "ponto_de_equilibrio": [
+  {
+   "cambio": 5.0,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 144.25,
+   "custos_fixos_anuais_pct_do_capital": 346.2,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.5,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 28.85
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 144.25,
+   "custos_fixos_anuais_pct_do_capital": 173.1,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.9,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 14.42
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 144.25,
+   "custos_fixos_anuais_pct_do_capital": 34.6,
+   "meses_ate_custos_fixos_igualarem_o_capital": 34.7,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 2.88
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 144.25,
+   "custos_fixos_anuais_pct_do_capital": 17.3,
+   "meses_ate_custos_fixos_igualarem_o_capital": 69.3,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 1.44
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 144.25,
+   "custos_fixos_anuais_pct_do_capital": 3.5,
+   "meses_ate_custos_fixos_igualarem_o_capital": 346.6,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 0.29
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 161.75,
+   "custos_fixos_anuais_pct_do_capital": 388.2,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.1,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 32.35
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 161.75,
+   "custos_fixos_anuais_pct_do_capital": 194.1,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.2,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 16.17
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 161.75,
+   "custos_fixos_anuais_pct_do_capital": 38.8,
+   "meses_ate_custos_fixos_igualarem_o_capital": 30.9,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 3.23
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 161.75,
+   "custos_fixos_anuais_pct_do_capital": 19.4,
+   "meses_ate_custos_fixos_igualarem_o_capital": 61.8,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 1.62
+  },
+  {
+   "cambio": 5.0,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 161.75,
+   "custos_fixos_anuais_pct_do_capital": 3.9,
+   "meses_ate_custos_fixos_igualarem_o_capital": 309.1,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 0.32
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 145.0,
+   "custos_fixos_anuais_pct_do_capital": 348.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.4,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 29.0
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 145.0,
+   "custos_fixos_anuais_pct_do_capital": 174.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.9,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 14.5
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 145.0,
+   "custos_fixos_anuais_pct_do_capital": 34.8,
+   "meses_ate_custos_fixos_igualarem_o_capital": 34.5,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 2.9
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 145.0,
+   "custos_fixos_anuais_pct_do_capital": 17.4,
+   "meses_ate_custos_fixos_igualarem_o_capital": 69.0,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 1.45
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 145.0,
+   "custos_fixos_anuais_pct_do_capital": 3.5,
+   "meses_ate_custos_fixos_igualarem_o_capital": 344.8,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 0.29
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 164.25,
+   "custos_fixos_anuais_pct_do_capital": 394.2,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.0,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 32.85
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 164.25,
+   "custos_fixos_anuais_pct_do_capital": 197.1,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.1,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 16.42
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 164.25,
+   "custos_fixos_anuais_pct_do_capital": 39.4,
+   "meses_ate_custos_fixos_igualarem_o_capital": 30.4,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 3.28
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 164.25,
+   "custos_fixos_anuais_pct_do_capital": 19.7,
+   "meses_ate_custos_fixos_igualarem_o_capital": 60.9,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 1.64
+  },
+  {
+   "cambio": 5.5,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 164.25,
+   "custos_fixos_anuais_pct_do_capital": 3.9,
+   "meses_ate_custos_fixos_igualarem_o_capital": 304.4,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 0.33
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 145.75,
+   "custos_fixos_anuais_pct_do_capital": 349.8,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.4,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 29.15
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 145.75,
+   "custos_fixos_anuais_pct_do_capital": 174.9,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.9,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 14.57
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 145.75,
+   "custos_fixos_anuais_pct_do_capital": 35.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 34.3,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 2.91
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 145.75,
+   "custos_fixos_anuais_pct_do_capital": 17.5,
+   "meses_ate_custos_fixos_igualarem_o_capital": 68.6,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 1.46
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 145.75,
+   "custos_fixos_anuais_pct_do_capital": 3.5,
+   "meses_ate_custos_fixos_igualarem_o_capital": 343.1,
+   "nivel_ia": "medido",
+   "retorno_mensal_necessario_pct": 0.29
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 500,
+   "custo_fixo_brl_mes": 166.75,
+   "custos_fixos_anuais_pct_do_capital": 400.2,
+   "meses_ate_custos_fixos_igualarem_o_capital": 3.0,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 33.35
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 1000,
+   "custo_fixo_brl_mes": 166.75,
+   "custos_fixos_anuais_pct_do_capital": 200.1,
+   "meses_ate_custos_fixos_igualarem_o_capital": 6.0,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 16.67
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 5000,
+   "custo_fixo_brl_mes": 166.75,
+   "custos_fixos_anuais_pct_do_capital": 40.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 30.0,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 3.33
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 10000,
+   "custo_fixo_brl_mes": 166.75,
+   "custos_fixos_anuais_pct_do_capital": 20.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 60.0,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 1.67
+  },
+  {
+   "cambio": 6.0,
+   "capital_brl": 50000,
+   "custo_fixo_brl_mes": 166.75,
+   "custos_fixos_anuais_pct_do_capital": 4.0,
+   "meses_ate_custos_fixos_igualarem_o_capital": 299.9,
+   "nivel_ia": "teto",
+   "retorno_mensal_necessario_pct": 0.33
+  }
+ ]
+}

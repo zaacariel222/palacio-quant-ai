@@ -1,0 +1,507 @@
+{
+ "capital_usd": 10000.0,
+ "conselho_4_vozes_pedidas": {
+  "conselhos": {
+   "completo": {
+    "controle_media_pct": -20.5005,
+    "custos_usd": 1745.66,
+    "exposicao_media_pct": 17.27,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001014,
+     0.000518
+    ],
+    "operacoes": 121,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.78344,
+    "percentil_controle_mesmo_giro": 0.564,
+    "queda_maxima_pct": -32.77,
+    "retorno_bruto_pct": -4.3791,
+    "retorno_pct": -19.9956
+   },
+   "sem_EINSTEIN": {
+    "controle_media_pct": -19.462,
+    "custos_usd": 1632.57,
+    "exposicao_media_pct": 15.79,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000977,
+     0.000445
+    ],
+    "operacoes": 116,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.81464,
+    "percentil_controle_mesmo_giro": 0.519,
+    "queda_maxima_pct": -29.54,
+    "retorno_bruto_pct": -5.5792,
+    "retorno_pct": -20.4671
+   },
+   "sem_NEURAL": {
+    "controle_media_pct": -2.7159,
+    "custos_usd": 282.74,
+    "exposicao_media_pct": 2.51,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000357,
+     0.000227
+    ],
+    "operacoes": 18,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.61968,
+    "percentil_controle_mesmo_giro": 0.47,
+    "queda_maxima_pct": -11.95,
+    "retorno_bruto_pct": -1.2549,
+    "retorno_pct": -3.919
+   },
+   "sem_TREND": {
+    "controle_media_pct": -2.5016,
+    "custos_usd": 119.2,
+    "exposicao_media_pct": 6.0,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000332,
+     0.000252
+    ],
+    "operacoes": 8,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.62747,
+    "percentil_controle_mesmo_giro": 0.506,
+    "queda_maxima_pct": -9.66,
+    "retorno_bruto_pct": -2.4276,
+    "retorno_pct": -3.6339
+   },
+   "sem_VOLUME": {
+    "controle_media_pct": -23.6064,
+    "custos_usd": 1187.43,
+    "exposicao_media_pct": 48.79,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000446,
+     0.001826
+    ],
+    "operacoes": 66,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.14857,
+    "percentil_controle_mesmo_giro": 0.99,
+    "queda_maxima_pct": -22.29,
+    "retorno_bruto_pct": 51.5679,
+    "retorno_pct": 38.8326
+   },
+   "solo_EINSTEIN": {
+    "controle_media_pct": -4.0949,
+    "custos_usd": 68.87,
+    "exposicao_media_pct": 38.36,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001315,
+     0.001395
+    ],
+    "operacoes": 4,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.46711,
+    "percentil_controle_mesmo_giro": 0.58,
+    "queda_maxima_pct": -43.3,
+    "retorno_bruto_pct": -2.4838,
+    "retorno_pct": -3.0672
+   },
+   "solo_NEURAL": {
+    "controle_media_pct": -32.3813,
+    "custos_usd": 1945.65,
+    "exposicao_media_pct": 47.76,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001879,
+     0.000655
+    ],
+    "operacoes": 133,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.84423,
+    "percentil_controle_mesmo_giro": 0.388,
+    "queda_maxima_pct": -56.25,
+    "retorno_bruto_pct": -27.1202,
+    "retorno_pct": -40.2228
+   },
+   "solo_TREND": {
+    "controle_media_pct": -50.2141,
+    "custos_usd": 3702.37,
+    "exposicao_media_pct": 49.83,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.002101,
+     0.000539
+    ],
+    "operacoes": 329,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.88742,
+    "percentil_controle_mesmo_giro": 0.693,
+    "queda_maxima_pct": -48.13,
+    "retorno_bruto_pct": -10.2429,
+    "retorno_pct": -45.2045
+   },
+   "solo_VOLUME": {
+    "controle_media_pct": null,
+    "custos_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "operacoes": 0,
+    "percentil_controle_mesmo_giro": null,
+    "queda_maxima_pct": 0.0,
+    "retorno_bruto_pct": 0.0,
+    "retorno_pct": 0.0
+   }
+  },
+  "contribuicao_por_agente": {
+   "EINSTEIN": {
+    "contribuicao_bruta_pp": 1.2001,
+    "contribuicao_liquida_pp": 0.4715,
+    "delta_operacoes": 5,
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)"
+   },
+   "NEURAL": {
+    "contribuicao_bruta_pp": -3.1242,
+    "contribuicao_liquida_pp": -16.0766,
+    "delta_operacoes": 103,
+    "leitura": "não melhora o líquido"
+   },
+   "TREND": {
+    "contribuicao_bruta_pp": -1.9515,
+    "contribuicao_liquida_pp": -16.3617,
+    "delta_operacoes": 113,
+    "leitura": "não melhora o líquido"
+   },
+   "VOLUME": {
+    "contribuicao_bruta_pp": -55.947,
+    "contribuicao_liquida_pp": -58.8282,
+    "delta_operacoes": 55,
+    "leitura": "não melhora o líquido"
+   }
+  },
+  "n_variantes_na_familia": 8,
+  "rotulo": "REAL: sinais determinísticos históricos (sem IA); exploratório",
+  "vozes": [
+   "TREND",
+   "VOLUME",
+   "EINSTEIN",
+   "NEURAL"
+  ]
+ },
+ "conselho_6_vozes_com_LEVELS_VISION": {
+  "conselhos": {
+   "completo": {
+    "controle_media_pct": -25.4588,
+    "custos_usd": 2146.75,
+    "exposicao_media_pct": 21.26,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000802,
+     0.000422
+    ],
+    "operacoes": 149,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.76665,
+    "percentil_controle_mesmo_giro": 0.743,
+    "queda_maxima_pct": -24.29,
+    "retorno_bruto_pct": 5.4248,
+    "retorno_pct": -15.5752
+   },
+   "sem_EINSTEIN": {
+    "controle_media_pct": -24.9484,
+    "custos_usd": 2159.58,
+    "exposicao_media_pct": 20.61,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000819,
+     0.000442
+    ],
+    "operacoes": 148,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.76145,
+    "percentil_controle_mesmo_giro": 0.729,
+    "queda_maxima_pct": -25.81,
+    "retorno_bruto_pct": 5.1297,
+    "retorno_pct": -15.7574
+   },
+   "sem_LEVELS": {
+    "controle_media_pct": -24.4717,
+    "custos_usd": 1941.26,
+    "exposicao_media_pct": 20.35,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.00094,
+     0.000366
+    ],
+    "operacoes": 137,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.82743,
+    "percentil_controle_mesmo_giro": 0.646,
+    "queda_maxima_pct": -29.82,
+    "retorno_bruto_pct": -2.3818,
+    "retorno_pct": -20.4814
+   },
+   "sem_NEURAL": {
+    "controle_media_pct": -14.2529,
+    "custos_usd": 1285.06,
+    "exposicao_media_pct": 14.01,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000257,
+     0.000778
+    ],
+    "operacoes": 78,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.17836,
+    "percentil_controle_mesmo_giro": 0.955,
+    "queda_maxima_pct": -13.92,
+    "retorno_bruto_pct": 30.2281,
+    "retorno_pct": 15.8489
+   },
+   "sem_TREND": {
+    "controle_media_pct": -7.9732,
+    "custos_usd": 636.98,
+    "exposicao_media_pct": 13.07,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.000228,
+     0.001067
+    ],
+    "operacoes": 36,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.13437,
+    "percentil_controle_mesmo_giro": 0.954,
+    "queda_maxima_pct": -16.17,
+    "retorno_bruto_pct": 31.0517,
+    "retorno_pct": 24.1626
+   },
+   "sem_VISION": {
+    "controle_media_pct": -23.4496,
+    "custos_usd": 1970.59,
+    "exposicao_media_pct": 18.68,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001025,
+     0.000527
+    ],
+    "operacoes": 134,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.77105,
+    "percentil_controle_mesmo_giro": 0.635,
+    "queda_maxima_pct": -33.26,
+    "retorno_bruto_pct": -2.2095,
+    "retorno_pct": -19.5805
+   },
+   "sem_VOLUME": {
+    "controle_media_pct": -29.0885,
+    "custos_usd": 1911.56,
+    "exposicao_media_pct": 47.76,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001381,
+     0.001463
+    ],
+    "operacoes": 114,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.45971,
+    "percentil_controle_mesmo_giro": 0.894,
+    "queda_maxima_pct": -40.38,
+    "retorno_bruto_pct": 13.2869,
+    "retorno_pct": -3.9541
+   },
+   "solo_EINSTEIN": {
+    "controle_media_pct": -3.0624,
+    "custos_usd": 68.87,
+    "exposicao_media_pct": 38.36,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001315,
+     0.001395
+    ],
+    "operacoes": 4,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.46711,
+    "percentil_controle_mesmo_giro": 0.583,
+    "queda_maxima_pct": -43.3,
+    "retorno_bruto_pct": -2.4838,
+    "retorno_pct": -3.0672
+   },
+   "solo_LEVELS": {
+    "controle_media_pct": -5.9399,
+    "custos_usd": 269.51,
+    "exposicao_media_pct": 42.43,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.00134,
+     0.001102
+    ],
+    "operacoes": 18,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.60188,
+    "percentil_controle_mesmo_giro": 0.452,
+    "queda_maxima_pct": -41.03,
+    "retorno_bruto_pct": -13.3988,
+    "retorno_pct": -15.524
+   },
+   "solo_NEURAL": {
+    "controle_media_pct": -31.2921,
+    "custos_usd": 1945.65,
+    "exposicao_media_pct": 47.76,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001879,
+     0.000655
+    ],
+    "operacoes": 133,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.84423,
+    "percentil_controle_mesmo_giro": 0.377,
+    "queda_maxima_pct": -56.25,
+    "retorno_bruto_pct": -27.1202,
+    "retorno_pct": -40.2228
+   },
+   "solo_TREND": {
+    "controle_media_pct": -49.7508,
+    "custos_usd": 3702.37,
+    "exposicao_media_pct": 49.83,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.002101,
+     0.000539
+    ],
+    "operacoes": 329,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.88742,
+    "percentil_controle_mesmo_giro": 0.693,
+    "queda_maxima_pct": -48.13,
+    "retorno_bruto_pct": -10.2429,
+    "retorno_pct": -45.2045
+   },
+   "solo_VISION": {
+    "controle_media_pct": -21.7857,
+    "custos_usd": 868.01,
+    "exposicao_media_pct": 48.66,
+    "ic95_retorno_medio_diario_vs_caixa": [
+     -0.001951,
+     0.001068
+    ],
+    "operacoes": 59,
+    "p_holm_familia_da_ablacao": 1.0,
+    "p_unilateral_vs_caixa": 0.67906,
+    "percentil_controle_mesmo_giro": 0.406,
+    "queda_maxima_pct": -49.56,
+    "retorno_bruto_pct": -22.6366,
+    "retorno_pct": -29.1817
+   },
+   "solo_VOLUME": {
+    "controle_media_pct": null,
+    "custos_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "operacoes": 0,
+    "percentil_controle_mesmo_giro": null,
+    "queda_maxima_pct": 0.0,
+    "retorno_bruto_pct": 0.0,
+    "retorno_pct": 0.0
+   }
+  },
+  "contribuicao_por_agente": {
+   "EINSTEIN": {
+    "contribuicao_bruta_pp": 0.2951,
+    "contribuicao_liquida_pp": 0.1822,
+    "delta_operacoes": 1,
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)"
+   },
+   "LEVELS": {
+    "contribuicao_bruta_pp": 7.8066,
+    "contribuicao_liquida_pp": 4.9062,
+    "delta_operacoes": 12,
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)"
+   },
+   "NEURAL": {
+    "contribuicao_bruta_pp": -24.8033,
+    "contribuicao_liquida_pp": -31.4241,
+    "delta_operacoes": 71,
+    "leitura": "não melhora o líquido"
+   },
+   "TREND": {
+    "contribuicao_bruta_pp": -25.6269,
+    "contribuicao_liquida_pp": -39.7378,
+    "delta_operacoes": 113,
+    "leitura": "não melhora o líquido"
+   },
+   "VISION": {
+    "contribuicao_bruta_pp": 7.6343,
+    "contribuicao_liquida_pp": 4.0053,
+    "delta_operacoes": 15,
+    "leitura": "melhora o líquido e o bruto (efeito de sinal)"
+   },
+   "VOLUME": {
+    "contribuicao_bruta_pp": -7.8621,
+    "contribuicao_liquida_pp": -11.6211,
+    "delta_operacoes": 35,
+    "leitura": "não melhora o líquido"
+   }
+  },
+  "n_variantes_na_familia": 12,
+  "rotulo": "REAL: sinais determinísticos históricos (sem IA); exploratório",
+  "vozes": [
+   "TREND",
+   "VOLUME",
+   "EINSTEIN",
+   "NEURAL",
+   "LEVELS",
+   "VISION"
+  ]
+ },
+ "contrato_exportacao_oraculo_magnus": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+   "agente": {
+    "enum": [
+     "ORACLE",
+     "MAGNUS"
+    ],
+    "type": "string"
+   },
+   "ativo": {
+    "enum": [
+     "BTCUSDT",
+     "ETHUSDT"
+    ],
+    "type": "string"
+   },
+   "confianca": {
+    "maximum": 1,
+    "minimum": 0,
+    "type": "number"
+   },
+   "gravado_em_ms": {
+    "description": "quando o registro foi gravado; deve ser <= t_decisao_ms + 1 dia (prova de que não é retrospectivo)",
+    "type": "integer"
+   },
+   "t_decisao_ms": {
+    "description": "instante (UTC, ms) do FECHAMENTO diário em que o voto foi emitido; o voto só pode usar dados anteriores a ele",
+    "type": "integer"
+   },
+   "voto": {
+    "description": "0 abstém, 1 BUY, 2 WAIT",
+    "enum": [
+     0,
+     1,
+     2
+    ],
+    "type": "integer"
+   }
+  },
+  "required": [
+   "agente",
+   "ativo",
+   "t_decisao_ms",
+   "voto"
+  ],
+  "title": "VotoHistoricoDeAgente",
+  "type": "object"
+ },
+ "limite": "NEURAL reavaliado 1x/dia (campeonato/sinais.py); sinais horários reais reduzidos ao fechamento diário",
+ "n_dias": 654,
+ "pergunta": "melhoria líquida real ou só redução do nº de operações? (controle aleatório de mesmo giro; bruto = custo zero)",
+ "periodo": [
+  "2025-03-01",
+  "2026-12-14"
+ ],
+ "referencias_mesma_janela": {
+  "caixa_retorno_pct": 0.0,
+  "comprar_manter_50_50_retorno_pct": -42.378665
+ },
+ "sem_evidencia_historica_disponivel": [
+  "CHRONOS",
+  "MULTIVERSE",
+  "ATLAS",
+  "SENTINEL",
+  "GUARDIAN",
+  "CAPITAL",
+  "SHIELD"
+ ],
+ "sem_sinal_historico_nao_inventado": {
+  "MAGNUS": "depende de IA paga; sem sinal histórico; só contrato de exportação",
+  "ORACLE": "depende de IA paga; sem sinal histórico; só contrato de exportação"
+ }
+}
