@@ -11,11 +11,15 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/homologacao/baixa_frequencia"))
-import agentes as AG  # noqa: E402
-import dados as DD  # noqa: E402
-import estatistica as ES  # noqa: E402
-import estrategias as E  # noqa: E402
-import motor_bf as M  # noqa: E402
+import bf_agentes as AG  # noqa: E402
+import bf_estatistica as ES  # noqa: E402
+import bf_estrategias as E  # noqa: E402
+import bf_motor as M  # noqa: E402
+import importlib.util as _iu  # noqa: E402
+_spec = _iu.spec_from_file_location("bf_dados", ROOT / "research/homologacao/baixa_frequencia/dados.py")
+DD = _iu.module_from_spec(_spec)
+sys.modules["bf_dados"] = DD
+_spec.loader.exec_module(DD)
 
 DIA = 86_400_000
 T0 = 1_704_067_200_000          # 2024-01-01 00:00 UTC, segunda-feira

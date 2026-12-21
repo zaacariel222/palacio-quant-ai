@@ -11,12 +11,16 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
-import agentes as AG  # noqa: E402
-import analise as AN  # noqa: E402
-import dados as DD  # noqa: E402
-import estrategias as E  # noqa: E402
-import motor_bf as M  # noqa: E402
-import viabilidade as VB  # noqa: E402
+import bf_agentes as AG  # noqa: E402
+import bf_analise as AN  # noqa: E402
+import bf_estrategias as E  # noqa: E402
+import bf_motor as M  # noqa: E402
+import bf_viabilidade as VB  # noqa: E402
+import importlib.util as _iu  # noqa: E402
+_spec = _iu.spec_from_file_location("bf_dados", AQUI / "dados.py")
+DD = _iu.module_from_spec(_spec)
+sys.modules["bf_dados"] = DD
+_spec.loader.exec_module(DD)
 
 RAIZ = AQUI.parents[2]
 SAIDA = RAIZ / "docs/homologacao/dados"

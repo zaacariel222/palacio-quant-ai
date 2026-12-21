@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-import estatistica as ES
-import estrategias as E
-import motor_bf as M
+import bf_estatistica as ES
+import bf_estrategias as E
+import bf_motor as M
 
 CAPITAL = 10_000.0
 D0 = 30                                       # primeiro dia de decisão com 30 retornos disponíveis

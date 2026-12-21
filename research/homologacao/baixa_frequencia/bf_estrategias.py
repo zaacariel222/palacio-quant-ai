@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-import motor_bf as M
+import bf_motor as M
 
 JANELA_MOM = 30                 # H-LF1 (único parâmetro; não variado)
 JANELA_VOL = 20                 # H-LF2

@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-import estatistica as ES
-import estrategias as E
+import bf_estatistica as ES
+import bf_estrategias as E
 
 VOZES_COM_SINAL = ("TREND", "VOLUME", "EINSTEIN", "NEURAL")
 VOZES_EXTRAS_COM_SINAL = ("LEVELS", "VISION")
