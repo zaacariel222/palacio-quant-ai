@@ -162,3 +162,20 @@ def test_resumo_do_fundador_na_central_vem_do_estado_real_e_exige_token(tmp_path
     central = cliente.get("/api/central", headers=h).json()
     from palacio.resumo_fundador import resumo_fundador
     assert corpo == resumo_fundador(central)          # idêntico ao calculado sobre o que a Central informa
+
+
+def test_rotas_do_painel_servem_arquivo_ou_dizem_que_nao_existe(tmp_path):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from palacio.api import competencia
+    from palacio.api.app import create_app
+    assert competencia.carregar_arquivo("painel_agentes.json", tmp_path)["disponivel"] is False
+    (tmp_path / "x.json").write_text("{ruim", encoding="utf-8")
+    assert "ilegível" in competencia.carregar_arquivo("x.json", tmp_path)["motivo"]
+    (tmp_path / "ok.json").write_text('{"a": 1}', encoding="utf-8")
+    assert competencia.carregar_arquivo("ok.json", tmp_path) == {"disponivel": True, "origem": "config/ok.json", "a": 1}
+    service, _, _ = criar(tmp_path, str(tmp_path / "z.db"))
+    c = TestClient(create_app(service, token="t", start_worker=False))
+    for rota in ("/api/central/painel-agentes", "/api/central/estrategias"):
+        assert c.get(rota).status_code == 401
+        assert c.get(rota, headers={"authorization": "Bearer t"}).status_code == 200

@@ -24,6 +24,19 @@ def carregar(config: Path | None = None) -> dict:
     return {"disponivel": True, "simulado": False, "origem": "config/agentes_avaliacao.json", **dados}
 
 
+def carregar_arquivo(nome: str, config: Path | None = None) -> dict:
+    """Serve um arquivo JSON de config/ para o painel (somente leitura). Ausente/ilegível: diz isso, nunca preenche."""
+    pasta = Path(config or os.environ.get("PALACIO_CONFIG", "config"))
+    arquivo = pasta / nome
+    if not arquivo.is_file():
+        return {"disponivel": False, "motivo": f"{nome} não encontrado neste servidor", "simulado": False}
+    try:
+        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+    except ValueError as erro:
+        return {"disponivel": False, "motivo": f"arquivo ilegível: {type(erro).__name__}", "simulado": False}
+    return {"disponivel": True, "origem": f"config/{nome}", **(dados if isinstance(dados, dict) else {"itens": dados})}
+
+
 def add_competencia_routes(app, admin, svc=None) -> None:
     @app.get("/api/central/competencia")
     def competencia(principal=Depends(admin)):
@@ -36,3 +49,11 @@ def add_competencia_routes(app, admin, svc=None) -> None:
             from palacio.central import central
             from palacio.resumo_fundador import resumo_fundador
             return resumo_fundador(central(svc))
+
+    @app.get("/api/central/painel-agentes")
+    def painel_agentes(principal=Depends(admin)):
+        return carregar_arquivo("painel_agentes.json")
+
+    @app.get("/api/central/estrategias")
+    def estrategias(principal=Depends(admin)):
+        return carregar_arquivo("estrategias_avaliadas.json")
