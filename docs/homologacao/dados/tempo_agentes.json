@@ -1,0 +1,31 @@
+{
+ "ciclos": 3,
+ "ciclo_total_ms_medio": 117.8,
+ "ms_por_agente_trabalho_medio": {
+  "MULTIVERSE": 82.55,
+  "NEURAL": 28.47,
+  "ORACLE": 4.56,
+  "PULSE": 2.92,
+  "CHRONOS": 2.2,
+  "TREND": 0.87,
+  "ATLAS": 0.8,
+  "VISION": 0.64,
+  "VOLUME": 0.32,
+  "EINSTEIN": 0.24,
+  "SENTINEL": 0.13,
+  "STRATEGIST": 0.13,
+  "GUARDIAN": 0.12,
+  "LEVELS": 0.11,
+  "CAPITAL": 0.1,
+  "SUPERVISOR": 0.1,
+  "SHIELD": 0.09,
+  "CHALLENGER": 0.08,
+  "LEVIATHAN": 0.07,
+  "MACRO": 0.06,
+  "FLOW": 0.06,
+  "MAGNUS": 0.05,
+  "EXECUTOR": 0.05,
+  "AUDITOR": 0.05
+ },
+ "nota": "tempo do trabalho de cada agente dentro do ciclo (os de campo rodam em pool de threads, então a soma excede o tempo de parede); mercado falso, 1 ativo, sem IA"
+}

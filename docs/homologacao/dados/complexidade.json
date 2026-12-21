@@ -1,0 +1,552 @@
+{
+ "arquivos": 182,
+ "linhas": 24921,
+ "funcoes": 1602,
+ "por_pacote": {
+  "(raiz)": {
+   "arquivos": 25,
+   "linhas": 5157
+  },
+  "coletivo": {
+   "arquivos": 21,
+   "linhas": 2539
+  },
+  "exchange": {
+   "arquivos": 5,
+   "linhas": 2123
+  },
+  "mega_brain": {
+   "arquivos": 14,
+   "linhas": 2108
+  },
+  "resiliencia": {
+   "arquivos": 11,
+   "linhas": 1842
+  },
+  "cognicao": {
+   "arquivos": 13,
+   "linhas": 1339
+  },
+  "api": {
+   "arquivos": 6,
+   "linhas": 1120
+  },
+  "orchestrator": {
+   "arquivos": 8,
+   "linhas": 1108
+  },
+  "aprimoramento": {
+   "arquivos": 12,
+   "linhas": 1090
+  },
+  "verificacao": {
+   "arquivos": 11,
+   "linhas": 1030
+  },
+  "homologacao": {
+   "arquivos": 7,
+   "linhas": 919
+  },
+  "autonomo": {
+   "arquivos": 11,
+   "linhas": 871
+  },
+  "data": {
+   "arquivos": 6,
+   "linhas": 858
+  },
+  "ai": {
+   "arquivos": 3,
+   "linhas": 749
+  },
+  "sombra": {
+   "arquivos": 7,
+   "linhas": 635
+  },
+  "nucleo": {
+   "arquivos": 7,
+   "linhas": 293
+  },
+  "simulation": {
+   "arquivos": 2,
+   "linhas": 262
+  },
+  "quant": {
+   "arquivos": 4,
+   "linhas": 252
+  },
+  "risk": {
+   "arquivos": 4,
+   "linhas": 216
+  },
+  "protecao_nativa": {
+   "arquivos": 1,
+   "linhas": 181
+  },
+  "backtest": {
+   "arquivos": 2,
+   "linhas": 159
+  },
+  "agents": {
+   "arquivos": 2,
+   "linhas": 70
+  }
+ },
+ "maiores_modulos": [
+  {
+   "linhas": 1655,
+   "arquivo": "exchange/contas_testnet.py"
+  },
+  {
+   "linhas": 702,
+   "arquivo": "service.py"
+  },
+  {
+   "linhas": 696,
+   "arquivo": "desempenho_ia.py"
+  },
+  {
+   "linhas": 680,
+   "arquivo": "telegram_bot.py"
+  },
+  {
+   "linhas": 657,
+   "arquivo": "resiliencia/soak.py"
+  },
+  {
+   "linhas": 583,
+   "arquivo": "api/app.py"
+  },
+  {
+   "linhas": 563,
+   "arquivo": "ai/gateway.py"
+  },
+  {
+   "linhas": 442,
+   "arquivo": "orchestrator/pipeline.py"
+  },
+  {
+   "linhas": 364,
+   "arquivo": "homologacao/ambiente.py"
+  },
+  {
+   "linhas": 362,
+   "arquivo": "coletivo/avaliacao_agentes.py"
+  }
+ ],
+ "grupos_de_funcoes_duplicadas": [
+  [
+   {
+    "arquivo": "api/app.py",
+    "funcao": "auth_failed",
+    "linha": 105,
+    "nos_ast": 34
+   },
+   {
+    "arquivo": "api/testnet_rotas.py",
+    "funcao": "falhou",
+    "linha": 64,
+    "nos_ast": 34
+   }
+  ],
+  [
+   {
+    "arquivo": "verificacao/calculadora.py",
+    "funcao": "_decimal",
+    "linha": 171,
+    "nos_ast": 32
+   },
+   {
+    "arquivo": "verificacao/calculo_v2.py",
+    "funcao": "_dec",
+    "linha": 136,
+    "nos_ast": 30
+   }
+  ],
+  [
+   {
+    "arquivo": "autonomo/engenheiro.py",
+    "funcao": "patch",
+    "linha": 35,
+    "nos_ast": 27
+   },
+   {
+    "arquivo": "autonomo/engenheiro.py",
+    "funcao": "teste_de_reproducao",
+    "linha": 34,
+    "nos_ast": 36
+   }
+  ],
+  [
+   {
+    "arquivo": "autonomo/engenheiro.py",
+    "funcao": "sanitizar",
+    "linha": 20,
+    "nos_ast": 25
+   },
+   {
+    "arquivo": "resiliencia/segredos.py",
+    "funcao": "limpar",
+    "linha": 8,
+    "nos_ast": 25
+   }
+  ]
+ ],
+ "n_grupos_duplicados": 4,
+ "nomes_repetidos_em_3_ou_mais_modulos": {
+  "chat": [
+   "ai/gateway.py",
+   "api/app.py",
+   "telegram_bot.py"
+  ],
+  "ping": [
+   "ai/providers.py",
+   "events.py",
+   "store.py"
+  ],
+  "check": [
+   "api/app.py",
+   "data/validation.py",
+   "risk/engine.py"
+  ],
+  "portfolio": [
+   "api/app.py",
+   "api/compat.py",
+   "service.py"
+  ],
+  "wallet": [
+   "api/app.py",
+   "api/compat.py",
+   "service.py"
+  ],
+  "meetings": [
+   "api/app.py",
+   "api/compat.py",
+   "api/live.py"
+  ],
+  "macro": [
+   "api/app.py",
+   "data/intelligence.py",
+   "orchestrator/analysts.py"
+  ],
+  "carregar": [
+   "api/competencia.py",
+   "cognicao/analise_t.py",
+   "resiliencia/recuperacao.py"
+  ],
+  "historico": [
+   "api/testnet_rotas.py",
+   "coletivo/ciclo_aprendizado.py",
+   "coletivo/conhecimento.py",
+   "coletivo/diario.py"
+  ],
+  "limites": [
+   "api/testnet_rotas.py",
+   "coletivo/hierarquia.py",
+   "exchange/contas_testnet.py",
+   "homologacao/cenarios.py"
+  ],
+  "retomar": [
+   "api/testnet_rotas.py",
+   "contas.py",
+   "exchange/contas_testnet.py"
+  ],
+  "reconciliar": [
+   "api/testnet_rotas.py",
+   "exchange/contas_testnet.py",
+   "nucleo/execucao.py",
+   "protecao_nativa/__init__.py"
+  ],
+  "_numero": [
+   "aprimoramento/agentes_q.py",
+   "cognicao/assistente_t.py",
+   "verificacao/coerencia.py"
+  ],
+  "_ajustar": [
+   "aprimoramento/neural_v2.py",
+   "contas.py",
+   "exchange/contas_testnet.py"
+  ],
+  "analisar": [
+   "aprimoramento/neural_v2.py",
+   "aprimoramento/neural_v3.py",
+   "cognicao/analise_t.py",
+   "cognicao/graders.py",
+   "mega_brain/oracle_otimizado.py",
+   "verificacao/calibracao.py",
+   "verificacao/independencia.py"
+  ],
+  "fechar": [
+   "aprimoramento/office_s.py",
+   "homologacao/ambiente.py",
+   "sombra/motor.py"
+  ],
+  "executar": [
+   "autonomo/limites.py",
+   "cognicao/pago_t.py",
+   "exchange/cli.py",
+   "exchange/contas_testnet.py",
+   "nucleo/execucao.py"
+  ],
+  "_alertar": [
+   "autonomo/operacional.py",
+   "exchange/contas_testnet.py",
+   "homologacao/ambiente.py",
+   "resiliencia/laboratorio_falhas.py"
+  ],
+  "passo": [
+   "autonomo/operacional.py",
+   "resiliencia/soak.py",
+   "vigia_trabalhador.py"
+  ],
+  "_linhas": [
+   "autonomo/revisor.py",
+   "cognicao/pago_t.py",
+   "coletivo/memoria.py"
+  ],
+  "revisar": [
+   "autonomo/revisor.py",
+   "coletivo/conhecimento.py",
+   "verificacao/revisor.py"
+  ],
+  "escrever": [
+   "autonomo/sandbox.py",
+   "sombra/motor.py",
+   "sombra/relatorio.py"
+  ],
+  "ler": [
+   "autonomo/sandbox.py",
+   "coletivo/cenarios_mercado.py",
+   "homologacao/protocolo.py",
+   "sombra/cli.py",
+   "sombra/motor.py"
+  ],
+  "avaliar": [
+   "autonomo/sandbox.py",
+   "coletivo/fichas.py",
+   "mega_brain/centro_treinamento.py",
+   "nucleo/mercado.py",
+   "resiliencia/soak.py",
+   "sombra/recursos.py",
+   "verificacao/matematica.py",
+   "verificacao/protocolo.py"
+  ],
+  "verificar": [
+   "backup_contas.py",
+   "mega_brain/supervisor_saude.py",
+   "resiliencia/supervisor_independente.py",
+   "sombra/bloqueio.py",
+   "sombra/motor.py",
+   "telegram_bot.py",
+   "verificacao/coerencia.py"
+  ],
+  "_hash": [
+   "central.py",
+   "coletivo/conhecimento.py",
+   "sombra/motor.py"
+  ],
+  "estado": [
+   "cognicao/assistente_t.py",
+   "exchange/contas_testnet.py",
+   "mega_brain/oracle_otimizado.py",
+   "resiliencia/monitor.py",
+   "resiliencia/recuperacao.py"
+  ],
+  "_num": [
+   "cognicao/bateria_t.py",
+   "cognicao/graders.py",
+   "telegram_bot.py"
+  ],
+  "gerar": [
+   "cognicao/itens.py",
+   "coletivo/academia.py",
+   "relatorio_manha.py"
+  ],
+  "brier": [
+   "cognicao/metricas.py",
+   "mega_brain/avaliacao.py",
+   "verificacao/calibracao.py"
+  ],
+  "holm": [
+   "cognicao/metricas.py",
+   "coletivo/comparacao_memoria.py",
+   "mega_brain/pesquisa.py"
+  ],
+  "resumo": [
+   "cognicao/metricas.py",
+   "exchange/contas_testnet.py",
+   "incidentes.py",
+   "resiliencia/laboratorio_falhas.py"
+  ],
+  "registrar": [
+   "cognicao/pago_t.py",
+   "coletivo/memoria_erros.py",
+   "exchange/contas_testnet.py",
+   "mega_brain/oracle_otimizado.py",
+   "nucleo/auditoria.py",
+   "resiliencia/oracle_blindado.py"
+  ],
+  "classificar": [
+   "coletivo/aprendizado.py",
+   "coletivo/memoria_tarefas.py",
+   "mega_brain/triagem_local.py"
+  ],
+  "ciclo": [
+   "coletivo/aprendizado.py",
+   "homologacao/ambiente.py",
+   "resiliencia/alertas.py",
+   "sombra/motor.py",
+   "telegram_bot.py"
+  ],
+  "integra": [
+   "coletivo/ciclo_aprendizado.py",
+   "coletivo/conhecimento.py",
+   "coletivo/memoria.py"
+  ],
+  "exportar": [
+   "coletivo/ciclo_aprendizado.py",
+   "mega_brain/oracle_otimizado.py",
+   "resiliencia/oracle_blindado.py",
+   "sombra/livro.py"
+  ],
+  "_gravar": [
+   "coletivo/conhecimento.py",
+   "protecao_nativa/__init__.py",
+   "store.py"
+  ],
+  "deliberar": [
+   "coletivo/conselho.py",
+   "coletivo/conselho_t.py",
+   "mega_brain/conselho.py"
+  ],
+  "execute": [
+   "coletivo/diario.py",
+   "db.py",
+   "homologacao/ambiente.py",
+   "orchestrator/pipeline.py",
+   "simulation/broker.py"
+  ],
+  "resolver": [
+   "coletivo/fluxo.py",
+   "mega_brain/memoria.py",
+   "resiliencia/soak.py"
+  ],
+  "montar": [
+   "coletivo/painel.py",
+   "mega_brain/painel.py",
+   "orchestrator/dossie.py"
+  ],
+  "rodar": [
+   "coletivo/replay.py",
+   "homologacao/matriz.py",
+   "mega_brain/evolucao.py",
+   "resiliencia/laboratorio_falhas.py",
+   "resiliencia/soak.py",
+   "telegram_bot.py"
+  ],
+  "stop": [
+   "data/stream.py",
+   "events.py",
+   "service.py"
+  ],
+  "validar": [
+   "exchange/cli.py",
+   "homologacao/ambiente.py",
+   "homologacao/protocolo.py",
+   "mega_brain/laboratorio.py",
+   "verificacao/validador.py"
+  ],
+  "_atualizar": [
+   "exchange/contas_testnet.py",
+   "mega_brain/oracle_otimizado.py",
+   "resiliencia/oracle_blindado.py"
+  ],
+  "_aplicar": [
+   "exchange/contas_testnet.py",
+   "protecao_nativa/__init__.py",
+   "verificacao/calculo_v2.py"
+  ],
+  "importar": [
+   "mega_brain/oracle_otimizado.py",
+   "resiliencia/oracle_blindado.py",
+   "sombra/livro.py"
+  ],
+  "decidir": [
+   "nucleo/carteira.py",
+   "resiliencia/soak.py",
+   "sombra/livro.py"
+  ],
+  "relatorio": [
+   "relatorio_diario.py",
+   "resiliencia/soak.py",
+   "sombra/relatorio.py"
+  ]
+ },
+ "tempo_importacao_ms_cumulativo": {
+  "palacio.coletivo.fichas": 427.7,
+  "palacio.service": 800.4,
+  "palacio.api.app": 1142.8,
+  "palacio.orchestrator.pipeline": 686.9,
+  "palacio.coletivo.ciclo_aprendizado": 142.4
+ },
+ "alcance_estatico": {
+  "raizes": [
+   "palacio.__main__",
+   "palacio.api.app",
+   "palacio.backup_contas",
+   "palacio.exchange.cli",
+   "palacio.orchestrator.pipeline",
+   "palacio.relatorio_diario",
+   "palacio.relatorio_manha",
+   "palacio.service",
+   "palacio.sombra.cli",
+   "palacio.telegram_bot",
+   "palacio.vigia_trabalhador"
+  ],
+  "modulos": 182,
+  "nao_alcancados": 69,
+  "linhas_nao_alcancadas": 8615,
+  "por_pacote": {
+   "coletivo": {
+    "modulos": 20,
+    "linhas": 2535
+   },
+   "cognicao": {
+    "modulos": 12,
+    "linhas": 1338
+   },
+   "mega_brain": {
+    "modulos": 8,
+    "linhas": 1201
+   },
+   "verificacao": {
+    "modulos": 10,
+    "linhas": 1025
+   },
+   "resiliencia": {
+    "modulos": 3,
+    "linhas": 993
+   },
+   "aprimoramento": {
+    "modulos": 9,
+    "linhas": 839
+   },
+   "autonomo": {
+    "modulos": 3,
+    "linhas": 298
+   },
+   "homologacao": {
+    "modulos": 2,
+    "linhas": 256
+   },
+   "orchestrator": {
+    "modulos": 1,
+    "linhas": 109
+   },
+   "(raiz)": {
+    "modulos": 1,
+    "linhas": 21
+   }
+  }
+ }
+}
