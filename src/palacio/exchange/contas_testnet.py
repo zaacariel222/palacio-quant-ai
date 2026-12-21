@@ -45,7 +45,8 @@ def _instante_unico() -> str:
     with _TRAVA_INSTANTE:
         agora = utcnow()
         ultimo = _ULTIMO_INSTANTE[0]
-        if ultimo is not None and agora <= ultimo:
+        # só desempata quando o relógio não avançou (ou voltou poucos µs); um salto grande (relógio congelado/alterado) não vaza para o futuro
+        if ultimo is not None and agora <= ultimo and (ultimo - agora) < timedelta(seconds=1):
             agora = ultimo + timedelta(microseconds=1)
         _ULTIMO_INSTANTE[0] = agora
         return agora.isoformat()

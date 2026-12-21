@@ -512,3 +512,11 @@ def test_D9_ordens_mais_recente_primeiro_mesmo_com_relogio_sem_resolucao(api, sv
     ordens = conta.ordens()
     assert [o["origem"] for o in ordens][:2] == ["stop_loss", "conselho"]
     assert len({o["criada_em"] for o in ordens}) == len(ordens)   # instantes distintos
+
+
+def test_D9_instante_unico_nao_vaza_relogio_congelado_no_futuro():
+    from datetime import datetime, timedelta, timezone
+    from palacio.exchange import contas_testnet as CT
+    CT._ULTIMO_INSTANTE[0] = datetime.now(timezone.utc) + timedelta(days=400)     # resto de um teste com relógio congelado
+    depois = datetime.fromisoformat(CT._instante_unico())
+    assert depois < datetime.now(timezone.utc) + timedelta(seconds=5)
