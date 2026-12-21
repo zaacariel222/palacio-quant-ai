@@ -38,7 +38,7 @@ PROTEGIDOS = ("autonomo/niveis.py", "autonomo/revisor.py", "autonomo/parada.py",
               ".env", "credencia", "secret", "palacio/simulation/broker", "palacio/orchestrator/analysts.py",
               # B-1: o que move dinheiro, guarda contas/segredos, decide entrada ou publica código também é do fundador
               "palacio/exchange", "palacio/service", "palacio/contas", "palacio/auth", "palacio/orchestrator/pipeline",
-              "palacio/data/coerencia", "palacio/protecao_nativa", "palacio/store", "palacio/db.py", "palacio/custos",
+              "palacio/data/coerencia", "palacio/protecao_", "palacio/store", "palacio/db.py", "palacio/custos",
               "infra/", ".github/", "scripts/", "dockerfile", "docker-compose")
 
 
