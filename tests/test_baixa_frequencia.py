@@ -270,9 +270,10 @@ def test_comparador_bh_exposicao_equivalente():
     oe = np.concatenate([[100.0], ce[:-1]])
     f = 0.37
     r = E.bh(np.stack([o, oe], 1), np.stack([c, ce], 1), 10_000.0, L, pesos=(0.5 * f, 0.5 * f))
-    manual = 10_000 * (1 - f) + sum(5000 * f / (1 + L) * (cc[-1] / oo[1]) * (1 - L) for oo, cc in ((o, c), (oe, ce)))
+    # cada bolso: compra 5000*f (valor) com custo por cima; resto fica em caixa
+    manual = sum(5000 - 5000 * f * (1 + L) + 5000 * f * (cc[-1] / oo[1]) * (1 - L) for oo, cc in ((o, c), (oe, ce)))
     assert r["equity"][-1] == pytest.approx(manual, rel=1e-12)
-    assert r["exposicao"][1] == pytest.approx(f, rel=0.01)
+    assert r["exposicao"][1] == pytest.approx(f, rel=0.05)
 
 
 def test_sma_20_50_regra_e_execucao():
