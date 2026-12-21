@@ -1,0 +1,88 @@
+{
+ "aviso": "Vereditos das pesquisas já executadas. NENHUMA estratégia aprovada. Resultados exploratórios: todo o histórico já foi consultado; só dados prospectivos (a partir de 2026-12-16) podem confirmar. Não é promessa de rentabilidade.",
+ "aprovadas": [],
+ "estrategias": [
+  {
+   "id": "LF1",
+   "nome": "H-LF1 TSMOM 30 dias (long/caixa)",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "retorno_liquido_pct_historico": 4629.9,
+   "queda_maxima_pct": -49.1,
+   "operacoes": 219,
+   "origem": "docs/homologacao/GROK_RESEARCH_HANDOFF.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "LF2",
+   "nome": "H-LF2 controle de volatilidade",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "retorno_liquido_pct_historico": 1569.3,
+   "queda_maxima_pct": -33.9,
+   "operacoes": 219,
+   "origem": "docs/homologacao/GROK_RESEARCH_HANDOFF.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "LF3",
+   "nome": "H-LF3 rotação lenta BTC/ETH/caixa",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "retorno_liquido_pct_historico": 5222.0,
+   "queda_maxima_pct": -55.5,
+   "operacoes": 70,
+   "origem": "docs/homologacao/GROK_RESEARCH_HANDOFF.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "M52",
+   "nome": "M5-2 momentum ponderado por volume",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "p_holm_vs_bh_equivalente": 0.22,
+   "origem": "docs/homologacao/RENTABILIDADE_M5.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "M53",
+   "nome": "M5-3 TSMOM + reversão 5d",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "p_holm_vs_bh_equivalente": 0.702,
+   "origem": "docs/homologacao/RENTABILIDADE_M5.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "M54",
+   "nome": "M5-4 funding como filtro",
+   "veredito": "REPROVADA",
+   "criterios_reprovados": [
+    "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa"
+   ],
+   "p_holm_vs_bh_equivalente": 0.612,
+   "origem": "docs/homologacao/RENTABILIDADE_M5.md",
+   "tipo": "exploratório (histórico já consultado)"
+  },
+  {
+   "id": "SISTEMA_ORIGINAL",
+   "nome": "Sistema oficial (429 operações, 2025–2026, simulação)",
+   "veredito": "REPROVADA",
+   "resultado_liquido_usd": -743.51,
+   "resultado_bruto_usd": -135.58,
+   "custos_usd": 607.93,
+   "origem": "docs/homologacao/DECOMPOSICAO_CAUSAL.md",
+   "tipo": "histórico real da simulação"
+  }
+ ]
+}
