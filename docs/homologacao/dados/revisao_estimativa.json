@@ -1,0 +1,118 @@
+{
+ "formula": "T_anos = ((z_{1-alpha} + z_{poder}) / SR_anual)^2   (retornos i.i.d. normais; poder 80%)",
+ "origem_do_10_5": {
+  "sr": 1.0,
+  "alpha": "0,05/6 (Holm, 6 testes, unilateral)",
+  "anos": 10.47
+ },
+ "hipoteses": [
+  "retornos diários i.i.d.",
+  "Sharpe verdadeiro constante (estacionariedade)",
+  "normalidade (sem caudas pesadas)",
+  "teste unilateral H0: SR = 0",
+  "poder 80%",
+  "sem custo de seleção entre estratégias (esse vem do Sharpe deflacionado)"
+ ],
+ "tabela_anos_iid": {
+  "SR=0.5": {
+   "alpha_0,05": 24.73,
+   "alpha_Holm6": 41.88
+  },
+  "SR=0.75": {
+   "alpha_0,05": 10.99,
+   "alpha_Holm6": 18.61
+  },
+  "SR=1.0": {
+   "alpha_0,05": 6.18,
+   "alpha_Holm6": 10.47
+  },
+  "SR=1.25": {
+   "alpha_0,05": 3.96,
+   "alpha_Holm6": 6.7
+  },
+  "SR=1.5": {
+   "alpha_0,05": 2.75,
+   "alpha_Holm6": 4.65
+  },
+  "SR=2.0": {
+   "alpha_0,05": 1.55,
+   "alpha_Holm6": 2.62
+  }
+ },
+ "momentos_amostrais_retornos_diarios_buy_hold": {
+  "BTCUSDT": {
+   "n_dias": 2904,
+   "anos": 7.96,
+   "primeiro_dia_ms": 1546300800000,
+   "ultimo_dia_ms": 1797206400000,
+   "assimetria": -0.378,
+   "curtose": 14.449,
+   "autocorr_lag1": -0.0598
+  },
+  "ETHUSDT": {
+   "n_dias": 2904,
+   "anos": 7.96,
+   "primeiro_dia_ms": 1546300800000,
+   "ultimo_dia_ms": 1797206400000,
+   "assimetria": -0.159,
+   "curtose": 11.493,
+   "autocorr_lag1": -0.0733
+  }
+ },
+ "com_caudas_e_autocorrelacao_BTC": {
+  "SR=0.5": {
+   "anos_mertens_holm6": 42.39,
+   "anos_mertens_e_autocorr_holm6": 42.39
+  },
+  "SR=1.0": {
+   "anos_mertens_holm6": 10.77,
+   "anos_mertens_e_autocorr_holm6": 10.77
+  },
+  "SR=1.5": {
+   "anos_mertens_holm6": 4.89,
+   "anos_mertens_e_autocorr_holm6": 4.89
+  },
+  "SR=2.0": {
+   "anos_mertens_holm6": 2.82,
+   "anos_mertens_e_autocorr_holm6": 2.82
+  }
+ },
+ "historico_local_anos": 7.96,
+ "sharpe_minimo_detectavel_com_historico_local": {
+  "alpha_0,05": 0.88,
+  "alpha_Holm6": 1.15
+ },
+ "sharpe_a_superar_por_acaso_do_melhor_de_N": {
+  "N=6|0.5anos": 1.84,
+  "N=6|2anos": 0.92,
+  "N=6|8anos": 0.46,
+  "N=145|0.5anos": 3.76,
+  "N=145|2anos": 1.88,
+  "N=145|8anos": 0.94,
+  "N=300|0.5anos": 4.09,
+  "N=300|2anos": 2.05,
+  "N=300|8anos": 1.02
+ },
+ "correlacao_entre_ativos": {
+  "2_ativos_rho_0.5": 1.33,
+  "2_ativos_rho_0.7": 1.18,
+  "2_ativos_rho_0.85": 1.08,
+  "8_ativos_rho_0.5": 1.78,
+  "8_ativos_rho_0.7": 1.36,
+  "8_ativos_rho_0.85": 1.15
+ },
+ "o_que_NAO_reduz_o_tempo": [
+  "aumentar a frequência dos dados (a precisão do Sharpe depende dos ANOS, não do nº de candles: a variância de SR^ é ~ 1/T_anos)",
+  "empilhar ativos muito correlacionados (BTC/ETH: ver n_efetivo)",
+  "afrouxar alpha, poder ou o número de testes declarados"
+ ],
+ "alternativas_legitimas": [
+  "usar TODA a história pública disponível (a local já cobre 2019-2026; fontes anteriores a 2017 são outro mercado: NÃO VERIFICADO)",
+  "testar efeitos MAIORES (Sharpe >= ~1,15 já é detectável com ~8 anos)",
+  "testes sequenciais (SPRT/alpha-spending) para PARAR cedo se o efeito for grande, mantendo o erro tipo I",
+  "modelo hierárquico/bayesiano com a priori cética (encolhe o Sharpe observado; não aprova mais rápido)",
+  "estratificar por regime sem somar p-valores: cada regime tem T menor, logo menos poder",
+  "painel de ativos com N_efetivo declarado, sem contar ativos correlacionados como independentes",
+  "testar também no período prospectivo reservado (único dado realmente limpo), acumulando o tempo"
+ ]
+}
