@@ -1,2 +1,4 @@
 research/fase062/data/** -text
 infra/backup_externo_vps.sh text eol=lf
+research/homologacao/prospectivo/protocolo_prospectivo.json text eol=lf
+research/homologacao/prospectivo/protocolo_prospectivo.sha256 text eol=lf

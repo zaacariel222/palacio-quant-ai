@@ -1,0 +1,175 @@
+{
+ "acompanhamento_dias_de_simulacao": [
+  30,
+  60,
+  90
+ ],
+ "advertencia": "Os pontos de 30, 60 e 90 dias NÃO são evidência estatística suficiente: são pontos de acompanhamento (monitorar falhas, reprovar cedo). Aprovação só na avaliação confirmatória, com no mínimo 365 dias de simulação, e mesmo assim só como candidata a sombra/produção sob autorização do fundador.",
+ "benchmarks": [
+  "caixa",
+  "bh_50_50",
+  "bh_exposicao_equivalente",
+  "controle_aleatorio_giro"
+ ],
+ "criterios_aprovacao": {
+  "confirmatorio": [
+   "1 retorno líquido composto > 0 (oficial)",
+   "2 limite inferior do IC95% da diferença contra B&H de exposição equivalente > 0 e p de Holm < 0,05 contra o caixa",
+   "3 queda máxima <= a do B&H 50/50",
+   "4 retorno > 0 no cenário elevado",
+   "5 >= 60% dos blocos trimestrais positivos e >= 2 de 3 tercis de volatilidade positivos",
+   "6 percentil >= 95 no controle aleatório de giro equivalente"
+  ],
+  "dias_minimos_confirmatorio": 365,
+  "familia_confirmatoria": "5 estratégias x {caixa, B&H equivalente} = 10 testes (Holm); Sharpe deflacionado com N = 164 e sensibilidade 300",
+  "marcos_30_60_90": "nunca aprovam; só INCONCLUSIVO ou SINAL DE REPROVAÇÃO PRECOCE (a partir de 60 dias, limite superior do IC95% do retorno diário médio contra o caixa < 0)"
+ },
+ "custos": {
+  "estresse": {
+   "slippage": 0.002,
+   "taxa": 0.0015
+  },
+  "oficial": {
+   "slippage": 0.0005,
+   "taxa": 0.001
+  },
+  "slippage": "estimado (premissa)",
+  "taxa": "observada (tabela pública)"
+ },
+ "dados": {
+  "arquivo": "local, fora do git, append-only com hash encadeado",
+  "ativos": [
+   "BTCUSDT",
+   "ETHUSDT"
+  ],
+  "coleta": "manual, sob demanda do operador, somente leitura, nunca agendada, nunca na VPS",
+  "tipo": "candles diários spot FECHADOS UTC"
+ },
+ "estatistica": {
+  "alpha_familia": 0.05,
+  "bootstrap": {
+   "bloco_medio": 20,
+   "reamostragens": 5000,
+   "tipo": "estacionário"
+  },
+  "controle_aleatorio": {
+   "semente": 20261222,
+   "trajetorias": 1000
+  },
+  "holm_testes": 6,
+  "n_testes_sharpe_deflacionado": [
+   154,
+   300
+  ],
+  "semente": 20261222,
+  "unilateral": true
+ },
+ "estrategias": {
+  "H-LF1": {
+   "parametros": {
+    "janela_momentum": 30
+   },
+   "regra": "por bolso (50/50 BTC/ETH): comprado se close[d]/close[d-30]-1 > 0, senão caixa"
+  },
+  "H-LF2": {
+   "parametros": {
+    "alvo_vol": 0.4,
+    "banda": 0.1,
+    "janela_momentum": 30,
+    "janela_vol": 20
+   },
+   "regra": "H-LF1 com tamanho min(1, 0,40/vol20 anualizada), banda 10 pp"
+  },
+  "H-LF3": {
+   "parametros": {
+    "histerese": 0.05,
+    "janela_momentum": 30
+   },
+   "regra": "rotação BTC/ETH/caixa às segundas, histerese 5 pp, capital único"
+  },
+  "HF-2": {
+   "estado": "NÃO IMPLEMENTADA no avaliador; congelada só por referência",
+   "regra": "pré-registrada em TRES_HIPOTESES_FINANCEIRAS.md (EWMA, meta 40%, saída a 120%, banda 25%)"
+  },
+  "M5-2": {
+   "parametros": {
+    "janela": 30
+   },
+   "regra": "comprado se a média dos retornos de 30 dias ponderada pelo volume do dia > 0"
+  },
+  "M5-3": {
+   "parametros": {
+    "janela_momentum": 30,
+    "janela_reversao": 5,
+    "peso_momentum": 0.5,
+    "peso_reversao": 0.5
+   },
+   "regra": "posição = 0,5*[ret30>0] + 0,5*[ret5<0]"
+  },
+  "M5-4": {
+   "estado": "NÃO AVALIADO nos marcos: exige coleta de funding",
+   "parametros": {
+    "limiar_funding": 0.0003
+   },
+   "regra": "H-LF1 com bloqueio se funding médio de 7 dias > 0,03% por 8 h"
+  }
+ },
+ "execucao": "sinal no fechamento de d; ordem na abertura de d+1; spot, sem alavancagem, sem venda a descoberto; US$ 10.000 simulados; encerramento final com custo",
+ "janela": {
+  "aquecimento_dias": 30,
+  "inicio_open_time_ms": 1797379200000,
+  "inicio_utc": "2026-12-16T00:00:00Z",
+  "nota": "marcos contados em dias de SIMULAÇÃO após 30 dias de aquecimento dos sinais, todos dentro do arquivo prospectivo (61, 91 e 121 candles por ativo); nenhum dado anterior a 2026-12-16 entra nos sinais"
+ },
+ "poder": {
+  "dias_para_sharpe_1_com_80pct_de_poder": 3821.2,
+  "pontos": [
+   {
+    "dias": 30,
+    "poder_por_sharpe_verdadeiro": {
+     "0.5": 0.012204,
+     "1.0": 0.017546,
+     "2.0": 0.034334,
+     "3.0": 0.062526
+    },
+    "sharpe_minimo_detectavel_80pct": 11.286
+   },
+   {
+    "dias": 60,
+    "poder_por_sharpe_verdadeiro": {
+     "0.5": 0.014217,
+     "1.0": 0.023376,
+     "2.0": 0.0567,
+     "3.0": 0.119468
+    },
+    "sharpe_minimo_detectavel_80pct": 7.9804
+   },
+   {
+    "dias": 90,
+    "poder_por_sharpe_verdadeiro": {
+     "0.5": 0.015949,
+     "1.0": 0.028887,
+     "2.0": 0.080629,
+     "3.0": 0.182921
+    },
+    "sharpe_minimo_detectavel_80pct": 6.516
+   }
+  ],
+  "premissas": [
+   "retornos diários i.i.d. normais (cripto tem caudas pesadas e clusters: poder real menor)",
+   "teste unilateral de Sharpe > 0 com alfa = 0,05/6 (Holm, pior caso do 1º passo)",
+   "Sharpe verdadeiro constante e conhecido",
+   "sem deflação por N testes (ela reduz ainda mais o poder)",
+   "o teste contra o B&H de exposição equivalente tem informação menor que o teste contra zero: estes valores são um TETO"
+  ]
+ },
+ "regras_de_risco": {
+  "acao_do_alerta": "apenas marcar a estratégia como EM OBSERVAÇÃO no relatório; nenhuma ação automática",
+  "alavancagem": 0,
+  "alerta_queda_maxima_pct": -30.0,
+  "chamadas_pagas": false,
+  "dinheiro_real": false,
+  "venda_a_descoberto": false
+ },
+ "versao": 1
+}
