@@ -7,14 +7,14 @@ from palacio.autonomo import candidata as CA, niveis as N
 from palacio.autonomo.engenheiro import Correcao, Engenheiro
 from palacio.autonomo.sandbox import CaminhoProibido
 
-from test_fase24o_autonomo import BOM, ERRO, PROJETO, REPRO, SEGREDO, GeradorSimulado
+from test_fase24o_autonomo import BOM, ENT_REV, ERRO, PROJETO, REPRO, SEGREDO, GeradorSimulado
 
 CASOS = ("calc.media([1, 2, 3])", "calc.validar(1)", "calc.media([])")
 
 
 def ciclo(arquivos=BOM, gerador=GeradorSimulado, registro=None, **kw):
     registro = registro or CA.RegistroCandidatas(clock=lambda: 1000.0)
-    return registro, CA.ciclo_completo(Engenheiro(gerador(arquivos, **kw)), registro, PROJETO, ERRO, CASOS)
+    return registro, CA.ciclo_completo(Engenheiro(gerador(arquivos, **kw)), registro, PROJETO, ERRO, CASOS, entradas=ENT_REV)
 
 
 def test_ciclo_completo_registra_candidata_aprovada_e_nao_aplica():
@@ -133,15 +133,16 @@ def test_B1_CORRIGIDO_niveis_protegido_agora_cobre_exchange_service_contas_auth_
         assert N.protegido(c) and CA.caminho_protegido(c)
 
 
-def test_achado_B2_teste_de_reproducao_em_caminho_protegido_derruba_o_engenheiro_com_excecao():
+def test_B2_CORRIGIDO_teste_de_reproducao_em_caminho_protegido_falha_fechado_sem_excecao():
     class G(GeradorSimulado):
         def teste_de_reproducao(self, e, c, a):
             return {"config/limites.yaml": "x"}
-    with pytest.raises(CaminhoProibido):                                   # falha fechada, mas como exceção não tratada
-        Engenheiro(G(BOM)).investigar(PROJETO, ERRO)
-    reg = CA.RegistroCandidatas()                                           # o ciclo completo NÃO trata a exceção: documentado
-    with pytest.raises(CaminhoProibido):
-        CA.ciclo_completo(Engenheiro(G(BOM)), reg, PROJETO, ERRO)
+    r = Engenheiro(G(BOM)).investigar(PROJETO, ERRO)
+    assert isinstance(r, str) and r.startswith("RECUSADO")
+    reg = CA.RegistroCandidatas()
+    r2 = CA.ciclo_completo(Engenheiro(G(BOM)), reg, PROJETO, ERRO, entradas=ENT_REV)
+    assert isinstance(r2, str) and r2.startswith("RECUSADO")
+    assert reg.db.execute("SELECT count(*) FROM candidatas").fetchone()[0] == 0
 
 
 def test_revisor_igual_ao_autor_e_recusado_no_registro():

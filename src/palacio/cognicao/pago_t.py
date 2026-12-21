@@ -4,8 +4,10 @@ O custo é recalculado a partir do `usage` devolvido pela API (não do estimado)
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.request
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -46,8 +48,12 @@ def custo_usd(entrada: int, saida: int, modelo: str = MODELO) -> float:
 
 
 def estimar_maximo(system: str, user: str, max_tokens: int = MAX_TOKENS) -> float:
-    """Pior caso: 1 token a cada 2 caracteres na entrada (conservador) + teto de saída inteiro."""
-    return custo_usd(int((len(system) + len(user)) / 2) + 20, max_tokens)
+    """Pior caso: 1 token por BYTE UTF-8 na entrada (limite superior real; a estimativa antiga de 1 token a cada 2 caracteres falhava com
+    texto não latino/emoji) + margem de envelope + teto de saída inteiro."""
+    return custo_usd(len((system + user).encode("utf-8")) + 64, max_tokens)
+
+
+_TRAVAS_PROCESSO: dict[str, threading.RLock] = {}
 
 
 @dataclass
@@ -61,16 +67,130 @@ class Guarda:
     teto_mes_total: float = 5.0
     margem_dia: float = 0.10                 # reserva para a produção crescer durante a execução
 
+    def _caminho_reservas(self) -> Path:
+        return self.livro.with_suffix(".reservas")
+
+    @contextmanager
+    def exclusivo(self):
+        """Exclusão entre threads E processos (arquivo de trava do SO). Dentro dele o saldo é sempre relido do disco: duas Guardas sobre o
+        mesmo livro (ou dois processos) não leem o mesmo saldo e não reservam o mesmo dinheiro duas vezes."""
+        self.livro.parent.mkdir(parents=True, exist_ok=True)
+        chave = str(self.livro.resolve())
+        tr = _TRAVAS_PROCESSO.setdefault(chave, threading.RLock())
+        with tr:
+            with self.livro.with_suffix(".lock").open("a+b") as f:
+                if os.name == "nt":
+                    import msvcrt
+                    f.seek(0)
+                    while True:
+                        try:
+                            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+                            break
+                        except OSError:
+                            continue
+                else:
+                    import fcntl
+                    fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+                try:
+                    yield
+                finally:
+                    if os.name == "nt":
+                        import msvcrt
+                        f.seek(0)
+                        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+    def _ler(self, caminho: Path) -> list[dict]:
+        return [json.loads(x) for x in caminho.read_text(encoding="utf-8").splitlines() if x.strip()] if caminho.exists() else []
+
+    def _sincronizar(self, caminho: Path, lista: list, chave: str) -> list:
+        """Incremental: o livro só cresce, então só se lê o que foi acrescentado desde a última leitura (por este ou por outro processo).
+        Arquivo menor que o já lido (truncado/isolado) = releitura completa. Só linhas COMPLETAS entram (a metade final espera a recuperação)."""
+        off = self._offsets.get(chave, 0)
+        tam = caminho.stat().st_size if caminho.exists() else 0
+        if tam < off:
+            lista.clear()
+            off = 0
+        if tam > off:
+            with caminho.open("rb") as f:
+                f.seek(off)
+                dados = f.read()
+            corte = dados.rfind(b"\n") + 1
+            for x in dados[:corte].decode("utf-8").splitlines():
+                if x.strip():
+                    lista.append(json.loads(x))
+            off += corte
+        self._offsets[chave] = off
+        return lista
+
+    @property
+    def _offsets(self) -> dict:
+        if getattr(self, "_off", None) is None:
+            self._off = {}
+        return self._off
+
     def _linhas(self):
-        """Lido do disco UMA vez por Guarda e depois mantido em memória (o livro só cresce por `registrar`)."""
+        """Mantido em memória e sincronizado de forma incremental com o disco; `reservar` e `registrar` sincronizam sob a trava."""
         if getattr(self, "_cache", None) is None:
-            self._cache = [json.loads(x) for x in self.livro.read_text(encoding="utf-8").splitlines() if x.strip()] if self.livro.exists() else []
-        return self._cache
+            self._cache = []
+        return self._sincronizar(self.livro, self._cache, "livro")
+
+    def _reservas(self) -> list[dict]:
+        if getattr(self, "_cache_res", None) is None:
+            self._cache_res = []
+        return self._sincronizar(self._caminho_reservas(), self._cache_res, "reservas")
+
+    def _reservas_abertas(self, linhas: list[dict], reservas: list[dict]) -> list[dict]:
+        """Reserva sem registro correspondente no livro = chamada que pode ter sido feita e cobrada e não foi gravada (queda, falha de
+        escrita, reinício no meio da chamada). Continua contando o custo MÁXIMO: nunca se esquece dinheiro possivelmente gasto."""
+        gravadas: dict[tuple, int] = {}
+        for r in linhas:
+            if r.get("status") != "pulado":
+                k = (r.get("agente"), r.get("chamada"))
+                gravadas[k] = gravadas.get(k, 0) + 1
+        abertas = []
+        for r in reservas:
+            k = (r["agente"], r["chamada"])
+            if r.get("cancelar"):                                  # só é gravado quando se PROVA que nada saiu para a rede (ex.: chave ausente)
+                for i, a in enumerate(abertas):
+                    if (a["agente"], a["chamada"]) == k:
+                        del abertas[i]
+                        break
+                continue
+            if gravadas.get(k, 0) > 0:
+                gravadas[k] -= 1
+            else:
+                abertas.append(r)
+        return abertas
 
     def gasto(self, dia: str | None = None) -> float:
-        return sum(r["custo_usd"] for r in self._linhas() if r.get("status") != "pulado" and (dia is None or r["dia"] == dia))
+        linhas = self._linhas()
+        base = sum(r["custo_usd"] for r in linhas if r.get("status") != "pulado" and (dia is None or r["dia"] == dia))
+        extra = sum(r["maximo"] for r in self._reservas_abertas(linhas, self._reservas()) if dia is None or r["dia"] == dia)
+        return base + extra
 
-    def reservar(self, maximo: float, dia: str) -> None:
+    def reservar(self, maximo: float, dia: str, agente: str = "?", chamada: str = "?") -> None:
+        """Atômico entre threads e processos: relê livro e reservas do disco, confere os tetos e GRAVA a reserva (fsync) antes de devolver.
+        Se não conseguir gravar, levanta exceção e a chamada paga NÃO acontece (falha fechada)."""
+        with self.exclusivo():
+            isolar_linha_incompleta(self.livro)
+            self._verificar_tetos(maximo, dia)
+            reg = {"dia": dia, "agente": agente, "chamada": chamada, "maximo": round(maximo, 10), "em": time.time()}
+            with self._caminho_reservas().open("a", encoding="utf-8") as f:
+                f.write(json.dumps(reg, ensure_ascii=False) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+
+    def cancelar_reserva(self, agente: str, chamada: str, dia: str) -> None:
+        with self.exclusivo():
+            with self._caminho_reservas().open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"dia": dia, "agente": agente, "chamada": chamada, "cancelar": True, "em": time.time()}) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+
+    def _verificar_tetos(self, maximo: float, dia: str) -> None:
         g_total, g_dia = self.gasto(), self.gasto(dia)
         if g_total + maximo > self.teto_avaliacao + 1e-12:
             raise LimiteExcedido(f"teto da avaliação: {g_total:.4f}+{maximo:.4f} > {self.teto_avaliacao}")
@@ -82,15 +202,17 @@ class Guarda:
             raise LimiteExcedido(f"limite mensal total: {self.producao_mes_usd:.4f}+{g_total:.4f}+{maximo:.4f} > {self.teto_mes_total}")
 
     def registrar(self, reg: dict) -> None:
-        self.livro.parent.mkdir(parents=True, exist_ok=True)
-        linhas = self._linhas()
-        reg = {**reg, "prev": linhas[-1]["hash"] if linhas else ""}
-        reg["hash"] = hashlib.sha256((reg["prev"] + json.dumps({k: v for k, v in reg.items() if k != "hash"}, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()
-        with self.livro.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(reg, ensure_ascii=False) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
-        linhas.append(reg)
+        with self.exclusivo():
+            self.livro.parent.mkdir(parents=True, exist_ok=True)
+            isolar_linha_incompleta(self.livro)
+            linhas = self._linhas()
+            reg = {**reg, "prev": linhas[-1]["hash"] if linhas else ""}
+            reg["hash"] = hashlib.sha256((reg["prev"] + json.dumps({k: v for k, v in reg.items() if k != "hash"}, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()
+            with self.livro.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(reg, ensure_ascii=False) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            self._linhas()                                       # incorpora a linha recém-gravada (e qualquer outra acrescentada por outro processo)
 
 
 def isolar_linha_incompleta(livro: Path) -> bool:
@@ -208,8 +330,9 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
                 if agora_dia != dia0:
                     return {"chamadas_nesta_execucao": n, "parou_por": f"virada de dia UTC ({dia0} -> {agora_dia}): o consumo da produção informado deixou de valer; informe os novos valores e retome",
                             "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
+                maximo_reservado = estimar_maximo(sistema, user)
                 try:
-                    guarda.reservar(estimar_maximo(sistema, user), dia0)
+                    guarda.reservar(maximo_reservado, dia0, ag, chamada)
                 except LimiteExcedido as e:
                     parou = str(e)
                     return {"chamadas_nesta_execucao": n, "parou_por": parou, "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
@@ -220,12 +343,16 @@ def executar(itens, guarda: Guarda, transporte, dia, agentes=AGENTES_IA, modelo:
                     reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "teto": MAX_TOKENS, "status": status, "texto": r["texto"], "entrada": r["entrada"], "saida": r["saida"],
                            "custo_usd": round(custo_usd(r["entrada"], r["saida"], modelo), 8), "latencia_s": round(relogio() - t0, 3), "stop": r.get("stop")}
                 except ChaveAusente:
+                    guarda.cancelar_reserva(ag, chamada, dia0)       # nada saiu para a rede: a reserva é devolvida
                     raise
                 except Exception as e:  # noqa: BLE001 — falha de rede/HTTP: pode ter sido cobrada; reserva o máximo no livro por prudência
                     reg = {"dia": dia0, "agente": ag, "chamada": chamada, "item": it.id, "modelo": modelo, "teto": MAX_TOKENS, "status": f"erro:{type(e).__name__}", "texto": "", "entrada": 0, "saida": 0,
                            "custo_usd": round(estimar_maximo(sistema, user), 8), "latencia_s": round(relogio() - t0, 3), "stop": None}
                 guarda.registrar(reg)
                 n += 1
+                if reg["custo_usd"] > maximo_reservado + 1e-12:     # o provedor cobrou mais que o máximo reservado: custo real fica no livro e a execução PARA
+                    return {"chamadas_nesta_execucao": n, "parou_por": f"cobrança acima do máximo reservado ({reg['custo_usd']:.6f} > {maximo_reservado:.6f}) em {ag} {chamada}: execução interrompida",
+                            "gasto_total_usd": round(guarda.gasto(), 6), "gasto_dia_usd": round(guarda.gasto(dia0), 6)}
                 if progresso:
                     progresso(n, ag, chamada, reg)
                 falhas_seguidas = falhas_seguidas + 1 if falhou(reg) else 0

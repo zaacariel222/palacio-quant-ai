@@ -79,7 +79,10 @@ class Engenheiro:
         comps = componentes(erro)
         # 1) reproduzir
         repro = self.gerador.teste_de_reproducao(erro_s, comps, dict(arquivos))
-        sb = Sandbox({**arquivos, **repro})
+        try:
+            sb = Sandbox({**arquivos, **repro})
+        except CaminhoProibido as e:                       # B-2: falha fechada com resultado explícito, nunca exceção
+            return f"RECUSADO: o teste de reprodução toca caminho proibido ({e}); nada foi executado nem proposto"
         try:
             antes = sb.testes()
         finally:

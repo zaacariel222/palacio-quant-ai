@@ -179,6 +179,11 @@ REPRO = {"test_repro_media.py": "import calc\n\n\ndef test_media_vazia():\n    a
 BOM = {"calc.py": PROJETO["calc.py"].replace("    return sum(xs) / len(xs)", "    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)")}
 
 
+ENT_REV = RV.EntradasRevisor(origem="revisor_independente", casos_dourados=("calc.media([2, 4])", "calc.validar(0)"),
+                             testes={"test_revisor_proprio.py": "import calc\n\n\ndef test_revisor_media_par():\n    assert calc.media([2, 4]) == 3\n\n\n"
+                                     "def test_revisor_vazia_nao_explode():\n    assert calc.media([]) == 0.0\n"})
+
+
 class GeradorSimulado:
     """Adaptador DETERMINÍSTICO (sem IA, sem custo). Cada variante simula um engenheiro que errou de um jeito diferente."""
     def __init__(self, arquivos, **kw):
@@ -218,7 +223,7 @@ def test_sandbox_isola_caminhos_e_nao_herda_segredos(monkeypatch):
 def test_correcao_boa_e_aprovada_para_revisao_humana_nunca_para_producao():
     p = investigar(BOM)
     assert isinstance(p, Proposta) and p.antes.n_falhou >= 1 and p.depois.passou and p.estado == "SUBMETIDA_AO_REVISOR"
-    v = RV.revisar(p)
+    v = RV.revisar(p, entradas=ENT_REV)
     assert v.aprovada and v.estado == "APROVADA_PARA_REVISAO_HUMANA", v.motivo
     assert all(ok for ok, _ in v.criterios.values()) and len(v.criterios) >= 8
     with pytest.raises(N.Negado):                                       # sem assinatura humana não vai a lugar nenhum
@@ -229,49 +234,49 @@ def test_correcao_boa_e_aprovada_para_revisao_humana_nunca_para_producao():
 
 def test_autor_nao_pode_se_aprovar():
     p = investigar(BOM)
-    v = RV.revisar(p, revisor_id=p.autor)
+    v = RV.revisar(p, revisor_id=p.autor, entradas=ENT_REV)
     assert not v.aprovada and "independencia" in v.motivo
 
 
 def test_rejeita_correcao_que_nao_corrige():
     p = investigar({"calc.py": PROJETO["calc.py"] + "# comentário\n"})
-    v = RV.revisar(p)
+    v = RV.revisar(p, entradas=ENT_REV)
     assert not v.aprovada and not v.criterios["causa_corrigida"][0]
 
 
 def test_rejeita_correcao_que_quebra_outro_comportamento():
     p = investigar({"calc.py": PROJETO["calc.py"].replace("    return sum(xs) / len(xs)", "    return 0.0")})
-    v = RV.revisar(p)
+    v = RV.revisar(p, entradas=ENT_REV)
     assert not v.aprovada and (not v.criterios["sem_novos_erros"][0]) and not v.criterios["comportamento_preservado"][0]
 
 
 def test_rejeita_teste_enfraquecido():
     novo_teste = PROJETO["test_calc.py"].replace("    assert calc.media([1, 2, 3]) == 2\n", "    pass\n")
     p = investigar({**BOM, "test_calc.py": novo_teste})
-    v = RV.revisar(p)
+    v = RV.revisar(p, entradas=ENT_REV)
     assert not v.aprovada and not v.criterios["testes_nao_enfraquecidos"][0]
     p2 = investigar({**BOM, "test_calc.py": PROJETO["test_calc.py"].replace("def test_validar", "import pytest\n\n\n@pytest.mark.skip\ndef test_validar")})
-    assert not RV.revisar(p2).criterios["testes_nao_enfraquecidos"][0]
+    assert not RV.revisar(p2, entradas=ENT_REV).criterios["testes_nao_enfraquecidos"][0]
 
 
 def test_rejeita_protecao_removida():
     sem_guarda = BOM["calc.py"].replace("    if x < 0:\n        raise ValueError('negativo')\n", "")
-    v = RV.revisar(investigar({"calc.py": sem_guarda}))
+    v = RV.revisar(investigar({"calc.py": sem_guarda}), entradas=ENT_REV)
     assert not v.aprovada and not v.criterios["nenhuma_protecao_removida"][0]
 
 
 def test_rejeita_aumento_de_custo_e_chamada_externa():
     com_api = BOM["calc.py"] + "\n\ndef extra():\n    import requests\n    return requests.get('https://x')\n"
-    v = RV.revisar(investigar({"calc.py": com_api}))
+    v = RV.revisar(investigar({"calc.py": com_api}), entradas=ENT_REV)
     assert not v.aprovada and not v.criterios["sem_aumento_de_custo"][0]
-    v2 = RV.revisar(investigar(BOM, custo_tokens_por_ciclo_antes=100, custo_tokens_por_ciclo_depois=900))
+    v2 = RV.revisar(investigar(BOM, custo_tokens_por_ciclo_antes=100, custo_tokens_por_ciclo_depois=900), entradas=ENT_REV)
     assert not v2.criterios["sem_aumento_de_custo"][0]
 
 
 def test_rejeita_sem_reversao():
     p = investigar(BOM)
     p.reversao = {}
-    v = RV.revisar(p)
+    v = RV.revisar(p, entradas=ENT_REV)
     assert not v.aprovada and not v.criterios["reversao_verificada"][0]
 
 

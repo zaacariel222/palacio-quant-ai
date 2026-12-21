@@ -39,6 +39,12 @@ _ULTIMO_INSTANTE: list = [None]
 _TRAVA_INSTANTE = threading.Lock()
 
 
+def _desempate(db) -> str:
+    """D-9 (reforço na consulta): critério de desempate para `ORDER BY criada_em DESC`, além do instante único por processo. Vários
+    processos no mesmo banco ainda poderiam empatar; a ordem física de inserção resolve (rowid no SQLite, ctid no PostgreSQL)."""
+    return "ctid" if getattr(db, "postgres", False) else "rowid"
+
+
 def _instante_unico() -> str:
     """D-9: criada_em estritamente crescente neste processo. Relógios de baixa resolução devolviam o mesmo instante para duas
     ordens seguidas e `ORDER BY criada_em DESC` ficava sem desempate (ordem indefinida). Não repete nem mascara: ordena."""
@@ -303,7 +309,7 @@ class ContaTestnet:
         """Com posição ou ordem em aberto, uma chave nova só entra se enxergar uma ordem que já conhecemos: a chave de
         outra conta responderia "não existe" para uma venda que foi feita."""
         row = self.store.db.execute("SELECT client_id, symbol, order_id FROM tn_ordens WHERE order_id IS NOT NULL "
-                                    "ORDER BY criada_em DESC LIMIT 1")
+                                    f"ORDER BY criada_em DESC, {_desempate(self.store.db)} DESC LIMIT 1")
         try:
             cid, symbol, order_id = row[0]
             mesma = client.ordem_por_id(symbol, order_id).get("clientOrderId") == cid
@@ -359,7 +365,7 @@ class ContaTestnet:
         if status:
             sql += f" WHERE status IN ({','.join('?' * len(status))})"
             params = status
-        rows = self.store.db.execute(sql + " ORDER BY criada_em DESC LIMIT ?", (*params, limit))
+        rows = self.store.db.execute(sql + f" ORDER BY criada_em DESC, {_desempate(self.store.db)} DESC LIMIT ?", (*params, limit))
         return [dict(zip(nomes, r)) for r in rows]
 
     def execucoes(self, limit: int = 500) -> list[dict]:
@@ -555,7 +561,7 @@ class ContaTestnet:
         chave_n = self._chave_tentativa = dedupe
         while True:  # cada tentativa pode ter sido gravada no formato atual ou no anterior à atualização
             row = self.store.db.execute("SELECT status, criada_em, client_id FROM tn_ordens WHERE client_id IN (?,?) "
-                                        "ORDER BY criada_em DESC LIMIT 1", (cid, _id_antigo(self.conta, chave_n)))
+                                        f"ORDER BY criada_em DESC, {_desempate(self.store.db)} DESC LIMIT 1", (cid, _id_antigo(self.conta, chave_n)))
             if not row:
                 break
             status, ultima, gravado = row[0]

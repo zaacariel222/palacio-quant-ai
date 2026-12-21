@@ -4,6 +4,7 @@ Sem chave e modelo configurados, o provedor fica DESCONECTADO. Nada é simulado.
 """
 import json
 import os
+import socket
 import urllib.error
 import urllib.request
 from typing import Callable, Mapping
@@ -59,7 +60,9 @@ def http_post(url: str, headers: dict, body: dict, timeout: float, sleep=None) -
                 continue
             raise AIError(f"HTTP {e.code}") from None
         except urllib.error.URLError as e:
-            if attempt == 0 and not isinstance(e.reason, TimeoutError) and "timed out" not in str(e.reason):
+            # Só se repete o que falhou ANTES de a requisição sair (DNS ou conexão recusada). Conexão fechada/reiniciada depois do envio pode
+            # já ter sido processada e cobrada: repetir cobraria duas vezes sobre uma reserva de uma (achado da Missão 2).
+            if attempt == 0 and isinstance(e.reason, (ConnectionRefusedError, socket.gaierror)):
                 sleep(2.0)
                 continue
             raise AIError(f"falha de rede ou resposta inválida: {type(e).__name__}") from None
