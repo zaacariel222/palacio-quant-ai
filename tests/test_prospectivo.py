@@ -204,7 +204,7 @@ def test_cli_nao_interativo_falha(tmp_path):
 def test_hash_do_protocolo_confere():
     SP.carregar_protocolo()                                         # levanta se o hash divergir
     esperado = SP.ARQ_HASH.read_text().split()[0]
-    assert esperado == hashlib.sha256(SP.ARQ_JSON.read_bytes()).hexdigest()
+    assert esperado == SP.hash_canonico(SP.ARQ_JSON.read_bytes())
 
 
 def test_protocolo_alterado_e_detectado(tmp_path):
