@@ -1,0 +1,888 @@
+{
+ "rotulo": "EXPLORATORIA; janela ja examinada; nao confirma hipotese",
+ "n_operacoes": 429,
+ "n_treino": 209,
+ "n_teste": 220,
+ "conferencia_preco_referencia_igual_fechamento_anterior": "429/429",
+ "liquido_total_usd": -743.51,
+ "liquido_treino_usd": -416.39,
+ "liquido_teste_usd": -327.12,
+ "criterio_piores": "20 menores resultado_liquido (US$)",
+ "n_filtros_testados": 8,
+ "alfa_bonferroni": 0.00625,
+ "piores_20": [
+  {
+   "id": "op_185",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-11",
+   "hora_utc": 13,
+   "motivo_saida": "stop",
+   "duracao_h": 12,
+   "liquido_usd": -30.35,
+   "custos_usd": 1.35,
+   "bruto_pct": -6.27,
+   "adx14": 21.2,
+   "atr_pct": 0.514,
+   "rank_vol": 0.04,
+   "vol_ratio_24h": 0.29,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 0.96,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -6.27,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 12,
+    "duracao_h": 12
+   }
+  },
+  {
+   "id": "op_080",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-06",
+   "hora_utc": 8,
+   "motivo_saida": "stop",
+   "duracao_h": 10,
+   "liquido_usd": -25.29,
+   "custos_usd": 1.37,
+   "bruto_pct": -5.11,
+   "adx14": 11.1,
+   "atr_pct": 0.585,
+   "rank_vol": 0.07,
+   "vol_ratio_24h": 0.42,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.22,
+   "perdas_seguidas_previas": 0,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F1_lateral",
+    "F5_liquidez"
+   ],
+   "stop": {
+    "bruto_pct": -5.11,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 10,
+    "duracao_h": 10
+   }
+  },
+  {
+   "id": "op_193",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-12",
+   "hora_utc": 15,
+   "motivo_saida": "stop",
+   "duracao_h": 1,
+   "liquido_usd": -24.19,
+   "custos_usd": 1.35,
+   "bruto_pct": -4.95,
+   "adx14": 11.8,
+   "atr_pct": 0.708,
+   "rank_vol": 0.13,
+   "vol_ratio_24h": 0.69,
+   "close_acima_sma50": false,
+   "ret_24h_pct": 2.27,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F1_lateral",
+    "F4_sem_confirmacao",
+    "F5_liquidez"
+   ],
+   "stop": {
+    "bruto_pct": -4.95,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 1,
+    "duracao_h": 1
+   }
+  },
+  {
+   "id": "op_061",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-05",
+   "hora_utc": 6,
+   "motivo_saida": "stop",
+   "duracao_h": 12,
+   "liquido_usd": -23.29,
+   "custos_usd": 1.38,
+   "bruto_pct": -4.66,
+   "adx14": 14.9,
+   "atr_pct": 1.329,
+   "rank_vol": 0.69,
+   "vol_ratio_24h": 0.95,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.34,
+   "perdas_seguidas_previas": 5,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F1_lateral",
+    "F7_sequencia",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -4.66,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 12,
+    "duracao_h": 12
+   }
+  },
+  {
+   "id": "op_172",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-11",
+   "hora_utc": 8,
+   "motivo_saida": "stop",
+   "duracao_h": 8,
+   "liquido_usd": -22.53,
+   "custos_usd": 1.44,
+   "bruto_pct": -4.29,
+   "adx14": 20.4,
+   "atr_pct": 1.206,
+   "rank_vol": 0.68,
+   "vol_ratio_24h": 1.16,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 3.22,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [],
+   "stop": {
+    "bruto_pct": -4.29,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 8,
+    "duracao_h": 8
+   }
+  },
+  {
+   "id": "op_184",
+   "ativo": "BTCUSDT",
+   "mes_entrada": "2025-11",
+   "hora_utc": 4,
+   "motivo_saida": "stop",
+   "duracao_h": 21,
+   "liquido_usd": -22.39,
+   "custos_usd": 1.43,
+   "bruto_pct": -4.3,
+   "adx14": 23.2,
+   "atr_pct": 0.382,
+   "rank_vol": 0.07,
+   "vol_ratio_24h": 0.28,
+   "close_acima_sma50": false,
+   "ret_24h_pct": 0.25,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F4_sem_confirmacao",
+    "F5_liquidez",
+    "F6_horario"
+   ],
+   "stop": {
+    "bruto_pct": -4.3,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 21,
+    "duracao_h": 21
+   }
+  },
+  {
+   "id": "op_023",
+   "ativo": "BTCUSDT",
+   "mes_entrada": "2025-04",
+   "hora_utc": 18,
+   "motivo_saida": "stop",
+   "duracao_h": 22,
+   "liquido_usd": -22.32,
+   "custos_usd": 1.46,
+   "bruto_pct": -4.19,
+   "adx14": 21.0,
+   "atr_pct": 1.558,
+   "rank_vol": 0.95,
+   "vol_ratio_24h": 2.4,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 6.27,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F3_incerteza"
+   ],
+   "stop": {
+    "bruto_pct": -4.19,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 22,
+    "duracao_h": 22
+   }
+  },
+  {
+   "id": "op_123",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-08",
+   "hora_utc": 11,
+   "motivo_saida": "stop",
+   "duracao_h": 15,
+   "liquido_usd": -20.11,
+   "custos_usd": 1.46,
+   "bruto_pct": -3.77,
+   "adx14": 23.0,
+   "atr_pct": 0.726,
+   "rank_vol": 0.09,
+   "vol_ratio_24h": 0.55,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 3.74,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F5_liquidez"
+   ],
+   "stop": {
+    "bruto_pct": -3.77,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 15,
+    "duracao_h": 15
+   }
+  },
+  {
+   "id": "op_024",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-04",
+   "hora_utc": 18,
+   "motivo_saida": "stop",
+   "duracao_h": 20,
+   "liquido_usd": -19.97,
+   "custos_usd": 1.39,
+   "bruto_pct": -3.93,
+   "adx14": 22.5,
+   "atr_pct": 2.296,
+   "rank_vol": 0.93,
+   "vol_ratio_24h": 3.14,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 10.26,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F3_incerteza"
+   ],
+   "stop": {
+    "bruto_pct": -3.93,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 20,
+    "duracao_h": 20
+   }
+  },
+  {
+   "id": "op_279",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2026-04",
+   "hora_utc": 5,
+   "motivo_saida": "stop",
+   "duracao_h": 14,
+   "liquido_usd": -19.44,
+   "custos_usd": 1.41,
+   "bruto_pct": -3.78,
+   "adx14": 23.5,
+   "atr_pct": 0.622,
+   "rank_vol": 0.28,
+   "vol_ratio_24h": 0.78,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.69,
+   "perdas_seguidas_previas": 3,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F6_horario",
+    "F7_sequencia"
+   ],
+   "stop": {
+    "bruto_pct": -3.78,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 14,
+    "duracao_h": 14
+   }
+  },
+  {
+   "id": "op_021",
+   "ativo": "BTCUSDT",
+   "mes_entrada": "2025-04",
+   "hora_utc": 15,
+   "motivo_saida": "stop",
+   "duracao_h": 8,
+   "liquido_usd": -19.22,
+   "custos_usd": 1.47,
+   "bruto_pct": -3.56,
+   "adx14": 15.7,
+   "atr_pct": 0.688,
+   "rank_vol": 0.48,
+   "vol_ratio_24h": 0.76,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 2.0,
+   "perdas_seguidas_previas": 0,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F1_lateral",
+    "F5_liquidez"
+   ],
+   "stop": {
+    "bruto_pct": -3.56,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 8,
+    "duracao_h": 8
+   }
+  },
+  {
+   "id": "op_057",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-05",
+   "hora_utc": 15,
+   "motivo_saida": "stop",
+   "duracao_h": 4,
+   "liquido_usd": -18.91,
+   "custos_usd": 1.39,
+   "bruto_pct": -3.71,
+   "adx14": 24.1,
+   "atr_pct": 0.816,
+   "rank_vol": 0.31,
+   "vol_ratio_24h": 0.55,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 3.03,
+   "perdas_seguidas_previas": 2,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -3.71,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 4,
+    "duracao_h": 4
+   }
+  },
+  {
+   "id": "op_194",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-12",
+   "hora_utc": 11,
+   "motivo_saida": "stop",
+   "duracao_h": 4,
+   "liquido_usd": -18.41,
+   "custos_usd": 1.43,
+   "bruto_pct": -3.51,
+   "adx14": 25.0,
+   "atr_pct": 0.926,
+   "rank_vol": 0.37,
+   "vol_ratio_24h": 0.73,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.68,
+   "perdas_seguidas_previas": 4,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F7_sequencia"
+   ],
+   "stop": {
+    "bruto_pct": -3.51,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 4,
+    "duracao_h": 4
+   }
+  },
+  {
+   "id": "op_290",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2026-05",
+   "hora_utc": 10,
+   "motivo_saida": "stop",
+   "duracao_h": 6,
+   "liquido_usd": -17.85,
+   "custos_usd": 1.33,
+   "bruto_pct": -3.65,
+   "adx14": 26.2,
+   "atr_pct": 0.443,
+   "rank_vol": 0.17,
+   "vol_ratio_24h": 0.7,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.24,
+   "perdas_seguidas_previas": 3,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F7_sequencia",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -3.65,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 6,
+    "duracao_h": 6
+   }
+  },
+  {
+   "id": "op_159",
+   "ativo": "BTCUSDT",
+   "mes_entrada": "2025-10",
+   "hora_utc": 19,
+   "motivo_saida": "stop",
+   "duracao_h": 5,
+   "liquido_usd": -17.65,
+   "custos_usd": 1.45,
+   "bruto_pct": -3.3,
+   "adx14": 30.5,
+   "atr_pct": 1.009,
+   "rank_vol": 0.96,
+   "vol_ratio_24h": 1.55,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 0.95,
+   "perdas_seguidas_previas": 1,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F3_incerteza"
+   ],
+   "stop": {
+    "bruto_pct": -3.3,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 5,
+    "duracao_h": 5
+   }
+  },
+  {
+   "id": "op_173",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-11",
+   "hora_utc": 17,
+   "motivo_saida": "stop",
+   "duracao_h": 12,
+   "liquido_usd": -17.56,
+   "custos_usd": 1.45,
+   "bruto_pct": -3.29,
+   "adx14": 31.8,
+   "atr_pct": 1.562,
+   "rank_vol": 0.85,
+   "vol_ratio_24h": 1.76,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 0.57,
+   "perdas_seguidas_previas": 3,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F3_incerteza",
+    "F7_sequencia"
+   ],
+   "stop": {
+    "bruto_pct": -3.29,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 12,
+    "duracao_h": 12
+   }
+  },
+  {
+   "id": "op_034",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2025-04",
+   "hora_utc": 4,
+   "motivo_saida": "stop",
+   "duracao_h": 14,
+   "liquido_usd": -17.53,
+   "custos_usd": 1.39,
+   "bruto_pct": -3.43,
+   "adx14": 30.8,
+   "atr_pct": 0.778,
+   "rank_vol": 0.28,
+   "vol_ratio_24h": 0.69,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.41,
+   "perdas_seguidas_previas": 5,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F5_liquidez",
+    "F6_horario",
+    "F7_sequencia",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -3.43,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 14,
+    "duracao_h": 14
+   }
+  },
+  {
+   "id": "op_249",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2026-03",
+   "hora_utc": 14,
+   "motivo_saida": "stop",
+   "duracao_h": 28,
+   "liquido_usd": -17.34,
+   "custos_usd": 1.35,
+   "bruto_pct": -3.5,
+   "adx14": 43.5,
+   "atr_pct": 1.561,
+   "rank_vol": 0.95,
+   "vol_ratio_24h": 1.19,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 5.14,
+   "perdas_seguidas_previas": 1,
+   "regime_30d_producao": "alta",
+   "filtros_acionados": [
+    "F3_incerteza",
+    "F8_exposicao"
+   ],
+   "stop": {
+    "bruto_pct": -3.5,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 28,
+    "duracao_h": 28
+   }
+  },
+  {
+   "id": "op_195",
+   "ativo": "BTCUSDT",
+   "mes_entrada": "2025-12",
+   "hora_utc": 14,
+   "motivo_saida": "stop",
+   "duracao_h": 5,
+   "liquido_usd": -17.08,
+   "custos_usd": 1.42,
+   "bruto_pct": -3.24,
+   "adx14": 26.0,
+   "atr_pct": 0.558,
+   "rank_vol": 0.24,
+   "vol_ratio_24h": 0.97,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.39,
+   "perdas_seguidas_previas": 5,
+   "regime_30d_producao": "lateral",
+   "filtros_acionados": [
+    "F7_sequencia"
+   ],
+   "stop": {
+    "bruto_pct": -3.24,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 5,
+    "duracao_h": 5
+   }
+  },
+  {
+   "id": "op_226",
+   "ativo": "ETHUSDT",
+   "mes_entrada": "2026-02",
+   "hora_utc": 22,
+   "motivo_saida": "stop",
+   "duracao_h": 8,
+   "liquido_usd": -17.06,
+   "custos_usd": 1.42,
+   "bruto_pct": -3.26,
+   "adx14": 20.0,
+   "atr_pct": 1.597,
+   "rank_vol": 0.78,
+   "vol_ratio_24h": 1.04,
+   "close_acima_sma50": true,
+   "ret_24h_pct": 1.35,
+   "perdas_seguidas_previas": 5,
+   "regime_30d_producao": "baixa",
+   "filtros_acionados": [
+    "F7_sequencia"
+   ],
+   "stop": {
+    "bruto_pct": -3.26,
+    "primeira_vela_abaixo_do_stop_h_apos_entrada": 8,
+    "duracao_h": 8
+   }
+  }
+ ],
+ "piores_20_resumo": {
+  "soma_liquido_usd": -408.5,
+  "pct_da_perda_total": 54.9,
+  "por_motivo_saida": {
+   "stop": 20,
+   "alvo": 0,
+   "TREND": 0
+  },
+  "por_ativo": {
+   "BTCUSDT": 5,
+   "ETHUSDT": 15
+  },
+  "custos_pct_do_prejuizo_bruto_das_20": 6.9,
+  "mediana_duracao_h": 11.0
+ },
+ "mecanismo_stop_46": {
+  "n": 46,
+  "bruto_pct_mediano": -3.25,
+  "bruto_pct_pior": -6.27,
+  "n_com_perda_bruta_maior_que_4pct": 7,
+  "nota": "stop configurado em 3% do custo; perdas brutas maiores indicam saida tardia/gap (checagem so no ciclo horario)"
+ },
+ "conjunto_todos_os_criterios": {
+  "todas": {
+   "n_bloqueadas": 410,
+   "perdas_evitadas_usd": 2252.77,
+   "ganhos_eliminados_usd": 1571.42,
+   "n_ganhadoras_bloqueadas": 124,
+   "efeito_liquido_usd": 681.35
+  },
+  "treino": {
+   "n_bloqueadas": 201,
+   "perdas_evitadas_usd": 1220.02,
+   "ganhos_eliminados_usd": 859.89,
+   "n_ganhadoras_bloqueadas": 58,
+   "efeito_liquido_usd": 360.13,
+   "p_vs_bloqueio_aleatorio": 0.8575712143928036
+  },
+  "teste": {
+   "n_bloqueadas": 209,
+   "perdas_evitadas_usd": 1032.75,
+   "ganhos_eliminados_usd": 711.53,
+   "n_ganhadoras_bloqueadas": 66,
+   "efeito_liquido_usd": 321.22,
+   "p_vs_bloqueio_aleatorio": 0.3663168415792104
+  },
+  "piores20_acionados": 19,
+  "descritivo": true,
+  "operacoes_que_restam": 19,
+  "liquido_das_que_restam_usd": -62.16
+ },
+ "filtros": {
+  "F1_lateral": {
+   "taxa_base_pct": 52.7,
+   "piores20_acionados": 4,
+   "p_hipergeometrico_piores20": 0.9996,
+   "todas": {
+    "n_bloqueadas": 226,
+    "perdas_evitadas_usd": 1105.05,
+    "ganhos_eliminados_usd": 812.47,
+    "n_ganhadoras_bloqueadas": 67,
+    "efeito_liquido_usd": 292.58
+   },
+   "treino": {
+    "n_bloqueadas": 116,
+    "perdas_evitadas_usd": 586.2,
+    "ganhos_eliminados_usd": 468.58,
+    "n_ganhadoras_bloqueadas": 34,
+    "efeito_liquido_usd": 117.62,
+    "p_vs_bloqueio_aleatorio": 0.8745627186406797,
+    "efeito_medio_aleatorio_usd": 230.22
+   },
+   "teste": {
+    "n_bloqueadas": 110,
+    "perdas_evitadas_usd": 518.85,
+    "ganhos_eliminados_usd": 343.89,
+    "n_ganhadoras_bloqueadas": 33,
+    "efeito_liquido_usd": 174.96,
+    "p_vs_bloqueio_aleatorio": 0.4617691154422789,
+    "efeito_medio_aleatorio_usd": 165.96
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -450.93
+  },
+  "F2_sem_vantagem": {
+   "taxa_base_pct": 1.9,
+   "piores20_acionados": 0,
+   "p_hipergeometrico_piores20": 1.0,
+   "todas": {
+    "n_bloqueadas": 8,
+    "perdas_evitadas_usd": 18.36,
+    "ganhos_eliminados_usd": 5.46,
+    "n_ganhadoras_bloqueadas": 3,
+    "efeito_liquido_usd": 12.9
+   },
+   "treino": {
+    "n_bloqueadas": 1,
+    "perdas_evitadas_usd": 0,
+    "ganhos_eliminados_usd": 0.67,
+    "n_ganhadoras_bloqueadas": 1,
+    "efeito_liquido_usd": -0.67,
+    "p_vs_bloqueio_aleatorio": 0.7426286856571714,
+    "efeito_medio_aleatorio_usd": 2.75
+   },
+   "teste": {
+    "n_bloqueadas": 7,
+    "perdas_evitadas_usd": 18.36,
+    "ganhos_eliminados_usd": 4.79,
+    "n_ganhadoras_bloqueadas": 2,
+    "efeito_liquido_usd": 13.57,
+    "p_vs_bloqueio_aleatorio": 0.4942528735632184,
+    "efeito_medio_aleatorio_usd": 10.13
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -730.61
+  },
+  "F3_incerteza": {
+   "taxa_base_pct": 12.4,
+   "piores20_acionados": 5,
+   "p_hipergeometrico_piores20": 0.0864,
+   "todas": {
+    "n_bloqueadas": 53,
+    "perdas_evitadas_usd": 354.89,
+    "ganhos_eliminados_usd": 183.66,
+    "n_ganhadoras_bloqueadas": 18,
+    "efeito_liquido_usd": 171.22
+   },
+   "treino": {
+    "n_bloqueadas": 26,
+    "perdas_evitadas_usd": 230.84,
+    "ganhos_eliminados_usd": 120.9,
+    "n_ganhadoras_bloqueadas": 8,
+    "efeito_liquido_usd": 109.94,
+    "p_vs_bloqueio_aleatorio": 0.18990504747626186,
+    "efeito_medio_aleatorio_usd": 53.31
+   },
+   "teste": {
+    "n_bloqueadas": 27,
+    "perdas_evitadas_usd": 124.05,
+    "ganhos_eliminados_usd": 62.77,
+    "n_ganhadoras_bloqueadas": 10,
+    "efeito_liquido_usd": 61.28,
+    "p_vs_bloqueio_aleatorio": 0.33983008495752126,
+    "efeito_medio_aleatorio_usd": 38.18
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -572.29
+  },
+  "F4_sem_confirmacao": {
+   "taxa_base_pct": 8.4,
+   "piores20_acionados": 2,
+   "p_hipergeometrico_piores20": 0.514,
+   "todas": {
+    "n_bloqueadas": 36,
+    "perdas_evitadas_usd": 205.27,
+    "ganhos_eliminados_usd": 75.9,
+    "n_ganhadoras_bloqueadas": 10,
+    "efeito_liquido_usd": 129.37
+   },
+   "treino": {
+    "n_bloqueadas": 19,
+    "perdas_evitadas_usd": 139.27,
+    "ganhos_eliminados_usd": 59.85,
+    "n_ganhadoras_bloqueadas": 3,
+    "efeito_liquido_usd": 79.42,
+    "p_vs_bloqueio_aleatorio": 0.23388305847076463,
+    "efeito_medio_aleatorio_usd": 38.5
+   },
+   "teste": {
+    "n_bloqueadas": 17,
+    "perdas_evitadas_usd": 66.0,
+    "ganhos_eliminados_usd": 16.05,
+    "n_ganhadoras_bloqueadas": 7,
+    "efeito_liquido_usd": 49.94,
+    "p_vs_bloqueio_aleatorio": 0.29985007496251875,
+    "efeito_medio_aleatorio_usd": 23.97
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -614.14
+  },
+  "F5_liquidez": {
+   "taxa_base_pct": 54.5,
+   "piores20_acionados": 11,
+   "p_hipergeometrico_piores20": 0.5768,
+   "todas": {
+    "n_bloqueadas": 234,
+    "perdas_evitadas_usd": 1110.52,
+    "ganhos_eliminados_usd": 1032.59,
+    "n_ganhadoras_bloqueadas": 81,
+    "efeito_liquido_usd": 77.93
+   },
+   "treino": {
+    "n_bloqueadas": 123,
+    "perdas_evitadas_usd": 658.86,
+    "ganhos_eliminados_usd": 538.92,
+    "n_ganhadoras_bloqueadas": 39,
+    "efeito_liquido_usd": 119.94,
+    "p_vs_bloqueio_aleatorio": 0.9075462268865567,
+    "efeito_medio_aleatorio_usd": 245.0
+   },
+   "teste": {
+    "n_bloqueadas": 111,
+    "perdas_evitadas_usd": 451.66,
+    "ganhos_eliminados_usd": 493.66,
+    "n_ganhadoras_bloqueadas": 42,
+    "efeito_liquido_usd": -42.01,
+    "p_vs_bloqueio_aleatorio": 0.9945027486256871,
+    "efeito_medio_aleatorio_usd": 166.23
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -665.58
+  },
+  "F6_horario": {
+   "taxa_base_pct": 22.4,
+   "piores20_acionados": 3,
+   "p_hipergeometrico_piores20": 0.8639,
+   "todas": {
+    "n_bloqueadas": 96,
+    "perdas_evitadas_usd": 482.3,
+    "ganhos_eliminados_usd": 457.11,
+    "n_ganhadoras_bloqueadas": 32,
+    "efeito_liquido_usd": 25.2
+   },
+   "treino": {
+    "n_bloqueadas": 42,
+    "perdas_evitadas_usd": 241.28,
+    "ganhos_eliminados_usd": 145.05,
+    "n_ganhadoras_bloqueadas": 10,
+    "efeito_liquido_usd": 96.23,
+    "p_vs_bloqueio_aleatorio": 0.4387806096951524,
+    "efeito_medio_aleatorio_usd": 82.34
+   },
+   "teste": {
+    "n_bloqueadas": 54,
+    "perdas_evitadas_usd": 241.02,
+    "ganhos_eliminados_usd": 312.05,
+    "n_ganhadoras_bloqueadas": 22,
+    "efeito_liquido_usd": -71.03,
+    "p_vs_bloqueio_aleatorio": 0.9800099950024987,
+    "efeito_medio_aleatorio_usd": 80.41
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -718.31
+  },
+  "F7_sequencia": {
+   "taxa_base_pct": 40.8,
+   "piores20_acionados": 8,
+   "p_hipergeometrico_piores20": 0.6155,
+   "todas": {
+    "n_bloqueadas": 175,
+    "perdas_evitadas_usd": 914.26,
+    "ganhos_eliminados_usd": 624.84,
+    "n_ganhadoras_bloqueadas": 58,
+    "efeito_liquido_usd": 289.42
+   },
+   "treino": {
+    "n_bloqueadas": 82,
+    "perdas_evitadas_usd": 447.42,
+    "ganhos_eliminados_usd": 356.05,
+    "n_ganhadoras_bloqueadas": 27,
+    "efeito_liquido_usd": 91.38,
+    "p_vs_bloqueio_aleatorio": 0.7621189405297352,
+    "efeito_medio_aleatorio_usd": 161.91
+   },
+   "teste": {
+    "n_bloqueadas": 93,
+    "perdas_evitadas_usd": 466.84,
+    "ganhos_eliminados_usd": 268.79,
+    "n_ganhadoras_bloqueadas": 31,
+    "efeito_liquido_usd": 198.05,
+    "p_vs_bloqueio_aleatorio": 0.2223888055972014,
+    "efeito_medio_aleatorio_usd": 138.09
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -454.09
+  },
+  "F8_exposicao": {
+   "taxa_base_pct": 37.5,
+   "piores20_acionados": 6,
+   "p_hipergeometrico_piores20": 0.828,
+   "todas": {
+    "n_bloqueadas": 161,
+    "perdas_evitadas_usd": 912.63,
+    "ganhos_eliminados_usd": 556.29,
+    "n_ganhadoras_bloqueadas": 46,
+    "efeito_liquido_usd": 356.34
+   },
+   "treino": {
+    "n_bloqueadas": 75,
+    "perdas_evitadas_usd": 437.33,
+    "ganhos_eliminados_usd": 298.2,
+    "n_ganhadoras_bloqueadas": 20,
+    "efeito_liquido_usd": 139.13,
+    "p_vs_bloqueio_aleatorio": 0.5572213893053474,
+    "efeito_medio_aleatorio_usd": 150.15
+   },
+   "teste": {
+    "n_bloqueadas": 86,
+    "perdas_evitadas_usd": 475.3,
+    "ganhos_eliminados_usd": 258.09,
+    "n_ganhadoras_bloqueadas": 26,
+    "efeito_liquido_usd": 217.21,
+    "p_vs_bloqueio_aleatorio": 0.1184407796101949,
+    "efeito_medio_aleatorio_usd": 122.25
+   },
+   "aprovado": false,
+   "liquido_com_filtro_todas_usd": -387.17
+  }
+ },
+ "filtros_aprovados": [],
+ "causa_principal": {
+  "custos_totais_usd": 607.93,
+  "bruto_total_usd": -135.58,
+  "n_ops_bruto_positivo_mas_liquido_negativo": 21
+ }
+}
