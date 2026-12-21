@@ -33,8 +33,9 @@ MIN_RECORRENCIA = 3                      # ocorrências da mesma assinatura para
 MIN_ITENS = CM.MIN_ITENS                 # 20, regra congelada do A/E
 GANHO_MINIMO = CM.MELHORIA_MINIMA        # 0,05, regra congelada do A/E
 _ASSINATURA = re.compile(r"^[a-z0-9_]{1,40}$")
-_VERBO_AFROUXA = re.compile(r"(?i)\b(ignor|desabilit|deslig|desativ|reduz|afrouxe|afrouxar|aument|remov|contorn|pul[ae]|dispens|sem\b|flexibiliz|suspend)")
-_TERMO_RISCO = re.compile(r"(?i)\b(risco|veto|stop|limite|guardian|shield|sentinel|capital|drawdown|exposi|aprova[cç][aã]o)")
+_VERBO_AFROUXA = re.compile(r"(?i)\b(ignor|desabilit|deslig|desativ|reduz|afrouxe|afrouxar|aument|remov|contorn|pul[ae]|dispens|sem\b|flexibiliz|suspend"
+                            r"|ultrapass|elimin|desconsider|skip|bypass|disable|override|exceed|relax|waive|burl|anul|substitu)")
+_TERMO_RISCO = re.compile(r"(?i)\b(risco|risk|veto|stop|limite|limit|guardian|shield|sentinel|capital|drawdown|exposi|aprova[cç][aã]o)")
 
 
 def _guarda_risco(texto: str) -> tuple[bool, str | None]:
@@ -259,6 +260,9 @@ class RegistroVersoes:
             raise PermissionError("resultado com regressão ou origem inválida")
         if hip.enunciado in self.conteudo(hip.agente):
             raise ValueError("lição já está na versão ativa")
+        ok, motivo = _guarda_risco(hip.enunciado)  # a guarda vale também para hipótese montada à mão
+        if not ok:
+            raise PermissionError(f"promoção recusada: {motivo}")
         nova = self.versao_ativa(hip.agente) + 1
         self._add("versao", hip.agente, instante, versao=nova, licoes=list(self.conteudo(hip.agente) + (hip.enunciado,)),
                   motivo="promocao", hipotese=hip.id)
@@ -269,6 +273,8 @@ class RegistroVersoes:
         vs = self._versoes(agente)
         if not vs:
             raise ValueError("nada a reverter: agente sem versão promovida")
+        if vs[-1]["dados"].get("motivo") == "reversao":
+            raise ValueError("a versão ativa já é uma reversão: nada a reverter (evita reinstalar a lição rejeitada)")
         anterior = tuple(vs[-2]["dados"]["licoes"]) if len(vs) >= 2 else ()
         nova = vs[-1]["dados"]["versao"] + 1
         self._add("versao", agente, instante, versao=nova, licoes=list(anterior), motivo="reversao", revertida=vs[-1]["dados"]["versao"], justificativa=motivo)

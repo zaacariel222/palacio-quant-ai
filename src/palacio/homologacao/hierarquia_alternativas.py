@@ -187,4 +187,6 @@ def cotacao_coerente(ctx, tolerancia_pct: float = TOLERANCIA_COTACAO_PCT) -> lis
         return ["sem cotação ou sem candles para conferir"]
     ref = float(ctx.candles[-1].close)
     desvio = abs(float(quote.price) / ref - 1) * 100 if ref else float("inf")
+    if desvio != desvio:  # NaN: falha fechada
+        return ["cotação ou fechamento ilegível (NaN)"]
     return [f"cotação {desvio:.1f}% distante do último fechamento (limite {tolerancia_pct}%)"] if desvio > tolerancia_pct else []

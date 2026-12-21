@@ -71,10 +71,15 @@ class GuardaOrcamento:
             self.bloqueadas_falha_segura += 1
             return None
 
-    def liquidar(self, reservado: Decimal, real) -> None:
-        """Devolve a folga. O gasto real nunca pode passar do reservado (o chamador garante); se passar, e registrado e o teste acusa."""
+    def liquidar(self, reservado: Decimal, real, dia: int | None = None) -> None:
+        """Devolve a folga. `dia` = dia da RESERVA (se omitido, o dia atual: só vale se a liquidação não cruzou a meia-noite).
+        Gasto real negativo é recusado; real > reservado é contado em `excessos` e o teste acusa."""
         r = Decimal(str(real))
-        d = int(self.clock() // DIA)
+        if not r.is_finite() or r < 0:
+            raise ValueError("gasto real invalido")
+        if r > reservado:
+            self.excessos = getattr(self, "excessos", 0) + 1
+        d = int(self.clock() // DIA) if dia is None else dia
         self.dia[d] = self.dia.get(d, Decimal(0)) - reservado + r
         self.mes[d // 30] = self.mes.get(d // 30, Decimal(0)) - reservado + r
 

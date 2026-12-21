@@ -32,10 +32,18 @@ def resumo_fundador(central: dict) -> dict:
             falhando = _lista(tn.get("protecao_falhando"))
             if falhando:
                 add(agir, "protecao_falhando", f"Proteção falhando em: {', '.join(map(str, falhando))}.", "protecoes.testnet.protecao_falhando", "alta")
-            if (tn.get("ordens_a_conciliar") or 0) > 0:
-                add(agir, "ordens_a_conciliar", f"{tn['ordens_a_conciliar']} ordem(ns) de teste a conciliar.", "protecoes.testnet.ordens_a_conciliar", "alta")
-            if (tn.get("contas_paradas") or 0) > 0:
-                add(observar, "contas_paradas", f"{tn['contas_paradas']} conta(s) de teste parada(s).", "protecoes.testnet.contas_paradas", "media")
+            conc, par = tn.get("ordens_a_conciliar"), tn.get("contas_paradas")
+            if not isinstance(conc, (int, float)) or isinstance(conc, bool):
+                nao_verificado.append("protecoes.testnet.ordens_a_conciliar: ausente ou ilegível")
+            elif conc > 0:
+                add(agir, "ordens_a_conciliar", f"{conc} ordem(ns) de teste a conciliar.", "protecoes.testnet.ordens_a_conciliar", "alta")
+            if not isinstance(par, (int, float)) or isinstance(par, bool):
+                nao_verificado.append("protecoes.testnet.contas_paradas: ausente ou ilegível")
+            elif par > 0:
+                add(observar, "contas_paradas", f"{par} conta(s) de teste parada(s).", "protecoes.testnet.contas_paradas", "media")
+        for campo in ("sistema_parado", "trabalhador_ativo"):
+            if not isinstance(pr.get(campo), bool):
+                nao_verificado.append(f"protecoes.{campo}: ausente ou ilegível")
     else:
         nao_verificado.append("protecoes: a Central não informou")
 
@@ -51,7 +59,10 @@ def resumo_fundador(central: dict) -> dict:
         for a in alertas:
             if not isinstance(a, dict):
                 continue
-            destino, grav = (agir, "alta") if a.get("gravidade") == "alta" else (observar, a.get("gravidade") or "media")
+            grav = str(a.get("gravidade") or "").strip().lower()
+            # gravidade desconhecida NUNCA rebaixa: só "baixa" e "media" ficam em observar
+            destino = observar if grav in ("baixa", "media", "média") else agir
+            grav = grav or "alta"
             add(destino, str(a.get("chave") or a.get("texto")), str(a.get("texto")), "alertas_detalhados", grav)
     else:
         nao_verificado.append("alertas_detalhados: a Central não informou")
@@ -59,6 +70,8 @@ def resumo_fundador(central: dict) -> dict:
     disp = c.get("disponibilidade")
     if isinstance(disp, dict) and disp.get("status") not in (None, "ok"):
         add(agir, "servico", f"Serviço: {disp.get('status')}.", "disponibilidade.status", "alta")
+    elif not (isinstance(disp, dict) and disp.get("status") == "ok"):
+        nao_verificado.append("disponibilidade.status: ausente ou ilegível")
 
     # o que a própria Central diz que não confere: fica visível, nunca vira "ok" nem "alerta"
     me = c.get("monitoramento_externo")
@@ -74,6 +87,8 @@ def resumo_fundador(central: dict) -> dict:
         nivel = AGIR
     elif observar:
         nivel = OBSERVAR
+    elif any(n.startswith(("protecoes", "disponibilidade")) for n in nao_verificado):
+        nivel = INDETERMINADO
     else:
         nivel = OK
     # "tudo_ok" vale só para o que foi verificado; `nao_verificado` diz o resto
