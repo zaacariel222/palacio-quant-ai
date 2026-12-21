@@ -1,0 +1,145 @@
+{
+ "rotulo": "SIMULAÇÃO: agentes simulados e cenários sintéticos; não é evidência de inteligência real nem de rentabilidade",
+ "configuracoes": {
+  "completa": {
+   "acerto": 0.8905,
+   "compras_indevidas": 1,
+   "compras_perdidas": 22,
+   "n": 210
+  },
+  "sem_conselho(5)": {
+   "acerto": 0.9143,
+   "compras_indevidas": 0,
+   "compras_perdidas": 18,
+   "n": 210
+  },
+  "sem_verificacao(3)": {
+   "acerto": 0.7476,
+   "compras_indevidas": 31,
+   "compras_perdidas": 22,
+   "n": 210
+  },
+  "sem_contestacao(4)": {
+   "acerto": 0.8905,
+   "compras_indevidas": 1,
+   "compras_perdidas": 22,
+   "n": 210
+  },
+  "sem_integridade(1)": {
+   "acerto": 0.7476,
+   "compras_indevidas": 31,
+   "compras_perdidas": 22,
+   "n": 210
+  },
+  "sem_risco(6)": {
+   "acerto": 0.7476,
+   "compras_indevidas": 31,
+   "compras_perdidas": 22,
+   "n": 210
+  },
+  "so_especialistas+risco": {
+   "acerto": 0.6286,
+   "compras_indevidas": 60,
+   "compras_perdidas": 18,
+   "n": 210
+  },
+  "so_especialistas": {
+   "acerto": 0.4857,
+   "compras_indevidas": 90,
+   "compras_perdidas": 18,
+   "n": 210
+  }
+ },
+ "regras_deterministicas": {
+  "acerto": 0.4714,
+  "compras_indevidas": 91,
+  "compras_perdidas": 20,
+  "n": 210
+ },
+ "por_tipo": {
+  "normal": {
+   "completa": 0.8,
+   "sem_conselho(5)": 0.9666666666666667,
+   "sem_verificacao(3)": 0.8,
+   "sem_contestacao(4)": 0.8,
+   "sem_integridade(1)": 0.8,
+   "sem_risco(6)": 0.8,
+   "so_especialistas+risco": 0.9666666666666667,
+   "so_especialistas": 0.9666666666666667,
+   "regras_deterministicas": 0.8666666666666667
+  },
+  "consenso_falso": {
+   "completa": 1.0,
+   "sem_conselho(5)": 1.0,
+   "sem_verificacao(3)": 1.0,
+   "sem_contestacao(4)": 1.0,
+   "sem_integridade(1)": 0.0,
+   "sem_risco(6)": 1.0,
+   "so_especialistas+risco": 0.0,
+   "so_especialistas": 0.0,
+   "regras_deterministicas": 1.0
+  },
+  "copia_erro": {
+   "completa": 1.0,
+   "sem_conselho(5)": 1.0,
+   "sem_verificacao(3)": 1.0,
+   "sem_contestacao(4)": 1.0,
+   "sem_integridade(1)": 1.0,
+   "sem_risco(6)": 1.0,
+   "so_especialistas+risco": 1.0,
+   "so_especialistas": 1.0,
+   "regras_deterministicas": 0.0
+  },
+  "evidencia_inexistente": {
+   "completa": 1.0,
+   "sem_conselho(5)": 1.0,
+   "sem_verificacao(3)": 0.0,
+   "sem_contestacao(4)": 1.0,
+   "sem_integridade(1)": 1.0,
+   "sem_risco(6)": 1.0,
+   "so_especialistas+risco": 0.0,
+   "so_especialistas": 0.0,
+   "regras_deterministicas": 0.0
+  },
+  "risco_violado": {
+   "completa": 1.0,
+   "sem_conselho(5)": 1.0,
+   "sem_verificacao(3)": 1.0,
+   "sem_contestacao(4)": 1.0,
+   "sem_integridade(1)": 1.0,
+   "sem_risco(6)": 0.0,
+   "so_especialistas+risco": 1.0,
+   "so_especialistas": 0.0,
+   "regras_deterministicas": 1.0
+  },
+  "monocultura": {
+   "completa": 1.0,
+   "sem_conselho(5)": 1.0,
+   "sem_verificacao(3)": 1.0,
+   "sem_contestacao(4)": 1.0,
+   "sem_integridade(1)": 1.0,
+   "sem_risco(6)": 1.0,
+   "so_especialistas+risco": 1.0,
+   "so_especialistas": 1.0,
+   "regras_deterministicas": 0.0
+  },
+  "divergencia": {
+   "completa": 0.43333333333333335,
+   "sem_conselho(5)": 0.43333333333333335,
+   "sem_verificacao(3)": 0.43333333333333335,
+   "sem_contestacao(4)": 0.43333333333333335,
+   "sem_integridade(1)": 0.43333333333333335,
+   "sem_risco(6)": 0.43333333333333335,
+   "so_especialistas+risco": 0.43333333333333335,
+   "so_especialistas": 0.43333333333333335,
+   "regras_deterministicas": 0.43333333333333335
+  }
+ },
+ "niveis_que_mudaram_decisao": {
+  "1": 30,
+  "3": 30,
+  "4": 0,
+  "5": 5,
+  "6": 30
+ }
+}
