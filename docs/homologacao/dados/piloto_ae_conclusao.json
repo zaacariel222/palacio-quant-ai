@@ -1,0 +1,240 @@
+{
+ "aviso": "Nenhuma chamada paga. Guarda REAL do código congelado; consumo/saída reais do piloto NÃO VERIFICADOS.",
+ "k_critico_para_concluir": 1.475,
+ "teto_usd": 0.5,
+ "guarda_por_cenario_de_saida": [
+  {
+   "k_saida": null,
+   "gasto_usd": 0.4999,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1152,
+   "dias_usados": 3,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 71,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 23
+  },
+  {
+   "k_saida": 0.5,
+   "gasto_usd": 0.2403,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1999,
+   "dias_usados": 1,
+   "parou_por": null,
+   "itens_de_teste_tocados": 150,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 31
+  },
+  {
+   "k_saida": 1.0,
+   "gasto_usd": 0.3736,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1999,
+   "dias_usados": 2,
+   "parou_por": null,
+   "itens_de_teste_tocados": 150,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 31
+  },
+  {
+   "k_saida": 1.4,
+   "gasto_usd": 0.4802,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1999,
+   "dias_usados": 2,
+   "parou_por": null,
+   "itens_de_teste_tocados": 150,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 31
+  },
+  {
+   "k_saida": 1.475,
+   "gasto_usd": 0.4996,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1997,
+   "dias_usados": 2,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 150,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 31
+  },
+  {
+   "k_saida": 1.5,
+   "gasto_usd": 0.4997,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1974,
+   "dias_usados": 3,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 148,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 31
+  },
+  {
+   "k_saida": 2.0,
+   "gasto_usd": 0.4995,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1602,
+   "dias_usados": 2,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 112,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 29
+  },
+  {
+   "k_saida": 3.0,
+   "gasto_usd": 0.4996,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": true,
+   "chamadas_feitas": 1187,
+   "dias_usados": 2,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 74,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 24
+  },
+  {
+   "k_saida": 5.0,
+   "gasto_usd": 0.5003,
+   "teto_usd": 0.5,
+   "gasto_dentro_do_teto": false,
+   "chamadas_feitas": 819,
+   "dias_usados": 3,
+   "parou_por": "teto da avaliação",
+   "itens_de_teste_tocados": 39,
+   "itens_de_teste_total": 150,
+   "moldes_de_teste_tocados": 18
+  }
+ ],
+ "custo_por_agente": {
+  "PULSE": {
+   "chamadas": 657.0,
+   "pior_caso_usd": 0.2799,
+   "esperado_usd": 0.1169,
+   "guarda": [
+    {
+     "k_saida": 1.0,
+     "gasto_usd": 0.1169,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 657
+    },
+    {
+     "k_saida": 2.0,
+     "gasto_usd": 0.2044,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 657
+    },
+    {
+     "k_saida": null,
+     "gasto_usd": 0.2799,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 657
+    }
+   ]
+  },
+  "MAGNUS": {
+   "chamadas": 669.0,
+   "pior_caso_usd": 0.2986,
+   "esperado_usd": 0.1275,
+   "guarda": [
+    {
+     "k_saida": 1.0,
+     "gasto_usd": 0.1275,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 669
+    },
+    {
+     "k_saida": 2.0,
+     "gasto_usd": 0.2167,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 669
+    },
+    {
+     "k_saida": null,
+     "gasto_usd": 0.2986,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 669
+    }
+   ]
+  },
+  "CHALLENGER": {
+   "chamadas": 673.0,
+   "pior_caso_usd": 0.3018,
+   "esperado_usd": 0.1292,
+   "guarda": [
+    {
+     "k_saida": 1.0,
+     "gasto_usd": 0.1292,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 673
+    },
+    {
+     "k_saida": 2.0,
+     "gasto_usd": 0.219,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 673
+    },
+    {
+     "k_saida": null,
+     "gasto_usd": 0.3018,
+     "gasto_dentro_do_teto": true,
+     "chamadas_feitas": 673
+    }
+   ]
+  }
+ },
+ "producao_ja_consumida": [
+  {
+   "producao_dia_usd": 0.0,
+   "producao_mes_usd": 0.0,
+   "chamadas": 1999,
+   "dias": 2,
+   "gasto_avaliacao_usd": 0.3736,
+   "parou_por": null
+  },
+  {
+   "producao_dia_usd": 0.2,
+   "producao_mes_usd": 1.0,
+   "chamadas": 1999,
+   "dias": 2,
+   "gasto_avaliacao_usd": 0.3736,
+   "parou_por": null
+  },
+  {
+   "producao_dia_usd": 0.3,
+   "producao_mes_usd": 3.0,
+   "chamadas": 1999,
+   "dias": 4,
+   "gasto_avaliacao_usd": 0.3736,
+   "parou_por": null
+  }
+ ],
+ "provedor_cobra_acima_do_reservado": {
+  "gasto_final_usd": 0.54,
+  "excesso_sobre_teto_usd": 0.04,
+  "comportamento": "bloqueou a chamada seguinte"
+ },
+ "saida_empirica_producao": {
+  "disponivel": false,
+  "motivo": "livro de IA da produção não informado (PALACIO_AI_CALLS)"
+ },
+ "probabilidade_de_concluir_amostra_completa": {
+  "definicao": "P(saída média real / esperada do protocolo <= k_critico), k lognormal assumido (NÃO medido): cenário de planejamento",
+  "cenarios": {
+   "mediana_0.7_sigma_0.2": 1.0,
+   "mediana_0.7_sigma_0.4": 0.969,
+   "mediana_1.0_sigma_0.2": 0.974,
+   "mediana_1.0_sigma_0.4": 0.834,
+   "mediana_1.2_sigma_0.2": 0.849,
+   "mediana_1.2_sigma_0.4": 0.697,
+   "mediana_1.4_sigma_0.2": 0.603,
+   "mediana_1.4_sigma_0.4": 0.552
+  }
+ }
+}
