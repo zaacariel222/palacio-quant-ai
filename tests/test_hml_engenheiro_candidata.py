@@ -127,10 +127,10 @@ def test_caminhos_protegidos_recusados_pelo_registro(caminho):
     assert reg.db.execute("SELECT count(*) FROM candidatas").fetchone()[0] == 0
 
 
-def test_achado_B1_niveis_protegido_sozinho_nao_cobre_exchange_service_contas_auth_infra():
-    """Lacuna em niveis.PROTEGIDOS (o engenheiro oficial aceitaria esses alvos); a lista adicional do registro a cobre."""
+def test_B1_CORRIGIDO_niveis_protegido_agora_cobre_exchange_service_contas_auth_infra():
+    """B-1 corrigido: niveis.PROTEGIDOS cobre esses alvos (a lista adicional do registro continua cobrindo também)."""
     for c in ("src/palacio/exchange/binance.py", "src/palacio/service.py", "src/palacio/contas.py", "src/palacio/auth.py", "infra/backup.sh"):
-        assert not N.protegido(c) and CA.caminho_protegido(c)
+        assert N.protegido(c) and CA.caminho_protegido(c)
 
 
 def test_achado_B2_teste_de_reproducao_em_caminho_protegido_derruba_o_engenheiro_com_excecao():
