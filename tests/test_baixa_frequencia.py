@@ -377,3 +377,13 @@ def test_regra_do_conselho_igual_ao_campeonato():
     cod = np.array([[1, 1, 2, 0], [1, 2, 2, 0], [2, 0, 1, 0]], dtype=np.int8)      # 3 vozes x 4 dias
     ent, sai = AG.regra_conselho(cod)
     assert list(ent) == [True, False, False, False] and list(sai) == [False, False, True, False]
+
+
+def test_ablacao_inferencia_vs_caixa_com_holm():
+    o, c = serie(400, 41, deriva=0.001)
+    rng = np.random.default_rng(8)
+    votos = {a: rng.integers(0, 3, 400).astype(np.int8) for a in ("TREND", "NEURAL", "VOLUME", "EINSTEIN")}
+    r = AG.ablacao({"BTCUSDT": votos}, {"BTCUSDT": (o, c)}, capital=5000.0, lado=L, sintetico=True, n_controle=10, semente=2, B_boot=300)
+    com = [v for v in r["conselhos"].values() if "p_holm_familia_da_ablacao" in v]
+    assert len(com) == r["n_variantes_na_familia"] >= 5
+    assert all(v["p_holm_familia_da_ablacao"] >= v["p_unilateral_vs_caixa"] for v in com)

@@ -178,3 +178,15 @@ def valor_intervalos(O, C, iv, peso, capital, lado, ativos=None):
         saida = po[b] if b < n else pc[n - 1]
         e = e - nb * (1 + lado) + nb * saida / po[a] * (1 - lado)
     return e
+
+
+def valor_controle_bolso(O1, C1, kk: int, m: int, peso: float, capital: float, lado: float, rng) -> float:
+    """Um sorteio do controle de giro equivalente para um bolso: kk entradas, m dias mantidos (dias >= 1: a posição só existe
+    a partir da abertura do 2º dia), peso constante. Devolve o patrimônio final do bolso."""
+    n = len(O1)
+    iv = [(a + 1, b + 1) for a, b in intervalos_aleatorios(n - 1, kk, m, rng)]
+    return valor_intervalos(O1, C1, iv, peso, capital, lado)
+
+
+def viavel(n: int, kk: int, m: int) -> bool:
+    return kk >= 1 and m >= kk and m + kk - 1 <= n - 1

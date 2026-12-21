@@ -60,8 +60,14 @@ def meta(dados: dict, base: Path | None = None) -> dict:
     base = Path(base) if base else pasta()
     out = {"corte_open_time_ms": CORTE_MS, "corte_data": _data(CORTE_MS)}
     for a, d in dados.items():
-        h = hashlib.sha256((base / f"{a}_1d.csv").read_bytes()).hexdigest()
+        arq = base / f"{a}_1d.csv"
+        h = hashlib.sha256(arq.read_bytes()).hexdigest()
+        corte = hashlib.sha256()                              # hash só das linhas <= corte (o que de fato foi usado)
+        for linha in arq.read_bytes().splitlines(keepends=True):
+            ini = linha.split(b",", 1)[0].strip()
+            if ini.isdigit() and int(ini) <= CORTE_MS:
+                corte.update(linha)
         t = d["t"]
-        out[a] = {"sha256": h, "n_candles": int(len(t)), "primeira_data": _data(int(t[0])), "ultima_data": _data(int(t[-1])),
+        out[a] = {"sha256": h, "sha256_linhas_ate_o_corte": corte.hexdigest(), "n_candles": int(len(t)), "primeira_data": _data(int(t[0])), "ultima_data": _data(int(t[-1])),
                   "lacunas": int((np.diff(t) != DIA).sum()), "descartadas_pos_corte": int(d["descartadas_pos_corte"])}
     return out

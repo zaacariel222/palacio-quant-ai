@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+import estatistica as ES
 import estrategias as E
 
 VOZES_COM_SINAL = ("TREND", "VOLUME", "EINSTEIN", "NEURAL")
@@ -125,20 +126,19 @@ def _controle(res, O, C, capital, lado, n_controle, rng):
         m = int((b["exposicao_dia"][1:] > 1e-9).sum())
         kk = len(b["ops"])
         par.append((kk, m))
-    if any(kk == 0 or m < kk or m + kk - 1 > n for kk, m in par):
+    if not all(E.viavel(n, kk, m) for kk, m in par):
         return None
     out = np.zeros(n_controle)
     for i in range(n_controle):
         tot = 0.0
         for j, (kk, m) in enumerate(par):
-            iv = E.intervalos_aleatorios(n, kk, m, rng)
-            tot += E.valor_intervalos(O[:, j], C[:, j], iv, 1.0, capital / k, lado)
+            tot += E.valor_controle_bolso(O[:, j], C[:, j], kk, m, 1.0, capital / k, lado, rng)
         out[i] = 100 * (tot / capital - 1)
     return out
 
 
 def ablacao(votos: dict, ohlc: dict, capital: float, lado: float, sintetico: bool, n_controle: int = 1000, semente: int = 20261221,
-            vozes: tuple | None = None) -> dict:
+            vozes: tuple | None = None, B_boot: int = ES.B) -> dict:
     """votos: {ativo: {agente: int8[n]}} (0/1/2); ohlc: {ativo: (abertura[n], fecho[n])} alinhados por dia de decisão.
     Compara conselho completo, sem cada agente (leave-one-out) e cada agente sozinho, com o MESMO motor e custos, e com controle
     aleatório de mesmo giro. `contribuicao_*` = completo - sem_X (positivo: X ajuda). Bruto (custo 0) separa efeito de sinal de efeito de giro."""
@@ -150,7 +150,7 @@ def ablacao(votos: dict, ohlc: dict, capital: float, lado: float, sintetico: boo
         variantes[f"sem_{v}"] = (tuple(x for x in vozes if x != v), "conselho")
     for v in vozes:
         variantes[f"solo_{v}"] = ((v,), "solo")
-    out = {}
+    out, rets = {}, {}
     for nome, (vz, modo) in variantes.items():
         if modo == "conselho" and len(vz) < 2:
             out[nome] = {"nota": "menos de 2 vozes: o conselho não decide"}
@@ -159,12 +159,25 @@ def ablacao(votos: dict, ohlc: dict, capital: float, lado: float, sintetico: boo
         bruto, _, _ = _rodar(votos, ohlc, vz, modo, capital, 0.0)
         ret = 100 * (res["equity"][-1] / capital - 1)
         ctrl = _controle(res, O, C, capital, lado, n_controle, rng)
+        rets[nome] = res["equity"][1:] / res["equity"][:-1] - 1
         out[nome] = {"retorno_pct": round(float(ret), 4), "retorno_bruto_pct": round(float(100 * (bruto["equity"][-1] / capital - 1)), 4),
                      "operacoes": len(res["ops"]), "custos_usd": round(res["custo_total"], 2),
                      "exposicao_media_pct": round(float(100 * res["exposicao_dia"][1:].mean()), 2),
                      "queda_maxima_pct": round(float(100 * (res["equity"] / np.maximum.accumulate(res["equity"]) - 1).min()), 2),
                      "controle_media_pct": None if ctrl is None else round(float(ctrl.mean()), 4),
                      "percentil_controle_mesmo_giro": None if ctrl is None else round(float((ctrl < ret).mean()), 4)}
+    # inferência descritiva vs caixa (bootstrap estacionário), com Holm sobre TODAS as variantes desta chamada (família não pré-registrada: exploratória)
+    nomes = [k for k in out if k in rets and out[k]["operacoes"] > 0]
+    if nomes:
+        idx = ES.indices_bootstrap(len(next(iter(rets.values()))), B_boot)
+        ps = []
+        for k in nomes:
+            ic = ES.resumo_ic(ES.boot_media(rets[k], idx), rets[k].mean())
+            out[k]["ic95_retorno_medio_diario_vs_caixa"] = [round(x, 6) for x in ic["ic95"]]
+            out[k]["p_unilateral_vs_caixa"] = round(ic["p_unilateral"], 5)
+            ps.append(ic["p_unilateral"])
+        for k, q in zip(nomes, ES.holm(ps)):
+            out[k]["p_holm_familia_da_ablacao"] = round(q, 5)
     comp = out["completo"]
     contrib = {}
     for v in vozes:
@@ -178,4 +191,4 @@ def ablacao(votos: dict, ohlc: dict, capital: float, lado: float, sintetico: boo
                                   "melhora só o líquido: efeito de menos giro/custo, não de sinal" if liq > 0 else
                                   "não melhora o líquido")}
     return {"rotulo": "SINTÉTICO" if sintetico else "REAL: sinais determinísticos históricos (sem IA); exploratório",
-            "vozes": list(vozes), "conselhos": out, "contribuicao_por_agente": contrib}
+            "vozes": list(vozes), "n_variantes_na_familia": len(nomes), "conselhos": out, "contribuicao_por_agente": contrib}
