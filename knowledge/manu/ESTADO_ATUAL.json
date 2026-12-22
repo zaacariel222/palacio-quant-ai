@@ -4,9 +4,9 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T02:51:00Z",
-  "ultima_sincronizacao_brt": "2026-12-21T23:51:00-03:00",
-  "status_teste_inicial": "PUBLICACAO_INICIAL_DE_TESTE_CONCLUIDA",
+  "ultima_sincronizacao_utc": "2026-12-22T02:53:00Z",
+  "ultima_sincronizacao_brt": "2026-12-21T23:53:00-03:00",
+  "status_teste_inicial": "CONCLUIDO",
   "estrutura_prevista": [
     "knowledge/manu/relatorios/",
     "knowledge/manu/pesquisas/",
@@ -25,8 +25,20 @@
     "main": {
       "sha": "b1ca97445b013d1fe3888a04cd653c15d2085bad",
       "data_commit_utc": "2026-12-13T03:22:28Z",
-      "status": "ESTUDO_EM_ANDAMENTO",
-      "observacao": "Raiz e últimos 5 commits verificados; leitura aprofundada dos documentos em andamento."
+      "status": "ESTUDADO",
+      "resumo": "Merge PR #2 (integration/lovable-frontend); main sem pasta knowledge/ nem Universidade dos Agentes."
+    },
+    "claude/m9-evolucao-cognitiva": {
+      "sha": "15bfde7c25eda1a2cd24106a346f3c63ff76d7fb",
+      "data_commit_utc": "2026-12-22T02:47:25Z",
+      "status": "ESTUDADO",
+      "resumo": "M9 missão 7: conselho experimental vs voto simples, individual e determinístico (laboratório); memória episódica, Reflexion experimental e detector de vieses."
+    },
+    "claude/entrega-final-2": {
+      "sha": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
+      "data_commit_utc": "2026-12-22T02:44:22Z",
+      "status": "ESTUDADO",
+      "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); divergente de claude/m9-evolucao-cognitiva."
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -37,6 +49,12 @@
     "claude/m8-pesquisa-grok",
     "claude/m3-universidade",
     "grok/global-quant-research"
+  ],
+  "divergencias_identificadas": [
+    "claude/m9-evolucao-cognitiva e claude/entrega-final-2 divergiram e nenhuma contém a outra.",
+    "grok/global-quant-research e grok/phase12-advanced-research guardam research/grok/ sem integração na main, m9 ou entrega-final-2.",
+    "PROJECT_STATUS.md nas branches recentes segue datado de 14/12/2026 e não reflete M2 a M9.",
+    "Pasta knowledge/ não existia em nenhuma das 64 branches anteriores; iniciada exclusivamente em manu/knowledge."
   ],
   "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos."
 }
