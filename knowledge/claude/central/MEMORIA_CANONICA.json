@@ -1,6 +1,6 @@
 {
   "como_usar": "Cada participante lê a própria entrada aqui: `ultimo_publicado` (o que a branch tem agora) e `ultimo_efetivamente_estudado` (o que o registro de leitura comprova). Qualquer SHA escrito à mão em um ESTADO_ATUAL.md é um instantâneo datado, nunca a fonte canônica.",
-  "gerado_em_utc": "2026-12-22T11:09:25Z",
+  "gerado_em_utc": "2026-12-22T11:13:16Z",
   "participantes": {
     "claude": {
       "estado_atual_declara": {},
