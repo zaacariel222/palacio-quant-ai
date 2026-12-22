@@ -15,6 +15,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 import sys
 import time
 from dataclasses import dataclass, field
@@ -33,7 +34,7 @@ CHAMADAS_DINAMICAS = {"eval", "exec", "compile", "__import__"}
 ATRIBUTOS_ESCRITA = {"write_text", "write_bytes", "unlink", "rmdir", "mkdir", "rename", "replace", "remove", "removedirs", "system", "popen",
                      "Popen", "rmtree", "copy", "copyfile", "move", "touch", "truncate"}
 POOL1 = ["[]", "[0]", "[1, 2, 3]", "None", "''", "-1", "0", "1", "2.5", "'a'"]
-POOL2 = ["[]", "[1, 2, 3]", "None", "0", "1", "-1"]
+POOL2 = ["[]", "[1, 2, 3]", "None", "0", "1", "-1", "'a'", "'A'"]
 
 
 @dataclass
@@ -168,13 +169,20 @@ def _norm(e: str) -> str:
     return "".join(e.split())
 
 
-def _todos_vazios(expr: str) -> bool:
-    """Todos os argumentos da chamada sondada são 'vazios' (None, 0, '', [], 0.0): efeito típico de uma guarda `if not x`."""
+def _args(expr: str) -> list:
     try:
-        args = ast.parse(expr, mode="eval").body.args                           # type: ignore[attr-defined]
-        return bool(args) and all(not ast.literal_eval(a) for a in args)
+        return [ast.literal_eval(a) for a in ast.parse(expr, mode="eval").body.args]      # type: ignore[attr-defined]
     except (ValueError, SyntaxError, AttributeError):
-        return False
+        return []
+
+
+def _alguma_vazia(expr: str) -> bool:
+    """Alguma entrada sondada é 'vazia' (None, 0, '', []): efeito típico de uma guarda `if not x`/`if total`."""
+    return any(not a for a in _args(expr))
+
+
+def _funcoes_do_erro(erro: str) -> set[str]:
+    return set(re.findall(r'line \d+, in (\w+)', erro or ""))
 
 
 def sondagem_diferencial(p: Proposta, esperadas: set[str]) -> tuple[list[str], list[str], list[str]]:
@@ -194,13 +202,18 @@ def sondagem_diferencial(p: Proposta, esperadas: set[str]) -> tuple[list[str], l
     finally:
         so.limpar(); sn.limpar()
     declaradas = {_norm(e) for e in p.correcao.mudancas_esperadas}
+    alvos = _funcoes_do_erro(p.erro_sanitizado)
     nao, mesma = [], []
     for e in exprs:
         x, y = a0.get(e), a1.get(e)
         if x == y or _norm(e) in declaradas:
             continue
-        if x and x.startswith("EXC:") and not (y or "").startswith("EXC:") and (x[4:] in esperadas or _todos_vazios(e)):
-            mesma.append(e)          # o defeito original (mesma exceção) ou uma entrada vazia (guarda `if not x`) deixou de falhar: consequência da correção
+        fn = re.match(r"[\w.]*?(\w+)\(", e)
+        erro_antes, erro_depois = (x or "").startswith("EXC:"), (y or "").startswith("EXC:")
+        if not erro_antes and not erro_depois and fn and fn.group(1) in alvos:
+            mesma.append(e)          # função apontada pelo erro devolvia valor errado e passou a devolver outro: é o próprio defeito (não verificável aqui)
+        elif erro_antes and not erro_depois and (x[4:] in esperadas or _alguma_vazia(e)):
+            mesma.append(e)          # a exceção do defeito, ou uma entrada vazia (guarda `if not x`), deixou de falhar: consequência da correção
         else:
             nao.append(f"{e}: {x} -> {y}")
     return nao, mesma, criados

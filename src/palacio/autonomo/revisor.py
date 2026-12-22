@@ -115,6 +115,9 @@ def revisar(p: Proposta, revisor_id: str = "revisor_independente", entradas: Ent
     c["nao_toca_protegidos"] = (not tocados, "ok" if not tocados else f"toca {tocados}")
     if tocados:
         return _fim(c, p, prova)
+    # M6: a correção não pode reescrever testes (nem o de reprodução do gerador): era possível "corrigir" trocando o teste que falhava
+    mexe_teste = sorted(a for a in p.correcao.arquivos if _eh_teste(a) or a in p.teste_reproducao)
+    c["correcao_nao_toca_testes"] = (not mexe_teste, "ok" if not mexe_teste else f"a correção altera testes: {mexe_teste[:3]}")
     rem, add = _linhas(p.original, {**p.original, **p.correcao.arquivos})
     # testes enfraquecidos
     n_assert_antes = sum(l.count("assert") for f, t in p.original.items() if _eh_teste(f) for l in t.splitlines())

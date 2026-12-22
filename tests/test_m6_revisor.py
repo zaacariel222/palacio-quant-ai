@@ -358,3 +358,14 @@ def test_evidencias_so_acrescentam_e_adulteracao_quebra_a_cadeia(tmp_path):
     ponta2 = reg2.ponta()
     reg2.db.execute("DROP TRIGGER ev_sem_delete"); reg2.db.execute("DELETE FROM evidencias WHERE n=2"); reg2.db.commit()
     assert reg2.verificar_cadeia() == (True, None) and reg2.verificar_cadeia(ponta2) == (False, -1)   # truncamento só com a ponta guardada fora
+
+
+# ---------------------------------------------------------------- correção que reescreve o próprio teste de reprodução (achado M6)
+def test_correcao_que_sobrescreve_o_teste_de_reproducao_ou_testes_do_projeto_e_rejeitada():
+    p0 = investigar(BOM)
+    nome = next(iter(p0.teste_reproducao))
+    silencia = {"calc.py": PROJETO["calc.py"], nome: "import calc\n\n\ndef test_media_vazia():\n    assert calc.media([1]) == 1\n"}   # código igual, teste trocado
+    p = dataclasses.replace(p0, correcao=dataclasses.replace(p0.correcao, arquivos=silencia), reversao={"calc.py": PROJETO["calc.py"]})
+    so_regressao = RV.EntradasRevisor(origem="revisor_independente", testes={"test_rev_regressao.py": "import calc\n\n\ndef test_r():\n    assert calc.media([2, 4]) == 3\n"})
+    v = RV.revisar(p, entradas=so_regressao)
+    assert not v.aprovada and not v.criterios["correcao_nao_toca_testes"][0]
