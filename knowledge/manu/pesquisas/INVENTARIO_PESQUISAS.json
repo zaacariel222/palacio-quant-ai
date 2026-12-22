@@ -1,0 +1,65 @@
+{
+  "repositorio": "zaacariel222/palacio-quant-ai",
+  "mantenedor": "Manu",
+  "ultima_atualizacao_utc": "2026-12-22T02:55:00Z",
+  "ultima_atualizacao_brt": "2026-12-21T23:55:00-03:00",
+  "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
+  "pesquisas": [
+    {
+      "id": "RES-CLAUDE-F06",
+      "participante": "Claude",
+      "tema": "Fase 06 / 06.1 — Varredura de configurações e filtros de estratégia",
+      "origem": "branches claude/ (docs/homologacao e historico de fases)",
+      "status": "CONCLUIDA",
+      "resultado_resumido": "0 de 145 configurações aprovadas na Fase 06; 14 testes rejeitados na Fase 06.1. Nenhuma estratégia aprovada."
+    },
+    {
+      "id": "RES-GROK-F07-F12",
+      "participante": "Grok",
+      "tema": "Fases 07 e 12 — Pesquisa quantitativa global e avaliação de estratégias BTC/ETH",
+      "origem": "grok/global-quant-research e grok/phase12-advanced-research (research/grok/)",
+      "status": "CONCLUIDA_SEM_INTEGRACAO_MAIN",
+      "resultado_resumido": "Fase 07 com prejuízos simulados (-474,73 USDT BTC; -200,17 USDT ETH); Fase 12 sem estratégia aprovada (SMA 10/30 candidata sem confirmação; sistema oficial em caixa)."
+    },
+    {
+      "id": "RES-CLAUDE-M3-UNIV",
+      "participante": "Claude",
+      "tema": "M3 — Universidade dos Agentes e contribuição marginal dos 24 agentes",
+      "origem": "claude/m3-universidade (docs/homologacao/UNIVERSIDADE_DOS_AGENTES.md)",
+      "status": "CONCLUIDA_PARCIAL",
+      "resultado_resumido": "1 ATIVO EXPERIMENTAL (NEURAL), 5 EM TREINAMENTO, 18 EVIDÊNCIA INSUFICIENTE. TREND, VOLUME e NEURAL com contribuição marginal <= 0. Bateria dos 6 agentes de IA pendente."
+    },
+    {
+      "id": "RES-CLAUDE-M8-GROK",
+      "participante": "Claude",
+      "tema": "M8 — Auditoria independente das recomendações e citações do Grok",
+      "origem": "claude/m8-pesquisa-grok integrada em claude/entrega-final-2 (commit f7e4969)",
+      "status": "CONCLUIDA",
+      "resultado_resumido": "Nenhuma hipótese realmente inédita confirmada; 3 citações do Grok classificadas como NÃO VERIFICADAS."
+    },
+    {
+      "id": "RES-CLAUDE-M9-COG",
+      "participante": "Claude",
+      "tema": "M9 — Evolução cognitiva, memória episódica, Reflexion experimental e conselho vs voto simples",
+      "origem": "claude/m9-evolucao-cognitiva (commit 15bfde7)",
+      "status": "CONCLUIDA_LABORATORIO",
+      "resultado_resumido": "Conselho completo 0,982 vs voto simples 0,958 (p = 0,125, diferença não significativa). Hipótese matemática do MAGNUS confirmada; SUPERVISOR, PULSE e STRATEGIST refutadas."
+    },
+    {
+      "id": "RES-MANU-REL-20261221",
+      "participante": "Manu",
+      "tema": "Relatório inicial de inteligência externa (Cripto, Macro, X público, Pesquisa científica e 4 hipóteses abertas)",
+      "origem": "Palácio Quant AI — Relatório Diário 21/12/2026 (em reauditoria independente dos 4 valores-chave)",
+      "status": "EM_REAUDITORIA",
+      "resultado_resumido": "4 hipóteses abertas registradas (H-20261221-01 a H-20261221-04); revalidação independente de BTC, Fear & Greed, S&P 500 e Nasdaq em andamento."
+    },
+    {
+      "id": "RES-MANU-BIB-2017-2025",
+      "participante": "Manu",
+      "tema": "Biblioteca histórica de eventos cripto 2017–2025 com casos contrários (meta: 50 eventos)",
+      "origem": "Armazenamento privado do projeto (gabaritos não publicados em repositório público)",
+      "status": "EM_ANDAMENTO",
+      "resultado_resumido": "Lote 1 concluído (EVT-001 a EVT-010, 10 categorias, 5 casos contrários); Lote 2 (EVT-011 a EVT-020) em construção."
+    }
+  ]
+}
