@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T11:12:17Z",
-  "ultima_atualizacao_brt": "2026-12-22T08:12:17-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T11:25:27Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:25:27-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -142,6 +142,22 @@
       "origem": "grok/knowledge @3e2a571 (knowledge/grok/auditorias/MICROESTRUTURA.md, CUSTOS_EXECUCAO.md, knowledge/grok/pesquisas/SIMULADOR_EXECUCAO.md, DADOS_MICROESTRUTURA.json)",
       "status": "CONCLUIDA_DOCUMENTAL",
       "resultado_resumido": "Taxa 0,10% observada; slippage 0,05% é premissa; L2 histórico completo não é gratuito; redução de custos possível só em margem pequena e não resolve o bruto negativo. Recibo knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json."
+    },
+    {
+      "id": "RES-CLAUDE-E1-FATORIAL",
+      "participante": "Claude",
+      "tema": "Diagnóstico gratuito dos 78 erros da 24-T e desenho fatorial do experimento E1",
+      "origem": "claude/e1-fatorial@3dc949c46f e claude/integracao-m9-m10-m11@20b5402c99",
+      "status": "PREPARADO_NAO_EXECUTADO",
+      "resultado_resumido": "Diagnóstico reproduzível dos 53 erros aritméticos + 25 de contestação da 24-T sem chamadas pagas; protocolo fatorial E1 (ordem × ferramenta × instrução) com hash próprio, aguardando autorização de custo."
+    },
+    {
+      "id": "RES-GROK-TRAJETORIA-CUSTOS-20261222",
+      "participante": "Grok",
+      "tema": "Contraprova de custos reduzidos, trajetória MAE/MFE, entradas/saídas TREND e anatomia das 131 vencedoras",
+      "origem": "grok/knowledge@6576017e23 (commits 256432c..6576017)",
+      "status": "CONCLUIDA_EXPLORATORIA_COM_BLOQUEIO_DADOS",
+      "resultado_resumido": "Mesmo sob taxa reduzida (0,075% + 0,05% deslize), sistema fica em -642,19 líquido nas 429 ops (bruto -135,58). MAE/MFE e replay TREND bloqueados por ausência de candles horários no Git e sinais por agente."
     }
   ]
 }

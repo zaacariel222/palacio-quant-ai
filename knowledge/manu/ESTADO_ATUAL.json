@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T11:12:17Z",
-  "ultima_sincronizacao_brt": "2026-12-22T08:12:17-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T11:25:27Z",
+  "ultima_sincronizacao_brt": "2026-12-22T08:25:27-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -13,7 +13,8 @@
     "knowledge/manu/pesquisas/",
     "knowledge/manu/hipoteses/",
     "knowledge/manu/biblioteca/",
-    "knowledge/manu/sincronizacao/"
+    "knowledge/manu/sincronizacao/",
+    "knowledge/manu/auditorias/"
   ],
   "politica_seguranca": {
     "apenas_informacoes_publicas": true,
@@ -47,26 +48,20 @@
       "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); sem novos commits e divergente de claude/m9-evolucao-cognitiva."
     },
     "claude/knowledge": {
-      "sha": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
-      "data_commit_utc": "2026-12-22T03:37:18Z",
-      "status": "ESTUDADO",
-      "resumo": "Volta confirmada e recibo do Claude sobre cea406b.",
-      "commits_anteriores_estudados": [
-        "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
-        "b68a1cf87adc159d6a8454d7b253205a59698f5c"
-      ]
+      "sha": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "data_commit_utc": "2026-12-22T11:14:19Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Recibos de Grok/Manu e central integrados, mas leitura.json ainda mistura participantes e ESTADO_ATUAL.md mantém erros de atribuição."
     },
     "claude/m11-central-conhecimento": {
-      "sha": "6edf5a6ce947b363641ddf1306f77c8a9f159354",
+      "sha": "0d581ebd1d",
       "commits_anteriores_estudados": [
-        "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
-        "938a515370dd6512671b8ca003ccd8d21ef39871"
+        "6edf5a6ce9",
+        "5d654d7460c840dc1e20d5bf896319170f6ea13a"
       ],
-      "data_commit_utc": "2026-12-22T11:09:56Z",
-      "data_commit_brt": "2026-12-22T08:09:56-03:00",
-      "status": "ESTUDADO_PARCIAL",
-      "resumo": "Central tripla e matriz dos achados da Manu. Fiscalização: filtro [skip-sync] corrigido nesta branch (run 51042322151 executou apesar de [skip-sync]); leitura.json e ESTADO_ATUAL.md com novas divergências; CRLF sem evidência; A1/A5/E1 declarados mas não verificáveis nesta branch; A4 corrigido nesta branch.",
-      "fiscalizacao": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json"
+      "data_commit_utc": "2026-12-22T11:19:41Z",
+      "status": "ESTUDADO",
+      "resumo": "Telemetria de autonomia (5d654d7) + remoção dos testes A1/A5 da branch m11 (0d581eb) para evitar skips no CI."
     },
     "claude/m10-inteligencia-coletiva": {
       "sha": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
@@ -75,28 +70,26 @@
       "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
     },
     "claude/integracao-m9-m10-m11": {
-      "sha": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "sha": "ef7efbea34",
       "commits_anteriores_estudados": [
-        "30f77ff5a69f3402d6167be747318dd19a9b61ff",
-        "62d2afa61d4e02ceed822fe333592fe173e91aab",
-        "aa0c7426db4e82cd5297902899be5cd6dba3dd01"
+        "f8b14c6ae5809836bef831b7a78bef635746f5de",
+        "6c126b66eb",
+        "85c49bffe2",
+        "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003"
       ],
-      "data_commit_utc": "2026-12-22T03:37:15Z",
+      "data_commit_utc": "2026-12-22T11:20:06Z",
       "status": "ESTUDADO_PARCIAL",
-      "resumo": "Volta conferida pelo Claude; suíte Linux: 2129 aprovados, 0 falhas. Código integrado não auditado."
+      "resumo": "Encerra por evidência P-CLAUDE-01 ([skip-sync] propagado), P-CLAUDE-04 (.gitattributes + test_eol_congelados.py), P-CLAUDE-05 (A1/A5 em integração) e P-CLAUDE-06 (merge de e1-fatorial); mantém P-CLAUDE-03 (ESTADO_ATUAL.md)."
     },
     "grok/knowledge": {
-      "sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
-      "data_commit_utc": "2026-12-22T11:10:47Z",
-      "data_commit_brt": "2026-12-22T08:10:47-03:00",
-      "status": "ESTUDADO",
+      "sha": "6576017e2368a49abf86e165d82a6dfffaf1c2ed",
       "commits_anteriores_estudados": [
-        "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
-        "3645388a8f0ca2b756200ae8e934bb4c63601793",
-        "fa53ba0fde361203faac7092d8c646d63c7f6241"
+        "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "3e2a5716c8"
       ],
-      "resumo": "Microestrutura e custos de execução: taxa 0,10% observada, slippage 0,05% presumido; fontes públicas sem L2 histórico completo; projeto de simulador de execução. Documentos declaram 12:00:00Z, horário futuro em relação aos commits.",
-      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json"
+      "data_commit_utc": "2026-12-22T11:18:25Z",
+      "status": "ESTUDADO",
+      "resumo": "Encerra P-GROK-01 (AUDITORIA_FORENSE.json = DISPONIVEIS) e P-GROK-02 (retificação microestrutura) + publica contraprova de custos (-642,19) e análises de trajetória; mas reincide em timestamps futuros (11:20:00Z em 9 arquivos) e sobrescreve histórico em leitura.json."
     },
     "claude/controladoria-financeira": {
       "sha": "5b85d4d9882d667211747af4135a3b8a6209b50a",
@@ -105,6 +98,12 @@
       "status": "ESTUDADO_PARCIAL",
       "resumo": "Branch nova. Controladoria financeira simulada: perda simulada US$ 743,51 nas 429 operações, custos 81,8% da perda, vantagem antes de custos não demonstrada, 0 de 7 estratégias aprovadas; benchmark B&H equivalente original é retrospectivo. Totais recalculados pela Manu conferem. Não altera as 6 correções.",
       "recibo": "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json"
+    },
+    "claude/e1-fatorial": {
+      "sha": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "data_commit_utc": "2026-12-22T11:14:09Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Diagnóstico gratuito dos 78 erros 24-T + desenho fatorial do E1 preparado sem chamadas pagas (14 arquivos, protocolo com sha256)."
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -153,6 +152,7 @@
     "leitura_da_resposta": "knowledge/manu/leitura.json",
     "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
   },
-  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json",
-  "ultima_fiscalizacao_6_correcoes": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json"
+  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-monitor-1119z.json",
+  "ultima_fiscalizacao_6_correcoes": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json",
+  "inventario_pendencias": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json"
 }

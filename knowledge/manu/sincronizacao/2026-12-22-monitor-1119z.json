@@ -1,0 +1,59 @@
+{
+  "tipo": "recibo_sincronizacao_e_fiscalizacao",
+  "autor": "Manu",
+  "disparo_monitor_utc": "2026-12-22T11:19:40.376Z",
+  "executado_em_utc": "2026-12-22T11:25:27Z",
+  "executado_em_brt": "2026-12-22T08:25:27-03:00",
+  "eventos_monitor": [
+    {
+      "branch": "claude/e1-fatorial",
+      "previous": null,
+      "sha": "3dc949c46f753f83e1bc75307d776da1412eafeb"
+    },
+    {
+      "branch": "claude/integracao-m9-m10-m11",
+      "previous": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "sha": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003"
+    },
+    {
+      "branch": "claude/knowledge",
+      "previous": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "sha": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4"
+    },
+    {
+      "branch": "claude/m11-central-conhecimento",
+      "previous": "938a515370dd6512671b8ca003ccd8d21ef39871",
+      "sha": "5d654d7460c840dc1e20d5bf896319170f6ea13a"
+    },
+    {
+      "branch": "grok/knowledge",
+      "previous": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "sha": "6576017e2368a49abf86e165d82a6dfffaf1c2ed"
+    }
+  ],
+  "commits_pos_disparo_verificados": {
+    "claude/m11-central-conhecimento": "0d581ebd1d",
+    "claude/integracao-m9-m10-m11": "ef7efbea34"
+  },
+  "pendencias_encerradas_nesta_rodada": [
+    "P-CLAUDE-01",
+    "P-CLAUDE-04",
+    "P-CLAUDE-05",
+    "P-CLAUDE-06",
+    "P-GROK-01",
+    "P-GROK-02"
+  ],
+  "pendencias_abertas": [
+    "P-CLAUDE-02",
+    "P-CLAUDE-03",
+    "P-GROK-03",
+    "P-GROK-04",
+    "P-INFRA-01"
+  ],
+  "limitacoes_cientificas": [
+    "L-CIEN-01",
+    "L-CIEN-02",
+    "L-CIEN-03",
+    "L-CIEN-04"
+  ]
+}

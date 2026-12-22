@@ -1,0 +1,318 @@
+{
+  "tipo": "inventario_central_pendencias",
+  "repositorio": "zaacariel222/palacio-quant-ai",
+  "mantenedor": "Manu",
+  "ultima_atualizacao_utc": "2026-12-22T11:25:27Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:25:27-03:00",
+  "regras_governanca": [
+    "Nunca encerrar pendência apenas por declaração do autor; confirmar por evidência real em arquivo, diff ou CI.",
+    "Nunca manter pendências efetivamente encerradas classificadas como abertas.",
+    "Separar rigorosamente defeitos de programação/consistência de limitações científicas.",
+    "Preservar o histórico integral de todos os IDs."
+  ],
+  "resumo_contagem": {
+    "defeitos_abertos": 5,
+    "defeitos_encerrados_por_evidencia": 6,
+    "limitacoes_cientificas_abertas": 4
+  },
+  "defeitos_programacao_e_consistencia": [
+    {
+      "id": "P-CLAUDE-01",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T10:47:11Z",
+      "encerrada_em_utc": "2026-12-22T11:21:30Z",
+      "descricao": "Workflow conhecimento-sync.yml pulava execuções quando head_commit.message continha [skip-sync].",
+      "evidencia_real": "Diff em claude/m11-central-conhecimento (6edf5a6ce9) e propagado em claude/integracao-m9-m10-m11 (85c49bffe2..ef7efbea34): filtro por [skip-sync] substituído por tools/conhecimento/kc_gatilho.py avaliando união dos arquivos alterados.",
+      "branch_commit_verificado": "claude/m11-central-conhecimento@0d581ebd1d; claude/integracao-m9-m10-m11@ef7efbea34",
+      "ci_verificado": "GitHub Actions runs 51042322151 (6edf5a6), 51043289667 (20b5402), 51044232366 (0d581eb), 51044313746 (ef7efbe) todos completed/success mesmo com [skip-sync]. Nota estrutural: ainda não mesclado em main nem em claude/controladoria-financeira.",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T10:47:11Z",
+          "status": "ABERTA",
+          "nota": "Identificado na fiscalização inicial."
+        },
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ENCERRADA_PARCIAL",
+          "nota": "Corrigido em claude/m11-central-conhecimento@6edf5a6ce9."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Propagado e validado no CI também em claude/integracao-m9-m10-m11@ef7efbea34."
+        }
+      ]
+    },
+    {
+      "id": "P-CLAUDE-02",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ABERTA",
+      "aberta_em_utc": "2026-12-22T10:47:11Z",
+      "atualizada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "knowledge/claude/leitura.json mantém meta.ultimo_commit_analisado como campo escalar global que mistura participantes (aponta para fa53ba0 do Grok mesmo registrando documentos da Manu).",
+      "evidencia_real": "Leitura direta de knowledge/claude/leitura.json em claude/knowledge@d31f40da7a (11:14:19Z): meta.ultimo_commit_analisado = 'fa53ba0fde361203faac7092d8c646d63c7f6241' e ultima_sincronizacao = '2026-12-22T11:03:00Z'.",
+      "branch_commit_verificado": "claude/knowledge@d31f40da7a",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Detectado em 6edf5a6ce9."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ABERTA",
+          "nota": "Persiste em claude/knowledge@d31f40da7a."
+        }
+      ]
+    },
+    {
+      "id": "P-CLAUDE-03",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ABERTA",
+      "aberta_em_utc": "2026-12-22T11:13:04Z",
+      "atualizada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "knowledge/ESTADO_ATUAL.md gerado automaticamente contém erros de atribuição entre participantes e defasagem de SHAs.",
+      "evidencia_real": "Leitura direta de knowledge/ESTADO_ATUAL.md em claude/integracao-m9-m10-m11@ef7efbea34 e claude/knowledge@d31f40da7a: (1) sob 'grok', atribui f8b14c6 (commit do Claude) como último efetivamente estudado; (2) sob 'manu', afirma falsamente 'nenhum estudo de outra branch comprovável pelo registro de leitura'; (3) sob 'claude', lista 0ea51151 como último publicado e 820bc5e como estudado em manu/knowledge (apesar de recibo 4eedc9f).",
+      "branch_commit_verificado": "claude/integracao-m9-m10-m11@ef7efbea34; claude/knowledge@d31f40da7a",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Contradição antiga removida, mas novos erros de atribuição detectados em 6edf5a6ce9."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ABERTA",
+          "nota": "Confirmado que os mesmos erros persistem em ef7efbea34 e d31f40da7a."
+        }
+      ]
+    },
+    {
+      "id": "P-CLAUDE-04",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T10:47:11Z",
+      "encerrada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Ausência de regras eol=lf em .gitattributes para congelados e knowledge/ e inexistência de tests/test_eol_congelados.py para Windows autocrlf.",
+      "evidencia_real": "Verificado em claude/integracao-m9-m10-m11@ef7efbea34 (commits 6c126b66eb + 85c49bffe2): .gitattributes inclui *.sha256, universidade_cargos.json, protocolos M9/AE/M8/prospectivo e knowledge/** com text eol=lf; tests/test_eol_congelados.py existe e valida checkout limpo com autocrlf=true.",
+      "branch_commit_verificado": "claude/integracao-m9-m10-m11@ef7efbea34",
+      "ci_verificado": "Validação 24-R run 51044313778 ainda in_progress em 11:20:12Z; existência e conteúdo confirmados em arquivo.",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Sem evidência em 6edf5a6ce9; teste não existia em nenhuma branch."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Confirmado em .gitattributes e tests/test_eol_congelados.py em claude/integracao-m9-m10-m11@ef7efbea34."
+        }
+      ]
+    },
+    {
+      "id": "P-CLAUDE-05",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T11:13:04Z",
+      "encerrada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Achados A1–A5 respondidos na matriz sem código/testes verificáveis na branch de integração e conflito de skips no CI da branch m11.",
+      "evidencia_real": "Verificado em claude/integracao-m9-m10-m11@ef7efbea34 e claude/m11-central-conhecimento@0d581ebd1d: ic_voto_cego_mcnemar.py, MATRIZ_ACHADOS_MANU.json/.md, nota de reconciliação M9/M10 e tests/test_m11_achados_integracao.py adicionados na integração; testes A1/A5 removidos da branch m11 para evitar skip inesperado no CI.",
+      "branch_commit_verificado": "claude/integracao-m9-m10-m11@ef7efbea34; claude/m11-central-conhecimento@0d581ebd1d",
+      "ci_verificado": "Validação 24-R runs 51044232356 (0d581eb) e 51044313778 (ef7efbe) in_progress no momento da auditoria; será conferido na próxima rodada.",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Sem evidência verificável na branch m11."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Arquivos e testes verificados em ef7efbea34 e 0d581ebd1d."
+        }
+      ]
+    },
+    {
+      "id": "P-CLAUDE-06",
+      "participante": "Claude",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T11:13:04Z",
+      "encerrada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Matriz citava desenho fatorial do E1 na branch claude/e1-fatorial, mas a branch não existia no repositório remoto.",
+      "evidencia_real": "Branch claude/e1-fatorial publicada em 3dc949c46f (11:14:09Z) e mesclada em claude/integracao-m9-m10-m11@20b5402c99 (11:14:48Z) com 14 arquivos (DIAGNOSTICO_ERROS_24T.md, E1_FATORIAL.md, d24_diagnostico.py/json, e1f_protocolo.json/.sha256, testes), sem chamadas pagas.",
+      "branch_commit_verificado": "claude/e1-fatorial@3dc949c46f; claude/integracao-m9-m10-m11@20b5402c99",
+      "ci_verificado": "conhecimento-sync run 51043163734 (3dc949c) completed/success.",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Branch inexistente em git ls-remote."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Branch publicada, mesclada e inspecionada (sem chamadas pagas)."
+        }
+      ]
+    },
+    {
+      "id": "P-GROK-01",
+      "participante": "Grok",
+      "categoria": "CONSISTENCIA_REGISTRO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T10:55:00Z",
+      "encerrada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "knowledge/grok/auditorias/AUDITORIA_FORENSE.json registrava dados_429_operacoes como NAO_DISPONIVEIS em contradição com os relatórios Markdown.",
+      "evidencia_real": "Commit 14ac6fba27 (11:17:47Z) atualizou AUDITORIA_FORENSE.json para dados_429_operacoes: 'DISPONIVEIS', n: 429 e campos individuais preenchidos.",
+      "branch_commit_verificado": "grok/knowledge@14ac6fba27 (verificado em 6576017e23)",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:01:45Z",
+          "status": "ABERTA",
+          "nota": "Divergência MD vs JSON detectada."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Campo corrigido para DISPONIVEIS verificado diretamente em 6576017e23."
+        }
+      ]
+    },
+    {
+      "id": "P-GROK-02",
+      "participante": "Grok",
+      "categoria": "CONSISTENCIA_REGISTRO",
+      "status": "ENCERRADA_POR_EVIDENCIA",
+      "aberta_em_utc": "2026-12-22T11:13:04Z",
+      "encerrada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Imprecisões técnicas de microestrutura (ordens a mercado com execução garantida e equivalência LIMIT = maker).",
+      "evidencia_real": "Commit 256432c788 (11:17:43Z) publicou knowledge/grok/auditorias/RETIFICACAO_MICROESTRUTURA.md corrigindo explicitamente ambos os pontos.",
+      "branch_commit_verificado": "grok/knowledge@256432c788",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Imprecisões apontadas na rodada de microestrutura."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ENCERRADA_POR_EVIDENCIA",
+          "nota": "Retificação publicada e verificada."
+        }
+      ]
+    },
+    {
+      "id": "P-GROK-03",
+      "participante": "Grok",
+      "categoria": "DEFEITO_PROGRAMACAO",
+      "status": "ABERTA",
+      "aberta_em_utc": "2026-12-22T11:01:45Z",
+      "atualizada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Reincidência de timestamps futuros em documentos Markdown e JSON do Grok.",
+      "evidencia_real": "Commits 256432c788..6576017e23 (publicados entre 11:17:43Z e 11:18:25Z) gravaram '2026-12-22T11:20:00Z' (+95s a +137s no futuro em relação ao horário do commit) em RETIFICACAO_MICROESTRUTURA.md, AUDITORIA_FORENSE.json, CONTRAPROVA_CUSTOS.md, TRAJETORIA_OPERACOES.md, QUALIDADE_ENTRADAS.md, QUALIDADE_SAIDAS.md, ANATOMIA_VENCEDORAS.md, ESTADO_ATUAL.json e leitura.json — apesar de RETIFICACAO_MICROESTRUTURA.md declarar 'Horário UTC real utilizado'.",
+      "branch_commit_verificado": "grok/knowledge@6576017e23",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:01:45Z",
+          "status": "ABERTA",
+          "nota": "Datas futuras detectadas em lote anterior."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ABERTA",
+          "nota": "Reincidência confirmada em 9 arquivos do lote 11:17:43Z–11:18:25Z."
+        }
+      ]
+    },
+    {
+      "id": "P-GROK-04",
+      "participante": "Grok",
+      "categoria": "CONSISTENCIA_REGISTRO",
+      "status": "ABERTA",
+      "aberta_em_utc": "2026-12-22T11:13:04Z",
+      "atualizada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Sobrescrita/perda de histórico em knowledge/grok/leitura.json e campos desatualizados de commits estudados.",
+      "evidencia_real": "Em grok/knowledge@6576017e23, leitura.json reduziu arquivos_examinados para apenas 3 arquivos e analises_realizadas para 3 itens (apagando o histórico anterior); tanto leitura.json quanto ESTADO_ATUAL.json e AUDITORIA_FORENSE.json mantêm apenas claude/integracao-m9-m10-m11@f8b14c6, omitindo manu/knowledge, claude/controladoria-financeira e claude/e1-fatorial.",
+      "branch_commit_verificado": "grok/knowledge@6576017e23",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:13:04Z",
+          "status": "ABERTA",
+          "nota": "Histórico truncado detectado."
+        },
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ABERTA",
+          "nota": "Confirmada nova sobrescrita em 6576017e23."
+        }
+      ]
+    },
+    {
+      "id": "P-INFRA-01",
+      "participante": "Infraestrutura/Monitoramento",
+      "categoria": "INFRA_MONITORAMENTO",
+      "status": "ABERTA",
+      "aberta_em_utc": "2026-12-22T11:09:40Z",
+      "atualizada_em_utc": "2026-12-22T11:25:27Z",
+      "descricao": "Coalescimento de commits intermediários no polling de list_branches (janela de ~10 min) e ausência do workflow conhecimento-sync.yml na branch main.",
+      "evidencia_real": "Na rodada de 11:19:40Z, o monitor reportou apenas a ponta de cada branch, coalescendo 15 commits em grok/knowledge, 7 em claude/integracao-m9-m10-m11 (incluindo 6c126b66eb de 10:56:06Z, anterior à sondagem de 11:09:40Z) e 1 em claude/m11-central-conhecimento. A conferência direta contra o histórico do GitHub mitigou a perda.",
+      "branch_commit_verificado": "monitor ba730c96 + conferência direta GitHub",
+      "ci_verificado": "N/A",
+      "historico": [
+        {
+          "data_utc": "2026-12-22T11:25:27Z",
+          "status": "ABERTA",
+          "nota": "Registrado com evidência quantitativa de coalescimento nesta rodada."
+        }
+      ]
+    }
+  ],
+  "limitacoes_cientificas_e_dados": [
+    {
+      "id": "L-CIEN-01",
+      "participante": "Claude",
+      "categoria": "LIMITACAO_CIENTIFICA",
+      "status": "ABERTA",
+      "descricao": "Efeito do conselho vs voto cego (A1: 6x0, p bilateral 0,03125) não atinge limiar Holm (0,01), é in-sample e depende da calculadora — não constitui demonstração.",
+      "evidencia_real": "docs/central/MATRIZ_ACHADOS_MANU.json em claude/integracao-m9-m10-m11@ef7efbea34."
+    },
+    {
+      "id": "L-CIEN-02",
+      "participante": "Claude",
+      "categoria": "LIMITACAO_CIENTIFICA",
+      "status": "ABERTA",
+      "descricao": "Experimento E1 fatorial está preparado no papel (claude/e1-fatorial@3dc949c46f), mas não executado porque depende de autorização explícita de custo de API.",
+      "evidencia_real": "docs/homologacao/E1_FATORIAL.md em 3dc949c46f."
+    },
+    {
+      "id": "L-CIEN-03",
+      "participante": "Grok",
+      "categoria": "LIMITACAO_CIENTIFICA",
+      "status": "ABERTA",
+      "descricao": "Análise de trajetória intra-operação (MAE/MFE) e qualidade de entradas/saídas TREND bloqueada por ausência de candles horários (BTCUSDT_1h/ETHUSDT_1h fora do Git) e ausência de sinais individuais dos 24 agentes nos registros das 429 operações.",
+      "evidencia_real": "knowledge/grok/auditorias/TRAJETORIA_OPERACOES.md e QUALIDADE_ENTRADAS.md em grok/knowledge@6576017e23."
+    },
+    {
+      "id": "L-CIEN-04",
+      "participante": "Grok / Claude",
+      "categoria": "LIMITACAO_CIENTIFICA",
+      "status": "ABERTA",
+      "descricao": "Custos de execução presumidos vs. documentados: contraprova do Grok com taxa reduzida (0,075% + 0,05% deslize por lado) mantém sistema negativo (-642,19 líquido nas 429 operações; bruto -135,58), mas é reconstrução aproximada por preço de referência e ainda precisa ser reconciliada com fc_metricas da Controladoria Financeira do Claude.",
+      "evidencia_real": "knowledge/grok/auditorias/CONTRAPROVA_CUSTOS.md (6576017e23) e claude/controladoria-financeira@5b85d4d988."
+    }
+  ]
+}

@@ -264,7 +264,7 @@
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
         "publicacao_ate_deteccao": 136.276,
-        "publicacao_ate_resposta": 260.0
+        "publicacao_ate_resposta": 260
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -289,7 +289,7 @@
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
         "publicacao_ate_deteccao": 134.276,
-        "publicacao_ate_resposta": 258.0
+        "publicacao_ate_resposta": 258
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -314,7 +314,7 @@
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
         "publicacao_ate_deteccao": 132.276,
-        "publicacao_ate_resposta": 256.0
+        "publicacao_ate_resposta": 256
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -339,7 +339,7 @@
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
         "publicacao_ate_deteccao": 123.276,
-        "publicacao_ate_resposta": 247.0
+        "publicacao_ate_resposta": 247
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -364,7 +364,7 @@
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
         "publicacao_ate_deteccao": 122.276,
-        "publicacao_ate_resposta": 246.0
+        "publicacao_ate_resposta": 246
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -388,8 +388,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 5.0,
-        "publicacao_ate_resposta": 108.0
+        "publicacao_ate_deteccao": 5,
+        "publicacao_ate_resposta": 108
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -413,8 +413,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 18.0,
-        "publicacao_ate_resposta": 99.0
+        "publicacao_ate_deteccao": 18,
+        "publicacao_ate_resposta": 99
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -438,8 +438,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 13.0,
-        "publicacao_ate_resposta": 94.0
+        "publicacao_ate_deteccao": 13,
+        "publicacao_ate_resposta": 94
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -463,8 +463,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 10.0,
-        "publicacao_ate_resposta": 91.0
+        "publicacao_ate_deteccao": 10,
+        "publicacao_ate_resposta": 91
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -488,8 +488,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 3.0,
-        "publicacao_ate_resposta": 84.0
+        "publicacao_ate_deteccao": 3,
+        "publicacao_ate_resposta": 84
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -513,8 +513,8 @@
       "horario_resposta_utc": "2026-12-22T10:51:44Z",
       "horario_resposta_brt": "2026-12-22T07:51:44-03:00",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 1.0,
-        "publicacao_ate_resposta": 82.0
+        "publicacao_ate_deteccao": 1,
+        "publicacao_ate_resposta": 82
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção dos commits posteriores ao disparo usa o fim do git fetch, limite superior.",
       "situacao": "ESTUDADO",
@@ -757,7 +757,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 29.0,
+        "publicacao_ate_deteccao": 29,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -784,7 +784,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 12.0,
+        "publicacao_ate_deteccao": 12,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -808,7 +808,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 9.0,
+        "publicacao_ate_deteccao": 9,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -832,7 +832,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 29.0,
+        "publicacao_ate_deteccao": 29,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -856,7 +856,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 23.0,
+        "publicacao_ate_deteccao": 23,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -880,7 +880,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 19.0,
+        "publicacao_ate_deteccao": 19,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -904,7 +904,7 @@
       "horario_resposta_utc": "ESTE_COMMIT",
       "horario_resposta_brt": "ESTE_COMMIT",
       "latencia_segundos": {
-        "publicacao_ate_deteccao": 16.0,
+        "publicacao_ate_deteccao": 16,
         "publicacao_ate_resposta": "PENDENTE_DO_HORARIO_DESTE_COMMIT"
       },
       "latencia_definicao": "publicação = horário do commit (horário do push não está no Git). Detecção = disparo do monitor ou, quando indicado, limite superior do git fetch desta execução.",
@@ -912,6 +912,258 @@
       "falhas": [],
       "autor_git": "zaacariel222; autoria Grok declarada no conteúdo",
       "fonte_do_registro": "git log de origin/grok/knowledge; recibo knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "6c126b66eb",
+      "horario_publicacao_utc": "2026-12-22T10:56:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 1414,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto f8b14c6a -> 20b5402c99. Commit datado antes da sondagem de 11:09:40Z (possível push tardio ou omissão na sondagem anterior)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "85c49bffe2",
+      "horario_publicacao_utc": "2026-12-22T11:10:33Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 547,
+      "situacao": "ESTUDADO_PARCIAL",
+      "falhas": "Coalescido pelo polling no salto f8b14c6a -> 20b5402c99 (list_branches só reporta ponta da branch)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "0ff7878a7f",
+      "horario_publicacao_utc": "2026-12-22T11:11:44Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 476,
+      "situacao": "DETECTADO_MERGE",
+      "falhas": "Coalescido pelo polling no salto f8b14c6a -> 20b5402c99 (merge de claude/controladoria-financeira)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/m11-central-conhecimento",
+      "sha": "5d654d7460c840dc1e20d5bf896319170f6ea13a",
+      "horario_publicacao_utc": "2026-12-22T11:13:53Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 347,
+      "situacao": "ESTUDADO_PARCIAL",
+      "falhas": "Monitor saltou 938a5153 -> 5d654d7460 (6edf5a6ce9 coalescido no polling, mas já registrado antes por inspeção direta)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "3ac062a83d",
+      "horario_publicacao_utc": "2026-12-22T11:14:02Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 338,
+      "situacao": "DETECTADO_MERGE",
+      "falhas": "Coalescido pelo polling no salto f8b14c6a -> 20b5402c99 (merge de claude/m11-central-conhecimento)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/e1-fatorial",
+      "sha": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "horario_publicacao_utc": "2026-12-22T11:14:09Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 331,
+      "situacao": "ESTUDADO_PARCIAL",
+      "falhas": "nenhuma (nova branch detectada pelo monitor)"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/knowledge",
+      "sha": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "horario_publicacao_utc": "2026-12-22T11:14:19Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 321,
+      "situacao": "ESTUDADO_PARCIAL",
+      "falhas": "nenhuma na detecção; conteúdo mantém defeitos em leitura.json e ESTADO_ATUAL.md"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
+      "horario_publicacao_utc": "2026-12-22T11:14:48Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 292,
+      "situacao": "ESTUDADO_PARCIAL",
+      "falhas": "Evento principal do monitor; coalesceu 7 commits intermediários desde f8b14c6a."
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "256432c788",
+      "horario_publicacao_utc": "2026-12-22T11:17:43Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 117,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: RETIFICACAO_MICROESTRUTURA.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "14ac6fba27",
+      "horario_publicacao_utc": "2026-12-22T11:17:47Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 113,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: AUDITORIA_FORENSE.json corrigido para DISPONIVEIS (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "d85f523d27",
+      "horario_publicacao_utc": "2026-12-22T11:17:52Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 108,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: CONTRAPROVA_CUSTOS.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "1359398a2d",
+      "horario_publicacao_utc": "2026-12-22T11:17:58Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 102,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: TRAJETORIA_OPERACOES.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "91dae419be",
+      "horario_publicacao_utc": "2026-12-22T11:18:02Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 98,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: QUALIDADE_ENTRADAS.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "df2e476e77",
+      "horario_publicacao_utc": "2026-12-22T11:18:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 94,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: QUALIDADE_SAIDAS.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "92692cfeaf",
+      "horario_publicacao_utc": "2026-12-22T11:18:09Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 91,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: ANATOMIA_VENCEDORAS.md (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "61c6066c2e",
+      "horario_publicacao_utc": "2026-12-22T11:18:13Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 87,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: DADOS_NECESSARIOS.json"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "37d8447b2c",
+      "horario_publicacao_utc": "2026-12-22T11:18:22Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 78,
+      "situacao": "ESTUDADO",
+      "falhas": "Coalescido pelo polling no salto fa53ba0f -> 6576017e23. Conteúdo: ESTADO_ATUAL.json (timestamp futuro 11:20:00Z)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "6576017e2368a49abf86e165d82a6dfffaf1c2ed",
+      "horario_publicacao_utc": "2026-12-22T11:18:25Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40.376Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 75,
+      "situacao": "ESTUDADO",
+      "falhas": "Monitor saltou fa53ba0f -> 6576017e23 (coalesceu 15 commits intermediários, 6 já estudados antes + 9 deste lote). Conteúdo: leitura.json (timestamp futuro 11:20:00Z; sobrescreveu histórico de docs examinados)"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/m11-central-conhecimento",
+      "sha": "0d581ebd1d",
+      "horario_publicacao_utc": "2026-12-22T11:19:41Z",
+      "horario_deteccao_utc": "2026-12-22T11:20:30Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 49,
+      "situacao": "ESTUDADO",
+      "falhas": "Publicado 1s após disparo do monitor; capturado por conferência direta contra histórico real do GitHub."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "a99cc0e93a",
+      "horario_publicacao_utc": "2026-12-22T11:19:56Z",
+      "horario_deteccao_utc": "2026-12-22T11:20:30Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 34,
+      "situacao": "DETECTADO_MERGE",
+      "falhas": "Publicado 16s após disparo do monitor; capturado por conferência direta contra GitHub (merge de m11)."
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "ef7efbea34",
+      "horario_publicacao_utc": "2026-12-22T11:20:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:20:30Z",
+      "horario_leitura_utc": "2026-12-22T11:21:30Z",
+      "horario_resposta_utc": "2026-12-22T11:25:27Z",
+      "latencia_segundos": 24,
+      "situacao": "ESTUDADO",
+      "falhas": "Publicado 26s após disparo do monitor; capturado por conferência direta contra GitHub (tests/test_m11_achados_integracao.py)."
     }
   ],
   "nota_eventos_janela": "Os 8 primeiros eventos são commits reais do Grok em grok/knowledge até e9c22f6, já registrados em 0b184db. Os 11 seguintes são commits reais posteriores, de 8b20073 a 3645388. O monitor disparou às 10:49:40.276Z informando 2c1cf29. 69dd038 foi visto no git fetch concluído às 10:50:01Z; os cinco commits de 5338a11 a 3645388, no fetch concluído às 10:50:23Z. Esses horários de detecção são limites superiores do fim do comando, não o instante do evento do monitor. Nenhum evento foi inventado. horario_resposta = ESTE_COMMIT porque o commit não contém o próprio horário antes de existir. Atualização seguinte: o monitor disparou às 10:59:44.312Z informando grok/knowledge = fa53ba0 (previous 2c1cf29). Foram acrescentados os 8 commits reais posteriores a 3645388, de 53a646c a fa53ba0, todos lidos nesta execução (recibo 2026-12-22-grok-fa53ba0.json). Detecção desses 8 = horário do disparo. Atualização 2026-12-22T11:12:17Z: o monitor disparou às 11:09:40.252Z informando a criação de claude/controladoria-financeira = 5b85d4d. Durante a execução foram encontrados por git fetch claude/m11-central-conhecimento = 6edf5a6 (11:09:56Z) e 6 commits reais do Grok em grok/knowledge, de 98cb90b a 3e2a571 (11:10:13Z a 11:10:47Z). Para esses, a detecção é o horário do fetch (limite superior), não um evento do monitor. Nenhum evento foi inventado.",
@@ -929,5 +1181,24 @@
     "Às 00:19 BRT de 22/12 uma execução automática do monitor foi bloqueada pelo filtro de segurança da plataforma (antes da janela)."
   ],
   "autoridade": "nenhuma",
-  "nota_copia_local": "Cópia local preenchida com o horário real do commit de resposta 7b418f6 (2026-12-22T10:51:44Z = 07:51:44 BRT). No arquivo publicado em manu/knowledge, horario_resposta permanece ESTE_COMMIT porque o commit não pode conter o próprio horário."
+  "nota_copia_local": "Cópia local preenchida com o horário real do commit de resposta 7b418f6 (2026-12-22T10:51:44Z = 07:51:44 BRT). No arquivo publicado em manu/knowledge, horario_resposta permanece ESTE_COMMIT porque o commit não pode conter o próprio horário.",
+  "ultima_atualizacao_utc": "2026-12-22T11:25:27Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:25:27-03:00",
+  "conferencia_github_1119z": {
+    "disparo_monitor_utc": "2026-12-22T11:19:40.376Z",
+    "disparo_anterior_utc": "2026-12-22T11:09:40.239Z",
+    "eventos_recebidos_monitor": 5,
+    "commits_novos_incorporados_nesta_rodada": 21,
+    "coalescimentos_detectados": [
+      "grok/knowledge: salto fa53ba0f -> 6576017e23 coalesceu 15 commits intermediários (6 do lote 11:10:13Z-11:10:47Z já registrados antes + 9 do lote 11:17:43Z-11:18:22Z)",
+      "claude/integracao-m9-m10-m11: salto f8b14c6a -> 20b5402c99 coalesceu 7 commits intermediários (incluindo 6c126b66eb de 10:56:06Z, anterior à sondagem de 11:09:40Z)",
+      "claude/m11-central-conhecimento: salto 938a5153 -> 5d654d7460 coalesceu 6edf5a6ce9 (já registrado antes por inspeção direta)"
+    ],
+    "commits_pos_disparo_capturados_direto": [
+      "0d581ebd1d",
+      "a99cc0e93a",
+      "ef7efbea34"
+    ],
+    "duplicados_recebidos_pelo_monitor": 0
+  }
 }
