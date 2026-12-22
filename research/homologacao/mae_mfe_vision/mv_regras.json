@@ -1,0 +1,8 @@
+{
+ "descricao": "Regras de protecao antecipada pre-declaradas ANTES de ver qualquer resultado. Sem varredura de parametros. Decisao no fechamento da vela t (usa so fechamentos <= t); saida na ABERTURA da vela t+1, que precisa estar dentro da posicao (abertura < saida original); custos oficiais (slippage 0,05% e taxa 0,10% na saida). Se nao disparar, vale a saida original.",
+ "equilibrio": "ref_entrada*1.0005*1.001/(0.9995*0.999)",
+ "R1": "arma no primeiro fechamento >= equilibrio; sai se um fechamento POSTERIOR < equilibrio",
+ "R2": "arma no primeiro fechamento >= ref_entrada*1.01; sai se um fechamento POSTERIOR < equilibrio",
+ "R3": "sai ao primeiro fechamento >= equilibrio (realiza o ganho que cobre custos)",
+ "bootstrap": {"reps": 10000, "seed": 20261222, "unidade": "operacao"}
+}

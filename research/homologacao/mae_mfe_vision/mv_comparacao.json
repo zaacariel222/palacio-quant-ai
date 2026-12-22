@@ -1,0 +1,32 @@
+{
+ "n": 429,
+ "max_abs_dif_vs_grok": {
+  "mae_pct": 2.0650148258027912e-14,
+  "mfe_pct": 2.842170943040401e-14,
+  "max_close_pct": 2.5757174171303632e-14
+ },
+ "max_abs_dif_vs_mm": {
+  "mae_pct": 4.99459557198878e-07,
+  "mfe_pct": 4.996958414826835e-07,
+  "mae_usd": 4.9819999989431096e-05,
+  "mfe_usd": 4.992000005499264e-05,
+  "mae_pct_sem_ult": 5.044960966202799,
+  "mfe_pct_sem_ult": 6.001191829603485,
+  "max_close_pct": 4.970764324596644e-07,
+  "pe": 4.993983475287678e-05
+ },
+ "contagens": {
+  "mae_positivo_antes_do_clamp": 0,
+  "mfe_negativo_antes_do_clamp": 0,
+  "primeira_hora_positiva_igual": 429,
+  "maxliq_positiva_igual_high_acima_pe": 429,
+  "hora_min_igual": 429,
+  "hora_max_igual": 429,
+  "mm_flag_igual": 427,
+  "mm_primeiro_ts_igual": 130,
+  "mm_completas": 427,
+  "mm_incompletas": 2
+ },
+ "exemplos": {},
+ "cenario_mesmo_fechamento_total_meu": -621.86
+}

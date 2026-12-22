@@ -1,0 +1,7 @@
+# Hash do resultado independente gravado ANTES de abrir knowledge/grok/auditorias/mae_mfe_chatgpt/ (ordem de auditoria)
+utc_gravacao: 2026-12-22T11:55:06Z
+b13cc9f0785885526d886db8d0be3cbf1448e50148a768618ebe3019687d4a8a  mv_resultado.csv
+7b83335c75c38b4630c7318d4e52cac72ac2c831293b9a5a92b75bfdb57e63c4  mv_analise.json
+967c649f04672f503f2eb81156abf606e63e5ab7988496f393241bf26cce432c  mv_regras.json
+fc32b6930657d55c2de2d98da2e7c2f0e98e98811acfe595f8c2f9b3389d00fd  mv_manifesto_zips.json
+grok_folder_aberta_antes_deste_arquivo: nao

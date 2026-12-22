@@ -12,3 +12,5 @@ research/fase24/experimento_ae/protocolo.json text eol=lf
 docs/homologacao/dados/m8_pre_registro.* text eol=lf
 research/homologacao/prospectivo/** text eol=lf
 knowledge/** text eol=lf
+research/homologacao/mae_mfe/mm_operacoes.csv text eol=lf
+research/homologacao/mae_mfe/mm_resultado.json text eol=lf
