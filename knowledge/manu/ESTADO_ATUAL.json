@@ -4,9 +4,10 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T02:53:00Z",
-  "ultima_sincronizacao_brt": "2026-12-21T23:53:00-03:00",
-  "status_teste_inicial": "CONCLUIDO",
+  "ultima_sincronizacao_utc": "2026-12-22T03:01:00Z",
+  "ultima_sincronizacao_brt": "2026-12-22T00:01:00-03:00",
+  "status_sincronizacao_claude": "AGUARDANDO_CONFIRMACAO_CLAUDE",
+  "ultima_verificacao_recibo_claude_utc": "2026-12-22T02:59:00Z",
   "estrutura_prevista": [
     "knowledge/manu/relatorios/",
     "knowledge/manu/pesquisas/",
@@ -29,16 +30,20 @@
       "resumo": "Merge PR #2 (integration/lovable-frontend); main sem pasta knowledge/ nem Universidade dos Agentes."
     },
     "claude/m9-evolucao-cognitiva": {
-      "sha": "15bfde7c25eda1a2cd24106a346f3c63ff76d7fb",
-      "data_commit_utc": "2026-12-22T02:47:25Z",
+      "sha": "459803f7b6ad4d28807936c2575740b0a155cc3c",
+      "commits_anteriores_estudados": [
+        "15bfde7c25eda1a2cd24106a346f3c63ff76d7fb",
+        "2cd1d9646811921f82463fd677037fb84c7d455c"
+      ],
+      "data_commit_utc": "2026-12-22T02:54:57Z",
       "status": "ESTUDADO",
-      "resumo": "M9 missão 7: conselho experimental vs voto simples, individual e determinístico (laboratório); memória episódica, Reflexion experimental e detector de vieses."
+      "resumo": "M9 missões 5, 7 e 8 estudadas; auditoria crítica do resultado de 98,18% (162/165) na bateria sintética 24t-A (McNemar p=0,125 vs voto simples; 3 de 4 ganhos vindos de calculadora-oráculo determinística; 3 erros concentrados em contestação)."
     },
     "claude/entrega-final-2": {
       "sha": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
       "data_commit_utc": "2026-12-22T02:44:22Z",
       "status": "ESTUDADO",
-      "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); divergente de claude/m9-evolucao-cognitiva."
+      "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); sem novos commits e divergente de claude/m9-evolucao-cognitiva."
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -51,10 +56,9 @@
     "grok/global-quant-research"
   ],
   "divergencias_identificadas": [
-    "claude/m9-evolucao-cognitiva e claude/entrega-final-2 divergiram e nenhuma contém a outra.",
+    "claude/m9-evolucao-cognitiva e claude/entrega-final-2 seguem divergentes e nenhuma contém a outra.",
     "grok/global-quant-research e grok/phase12-advanced-research guardam research/grok/ sem integração na main, m9 ou entrega-final-2.",
-    "PROJECT_STATUS.md nas branches recentes segue datado de 14/12/2026 e não reflete M2 a M9.",
-    "Pasta knowledge/ não existia em nenhuma das 64 branches anteriores; iniciada exclusivamente em manu/knowledge."
+    "PROJECT_STATUS.md nas branches recentes segue datado de 14/12/2026 e não reflete M2 a M9."
   ],
   "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos."
 }
