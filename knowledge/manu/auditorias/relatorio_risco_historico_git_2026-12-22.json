@@ -1,0 +1,107 @@
+{
+  "titulo": "Relatório de risco do histórico Git — privacidade de knowledge/manu (versão pública sanitizada)",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "data_hora": "22/12/2026, ~08:55 BRT",
+  "missao": "Missão 4 da Diretiva [t15u] e Missão 6 da Diretiva Executiva [t16u]",
+  "classificacao_documento": "PÚBLICO SANITIZADO — nenhum valor sensível reproduzido",
+  "base_analisada": "origin/manu/knowledge @ 0d647bd; todas as branches remotas de zaacariel222/palacio-quant-ai (repositório público; 0 forks listados pela API em 22/12/2026)",
+  "backup_privado_pre_sanitizacao": {
+    "local": "store privado palacio-quant-ai/backup-pre-sanitizacao-2026-12-22/",
+    "arquivos": 8,
+    "manifesto": "MANIFESTO_SHA256.txt",
+    "observacao": "Cópia integral dos 2 arquivos CONFIDENCIAL e dos 6 INTERNO antes de qualquer sanitização."
+  },
+  "acoes_de_sanitizacao_nesta_entrega": [
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/biblioteca_custos_v2_2026-12-22.json",
+      "classe_anterior": "CONFIDENCIAL",
+      "acao": "itens de outros projetos anonimizados; valores/datas individualizados movidos para referência ao registro privado; valor contratual da infraestrutura principal substituído por referência privada; menção a arquivo de configuração removida; 130 registros de mercado intactos"
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/controladoria_custos_v2_2026-12-22.md",
+      "classe_anterior": "CONFIDENCIAL",
+      "acao": "mesma sanitização em Markdown; banner de versão sanitizada; rótulo de consumo de IA alinhado à correção v3"
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.json",
+      "classe_anterior": "INTERNO",
+      "acao": "FIS-04 sanitizado (nome/valor de domínio de outro projeto); 130 registros intactos"
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/relatorio_custos_2026-12-22.md",
+      "classe_anterior": "INTERNO",
+      "acao": "referências a domínio de outro projeto e seu valor mensal substituídas por descrição anônima"
+    },
+    {
+      "arquivo": "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json",
+      "classe_anterior": "INTERNO",
+      "acao": "valor de custo fixo documentado e referência indireta a domínio de outro projeto substituídos por descrição anônima"
+    },
+    {
+      "arquivo": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.{json,md} e knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json",
+      "classe_anterior": "INTERNO",
+      "acao": "fora do escopo desta entrega (tratados por outra frente para evitar conflito de publicação); incluídos no backup privado"
+    }
+  ],
+  "informacao_que_permanece_acessivel_no_historico_git": [
+    {
+      "categoria": "informacoes_de_outros_projetos",
+      "onde": "versões anteriores dos arquivos CONFIDENCIAL/INTERNO em manu/knowledge (commits 4eedc9f, a04f93c, b6fb82c e versões do inventário de pendências/pesquisas) e documentos do Claude (ex.: docs/fase-24m/CUSTOS.md) presentes em ~45 branches origin/claude/*",
+      "permanece": true,
+      "motivo": "commits antigos continuam alcançáveis; sanitização só altera a versão atual (append-only)"
+    },
+    {
+      "categoria": "dados_contratuais_individualizados",
+      "onde": "mesmas versões anteriores (valores, periodicidades e datas de renovação/vencimento de itens do fundador)",
+      "permanece": true
+    },
+    {
+      "categoria": "custos_pessoais_do_fundador",
+      "onde": "versões anteriores dos 2 arquivos CONFIDENCIAL (b6fb82c)",
+      "permanece": true
+    },
+    {
+      "categoria": "informacoes_comerciais_privadas",
+      "onde": "estrutura de hospedagem/planos do fundador descrita nas versões anteriores e em documentos do Claude",
+      "permanece": true
+    },
+    {
+      "categoria": "identificador_pessoal_em_metadados_git",
+      "onde": "e-mail do autor em metadados de commits (não no conteúdo de arquivos), já registrado pelo Claude em docs/rc1/SECURITY_AUDIT.md (S5)",
+      "permanece": true,
+      "mitigacao": "configuração de privacidade de e-mail no GitHub para commits futuros; não exige reescrita"
+    },
+    {
+      "categoria": "enderecos_de_servidores",
+      "permanece": false,
+      "resultado": "nenhum IP/hostname privado encontrado"
+    },
+    {
+      "categoria": "credenciais",
+      "permanece": false,
+      "resultado": "nenhuma credencial real encontrada"
+    },
+    {
+      "categoria": "informacoes_de_clientes",
+      "permanece": false,
+      "resultado": "nenhuma"
+    }
+  ],
+  "risco_efetivo": {
+    "privacidade_comercial": "MODERADO — o histórico expõe nomes/domínios, valores e datas de itens de outros projetos e a estrutura pessoal de hospedagem do fundador a qualquer leitor do repositório público. Não permite acesso a sistemas.",
+    "comprometimento_tecnico": "ZERO — não há credenciais, tokens, chaves, IPs privados, endereços de servidores ou dados de clientes no conteúdo publicado de knowledge/manu nem nos blobs históricos verificados.",
+    "observacao_forks": "0 forks listados; clones e caches de terceiros não são verificáveis.",
+    "efeito_da_sanitizacao": "reduz a exposição na versão atual (HEAD) de manu/knowledge; não remove nada do histórico."
+  },
+  "segredos_ativos": {
+    "resultado": "0 segredos ativos encontrados",
+    "metodo": "varredura por padrões de chave Anthropic, GitHub, AWS, Slack, Google, JWT, token de bot do Telegram e chave privada em todos os 3.001 blobs alcançáveis por todas as branches remotas, mais busca de arquivos .env rastreados.",
+    "ocorrencias_de_padrao": "apenas marcadores de formato em código, detectores de segredo e valores fictícios de teste (branches do Claude); nenhum valor real.",
+    "pendencia_historica_documentada": "docs/rc1/SECURITY_AUDIT.md e docs/fase-24x/DEFEITOS_EM_PRODUCAO.md (Claude) registram uma credencial antiga exposta no histórico de shell da VPS (fora do GitHub), removida do histórico em 17/12/2026, cuja revogação está marcada NÃO VERIFICÁVEL. Não é segredo presente no repositório; recomenda-se ao fundador confirmar a revogação no painel do fornecedor."
+  },
+  "historico_git": "NÃO reescrito. Nenhuma branch apagada. Sanitização feita apenas por commit novo em manu/knowledge.",
+  "decisao_do_fundador": [
+    "Manter o histórico como está (recomendado enquanto não houver segredo exposto) ou autorizar especificamente limpeza de histórico, ciente de que afeta clones e branches e não alcança cópias externas.",
+    "Avaliar exposição equivalente em branches do Claude (fora do escopo de escrita da Manu)."
+  ]
+}

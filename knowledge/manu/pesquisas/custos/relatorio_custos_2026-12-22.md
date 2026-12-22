@@ -15,7 +15,7 @@ Base estruturada: biblioteca_custos_2026-12-22.json e biblioteca_custos_2026-12-
 - **Desconto BNB de 25% (CONFIRMADA, condicional):** a tabela oficial da Binance mostra 0,07500% / 0,07500% para usuário regular pagando com BNB. O Claude havia deixado isso como NÃO VERIFICADO.
 - **Spread ao vivo (foto única, 07:54 BRT):** BTCUSDT 0,0022 bps (Binance) e 0,0219 bps (Bybit/OKX); pares em BRL bem mais largos: BTCBRL Binance 0,54 bps, btcbrl Foxbit 3,52 bps, BTC-BRL OKX 6,11 bps, BTC-BRL Mercado Bitcoin 46,83 bps.
 - **Infraestrutura:** o menor plano de 2 GB verificado custa US$ 10/mês (Vultr) ou € 9,99 (Hetzner CPX12). Em 4 GB, Hetzner CX23 € 5,99 está **indisponível**; a alternativa disponível é CPX22 € 16,99. Na Hostinger, o preço promocional é cerca de metade do preço de renovação (KVM 2: R$ 43,99 promocional contra R$ 77,99 de renovação).
-- **Divergência interna do Claude:** documentos posteriores somam R$ 27,76/mês de domínio (palaciodigital.tech) ao custo fixo, embora a própria 24-M tenha registrado que esse domínio não serve a produção.
+- **Divergência interna do Claude:** documentos posteriores somam ao custo fixo o valor mensal de um domínio de outro projeto do fundador, embora a própria 24-M tenha registrado que esse domínio não serve a produção.
 
 ## 2. Missão 1 — Custos de corretoras spot disponíveis no Brasil
 
@@ -102,7 +102,7 @@ Branches inspecionadas (somente leitura): claude/integracao-m9-m10-m11 @ f8b14c6
 | FIS-01 | Taxa spot | src/palacio/custos.py L13-14 | 0,10%/lado | Binance e Bybit 0,100%/0,100% | CONFERE (só para essas corretoras) |
 | FIS-02 | Desconto BNB | research/homologacao/economia/ec_custos.py L14; ECONOMIA_E_EFICIENCIA.md L89 | 0,075% NÃO VERIFICADO | 0,07500% com BNB, condicional | ATUALIZAÇÃO DE STATUS |
 | FIS-03 | Slippage/spread | custos.py L14; backtest/engine.py L21; Grok phase09/costs.py L34-36 | 5 bps/lado; meio spread 1 bp | USDT: spreads ≤ 0,07 bps; BRL em corretoras locais: 3,5 a 46,8 bps | CONSERVADOR EM USDT; PODE SER OTIMISTA EM BRL LOCAL |
-| FIS-04 | Domínio no custo fixo | ECONOMIA_E_EFICIENCIA.md L11 e L97; GROK_RESEARCH_HANDOFF.md L200; DIAGNOSTICO_FINAL.md L8 | R$ 136,75 = 108,99 + 27,76 | docs/fase-24m/CUSTOS.md L15: domínio .tech não serve a produção | DIVERGÊNCIA INTERNA |
+| FIS-04 | Domínio no custo fixo | ECONOMIA_E_EFICIENCIA.md L11 e L97; GROK_RESEARCH_HANDOFF.md L200; DIAGNOSTICO_FINAL.md L8 | custo fixo documentado = VPS + valor mensal de domínio de outro projeto | docs/fase-24m/CUSTOS.md L15: o domínio somado não serve a produção | DIVERGÊNCIA INTERNA |
 | FIS-05 | Renovação da VPS | CUSTOS.md L10; ECONOMIA_E_EFICIENCIA.md L167 | R$ 108,99; renovação NÃO VERIFICADA | KVM 2: renovação R$ 77,99; cheio R$ 108,99 | LACUNA PARCIALMENTE PREENCHIDA |
 | FIS-06 | VPS 2/4 GB | ECONOMIA_E_EFICIENCIA.md L15 | NÃO VERIFICADO | ver seção 3 | LACUNA PREENCHIDA |
 | FIS-07 | Anuidade MB | não citada | — | R$ 46,80/ano | CUSTO NOVO NÃO MAPEADO |
@@ -110,7 +110,7 @@ Branches inspecionadas (somente leitura): claude/integracao-m9-m10-m11 @ f8b14c6
 | FIS-09 | Grok, capital R$ 500 | AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md L30; VIABILIDADE_ECONOMICA.md L6-11 | 0,15%/lado; mínimos podem bloquear | mínimos 5 USDT / 10 BRL / R$ 0,90 | CONFERE COM RESSALVA |
 | FIS-10 | Grok, cenários | research/grok/phase09/costs.py L34-36 | 0,10% + 0,05%; adverso 2x | taxa confere | CONFERE |
 
-**Alterações relevantes a notificar:** (1) o desconto BNB agora está confirmado como condicional; (2) a renovação pública do KVM 2 (R$ 77,99) é menor que os R$ 108,99 documentados, mas o valor do contrato atual precisa ser confirmado pelo proprietário; (3) o domínio .tech voltou a ser somado em documentos posteriores à 24-M; (4) a anuidade do MB é um custo novo, aplicável só se o MB for usado.
+**Alterações relevantes a notificar:** (1) o desconto BNB agora está confirmado como condicional; (2) a renovação pública do KVM 2 (R$ 77,99) é menor que os R$ 108,99 documentados, mas o valor do contrato atual precisa ser confirmado pelo proprietário; (3) o domínio de outro projeto voltou a ser somado em documentos posteriores à 24-M; (4) a anuidade do MB é um custo novo, aplicável só se o MB for usado.
 
 ## 6. Não verificado nesta execução
 
@@ -125,3 +125,6 @@ Branches inspecionadas (somente leitura): claude/integracao-m9-m10-m11 @ f8b14c6
 ## 7. Publicação
 
 Arquivos novos em knowledge/manu/pesquisas/custos/ na branch manu/knowledge, com nomes datados. Nenhum registro anterior foi substituído (a pasta não existia antes desta publicação). O inventário knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json recebeu a entrada RES-MANU-CUSTOS-20261222, mantendo todos os itens existentes.
+
+---
+> **Versão sanitizada (privacidade) — 22/12/2026.** Nomes/domínios de outros projetos do fundador e valores/datas contratuais individualizados desses itens foram substituídos por referências anônimas e agregados, por commit novo append-only. O original permanece no histórico Git (não reescrito) e em cópia privada no store. Correção contábil v3 (consumo de IA = `consumo_medido_internamente`; R$ 141,41/mês = `reclassificacao_contabil`, nunca somado à economia potencial) prevalece sobre rótulos desta versão.

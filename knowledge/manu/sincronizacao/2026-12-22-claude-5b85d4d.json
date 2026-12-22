@@ -64,10 +64,11 @@
     "Vantagem antes dos custos não demonstrada: bruto médio por operação -US$ 0,316, IC95% [-1,45; +0,85]. Custo de execução máximo suportável: não existe.",
     "Benchmark 'comprar-e-manter de exposição equivalente' de bf_analise.py é retrospectivo e mais exposto (84-93% realizados vs 39-64% da estratégia). Com benchmark rebalanceado (B) ou causal (C), o IC inferior fica acima de zero para LF1/LF2/LF3, mas o próprio documento diz que isso NÃO aprova nada: em amostra, DSR 0,73-0,87 < 0,95, PBO de família reduzida 0,33.",
     "0 de 7 estratégias aprovadas. Contribuição individual dos agentes nas 429 operações: NÃO CALCULÁVEL.",
-    "Custo fixo: R$ 108,99/mês só VPS; R$ 136,75 de documentos anteriores inclui domínio que a 24-M mostrou não servir à produção (D7).",
+    "Custo fixo: valor documentado da VPS isolada; o valor de documentos anteriores inclui um domínio de outro projeto do fundador que a 24-M mostrou não servir à produção (D7). Valores individualizados no registro privado.",
     "Recomendação do Claude ao fundador: não colocar capital real sem vantagem demonstrada; decidir sobre a VPS antes de 14/01/2027. É recomendação dele, não decisão tomada."
   ],
   "classificacao": "CONFIRMADA quanto aos totais recalculados dos registros simulados; as conclusões de benchmark são exploratórias (em amostra), conforme o próprio documento.",
   "relacao_com_as_6_correcoes": "O commit não altera .github/workflows/conhecimento-sync.yml, knowledge/ESTADO_ATUAL.md, knowledge/claude/, .gitattributes nem os documentos de E1. O workflow desta branch ainda contém o filtro por [skip-sync] na mensagem (linhas 18-21). conhecimento-sync run 51040794898 terminou success porque a mensagem de 5b85d4d não tem [skip-sync]; isso não demonstra correção do filtro.",
-  "autoridade": "nenhuma: informação, não ordem"
+  "autoridade": "nenhuma: informação, não ordem",
+  "nota_sanitizacao": "Sanitização de privacidade em 22/12/2026: valor contratual individualizado e referência a domínio de outro projeto substituídos por descrição anônima. Original preservado no histórico Git e em cópia privada."
 }

@@ -1,0 +1,100 @@
+{
+  "titulo": "Custo mensal incremental real do Palácio Quant AI — recursos indispensáveis (versão pública agregada)",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "data_hora": "22/12/2026, ~08:57 BRT",
+  "missao": "Missão 5 da Diretiva Executiva do Gestor [t16u]",
+  "classificacao_documento": "PÚBLICO SANITIZADO — valores contratuais individualizados apenas no registro privado",
+  "definicoes": {
+    "custo_incremental": "custo adicional que existe por causa do Palácio e que deixaria de existir se o Palácio fosse descontinuado, mantidos os demais projetos do fundador",
+    "custo_compartilhado": "recurso já contratado pelo fundador que serve ou pode servir a múltiplos projetos; não é incremental enquanto já estiver contratado e não tiver rateio definido",
+    "indispensavel": "recurso sem o qual a operação descrita não funciona"
+  },
+  "cenarios": [
+    {
+      "cenario": "A — operação atual em validação/paper, sem novas contratações e sem chamadas de IA",
+      "recursos_indispensaveis": [
+        "infraestrutura principal já contratada (compartilhada)",
+        "PostgreSQL local na mesma infraestrutura (R$ 0,00 incremental)",
+        "fontes públicas gratuitas e GitHub em repositório público (R$ 0,00)"
+      ],
+      "custo_mensal_incremental_real": "R$ 0,00",
+      "justificativa": "nenhum recurso novo é contratado; a infraestrutura já existe e é compartilhada; nenhuma chamada paga de IA é necessária para manter dados e simulação"
+    },
+    {
+      "cenario": "B — operação mínima indispensável com IA sob demanda",
+      "recursos_indispensaveis": [
+        "infraestrutura principal já contratada (compartilhada)",
+        "IA Anthropic sob demanda dentro do teto de política",
+        "PostgreSQL local e fontes públicas gratuitas (R$ 0,00)"
+      ],
+      "custo_mensal_incremental_real_estimado": "US$ 1,50 a 2,70/mês (regime 16–17/12) até US$ 4,50/mês (média 15–18/12); teto de política US$ 5,00/mês (~R$ 28,63 a PTAX 5,7256, conforme v2)",
+      "natureza": "ESTIMATIVA — projeção a partir de consumo medido internamente; não é cobrança confirmada",
+      "custo_mensal_incremental_confirmado_por_fatura": "US$ 0,00"
+    }
+  ],
+  "separacao_contabil": [
+    {
+      "conceito": "custo_compartilhado",
+      "itens": "infraestrutura principal do Palácio (VPS já contratada pelo fundador; valor contratual individualizado no registro privado; preço público de renovação R$ 77,99/mês) e ferramenta de edição front-end em plano compartilhado do fundador (valor NÃO VERIFICADO)",
+      "rateio": "sem rateio definitivo confirmado",
+      "tratamento": "não somado ao custo incremental"
+    },
+    {
+      "conceito": "custo_contratado_indispensavel_ao_palacio",
+      "itens": "infraestrutura principal (também compartilhável) + domínio .com.br da produção (valor NÃO VERIFICADO)",
+      "valor": "valor contratual no registro privado; domínio não verificado",
+      "observacao": "contratado não significa pago comprovado nem incremental"
+    },
+    {
+      "conceito": "custo_efetivamente_pago",
+      "valor": "R$ 0,00 / US$ 0,00 auditado até agora",
+      "evidencia": "nenhuma fatura ou recibo auditado"
+    },
+    {
+      "conceito": "consumo_medido_internamente",
+      "valor": "US$ 0,6027",
+      "evidencia": "tabela ai_calls, acumulado 15–18/12/2026; sem fatura do fornecedor confirmada; não é pagamento"
+    },
+    {
+      "conceito": "cobranca_confirmada_fornecedor",
+      "valor": "US$ 0,00 confirmado em fatura"
+    },
+    {
+      "conceito": "custo_estimado",
+      "valor": "IA: US$ 1,50–2,70/mês em regime; até US$ 4,50/mês pela média de 4 dias; teto US$ 5,00/mês",
+      "natureza": "estimativa"
+    },
+    {
+      "conceito": "custo_incremental",
+      "valor": "R$ 0,00 no cenário A; apenas o consumo variável de IA (estimado) no cenário B; R$ 0,00 para módulos absorvidos pela infraestrutura já contratada"
+    },
+    {
+      "conceito": "reclassificacao_contabil",
+      "valor": "R$ 141,41/mês",
+      "natureza": "agregado de 4 itens de outros projetos retirados do centro de custo do Palácio; não é custo do Palácio, não é economia; NUNCA somar com economia potencial"
+    },
+    {
+      "conceito": "economia_potencial",
+      "valor": "até R$ 128,98/mês",
+      "natureza": "depende de decisões do fundador; NUNCA somar com reclassificação"
+    },
+    {
+      "conceito": "economia_efetivamente_realizada",
+      "valor": "R$ 0,00",
+      "evidencia": "sem comprovante não existe economia realizada"
+    }
+  ],
+  "nao_indispensaveis_excluidos": [
+    "itens de outros projetos do fundador (OUTRO_PROJETO_NAO_ALOCAR)",
+    "assinaturas pagas de dados de mercado/on-chain (substituíveis por fontes públicas gratuitas já validadas)",
+    "VPS adicional (módulos novos cabem na infraestrutura já contratada, se autorizado)",
+    "ferramenta de edição front-end (compartilhada; não indispensável à operação quantitativa)"
+  ],
+  "limitacoes": [
+    "Nenhuma fatura, recibo ou painel privado foi acessado.",
+    "O valor do domínio .com.br da produção permanece NÃO VERIFICADO.",
+    "Não há critério de rateio aprovado para custos compartilhados.",
+    "A projeção de IA depende do regime de uso e da tarifa real do fornecedor (PEND-CLD-010 segue aberta quanto à tarifa)."
+  ],
+  "registro_privado": "store privado palacio-quant-ai/custos/privado/custo_mensal_incremental_real_2026-12-22_PRIVADO.json"
+}

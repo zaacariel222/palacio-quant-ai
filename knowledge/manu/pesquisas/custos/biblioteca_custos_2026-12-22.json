@@ -2273,10 +2273,10 @@
       "id": "FIS-04",
       "tema": "Domínio somado ao custo fixo",
       "onde": "docs/homologacao/ECONOMIA_E_EFICIENCIA.md linhas 11 e 97; research/homologacao/economia/ec_custos.py (INFRA dominio_brl_mes); docs/homologacao/GROK_RESEARCH_HANDOFF.md linha 200; docs/finalizacao/DIAGNOSTICO_FINAL.md linha 8",
-      "presumido": "Custo fixo R$ 136,75/mês = VPS R$ 108,99 + domínio R$ 27,76 (palaciodigital.tech R$ 333,08/ano)",
-      "documentado_hoje": "docs/fase-24m/CUSTOS.md linha 15 (mesmo branch): palaciodigital.tech 'Não: não aponta para a VPS e não aparece na configuração da produção'; domínio .com.br da produção NÃO VERIFICADO",
+      "presumido": "Custo fixo mensal documentado = VPS + valor mensal de um domínio de outro projeto do fundador (nome e valores individualizados no registro privado)",
+      "documentado_hoje": "docs/fase-24m/CUSTOS.md linha 15 (mesmo branch): o domínio somado não aponta para a VPS e não aparece na configuração da produção; domínio .com.br da produção NÃO VERIFICADO",
       "classificacao": "DIVERGENCIA_INTERNA",
-      "observacao": "Os documentos posteriores reincorporam um domínio que a 24-M excluiu. O custo fixo comprovado do Palácio fica superestimado em R$ 27,76/mês enquanto o domínio real (.com.br) segue sem valor verificado."
+      "observacao": "Os documentos posteriores reincorporam um domínio que a 24-M excluiu. O custo fixo comprovado do Palácio fica superestimado pelo valor mensal desse domínio enquanto o domínio real (.com.br) segue sem valor verificado."
     },
     {
       "id": "FIS-05",
@@ -2343,5 +2343,6 @@
     "DAD-06 — CoinDesk — RSS",
     "DAD-10 — CryptoPanic — API",
     "DAD-22 — SoSoValue — ETF US BTC spot"
-  ]
+  ],
+  "nota_sanitizacao": "Sanitização de privacidade em 22/12/2026 (Missão 6 da Diretiva Executiva do Gestor), por commit novo append-only. Nomes/domínios de outros projetos do fundador, valores e datas contratuais individualizados desses itens foram substituídos por referências anônimas e agregados. Os 130 registros públicos de mercado foram preservados integralmente. O conteúdo original permanece no histórico Git (não reescrito) e em cópia privada no store. Correção contábil v3 (consumo de IA = consumo_medido_internamente; R$ 141,41 = reclassificacao_contabil) prevalece sobre rótulos da v2; ver correcao_contabil_v3_2026-12-22.md."
 }

@@ -20,7 +20,7 @@
     "custo_nao_verificado"
   ],
   "regras_alocacao": [
-    "Custos de outros projetos (palaciodigital.tech, domínio .online, Hospedagem Web Ilimitada, Ecommerce Growth) são classificados como OUTRO_PROJETO_NAO_ALOCAR e NÃO são atribuídos ao Palácio Quant AI.",
+    "Custos de outros projetos do fundador (4 itens, identificados apenas no registro privado) são classificados como OUTRO_PROJETO_NAO_ALOCAR e NÃO são atribuídos ao Palácio Quant AI.",
     "Preços promocionais nunca são tratados como custo permanente.",
     "Custo compartilhado (VPS KVM 2) é diferenciado explicitamente de custo incremental."
   ],
@@ -3109,7 +3109,7 @@
       "id": "FUND-01",
       "item": "VPS Hostinger KVM 2 (2 vCPU, 7,9 GB RAM)",
       "provedor": "Hostinger",
-      "valor": "108,99",
+      "valor": "valor contratual documentado internamente (registro privado)",
       "moeda": "BRL",
       "periodicidade": "mensal",
       "classificacao_custo_principal": "preco_contratual",
@@ -3120,8 +3120,8 @@
       "escopo_alocacao": "PALACIO_QUANT_AI",
       "usado_pelo_palacio": true,
       "status_evidencia": "CONFIRMADA",
-      "fonte_origem": "docs/fase-24m/CUSTOS.md (origin/claude/controladoria-financeira); vence 14/01/2027, sem renovação automática",
-      "observacao": "Hospeda toda a produção, PostgreSQL local, site e teste oficial de 30 dias. Preço público atual de renovação verificado em 22/12/2026 é R$ 77,99/mês (inferior aos R$ 108,99 documentados; confirmar no painel do fundador)."
+      "fonte_origem": "docs/fase-24m/CUSTOS.md (origin/claude/controladoria-financeira); data de vencimento e condição de renovação do contrato no registro privado (store palacio-quant-ai/backup-pre-sanitizacao-2026-12-22)",
+      "observacao": "Hospeda toda a produção, PostgreSQL local, site e teste oficial de 30 dias. Preço público atual de renovação verificado em 22/12/2026 é R$ 77,99/mês (comparação com o valor contratual documentado no registro privado; confirmar no painel do fundador)."
     },
     {
       "id": "FUND-02",
@@ -3139,7 +3139,8 @@
       "usado_pelo_palacio": true,
       "status_evidencia": "CONFIRMADA",
       "fonte_origem": "docs/fase-24t/CUSTO_REAL.md (consulta tabela ai_calls da produção em 18/12/2026)",
-      "observacao": "Sonnet respondeu por 90% do gasto (US$ 0,54 de US$ 0,60) com 48 das 182 chamadas."
+      "observacao": "Sonnet respondeu por 90% do gasto (US$ 0,54 de US$ 0,60) com 48 das 182 chamadas.",
+      "nota_correcao_v3": "Rótulo v2 'preco_efetivamente_pago' corrigido na v3 para 'consumo_medido_internamente' (sem fatura do fornecedor confirmada)."
     },
     {
       "id": "FUND-03",
@@ -3211,7 +3212,7 @@
       "usado_pelo_palacio": true,
       "status_evidencia": "NAO_VERIFICADA",
       "fonte_origem": "docs/fase-24m/CUSTOS.md",
-      "observacao": "Confirmado em uso via .env da VPS, porém valor anual não verificado."
+      "observacao": "Confirmado em uso pela configuração da produção, porém valor anual não verificado."
     },
     {
       "id": "FUND-07",
@@ -3251,11 +3252,11 @@
     },
     {
       "id": "FUND-09",
-      "item": "Domínio palaciodigital.tech (Hostinger)",
-      "provedor": "Hostinger",
-      "valor": "333,08 (27,76/mês)",
+      "item": "Item de outro projeto do fundador — item anônimo A (nome e provedor no registro privado (store palacio-quant-ai/backup-pre-sanitizacao-2026-12-22))",
+      "provedor": "registro privado",
+      "valor": "registro privado (incluído no agregado de reclassificação contábil de R$ 141,41/mês)",
       "moeda": "BRL",
-      "periodicidade": "anual (pago até 14/12/2027)",
+      "periodicidade": "registro privado",
       "classificacao_custo_principal": "preco_contratual",
       "classificacoes_custo_aplicaveis": [
         "preco_contratual",
@@ -3265,15 +3266,16 @@
       "usado_pelo_palacio": false,
       "status_evidencia": "CONFIRMADA",
       "fonte_origem": "docs/fase-24m/CUSTOS.md",
-      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: não aponta para a VPS e não aparece na configuração da produção (FIS-04)."
+      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: item de outro projeto do fundador. Detalhes e alertas de renovação apenas no registro privado.",
+      "nota_correcao_v3": "Rótulo v2 'preco_efetivamente_pago' não confirmado por comprovante; na v3 tratado como reclassificacao_contabil."
     },
     {
       "id": "FUND-10",
-      "item": "Domínio .online (Hostinger, criado 17/12/2026)",
-      "provedor": "Hostinger",
-      "valor": "188,08 (15,67/mês)",
+      "item": "Item de outro projeto do fundador — item anônimo B (nome e provedor no registro privado (store palacio-quant-ai/backup-pre-sanitizacao-2026-12-22))",
+      "provedor": "registro privado",
+      "valor": "registro privado (incluído no agregado de reclassificação contábil de R$ 141,41/mês)",
       "moeda": "BRL",
-      "periodicidade": "anual",
+      "periodicidade": "registro privado",
       "classificacao_custo_principal": "preco_contratual",
       "classificacoes_custo_aplicaveis": [
         "preco_contratual",
@@ -3283,15 +3285,16 @@
       "usado_pelo_palacio": false,
       "status_evidencia": "CONFIRMADA",
       "fonte_origem": "docs/fase-24m/CUSTOS.md",
-      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: outro projeto do fundador."
+      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: item de outro projeto do fundador. Detalhes e alertas de renovação apenas no registro privado.",
+      "nota_correcao_v3": "Rótulo v2 'preco_efetivamente_pago' não confirmado por comprovante; na v3 tratado como reclassificacao_contabil."
     },
     {
       "id": "FUND-11",
-      "item": "Hospedagem Web Ilimitada (Hostinger)",
-      "provedor": "Hostinger",
-      "valor": "72,99",
+      "item": "Item de outro projeto do fundador — item anônimo C (nome e provedor no registro privado (store palacio-quant-ai/backup-pre-sanitizacao-2026-12-22))",
+      "provedor": "registro privado",
+      "valor": "registro privado (incluído no agregado de reclassificação contábil de R$ 141,41/mês)",
       "moeda": "BRL",
-      "periodicidade": "mensal (vence 14/01, sem renovação automática)",
+      "periodicidade": "registro privado",
       "classificacao_custo_principal": "preco_contratual",
       "classificacoes_custo_aplicaveis": [
         "preco_contratual"
@@ -3300,15 +3303,15 @@
       "usado_pelo_palacio": false,
       "status_evidencia": "CONFIRMADA",
       "fonte_origem": "docs/fase-24m/CUSTOS.md",
-      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: o site do Palácio roda na VPS KVM 2. Já sem renovação automática."
+      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: item de outro projeto do fundador. Detalhes e alertas de renovação apenas no registro privado."
     },
     {
       "id": "FUND-12",
-      "item": "Ecommerce Growth teste (Hostinger)",
-      "provedor": "Hostinger",
-      "valor": "24,99",
+      "item": "Item de outro projeto do fundador — item anônimo D (nome e provedor no registro privado (store palacio-quant-ai/backup-pre-sanitizacao-2026-12-22))",
+      "provedor": "registro privado",
+      "valor": "registro privado (incluído no agregado de reclassificação contábil de R$ 141,41/mês)",
       "moeda": "BRL",
-      "periodicidade": "mensal (RENOVA AUTOMATICAMENTE em 14/01)",
+      "periodicidade": "registro privado",
       "classificacao_custo_principal": "preco_renovacao",
       "classificacoes_custo_aplicaveis": [
         "preco_renovacao",
@@ -3318,36 +3321,36 @@
       "usado_pelo_palacio": false,
       "status_evidencia": "CONFIRMADA",
       "fonte_origem": "docs/fase-24m/CUSTOS.md",
-      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI. ALERTA: renova automaticamente em 14/01; decisão do fundador se desliga."
+      "observacao": "NÃO ALOCAR AO PALÁCIO QUANT AI: item de outro projeto do fundador. Detalhes e alertas de renovação apenas no registro privado."
     }
   ],
   "oportunidades_economia_recursos_contratados": [
     {
       "id": "ECO-01",
-      "acao": "Desligar renovação automática do Ecommerce Growth (Hostinger) antes de 14/01/2027, se não usado por outro projeto",
+      "acao": "Avaliar desligamento da renovação automática de um item de outro projeto do fundador (item anônimo D) antes do próximo vencimento, se não usado",
       "escopo": "OUTRO_PROJETO_NAO_ALOCAR (economia direta no caixa do fundador)",
-      "economia_mensal_estimada": "R$ 24,99/mês (R$ 299,88/ano)",
+      "economia_mensal_estimada": "economia potencial; valor individualizado no registro privado (compõe 'até R$ 128,98/mês')",
       "custo_incremental": "R$ 0,00",
       "requer_autorizacao_fundador": true,
       "prazo_critico": "Antes de 14/01/2027"
     },
     {
       "id": "ECO-02",
-      "acao": "Confirmar não renovação da Hospedagem Web Ilimitada (já sem renovação automática)",
+      "acao": "Confirmar não renovação de um item de outro projeto do fundador (item anônimo C), já sem renovação automática",
       "escopo": "OUTRO_PROJETO_NAO_ALOCAR (economia direta no caixa do fundador)",
-      "economia_mensal_estimada": "R$ 72,99/mês (R$ 875,88/ano)",
+      "economia_mensal_estimada": "economia potencial; valor individualizado no registro privado (compõe 'até R$ 128,98/mês')",
       "custo_incremental": "R$ 0,00",
       "requer_autorizacao_fundador": false,
       "prazo_critico": "14/01/2027"
     },
     {
       "id": "ECO-03",
-      "acao": "Remover palaciodigital.tech (R$ 27,76/mês) do centro de custo do Palácio Quant AI e avaliar não renovação em dez/2027",
+      "acao": "Remover o domínio de outro projeto do fundador (item anônimo A) do centro de custo do Palácio Quant AI e avaliar não renovação futura",
       "escopo": "Correção contábil imediata + economia futura em 12/2027",
-      "economia_mensal_estimada": "R$ 27,76/mês na alocação contábil do Palácio (R$ 333,08/ano a partir de 12/2027)",
+      "economia_mensal_estimada": "reclassificação contábil (não é economia) + eventual economia futura; valores individualizados no registro privado",
       "custo_incremental": "R$ 0,00",
       "requer_autorizacao_fundador": true,
-      "prazo_critico": "Correção contábil imediata; renovação em 14/12/2027"
+      "prazo_critico": "Correção contábil imediata; renovação futura (data no registro privado)"
     },
     {
       "id": "ECO-04",
@@ -3418,10 +3421,10 @@
       "id": "FIS-04",
       "tema": "Domínio somado ao custo fixo",
       "onde": "docs/homologacao/ECONOMIA_E_EFICIENCIA.md linhas 11 e 97; research/homologacao/economia/ec_custos.py (INFRA dominio_brl_mes); docs/homologacao/GROK_RESEARCH_HANDOFF.md linha 200; docs/finalizacao/DIAGNOSTICO_FINAL.md linha 8",
-      "presumido": "Custo fixo R$ 136,75/mês = VPS R$ 108,99 + domínio R$ 27,76 (palaciodigital.tech R$ 333,08/ano)",
-      "documentado_hoje": "docs/fase-24m/CUSTOS.md linha 15 (mesmo branch): palaciodigital.tech 'Não: não aponta para a VPS e não aparece na configuração da produção'; domínio .com.br da produção NÃO VERIFICADO",
+      "presumido": "Custo fixo mensal documentado = VPS + valor mensal de um domínio de outro projeto do fundador (nome e valores individualizados no registro privado)",
+      "documentado_hoje": "docs/fase-24m/CUSTOS.md linha 15 (mesmo branch): o domínio somado não aponta para a VPS e não aparece na configuração da produção; domínio .com.br da produção NÃO VERIFICADO",
       "classificacao": "DIVERGENCIA_INTERNA",
-      "observacao": "Os documentos posteriores reincorporam um domínio que a 24-M excluiu. O custo fixo comprovado do Palácio fica superestimado em R$ 27,76/mês enquanto o domínio real (.com.br) segue sem valor verificado."
+      "observacao": "Os documentos posteriores reincorporam um domínio que a 24-M excluiu. O custo fixo comprovado do Palácio fica superestimado pelo valor mensal desse domínio enquanto o domínio real (.com.br) segue sem valor verificado."
     },
     {
       "id": "FIS-05",
@@ -3488,5 +3491,7 @@
     "DAD-06 — CoinDesk — RSS",
     "DAD-10 — CryptoPanic — API",
     "DAD-22 — SoSoValue — ETF US BTC spot"
-  ]
+  ],
+  "classificacao_documento": "PUBLICO_SANITIZADO — versão sanitizada da v2; sem nomes de outros projetos nem valores contratuais individualizados",
+  "nota_sanitizacao": "Sanitização de privacidade em 22/12/2026 (Missão 6 da Diretiva Executiva do Gestor), por commit novo append-only. Nomes/domínios de outros projetos do fundador, valores e datas contratuais individualizados desses itens foram substituídos por referências anônimas e agregados. Os 130 registros públicos de mercado foram preservados integralmente. O conteúdo original permanece no histórico Git (não reescrito) e em cópia privada no store. Correção contábil v3 (consumo de IA = consumo_medido_internamente; R$ 141,41 = reclassificacao_contabil) prevalece sobre rótulos da v2; ver correcao_contabil_v3_2026-12-22.md."
 }
