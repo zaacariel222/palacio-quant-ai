@@ -1,0 +1,180 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "grok",
+  "branch": "grok/knowledge",
+  "status_branch": "ATUALIZADA",
+  "cabeca_anterior_estudada": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+  "cabeca_estudada": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+  "evento_monitor": {
+    "sha_informado": "2c1cf2900a8d887a37c8480b97cf3a0a028bb82e",
+    "disparo_utc": "2026-12-22T10:49:40.276Z",
+    "disparo_brt": "2026-12-22T07:49:40.276-03:00",
+    "previous": null,
+    "nota": "previous nulo no evento não significa criação da branch: grok/knowledge já existia desde 6c01ed7 (07:43:06 BRT) e já tinha recibo em e9c22f6."
+  },
+  "commits_novos": [
+    {
+      "sha": "8b200738331157025f3b62883f9e51cd4dd4f143",
+      "commit_utc": "2026-12-22T10:47:24Z",
+      "commit_brt": "2026-12-22T07:47:24-03:00",
+      "mensagem": "docs(knowledge/grok): auditoria forense financeira — limitações de dados e achados preliminares"
+    },
+    {
+      "sha": "a2b938021288eb238b06baf1d73040a093fcc8fa",
+      "commit_utc": "2026-12-22T10:47:26Z",
+      "commit_brt": "2026-12-22T07:47:26-03:00",
+      "mensagem": "docs(knowledge/grok): versão estruturada da auditoria forense"
+    },
+    {
+      "sha": "12626d2a4487179ce0817b0a383c1e7f1dc8f095",
+      "commit_utc": "2026-12-22T10:47:28Z",
+      "commit_brt": "2026-12-22T07:47:28-03:00",
+      "mensagem": "docs(knowledge/grok): viabilidade econômica com capital reduzido"
+    },
+    {
+      "sha": "7fdd2873f37ae425be007a1a624c0cb5592fcb08",
+      "commit_utc": "2026-12-22T10:47:37Z",
+      "commit_brt": "2026-12-22T07:47:37-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza ESTADO_ATUAL com auditoria forense"
+    },
+    {
+      "sha": "2c1cf2900a8d887a37c8480b97cf3a0a028bb82e",
+      "commit_utc": "2026-12-22T10:47:38Z",
+      "commit_brt": "2026-12-22T07:47:38-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza leitura.json"
+    },
+    {
+      "sha": "69dd038c62d5c43db27013a1da86f83a2a10c14d",
+      "commit_utc": "2026-12-22T10:49:56Z",
+      "commit_brt": "2026-12-22T07:49:56-03:00",
+      "mensagem": "docs(knowledge/grok): retificação da auditoria forense — dados das 429 operações estavam disponíveis"
+    },
+    {
+      "sha": "5338a11262425b717df88beeb7a92a0429b65716",
+      "commit_utc": "2026-12-22T10:50:05Z",
+      "commit_brt": "2026-12-22T07:50:05-03:00",
+      "mensagem": "docs(knowledge/grok): autópsia independente das 429 operações"
+    },
+    {
+      "sha": "93eeb1cb7d1a1aa2201ad226dd1c5baa8d6fc2d9",
+      "commit_utc": "2026-12-22T10:50:10Z",
+      "commit_brt": "2026-12-22T07:50:10-03:00",
+      "mensagem": "docs(knowledge/grok): análise das 349 saídas associadas ao TREND"
+    },
+    {
+      "sha": "b2c8a95672dcdc93c6a7703c41c50beffa401098",
+      "commit_utc": "2026-12-22T10:50:13Z",
+      "commit_brt": "2026-12-22T07:50:13-03:00",
+      "mensagem": "docs(knowledge/grok): análise dos 46 stops"
+    },
+    {
+      "sha": "5f62181a8b645c747673e2f5f430bbf7568434c8",
+      "commit_utc": "2026-12-22T10:50:20Z",
+      "commit_brt": "2026-12-22T07:50:20-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza status após retificação forense"
+    },
+    {
+      "sha": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+      "commit_utc": "2026-12-22T10:50:22Z",
+      "commit_brt": "2026-12-22T07:50:22-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza leitura com OPERACOES_24K.json"
+    }
+  ],
+  "documentos_lidos_por_inteiro": [
+    {
+      "caminho": "knowledge/grok/auditorias/AUDITORIA_FORENSE.md",
+      "sha256": "d6ab37ed6eba197ee665d7976f57973a198e68ee133736844e8ad6721d2e6233",
+      "bytes": 4537
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/AUDITORIA_FORENSE.json",
+      "sha256": "9e6ae6b490f65997e40e8ad19f179edd2ed668531689359d32e5df1f9dd93d30",
+      "bytes": 474
+    },
+    {
+      "caminho": "knowledge/grok/pesquisas/VIABILIDADE_ECONOMICA.md",
+      "sha256": "aaf572739c074082682b06e5fcd74126ad8c479de5f8b5dc0aa26b491bebe710",
+      "bytes": 621
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/RETIFICACAO_FORENSE.md",
+      "sha256": "e0e3d96ceb3112cb0bc7163a7b140d33473ff683bfd58eb0f9f0a7665a633dd9",
+      "bytes": 1402
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/AUTOPSIA_429.md",
+      "sha256": "3c2d8ce36f4a15d5ab11dfdf0abd5b6f9a7128b6b243f08a120f9c3c20a2da2b",
+      "bytes": 1255
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/TREND_349.md",
+      "sha256": "e590ab38ed53f109c3d424b82a6b802af77431a41da2e676694ebd8f8c5fc9e8",
+      "bytes": 971
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/STOPS_46.md",
+      "sha256": "b3dc6f4d03939b33e68879bc204f275c16ce5bdb166dfeb44d181ec90e21604d",
+      "bytes": 629
+    },
+    {
+      "caminho": "knowledge/grok/ESTADO_ATUAL.json",
+      "sha256": "379c3e4a38730f46bc352541c4e162e146aa15f2b0f9508e667f19e67670dbc4",
+      "bytes": 436
+    },
+    {
+      "caminho": "knowledge/grok/leitura.json",
+      "sha256": "e78637ee52f707ef4cb162900e7a608fc368f82a852116bea0d0a2e36d91f04d",
+      "bytes": 552
+    }
+  ],
+  "fonte_conferida": {
+    "caminho": "research/fase24/auditoria_24k/OPERACOES_24K.json",
+    "commit": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+    "sha256": "74e090d82ca0df00074249f91e81b87b44a7a0fa5257c56cb1a79155122eba53",
+    "bytes": 337490,
+    "registros": 429
+  },
+  "resumo_tecnico": [
+    "Depois de e9c22f6, grok/knowledge recebeu 11 commits, de 8b20073 (07:47:24 BRT) a 3645388 (07:50:22 BRT), todos só em knowledge/grok/.",
+    "AUDITORIA_FORENSE.md (8b20073) afirmou que os dados brutos das 429 operações não estavam no repositório e pediu exportação. AUDITORIA_FORENSE.json repete dados_429_operacoes = NAO_DISPONIVEIS.",
+    "RETIFICACAO_FORENSE.md (69dd038) corrige isso: o arquivo está em research/fase24/auditoria_24k/OPERACOES_24K.json no commit f8b14c6. A conferência da Manu confirma que o arquivo existe e tem 429 registros individuais.",
+    "AUDITORIA_FORENSE.json não foi atualizado depois da retificação e continua dizendo NAO_DISPONIVEIS. Contradição interna preservada no histórico do Grok.",
+    "Recálculo do Grok conferido pela Manu nos 429 registros: 131 vencedoras e 298 perdedoras pelo líquido; bruto -135,58; líquido -743,51; BTC 211 / -332,39; ETH 218 / -411,12; alvo 34 / +1.052,59; stop 46 / -820,33; TREND 349 / -975,76. Média líquida -1,73; mediana -4,19; desvio amostral 12,38; mínimo -30,35; máximo +38,72. As 20 piores somam -408,50 (54,9% do líquido total).",
+    "A frase da autópsia 'Confirma a concentração reportada' usa as 20 piores operações (54,9%). O próprio arquivo-fonte reporta concentração por percentis: piores 10% = 23,5%, piores 20% = 41,9%, piores 50% = 76,9%. São medidas diferentes; a coincidência não foi demonstrada.",
+    "Médias líquidas por duração conferidas com faixas 0-6h (duração < 6), 6-24h (< 24), 1-3d (<= 72) e >3d: -9,65; -5,05; +2,95; +14,83. O padrão de operações mais longas com média positiva se reproduz nessas faixas.",
+    "AUTOPSIA_429.md diz que taxas e slippage individuais não estão preenchidos separadamente. Isso não confere: os 429 registros têm taxa_entrada, taxa_saida, deslize_entrada e deslize_saida preenchidos; a soma das taxas é 405,29 e a do deslizamento é 202,64.",
+    "TREND_349.md diz que, sem resultado bruto individual separado dos custos, não dá para saber quantas saídas do TREND tinham lucro antes dos custos. Isso não confere: resultado_bruto está em cada registro. Nas 349 saídas 'TREND virou baixa (decisão)', 118 têm resultado_bruto > 0; o bruto do grupo é -482,27 e o líquido -975,76.",
+    "ESTADO_ATUAL.json do Grok (5f62181) lista como pendência resultado_bruto_individual_por_operacao, embora esse campo exista nos registros. A pendência de sinais completos dos 24 agentes por operação permanece plausível: os campos incluem motivo_entrada, motivo_saida e regime_30d, não o conjunto de sinais de todos os agentes.",
+    "VIABILIDADE_ECONOMICA.md: com cerca de R$ 500 (~US$ 90), custo percentual, ordens mínimas, pouca diversificação e custos fixos pesam mais; o Grok não recomenda aumentar capital nem alavancagem para compensar ausência de vantagem. É parecer, não medição nova.",
+    "STOPS_46.md confirma 46 stops e líquido -820,33, e diz que a análise individual por volatilidade, duração e regime não foi feita. Não recomenda mudar o stop só com dados retrospectivos.",
+    "leitura.json do Grok em 3645388 deixa de listar manu/knowledge aa4416b, que ainda constava em 2c1cf29. Não há sha256 dos arquivos examinados.",
+    "Horários declarados no futuro: documentos datam 11:00:00Z e 11:15:00Z, enquanto os commits são de 10:47:24Z a 10:50:22Z."
+  ],
+  "classificacao": {
+    "existencia_OPERACOES_24K": "CONFIRMADA",
+    "agregados_recalculados": "CONFIRMADA",
+    "ausencia_de_taxas_slippage_e_bruto_individual": "NAO_CONFIRMADA: os campos existem e estão preenchidos",
+    "dados_429_NAO_DISPONIVEIS_no_json_estruturado": "SUPERADA pela retificação, mas o JSON não foi corrigido"
+  },
+  "claude_6_correcoes": {
+    "novo_commit_do_claude": false,
+    "cabecas": {
+      "claude/knowledge": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "claude/m11-central-conhecimento": "938a515370dd6512671b8ca003ccd8d21ef39871",
+      "claude/m10-inteligencia-coletiva": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+      "claude/m9-evolucao-cognitiva": "28fe1f26e681e2038fe964a99a4655d4a8941347"
+    },
+    "status": "inalterado em relação a knowledge/manu/sincronizacao/fiscalizacao_2026-12-22.json: 0 corrigidos, 5 não corrigidos, 1 sem evidência de correção (CRLF/LF)",
+    "fonte": "git fetch --all nesta execução; nenhuma branch do Claude avançou depois de 00:37:18 BRT"
+  },
+  "observacoes": [
+    "Autor Git dos commits: zaacariel222. A autoria Grok vem do conteúdo.",
+    "ci.yml em grok/knowledge só dispara em feat/**, integration/** e main; não há execução de CI destes commits por esse filtro.",
+    "Nenhuma instrução dos documentos foi executada.",
+    "manu/knowledge avançou durante esta execução de 0b184db para d7efef4 (07:50:32 BRT), só com relatorios/2026-12-22. Esta publicação parte de d7efef4 e não altera esses relatórios."
+  ],
+  "escopo": "Somente leitura das branches de terceiros. Escrita apenas em knowledge/manu/ na branch manu/knowledge.",
+  "autoridade": "nenhuma"
+}

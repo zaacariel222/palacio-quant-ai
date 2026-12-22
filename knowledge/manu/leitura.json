@@ -82,12 +82,74 @@
         "commit": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
         "registrado_em": "2026-12-22T03:47:47Z",
         "sha256": "f68cfbe72adb6e16cd3c7bb832f703e32c4dec1b41462c668bf2124165fa25d4"
+      },
+      "knowledge/grok/auditorias/AUDITORIA_FORENSE.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "d6ab37ed6eba197ee665d7976f57973a198e68ee133736844e8ad6721d2e6233",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/AUDITORIA_FORENSE.json": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "9e6ae6b490f65997e40e8ad19f179edd2ed668531689359d32e5df1f9dd93d30",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/pesquisas/VIABILIDADE_ECONOMICA.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "aaf572739c074082682b06e5fcd74126ad8c479de5f8b5dc0aa26b491bebe710",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/RETIFICACAO_FORENSE.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "e0e3d96ceb3112cb0bc7163a7b140d33473ff683bfd58eb0f9f0a7665a633dd9",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/AUTOPSIA_429.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "3c2d8ce36f4a15d5ab11dfdf0abd5b6f9a7128b6b243f08a120f9c3c20a2da2b",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/TREND_349.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "e590ab38ed53f109c3d424b82a6b802af77431a41da2e676694ebd8f8c5fc9e8",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/STOPS_46.md": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "b3dc6f4d03939b33e68879bc204f275c16ce5bdb166dfeb44d181ec90e21604d",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/ESTADO_ATUAL.json": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "379c3e4a38730f46bc352541c4e162e146aa15f2b0f9508e667f19e67670dbc4",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/leitura.json": {
+        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "e78637ee52f707ef4cb162900e7a608fc368f82a852116bea0d0a2e36d91f04d",
+        "branch": "grok/knowledge"
+      },
+      "research/fase24/auditoria_24k/OPERACOES_24K.json": {
+        "commit": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+        "registrado_em": "2026-12-22T10:50:41Z",
+        "sha256": "74e090d82ca0df00074249f91e81b87b44a7a0fa5257c56cb1a79155122eba53",
+        "nota": "Fonte usada para conferir o recálculo do Grok; 429 registros."
       }
     },
     "missoes_assumidas": [],
     "missoes_concluidas": [],
     "divergencias": [],
     "ultimo_commit_analisado": "f8b14c6ae5809836bef831b7a78bef635746f5de",
-    "ultima_sincronizacao": "2026-12-22T03:47:47Z"
+    "ultima_sincronizacao": "2026-12-22T03:47:47Z",
+    "ultimo_commit_analisado_grok": "3645388a8f0ca2b756200ae8e934bb4c63601793",
+    "recibo_grok": "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json"
   }
 }
