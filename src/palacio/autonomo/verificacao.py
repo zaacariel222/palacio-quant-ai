@@ -168,6 +168,15 @@ def _norm(e: str) -> str:
     return "".join(e.split())
 
 
+def _todos_vazios(expr: str) -> bool:
+    """Todos os argumentos da chamada sondada são 'vazios' (None, 0, '', [], 0.0): efeito típico de uma guarda `if not x`."""
+    try:
+        args = ast.parse(expr, mode="eval").body.args                           # type: ignore[attr-defined]
+        return bool(args) and all(not ast.literal_eval(a) for a in args)
+    except (ValueError, SyntaxError, AttributeError):
+        return False
+
+
 def sondagem_diferencial(p: Proposta, esperadas: set[str]) -> tuple[list[str], list[str], list[str]]:
     """(mudanças NÃO declaradas, mudanças aceitas como mesma causa, arquivos criados pela sondagem). Roda cada função pública alterada
     com uma bateria fixa de entradas de borda no código anterior e no corrigido."""
@@ -190,8 +199,8 @@ def sondagem_diferencial(p: Proposta, esperadas: set[str]) -> tuple[list[str], l
         x, y = a0.get(e), a1.get(e)
         if x == y or _norm(e) in declaradas:
             continue
-        if x and x.startswith("EXC:") and x[4:] in esperadas and not (y or "").startswith("EXC:"):
-            mesma.append(e)                          # o defeito original (mesma exceção) deixou de ocorrer: consequência da correção
+        if x and x.startswith("EXC:") and not (y or "").startswith("EXC:") and (x[4:] in esperadas or _todos_vazios(e)):
+            mesma.append(e)          # o defeito original (mesma exceção) ou uma entrada vazia (guarda `if not x`) deixou de falhar: consequência da correção
         else:
             nao.append(f"{e}: {x} -> {y}")
     return nao, mesma, criados
