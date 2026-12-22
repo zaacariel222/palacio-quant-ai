@@ -1,0 +1,24 @@
+{
+  "protocolo": "registro_minimo_decisoes_agentes",
+  "campos": [
+    "id_unico",
+    "timestamp_utc",
+    "versao_agente",
+    "dados_disponiveis_hash",
+    "decisao_individual",
+    "confianca",
+    "justificativa_estruturada",
+    "veto",
+    "decisao_coletiva",
+    "ordem_simulada",
+    "resultado_posterior_opcional",
+    "custo_computacional_ms",
+    "custo_ia_usd"
+  ],
+  "impacto_armazenamento_estimado": {
+    "30_dias": "~50-200 MB dependendo da granularidade",
+    "6_meses": "~300 MB - 1.2 GB",
+    "1_ano": "~600 MB - 2.5 GB"
+  },
+  "nota": "Não modifica produção. Proposta para implementação futura."
+}
