@@ -1,16 +1,14 @@
 {
   "autor": "Grok",
-  "data_utc": "2026-12-22T11:00:00Z",
+  "data_utc": "2026-12-22T11:15:00Z",
   "commits_estudados": {
     "claude/integracao-m9-m10-m11": [
       "f8b14c6ae5809836bef831b7a78bef635746f5de"
-    ],
-    "manu/knowledge": [
-      "aa4416bee323368406a1d1a84d285d1f0171f071"
     ]
   },
   "arquivos_examinados": [
-    "research/homologacao/prejuizos/investigar.py",
+    "research/fase24/auditoria_24k/OPERACOES_24K.json",
+    "research/homologacao/dados_locais.py",
     "research/homologacao/baixa_frequencia/bf_analise.py",
     "research/homologacao/baixa_frequencia/bf_motor.py",
     "research/homologacao/baixa_frequencia/bf_estatistica.py",
