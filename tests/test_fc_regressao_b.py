@@ -166,3 +166,43 @@ def test_b7_pbo_empates_rank_medio_e_variancia_zero():
     r3 = M.pbo_cscv(m2[:, :3], n_blocos=8)
     assert r2["pbo"] == pytest.approx(r3["pbo"]) and r2["logit_mediano"] == pytest.approx(r3["logit_mediano"])
     assert isinstance(M.pbo_cscv(np.hstack([np.full((t, 1), 0.001), np.full((t, 1), 0.002)]), n_blocos=8), NC)
+
+
+# ---- M5 (revisao adversarial independente): furos de entrada nao finita/zero que as correcoes B1-B7 deixaram
+def _serie(n=60):
+    return np.linspace(100, 130, n) * (1 + 0.01 * np.sin(np.arange(n)))
+
+
+@pytest.mark.parametrize("pa", [0, 0.0, -3, float("nan"), float("inf"), 1e-300])
+def test_m5_resumo_serie_periodos_ano_invalido_nao_levanta(pa):
+    s = M.resumo_serie(_serie(), periodos_ano=pa)          # antes: ZeroDivisionError com 0
+    for k in ("cagr", "sharpe", "sortino", "calmar"):
+        assert isinstance(s[k], NC) and s[k].motivo
+    assert isinstance(s["drawdown"], dict)                  # o que independe de periodos_ano segue calculado
+
+
+def test_m5_psr_sr_ref_nao_finito():
+    r = np.random.default_rng(3).normal(0.001, 0.01, 120)
+    for ref in (float("nan"), float("inf"), -float("inf")):
+        assert isinstance(M.psr(r, ref), NC)
+    assert not isinstance(M.psr(r, 0.0), NC)
+
+
+def test_m5_dsr_n_tentativas_nao_finito_ou_absurdo():
+    r = np.random.default_rng(3).normal(0.001, 0.01, 120)
+    for n in (float("nan"), float("inf"), 10 ** 300, 1e20):
+        assert isinstance(M.dsr(r, n), NC)                 # antes: dict com nan ou StatisticsError
+    assert isinstance(M.sharpe_maximo_esperado(float("nan"), 0.01), NC)
+    assert isinstance(M.sharpe_maximo_esperado(10, float("nan")), NC)
+    assert isinstance(M.dsr(r, 10), dict)
+
+
+def test_m5_cagr_overflow_nao_levanta():
+    assert isinstance(M.cagr(1.0, 1e300, 30), NC)           # antes: OverflowError
+    assert M.cagr(100.0, 110.0, 365) == pytest.approx(0.10)  # caso normal inalterado
+
+
+def test_m5_calmar_periodos_ano_minusculo_nc():
+    assert isinstance(M.calmar(_serie(), 1e-300), NC)       # antes: 0.0 sem sentido
+    assert isinstance(M.calmar(_serie(), 1e12), NC)
+    assert not isinstance(M.calmar(_serie(), 365), NC) or M.calmar(_serie(), 365).motivo

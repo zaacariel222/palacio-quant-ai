@@ -107,6 +107,19 @@
    },
    "soma_confere_bruto": -135.58
   },
+  "deriva_ic_com_incerteza_do_baseline": {
+   "valor_contabil": -89.1755,
+   "ic95": [
+    -500.51,
+    344.48
+   ],
+   "p_boot": 0.6787,
+   "dp_replicas": 215.48,
+   "contem_zero": true,
+   "semente_blocos_baseline": 20261226,
+   "metodo": "bootstrap das medias horarias de r24 (BTC e ETH reamostrados juntos) em blocos de 7 dias, com o nocional observado por ativo fixo; componente 'mercado' so e distinguivel de zero se este IC excluir zero",
+   "nota": "o IC estreito de decomposicao_bruto_usd_h24.deriva_acaso ignora a incerteza do baseline e NAO deve ser usado para afirmar que o componente de mercado e estabelecido"
+  },
   "bruto_registrado_usd": -135.58,
   "veredito": "NAO DEMONSTRADO"
  },
@@ -701,6 +714,14 @@
     "p_holm": 1.0,
     "discrimina": false
    }
+  },
+  "poder_aproximado": {
+   "ep_auc_mediano": 0.0291,
+   "n": 429,
+   "positivas": 131,
+   "menor_auc_significativo_holm": 0.583,
+   "menor_auc_com_80pct_de_poder": 0.607,
+   "leitura": "sem poder para AUC < ~0,60 com n=429; ausencia de significancia e NAO DEMONSTRADO, nao prova de ausencia de poder preditivo"
   }
  },
  "Q8_durante_posicao": {
@@ -1584,7 +1605,7 @@
    "k24_ret_liq"
   ],
   "durante_posicao_que_discriminam_continuacao": [],
-  "resposta": "NAO: nenhuma caracteristica de entrada satisfaz o criterio (a); selecao (b) nao calculada, conforme pre-registro",
+  "resposta": "NAO DEMONSTRADO: nenhuma caracteristica de entrada satisfaz o criterio (a) (sem poder para AUC < ~0,60 com n=429); selecao (b) nao calculada, conforme pre-registro",
   "q8_regra_saida_antecipada_2a_metade": {
    "k1_mae": {
     "n_sairiam_2a_metade": 95,

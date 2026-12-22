@@ -9,10 +9,11 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
+sys.path.insert(0, str(AQUI.parent / "controladoria"))
+from fc_constantes import CUSTO_IDA_VOLTA, TOTAL_SLIPPAGE_429, TOTAL_TAXAS_429  # noqa: E402  (definicao unica dos custos)
 import op_dados as D  # noqa: E402
 import op_stat as S  # noqa: E402
 
-CUSTO_IDA_VOLTA = 0.003
 HORIZONTES = (1, 4, 12, 24, 72)
 CHECKPOINTS = (1, 2, 3, 6, 12, 24)
 N_RECOMPRA = 6
@@ -154,6 +155,28 @@ def executar(pasta, saida=None):
     comp = {"deriva_acaso": N * b24, "selecao_de_entrada": N * (rh[24] - b24), "saida_vs_segurar_24h": N * (r - rh[24])}
     q1["decomposicao_bruto_usd_h24"] = {k: resumo_boot(v, BI, total) for k, v in comp.items()}
     q1["decomposicao_bruto_usd_h24"]["soma_confere_bruto"] = round(float(sum(v.sum() for v in comp.values())), 2)
+    # M1 (revisao adversarial): o IC acima trata a media incondicional b24 como constante (so reamostra o nocional) e e, por isso, estreito demais.
+    # Aqui a incerteza do proprio baseline entra: blocos de 7 dias (168 h) das medias horarias de r24, mesmo universo de horas e mesmo conjunto de operacoes.
+    # Ponto central contabil inalterado; so o IC muda. Nao altera o pre-registro (correcao posterior declarada em AUTOPSIA_E_COMPARACAO.md, Desvios).
+    j = np.arange(lo_e, hi_e - 24 + 1)
+    nbl = int(np.ceil(len(j) / 168))
+    r24h = {at: velas[at]["o"][j + 24] / velas[at]["c"][j - 1] - 1 for at in D.ATIVOS}
+    bloco_h = (np.arange(len(j)) // 168)
+    soma_b = {at: np.array([r24h[at][bloco_h == b].sum() for b in range(nbl)]) for at in D.ATIVOS}
+    cont_b = np.array([(bloco_h == b).sum() for b in range(nbl)], float)
+    rng_b = np.random.default_rng(20261226)
+    sort_b = rng_b.integers(0, nbl, size=(REPS, nbl))
+    deriva_rep = []
+    n_ativo = {at: float(N[asset == at].sum()) for at in D.ATIVOS}          # nocional observado por ativo, fixo (a incerteza aqui e a do baseline)
+    for sb in sort_b:
+        deriva_rep.append(sum(n_ativo[at] * float(soma_b[at][sb].sum() / cont_b[sb].sum()) for at in D.ATIVOS))
+    lo_d, hi_d, p_d = S.ic_p(np.array(deriva_rep), 0.0)
+    q1["deriva_ic_com_incerteza_do_baseline"] = {
+        "valor_contabil": q1["decomposicao_bruto_usd_h24"]["deriva_acaso"]["valor"], "ic95": [round(lo_d, 2), round(hi_d, 2)], "p_boot": round(p_d, 4),
+        "dp_replicas": round(float(np.std(deriva_rep, ddof=1)), 2), "contem_zero": bool(lo_d <= 0 <= hi_d), "semente_blocos_baseline": 20261226,
+        "metodo": "bootstrap das medias horarias de r24 (BTC e ETH reamostrados juntos) em blocos de 7 dias, com o nocional observado por ativo fixo; "
+                  "componente 'mercado' so e distinguivel de zero se este IC excluir zero",
+        "nota": "o IC estreito de decomposicao_bruto_usd_h24.deriva_acaso ignora a incerteza do baseline e NAO deve ser usado para afirmar que o componente de mercado e estabelecido"}
     q1["bruto_registrado_usd"] = round(float(bruto.sum()), 2)
     sig = q1["excesso_medio_bps"]["24"]
     allh = [q1["excesso_medio_bps"][str(h)] for h in HORIZONTES]
@@ -199,7 +222,7 @@ def executar(pasta, saida=None):
     res["Q3_frequencia"] = q3
 
     # Q4 custos
-    res["Q4_custos"] = {"taxas": 405.29, "slippage": 202.64, "fonte": "controladoria/auditoria_429.json (reutilizado)",
+    res["Q4_custos"] = {"taxas": TOTAL_TAXAS_429, "slippage": TOTAL_SLIPPAGE_429, "fonte": "controladoria/auditoria_429.json (reutilizado)",
                         "liquido_por_multiplicador": {str(m): round(float(bruto.sum() - m * custo.sum()), 2) for m in (0, 0.5, 1, 2, 3)},
                         "multiplicador_de_equilibrio": "inexistente (bruto < 0)" if bruto.sum() < 0 else round(float(bruto.sum() / custo.sum()), 3)}
 
@@ -292,6 +315,13 @@ def executar(pasta, saida=None):
     y_sec = (rh[24] - CUSTO_IDA_VOLTA) > 0
     q7 = {"taxa_base_vencedora_liquida": round(float(y_prim.mean()), 4), "taxa_base_vencedora_24h": round(float(y_sec.mean()), 4),
           "rotulo_primario_liquido_positivo": familia(y_prim, "p"), "rotulo_secundario_24h_liquido_positivo": familia(y_sec, "s")}
+    # M3 (revisao adversarial): poder aproximado. EP do AUC ~ largura do IC95% / 3,92; limiar bilateral de Holm sobre as 11 caracteristicas.
+    from statistics import NormalDist, median
+    ep = median((L["ic95"][1] - L["ic95"][0]) / 3.92 for L in q7["rotulo_primario_liquido_positivo"].values())
+    z_h = NormalDist().inv_cdf(1 - 0.05 / (2 * len(FEATS)))
+    q7["poder_aproximado"] = {"ep_auc_mediano": round(ep, 4), "n": n, "positivas": int(y_prim.sum()),
+                              "menor_auc_significativo_holm": round(0.5 + z_h * ep, 3), "menor_auc_com_80pct_de_poder": round(0.5 + (z_h + 0.8416) * ep, 3),
+                              "leitura": "sem poder para AUC < ~0,60 com n=429; ausencia de significancia e NAO DEMONSTRADO, nao prova de ausencia de poder preditivo"}
     res["Q7_pre_entrada"] = q7
 
     # Q8 durante a posição
@@ -338,7 +368,7 @@ def executar(pasta, saida=None):
           "durante_posicao_que_discriminam_primario": [f for f, L in q8["primario_liquido_final_positivo"].items() if L["discrimina"]],
           "durante_posicao_que_discriminam_continuacao": [f for f, L in q8["secundario_continuacao_bruta_positiva"].items() if L["discrimina"]]}
     if not disc_entrada:
-        q9["resposta"] = "NAO: nenhuma caracteristica de entrada satisfaz o criterio (a); selecao (b) nao calculada, conforme pre-registro"
+        q9["resposta"] = "NAO DEMONSTRADO: nenhuma caracteristica de entrada satisfaz o criterio (a) (sem poder para AUC < ~0,60 com n=429); selecao (b) nao calculada, conforme pre-registro"
     else:
         q9["walk_forward"] = {}
         for f in disc_entrada:
@@ -350,7 +380,7 @@ def executar(pasta, saida=None):
             est = np.array([float(np.mean(liq[ix][sel[ix]])) if sel[ix].any() else np.nan for ix in BI])
             lo, hi, p = S.ic_p(est, 0.0)
             q9["walk_forward"][f] = {"n_selecionadas_2a_metade": int(sel.sum()), "liquido_medio": round(float(liq[sel].mean()), 3), "ic95": [round(lo, 3), round(hi, 3)]}
-        q9["resposta"] = "SIM" if any(v["ic95"][0] > 0 for v in q9["walk_forward"].values()) else "NAO: discrimina em amostra, mas a selecao na 2a metade nao tem IC inteiramente > 0"
+        q9["resposta"] = "SIM" if any(v["ic95"][0] > 0 for v in q9["walk_forward"].values()) else "NAO DEMONSTRADO: discrimina em amostra, mas a selecao na 2a metade nao tem IC inteiramente > 0"
     # Q8: regra de saida antecipada so para (k, caracteristica) que discriminam no rotulo primario (pre-registro Q9)
     regras = {}
     for ident in q9["durante_posicao_que_discriminam_primario"]:

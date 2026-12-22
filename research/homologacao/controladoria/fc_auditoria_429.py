@@ -25,8 +25,9 @@ import fc_metricas as M  # noqa: E402
 
 OPS = RAIZ / "research/fase24/auditoria_24k/OPERACOES_24K.json"
 COMP = RAIZ / "research/fase24/comparacao_24j/COMPARACAO_24J.json"
-TAXA, SLIP, CAPITAL = 0.001, 0.0005, 10_000.0
-DECLARADO = {"bruto": -135.58, "taxas": 405.29, "slippage": 202.64, "liquido": -743.51, "n": 429}
+from fc_constantes import SLIP_SIMULADOR_LADO as SLIP, TAXA_LADO as TAXA, TOTAL_SLIPPAGE_429, TOTAL_TAXAS_429  # noqa: E402
+CAPITAL = 10_000.0
+DECLARADO = {"bruto": -135.58, "taxas": TOTAL_TAXAS_429, "slippage": TOTAL_SLIPPAGE_429, "liquido": -743.51, "n": 429}
 TOL = 0.011                 # US$ 0,011: o arquivo arredonda a 2 casas nos totais e 4 por operação
 
 
