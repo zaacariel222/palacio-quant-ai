@@ -1,0 +1,23 @@
+{
+  "pendencias": [
+    {
+      "id": "PEND-GRK-009",
+      "descricao": "calcular_mae_mfe.py retorna None por incompatibilidade de chaves de timestamp com OPERACOES_24K.json",
+      "status": "ABERTA",
+      "prioridade": "ALTA",
+      "acao": "Adaptar parser e adicionar teste unitário que falhe com 429 None"
+    },
+    {
+      "id": "PEND-GRK-010",
+      "descricao": "Reprodução independente de MAE/MFE sobre candles brutos da Binance Vision não executada",
+      "status": "ABERTA",
+      "prioridade": "ALTA"
+    },
+    {
+      "id": "PEND-GRK-011",
+      "descricao": "Sinais históricos completos dos 24 agentes não disponíveis para ablação",
+      "status": "ABERTA",
+      "prioridade": "MEDIA"
+    }
+  ]
+}
