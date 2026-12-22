@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T11:42:00Z",
-  "ultima_sincronizacao_brt": "2026-12-22T08:42:00-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T12:00:00Z",
+  "ultima_sincronizacao_brt": "2026-12-22T09:00:00-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -47,7 +47,7 @@
       "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); sem novos commits e divergente de claude/m9-evolucao-cognitiva."
     },
     "claude/knowledge": "d31f40d",
-    "claude/m11-central-conhecimento": "0d581eb",
+    "claude/m11-central-conhecimento": "19d1473acd9a6d4db82efc8bc442efe1d50610ab",
     "claude/m10-inteligencia-coletiva": {
       "sha": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
       "data_commit_utc": "2026-12-22T03:13:36Z",
@@ -55,7 +55,7 @@
       "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
     },
     "claude/integracao-m9-m10-m11": "ef7efbe",
-    "grok/knowledge": "1ee6d72",
+    "grok/knowledge": "b80b3097eff40890ef661d9cdad12b895731464a",
     "claude/controladoria-financeira": "5b85d4d",
     "claude/e1-fatorial": "3dc949c"
   },
@@ -130,5 +130,22 @@
     "pacote_referencia_chatgpt": "grok/knowledge @ 1ee6d72 (knowledge/grok/auditorias/mae_mfe_chatgpt/)",
     "checagem_aritmetica_interna_manu": "CONFIRMADA sobre recalculado_429.csv (429 linhas, 131 ganhos, 298 perdas, 168 perdas com fechamento liquido positivo)",
     "classificacao": "EVIDENCIA_PRODUZIDA_PELO_GESTOR — PENDENTE_DE_REPRODUCAO_INDEPENDENTE"
+  },
+  "ultima_auditoria_chatgpt_mae_mfe": {
+    "data_utc": "2026-12-22T12:00:00Z",
+    "commit_auditado": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+    "implementacao": "CONCLUIDA",
+    "execucao": "CONCLUIDA_PELO_AUTOR",
+    "reproducao_independente": "PARCIAL_SPOT_CHECK_NAO_CONCLUIDA (1/76 ZIP bruto Binance Vision conferido, 10/10 ops OK; faltam 75/76 ZIPs)",
+    "validacao_prospectiva": "NAO_REALIZADA",
+    "pendencia_registrada": "PEND-GPT-001",
+    "arquivo": "knowledge/manu/auditorias/auditoria_chatgpt_mae_mfe_2026-12-22.json"
+  },
+  "ultima_pesquisa_avaliacao_ia": {
+    "id": "PESQ-MANU-007",
+    "data_utc": "2026-12-22T12:00:00Z",
+    "fontes_primarias_http200": 21,
+    "custo_incremental_brl": 0,
+    "arquivo": "knowledge/manu/pesquisas/inteligencia_competitiva_avaliacao_ia_2026-12-22.json"
   }
 }

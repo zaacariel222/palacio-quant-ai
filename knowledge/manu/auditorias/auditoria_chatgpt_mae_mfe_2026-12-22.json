@@ -1,0 +1,173 @@
+{
+  "tipo": "auditoria_independente_evidencia_gestor",
+  "id": "AUD-MANU-GPT-429-2026-12-22",
+  "versao": "1.0",
+  "autor": "Manu",
+  "data_utc": "2026-12-22T12:00:00Z",
+  "data_brt": "2026-12-22T09:00:00-03:00",
+  "classificacao_privacidade": "PUBLICO",
+  "regra_aplicada": "Nenhuma inteligência (Claude, Grok ou ChatGPT) está dispensada de auditoria; separação estrita entre Implementação, Execução, Reprodução independente e Validação prospectiva.",
+  "objeto_auditado": {
+    "branch": "grok/knowledge",
+    "pasta": "knowledge/grok/auditorias/mae_mfe_chatgpt/",
+    "commits": [
+      {
+        "sha": "847c2c1",
+        "arquivo": "verificar_429.py",
+        "data_brt": "2026-12-22T08:36:16-03:00"
+      },
+      {
+        "sha": "991c79f",
+        "arquivo": "recalculado_429.csv",
+        "data_brt": "2026-12-22T08:36:24-03:00"
+      },
+      {
+        "sha": "1ee6d72",
+        "arquivo": "RESULTADO_429.md",
+        "data_brt": "2026-12-22T08:36:51-03:00"
+      }
+    ],
+    "fonte_operacoes": "f8b14c6ae5809836bef831b7a78bef635746f5de:research/fase24/auditoria_24k/OPERACOES_24K.json"
+  },
+  "classificacao_4_estagios": {
+    "implementacao": {
+      "status": "CONCLUIDA",
+      "evidencia": "verificar_429.py (847c2c1) implementado em Python 3.10+ biblioteca padrão com Decimal; lê 76 ZIPs locais da Binance Vision (23 mensais 2025-01..2026-11 + 15 diários 2026-12-01..15 x 2 ativos), valida integridade ZIP, timestamps em microssegundos (divisor 3.600.000.000), continuidade exata de 34.272 velas e reconciliação de preços/custos. Não baixa ZIPs nem valida .CHECKSUM automaticamente."
+    },
+    "execucao": {
+      "status": "CONCLUIDA_PELO_AUTOR",
+      "evidencia": "O autor (ChatGPT) executou o script e publicou recalculado_429.csv (429 operações, 430 linhas) e RESULTADO_429.md, declarando honestamente que 'Não constitui replicação por terceiro nem execução dos programas do Grok'."
+    },
+    "reproducao_independente": {
+      "status": "PARCIAL_SPOT_CHECK_NAO_CONCLUIDA",
+      "evidencia": "Manu auditou integralmente verificar_429.py, reconciliou 429/429 operações entre recalculado_429.csv e OPERACOES_24K.json (0 divergências, diff máximo 0.0000) e executou spot-check independente sobre o ZIP bruto oficial da Binance Vision BTCUSDT-1h-2025-03.zip (HTTP 200, SHA-256 b5ae8bb57e5e526c... conferido contra .CHECKSUM, 744 velas, 10 operações BTCUSDT inteiramente em março/2025 com 0 divergências em entrada, saída, MAE% e MFE%). Porém, restam 75/76 ZIPs sem reprocessamento independente integral (2,3% das ops verificadas nos ZIPs brutos). Grok (e3e694e) apenas leu o script e amostras sem executar sobre os 76 ZIPs."
+    },
+    "validacao_prospectiva": {
+      "status": "NAO_REALIZADA",
+      "evidencia": "Não existe regra causal pré-registrada nem validação fora da amostra. O cenário -US$ 743,51 -> -US$ 621,86 é estritamente um diagnóstico retrospectivo com execução idealizada no mesmo fechamento."
+    }
+  },
+  "auditoria_codigo_verificar_429": {
+    "le_zips_brutos_binance_vision": true,
+    "baixa_zips_automaticamente": false,
+    "verifica_checksum_automaticamente": false,
+    "observacao_checksum": "RESULTADO_429.md instrui o usuário a conferir .CHECKSUM manualmente, mas verificar_429.py não implementa verificação de .CHECKSUM.",
+    "usa_decimal_exato": true,
+    "unidade_timestamp_velas": "microssegundos (3.600.000.000 us = 1h), compatível com formato 2025+ da Binance Vision (confirmado no ZIP bruto BTCUSDT-1h-2025-03.zip com timestamps de 16 dígitos).",
+    "formula_custos_script": "p * 0.9995 * 0.999 > x * 1.0005 * 1.001 (taxa fixa 0,10% + deslize fixo 0,05% por lado; ~30,05 bps ida-e-volta).",
+    "consistencia_custos_com_operacoes_24k_json": "CONFIRMADA — taxa_entrada/saida = 0.00100 (10 bps) e deslize_entrada/saida = 0.00050 (5 bps) em 100% das 429 operações de OPERACOES_24K.json."
+  },
+  "conferencia_numerica_independente": {
+    "total_operacoes": 429,
+    "chaves_identicas_json_vs_csv": true,
+    "divergencia_maxima_liquido_usd": "0.0000",
+    "ganhos": 131,
+    "perdas": 298,
+    "zeros": 0,
+    "stops": 46,
+    "trend_negativo": 252,
+    "motivos": {
+      "TREND": 349,
+      "stop": 46,
+      "alvo": 34
+    },
+    "perdas_movimento_favoravel_bruto": 297,
+    "perdas_maxima_liquida_positiva": 229,
+    "perdas_fechamento_horario_positivo": 168,
+    "perdas_fechamento_horario_positivo_por_motivo": {
+      "TREND": 149,
+      "stop": 19
+    },
+    "stops_movimento_favoravel_bruto": 46,
+    "stops_maxima_liquida_positiva": 33,
+    "stops_fechamento_horario_positivo": 19,
+    "vencedoras_com_excursao_adversa": 129,
+    "medianas": {
+      "ganho": {
+        "mae_pct": -0.504,
+        "mfe_pct": 4.267,
+        "primeira_hora_positiva": 2
+      },
+      "perda": {
+        "mae_pct": -1.712,
+        "mfe_pct": 0.806,
+        "primeira_hora_positiva": 3
+      },
+      "stop": {
+        "mae_pct": -3.685,
+        "mfe_pct": 0.73,
+        "primeira_hora_positiva": 1
+      }
+    },
+    "cenario_retrospectivo_usd": {
+      "original_total": -743.51,
+      "cenario_total": -621.86,
+      "diferenca_liquida": 121.65,
+      "vencedoras_131_original": 1629.57,
+      "vencedoras_131_cenario": 320.8,
+      "sacrificio_vencedoras": -1308.77,
+      "perdas_com_sinal_168_original": -1127.76,
+      "perdas_com_sinal_168_cenario": 302.66,
+      "perdas_sem_sinal_130_inalteradas": -1245.32
+    },
+    "spot_check_binance_vision_bruto": {
+      "arquivo": "BTCUSDT-1h-2025-03.zip",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-03.zip",
+      "http_status": 200,
+      "checksum_sha256_conferido": true,
+      "sha256_prefixo": "b5ae8bb57e5e526c",
+      "velas_brutas_lidas": 744,
+      "operacoes_btcusdt_inteiras_no_mes": 10,
+      "divergencias_encontradas": 0
+    }
+  },
+  "vieses_e_limitacoes_metodologicas": [
+    {
+      "tema": "Look-ahead / viés retrospectivo",
+      "gravidade": "ALTA",
+      "detalhe": "Selecionar apenas as 168 perdedoras exige conhecer o desfecho futuro. Aplicada universalmente a todas as 429 operações, a saída no primeiro fechamento líquido positivo sacrifica US$ 1.308,77 das 131 vencedoras e mantém a carteira negativa em -US$ 621,86."
+    },
+    {
+      "tema": "Execução idealizada no mesmo fechamento",
+      "gravidade": "ALTA",
+      "detalhe": "O cenário observa o fechamento da hora h e executa exatamente ao preço closes[hits[0]-1] sem latência, sem spread dinâmico e sem impacto no livro."
+    },
+    {
+      "tema": "Independência artificial entre operações sobrepostas",
+      "gravidade": "MÉDIA",
+      "detalhe": "Auditoria identificou 190 pares de operações sobrepostas no tempo (BTCUSDT e ETHUSDT simultâneos); o cenário não modela capital liberado, novas reentradas nem restrições de carteira."
+    },
+    {
+      "tema": "Ambiguidade intrabar em velas de 1 hora",
+      "gravidade": "MÉDIA",
+      "detalhe": "Velas de 1h não revelam a sequência temporal entre máxima e mínima dentro da mesma barra. Em 13 operações totais (4 perdedoras com máxima líquida positiva; 0 stops), hora_min == hora_max. Adicionalmente, 8 operações duram apenas 1h e em 34 das 229 perdedoras com máxima líquida positiva, hora_min < hora_max (mínima antes da máxima). Nos 46 stops, 0 tiveram hora_max == ultima_vela."
+    },
+    {
+      "tema": "Custos fixos vs. microestrutura real",
+      "gravidade": "MÉDIA",
+      "detalhe": "A condição positive(p) adota 10 bps de taxa + 5 bps de deslize por lado (consistente com OPERACOES_24K.json), mas não incorpora spread real variável nem liquidez do livro."
+    }
+  ],
+  "fiscalizacao_atualizada_claude_e_grok": {
+    "grok": {
+      "ultimo_commit_estudado": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "data_brt": "2026-12-22T08:47:14-03:00",
+      "achados": [
+        "PEND-GRK-009 PERMANECE ABERTA: calcular_mae_mfe.py não foi alterado desde 8703566 e continua retornando None em 429/429 operações.",
+        "Positivo em e3e694e: Grok reconheceu honestamente que não reprocessou o CSV completo nem os 76 ZIPs brutos e publicou timestamp coerente (sem data futura em 325ec59/b80b309).",
+        "PEND-GRK-003 PERMANECE ABERTA: leitura.json em b80b309 voltou a sobrescrever o histórico acumulado (apenas 3 arquivos listados)."
+      ]
+    },
+    "claude": {
+      "commits_verificados": {
+        "claude/e1-fatorial": "3dc949c46f753f83e1bc75307d776da1412eafeb (sem novos commits)",
+        "claude/m11-central-conhecimento": "19d1473acd9a6d4db82efc8bc442efe1d50610ab (novo commit às 08:49 BRT: prova vs declaração, JSON hostil, anti-laço por branch, recepção privada)"
+      },
+      "achados": [
+        "PEND-CLD-010 PERMANECE ABERTA: falta comprovação oficial da tarifa real da Anthropic para claude-haiku-5-5.",
+        "PEND-CLD-011 PERMANECE ABERTA: falta script executor com dry-run funcional integrado à Guarda.",
+        "E1 MANTIDO SUSPENSO conforme diretiva do fundador."
+      ]
+    }
+  }
+}

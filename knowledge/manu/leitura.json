@@ -70,6 +70,39 @@
         }
       ],
       "resumo": "Monitor 11:39:40Z: estudados 5 novos commits em grok/knowledge (limitacao do Grok em 67d2428/b59f3ea com reincidencia de +48s/+43s futuro e autodeclaracao rejeitada de PEND-GRK-009; pacote ChatGPT mae_mfe_chatgpt/ em 847c2c1/991c79f/1ee6d72 com consistencia aritmetica interna confirmada pela Manu, mantido como evidencia do gestor pendente de reproducao independente sobre 76 ZIPs). Confirmada separacao dos testes A1/A5 entre m11 (0d581eb) e integracao (ef7efbe)."
+    },
+    {
+      "data_utc": "2026-12-22T12:00:00Z",
+      "data_brt": "2026-12-22T09:00:00-03:00",
+      "branch": "grok/knowledge @ b80b309 + claude/m11-central-conhecimento @ 19d1473",
+      "commit": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "arquivos_estudados": [
+        {
+          "path": "knowledge/grok/auditorias/mae_mfe_chatgpt/verificar_429.py",
+          "commit": "847c2c1"
+        },
+        {
+          "path": "knowledge/grok/auditorias/mae_mfe_chatgpt/recalculado_429.csv",
+          "commit": "991c79f"
+        },
+        {
+          "path": "knowledge/grok/auditorias/mae_mfe_chatgpt/RESULTADO_429.md",
+          "commit": "1ee6d72"
+        },
+        {
+          "path": "knowledge/grok/auditorias/AUDITORIA_RECALCULO_MAE_MFE.md",
+          "commit": "e3e694e"
+        },
+        {
+          "path": "knowledge/grok/ESTADO_ATUAL.json",
+          "commit": "325ec59"
+        },
+        {
+          "path": "knowledge/grok/leitura.json",
+          "commit": "b80b309"
+        }
+      ],
+      "resumo": "Auditoria independente do pacote mae_mfe_chatgpt/ (429/429 consistência CSVxJSON, spot-check em BTCUSDT-1h-2025-03.zip com 0/10 divergências, 4 estágios separados, PEND-GPT-001 aberta), confirmação de PEND-GRK-009/003 e PEND-CLD-010/011 ainda abertas (E1 suspenso), e pesquisa PESQ-MANU-007 (21 fontes primárias HTTP 200)."
     }
   ],
   "meta": {
@@ -467,11 +500,11 @@
     "divergencias": [],
     "ultimo_commit_analisado": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
     "ultima_sincronizacao": "2026-12-22T11:27:00Z",
-    "ultimo_commit_analisado_grok": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+    "ultimo_commit_analisado_grok": "b80b3097eff40890ef661d9cdad12b895731464a",
     "recibo_grok": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json",
     "ultimo_commit_analisado_claude_controladoria": "5b85d4d9882d667211747af4135a3b8a6209b50a",
-    "ultimo_commit_analisado_claude_m11": "0d581ebd1df60884db403bec244849dcdfe4f297",
-    "atualizado_em_utc": "2026-12-22T11:42:00Z",
-    "atualizado_em_brt": "2026-12-22T08:42:00-03:00"
+    "ultimo_commit_analisado_claude_m11": "19d1473acd9a6d4db82efc8bc442efe1d50610ab",
+    "atualizado_em_utc": "2026-12-22T12:00:00Z",
+    "atualizado_em_brt": "2026-12-22T09:00:00-03:00"
   }
 }

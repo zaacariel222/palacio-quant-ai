@@ -1,25 +1,25 @@
 {
   "tipo": "inventario_central_pendencias_tres_inteligencias",
-  "versao": "1.1",
+  "versao": "1.2",
   "autor": "Manu",
-  "atualizado_em_utc": "2026-12-22T11:42:00Z",
-  "atualizado_em_brt": "2026-12-22T08:42:00-03:00",
+  "atualizado_em_utc": "2026-12-22T12:00:00Z",
+  "atualizado_em_brt": "2026-12-22T09:00:00-03:00",
   "regras": [
     "Separar rigorosamente DEFEITO_PROGRAMACAO de LIMITACAO_CIENTIFICA e INCONSISTENCIA_DOCUMENTAL.",
     "Nunca encerrar pendência apenas por declaração do autor; exigir evidência direta em arquivo, diff ou CI.",
     "Nunca manter pendências comprovadamente corrigidas classificadas como ABERTA."
   ],
   "resumo": {
-    "total": 26,
+    "total": 27,
     "por_situacao": {
       "ENCERRADA_COM_EVIDENCIA": 8,
-      "ABERTA": 15,
+      "ABERTA": 16,
       "LIMITACAO_ESTRUTURAL": 2,
       "EM_ANDAMENTO": 1
     },
     "por_gravidade": {
       "ALTA": 6,
-      "MÉDIA": 13,
+      "MÉDIA": 14,
       "BAIXA": 5,
       "CRÍTICA": 1,
       "INFORMATIVA": 1
@@ -27,7 +27,7 @@
     "por_tipo": {
       "DEFEITO_PROGRAMACAO": 4,
       "INCONSISTENCIA_DOCUMENTAL": 11,
-      "LIMITACAO_CIENTIFICA": 6,
+      "LIMITACAO_CIENTIFICA": 7,
       "OPERACIONAL": 3,
       "DIVERGENCIA_CUSTO": 2
     },
@@ -35,7 +35,8 @@
       "Claude": 11,
       "Fundador": 1,
       "Grok": 10,
-      "Manu": 4
+      "Manu": 4,
+      "ChatGPT": 1
     }
   },
   "pendencias": [
@@ -202,7 +203,7 @@
       "evidencia_original": "Orçamento do piloto E1 (US$ 0,026 esperado / US$ 0,053 máx) usa config/models.yaml (claude-haiku-5-5 = US$ 0,10 entrada / US$ 0,50 saída por 1M tokens). Matemática confere com o YAML, mas o tarifário real cobrado pela API Anthropic para esse modelo precisa ser validado antes de qualquer execução (se a tarifa real for US$ 1,00/US$ 5,00, o piloto custa US$ 0,261 esperado / US$ 0,525 máx).",
       "commit_referencia": "3dc949c46f753f83e1bc75307d776da1412eafeb",
       "situacao": "ABERTA",
-      "evidencia_correcao": null,
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT: claude/e1-fatorial sem novos commits desde 3dc949c; tarifa oficial verificável ausente. E1 mantido SUSPENSO. Permanece ABERTA.",
       "data_encerramento": null,
       "necessidade_intervencao_fundador": {
         "necessaria": true,
@@ -219,7 +220,7 @@
       "evidencia_original": "O commit 3dc949c prepara protocolo e análise, mas ainda não inclui o script executor com integração à Guarda (pago_t.py), conferência obrigatória de e1f_protocolo.sha256 e isolamento stateless entre braços.",
       "commit_referencia": "3dc949c46f753f83e1bc75307d776da1412eafeb",
       "situacao": "ABERTA",
-      "evidencia_correcao": null,
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT: claude/e1-fatorial sem novos commits desde 3dc949c; dry-run executável ausente. E1 mantido SUSPENSO. Permanece ABERTA.",
       "data_encerramento": null,
       "necessidade_intervencao_fundador": {
         "necessaria": false,
@@ -233,14 +234,14 @@
       "gravidade": "MÉDIA",
       "tipo": "DIVERGENCIA_CUSTO",
       "data_identificacao": "2026-12-22T07:58:00-03:00",
-      "evidencia_original": "Domínio palaciodigital.tech (R$ 27,76/mês) voltou a ser somado em custos fixos apesar de a fase 24-M registrar que não serve à produção; renovação Hostinger KVM 2 registrada como R$ 108,99/mês diverge da renovação pública atual (R$ 77,99/mês).",
+      "evidencia_original": "Item de domínio auxiliar não utilizado em produção voltou a ser somado em custos fixos apesar de a fase 24-M registrar que não serve à produção; valor de renovação de infraestrutura registrado diverge da tabela pública vigente de renovação.",
       "commit_referencia": "5b85d4d9882d667211747af4135a3b8a6209b50a",
       "situacao": "ABERTA",
       "evidencia_correcao": null,
       "data_encerramento": null,
       "necessidade_intervencao_fundador": {
         "necessaria": true,
-        "justificativa": "Confirmar valor contratual efetivamente pago na Hostinger KVM 2 e se palaciodigital.tech pertence a outro projeto."
+        "justificativa": "Confirmar valor contratual efetivamente pago na VPS de infraestrutura e se [domínio auxiliar omitido] pertence a outro projeto."
       }
     },
     {
@@ -287,7 +288,7 @@
       "evidencia_original": "Reincidencia confirmada em bcff2be (08:31:10 BRT): knowledge/grok/leitura.json foi sobrescrito novamente (restam apenas 3 arquivos examinados), continua preso em claude/integracao-m9-m10-m11@f8b14c6 e nao registra hashes SHA-256.",
       "commit_referencia": "bcff2be",
       "situacao": "ABERTA",
-      "evidencia_correcao": null,
+      "evidencia_correcao": "Reincidência confirmada em b80b309 (08:47 BRT): leitura.json voltou a sobrescrever histórico acumulado, listando apenas 3 arquivos. Permanece ABERTA.",
       "data_encerramento": null,
       "necessidade_intervencao_fundador": {
         "necessaria": false,
@@ -457,7 +458,7 @@
       "evidencia_original": "Versao original (0a80abd) era stub retornando None. Apos tentativa de correcao (8703566) e autodeclaracao 'SCRIPTS_MAE_MFE_CORRIGIDOS' (d6bf563), teste independente da Manu sobre OPERACOES_24K.json comprovou que calcular_mae_mfe() segue retornando {'mae': None, 'mfe': None, 'status': 'janela_invalida'} para 429/429 operacoes (100% vazios) por procurar ts_entrada_ms/ts_saida_ms em vez das chaves reais 'entrada'/'saida' (ISO string), alem de nao possuir CLI executavel nem validar lacunas internas na janela. [22/12 08:42 BRT] Em 67d2428 (RECALCULO_MAE_MFE.md), Grok reiterou que os scripts estao 'corrigidos' sem alterar calcular_mae_mfe.py desde 8703566; autodeclaracao rejeitada, pendencia mantida ABERTA.",
       "commit_referencia": "8703566",
       "situacao": "ABERTA",
-      "evidencia_correcao": null,
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT até commit b80b309: calcular_mae_mfe.py permanece inalterado desde 8703566 e continua retornando None em 429/429 operações. Permanece ABERTA.",
       "data_encerramento": null,
       "necessidade_intervencao_fundador": {
         "necessaria": false,
@@ -480,6 +481,20 @@
         "necessaria": false,
         "justificativa": "Alinhar protocolo de reproducao independente com o CSV/metodo do gestor antes de aceitar conclusoes de trajetoria."
       }
+    },
+    {
+      "id": "PEND-GPT-001",
+      "responsavel": "ChatGPT",
+      "origem": "grok/knowledge / knowledge/grok/auditorias/mae_mfe_chatgpt/ (847c2c1, 991c79f, 1ee6d72)",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T09:00:00-03:00",
+      "evidencia_original": "Pacote mae_mfe_chatgpt/ está implementado e executado pelo autor, com consistência interna 429/429 e spot-check independente de Manu em 1/76 ZIP bruto (BTCUSDT-1h-2025-03.zip, 10/10 ops OK), mas ainda carece de reprodução independente integral sobre todos os 76 ZIPs brutos da Binance Vision (34.272 velas) e de validação prospectiva causal (cenário -US$ 743,51 -> -US$ 621,86 é diagnóstico retrospectivo com execução idealizada e 190 pares sobrepostos).",
+      "commit_referencia": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Pendente de reprodução independente integral dos 76 ZIPs brutos por terceiro e de eventual desenho causal pré-registrado fora da amostra.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": false
     }
   ]
 }

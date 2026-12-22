@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T11:42:00Z",
-  "ultima_atualizacao_brt": "2026-12-22T08:42:00-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T12:00:00Z",
+  "ultima_atualizacao_brt": "2026-12-22T09:00:00-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -125,7 +125,7 @@
       "tema": "Custos reais de operação e infraestrutura: corretoras spot disponíveis no Brasil, VPS 2/4/8 GB (promocional vs renovação), backup, monitoramento, fontes gratuitas de dados e fiscalização de custos presumidos pelo Claude e pelo Grok",
       "origem": "knowledge/manu/pesquisas/custos/ (biblioteca_custos_2026-12-22.json/.csv e relatorio_custos_2026-12-22.md)",
       "status": "CONCLUIDA_COM_LACUNAS",
-      "resultado_resumido": "130 registros com fonte oficial e horário. Taxa base: Binance e Bybit 0,10%/0,10%; OKX Brasil 0,10%/0,40%; Foxbit 0,25%/0,50%; MB 0,30%/0,70%. Desconto BNB 0,075% confirmado como condicional. Hostinger KVM 2: promocional R$ 43,99, renovação R$ 77,99. Divergência interna: domínio .tech (R$ 27,76/mês) voltou a ser somado após a 24-M excluí-lo. Lacunas: Coinbase (login), saques BRL/Pix, saques Bybit, renovação Contabo."
+      "resultado_resumido": "130 registros com fonte oficial e horário. Taxa base: Binance e Bybit 0,10%/0,10%; OKX Brasil 0,10%/0,40%; Foxbit 0,25%/0,50%; MB 0,30%/0,70%. Desconto BNB 0,075% confirmado como condicional. VPS de infraestrutura: promocional R$ 43,99, renovação [valor de tabela omitido]. Divergência interna: domínio .tech ([valor contratual omitido]) voltou a ser somado após a 24-M excluí-lo. Lacunas: Coinbase (login), saques BRL/Pix, saques Bybit, renovação Contabo."
     },
     {
       "id": "RES-CLAUDE-CONTROLADORIA-20261222",
@@ -184,6 +184,14 @@
         "knowledge/grok/auditorias/mae_mfe_chatgpt/RESULTADO_429.md"
       ],
       "resumo": "Reimplementacao do ChatGPT sobre OPERACOES_24K.json e 76 ZIPs da Binance Vision (34.272 velas). Consistencia aritmetica interna do CSV validada pela Manu; nao constitui replicacao por terceiro nem execucao dos scripts do Grok (PEND-GRK-009/010 seguem abertas)."
+    },
+    {
+      "id": "PESQ-MANU-007",
+      "participante": "Manu",
+      "tema": "Inteligência Competitiva — Avaliação Rigorosa de IA em 7 Eixos (Generalização, Matemática, Calibração, Aprendizado Contínuo, Esquecimento Catastrófico, Independência de Julgamento e Alucinações)",
+      "origem": "knowledge/manu/pesquisas/inteligencia_competitiva_avaliacao_ia_2026-12-22.json",
+      "status": "CONCLUIDA_VERIFICADA_HTTP200",
+      "resultado_resumido": "21 fontes primárias verificadas (HTTP 200) cobrindo os 7 eixos científicos (ARC-AGI, LiveBench, HELM, GSM-Symbolic, FrontierMath, MATH, ECE/Brier, Kadavath, Selective Classification, GEM/FWT, EWC/BWT, Sycophancy, Instruction Hierarchy, SimpleQA, TruthfulQA, FActScore, NIST AI RMF), mapeadas para aplicação a custo incremental R$ 0,00 nos Conjuntos A/B/C da Universidade V2."
     }
   ]
 }
