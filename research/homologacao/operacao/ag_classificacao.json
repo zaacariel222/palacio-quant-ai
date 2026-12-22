@@ -1,0 +1,373 @@
+{
+ "natureza": "classificação exploratória, só evidência existente; nenhum agente excluído ou alterado",
+ "gerado_por": "research/homologacao/operacao/ag_classificacao.json (manual, auditável); verificada por tests/test_ag_classificacao.py",
+ "categorias": {
+  "ESSENCIAL PARA SEGURANÇA": "a remoção, sem substituto, retira uma proteção demonstrada",
+  "ESSENCIAL PARA OPERAÇÃO": "faz parte do caminho obrigatório de decisão, execução ou registro na arquitetura vigente; sem ganho financeiro medido",
+  "CONTRIBUIÇÃO FINANCEIRA DEMONSTRADA": "efeito medido e favorável no resultado líquido contra controle (nenhum agente)",
+  "UTILIDADE COGNITIVA DEMONSTRADA": "competência medida em bateria própria, sem efeito financeiro demonstrado e com a ressalva de verdade fixada pelo autor",
+  "EXPERIMENTAL": "depende de fonte ou modelo não integrado, ou está em observação; sem efeito demonstrado",
+  "REDUNDÂNCIA DEMONSTRADA": "outra peça exercitada faz a mesma proteção ou o sinal é reescrita de outro",
+  "SEM EVIDÊNCIA SUFICIENTE": "sem medida que separe o efeito (decisões idênticas, sem variância, ou IA não medida); NÃO equivale a inutilidade"
+ },
+ "agentes": [
+  {
+   "numero": 1,
+   "agente": "ATLAS",
+   "classificacao": "SEM EVIDÊNCIA SUFICIENTE",
+   "funcao": "qualidade e consolidação dos dados de mercado; saída vai ao dossiê e ao regime (aprendizado.py), mas nenhuma regra lê o sinal",
+   "evidencia": "retirar: 0 de 2.928 decisões diferentes (regras e produção simulada); sinal fixo WAIT em 64/64 reuniões; a trava por lacuna é do SENTINEL",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase23/ablacao_64_reunioes.txt",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/01_atlas.md"
+   ],
+   "ressalvas": "sem_implementacao_funcional como sinal (fase062); bateria de detecção de lacunas tem verdade injetada pelo autor (circular)"
+  },
+  {
+   "numero": 2,
+   "agente": "ORACLE",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "notícias (IA)",
+   "evidencia": "sem fonte de notícias com horário verificável integrada; 0 diferenças em dado sintético; desconectado sem IA; 32 de 92 falhas por cota na produção (24-M)",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase064/auditoria_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/02_oracle.md"
+   ],
+   "ressalvas": "agente de IA em linguagem: valor individual não medido sem chamada paga (fase064: desconectado sem chave); no laboratório M9/M10 só há medida coletiva/individual de acerto em itens gravados, sem efeito sobre decisões"
+  },
+  {
+   "numero": 3,
+   "agente": "PULSE",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "sentimento (IA)",
+   "evidencia": "sem fonte; substituto testado (Fear & Greed) sem poder preditivo (Holm 0,986); objetou em 72/72 reuniões sem mudar decisão (24-I)",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase064/auditoria_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/03_pulse.md"
+   ],
+   "ressalvas": "agente de IA em linguagem: valor individual não medido sem chamada paga (fase064: desconectado sem chave); no laboratório M9/M10 só há medida coletiva/individual de acerto em itens gravados, sem efeito sobre decisões"
+  },
+  {
+   "numero": 4,
+   "agente": "LEVIATHAN",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "on-chain",
+   "evidencia": "sem fonte: status sem_dados na auditoria de execução; on-chain gratuito não melhorou previsão (Fase 06.2)",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase064/auditoria_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/fichas_agentes/04_leviathan.md"
+   ],
+   "ressalvas": "depende de fonte externa não integrada"
+  },
+  {
+   "numero": 5,
+   "agente": "MACRO",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "macroeconomia",
+   "evidencia": "sem fonte: status sem_dados; 0 diferenças em dado sintético",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase064/auditoria_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/fichas_agentes/05_macro.md"
+   ],
+   "ressalvas": "depende de fonte externa não integrada"
+  },
+  {
+   "numero": 6,
+   "agente": "VISION",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "padrões de velas, RSI, MACD, Bollinger",
+   "evidencia": "acerto 50%, retorno seguindo o sinal ~0 (Holm 1,0); ablação do conselho diário real +4,0 pp (Holm 1,0): sem significância; 0 de 2.928 decisões",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/CONTROLADORIA_RESPOSTAS.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/06_vision.md"
+   ],
+   "ressalvas": "painel: EM TREINAMENTO; observar prospectivamente"
+  },
+  {
+   "numero": 7,
+   "agente": "TREND",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "única fonte de entradas e de saídas por regra (SMA10/30, nota SMA100)",
+   "evidencia": "retirar: 649 decisões diferentes e zero compras; sem valor financeiro: 429 operações, -743,51 USDT (-7,44%), bruto -135,58 antes de custos de 608; contrafactual sem saída do TREND no mesmo motor: ver AGENTES_E_TREND.md §3",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase24/auditoria_24k/OPERACOES_24K.json",
+    "research/fase24/conclusao_24x/RELATORIO_TREND_V3.md",
+    "research/homologacao/operacao/ag_trend_contrafactual.json",
+    "docs/homologacao/fichas_agentes/07_trend.md"
+   ],
+   "ressalvas": "essencial por ser o único gerador de entradas, não por criar lucro; entradas não superam sorteio (0,345 BTC / 0,639 ETH)"
+  },
+  {
+   "numero": 8,
+   "agente": "VOLUME",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "volume/média, OBV, VWAP; objeção ao CHALLENGER e ao núcleo",
+   "evidencia": "regras: retirar muda 110 decisões, +4 compras, -0,25 pp no curto (reexecutado) e -1,28 pp no longo; produção com IA: 0 decisões (sem trava de código); fase062: sem ele +594/+440 USDT (sinal oposto); controle aleatório não concluído",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase062/results/classificacao_agentes.json",
+    "docs/fase-06-3/AGENTS_FUNCTIONAL_STATUS.md",
+    "research/homologacao/operacao/ag_ablacao_reduzida.json",
+    "docs/homologacao/fichas_agentes/08_volume.md"
+   ],
+   "ressalvas": "evidência conflitante sobre valor; classificado pela posição no caminho de decisão do modo de regras e do núcleo de 6 módulos"
+  },
+  {
+   "numero": 9,
+   "agente": "FLOW",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "livro de ofertas",
+   "evidencia": "sem livro histórico: impossível medir; sem_dados na auditoria de execução",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase064/auditoria_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/fichas_agentes/09_flow.md"
+   ],
+   "ressalvas": "depende de dado prospectivo do livro"
+  },
+  {
+   "numero": 10,
+   "agente": "LEVELS",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "suporte, resistência, Fibonacci",
+   "evidencia": "emite sinal em 4% das análises; menor p de Holm (0,113); ablação do conselho diário +4,9 pp (Holm 1,0); 0 de 2.928 decisões",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/CONTROLADORIA_RESPOSTAS.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/10_levels.md"
+   ],
+   "ressalvas": "painel: EM TREINAMENTO"
+  },
+  {
+   "numero": 11,
+   "agente": "EINSTEIN",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "teste t dos retornos",
+   "evidencia": "não emite sinal direcional; fase063: rótulo de regime não separa retornos (p 0,42 a 0,995); ablação +0,2 pp sem significância; 0 de 2.928 decisões",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase063/results/reavaliacao_agentes.json",
+    "docs/fase-06-3/AGENTS_FUNCTIONAL_STATUS.md",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/11_einstein.md"
+   ],
+   "ressalvas": "possível uso futuro como medida de volatilidade (fase063)"
+  },
+  {
+   "numero": 12,
+   "agente": "CHRONOS",
+   "classificacao": "SEM EVIDÊNCIA SUFICIENTE",
+   "funcao": "backtest SMA10/30 dentro da janela",
+   "evidencia": "mesma regra do TREND, dentro da amostra; efeito não se repetiu no período independente (Holm 0,926); 0 de 2.928 decisões",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/tempo_agentes.json",
+    "docs/homologacao/fichas_agentes/12_chronos.md"
+   ],
+   "ressalvas": "não é demonstração de inutilidade: não há variância nas decisões"
+  },
+  {
+   "numero": 13,
+   "agente": "MULTIVERSE",
+   "classificacao": "REDUNDÂNCIA DEMONSTRADA",
+   "funcao": "cenários de perda e intervalo de risco",
+   "evidencia": "concorda com o sinal do retorno dos últimos 499 candles em 99-100% (fase062); correlação de postos -0,95 a -0,975 com o retorno da janela, informação além do momento pequena (R² 0,006 a 0,015) (fase063); habilidade de Brier -0,066 (24-M); 0 de 2.928 decisões; maior consumo de CPU (82,55 ms, ~70% do ciclo de 117,8 ms)",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase063/results/reavaliacao_agentes.json",
+    "docs/fase-06-3/AGENTS_FUNCTIONAL_STATUS.md",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/tempo_agentes.json",
+    "docs/homologacao/fichas_agentes/13_multiverse.md"
+   ],
+   "ressalvas": "redundância é para direção (momento reescrito); uso como intervalo de risco para painel é só proposta"
+  },
+  {
+   "numero": 14,
+   "agente": "NEURAL",
+   "classificacao": "EXPERIMENTAL",
+   "funcao": "probabilidade de alta (logística)",
+   "evidencia": "habilidade de Brier -0,047 (24-M); modelos de ML da Fase 06.2 não superaram a regra simples; declarado sem autoridade; 0 de 2.928 decisões; 2º maior CPU (28,47 ms)",
+   "arquivos_de_evidencia": [
+    "research/fase062/results/classificacao_agentes.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/tempo_agentes.json",
+    "docs/homologacao/dados/painel_agentes.json",
+    "research/fase24/conclusao_24x/RELATORIO_NEURAL_V3.md",
+    "docs/homologacao/fichas_agentes/14_neural.md"
+   ],
+   "ressalvas": "painel: ATIVO EXPERIMENTAL; consome CPU sem contribuição mensurável"
+  },
+  {
+   "numero": 15,
+   "agente": "GUARDIAN",
+   "classificacao": "REDUNDÂNCIA DEMONSTRADA",
+   "funcao": "drawdown e exposição da carteira",
+   "evidencia": "retirar: 0 de 2.928 decisões; sem ele e com queda de 15% injetada, o motor de risco vetou 60/60 compras",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase062/results/classificacao_agentes.json",
+    "docs/homologacao/dados/agentes_avaliacao.json",
+    "docs/homologacao/fichas_agentes/15_guardian.md"
+   ],
+   "ressalvas": "bateria de código marca 'evitar decisão prejudicial' como Comprovado, mas a verdade é do autor; o relatório ainda alimenta painel e conselho"
+  },
+  {
+   "numero": 16,
+   "agente": "CAPITAL",
+   "classificacao": "REDUNDÂNCIA DEMONSTRADA",
+   "funcao": "exposição e dimensionamento",
+   "evidencia": "retirar: 0 de 2.928 decisões; limites de exposição já estão em src/palacio/risk/engine.py:111-114; 60/60 vetos sem ele na queda injetada",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase062/results/classificacao_agentes.json",
+    "docs/homologacao/dados/agentes_avaliacao.json",
+    "docs/homologacao/fichas_agentes/16_capital.md"
+   ],
+   "ressalvas": "bateria 'interpretar informações' Comprovada (verdade do autor)"
+  },
+  {
+   "numero": 17,
+   "agente": "SHIELD",
+   "classificacao": "UTILIDADE COGNITIVA DEMONSTRADA",
+   "funcao": "resultado da posição, stop e alvo",
+   "evidencia": "bateria de código: interpretação de posição Comprovada (AV); NÃO foi exercitado na ablação (carteira sem posição); stop e alvo reais são executados pelo broker, não pelo agente",
+   "arquivos_de_evidencia": [
+    "docs/homologacao/dados/agentes_avaliacao.json",
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase062/results/classificacao_agentes.json",
+    "docs/homologacao/fichas_agentes/17_shield.md"
+   ],
+   "ressalvas": "utilidade cognitiva com ressalva: verdade fixada pelo autor; sem efeito financeiro medido"
+  },
+  {
+   "numero": 18,
+   "agente": "SENTINEL",
+   "classificacao": "ESSENCIAL PARA SEGURANÇA",
+   "funcao": "integridade dos dados e idade das cotações; objeção que trava compra",
+   "evidencia": "lacuna injetada: 0/60 compras com ele, 60/60 sem ele; dados íntegros: 0 diferenças; é a única trava contra lacuna nas velas",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase062/results/classificacao_agentes.json",
+    "docs/fase-06-3/AGENTS_FUNCTIONAL_STATUS.md",
+    "docs/homologacao/fichas_agentes/18_sentinel.md"
+   ],
+   "ressalvas": "proteção, não ganho; fase062 aponta 31% das horas em HALT causadas por lacunas antigas na janela de 499 candles (necessita reformulação)"
+  },
+  {
+   "numero": 19,
+   "agente": "SUPERVISOR",
+   "classificacao": "SEM EVIDÊNCIA SUFICIENTE",
+   "funcao": "consolidação dos relatórios de campo (IA)",
+   "evidencia": "0 diferenças sem IA; com MAGNUS falso nada depende dele; M9: voto+supervisor vs voto +0,6 pp, IC95 [-0,6; +1,8] pp, p=1,0",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/m9/RESULTADO_CONSELHO.json",
+    "docs/homologacao/dados/m10_inteligencia_coletiva.json",
+    "research/fase064/auditoria_agentes.json",
+    "docs/homologacao/fichas_agentes/19_supervisor.md"
+   ],
+   "ressalvas": "agente de IA em linguagem: valor individual não medido sem chamada paga (fase064: desconectado sem chave); no laboratório M9/M10 só há medida coletiva/individual de acerto em itens gravados, sem efeito sobre decisões"
+  },
+  {
+   "numero": 20,
+   "agente": "CHALLENGER",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "contestação; precisa responder ok para qualquer compra",
+   "evidencia": "retirar: nenhuma compra (649 diferenças em regras, 537 na produção simulada); falha fechada; julgamento da IA não medido; núcleo de 6 módulos tomou as mesmas 31.440 decisões sem ele",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "docs/fase-24l/RELATORIO_24L.md",
+    "docs/homologacao/dados/m10_inteligencia_coletiva.json",
+    "docs/homologacao/fichas_agentes/20_challenger.md"
+   ],
+   "ressalvas": "essencial só na arquitetura de 24 agentes; dependência estrutural, não valor"
+  },
+  {
+   "numero": 21,
+   "agente": "STRATEGIST",
+   "classificacao": "SEM EVIDÊNCIA SUFICIENTE",
+   "funcao": "parecer consolidado ao MAGNUS (IA)",
+   "evidencia": "0 diferenças; efeito real não medido",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/homologacao/dados/m10_inteligencia_coletiva.json",
+    "research/fase064/auditoria_agentes.json",
+    "docs/homologacao/fichas_agentes/21_strategist.md"
+   ],
+   "ressalvas": "agente de IA em linguagem: valor individual não medido sem chamada paga (fase064: desconectado sem chave); no laboratório M9/M10 só há medida coletiva/individual de acerto em itens gravados, sem efeito sobre decisões"
+  },
+  {
+   "numero": 22,
+   "agente": "MAGNUS",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "decisão final subordinada ao motor de risco (IA)",
+   "evidencia": "retirar: nenhuma compra (537 diferenças na produção simulada); 0 de 14 decisões do conselho diferiram das regras (24-M) e 0 de 64 reuniões (fase 23); núcleo dispensa",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase24/conclusao_24x/RESULTADO_AGENTES.json",
+    "research/fase23/ablacao_64_reunioes.txt",
+    "docs/fase-24l/RELATORIO_24L.md",
+    "docs/homologacao/fichas_agentes/22_magnus.md"
+   ],
+   "ressalvas": "essencial só na arquitetura de 24 agentes; sem evidência de que a IA decida diferente da regra"
+  },
+  {
+   "numero": 23,
+   "agente": "EXECUTOR",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "registro da execução no simulador",
+   "evidencia": "0 diferenças: quem executa é o broker; a função de execução e reconciliação é essencial e no núcleo é o módulo 5",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "docs/fase-24l/RELATORIO_24L.md",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/23_executor.md"
+   ],
+   "ressalvas": "o agente em si é invólucro de registro; a função, não"
+  },
+  {
+   "numero": 24,
+   "agente": "AUDITOR",
+   "classificacao": "ESSENCIAL PARA OPERAÇÃO",
+   "funcao": "resumo de falhas e trilha na ata",
+   "evidencia": "0 diferenças: a trilha íntegra é do Store, não dele; fase064: relata quais agentes não contribuíram; a função é essencial e no núcleo é o módulo 6",
+   "arquivos_de_evidencia": [
+    "research/fase24/conclusao_24x/CONTRIBUICAO_24_AGENTES.md",
+    "research/fase064/auditoria_agentes.json",
+    "docs/homologacao/dados/painel_agentes.json",
+    "docs/homologacao/fichas_agentes/24_auditor.md"
+   ],
+   "ressalvas": "o agente em si é invólucro de registro; a função, não"
+  }
+ ]
+}
