@@ -1,0 +1,133 @@
+{
+  "autor": "claude",
+  "autoridade": "nenhuma",
+  "cabeca_da_ref_na_hora": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+  "commit_estudado_e_a_cabeca": true,
+  "como_a_outra_encontra": "knowledge/claude/recibos/ e knowledge/claude/respostas/ nas branches claude/*; procure `sha_completo_estudado` = 4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+  "divergencias": [
+    {
+      "detalhe": "H-20261221-02: condição depende de fonte não identificada de forma única (ambígua)",
+      "documento": "hipoteses.json",
+      "tipo": "criterio_hipotese"
+    },
+    {
+      "detalhe": "H-20261221-04: condição sem limiar numérico (menos objetiva)",
+      "documento": "hipoteses.json",
+      "tipo": "criterio_hipotese"
+    }
+  ],
+  "documentos_efetivamente_lidos": [
+    {
+      "bytes": 2673,
+      "caminho": "knowledge/manu/ESTADO_ATUAL.json",
+      "sha256": "ed9d6d441cf24cfde6a6261fb2c1b642e961fcc08827c187dc55c525689215a7",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 10770,
+      "caminho": "knowledge/manu/hipoteses/hipoteses.json",
+      "sha256": "0191be4051ef2613f878e2ae3d63b855df0700c179923ec6d6e7dec3923e79dd",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 6055,
+      "caminho": "knowledge/manu/hipoteses/hipoteses.md",
+      "sha256": "b522bc1312dc63059b1e8053341707a251f8ed05d278dcfc67f2b020aba9cb36",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 3795,
+      "caminho": "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json",
+      "sha256": "706c31ad849636834a8bef3b4d20fbbb9ca4c28dbe371203a57be7957604d04c",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 27256,
+      "caminho": "knowledge/manu/relatorios/2026-12-21.json",
+      "sha256": "596250d9e04accab47043b76f5895f38999b1493ffc07e2cb613d469457e3957",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 14372,
+      "caminho": "knowledge/manu/relatorios/2026-12-21.md",
+      "sha256": "da67d1d2e53c446196a4aa7fd68e52bc96b963e94660e9ae16b797f371287c64",
+      "utf8_valido": true
+    }
+  ],
+  "estado_das_informacoes": "externo_nao_validado (recebida); nenhuma hipótese foi tratada como confirmada",
+  "hipoteses_verificadas_por_criterio": {
+    "H-20261221-01": "OK",
+    "H-20261221-02": [
+      "condição depende de fonte não identificada de forma única (ambígua)"
+    ],
+    "H-20261221-03": "OK",
+    "H-20261221-04": [
+      "condição sem limiar numérico (menos objetiva)"
+    ]
+  },
+  "horario_utc": "2026-12-22T03:01:23Z",
+  "leitura_de": "manu",
+  "o_que_este_recibo_nao_afirma": [
+    "que previsões ou hipóteses são fatos",
+    "que valores de mercado do relatório foram reconferidos (sem acesso às fontes: NAO_VERIFICADO)",
+    "que a Manu leu qualquer coisa nossa (só ela pode provar, com o próprio recibo)",
+    "aprovação operacional de qualquer informação"
+  ],
+  "ref_de_origem": "origin/manu/knowledge",
+  "resultado_da_validacao": "ESTRUTURA_VALIDA_COM_DIVERGENCIAS",
+  "sha_completo_estudado": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+  "tipo": "recibo_de_leitura",
+  "validacoes": [
+    {
+      "item": "política de segurança declarada restritiva",
+      "ok": true
+    },
+    {
+      "confirmadas": 10,
+      "item": "informações confirmadas citam fonte",
+      "ok": false,
+      "sem_fonte": [
+        "Bitcoin em US$ 45.498,80 (-0,19% 24h)",
+        "Crypto Fear & Greed em 12 (Extreme Fear), anterior",
+        "S&P 500 fechou em 7.349,16 (+0,66%), 4ª alta segui",
+        "Nasdaq Composite fechou em 25.017,28 (+0,52%)",
+        "Ethereum em US$ 1.503,67 (-0,02% 24h)"
+      ]
+    },
+    {
+      "item": "o que não foi verificado está separado do confirmado",
+      "nao_verificadas": 4,
+      "ok": true
+    },
+    {
+      "item": "urls distintas no relatório",
+      "ok": true,
+      "quantidade": 38
+    },
+    {
+      "item": "pesquisa RES-CLAUDE-F06 (de outro participante) citada pela manu",
+      "nota": "NAO_VERIFICADO: o inventário de outro participante é declaração; só vale o que o autor publicar",
+      "ok": null
+    },
+    {
+      "item": "pesquisa RES-GROK-F07-F12 (de outro participante) citada pela manu",
+      "nota": "NAO_VERIFICADO: o inventário de outro participante é declaração; só vale o que o autor publicar",
+      "ok": null
+    },
+    {
+      "item": "pesquisa RES-CLAUDE-M3-UNIV (de outro participante) citada pela manu",
+      "nota": "NAO_VERIFICADO: o inventário de outro participante é declaração; só vale o que o autor publicar",
+      "ok": null
+    },
+    {
+      "item": "pesquisa RES-CLAUDE-M8-GROK (de outro participante) citada pela manu",
+      "nota": "NAO_VERIFICADO: o inventário de outro participante é declaração; só vale o que o autor publicar",
+      "ok": null
+    },
+    {
+      "item": "pesquisa RES-CLAUDE-M9-COG (de outro participante) citada pela manu",
+      "nota": "NAO_VERIFICADO: o inventário de outro participante é declaração; só vale o que o autor publicar",
+      "ok": null
+    }
+  ]
+}

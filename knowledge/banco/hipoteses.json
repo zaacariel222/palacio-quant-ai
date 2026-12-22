@@ -1,0 +1,66 @@
+{
+  "registros": [
+    {
+      "autor": "manu",
+      "condicao_confirmacao": "O fluxo líquido diário dos ETFs spot de BTC (DefiLlama/Farside, total do dia em USD) é estritamente maior que +US$ 50 milhões em CADA um dos pregões 22/12, 23/12 e 24/12/2026.",
+      "condicao_rejeicao": "O fluxo líquido diário dos ETFs spot de BTC é estritamente menor que -US$ 100 milhões (saída acima de US$ 100M) em pelo menos um dos pregões 22/12, 23/12 ou 24/12/2026. Se rejeição e confirmação ocorrerem na mesma janela, prevalece a REJEIÇÃO.",
+      "criada_em": "2026-12-22T02:37:00Z",
+      "evidencias": [
+        "Fluxo líquido diário de ETFs spot de BTC em 21/12: +$9,7M (após +$12,6M em 18/12); saldo de 5 sessões: -$599,5M (DefiLlama/Farside), conforme relatório de 21/12.",
+        "ETFs de Ethereum voltam a fluxo positivo após sequência de 11 semanas de saída (21/12)."
+      ],
+      "hash_condicoes": "3ba4d1b325088a4970e31432e0d6292ee7c37832ead6cf209272ad3da00533ac",
+      "id": "H-20261221-01",
+      "prazo": "2026-12-26T05:00:00Z",
+      "probabilidade": null,
+      "resultado": null
+    },
+    {
+      "autor": "manu",
+      "condicao_confirmacao": "Uma série pública e gratuita de reservas de BTC em corretoras, consultável sem login, mostra saldo total de BTC em corretoras no fim da janela (23/12/2026 21:54 UTC ou última leitura até esse horário) estritamente menor que o saldo da mesma série em 21/12/2026 21:54 UTC, E o Whale Alert não registrou na janela nenhuma transferência de carteira desconhecida para corretora identificada igual ou superior a 4.000 BTC.",
+      "condicao_rejeicao": "O saldo total de BTC em corretoras na mesma série ao fim da janela é maior ou igual ao saldo em 21/12/2026 21:54 UTC, OU o Whale Alert registrou na janela transferência de carteira desconhecida para corretora identificada igual ou superior a 4.000 BTC ('transferência reversa de grande porte' do critério original, quantificada em 4.000 BTC, o tamanho do saque original).",
+      "criada_em": "2026-12-22T02:37:00Z",
+      "evidencias": [
+        "Whale Alert: 4.000 BTC (US$ 179,56M) da Kraken para carteira desconhecida às 21/12 18:54 BRT (21:54 UTC).",
+        "Whale Alert: cunhagem de 250M USDC (US$ 249,93M) na USDC Treasury às 21/12 18:24 BRT (21:24 UTC)."
+      ],
+      "hash_condicoes": "d502e03f7b1dcfb26076943a544f4d0107faa217782b8c417a95eb65514e80df",
+      "id": "H-20261221-02",
+      "prazo": "2026-12-23T21:54:00Z",
+      "probabilidade": null,
+      "resultado": null
+    },
+    {
+      "autor": "manu",
+      "condicao_confirmacao": "TODAS: (a) leilão de 20 anos de 22/12/2026 fraco (high yield > when-issued); (b) fechamento do US 10Y em 22/12/2026 estritamente acima de 5,05%; (c) mínima do BTC/USD em 22/12/2026 (dia BRT, velas de 5 min Kraken XBTUSD) estritamente abaixo de US$ 44.500.",
+      "condicao_rejeicao": "Leilão de 20 anos de 22/12/2026 fraco (high yield > when-issued) E pelo menos uma falha: fechamento do US 10Y em 22/12 <= 5,05% OU mínima do BTC/USD em 22/12 (dia BRT, Kraken) >= US$ 44.500.",
+      "criada_em": "2026-12-22T02:37:00Z",
+      "evidencias": [
+        "Calendário: leilão do US Treasury de 20 anos (US$ 13B) em 22/12/2026 às 15:00 BRT (18:00 UTC), conforme relatório de 21/12.",
+        "US 10Y em 5,01% no fechamento de 21/12/2026 (Ansaar Desk), conforme relatório de 21/12.",
+        "BTC ~US$ 45,5 mil em 21/12 23:35 BRT; auditoria de 22/12 02:50 UTC confirmou a faixa (velas de 5 min Kraken/Coinbase)."
+      ],
+      "hash_condicoes": "e781b542fd3e2fb99d85bb21e4c60977c04a5e6fd5732d19061e1e8f0f533057",
+      "id": "H-20261221-03",
+      "prazo": "2026-12-23T03:00:00Z",
+      "probabilidade": null,
+      "resultado": null
+    },
+    {
+      "autor": "manu",
+      "condicao_confirmacao": "Existe backtest fora da amostra documentado no repositório do Palácio Quant AI, em períodos de baixa liquidez (feriados), comparando a versão com detecção separada de mudança de regime vs. deriva de ruído com a versão de referência, e a taxa de falsos sinais da versão com detecção separada é estritamente menor que a da referência.",
+      "condicao_rejeicao": "O mesmo backtest documentado mostra taxa de falsos sinais da versão com detecção separada maior ou igual à da versão de referência.",
+      "criada_em": "2026-12-22T02:37:00Z",
+      "evidencias": [
+        "Building AI Agents for Nonstationary Environments in Finance and Beyond (arXiv:2612.30728, 18/12/2026): separar detecção de mudança de regime de deriva de ruído.",
+        "TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making (arXiv:2612.23566, 15/12/2026)."
+      ],
+      "hash_condicoes": "ac162749e5edfa9ae2b900cacbe55a05fe0cc8aa88bf1b8e882bbf66ab844674",
+      "id": "H-20261221-04",
+      "prazo": "2027-01-05T10:00:00Z",
+      "probabilidade": null,
+      "resultado": null
+    }
+  ],
+  "versao": 4
+}

@@ -1,0 +1,463 @@
+{
+  "aviso": "Código experimental NÃO é produção: a produção é o que está na VPS, não o que está em qualquer branch.",
+  "branches": [
+    {
+      "assunto": "Revisão independente: B-3 cobre arquivos e veredito; B-1 normaliza caminho; relatório executivo",
+      "branch": "claude/correcao-dirigida-h1-h2",
+      "data_utc": "2026-12-21T09:45:17Z",
+      "familia": "claude",
+      "sha": "c690620994aa358a0af38a5269f48ec59acb2c54"
+    },
+    {
+      "assunto": "Fase 19: comparação antes/depois pelo custo do conselho por reunião (o custo por reunião misturava horas sem c",
+      "branch": "claude/correcoes-beta-064",
+      "data_utc": "2026-12-15T12:15:45Z",
+      "familia": "claude",
+      "sha": "76d4f3fa1eb0e24bdabc2af633927c62e654058f"
+    },
+    {
+      "assunto": "Integra claude/m8-pesquisa-grok",
+      "branch": "claude/entrega-final-2",
+      "data_utc": "2026-12-21T23:44:22Z",
+      "familia": "claude",
+      "sha": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6"
+    },
+    {
+      "assunto": "Fecha ressalvas: teto duro US$0,50/5 no gateway, reserva não sombreada por linha antiga, congelamento do proto",
+      "branch": "claude/entrega-validacao-final",
+      "data_utc": "2026-12-21T21:24:25Z",
+      "familia": "claude",
+      "sha": "8f6ca448861e3ef73715f4e639e46cf2384b4ba5"
+    },
+    {
+      "assunto": "Fase 10: relatório da integração com a Testnet, pendências e estado do projeto",
+      "branch": "claude/fase-10-binance-testnet",
+      "data_utc": "2026-12-14T18:31:06Z",
+      "familia": "claude",
+      "sha": "d606aec30cb598147019b54f8133c4ef0fdcbc88"
+    },
+    {
+      "assunto": "Fase 24-H: job em sombra do V3 instalado na VPS; H4 descritivo; plano atualizado",
+      "branch": "claude/fase-21-auditoria",
+      "data_utc": "2026-12-17T00:13:26Z",
+      "familia": "claude",
+      "sha": "a9c6b722f5726d74a45d2d31a25d707d44d710c1"
+    },
+    {
+      "assunto": "Emenda 2 do V3: exclusão de moedas atreladas no V3 e na observação B",
+      "branch": "claude/fase-24-quant-lab-v4",
+      "data_utc": "2026-12-17T10:11:41Z",
+      "familia": "claude",
+      "sha": "1b112ef2da5b73440f9506be7b9c3864dc1865e7"
+    },
+    {
+      "assunto": "Fase 24-J: comparação de 21 meses, custos, viabilidade e checklist de conclusão",
+      "branch": "claude/fase-24j-conclusao",
+      "data_utc": "2026-12-17T13:41:12Z",
+      "familia": "claude",
+      "sha": "87563fe67c8f454d426d2a2328070fb294482813"
+    },
+    {
+      "assunto": "Fase 24-K: primeiro ciclo automático da sombra e nota sobre a carteira herdada da instalação",
+      "branch": "claude/fase-24k-rc1",
+      "data_utc": "2026-12-17T18:08:02Z",
+      "familia": "claude",
+      "sha": "c502a0dbfc61934440d1d9cf2361a1899d977ec7"
+    },
+    {
+      "assunto": "24-L: timer do teste de restauração iniciado com autorização do fundador",
+      "branch": "claude/fase-24l-auditoria",
+      "data_utc": "2026-12-17T18:43:49Z",
+      "familia": "claude",
+      "sha": "a767da934bd5bb0af204ec2fc0c189663a48b158"
+    },
+    {
+      "assunto": "24-M: relatório executivo final",
+      "branch": "claude/fase-24m-mega-brain",
+      "data_utc": "2026-12-17T19:52:26Z",
+      "familia": "claude",
+      "sha": "45ba4dafb2732a7a3ab7c15bbba77fe335ca5c48"
+    },
+    {
+      "assunto": "24-N: verificação dos 24 agentes e documentos (resiliência, saúde, testes de falhas, implantação, reversão)",
+      "branch": "claude/fase-24n-resiliencia",
+      "data_utc": "2026-12-17T20:24:10Z",
+      "familia": "claude",
+      "sha": "33233b7efe1e691b804feaf268e9d9216bfef79d"
+    },
+    {
+      "assunto": "24-M/N/O: relatório geral, auditoria integrada, guarda de isolamento ampliado",
+      "branch": "claude/fase-24o-autonomous-core",
+      "data_utc": "2026-12-17T20:36:25Z",
+      "familia": "claude",
+      "sha": "b3afca347c5676707d5c21968e8da37a239cd41c"
+    },
+    {
+      "assunto": "24-P: excelência dos agentes e validação integrada (homologação experimental)",
+      "branch": "claude/fase-24p-excelencia",
+      "data_utc": "2026-12-17T23:18:56Z",
+      "familia": "claude",
+      "sha": "c739404ebaa54344703110504f06dbde27768723"
+    },
+    {
+      "assunto": "24-Q: aprimoramento dos 13 agentes, 17 testes executados, resiliência ampliada",
+      "branch": "claude/fase-24q-aprimoramento",
+      "data_utc": "2026-12-18T00:05:29Z",
+      "familia": "claude",
+      "sha": "1af03dfe437ac6cbcdffd1a6346a62534563ec81"
+    },
+    {
+      "assunto": "24-R: registra resultado Linux do commit final (754 passed)",
+      "branch": "claude/fase-24r-validacao",
+      "data_utc": "2026-12-18T00:36:03Z",
+      "familia": "claude",
+      "sha": "0e6dc2b56db9a0644206af1056e39e78f11c70a7"
+    },
+    {
+      "assunto": "24-S: registra resultado do CI Linux (804 passed)",
+      "branch": "claude/fase-24s-integridade",
+      "data_utc": "2026-12-18T02:53:53Z",
+      "familia": "claude",
+      "sha": "6248a6e7e18abe959a8f09a15ae56bb8b39cf4f1"
+    },
+    {
+      "assunto": "24-T: parcela de 0,33 autorizada pelo fundador somente para 2026-12-19 UTC",
+      "branch": "claude/fase-24t-inteligencia-real",
+      "data_utc": "2026-12-19T09:07:32Z",
+      "familia": "claude",
+      "sha": "20e3c9deb98837316b882b886d70fa40430395a5"
+    },
+    {
+      "assunto": "Testes da sombra 24-S deixam de depender da carga real da máquina de CI",
+      "branch": "claude/fase-24u-mega-brain-evolution",
+      "data_utc": "2026-12-19T10:36:33Z",
+      "familia": "claude",
+      "sha": "7b4cf900f01c328bd46805db76268f76d423221f"
+    },
+    {
+      "assunto": "CI: valida também a branch 24-V",
+      "branch": "claude/fase-24v-evolucao-agentes",
+      "data_utc": "2026-12-19T11:10:06Z",
+      "familia": "claude",
+      "sha": "a8c7bd1e8d4b5685e537f55dab19a98ba1b72ff1"
+    },
+    {
+      "assunto": "24-W: auditoria independente, correções (memória de erros e teste de causalidade), TREND V2 reprovado, relatór",
+      "branch": "claude/fase-24w-excelencia",
+      "data_utc": "2026-12-19T12:37:59Z",
+      "familia": "claude",
+      "sha": "9cf646a5bcc32e256ec6ec57661b99c8785072cb"
+    },
+    {
+      "assunto": "24-X: contribuição dos 24 agentes (revista pela auditoria) e parecer final",
+      "branch": "claude/fase-24x-conclusao",
+      "data_utc": "2026-12-19T15:20:56Z",
+      "familia": "claude",
+      "sha": "4a4ceff213be4427a6d52cc0688d660efcc416a0"
+    },
+    {
+      "assunto": "Registra o parecer externo do Grok sobre 28a5d0a (somente documento) [skip ci]",
+      "branch": "claude/finalizacao-seguranca",
+      "data_utc": "2026-12-21T01:23:48Z",
+      "familia": "claude",
+      "sha": "52f0150364bd0e812865915eeb6b6b69050972e9"
+    },
+    {
+      "assunto": "Autonomia 24h: soak acelerado com relogio simulado (24h/7d/30d)",
+      "branch": "claude/hml-autonomia-simulada",
+      "data_utc": "2026-12-21T01:46:59Z",
+      "familia": "claude",
+      "sha": "ad4e7c6f61603f53205d7d04cf5b35b1da880011"
+    },
+    {
+      "assunto": "docs(baixa-frequencia): GROK_RESEARCH_HANDOFF gerado dos resultados; modulos com prefixo bf_ (evita colisao co",
+      "branch": "claude/hml-baixa-frequencia",
+      "data_utc": "2026-12-21T09:00:45Z",
+      "familia": "claude",
+      "sha": "dcb425ea55e58873d7b9f26e46edfa566029d457"
+    },
+    {
+      "assunto": "Biblioteca de conhecimento financeiro, três hipóteses pré-registradas e análise do teto de US$ 0,50 do piloto ",
+      "branch": "claude/hml-conhecimento",
+      "data_utc": "2026-12-21T08:11:37Z",
+      "familia": "claude",
+      "sha": "49a4d04373d17d4678465f5df39182b4c62fb581"
+    },
+    {
+      "assunto": "HF-3: custos reais de execucao (livro publico, somente leitura) vs premissas do simulador",
+      "branch": "claude/hml-custos-execucao",
+      "data_utc": "2026-12-21T09:03:41Z",
+      "familia": "claude",
+      "sha": "6974bcf8f4a044fa65f659bd8351557bcec8b5c5"
+    },
+    {
+      "assunto": "Decomposição causal (entradas, saídas, custos, vantagem) e resultados da investigação do EINSTEIN",
+      "branch": "claude/hml-einstein",
+      "data_utc": "2026-12-21T08:35:37Z",
+      "familia": "claude",
+      "sha": "3de9b97010b50eef0caf412b62218314918978be"
+    },
+    {
+      "assunto": "Piloto A/E: confirmação experimental do teto de US$ 0,50, custo por agente e probabilidade de concluir",
+      "branch": "claude/hml-estatistica-piloto",
+      "data_utc": "2026-12-21T08:42:43Z",
+      "familia": "claude",
+      "sha": "da753a098233cd3d072f0382063747c11cca887d"
+    },
+    {
+      "assunto": "Homologacao: auditoria da inteligencia real, ciclo de aprendizado experimental, complexidade e experiencia do ",
+      "branch": "claude/hml-evolucao",
+      "data_utc": "2026-12-21T02:49:43Z",
+      "familia": "claude",
+      "sha": "ef07d706dfc5f27283a2c6b0cfe6bd7f6c1b431e"
+    },
+    {
+      "assunto": "Homologação: auditoria da hierarquia do Mega Brain e registro de correção candidata",
+      "branch": "claude/hml-hierarquia",
+      "data_utc": "2026-12-21T02:52:46Z",
+      "familia": "claude",
+      "sha": "1cdefbfd75e66796a51c58466ec38a1ee66b8f2e"
+    },
+    {
+      "assunto": "Homologação: avaliação individual dos 24 agentes em 8 eixos e pipeline de métricas COM x SEM memória (somente ",
+      "branch": "claude/hml-inteligencia-agentes",
+      "data_utc": "2026-12-21T01:51:27Z",
+      "familia": "claude",
+      "sha": "a787fb923565c021166cdaba5ef266cbd35bed05"
+    },
+    {
+      "assunto": "Laboratorio: diagnostico de rentabilidade, hipoteses pre-registradas, teste point-in-time",
+      "branch": "claude/hml-laboratorio",
+      "data_utc": "2026-12-21T02:13:17Z",
+      "familia": "claude",
+      "sha": "21a3132dfa1e9b489405ababf27a56bd2896fd7f"
+    },
+    {
+      "assunto": "Investigação de prejuízos, nao_operar (inerte) e campeonato experimental",
+      "branch": "claude/hml-prejuizos",
+      "data_utc": "2026-12-21T08:09:59Z",
+      "familia": "claude",
+      "sha": "a7178a7c3f39752e507dafe40a367913d6b5568e"
+    },
+    {
+      "assunto": "Relatório: resultado final da suíte, CI verde e teste intermitente preexistente [skip ci]",
+      "branch": "claude/homologacao-autonomia-inteligencia",
+      "data_utc": "2026-12-21T03:33:10Z",
+      "familia": "claude",
+      "sha": "a30e54f3f77efbb13d3b5afbbd58c5c501f37744"
+    },
+    {
+      "assunto": "Missão 2: relatório M2_SEGURANCA_ESTABILIDADE",
+      "branch": "claude/m2-seguranca",
+      "data_utc": "2026-12-21T11:26:03Z",
+      "familia": "claude",
+      "sha": "fbd9b4fdb4589481d000d0a7d0b954242de5223e"
+    },
+    {
+      "assunto": "Universidade dos 24 agentes: avaliação experimental (só propõe), laboratório leave-one-out, bateria de 6 nívei",
+      "branch": "claude/m3-universidade",
+      "data_utc": "2026-12-21T10:00:32Z",
+      "familia": "claude",
+      "sha": "a9ad327ddc65427b95d3ba9b039bcb8afc21f78b"
+    },
+    {
+      "assunto": "Economia e eficiência (Missão 4): auditoria do livro de IA, orçamentos US$ 5/20/100, laboratório de custos, VP",
+      "branch": "claude/m4-economia",
+      "data_utc": "2026-12-21T10:49:52Z",
+      "familia": "claude",
+      "sha": "07a6942263cf5690c708feb1daf43dda95a1aae1"
+    },
+    {
+      "assunto": "feat(m5): resultados M5 (M5-2, M5-3, M5-4 reprovadas no criterio 2), RENTABILIDADE_M5.md; execucao determinist",
+      "branch": "claude/m5-rentabilidade",
+      "data_utc": "2026-12-21T11:05:14Z",
+      "familia": "claude",
+      "sha": "e61e69395b7d25028367ff9e6ad4a5a88099310e"
+    },
+    {
+      "assunto": "M6: coletor prospectivo robusto (trava, integridade, ancora independente, recuperacao, bloqueio VPS/agendado) ",
+      "branch": "claude/m6-orcamento-coletor",
+      "data_utc": "2026-12-21T22:25:55Z",
+      "familia": "claude",
+      "sha": "341d95200cf5f90057ef97c75a5d118e5175f7df"
+    },
+    {
+      "assunto": "M6: dados e relatorio da competicao (39 casos), documento M6",
+      "branch": "claude/m6-revisor-independente",
+      "data_utc": "2026-12-21T23:37:35Z",
+      "familia": "claude",
+      "sha": "adc1b589b6774cc8ec24c9f3f636ed9959fb716b"
+    },
+    {
+      "assunto": "M8: auditoria do Grok, filtro 0,5% (reprovado) e Mega Brain contra sistemas simples, com testes",
+      "branch": "claude/m8-pesquisa-grok",
+      "data_utc": "2026-12-21T23:32:24Z",
+      "familia": "claude",
+      "sha": "f6a0a8c96e010c40e955ae73f0f4ac2dbf489e38"
+    },
+    {
+      "assunto": "M9 missão 8: degradação, versões candidatas, rejeição, reversão e separação autor/aprovador",
+      "branch": "claude/m9-evolucao-cognitiva",
+      "data_utc": "2026-12-21T23:54:57Z",
+      "familia": "claude",
+      "sha": "459803f7b6ad4d28807936c2575740b0a155cc3c"
+    },
+    {
+      "assunto": "Documenta o ensaio do rollback (run 3, verde) [skip ci]",
+      "branch": "claude/rollback-ensaio",
+      "data_utc": "2026-12-20T16:43:27Z",
+      "familia": "claude",
+      "sha": "55c8c758384bfe213505751899d57059705842f9"
+    },
+    {
+      "assunto": "fix: versiona src/palacio/data (estava oculto pelo .gitignore)",
+      "branch": "feat/base-simulacao",
+      "data_utc": "2026-12-12T22:31:34Z",
+      "familia": "base",
+      "sha": "0ec38c57d55863800852ea8450dda2a1d503beb4"
+    },
+    {
+      "assunto": "docs: audit corrections applied",
+      "branch": "grok/global-quant-research",
+      "data_utc": "2026-12-14T22:19:03Z",
+      "familia": "grok",
+      "sha": "52df411ef76970177f2a32a4a559eb65a17263cb"
+    },
+    {
+      "assunto": "docs: AGENT_CONTRIBUTION.md with partial classification",
+      "branch": "grok/phase12-advanced-research",
+      "data_utc": "2026-12-17T19:22:04Z",
+      "familia": "grok",
+      "sha": "55c61711c57e381f8ced456ed858ab07dbc905a5"
+    },
+    {
+      "assunto": "deploy: proposta para fechar a chamada pública de rls_auto_enable (não executada; mantém ensure_rls)",
+      "branch": "integration/implantacao",
+      "data_utc": "2026-12-13T09:42:23Z",
+      "familia": "integração",
+      "sha": "014aa603b8eb017caaed664822f46abfbe8f9121"
+    },
+    {
+      "assunto": "docs: integração final com o frontend do Lovable, incompatibilidades reais e prompt para o Lovable",
+      "branch": "integration/lovable-frontend",
+      "data_utc": "2026-12-13T00:18:16Z",
+      "familia": "integração",
+      "sha": "ae1d020b20ec5dfb9689ddfd51d340dcc6e76206"
+    },
+    {
+      "assunto": "docs: corrige estado da branch do Muse",
+      "branch": "integration/palacio-quant-core",
+      "data_utc": "2026-12-12T22:40:38Z",
+      "familia": "integração",
+      "sha": "84a54692e45e945e628ddcae722f135d4df54eb3"
+    },
+    {
+      "assunto": "docs: guia de implantação para iniciantes e consumo medido; limites de tokens cobrem 48 reuniões por dia",
+      "branch": "integration/palacio-quant-official",
+      "data_utc": "2026-12-12T23:40:23Z",
+      "familia": "integração",
+      "sha": "33cab58ae9710520c69d846ed5b8b4168a61ee7e"
+    },
+    {
+      "assunto": "Merge pull request #2 from zaacariel222/integration/lovable-frontend",
+      "branch": "main",
+      "data_utc": "2026-12-13T00:22:28Z",
+      "familia": "produção/oficial",
+      "sha": "b1ca97445b013d1fe3888a04cd653c15d2085bad"
+    },
+    {
+      "assunto": "docs(knowledge/manu): publica relatório auditado de 21/12/2026 e hipóteses formalizadas (MD e JSON)",
+      "branch": "manu/knowledge",
+      "data_utc": "2026-12-21T23:54:56Z",
+      "familia": "manu",
+      "sha": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545"
+    },
+    {
+      "assunto": "Correcao v5.1: funcionarios acompanham os andares na separacao, reconstrucao confiavel, camera na separacao, c",
+      "branch": "muse/3d-assets",
+      "data_utc": "2026-12-13T17:38:45Z",
+      "familia": "outro (Muse)",
+      "sha": "3a40b6ffb0c37effa7f1bc3d04c222977ff2dd81"
+    },
+    {
+      "assunto": "Fase 03 (3/3): validação operacional com 12 cenários, relatório de desempenho completo e documentação",
+      "branch": "muse/market-intelligence",
+      "data_utc": "2026-12-12T23:00:30Z",
+      "familia": "outro (Muse)",
+      "sha": "e882f40d698a7556a0d609a19ed4607cf1c8c2a4"
+    },
+    {
+      "assunto": "research(lab-05-2): binance datasets BTCUSDT",
+      "branch": "muse/quant-research-lab",
+      "data_utc": "2026-12-13T23:58:12Z",
+      "familia": "outro (Muse)",
+      "sha": "68cf9d9fd890cb01d68e508ab823dbebe0e57814"
+    },
+    {
+      "assunto": "feat(3d): árvores mais realistas — folhagem em camadas, raízes, arbustos e tufos de grama",
+      "branch": "muse/secret-island-v5",
+      "data_utc": "2026-12-15T01:15:52Z",
+      "familia": "outro (Muse)",
+      "sha": "b87cce942bf2f6565dbc40064820e035c626c422"
+    },
+    {
+      "assunto": "Ignora arquivos temporários do SQLite",
+      "branch": "research/fase-06",
+      "data_utc": "2026-12-13T20:13:03Z",
+      "familia": "pesquisa histórica",
+      "sha": "d2fc7cda4637c71dd725f1819d2fbf653a54bd0f"
+    },
+    {
+      "assunto": "Mantém os bytes originais dos dados da Fase 06.2 (SHA-256 do manifesto)",
+      "branch": "research/fase-06-2",
+      "data_utc": "2026-12-13T20:30:01Z",
+      "familia": "pesquisa histórica",
+      "sha": "ec5fe852b45d5fc0efee8664a53b760080d223d5"
+    },
+    {
+      "assunto": "PROJECT_STATUS: Fase 06.3b",
+      "branch": "research/fase-06-3",
+      "data_utc": "2026-12-13T22:56:27Z",
+      "familia": "pesquisa histórica",
+      "sha": "8bb40aacbc659513cbae5bcc3d905f724d7b4c5c"
+    },
+    {
+      "assunto": "PROJECT_STATUS: Fase 06.4; beta local conferida depois da decisão sobre suspensão",
+      "branch": "research/fase-06-4",
+      "data_utc": "2026-12-14T09:51:20Z",
+      "familia": "pesquisa histórica",
+      "sha": "de8f763d803ae98b23920b7684531ce62ed7a8ee"
+    },
+    {
+      "assunto": "Fase 19: comparação antes/depois pelo custo do conselho por reunião (o custo por reunião misturava horas sem c",
+      "branch": "research/fase-06-4-correcoes",
+      "data_utc": "2026-12-15T12:15:45Z",
+      "familia": "pesquisa histórica",
+      "sha": "76d4f3fa1eb0e24bdabc2af633927c62e654058f"
+    },
+    {
+      "assunto": "Versiona só as janelas corrigidas e preserva os checkpoints de Monte Carlo e bootstrap",
+      "branch": "research/fase11-reconciliacao",
+      "data_utc": "2026-12-14T21:45:23Z",
+      "familia": "pesquisa histórica",
+      "sha": "a10d54b8595cf96d289db6e86b64cf4b42494951"
+    },
+    {
+      "assunto": "Handoff: adendo de 14/12 — os seis agentes já funcionavam no backend; manter os 24; pendência do site é integr",
+      "branch": "research/handoff-063",
+      "data_utc": "2026-12-13T22:36:27Z",
+      "familia": "pesquisa histórica",
+      "sha": "ec20cc836327edf7bf15bd7649e7c37ba6c573a4"
+    },
+    {
+      "assunto": "Auditoria de rentabilidade: teste final reservado, relatórios em docs/auditoria e estado do projeto",
+      "branch": "research/profitability-audit",
+      "data_utc": "2026-12-13T17:46:07Z",
+      "familia": "pesquisa histórica",
+      "sha": "ae2e0bf530b56c98c8a5ce6c3c6d86be330fa546"
+    }
+  ],
+  "gerado_de": {
+    "origin/main": "b1ca97445b013d1fe3888a04cd653c15d2085bad"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "divergencias": [],
+    "documentos_examinados": {
+      "knowledge/manu/ESTADO_ATUAL.json": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "ed9d6d441cf24cfde6a6261fb2c1b642e961fcc08827c187dc55c525689215a7"
+      },
+      "knowledge/manu/hipoteses/hipoteses.json": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "0191be4051ef2613f878e2ae3d63b855df0700c179923ec6d6e7dec3923e79dd"
+      },
+      "knowledge/manu/hipoteses/hipoteses.md": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "b522bc1312dc63059b1e8053341707a251f8ed05d278dcfc67f2b020aba9cb36"
+      },
+      "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "706c31ad849636834a8bef3b4d20fbbb9ca4c28dbe371203a57be7957604d04c"
+      },
+      "knowledge/manu/relatorios/2026-12-21.json": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "596250d9e04accab47043b76f5895f38999b1493ffc07e2cb613d469457e3957"
+      },
+      "knowledge/manu/relatorios/2026-12-21.md": {
+        "commit": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+        "registrado_em": "2026-12-22T03:01:25Z",
+        "sha256": "da67d1d2e53c446196a4aa7fd68e52bc96b963e94660e9ae16b797f371287c64"
+      }
+    },
+    "missoes_assumidas": [],
+    "missoes_concluidas": [],
+    "ultima_sincronizacao": "2026-12-22T03:01:25Z",
+    "ultimo_commit_analisado": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545"
+  },
+  "registros": [],
+  "versao": 2
+}

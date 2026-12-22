@@ -1,0 +1,49 @@
+name: conhecimento-sync (experimental, somente leitura)
+# Não substitui nem altera o ci.yml. Lê o Git, calcula o que mudou desde o último SHA e publica o resumo como artefato.
+# Nunca executa conteúdo de documentos; nunca faz commit; nunca usa segredos.
+on:
+  push:
+    branches: ["claude/**", "grok/**", "manu/**"]
+    paths-ignore: ["knowledge/**/sincronizacao.json", "knowledge/historico/**", "knowledge/banco/**"]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: conhecimento-sync
+  cancel-in-progress: true
+jobs:
+  detectar:
+    # evita laço: ignora commits de automação ou marcados [skip-sync]
+    if: >-
+      github.actor != 'github-actions[bot]' &&
+      (github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip-sync]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Detectar mudanças por SHA (sem executar conteúdo)
+        run: |
+          mkdir -p /tmp/saida
+          python - <<'PY'
+          import json, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, "tools/conhecimento")
+          import kc_sync as sy
+          refs = [r for r in __import__("subprocess").run(["git","for-each-ref","--format=%(refname:short)","refs/remotes/origin/manu","refs/remotes/origin/grok","refs/remotes/origin/claude"],capture_output=True,text=True).stdout.split()]
+          with tempfile.TemporaryDirectory() as t:
+              out = sy.detectar(Path(t), Path("."), "claude", ["origin/main"] + refs)
+          json.dump(out, open("/tmp/saida/resumo.json","w"), indent=1, ensure_ascii=False, sort_keys=True)
+          print(json.dumps({k: v.get("estado") for k, v in out.items()}, indent=1))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumo-sincronizacao
+          path: /tmp/saida/resumo.json
+          retention-days: 7
