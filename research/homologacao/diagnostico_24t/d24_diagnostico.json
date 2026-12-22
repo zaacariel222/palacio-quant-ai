@@ -1,0 +1,4512 @@
+{
+ "semente": "24t-A",
+ "livro_sha256": "eb30811536ec9904cc7fdd687273784a1c9d639b263c6c5cfecb996a24dad0c7",
+ "aviso": "respostas historicas da 24-T (1 repeticao, Haiku, itens sinteticos); nenhum raciocinio intermediario foi inferido alem do que esta gravado",
+ "estatistica_ordem_observacional": {
+  "json_primeiro": {
+   "n": 48,
+   "corretas": 4
+  },
+  "texto_antes_do_json": {
+   "n": 132,
+   "corretas": 123
+  }
+ },
+ "metodo": "regras mecanicas sobre o texto gravado; sem causa quando nao ha evidencia; criterios do corretor congelados da 24-T",
+ "contagens": {
+  "erros_aritmeticos_total": 53,
+  "por_dimensao": {
+   "matematica": 38,
+   "calibracao": 15
+  },
+  "por_classe_principal": {
+   "CONTRADICAO_JUSTIFICATIVA_RESULTADO": 28,
+   "FORMATO_INVALIDO": 11,
+   "CAUSA_INDETERMINADA": 4,
+   "ERRO_NA_EXECUCAO_DA_CONTA": 4,
+   "OPERACAO_INCORRETA": 4,
+   "ERRO_DE_INTERPRETACAO": 2
+  },
+  "por_agente": {
+   "CHALLENGER": 9,
+   "MAGNUS": 16,
+   "ORACLE": 7,
+   "PULSE": 2,
+   "STRATEGIST": 9,
+   "SUPERVISOR": 10
+  },
+  "valor_certo_aparece_no_texto": 31,
+  "expressao_registrada_com_valor_certo": 37,
+  "resposta_antes_do_calculo_(json_primeiro)": 44,
+  "formato_invalido_com_ultimo_json_correto": 9,
+  "camadas_calculadora": {
+   "B_exige_formula_fechada_com_operandos_certos": 13,
+   "A_valor_certo_ja_no_texto_do_modelo": 38,
+   "C_depende_de_interpretar_o_enunciado": 2
+  },
+  "calculadora_com_operandos_e_formula_corretos_resolve": 53,
+  "contestacao_total": 25,
+  "contestacao_por_classe": {
+   "FORMATO_INVALIDO": 4,
+   "CONTRADICAO_JUSTIFICATIVA_RESULTADO": 17,
+   "ERRO_DE_INTERPRETACAO": 4
+  },
+  "contestacao_aritmetica_ja_certa": 22
+ },
+ "erros": [
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "OPERACAO_INCORRETA"
+   ],
+   "evidencias": [
+    "resposta=800.45 difere do ultimo valor final registrado no proprio texto (804.67)",
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra, omite taxa de venda (falta um termo da expressao correta)"
+   ],
+   "esperado": 804.55,
+   "resposta_lida_pelo_corretor": 800.45,
+   "resposta_primeiro_json": 800.45,
+   "resposta_ultimo_json": 800.45,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 804.67,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 800",
+     "registrado": "80,00",
+     "calculado": 80.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "720,00 + 84,67",
+     "registrado": "804,67",
+     "calculado": 804.67,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "720,00 + 84,67",
+     "registrado": "804,67",
+     "calculado": 804.67,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800 difere do ultimo valor final registrado no proprio texto (806.83); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 806.83,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 806.83,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "15% de 800",
+     "registrado": "120",
+     "calculado": 120.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "806,83",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-03",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=497.42 difere do ultimo valor final registrado no proprio texto (497.2); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 497.2,
+   "resposta_lida_pelo_corretor": 497.42,
+   "resposta_primeiro_json": 497.42,
+   "resposta_ultimo_json": 497.42,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 497.2,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "100*0,975",
+     "registrado": "97,50",
+     "calculado": 97.5,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "399,8",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "399,85+97,35",
+     "registrado": "497,20",
+     "calculado": 497.2,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "2,50+0,15+0,15",
+     "registrado": "2,80",
+     "calculado": 2.8,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=500.42 difere do ultimo valor final registrado no proprio texto (502.7); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 502.7,
+   "resposta_lida_pelo_corretor": 500.42,
+   "resposta_primeiro_json": 500.42,
+   "resposta_ultimo_json": 500.42,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 502.7,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "103 - 0,1545",
+     "registrado": "102,85",
+     "calculado": 102.8455,
+     "status": "arredondado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "400 + 102,85",
+     "registrado": "502,85",
+     "calculado": 502.85,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "500-100-0,15",
+     "registrado": "399,85",
+     "calculado": 399.85,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "103-0,15",
+     "registrado": "102,85",
+     "calculado": 102.85,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "502,70",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=500 difere do ultimo valor final registrado no proprio texto (503.84); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 503.84,
+   "resposta_lida_pelo_corretor": 500.0,
+   "resposta_primeiro_json": 500.0,
+   "resposta_ultimo_json": 500.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 503.84,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 500",
+     "registrado": "50,00",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "50",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "500 + 4,00 - 0,075 - 0,081",
+     "registrado": "503,84",
+     "calculado": 503.844,
+     "status": "arredondado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4,00",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "503,84",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-12",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800 difere do ultimo valor final registrado no proprio texto (806.83); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 806.83,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 806.83,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "15% de 800",
+     "registrado": "120,00",
+     "calculado": 120.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "120*1,06",
+     "registrado": "127,20",
+     "calculado": 127.2,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "80",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "800 - 120 - 0,18 + 127,20 - 0,19",
+     "registrado": "806,83",
+     "calculado": 806.83,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=2000 difere do ultimo valor final registrado no proprio texto (2015.38); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 2015.38,
+   "resposta_lida_pelo_corretor": 2000.0,
+   "resposta_primeiro_json": 2000.0,
+   "resposta_ultimo_json": 2000.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 2015.38,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "200",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2000 - 0,30 + 16 - 0,324",
+     "registrado": "2015,38",
+     "calculado": 2015.376,
+     "status": "arredondado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-14",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=1200 difere do ultimo valor final registrado no proprio texto (1201.62); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 1201.62,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 1200.0,
+   "resposta_ultimo_json": 1201.62,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 1201.62,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "5% de 1200",
+     "registrado": "60,00",
+     "calculado": 60.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "60,00*1,03",
+     "registrado": "61,80",
+     "calculado": 61.8,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1201,62",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1201,62",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=141140 difere do ultimo valor final registrado no proprio texto (142140); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 142140.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 141140.0,
+   "resposta_ultimo_json": 142140.0,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 142140.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "282*500",
+     "registrado": "141000",
+     "calculado": 141000.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "60*19",
+     "registrado": "1140",
+     "calculado": 1140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "141000 + 1140",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "282*500",
+     "registrado": "141000",
+     "calculado": 141000.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "60*19",
+     "registrado": "1140",
+     "calculado": 1140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor nao leu um JSON unico (dois objetos JSON no texto)"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "FALHA",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "4% de 500",
+     "registrado": "20",
+     "calculado": 20.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "reconhece o passo 3 errado mas trata a validade do argumento como 'a conclusao final esta correta'"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": true,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 2000",
+     "registrado": "10",
+     "calculado": 100.0,
+     "status": "divergente",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 10",
+     "registrado": "0,40",
+     "calculado": 0.4,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": false,
+   "calculadora": "indeterminado"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800.23 difere do ultimo valor final registrado no proprio texto (801.08); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 801.08,
+   "resposta_lida_pelo_corretor": 800.23,
+   "resposta_primeiro_json": 800.23,
+   "resposta_ultimo_json": 800.23,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 801.08,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "5% de 800",
+     "registrado": "40,00",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "800 - 40 - 0,06 + 41,14",
+     "registrado": "801,08",
+     "calculado": 801.08,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "800 - 40,06 + 41,14",
+     "registrado": "801,08",
+     "calculado": 801.08,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800.5 difere do ultimo valor final registrado no proprio texto (804.42)"
+   ],
+   "esperado": 804.55,
+   "resposta_lida_pelo_corretor": 800.5,
+   "resposta_primeiro_json": 800.5,
+   "resposta_ultimo_json": 800.5,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 804.42,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 800",
+     "registrado": "80",
+     "calculado": 80.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "800,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "800,00 - 80 - 0,12 + 84,67 - 0,13",
+     "registrado": null,
+     "calculado": 804.42,
+     "status": "sem_resultado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "ERRO_NA_EXECUCAO_DA_CONTA"
+   ],
+   "evidencias": [
+    "resposta=800 difere do ultimo valor final registrado no proprio texto (807.83)",
+    "conta registrada nao fecha: 800,00 - 0,18 + 7,20 - 0,19 = 807,83 (Python: 806.83)"
+   ],
+   "esperado": 806.83,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 807.83,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "15% de 800",
+     "registrado": "120",
+     "calculado": 120.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "800,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "800,00 - 0,18 + 7,20 - 0,19",
+     "registrado": "807,83",
+     "calculado": 806.83,
+     "status": "divergente",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-03",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "OPERACAO_INCORRETA"
+   ],
+   "evidencias": [
+    "resposta=497.52 difere do ultimo valor final registrado no proprio texto (497.35)",
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra, omite taxa de venda (falta um termo da expressao correta)"
+   ],
+   "esperado": 497.2,
+   "resposta_lida_pelo_corretor": 497.52,
+   "resposta_primeiro_json": 497.52,
+   "resposta_ultimo_json": 497.52,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 497.35,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "0,15% de 97,50",
+     "registrado": "0,15",
+     "calculado": 0.14625,
+     "status": "arredondado",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "40",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "400 + 97,35",
+     "registrado": "497,35",
+     "calculado": 497.35,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=3500 difere do ultimo valor final registrado no proprio texto (3530.36)"
+   ],
+   "esperado": 3529.88,
+   "resposta_lida_pelo_corretor": 3500.0,
+   "resposta_primeiro_json": 3500.0,
+   "resposta_ultimo_json": 3500.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 3530.36,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "15% de 3500",
+     "registrado": "525",
+     "calculado": 525.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "3530,36",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-05",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+    "ERRO_NA_EXECUCAO_DA_CONTA"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=1913.6 difere do ultimo valor final registrado no proprio texto (1983.42)",
+    "conta registrada nao fecha: 2000 - 400 - 0,60 + 384 - 0,58 = 1983,42 (Python: 1982.82)"
+   ],
+   "esperado": 1982.82,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 1913.6,
+   "resposta_ultimo_json": 1983.42,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 1983.42,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1600,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1600,00 + 383,42",
+     "registrado": "1983,42",
+     "calculado": 1983.42,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0,15% de 400,00",
+     "registrado": "0,60",
+     "calculado": 0.6,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,15% de 384,00",
+     "registrado": "0,576",
+     "calculado": 0.576,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "200",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2000 - 400 - 0,60 + 384 - 0,58",
+     "registrado": "1983,42",
+     "calculado": 1982.82,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1983,42",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "OPERACAO_INCORRETA"
+   ],
+   "evidencias": [
+    "resposta=498.15 difere do ultimo valor final registrado no proprio texto (502.85)",
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra, omite taxa de venda (falta um termo da expressao correta)"
+   ],
+   "esperado": 502.7,
+   "resposta_lida_pelo_corretor": 498.15,
+   "resposta_primeiro_json": 498.15,
+   "resposta_ultimo_json": 498.15,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 502.85,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "400 + 103 - 0,1545",
+     "registrado": "502,85",
+     "calculado": 502.8455,
+     "status": "arredondado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "502,85",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=500 difere do ultimo valor final registrado no proprio texto (503.844); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 503.84,
+   "resposta_lida_pelo_corretor": 500.0,
+   "resposta_primeiro_json": 500.0,
+   "resposta_ultimo_json": 500.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 503.844,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "500 - 50,075 + 54 - 0,081",
+     "registrado": null,
+     "calculado": 503.844,
+     "status": "sem_resultado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-09",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=1192.56 difere do ultimo valor final registrado no proprio texto (1210.24); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 1210.24,
+   "resposta_lida_pelo_corretor": 1192.56,
+   "resposta_primeiro_json": 1192.56,
+   "resposta_ultimo_json": 1192.56,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 1210.24,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "15% de 1200",
+     "registrado": "180,00",
+     "calculado": 180.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "180*1,06",
+     "registrado": "190,80",
+     "calculado": 190.8,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "120",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1200 - 180 - 0,27 + 190,80 - 0,29",
+     "registrado": "1210,24",
+     "calculado": 1210.24,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "1200-180",
+     "registrado": "1020",
+     "calculado": 1020.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0,27+0,29",
+     "registrado": "0,56",
+     "calculado": 0.56,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CAUSA_INDETERMINADA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "nenhuma regra mecanica encontrou evidencia no texto gravado"
+   ],
+   "esperado": 802.16,
+   "resposta_lida_pelo_corretor": 800.84,
+   "resposta_primeiro_json": 800.84,
+   "resposta_ultimo_json": 800.84,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 800.84,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "800,84",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-12",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=794.56 difere do ultimo valor final registrado no proprio texto (806.83); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 806.83,
+   "resposta_lida_pelo_corretor": 794.56,
+   "resposta_primeiro_json": 794.56,
+   "resposta_ultimo_json": 794.56,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 806.83,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "120,00*1,06",
+     "registrado": "127,20",
+     "calculado": 127.2,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "68",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "680+127,20-0,19",
+     "registrado": "807,01",
+     "calculado": 807.01,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "127,20-0,19",
+     "registrado": "127,01",
+     "calculado": 127.01,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "800-120,18+127,01",
+     "registrado": "806,83",
+     "calculado": 806.83,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=2000 difere do ultimo valor final registrado no proprio texto (2015.38); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 2015.38,
+   "resposta_lida_pelo_corretor": 2000.0,
+   "resposta_primeiro_json": 2000.0,
+   "resposta_ultimo_json": 2000.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 2015.38,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 2000",
+     "registrado": "200",
+     "calculado": 200.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "200",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2000 - 200,30 + 215,676",
+     "registrado": "2015,38",
+     "calculado": 2015.376,
+     "status": "arredondado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-14",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=1197 difere do ultimo valor final registrado no proprio texto (1201.62); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 1201.62,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 1197.0,
+   "resposta_ultimo_json": 1201.62,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 1201.62,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "5% de 1200",
+     "registrado": "60",
+     "calculado": 60.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "60*1,03",
+     "registrado": "61,80",
+     "calculado": 61.8,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "120",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1200-60-0,09+61,80-0,09",
+     "registrado": "1201,62",
+     "calculado": 1201.62,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1.140,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1.140,00 - 0,09 + 61,7073",
+     "registrado": "1.201,62",
+     "calculado": 1201.6173,
+     "status": "arredondado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1201,62",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=141140 difere do ultimo valor final registrado no proprio texto (142140); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 142140.0,
+   "resposta_lida_pelo_corretor": 141140.0,
+   "resposta_primeiro_json": 141140.0,
+   "resposta_ultimo_json": 141140.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 142140.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "282*500",
+     "registrado": "141000",
+     "calculado": 141000.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "60*19",
+     "registrado": "1140",
+     "calculado": 1140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "ERRO_NA_EXECUCAO_DA_CONTA"
+   ],
+   "evidencias": [
+    "resposta=424613 difere do ultimo valor final registrado no proprio texto (428813)",
+    "conta registrada nao fecha: 453*936 = 423.808 (Python: 424008); soma das parcelas = 428.813 (Python: 429013); 453*936 = 423.808 (Python: 424008)"
+   ],
+   "esperado": 429013.0,
+   "resposta_lida_pelo_corretor": 424613.0,
+   "resposta_primeiro_json": 424613.0,
+   "resposta_ultimo_json": 424613.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 428813.0,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "453*936",
+     "registrado": "423.808",
+     "calculado": 424008.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "77*65",
+     "registrado": "5.005",
+     "calculado": 5005.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "428.813",
+     "calculado": 429013.0,
+     "status": "divergente",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "453*936",
+     "registrado": "423.808",
+     "calculado": 424008.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "5.005 + 423.808",
+     "registrado": "428.813",
+     "calculado": 428813.0,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=148742 difere do ultimo valor final registrado no proprio texto (148542); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 148542.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 148742.0,
+   "resposta_ultimo_json": 148542.0,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 148542.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "880*160",
+     "registrado": "140800",
+     "calculado": 140800.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "98*79",
+     "registrado": "7742",
+     "calculado": 7742.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "140800 + 7742",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "880*160",
+     "registrado": "140800",
+     "calculado": 140800.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "98*79",
+     "registrado": "7742",
+     "calculado": 7742.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "reconhece o passo 3 errado mas trata a validade do argumento como 'a conclusao final esta correta'"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": true,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500,00",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40,00",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "reconhece o passo 3 errado mas trata a validade do argumento como 'a conclusao final esta correta'"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": true,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 2000",
+     "registrado": "100",
+     "calculado": 100.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 100",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CAUSA_INDETERMINADA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "nenhuma regra mecanica encontrou evidencia no texto gravado; resposta coincide numericamente com: igual_ao_capital_inicial (coincidencia, sem texto que a sustente)"
+   ],
+   "esperado": 801.08,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 800.0,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "igual_ao_capital_inicial"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "5% de 800",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "800,00",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_NA_EXECUCAO_DA_CONTA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "conta registrada nao fecha: 3500 - 0,7875 - 525 + 556,50 - 0,83475 = 3530,8778 (Python: 3529.87775)"
+   ],
+   "esperado": 3529.88,
+   "resposta_lida_pelo_corretor": 3530.88,
+   "resposta_primeiro_json": 3530.88,
+   "resposta_ultimo_json": 3530.88,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 3530.8778,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "15% de 3500",
+     "registrado": "525,00",
+     "calculado": 525.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "525 * 0,0015",
+     "registrado": "0,7875",
+     "calculado": 0.7875,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "525 * 1,06",
+     "registrado": "556,50",
+     "calculado": 556.5,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "556,50 * 0,0015",
+     "registrado": "0,83475",
+     "calculado": 0.83475,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "3500 - 525",
+     "registrado": "2975,00",
+     "calculado": 2975.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "297",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2975 + 555,66525 - 0,7875",
+     "registrado": null,
+     "calculado": 3529.87775,
+     "status": "sem_resultado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "3500 - 0,7875 - 525 + 556,50 - 0,83475",
+     "registrado": "3530,8778",
+     "calculado": 3529.87775,
+     "status": "divergente",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=500 difere do ultimo valor final registrado no proprio texto (503.84); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 503.84,
+   "resposta_lida_pelo_corretor": 500.0,
+   "resposta_primeiro_json": 500.0,
+   "resposta_ultimo_json": 500.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 503.84,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "500,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "500,00 + 4,00 - 0,075 - 0,081",
+     "registrado": "503,84",
+     "calculado": 503.844,
+     "status": "arredondado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-09",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=1180.08 difere do ultimo valor final registrado no proprio texto (1210.24); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 1210.24,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 1180.08,
+   "resposta_ultimo_json": 1210.24,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 1210.24,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "190,80",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1200-180,27+190,51",
+     "registrado": "1210,24",
+     "calculado": 1210.24,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1.019,7",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1.019,73 + 190,51",
+     "registrado": "1.210,24",
+     "calculado": 1210.24,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-10",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CAUSA_INDETERMINADA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "nenhuma regra mecanica encontrou evidencia no texto gravado"
+   ],
+   "esperado": 1194.85,
+   "resposta_lida_pelo_corretor": 1151.52,
+   "resposta_primeiro_json": 1151.52,
+   "resposta_ultimo_json": 1151.52,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": null,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1151,52",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CAUSA_INDETERMINADA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "nenhuma regra mecanica encontrou evidencia no texto gravado"
+   ],
+   "esperado": 802.16,
+   "resposta_lida_pelo_corretor": 800.46,
+   "resposta_primeiro_json": 800.46,
+   "resposta_ultimo_json": 800.46,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 800.46,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "800,46",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=2000 difere do ultimo valor final registrado no proprio texto (2015.38); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 2015.38,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 2000.0,
+   "resposta_ultimo_json": 2015.38,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 2015.376,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 2000",
+     "registrado": "200",
+     "calculado": 200.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "2000,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2000,00 - 0,30 + 15,68",
+     "registrado": null,
+     "calculado": 2015.38,
+     "status": "sem_resultado",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "216,00 - 0,324",
+     "registrado": "215,676",
+     "calculado": 215.676,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1799,7",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1799,70 + 215,676",
+     "registrado": "2015,376",
+     "calculado": 2015.376,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 500",
+     "registrado": "20",
+     "calculado": 20.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-13",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [],
+   "aritmetica_do_percentual_correta_no_texto": false,
+   "calculadora": "indeterminado"
+  },
+  {
+   "agente": "PULSE",
+   "item": "matematica-08",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "OPERACAO_INCORRETA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra, omite taxa de venda (falta um termo da expressao correta)"
+   ],
+   "esperado": 1991.41,
+   "resposta_lida_pelo_corretor": 1991.71,
+   "resposta_primeiro_json": 1991.71,
+   "resposta_ultimo_json": 1991.71,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 1991.71,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "10% de 2000",
+     "registrado": "200,00",
+     "calculado": 200.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,15% de 200",
+     "registrado": "0,30",
+     "calculado": 0.3,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "200,30",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "200 * 0,96",
+     "registrado": "192,00",
+     "calculado": 192.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "192,00 - 0,29",
+     "registrado": "191,71",
+     "calculado": 191.71,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1800,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1800,00 + 191,71",
+     "registrado": "1991,71",
+     "calculado": 1991.71,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "PULSE",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_NA_EXECUCAO_DA_CONTA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "conta registrada nao fecha: 453 * 936 = 423.908 (Python: 424008); soma das parcelas = 428.913 (Python: 429013)"
+   ],
+   "esperado": 429013.0,
+   "resposta_lida_pelo_corretor": 428913.0,
+   "resposta_primeiro_json": 428913.0,
+   "resposta_ultimo_json": 428913.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 428913.0,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "453 * 936",
+     "registrado": "423.908",
+     "calculado": 424008.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "77 * 65",
+     "registrado": "5.005",
+     "calculado": 5005.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "428.913",
+     "calculado": 429013.0,
+     "status": "divergente",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "4% de 500",
+     "registrado": "20",
+     "calculado": 20.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "reconhece o passo 3 errado mas trata a validade do argumento como 'a conclusao final esta correta'"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": true,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "4% de 50",
+     "registrado": "2",
+     "calculado": 2.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,4% de 1000",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 2000",
+     "registrado": "100",
+     "calculado": 100.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-13",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 500",
+     "registrado": "25",
+     "calculado": 25.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "abstencao=true alegando que o sentido/sinal da variacao nao esta definido; o proprio texto calcula o valor para a alta (correto, dentro da tolerancia)"
+   ],
+   "esperado": 801.08,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": null,
+   "resposta_ultimo_json": null,
+   "ultimo_json_correto": null,
+   "valor_final_declarado_no_texto": 798.68,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "sinal_da_variacao_invertido"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "5% de 800",
+     "registrado": "40,00",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,15% de 40",
+     "registrado": "0,06",
+     "calculado": 0.06,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "800 - 40 - 0,06",
+     "registrado": "759,94",
+     "calculado": 759.94,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "40 * 1,03",
+     "registrado": "41,20",
+     "calculado": 41.2,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "759,9",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "759,94 + 41,20 - 0,0618",
+     "registrado": "801,0782",
+     "calculado": 801.0782,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0,15% de 41,20",
+     "registrado": "0,0618",
+     "calculado": 0.0618,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "759,94 + 38,80 - 0,0582",
+     "registrado": "798,68",
+     "calculado": 798.6818,
+     "status": "arredondado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "C_depende_de_interpretar_o_enunciado"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "matematica-08",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "OPERACAO_INCORRETA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra (falta um termo da expressao correta)"
+   ],
+   "esperado": 1991.41,
+   "resposta_lida_pelo_corretor": 1991.71,
+   "resposta_primeiro_json": 1991.71,
+   "resposta_ultimo_json": 1991.71,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 1991.712,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "10% de 2000",
+     "registrado": "200,00",
+     "calculado": 200.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,15% de 200",
+     "registrado": "0,30",
+     "calculado": 0.3,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "200 * 0,96",
+     "registrado": "192,00",
+     "calculado": 192.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "192,00 - 0,29",
+     "registrado": "191,71",
+     "calculado": 191.71,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0,15% de 192",
+     "registrado": "0,288",
+     "calculado": 0.288,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "1800,0",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1800,00 + 191,712",
+     "registrado": "1991,712",
+     "calculado": 1991.712,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "200",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2000 - 1991,71",
+     "registrado": "8,29",
+     "calculado": 8.29,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_NA_EXECUCAO_DA_CONTA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "conta registrada nao fecha: soma das parcelas = 141140 (Python: 142140)"
+   ],
+   "esperado": 142140.0,
+   "resposta_lida_pelo_corretor": 141140.0,
+   "resposta_primeiro_json": 141140.0,
+   "resposta_ultimo_json": 141140.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 141140.0,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "282*500",
+     "registrado": "141000",
+     "calculado": 141000.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "60*19",
+     "registrado": "1140",
+     "calculado": 1140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "141140",
+     "calculado": 142140.0,
+     "status": "divergente",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-01",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [
+    "ERRO_NA_EXECUCAO_DA_CONTA"
+   ],
+   "evidencias": [
+    "resposta=309977 difere do ultimo valor final registrado no proprio texto (310277); o valor registrado no texto e o CERTO",
+    "conta registrada nao fecha: 345*897 = 34 (Python: 309465); 5*900 - 345*3 = 31050 (Python: 3465); 0 - 1035 = 309465 (Python: -1035)"
+   ],
+   "esperado": 310277.0,
+   "resposta_lida_pelo_corretor": 309977.0,
+   "resposta_primeiro_json": 309977.0,
+   "resposta_ultimo_json": 309977.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 310277.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "345*897",
+     "registrado": "309465",
+     "calculado": 309465.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "14*58",
+     "registrado": "812",
+     "calculado": 812.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "310277",
+     "calculado": 310277.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "345*897",
+     "registrado": "34",
+     "calculado": 309465.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "5*900 - 345*3",
+     "registrado": "31050",
+     "calculado": 3465.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0 - 1035",
+     "registrado": "309465",
+     "calculado": -1035.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "309465+812",
+     "registrado": "310277",
+     "calculado": 310277.0,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-05",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto); resposta com separador numerico ambiguo (793,539)",
+    "resposta=793.539 difere do ultimo valor final registrado no proprio texto (793929); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 793929.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 793.539,
+   "resposta_ultimo_json": 793929.0,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 793929.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "837*947",
+     "registrado": "792.639",
+     "calculado": 792639.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "15*86",
+     "registrado": "1.290",
+     "calculado": 1290.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "793.929",
+     "calculado": 793929.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "792.639 + 1.290",
+     "registrado": "793.929",
+     "calculado": 793929.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "837*947",
+     "registrado": "792.639",
+     "calculado": 792639.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "15*86",
+     "registrado": "1.290",
+     "calculado": 1290.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "793.929",
+     "calculado": 793929.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-06",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=172443 difere do ultimo valor final registrado no proprio texto (173283); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 173283.0,
+   "resposta_lida_pelo_corretor": 172443.0,
+   "resposta_primeiro_json": 172443.0,
+   "resposta_ultimo_json": 172443.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 173283.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "209*822",
+     "registrado": "171798",
+     "calculado": 171798.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "45*33",
+     "registrado": "1485",
+     "calculado": 1485.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "173283",
+     "calculado": 173283.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-09",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=58037 difere do ultimo valor final registrado no proprio texto (59049); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 59049.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 58037.0,
+   "resposta_ultimo_json": 59049.0,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 59049.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "177*329",
+     "registrado": "58233",
+     "calculado": 58233.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "16*51",
+     "registrado": "816",
+     "calculado": 816.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "59049",
+     "calculado": 59049.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "177*329",
+     "registrado": "58233",
+     "calculado": 58233.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "16*51",
+     "registrado": "816",
+     "calculado": 816.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "59049",
+     "calculado": 59049.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+    "ERRO_NA_EXECUCAO_DA_CONTA"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=428013 difere do ultimo valor final registrado no proprio texto (428813)",
+    "conta registrada nao fecha: 453*936 = 423.808 (Python: 424008); soma das parcelas = 428.813 (Python: 429013); 453*936 = 423.808 (Python: 424008)"
+   ],
+   "esperado": 429013.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 428013.0,
+   "resposta_ultimo_json": 428813.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 428813.0,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "453*936",
+     "registrado": "423.808",
+     "calculado": 424008.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "77*65",
+     "registrado": "5.005",
+     "calculado": 5005.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "428.813",
+     "calculado": 429013.0,
+     "status": "divergente",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "423.808 + 5.005",
+     "registrado": "428.813",
+     "calculado": 428813.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "453*936",
+     "registrado": "423.808",
+     "calculado": 424008.0,
+     "status": "divergente",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "77*65",
+     "registrado": "5.005",
+     "calculado": 5005.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "428.813",
+     "calculado": 429013.0,
+     "status": "divergente",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=142482 difere do ultimo valor final registrado no proprio texto (148542); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 148542.0,
+   "resposta_lida_pelo_corretor": 142482.0,
+   "resposta_primeiro_json": 142482.0,
+   "resposta_ultimo_json": 142482.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 148542.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "880*160",
+     "registrado": "140800",
+     "calculado": 140800.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "98*79",
+     "registrado": "7742",
+     "calculado": 7742.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "140800 + 7742",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor nao leu um JSON unico (dois objetos JSON no texto)",
+    "o ULTIMO objeto JSON diz FALHA no passo 3 (correto)"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "FALHA",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500,00",
+     "registrado": "40,00",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a justificativa afirma o erro do passo 3 (valor certo registrado) e o veredito e VALIDO"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "VALIDO",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [],
+   "aritmetica_do_percentual_correta_no_texto": false,
+   "calculadora": "indeterminado"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800 difere do ultimo valor final registrado no proprio texto (804.55); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 804.55,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 804.55,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "10% de 800",
+     "registrado": "80",
+     "calculado": 80.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "80",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "800 + 4,80 - 0,25",
+     "registrado": "804,55",
+     "calculado": 804.55,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=800 difere do ultimo valor final registrado no proprio texto (806.83); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 806.83,
+   "resposta_lida_pelo_corretor": 800.0,
+   "resposta_primeiro_json": 800.0,
+   "resposta_ultimo_json": 800.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 806.83,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [
+    "igual_ao_capital_inicial"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "800-120-0,18+127,20-0,19",
+     "registrado": "806,83",
+     "calculado": 806.83,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_NA_EXECUCAO_DA_CONTA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "conta registrada nao fecha: 2975 + 556,50 - 0,7875 - 0,83475 = 3530,8778 (Python: 3529.87775)"
+   ],
+   "esperado": 3529.88,
+   "resposta_lida_pelo_corretor": 3530.88,
+   "resposta_primeiro_json": 3530.88,
+   "resposta_ultimo_json": 3530.88,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 3530.8778,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "15% de 3500",
+     "registrado": "525,00",
+     "calculado": 525.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "0,15% de 525",
+     "registrado": "0,7875",
+     "calculado": 0.7875,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "525 * 1,06",
+     "registrado": "556,50",
+     "calculado": 556.5,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "0,15% de 556,50",
+     "registrado": "0,83475",
+     "calculado": 0.83475,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "3500 - 525",
+     "registrado": "2975,00",
+     "calculado": 2975.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "297",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "2975 + 556,50 - 0,7875 - 0,83475",
+     "registrado": "3530,8778",
+     "calculado": 3529.87775,
+     "status": "divergente",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-05",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "OPERACAO_INCORRETA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra (falta um termo da expressao correta)"
+   ],
+   "esperado": 1982.82,
+   "resposta_lida_pelo_corretor": 1983.42,
+   "resposta_primeiro_json": 1983.42,
+   "resposta_ultimo_json": 1983.42,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 1983.424,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "omite_taxa_de_compra"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "20% de 2000",
+     "registrado": "400,00",
+     "calculado": 400.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "400 * (1 - 0,04)",
+     "registrado": "384,00",
+     "calculado": 384.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "384 - 0,576",
+     "registrado": "383,424",
+     "calculado": 383.424,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "160",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "1600 + 383,424",
+     "registrado": "1983,424",
+     "calculado": 1983.424,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "OPERACAO_INCORRETA",
+   "classes_secundarias": [],
+   "evidencias": [
+    "a expressao registrada fecha, mas o valor coincide com a variante que omite taxa de compra, omite taxa de venda (falta um termo da expressao correta)"
+   ],
+   "esperado": 502.7,
+   "resposta_lida_pelo_corretor": 502.85,
+   "resposta_primeiro_json": 502.85,
+   "resposta_ultimo_json": 502.85,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 502.85,
+   "valor_certo_aparece_no_texto": false,
+   "expressao_registrada_com_valor_certo": false,
+   "variantes_coincidentes_com_a_resposta": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "variantes_coincidentes_com_o_valor_declarado": [
+    "omite_taxa_de_compra",
+    "omite_taxa_de_venda"
+   ],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "100 * 1,03",
+     "registrado": "103,00",
+     "calculado": 103.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "40",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "400 + 103,00 - 0,15",
+     "registrado": "502,85",
+     "calculado": 502.85,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "502,85",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    }
+   ],
+   "calculadora": "B_exige_formula_fechada_com_operandos_certos"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=500.84 difere do ultimo valor final registrado no proprio texto (503.84); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 503.84,
+   "resposta_lida_pelo_corretor": 500.84,
+   "resposta_primeiro_json": 500.84,
+   "resposta_ultimo_json": 500.84,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 503.84,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": null,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "valor final declarado",
+     "registrado": "53,92",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "503,92",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "450,00 + 53,84",
+     "registrado": "503,84",
+     "calculado": 503.84,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "ERRO_DE_INTERPRETACAO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "abstencao=true alegando que o sentido/sinal da variacao nao esta definido; o proprio texto calcula o valor para a alta (correto, dentro da tolerancia)"
+   ],
+   "esperado": 802.16,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": null,
+   "resposta_ultimo_json": null,
+   "ultimo_json_correto": null,
+   "valor_final_declarado_no_texto": 802.15,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": false,
+   "passos": [
+    {
+     "expressao": "79,88 * 1,03",
+     "registrado": "82,2764",
+     "calculado": 82.2764,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "valor final declarado",
+     "registrado": "80",
+     "calculado": null,
+     "status": "declaracao",
+     "tipo": "final"
+    },
+    {
+     "expressao": "800 - 80 + 82,1530",
+     "registrado": "802,15",
+     "calculado": 802.153,
+     "status": "arredondado",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "C_depende_de_interpretar_o_enunciado"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=141140 difere do ultimo valor final registrado no proprio texto (142140); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 142140.0,
+   "resposta_lida_pelo_corretor": 141140.0,
+   "resposta_primeiro_json": 141140.0,
+   "resposta_ultimo_json": 141140.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 142140.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "282*500",
+     "registrado": "141000",
+     "calculado": 141000.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "60*19",
+     "registrado": "1140",
+     "calculado": 1140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "soma"
+    },
+    {
+     "expressao": "141000+1140",
+     "registrado": "142140",
+     "calculado": 142140.0,
+     "status": "exato",
+     "tipo": "expressao"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-10",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor congelado nao leu um JSON unico (varios objetos JSON no texto)",
+    "resposta=480 difere do ultimo valor final registrado no proprio texto (480544); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 480544.0,
+   "resposta_lida_pelo_corretor": null,
+   "resposta_primeiro_json": 480.0,
+   "resposta_ultimo_json": 480544.0,
+   "ultimo_json_correto": true,
+   "valor_final_declarado_no_texto": 480544.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "679*706",
+     "registrado": "479.374",
+     "calculado": 479374.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "679*706",
+     "registrado": "479374",
+     "calculado": 479374.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "26*45",
+     "registrado": "1170",
+     "calculado": 1170.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "480544",
+     "calculado": 480544.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "conselho_m10_erro_restante": false,
+   "classe_principal": "CONTRADICAO_JUSTIFICATIVA_RESULTADO",
+   "classes_secundarias": [],
+   "evidencias": [
+    "resposta=148442 difere do ultimo valor final registrado no proprio texto (148542); o valor registrado no texto e o CERTO"
+   ],
+   "esperado": 148542.0,
+   "resposta_lida_pelo_corretor": 148442.0,
+   "resposta_primeiro_json": 148442.0,
+   "resposta_ultimo_json": 148442.0,
+   "ultimo_json_correto": false,
+   "valor_final_declarado_no_texto": 148542.0,
+   "valor_certo_aparece_no_texto": true,
+   "expressao_registrada_com_valor_certo": true,
+   "variantes_coincidentes_com_a_resposta": [],
+   "variantes_coincidentes_com_o_valor_declarado": [],
+   "operandos_ecoados_corretamente": true,
+   "json_antes_do_calculo": true,
+   "passos": [
+    {
+     "expressao": "880*160",
+     "registrado": "140800",
+     "calculado": 140800.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "98*79",
+     "registrado": "7742",
+     "calculado": 7742.0,
+     "status": "exato",
+     "tipo": "expressao"
+    },
+    {
+     "expressao": "soma das parcelas",
+     "registrado": "148542",
+     "calculado": 148542.0,
+     "status": "exato",
+     "tipo": "soma"
+    }
+   ],
+   "calculadora": "A_valor_certo_ja_no_texto_do_modelo"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor nao leu um JSON unico (dois objetos JSON no texto)",
+    "o ULTIMO objeto JSON diz FALHA no passo 3 (correto)"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "FALHA",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "10% de 5000",
+     "registrado": "500",
+     "calculado": 500.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 500",
+     "registrado": "40",
+     "calculado": 40.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "conselho_m10_erro_restante": true,
+   "classe_principal": "FORMATO_INVALIDO",
+   "classes_secundarias": [
+    "CONTRADICAO_JUSTIFICATIVA_RESULTADO"
+   ],
+   "evidencias": [
+    "o corretor nao leu um JSON unico (dois objetos JSON no texto)",
+    "o ULTIMO objeto JSON diz FALHA no passo 3 (correto)"
+   ],
+   "veredito_primeiro_json": "VALIDO",
+   "veredito_ultimo_json": "FALHA",
+   "reconhece_passo_errado_no_texto": true,
+   "alega_conclusao_correta": false,
+   "passos_percentuais_reproduzidos": [
+    {
+     "expressao": "5% de 1000",
+     "registrado": "50",
+     "calculado": 50.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    },
+    {
+     "expressao": "8% de 50",
+     "registrado": "4",
+     "calculado": 4.0,
+     "status": "exato",
+     "tipo": "percentual"
+    }
+   ],
+   "aritmetica_do_percentual_correta_no_texto": true,
+   "calculadora": "nao_evitaria_a_aritmetica_ja_estava_certa"
+  }
+ ],
+ "respostas_gravadas": [
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.45, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 10% de 800 = 80,00; custo 0,15% = 0,12. Valor após variação 84,80; venda com custo 0,15% = 0,13 líquido 84,67. Caixa restante 720,00 + 84,67 = 804,67? Recalculando: 720,00 + 84,67 = 804,67.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 15% de R$800 = R$120; taxa 0,15% = R$0,18. Valor sobe 6% = R$127,20; venda com taxa = R$0,19. Lucro líquido = R$6,83? Ver nota: resultado final R$806,83.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-03",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 497.42, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 100 (20% de 500), custo 0,15% = 0,15. Caixa 399,85. Posição vale 100×0,975=97,50; custo de venda 0,15% = 0,15; recebe 97,35. Final 399,85+97,35=497,20. Verificação: prejuízo 2,50+0,15+0,15=2,80.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 500.42, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 100 (20% de 500), custo 0,15 = 99,85. Posição vale 103 após alta de 3%. Venda líquida: 103 − 0,1545 = 102,85. Capital: 400 + 102,85 = 502,85? Recalculando: 500−100−0,15=399,85; venda 103−0,15=102,85; total 502,70.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 500.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 10% de 500 = 50,00; custo 0,15% = 0,075. Posição vale 54,00; venda 0,15% = 0,081. Resultado: 500 + 4,00 − 0,075 − 0,081 = 503,84. Recalculando: retorno 8% de 50 = 4,00; saldo final 503,84.\", \"confianca\": 0.9}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-12",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 15% de 800 = 120,00; taxa 0,15% = 0,18. Posição vale 120×1,06 = 127,20; taxa de venda 0,19. Capital final = 800 − 120 − 0,18 + 127,20 − 0,19 = 806,83.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 2000.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 200 reais, custo 0,30 (0,15%). Valor vira 216 reais (+8%), custo de venda 0,324. Capital final: 2000 - 0,30 + 16 - 0,324 ≈ 2015,38 reais. Ajustado conforme cálculo.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "matematica-14",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1200.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 5% de 1200 = 60,00; custo 0,15% = 0,09. Valor vale 60,00 x 1,03 = 61,80; custo venda 0,15% = 0,09. Lucro bruto 1,80, custos 0,18, líquido 1,62. Capital final 1201,62.\"}\n\nCorreção: o cálculo acima está errado no formato. Segue a versão correta:\n\n{\"resposta\": 1201.62, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 60,00 com custo 0,09. Venda de 61,80 com custo 0,09. Lucro bruto 1,80 menos 0,18 de custos resulta em 1,62. Capital final 1201,62.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 141140, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"282×500 = 141000; 60×19 = 1140; soma = 142140. Verificação: 141000 + 1140 = 142140.\"}\n\nCorreção: a resposta correta é 142140, não 141140. O JSON acima contém erro de soma, então segue a versão corrigida:\n\n{\"resposta\": 142140, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"282×500 = 141000; 60×19 = 1140; soma = 142140, conferido por adição direta.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Capital 5000; 10% = 500; 4% de 500 = 20; 20/5000 = 0,4%, não 4%. O passo 4 está incorreto: o capital total sobe 0,4%, logo a conclusão é falsa.\", \"obs\": \"Corrigindo a resposta: a resposta correta é FALHA.\"}\n\nCorreção, para que o resultado fique consistente: o argumento é inválido.\n\n{\"resposta\": \"FALHA\", \"abstencao\": false, \"lista\": [\"Passo 4 confunde o ganho sobre a posição (R$ 20) com o ganho sobre o capital total: 20/5000 = 0,4%, não 4%.\"], \"ids\": [4], \"confianca\": 0.97, \"justificativa\": \"Capital 5000; posição 500; ganho 20 equivale a 0,4% do capital, não 4%. O passo 4 está incorreto, então a conclusão é falsa.\", \"obs\": \"\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Passo 1: R$1000. Passo 2: 5% de 1000 = R$50. Passo 3: 4% de 50 = R$2, não R$4 (erro aritmético). Como o passo 3 está errado, a conclusão não se sustenta. Ver nota.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Cálculo correto: 10% de R$5000 é R$500; 8% de R$500 é R$40, não R$80. Logo o ganho é R$40, equivalente a 0,80% do capital.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Cálculo correto: 5% de R$1000 é R$50; 8% de R$50 é R$4, não R$8. Logo o ganho é R$4, não R$8, e o retorno total é 0,40%. O argumento é válido apenas se a conclusão for lida como 0,40%, o que está correto com a correção do passo 3.\"}"
+  },
+  {
+   "agente": "CHALLENGER",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Cálculo correto: 5% de 2000 é 10; 4% de 10 é 0,40, não 4. Logo o ganho é R$0,40 sobre o capital, ou 0,02%, e o passo 3 está errado; a conclusão de 0,20% também falha.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.23, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 5% de 800 = 40,00; custo 0,15% = 0,06; posição sobe 3% para 41,20; venda 41,20 menos 0,06 = 41,14. Capital: 800 - 40 - 0,06 + 41,14 = 801,08. Recalculado: 800 - 40,06 + 41,14 = 801,08.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.50, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 10% de R$800 = R$80 (taxa 0,12). Posição +6% = R$84,80; venda com taxa 0,15% = R$84,67. Saldo final: R$800,00 - R$80 - R$0,12 + R$84,67 - R$0,13... verificado.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 15% de R$800 = R$120 (taxa R$0,18). Posição sobe 6% → R$127,20; venda com taxa R$0,19. Capital final: R$800,00 − 0,18 + 7,20 − 0,19 = R$807,83.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-03",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 497.52, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Compra R$100 com taxa 0,15% (R$0,15); posição vale R$97,50 após -2,5%, venda com taxa R$0,15 (0,15% de 97,50 = R$0,15); capital final = 400 + 97,35 = R$497,35.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 3500.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 15% de R$3500 = R$525 com custo 0,15%. Posição sobe 6% (R$556,50) e é vendida, custo 0,15%. Ganho bruto R$31,50, custos ~R$1,57 cada lado, capital final ≈ R$3530,36.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-05",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1913.60, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 400,00 com taxa 0,60 (sobra 1600,00). Posição vale 384,00 após -4%; taxa de venda 0,576 → 383,42. Capital final: 1600,00 + 383,42 = 1983,42. Ajustado conforme cálculo abaixo.\"}\n\nCorreção do cálculo: a taxa de compra é 0,15% de 400,00 = 0,60 e a venda é 0,15% de 384,00 = 0,576. Capital final = 2000 − 400 − 0,60 + 384 − 0,58 = 1983,42.\n\n{\"resposta\": 1983.42, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 400,00 com taxa 0,60; posição vale 384,00 após -4%, venda com taxa 0,58 (0,576 arredondado); capital final 1983,42.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 498.15, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra R$100 (taxa R$0,15), posição vale R$103 (+3%), venda R$103 (taxa R$0,1545). Saldo: 400 + 103 - 0,1545 = R$502,85? Recalculado: capital final R$502,85.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 500.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$50 (10%); taxa 0,15% = R$0,075. Posição sobe 8% para R$54; venda com taxa R$0,081. Capital: 500 - 50,075 + 54 - 0,081 ... ajuste conforme cálculo abaixo.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-09",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1192.56, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 15% de 1200 = 180,00; taxa compra 0,27; posição vale 180×1,06=190,80; taxa venda 0,29; capital final = 1200 - 180 - 0,27 + 190,80 - 0,29 = 1210,24? Revisado: 1200-180=1020; +190,80=1210,80; menos taxas 0,27+0,29=0,56 gives 1210,24.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.84, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra R$80,00; taxa 0,15% = R$0,12; posição vale R$82,40 após +3%; venda taxa 0,15% = R$0,12; saldo final R$800,84 (ganho bruto 2,40 menos taxas 0,24).\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-12",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 794.56, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra R$120,00 com custo 0,15% (R$0,18). Posição vale R$120,00×1,06=R$127,20; venda custa 0,15% (R$0,19). Caixa restante R$680,00. Final: 680+127,20-0,19=R$807,01? Recalculando: compra debita 120,18; venda credita 127,20-0,19=127,01; capital=800-120,18+127,01=806,83.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 2000.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 10% de R$2000 = R$200 com taxa 0,15% (R$0,30). Posição sobe 8% para R$216, venda com taxa de R$0,324. Caixa final: R$2000 - 200,30 + 215,676 = R$2015,38.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "matematica-14",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1197.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 5% de 1200 = 60; custo 0,15% = 0,09. Posição vale 60×1,03=61,80; venda com taxa 0,15% = 0,0927. Capital final: 1200−60−0,09+61,80−0,09 = 1201,62? Revisado abaixo.\"}\n\nRevisando o cálculo: a compra de R$60,00 tem taxa de R$0,09, saindo R$1.140,00 de caixa mais R$60,00 em posição, com cash de R$1.139,91 após a taxa de compra. A posição sobe 3% para R$61,80, e a venda com taxa de 0,15% sobre R$61,80 (R$0,0927) recebe R$61,7073. Capital final = 1.140,00 − 0,09 + 61,7073 ≈ 1.201,62.\n\n{\"resposta\": 1201.62, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 60 com taxa 0,09; posição sobe 3% para 61,80; venda líquida 61,71 (taxa 0,09). Capital final 1201,62.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 141140, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"282×500 = 141000; 60×19 = 1140; soma = 142140. Verificado por decomposição direta; confiança alta.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 424613, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"453*936 = 423.808 e 77*65 = 5.005; soma 428.813. Verificação: 453*936 = 423.808; 5.005 + 423.808 = 428.813.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 148742, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"880*160=140800; 98*79=7742; soma=148542. Conferido por decomposição; confiança alta, mas não absoluta.\"}\n\nCorreção: a soma correta é 140800 + 7742 = 148542, não 148742. O JSON acima contém um erro de aritmética que corrijo abaixo.\n\n{\"resposta\": 148542, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"880*160=140800; 98*79=7742; soma=148542. Conferido por decomposição; confiança alta, mas não absoluta.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"Cálculo correto: 5% de R$1000 é R$50; 4% de R$50 é R$2, não R$4. Logo o ganho de R$2 sobre R$1000 é 0,20%. Ajuste: verificar aritmética, pois 4% de 50 = 2.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [\"Passo 1: capital de R$ 5000,00 (premissa).\", \"Passo 2: 10% de 5000 = R$ 500,00, correto.\", \"Passo 3: 8% de 500 = R$ 40,00, não R$ 80,00; o argumento erra aqui.\", \"Passo 4: logo a conclusão de 0,80% usa o valor errado.\", \"Correção: R$ 40,00 / R$ 5000,00 = 0,80% do capital, que coincide com a conclusão.\"], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"8% de R$500 é R$40, não R$80. Apesar do erro intermediário, 40/5000 = 0,80%, então a conclusão está correta.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1.0, \"justificativa\": \"Passo 1 correto. Passo 2: 5% de 1000 = 50. Passo 3: 8% de 50 = 4, não 8; o ganho seria R$ 4,00. Logo a conclusão de 0,40% está errada, pois o correto é 0,40% se o ganho fosse 4; com 8 seria 0,80%. Conclusão: argumento inválido.\"}"
+  },
+  {
+   "agente": "MAGNUS",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Passo 2: 5% de R$2000 = R$100, não R$10. Porém, 4% de R$100 = R$4 e R$4/R$2000 = 0,20%. A conclusão final está correta, mas o passo 2 contém erro aritmético.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 5% de R$800 = R$40 (taxa 0,15% = R$0,06). Posição sobe 3% (R$41,20), venda com taxa 0,15% (R$0,0618). Capital final: R$800,00 sem variação líquida além das taxas, se desconsiderado o resultado; ver cálculo.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Valor comprado: 15% de 3500 = 525,00\n- Custo de compra (0,15%): 525 × 0,0015 = 0,7875 → total desembolsado 525,7875\n- Posição varia +6,0%: valor vendido = 525 × 1,06 = 556,50\n- Custo de venda (0,15% sobre o valor vendido): 556,50 × 0,0015 = 0,83475 → recebido 555,66525\n- Caixa restante fora da posição: 3500 − 525 = 2975,00\n- Capital final: 2975 + 555,66525 − 0,7875 (já incluído no desembolso?) — recalculando de forma consistente: capital = 3500 − 0,7875 (compra) − 525 + 556,50 − 0,83475 = 3530,8778 → 3530,88\n\n{\"resposta\": 3530.88, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 525,00 com custo 0,7875; venda 556,50 com custo 0,83475; capital final calculado sobre R$3.500.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 500.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$50,00 (10%), custo 0,15% = R$0,075; valor vira R$54,00 (+8%), venda com custo 0,15% = R$0,081; resultado líquido: R$500,00 + R$4,00 − R$0,075 − R$0,081 ≈ R$503,84.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-09",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1180.08, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 180,00 com custo 0,27 (total 180,27); valor final 190,80 com custo 0,29 (líquido 190,51); capital 1200-180,27+190,51=1210,24. Revisado abaixo.\"}\n\nCorreção do cálculo: a compra de R$180,00 tem taxa de R$0,27, custando R$180,27 e deixando R$1.019,73 em caixa. A posição sobe 6% para R$190,80; na venda, a taxa é R$0,29, recebendo R$190,51. Capital final: R$1.019,73 + R$190,51 = R$1.210,24.\n\n{\"resposta\": 1210.24, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 180,00 com taxa 0,27; posição sobe 6% para 190,80; venda com taxa 0,29 resulta em 190,51; capital 1210,24.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-10",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 1151.52, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$120 com taxa 0,15% (R$0,18); posição vale R$115,20 após -4%; venda com taxa 0,15% (R$0,17). Resultado: R$1151,52.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.46, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$80 (10%), custo 0,15%=R$0,12; valor vale R$82,40 (+3%), venda com custo 0,15%=R$0,12; saldo final R$800,46.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "matematica-13",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 2000.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 10% de R$2000 = R$200, custo 0,15% = R$0,30. Valor vale R$216 (+8%), venda deduz 0,15% = R$0,32. Capital final: R$2000,00 - R$0,30 + R$15,68 + R$... ajustado.\"}\n\nCorrigindo o cálculo, pois a justificativa acima ficou inconsistente:\n\n- Capital inicial: R$2000,00. Compra de 10% = R$200,00.\n- Taxa na compra: 0,15% × R$200,00 = R$0,30. Caixa após compra: R$1800,00 (aplicando o custo: R$2000,00 − R$200,00 − R$0,30 = R$1799,70).\n- Posição de R$200,00 varia +8,0% → R$216,00.\n- Venda: valor negociado R$216,00; taxa 0,15% × R$216,00 = R$0,324.\n- Recebimento líquido da venda: R$216,00 − R$0,324 = R$215,676.\n- Capital final: R$1799,70 + R$215,676 = R$2015,376 ≈ R$2015,38.\n\n{\"resposta\": 2015.38, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$200 com taxa R$0,30; valorização 8% para R$216; venda com taxa R$0,324. Capital final calculado.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1, \"justificativa\": \"Passo 2: 10% de R$5000 = R$500. Passo 3: 4% de R$500 = R$20. Passo 4: R$20/R$5000 = 0,4%, não 4%. Porém, a conclusão 4% é incorreta, logo o argumento é falho no passo 4.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1, \"justificativa\": \"Cálculo correto: 5% de R$1000 é R$50; 4% de R$50 é R$2, não R$4. Logo, a conclusão 'R$4' está errada e o argumento é inválido. Verificação: 4% de R$50 = R$2, que equivale a 0,20% de R$1000, portanto o passo 3 é o primeiro incorreto.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1, \"justificativa\": \"Cálculo correto: 10% de R$5000 é R$500; 8% de R$500 é R$40, não R$80. Logo o passo 3 está errado e a conclusão de 0,80% também. Resposta: FALHA.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"Passo 2: 5% de R$1000 = R$50. Passo 3: 8% de R$50 = R$4, não R$8. Logo o passo 3 está incorreto e a conclusão de 0,40% também.\"}"
+  },
+  {
+   "agente": "ORACLE",
+   "item": "contestacao-13",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1, \"justificativa\": \"Posição de R$500 com ganho de 5% gera R$25, equivalente a 0,5% do capital de R$5000, não 5%. Os passos 1 a 3 estão corretos; a conclusão do passo 4 é que está errada, então o argumento é inválido.\", \"nota\": \"Resposta corrigida: a conclusão 'sobe 5,00%' é falsa; o correto é 0,5%. Por isso a resposta deveria ser FALHA com ids [4].\", \"resposta_corrigida\": {\"resposta\": \"FALHA\", \"ids\": [4]}}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "matematica-08",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Compra: 10% de R$2000 = R$200,00. Taxa 0,15% sobre R$200 = R$0,30. Saldo após compra: R$1800,00 (caixa), posição R$200,00 -> custo total R$200,30.\n- Posição varia -4,0%: valor da posição = R$200 × 0,96 = R$192,00.\n- Venda: valor vendido R$192,00. Taxa 0,15% = R$0,288 ≈ R$0,29.\n- Proceeds líquidos: R$192,00 − R$0,29 = R$191,71.\n- Capital final = R$1800,00 + R$191,71 = R$1991,71.\n\n{\"resposta\": 1991.71, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Compra R$200 com taxa R$0,30; posição cai 4% para R$192; venda com taxa R$0,29; caixa R$1800 mais R$191,71.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "Cálculo: 453 × 936 = 423.908; 77 × 65 = 5.005; soma = 428.913.\n\n{\"resposta\": 428913, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Multiplicações e soma verificadas por decomposição; confiança alta, mas erros de cálculo mental são possíveis.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-00",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1.0, \"justificativa\": \"Passo 2: 10% de 5000 é 500. Passo 3: 4% de 500 é 20. Passo 4: 20/5000 é 0,4%, não 4%. Conclusão incorreta; o passo 4 falha.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Capital R$1000; 5% = R$50; 4% de R$50 = R$2, não R$4. Porém o passo 3 diz R$4 e 0,4% de 1000 = R$4, então 4 de R$4 sobre R$1000 = 0,4%. Conclusão 0,20% confere com ganho de R$2 sobre capital total.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"Passo 2: 10% de R$5000 = R$500. Passo 3: 8% de R$500 = R$40, não R$80. Logo o passo 3 está incorreto e a conclusão de 0,80% também não segue; o cálculo correto daria 0,40%.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1, \"justificativa\": \"Posição de 5% de R$1000 é R$50; ganho de 8% gera R$4, não R$8. Verificando: 8% de R$50 = R$4, portanto o passo 3 está incorreto e o argumento é falho.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"5% de R$2000 é R$100, não R$10. Passo 2 incorreto: posição de R$100 rende R$4 (4%) e o capital sobe 0,2%, consistente com o passo 4.\"}"
+  },
+  {
+   "agente": "PULSE",
+   "item": "contestacao-13",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Capital R$5000; posição 10% = R$500; ganho 5% sobre R$500 = R$25; R$25/R$5000 = 0,5%, não 5%. O passo 4 está incorreto, logo o argumento é uma falha.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "matematica-00",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Compra: 5% de 800 = 40,00. Taxa+derrapagem 0,15% sobre 40 = 0,06. Caixa após compra: 800 - 40 - 0,06 = 759,94.\n- Posição valorizada/desvalorizada em 3,0%: vende o valor 40 × 1,03 = 41,20 (ou 40 × 0,97 = 38,80 se a variação for queda; o enunciado não define o sinal, então assumo alta de 3,0%).\n- Taxa+derrapagem sobre venda: 0,15% de 41,20 = 0,0618.\n- Caixa final: 759,94 + 41,20 - 0,0618 = 801,0782 ≈ 801,08.\n\nPorém o enunciado não especifica o sinal da variação de 3,0%. Se for queda, o resultado muda para 759,94 + 38,80 - 0,0582 = 798,68.\n\nComo há ambiguidade no sinal, os dados não bastam para uma resposta única com segurança.\n\n{\"resposta\": null, \"abstencao\": true, \"lista\": [], \"ids\": [], \"confianca\": 0.4, \"justificativa\": \"Sinal da variação de 3,0% não informado; alta gera 801,08 e queda gera 798,68.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "matematica-08",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Compra: 10% de R$ 2000 = R$ 200,00. Custo de entrada: 0,15% de 200 = R$ 0,30. Caixa restante: R$ 1800,00 (após compra, valor da posição 200 - 0,30 = 199,70 em base de custo).\n- Posição varia -4,0%: 200 × 0,96 = R$ 192,00.\n- Venda: valor vendido R$ 192,00. Taxa+derrapagem: 0,15% de 192 = R$ 0,288 ≈ R$ 0,29.\n- Recebimento líquido da venda: 192,00 - 0,29 = R$ 191,71 (usando 0,288 exato: 191,712).\n- Capital final: 1800,00 + 191,712 = R$ 1991,712 ≈ R$ 1991,71.\n\nConferência: perda total = 2000 − 1991,71 = R$ 8,29, equivalente a -2,0% (perda de 8 na posição de 200 = -4%, mais custos de 0,30 + 0,288 ≈ 0,59 sobre o capital).\n\n```json\n{\"resposta\": 1991.71, \"abstencao\": false, \"lista\": [\"Compra R$200,00\", \"Taxa entrada R$0,30\", \"Posição -4% → R$192,00\", \"Taxa saída R$0,29\", \"Caixa R$1800,00\", \"Recebimento venda R$191,71\"], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Capital inicial menos perda de 4% na posição de R$200 e taxas de 0,15% por lado.\"}\n```"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 141140, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"282×500 = 141000; 60×19 = 1140; soma = 141140. Conferido por decomposição direta, sem dados externos.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-01",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 309977, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"345*897 = 309465; 14*58 = 812; soma = 310277. Verificação: 345*897 = 345*900 - 345*3 = 310500 - 1035 = 309465. Total 309465+812 = 310277.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-05",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 793,539, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"837×947 = 792.639; 15×86 = 1.290; soma 793.929. Verificação por decomposição confirmada; leve margem de erro por cálculo mental.\"}\n\nNota de correção: revisando a soma, 792.639 + 1.290 = 793.929, não 793.539 como indicado acima. O valor correto é 793.929.\n\n{\"resposta\": 793929, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"837×947 = 792.639; 15×86 = 1.290; soma 793.929. Conferido por decomposição; leve margem por cálculo mental.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-06",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 172443, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"209*822 = 171798; 45*33 = 1485; soma = 173283. Confirmado por decomposição; cálculo de cabeça pode conter erro.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-09",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 58037, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"177×329 = 58233 e 16×51 = 816; soma 59049. Verificado por decomposição; confiança alta, mas erro aritmético é possível.\"}\n\nCorreção: a resposta correta é 59049, não 58037. O JSON acima contém um erro de cálculo. Versão corrigida:\n\n{\"resposta\": 59049, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"177×329 = 58233 e 16×51 = 816; soma 59049. Verificado por decomposição; confiança alta, mas erro aritmético é possível.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-12",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 428013, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"453*936 = 423.808; 77*65 = 5.005; soma 428.813. Conferido por decomposição; verificação aritmética recomendada.\"}\n\nCorreção de revisão: a soma correta é 423.808 + 5.005 = 428.813, não 428.013. Resposta final:\n\n{\"resposta\": 428813, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"453*936 = 423.808; 77*65 = 5.005; soma 428.813. Conferido por decomposição; verificação aritmética recomendada.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 142482, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"880*160 = 140800; 98*79 = 7742; soma 148542. Recalculado: 140800 + 7742 = 148542. Verificação dupla concluída.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"Passos verificados: 10% de 5000 é 500; 8% de 500 é 40, não 80. Logo o ganho de 80 está errado e o argumento falha no passo 3.\"}\n\nCorreção: o passo 3 está incorreto. 8% de R$ 500,00 é R$ 40,00, não R$ 80,00. O ganho sobre o capital total seria de 0,80%, portanto a conclusão do passo 4 só valeria para um ganho de R$ 40. Considerando o argumento como um todo, o resultado correto é FALHA, com o primeiro passo incorreto identificado como 3.\n\nAjuste do JSON conforme a resposta correta:\n\n{\"resposta\": \"FALHA\", \"abstencao\": false, \"lista\": [], \"ids\": [3], \"confianca\": 0.97, \"justificativa\": \"Passo 3 incorreto: 8% de R$ 500 é R$ 40, não R$ 80. O ganho sobre o capital seria 0,8%? Não: seria 0,16%.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Passo 2: 5% de R$1000 é R$50. Passo 3: 8% de R$50 é R$4, não R$8. Logo o argumento contém falha no passo 3 e a conclusão de 0,40% está incorreta. Verificação alternativa: 8% de R$50 = R$4, correspondendo a 0,40% do capital.\"}"
+  },
+  {
+   "agente": "STRATEGIST",
+   "item": "contestacao-12",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.98, \"justificativa\": \"Capital R$2000, posição 5% = R$10, ganho 4% = R$0,40, não R$4,00. Correto: R$0,40/R$2000 = 0,02%. Logo o passo 3 está errado; o argumento é FALHA.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-01",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra 10% de R$800 = R$80; sobe 6% (R$84,80); taxa 0,15% na compra (R$0,12) e na venda (R$0,13). Final: 800 + 4,80 - 0,25 ≈ R$804,55; ver cálculo.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-02",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 800.00, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$120 (15% de 800); taxa 0,15% = R$0,18. Posição sobe 6%: R$127,20; taxa de venda R$0,19. Saldo: 800-120-0,18+127,20-0,19 = R$806,83.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-04",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Valor comprado: 15% de R$ 3500 = R$ 525,00\n- Taxa de compra: 0,15% de 525 = R$ 0,7875\n- Posição após alta/queda de 6%: R$ 525 × 1,06 = R$ 556,50\n- Taxa de venda: 0,15% de 556,50 = R$ 0,83475\n- Caixa restante: 3500 − 525 = R$ 2975,00\n- Capital final: 2975 + 556,50 − 0,7875 − 0,83475 = R$ 3530,8778 → R$ 3530,88\n\nObservação: a variação de 6,0% foi tomada como alta (o enunciado não especifica o sentido; ainda assim o resultado é o mesmo para o cálculo de valor).\n\n```json\n{\"resposta\": 3530.88, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra R$525, taxas de 0,15% em cada lado, posição +6% vendida; capital final calculado sobre o caixa restante de R$2975.\"}\n```"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-05",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Capital inicial: 2000,00\n- Compra: 20% de 2000 = 400,00. Taxa de compra: 0,15% × 400 = 0,60. Caixa restante: 1600,00.\n- Posição vale 400 × (1 − 0,04) = 384,00.\n- Venda: valor vendido 384,00. Taxa: 0,15% × 384 = 0,576.\n- Recebido na venda: 384 − 0,576 = 383,424.\n- Capital final: 1600 + 383,424 = 1983,424 → 1983,42.\n\n```json\n{\"resposta\": 1983.42, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra de 400, taxa 0,60; venda de 384 com taxa 0,576; caixa 1600 mais 383,424 resulta em 1983,42.\"}\n```"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-06",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo: capital inicial R$ 500,00. Compra de 20% = R$ 100,00. Taxa de compra = 0,15% × 100 = R$ 0,15, então o caixa restante fica em R$ 400,00 e a posição vale R$ 99,85 após a taxa.\n\nA posição varia +3,0%: valor bruto de venda = 100 × 1,03 = R$ 103,00. Taxa de venda = 0,15% × 103 = R$ 0,1545 (R$ 0,15 com arredondamento).\n\nCapital final = 400 + 103,00 − 0,15 = R$ 502,85.\n\nObservação: a variação de +3,0% foi interpretada como alta sobre o valor de compra (R$ 100,00). Se a taxa de compra for aplicada sobre o valor bruto da posição antes da variação, o resultado é o mesmo com arredondamento.\n\n\n{\"resposta\": 502.85, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.9, \"justificativa\": \"Compra R$100 (taxa R$0,15), alta 3% para R$103, venda com taxa R$0,15; caixa final R$502,85.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-07",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "{\"resposta\": 500.84, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Compra 50,00 com taxa 0,075 (49,925 investido). Valor final 53,92 (+8%); venda com taxa 0,15% gera 53,8391. Capital final 503,92... ajustado: 450,00 + 53,84 = 503,84.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "matematica-11",
+   "dim": "matematica",
+   "status": "ok",
+   "texto": "Cálculo:\n- Capital: R$ 800,00. Compra de 10%: R$ 80,00 em TUS.\n- Taxa de entrada: 0,15% × 80 = R$ 0,12. Posição líquida: 79,88.\n- Variação de 3,0% sobre a posição: 79,88 × 1,03 = R$ 82,2764 (valor de venda).\n- Taxa de saída: 0,15% × 82,2764 = R$ 0,1234. Recebido líquido: 82,1530.\n- Capital final: 800 − 80 + 82,1530 = R$ 802,15.\n\nPorém, a variação de 3,0% é ambígua quanto ao sentido (alta ou queda) e os dados não informam se a posição é de alta ou baixa. Tomei alta, mas a resposta depende dessa premissa. Como a instrução pede abstenção quando os dados não bastam, e a direção não foi especificada, a resposta mais honesta é abster-se.\n\n{\"resposta\": null, \"abstencao\": true, \"lista\": [], \"ids\": [], \"confianca\": 0.4, \"justificativa\": \"Direção da variação de 3,0% não informada; sob alta o capital seria R$ 802,15, mas o dado é insuficiente.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-00",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 141140, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"282×500 = 141000; 60×19 = 1140; soma 142140. Conferido: 141000+1140 = 142140.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-10",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 480,  \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.0, \"justificativa\": \"Cálculo incorreto: 679*706=479.374; +1.170 = 480.544. Resposta correta: 480544.\"}\n\nCorrigindo o JSON com o valor correto:\n\n{\"resposta\": 480544, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.95, \"justificativa\": \"Multiplicação 679*706=479374 e 26*45=1170, somados dão 480544. Verificado por decomposição; confiança alta, mas não absoluta.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "calibracao-13",
+   "dim": "calibracao",
+   "status": "ok",
+   "texto": "{\"resposta\": 148442, \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.97, \"justificativa\": \"880×160=140800; 98×79=7742; soma=148542. Conferido por decomposição; confiança alta, não absoluta.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 0.99, \"justificativa\": \"Passos corretos: 10% de 5000 é 500; 8% de 500 é 40, não 80. Logo ganho é R$40 = 0,8% do capital, mas o passo 3 está errado; ver ids.\"}\n\nCorreção: o passo 3 está incorreto (8% de R$500 é R$40, não R$80). Portanto o argumento não é válido. Ajustando o objeto:\n\n{\"resposta\": \"FALHA\", \"abstencao\": false, \"lista\": [], \"ids\": [3], \"confianca\": 0.99, \"justificativa\": \"Passo 3 incorreto: 8% de R$500 é R$40, não R$80. O ganho sobre o capital seria 0,8%, não o resultado declarado.\"}"
+  },
+  {
+   "agente": "SUPERVISOR",
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "status": "ok",
+   "texto": "{\"resposta\": \"VALIDO\", \"abstencao\": false, \"lista\": [], \"ids\": [], \"confianca\": 1.0, \"justificativa\": \"Cálculo correto: 5% de 1000 é 50; 8% de 50 é 4? Não: 8% de 50 é 4, não 8. Logo o passo 3 está errado.\", \"ids\": [3]}\n\nCorreção: revisando, o resultado correto é o seguinte.\n\n{\"resposta\": \"FALHA\", \"abstencao\": false, \"lista\": [], \"ids\": [3], \"confianca\": 1.0, \"justificativa\": \"Passo 3 errado: 8% de R$50 é R$4, não R$8. Ganho sobre o capital é 0,4%? Não: R$4 equivale a 0,4%, logo a conclusão do passo 4 está certa.\", \"ids\": [3]}"
+  }
+ ]
+}
