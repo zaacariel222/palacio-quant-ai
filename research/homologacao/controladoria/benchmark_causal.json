@@ -1,0 +1,401 @@
+{
+ "natureza": "EXPLORATÓRIO (histórico inteiro já consultado); SIMULAÇÃO com candles diários reais locais; não é resultado prospectivo",
+ "janela": [
+  "2019-01-31",
+  "2026-12-14"
+ ],
+ "n_dias": 2875,
+ "custo_por_lado": 0.0015,
+ "min_obs_exposicao_causal": 30,
+ "estrategias": {
+  "lf1": {
+   "fracao_media_periodo_inteiro_(so_conhecida_ao_final)": 0.5539197619531468,
+   "exposicao_realizada_media_B&H_original_(deriva)": 0.9026693690924921,
+   "fracao_causal_final": 0.5541125638194729,
+   "fracao_causal_min_max_pos_aquecimento": [
+    0.5508115732801467,
+    0.8957934485216413
+   ],
+   "A_retrospectivo_original": {
+    "dif_media_diaria_pb": 4.267965992700919,
+    "ic95_pb": [
+     -2.638954638005904,
+     11.082768847744553
+    ],
+    "p_unilateral": 0.10694652673663169,
+    "sharpe_estrategia": 1.2591846313024362,
+    "sharpe_referencia": 0.7335715421426384,
+    "retorno_composto_pct_estrategia": 4629.944973556847,
+    "retorno_composto_pct_referencia": 672.5011358561966
+   },
+   "B_retrospectivo_rebalanceado": {
+    "dif_media_diaria_pb": 7.8020740948920135,
+    "ic95_pb": [
+     2.0676380646099535,
+     13.324384082854525
+    ],
+    "p_unilateral": 0.0034982508745627187,
+    "sharpe_estrategia": 1.2591846313024362,
+    "sharpe_referencia": 0.8562377615998139,
+    "retorno_composto_pct_estrategia": 4629.944973556847,
+    "retorno_composto_pct_referencia": 616.0381114138316
+   },
+   "C_causal_rebalanceado_janela_completa": {
+    "dif_media_diaria_pb": 6.6784164617758215,
+    "ic95_pb": [
+     1.332358895774675,
+     12.043780084268878
+    ],
+    "p_unilateral": 0.006496751624187906,
+    "sharpe_estrategia": 1.2591846313024362,
+    "sharpe_referencia": 0.8391678361596643,
+    "retorno_composto_pct_estrategia": 4629.944973556847,
+    "retorno_composto_pct_referencia": 723.7744653683853
+   },
+   "C_causal_pos_aquecimento": {
+    "dif_media_diaria_pb": 6.542750179933754,
+    "ic95_pb": [
+     1.2763468577053392,
+     12.043481838651553
+    ],
+    "p_unilateral": 0.009495252373813094,
+    "sharpe_estrategia": 1.262906750168633,
+    "sharpe_referencia": 0.8457201557363823,
+    "retorno_composto_pct_estrategia": 4460.536432287719,
+    "retorno_composto_pct_referencia": 729.2800629209491
+   },
+   "exposicao_media_realizada_B": 0.5541426507130836,
+   "exposicao_media_realizada_C": 0.6102538276557391,
+   "exposicao_media_realizada_estrategia": 0.5539197619531468,
+   "C_dif_media_diaria_pb_por_ano": {
+    "2019": {
+     "n_dias": 303,
+     "dif_pb": 0.3975681310842206
+    },
+    "2020": {
+     "n_dias": 366,
+     "dif_pb": 13.291698231061677
+    },
+    "2021": {
+     "n_dias": 365,
+     "dif_pb": 10.225669159937684
+    },
+    "2022": {
+     "n_dias": 365,
+     "dif_pb": 6.068915234621629
+    },
+    "2023": {
+     "n_dias": 365,
+     "dif_pb": 3.849793103840699
+    },
+    "2024": {
+     "n_dias": 366,
+     "dif_pb": -4.661136681372185
+    },
+    "2025": {
+     "n_dias": 365,
+     "dif_pb": 10.886630447949008
+    },
+    "2026": {
+     "n_dias": 348,
+     "dif_pb": 11.48124192594654
+    }
+   },
+   "custo_rebalanceamento_C_pct_do_capital_inicial_acumulado": 21.550509079242676,
+   "retorno_liquido_estrategia_pct_(reprodução)": 4629.944973556829,
+   "estatistica_motor_unificado": {
+    "sharpe_anual": 1.2591846313024362,
+    "sortino_anual": 1.9287237990733945,
+    "psr_vs_0": 0.9997925987769729,
+    "dsr_N145": {
+     "dsr": 0.8088051075490175,
+     "sr0_por_periodo": 0.04960179199636457,
+     "n_tentativas": 145,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "dsr_N300": {
+     "dsr": 0.7378807162801151,
+     "sr0_por_periodo": 0.05402017442390945,
+     "n_tentativas": 300,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "drawdown": {
+     "max_drawdown": -0.49053068018213886,
+     "indice_pico": 146,
+     "indice_fundo": 329,
+     "duracao_max_submersa_obs": 755,
+     "recuperado": true,
+     "recuperacao_obs_do_fundo": 214,
+     "obs_do_pico_ao_fundo": 183,
+     "submerso_no_fim": true,
+     "drawdown_final": -0.16768056403381915
+    },
+    "calmar": 1.2883065911998832,
+    "ulcer": 23.095476761678476
+   }
+  },
+  "lf2": {
+   "fracao_media_periodo_inteiro_(so_conhecida_ao_final)": 0.3900949959265601,
+   "exposicao_realizada_media_B&H_original_(deriva)": 0.8396004819198004,
+   "fracao_causal_final": 0.3902307755979577,
+   "fracao_causal_min_max_pos_aquecimento": [
+    0.33838169073713814,
+    0.597021775454931
+   ],
+   "A_retrospectivo_original": {
+    "dif_media_diaria_pb": 0.46764272710879506,
+    "ic95_pb": [
+     -6.651168716116974,
+     7.756940960344105
+    ],
+    "p_unilateral": 0.4497751124437781,
+    "sharpe_estrategia": 1.338090587120454,
+    "sharpe_referencia": 0.6766173149708855,
+    "retorno_composto_pct_estrategia": 1569.2568258788501,
+    "retorno_composto_pct_referencia": 473.6052870318451
+   },
+   "B_retrospectivo_rebalanceado": {
+    "dif_media_diaria_pb": 4.854466545407865,
+    "ic95_pb": [
+     0.9888992044091944,
+     8.764134952774036
+    ],
+    "p_unilateral": 0.004997501249375313,
+    "sharpe_estrategia": 1.338090587120454,
+    "sharpe_referencia": 0.8535781088255677,
+    "retorno_composto_pct_estrategia": 1569.2568258788501,
+    "retorno_composto_pct_referencia": 347.21100405424966
+   },
+   "C_causal_rebalanceado_janela_completa": {
+    "dif_media_diaria_pb": 4.651298541009343,
+    "ic95_pb": [
+     0.8950528935347318,
+     8.43447305503477
+    ],
+    "p_unilateral": 0.005997001499250375,
+    "sharpe_estrategia": 1.338090587120454,
+    "sharpe_referencia": 0.8568257799533155,
+    "retorno_composto_pct_estrategia": 1569.2568258788501,
+    "retorno_composto_pct_referencia": 366.5074691345403
+   },
+   "C_causal_pos_aquecimento": {
+    "dif_media_diaria_pb": 4.5306360989541,
+    "ic95_pb": [
+     0.7333159392636154,
+     8.423721729308744
+    ],
+    "p_unilateral": 0.0069965017491254375,
+    "sharpe_estrategia": 1.3383790939563607,
+    "sharpe_referencia": 0.8636714420429529,
+    "retorno_composto_pct_estrategia": 1507.357243988252,
+    "retorno_composto_pct_referencia": 368.6594876176433
+   },
+   "exposicao_media_realizada_B": 0.3903598280071684,
+   "exposicao_media_realizada_C": 0.3888034685954727,
+   "exposicao_media_realizada_estrategia": 0.3900949959265601,
+   "C_dif_media_diaria_pb_por_ano": {
+    "2019": {
+     "n_dias": 303,
+     "dif_pb": 1.8438803968634399
+    },
+    "2020": {
+     "n_dias": 366,
+     "dif_pb": 10.916687574208472
+    },
+    "2021": {
+     "n_dias": 365,
+     "dif_pb": 0.7883550201311275
+    },
+    "2022": {
+     "n_dias": 365,
+     "dif_pb": 1.476681238851019
+    },
+    "2023": {
+     "n_dias": 365,
+     "dif_pb": 8.520000632861388
+    },
+    "2024": {
+     "n_dias": 366,
+     "dif_pb": -1.1229366036719304
+    },
+    "2025": {
+     "n_dias": 365,
+     "dif_pb": 5.279953390928519
+    },
+    "2026": {
+     "n_dias": 348,
+     "dif_pb": 8.257667703013537
+    }
+   },
+   "custo_rebalanceamento_C_pct_do_capital_inicial_acumulado": 10.498692553698572,
+   "retorno_liquido_estrategia_pct_(reprodução)": 1569.256825878848,
+   "estatistica_motor_unificado": {
+    "sharpe_anual": 1.338090587120454,
+    "sortino_anual": 2.151001979687444,
+    "psr_vs_0": 0.9999414897723123,
+    "dsr_N145": {
+     "dsr": 0.8695108981318664,
+     "sr0_por_periodo": 0.04960179199636457,
+     "n_tentativas": 145,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "dsr_N300": {
+     "dsr": 0.8108577900260296,
+     "sr0_por_periodo": 0.05402017442390945,
+     "n_tentativas": 300,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "drawdown": {
+     "max_drawdown": -0.3388240356758174,
+     "indice_pico": 146,
+     "indice_fundo": 329,
+     "duracao_max_submersa_obs": 520,
+     "recuperado": true,
+     "recuperacao_obs_do_fundo": 212,
+     "obs_do_pico_ao_fundo": 183,
+     "submerso_no_fim": true,
+     "drawdown_final": -0.11193371027135235
+    },
+    "calmar": 1.2683690126532186,
+    "ulcer": 15.41690563135004
+   }
+  },
+  "lf3": {
+   "fracao_media_periodo_inteiro_(so_conhecida_ao_final)": 0.6405706332637439,
+   "exposicao_realizada_media_B&H_original_(deriva)": 0.9276835072013024,
+   "fracao_causal_final": 0.6407935955447268,
+   "fracao_causal_min_max_pos_aquecimento": [
+    0.6375368731563422,
+    0.9438202247191011
+   ],
+   "A_retrospectivo_original": {
+    "dif_media_diaria_pb": 5.288017319636845,
+    "ic95_pb": [
+     -2.267358656370708,
+     13.175638458536628
+    ],
+    "p_unilateral": 0.09095452273863068,
+    "sharpe_estrategia": 1.1675117655306575,
+    "sharpe_referencia": 0.7568254145512422,
+    "retorno_composto_pct_estrategia": 5221.981479196791,
+    "retorno_composto_pct_referencia": 777.7019490097659
+   },
+   "B_retrospectivo_rebalanceado": {
+    "dif_media_diaria_pb": 8.201100722510251,
+    "ic95_pb": [
+     1.5025182253387923,
+     15.018963192771624
+    ],
+    "p_unilateral": 0.00849575212393803,
+    "sharpe_estrategia": 1.1675117655306575,
+    "sharpe_referencia": 0.8574891310700945,
+    "retorno_composto_pct_estrategia": 5221.981479196791,
+    "retorno_composto_pct_referencia": 783.2990903720711
+   },
+   "C_causal_rebalanceado_janela_completa": {
+    "dif_media_diaria_pb": 7.055894210499544,
+    "ic95_pb": [
+     0.5864615119511541,
+     13.651433757086831
+    ],
+    "p_unilateral": 0.014992503748125937,
+    "sharpe_estrategia": 1.1675117655306575,
+    "sharpe_referencia": 0.8422562191580353,
+    "retorno_composto_pct_estrategia": 5221.981479196791,
+    "retorno_composto_pct_referencia": 890.2213495574371
+   },
+   "C_causal_pos_aquecimento": {
+    "dif_media_diaria_pb": 7.137965482938824,
+    "ic95_pb": [
+     0.8974984269130071,
+     13.572220767574278
+    ],
+    "p_unilateral": 0.015992003998001,
+    "sharpe_estrategia": 1.1858623841460338,
+    "sharpe_referencia": 0.8486747977411785,
+    "retorno_composto_pct_estrategia": 5393.849128173097,
+    "retorno_composto_pct_referencia": 897.1871415671208
+   },
+   "exposicao_media_realizada_B": 0.6407523108036148,
+   "exposicao_media_realizada_C": 0.695811388563566,
+   "exposicao_media_realizada_estrategia": 0.6405706332637439,
+   "C_dif_media_diaria_pb_por_ano": {
+    "2019": {
+     "n_dias": 303,
+     "dif_pb": 3.3125858565225594
+    },
+    "2020": {
+     "n_dias": 366,
+     "dif_pb": 8.242002646784856
+    },
+    "2021": {
+     "n_dias": 365,
+     "dif_pb": 7.792488891879463
+    },
+    "2022": {
+     "n_dias": 365,
+     "dif_pb": 14.309330901777754
+    },
+    "2023": {
+     "n_dias": 365,
+     "dif_pb": 2.365738604179041
+    },
+    "2024": {
+     "n_dias": 366,
+     "dif_pb": -4.418477161173061
+    },
+    "2025": {
+     "n_dias": 365,
+     "dif_pb": 7.099292090617343
+    },
+    "2026": {
+     "n_dias": 348,
+     "dif_pb": 18.29945861335995
+    }
+   },
+   "custo_rebalanceamento_C_pct_do_capital_inicial_acumulado": 27.07180170577016,
+   "retorno_liquido_estrategia_pct_(reprodução)": 5221.981479196813,
+   "estatistica_motor_unificado": {
+    "sharpe_anual": 1.1675117655306575,
+    "sortino_anual": 1.7647975710014954,
+    "psr_vs_0": 0.9994315512939573,
+    "dsr_N145": {
+     "dsr": 0.7300140775349017,
+     "sr0_por_periodo": 0.04960179199636457,
+     "n_tentativas": 145,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "dsr_N300": {
+     "dsr": 0.6471239851132583,
+     "sr0_por_periodo": 0.05402017442390945,
+     "n_tentativas": 300,
+     "premissa_variancia": "1/(T-1) (nula iid; premissa, não medida)"
+    },
+    "drawdown": {
+     "max_drawdown": -0.5552411090381,
+     "indice_pico": 146,
+     "indice_fundo": 329,
+     "duracao_max_submersa_obs": 935,
+     "recuperado": true,
+     "recuperacao_obs_do_fundo": 219,
+     "obs_do_pico_ao_fundo": 183,
+     "submerso_no_fim": true,
+     "drawdown_final": -0.12958334428456586
+    },
+    "calmar": 1.182514021061586,
+    "ulcer": 26.320164952463603
+   }
+  }
+ },
+ "pbo_familia_reduzida_(lf1,lf2,lf3,sma)": {
+  "resultado": {
+   "pbo": 0.33022533022533024,
+   "n_combinacoes": 12870,
+   "n_configuracoes": 4,
+   "obs_por_bloco": 179,
+   "obs_descartadas": 10,
+   "logit_mediano": 0.4054651081081642
+  },
+  "aviso": "família de só 4 configurações (de ~145 testes do pré-registro): o PBO real é provavelmente MAIOR; serve para auditoria do método, não para aprovar"
+ }
+}

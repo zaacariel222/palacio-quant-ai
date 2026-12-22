@@ -1,0 +1,138 @@
+{
+ "fonte": {
+  "operacoes": "research/fase24/auditoria_24k/OPERACOES_24K.json",
+  "curva": "research/fase24/comparacao_24j/COMPARACAO_24J.json",
+  "natureza": "SIMULAÇÃO determinística (corretora simulada); não são fills de exchange"
+ },
+ "totais": {
+  "bruto": {
+   "declarado": -135.58,
+   "recalculado_dos_registros": -135.5767,
+   "confere": true
+  },
+  "taxas": {
+   "declarado": 405.29,
+   "recalculado_dos_registros": 405.289,
+   "confere": true
+  },
+  "slippage": {
+   "declarado": 202.64,
+   "recalculado_dos_registros": 202.6445,
+   "confere": true
+  },
+  "liquido": {
+   "declarado": -743.51,
+   "recalculado_dos_registros": -743.5087,
+   "confere": true
+  },
+  "n": {
+   "declarado": 429,
+   "recalculado_dos_registros": 429,
+   "confere": true
+  }
+ },
+ "identidade_bruto_menos_custos": {
+  "valor": -743.5102,
+  "liquido_declarado": -743.51,
+  "confere": true
+ },
+ "totais_do_arquivo_vs_soma": {
+  "taxas_total": [
+   405.29,
+   405.289
+  ],
+  "taxas_fills_campo": 405.29,
+  "taxas_entrada_mais_saida": 405.29
+ },
+ "recomputo_por_operacao": {
+  "bruto_ref": {
+   "max_abs_residuo": 4.999999999988347e-05,
+   "n_acima_tol_0_0002": 0
+  },
+  "taxa_entrada": {
+   "max_abs_residuo": 1.6653345369377348e-16,
+   "n_acima_tol_0_0002": 0
+  },
+  "taxa_saida": {
+   "max_abs_residuo": 1.6653345369377348e-16,
+   "n_acima_tol_0_0002": 0
+  },
+  "slip_entrada": {
+   "max_abs_residuo": 5.551115123125783e-17,
+   "n_acima_tol_0_0002": 0
+  },
+  "slip_saida": {
+   "max_abs_residuo": 8.326672684688674e-17,
+   "n_acima_tol_0_0002": 0
+  },
+  "liquido": {
+   "max_abs_residuo": 9.19726080397254e-05,
+   "n_acima_tol_0_0002": 0
+  },
+  "liquido_via_precos_executados": {
+   "max_abs_residuo": 4.9963574455524906e-05,
+   "n_acima_tol_0_0002": 0
+  }
+ },
+ "recomputo_por_operacao_ok": true,
+ "duplicidade": {
+  "entradas_duplicadas_(ativo,hora)": 0,
+  "custos_negativos": 0
+ },
+ "spread_ou_slippage_contado_duas_vezes": {
+  "veredito": "NÃO ENCONTRADO (aritmético)",
+  "evidencia": "O bruto usa preços de REFERÊNCIA (sem slippage); o slippage é cobrado uma vez por lado sobre o preço de referência; a taxa incide sobre o preço já com slippage. O líquido recalculado por preços executados (qtd×exec_saída − taxa_saída − qtd×exec_entrada − taxa_entrada) coincide com o registrado (ver recomputo_por_operacao.liquido_via_precos_executados). O simulador não tem spread separado: o spread está embutido nos 5 bps de slippage (CUSTOS_REAIS_EXECUCAO.md). Se o livro real tivesse spread adicional, seria custo NÃO modelado, não duplicado.",
+  "razao_custo_slippage_sobre_nocional_medio_bps": 4.999999999999999
+ },
+ "parciais": {
+  "veredito": "NÃO HÁ no registro",
+  "evidencia": "cada operação tem 1 entrada e 1 saída com a mesma quantidade; COMPARACAO_24J: compras=429, vendas=429"
+ },
+ "posicoes_abertas_no_fim": {
+  "n": 0,
+  "evidencia": "todas as 429 têm saída; patrimônio final declarado = capital + líquido realizado (abaixo)"
+ },
+ "motivos_saida": {
+  "alvo": 34,
+  "stop": 46,
+  "TREND virou baixa (decisão)": 349
+ },
+ "sobreposicao_mesmo_ativo": {
+  "n": 0
+ },
+ "dimensionamento": {
+  "nocional_medio_usd": 472.5227489386014,
+  "nocional_max_usd": 501.50925110000003,
+  "nocional_min_usd": 438.52361982,
+  "limite_posicao_pct_do_patrimonio": 10.0,
+  "max_pct_do_capital_inicial": 5.015092511000001
+ },
+ "caixa_vs_curva_diaria": {
+  "dias_na_curva": 656,
+  "dias_sem_posicao_aberta": 387,
+  "dias_curva_igual_a_capital_mais_realizado": 387,
+  "dias_divergentes": 0,
+  "max_divergencia_usd": 0.0007,
+  "amostras_divergentes": [],
+  "patrimonio_final_curva": 9256.490634343792,
+  "patrimonio_final_declarado": 9256.49,
+  "capital_mais_liquido_registros": 9256.4913,
+  "final_confere": true
+ },
+ "aportes_vs_resultado": {
+  "veredito": "SEM APORTES NO REGISTRO",
+  "evidencia": "a curva parte de 10.000 e termina em capital + líquido realizado; qualquer aporte/saque apareceria como diferença. Isso só vale para a SIMULAÇÃO; contas reais/testnet do usuário NÃO VERIFICADAS (sem exportação local)."
+ },
+ "mtm_drawdown_curva_diaria": {
+  "max_drawdown_recalculado_pct": -7.986,
+  "declarado_pct": -7.99,
+  "confere": true,
+  "obs": "MTM só no fechamento diário 01:00 UTC; drawdown intradiário NÃO VERIFICADO (sem curva horária registrada)"
+ },
+ "limites": [
+  "Registro-fonte é simulação; confirmação contra extrato de exchange é impossível (não existe).",
+  "Candles de 12 a 15/12/2026 não estão nos dados locais: a regeneração completa do replay (24-K) não foi refeita aqui.",
+  "Preço de saída por alvo/stop é nível de referência registrado; execução intrabarra real NÃO VERIFICADA."
+ ],
+ "precos_de_entrada_vs_candles_locais": "NÃO EXECUTADO (PALACIO_DADOS_REAIS ausente)"
+}

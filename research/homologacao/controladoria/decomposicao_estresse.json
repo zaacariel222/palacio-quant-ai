@@ -1,0 +1,451 @@
+{
+ "rotulo": "DADOS REAIS (candles) + EXECUÇÃO SIMULADA; mesma fonte e mesmas 429 operações da auditoria",
+ "identidade_exata": {
+  "bruto": -135.58,
+  "taxas": -405.29,
+  "slippage": -202.64,
+  "liquido": -743.51,
+  "pct_da_perda_liquida": {
+   "bruto": 18.2,
+   "taxas": 54.5,
+   "slippage": 27.3
+  },
+  "nota": "bruto negativo contribui 18,2% da perda; taxas 54,5%; slippage 27,3% (aditivo, sem sobreposição)"
+ },
+ "contrafactuais_isolados_NAO_SOMAR": {
+  "custo_zero": -135.58,
+  "slippage_zero_so": -540.87,
+  "taxa_zero_so": -338.22,
+  "slippage_medido_~1bp_por_lado_(CUSTOS_REAIS)_e_taxa_oficial": -581.39,
+  "aviso": "cada linha altera UMA coisa; zerar taxa e zerar slippage não se somam a −743,51 + ambos (a soma dos dois ganhos isolados = os custos totais, mas só porque a identidade é aditiva aqui; efeitos de segunda ordem, como tamanho de posição e circuit breaker, NÃO estão incluídos)."
+ },
+ "perderia_dinheiro_com_custo_zero": {
+  "resposta": "SIM no ponto central (bruto −US$ 135,58), mas NÃO DISTINGUÍVEL DE ZERO estatisticamente",
+  "bootstrap_bruto_por_operacao_usd": {
+   "media": -0.31602960372960376,
+   "ic95": [
+    -1.4473136946386949,
+    0.8498653088578085
+   ],
+   "p_unilateral_media_maior_que_0": 0.6982603479304139,
+   "b": 5000,
+   "semente": 20261221
+  },
+  "leitura": "sem custo o sistema não é lucrativo de forma demonstrável; o custo transforma 'sem vantagem' em prejuízo certo (0,30% por ida e volta × 429)."
+ },
+ "frequencia": {
+  "operacoes": 429,
+  "operacoes_por_mes": 20.0,
+  "custo_medio_por_operacao_usd": 1.417,
+  "bruto_medio_por_operacao_usd": -0.316,
+  "razao_custo_sobre_|bruto_medio|": 4.48,
+  "custo_ida_volta_pct_do_nocional": 0.3,
+  "bruto_pct_do_nocional_de_entrada": -0.0669
+ },
+ "dimensionamento": {
+  "nocional_medio_entrada_usd": 472.36,
+  "liquido_pct_do_nocional": -0.367,
+  "leitura": "o tamanho (≈ 4,7% do patrimônio) escala o prejuízo em dólares linearmente, não o cria: o resultado em % do nocional é independente do tamanho."
+ },
+ "exposicao": {
+  "horas_com_alguma_posicao": 6567.0,
+  "pct_das_15720_horas_com_alguma_posicao": 41.8,
+  "horas_posicao_somadas_(ativo-hora)": 10149,
+  "exposicao_media_ao_patrimonio_pct_(ativo-hora_x_nocional/capital)": 3.05,
+  "comprar_e_manter_no_periodo": "BTC −47,16% e ETH −37,67% (COMPARACAO_24J); caixa 0%"
+ },
+ "por_motivo_saida_(PARTIÇÃO, descritivo; saída é DESFECHO — não usar como filtro)": {
+  "alvo": {
+   "n": 34,
+   "bruto": 1102.48,
+   "taxas": 33.26,
+   "slippage": 16.63,
+   "liquido": 1052.59,
+   "ganhadoras": 34,
+   "custos": 49.89,
+   "multiplo_de_custo_de_equilibrio": 22.099
+  },
+  "stop": {
+   "n": 46,
+   "bruto": -755.78,
+   "taxas": 43.03,
+   "slippage": 21.52,
+   "liquido": -820.33,
+   "ganhadoras": 0,
+   "custos": 64.55,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "TREND virou baixa (decisão)": {
+   "n": 349,
+   "bruto": -482.27,
+   "taxas": 329.0,
+   "slippage": 164.5,
+   "liquido": -975.76,
+   "ganhadoras": 97,
+   "custos": 493.49,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  }
+ },
+ "por_ativo": {
+  "BTCUSDT": {
+   "n": 211,
+   "bruto": -31.86,
+   "taxas": 200.35,
+   "slippage": 100.18,
+   "liquido": -332.39,
+   "ganhadoras": 64,
+   "custos": 300.53,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "ETHUSDT": {
+   "n": 218,
+   "bruto": -103.71,
+   "taxas": 204.94,
+   "slippage": 102.47,
+   "liquido": -411.12,
+   "ganhadoras": 67,
+   "custos": 307.41,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  }
+ },
+ "por_regime_30d_(conhecido_na_entrada; pós-hoc)": {
+  "baixa": {
+   "n": 129,
+   "bruto": -129.77,
+   "taxas": 121.59,
+   "slippage": 60.79,
+   "liquido": -312.15,
+   "ganhadoras": 40,
+   "custos": 182.38,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "lateral": {
+   "n": 123,
+   "bruto": 216.6,
+   "taxas": 116.56,
+   "slippage": 58.28,
+   "liquido": 41.76,
+   "ganhadoras": 49,
+   "custos": 174.84,
+   "multiplo_de_custo_de_equilibrio": 1.239
+  },
+  "alta": {
+   "n": 177,
+   "bruto": -222.41,
+   "taxas": 167.14,
+   "slippage": 83.57,
+   "liquido": -473.13,
+   "ganhadoras": 42,
+   "custos": 250.71,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  }
+ },
+ "por_tipo_entrada": {
+  "condições favoráveis depois do início": {
+   "n": 280,
+   "bruto": 57.9,
+   "taxas": 264.17,
+   "slippage": 132.08,
+   "liquido": -338.35,
+   "ganhadoras": 88,
+   "custos": 396.25,
+   "multiplo_de_custo_de_equilibrio": 0.146
+  },
+  "início da alta": {
+   "n": 149,
+   "bruto": -193.48,
+   "taxas": 141.12,
+   "slippage": 70.56,
+   "liquido": -405.16,
+   "ganhadoras": 43,
+   "custos": 211.68,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  }
+ },
+ "por_duracao_(desfecho; pós-hoc)": {
+  "3-12h": {
+   "n": 83,
+   "bruto": -425.77,
+   "taxas": 78.07,
+   "slippage": 39.03,
+   "liquido": -542.87,
+   "ganhadoras": 7,
+   "custos": 117.1,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "12-48h": {
+   "n": 293,
+   "bruto": 10.42,
+   "taxas": 276.5,
+   "slippage": 138.25,
+   "liquido": -404.33,
+   "ganhadoras": 90,
+   "custos": 414.76,
+   "multiplo_de_custo_de_equilibrio": 0.025
+  },
+  "0-3h": {
+   "n": 18,
+   "bruto": -117.98,
+   "taxas": 17.03,
+   "slippage": 8.51,
+   "liquido": -143.52,
+   "ganhadoras": 2,
+   "custos": 25.54,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "48h+": {
+   "n": 35,
+   "bruto": 397.75,
+   "taxas": 33.69,
+   "slippage": 16.84,
+   "liquido": 347.22,
+   "ganhadoras": 32,
+   "custos": 50.53,
+   "multiplo_de_custo_de_equilibrio": 7.871
+  }
+ },
+ "por_trimestre": {
+  "2025T1": {
+   "n": 19,
+   "bruto": 3.9,
+   "taxas": 18.57,
+   "slippage": 9.28,
+   "liquido": -23.95,
+   "ganhadoras": 7,
+   "custos": 27.85,
+   "multiplo_de_custo_de_equilibrio": 0.14
+  },
+  "2025T2": {
+   "n": 69,
+   "bruto": -65.08,
+   "taxas": 66.73,
+   "slippage": 33.36,
+   "liquido": -165.17,
+   "ganhadoras": 22,
+   "custos": 100.09,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "2025T3": {
+   "n": 59,
+   "bruto": 125.75,
+   "taxas": 57.24,
+   "slippage": 28.62,
+   "liquido": 39.89,
+   "ganhadoras": 19,
+   "custos": 85.87,
+   "multiplo_de_custo_de_equilibrio": 1.464
+  },
+  "2025T4": {
+   "n": 62,
+   "bruto": -178.57,
+   "taxas": 59.06,
+   "slippage": 29.53,
+   "liquido": -267.15,
+   "ganhadoras": 13,
+   "custos": 88.58,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "2026T1": {
+   "n": 48,
+   "bruto": 55.59,
+   "taxas": 45.15,
+   "slippage": 22.57,
+   "liquido": -12.13,
+   "ganhadoras": 20,
+   "custos": 67.72,
+   "multiplo_de_custo_de_equilibrio": 0.821
+  },
+  "2026T2": {
+   "n": 60,
+   "bruto": -50.87,
+   "taxas": 55.62,
+   "slippage": 27.81,
+   "liquido": -134.31,
+   "ganhadoras": 17,
+   "custos": 83.44,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  },
+  "2026T3": {
+   "n": 70,
+   "bruto": 118.53,
+   "taxas": 64.69,
+   "slippage": 32.35,
+   "liquido": 21.49,
+   "ganhadoras": 25,
+   "custos": 97.04,
+   "multiplo_de_custo_de_equilibrio": 1.222
+  },
+  "2026T4": {
+   "n": 42,
+   "bruto": -144.82,
+   "taxas": 38.24,
+   "slippage": 19.12,
+   "liquido": -202.18,
+   "ganhadoras": 8,
+   "custos": 57.35,
+   "multiplo_de_custo_de_equilibrio": {
+    "status": "NÃO CALCULÁVEL",
+    "motivo": "bruto ≤ 0: nenhum custo ≥ 0 zera o prejuízo"
+   }
+  }
+ },
+ "trimestres_positivos": 2,
+ "agentes": {
+  "entradas_por_motivo": {
+   "entrada: TREND em alta sem objeção calculada": 429
+  },
+  "decisoes_24_agentes_vs_6_modulos": "0 diferenças em 31.440 ciclos (COMPARACAO_24J): a contribuição individual dos 24 agentes ao resultado das 429 operações é NÃO CALCULÁVEL (decisões idênticas ao núcleo TREND-regras; IA desligada)",
+  "contribuicao_individual": {
+   "status": "NÃO CALCULÁVEL",
+   "motivo": "sem registro de votos por agente nas 429 operações e sem ablação nesse sistema"
+  }
+ },
+ "estresse_de_custos": {
+  "grade": [
+   {
+    "multiplo_dos_custos_oficiais": 0.0,
+    "taxas": 0.0,
+    "slippage": 0.0,
+    "bruto": -135.58,
+    "liquido": -135.58,
+    "retorno_liquido_pct": -1.356,
+    "taxa_mais_slippage_por_lado_bps": 0.0,
+    "rotulo": "só diagnóstico (custo zero não existe)"
+   },
+   {
+    "multiplo_dos_custos_oficiais": 0.5,
+    "taxas": 202.64,
+    "slippage": 101.32,
+    "bruto": -135.58,
+    "liquido": -439.54,
+    "retorno_liquido_pct": -4.395,
+    "taxa_mais_slippage_por_lado_bps": 7.5,
+    "rotulo": ""
+   },
+   {
+    "multiplo_dos_custos_oficiais": 1.0,
+    "taxas": 405.29,
+    "slippage": 202.64,
+    "bruto": -135.58,
+    "liquido": -743.51,
+    "retorno_liquido_pct": -7.435,
+    "taxa_mais_slippage_por_lado_bps": 15.0,
+    "rotulo": "oficial (premissa do simulador: 0,10% + 0,05% por lado)"
+   },
+   {
+    "multiplo_dos_custos_oficiais": 1.5,
+    "taxas": 607.93,
+    "slippage": 303.97,
+    "bruto": -135.58,
+    "liquido": -1047.48,
+    "retorno_liquido_pct": -10.475,
+    "taxa_mais_slippage_por_lado_bps": 22.5,
+    "rotulo": ""
+   },
+   {
+    "multiplo_dos_custos_oficiais": 2.0,
+    "taxas": 810.58,
+    "slippage": 405.29,
+    "bruto": -135.58,
+    "liquido": -1351.44,
+    "retorno_liquido_pct": -13.514,
+    "taxa_mais_slippage_por_lado_bps": 30.0,
+    "rotulo": ""
+   },
+   {
+    "multiplo_dos_custos_oficiais": 3.0,
+    "taxas": 1215.87,
+    "slippage": 607.93,
+    "bruto": -135.58,
+    "liquido": -1959.38,
+    "retorno_liquido_pct": -19.594,
+    "taxa_mais_slippage_por_lado_bps": 45.0,
+    "rotulo": ""
+   }
+  ],
+  "custo_maximo_suportavel": {
+   "status": "NÃO EXISTE",
+   "motivo": "o resultado bruto já é negativo (−135,58): nem custo zero empata; o multiplo de equilíbrio seria -0.223× (negativo)",
+   "multiplo_formal": -0.2230123920601856
+  },
+  "premissa_linear": "mesmos 429 negócios; custo escala linearmente com o nocional (verificado por operação em fc_auditoria_429)"
+ },
+ "equilibrio_por_subconjunto_(post-hoc, NÃO é achado)": {
+  "48h+": 7.871,
+  "lateral": 1.239,
+  "aviso": "subconjuntos escolhidos depois de ver o resultado; duração é desfecho; sem correção de múltiplos testes"
+ },
+ "metricas_curva_diaria_(motor_unificado)": {
+  "n_obs": 656,
+  "periodos_ano": 365.0,
+  "capital_inicial": 10000.0,
+  "lucro_liquido": -743.5093656562076,
+  "retorno_liquido": -0.07435093656562076,
+  "cagr": -0.04213970038906967,
+  "drawdown": {
+   "max_drawdown": -0.07986456917766871,
+   "indice_pico": 2,
+   "indice_fundo": 648,
+   "duracao_max_submersa_obs": 653,
+   "recuperado": false,
+   "recuperacao_obs_do_fundo": null,
+   "obs_do_pico_ao_fundo": 646,
+   "submerso_no_fim": true,
+   "drawdown_final": -0.07750240231811767
+  },
+  "ulcer": 4.299191082831436,
+  "sharpe": -1.6502066677399416,
+  "sortino": -2.4866389374391056,
+  "calmar": -0.5276394879852747,
+  "psr_vs_0": 0.018254342550846125
+ },
+ "metricas_por_operacao": {
+  "n": 429,
+  "lucro_total": -743.5087000000001,
+  "expectativa": -1.733120512820513,
+  "taxa_acerto": 0.30536130536130535,
+  "profit_factor": 0.6866898778922327,
+  "bruto_expectativa": -0.31602960372960376,
+  "profit_factor_bruto": 0.9311165022671188,
+  "turnover": {
+   "turnover_periodo": 40.528894270551,
+   "turnover_anualizado": 22.550375623096212
+  }
+ }
+}
