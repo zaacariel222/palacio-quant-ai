@@ -1,0 +1,101 @@
+{
+  "registros": [
+    {
+      "confirmacao_utc": "NAO_CRONOMETRADO",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T10:49:07Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "grok",
+      "publicacao_utc": "2026-12-22T10:43:20Z",
+      "recibo_utc": "2026-12-22T10:49:07Z",
+      "sha": "a093c8ab5ae29545ac2e58ac824e4b63fc9db720",
+      "tipo": "real"
+    },
+    {
+      "confirmacao_utc": "NAO_CRONOMETRADO",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T10:49:15Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "grok",
+      "publicacao_utc": "2026-12-22T10:46:13Z",
+      "recibo_utc": "2026-12-22T10:49:15Z",
+      "sha": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+      "tipo": "real"
+    },
+    {
+      "confirmacao_utc": "NAO_CRONOMETRADO",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T11:02:53Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "grok",
+      "publicacao_utc": "2026-12-22T10:55:03Z",
+      "recibo_utc": "2026-12-22T11:02:53Z",
+      "sha": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "tipo": "real"
+    },
+    {
+      "confirmacao_utc": "2026-12-22T03:22:21Z",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T03:01:23Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "manu",
+      "publicacao_utc": "2026-12-22T02:54:56Z",
+      "recibo_utc": "2026-12-22T03:01:23Z",
+      "sha": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+      "tipo": "real"
+    },
+    {
+      "confirmacao_utc": "NAO_CRONOMETRADO",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T11:01:07Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "manu",
+      "publicacao_utc": "2026-12-22T10:58:21Z",
+      "recibo_utc": "2026-12-22T11:01:07Z",
+      "sha": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+      "tipo": "real"
+    },
+    {
+      "confirmacao_utc": "2026-12-22T03:22:21Z",
+      "deteccao_utc": "NAO_CRONOMETRADO",
+      "duplicidades": 0,
+      "falhas": [],
+      "intervencao_humana": true,
+      "leitura_utc": "2026-12-22T03:09:19Z",
+      "notas": [
+        "leitura feita sob demanda numa sessão do Claude (sem processo residente)"
+      ],
+      "origem": "manu",
+      "publicacao_utc": "2026-12-22T03:02:46Z",
+      "recibo_utc": "2026-12-22T03:09:19Z",
+      "sha": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
+      "tipo": "real"
+    }
+  ],
+  "versao": 6
+}

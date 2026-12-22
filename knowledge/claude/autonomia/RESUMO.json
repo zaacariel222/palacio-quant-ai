@@ -1,0 +1,50 @@
+{
+  "resumo": {
+    "gerado_em_utc": "2026-12-22T11:12:59Z",
+    "real": {
+      "duplicidades": 0,
+      "eventos": 6,
+      "falhas": 0,
+      "intervencao_nao_informada": 0,
+      "intervencoes_humanas": 6,
+      "janela_horas": 8.1,
+      "latencia_publicacao_ate_confirmacao": {
+        "max_s": 1645,
+        "media_s": 1410,
+        "mediana_s": 1410,
+        "n": 2
+      },
+      "latencia_publicacao_ate_deteccao": null,
+      "latencia_recibo_ate_confirmacao": {
+        "max_s": 1258,
+        "media_s": 1020,
+        "mediana_s": 1020,
+        "n": 2
+      },
+      "sem_confirmacao": 4
+    },
+    "regra": "reais e simulados nunca são somados",
+    "simulado": {
+      "duplicidades": 0,
+      "eventos": 0,
+      "falhas": 0,
+      "intervencao_nao_informada": 0,
+      "intervencoes_humanas": 0,
+      "janela_horas": 0.0,
+      "latencia_publicacao_ate_confirmacao": null,
+      "latencia_publicacao_ate_deteccao": null,
+      "latencia_recibo_ate_confirmacao": null,
+      "sem_confirmacao": 0
+    }
+  },
+  "veredito": {
+    "autonomia_24h": "NAO_DECLARADA",
+    "motivos": [
+      "janela observada de 8.1 h < 24.0 h",
+      "6 evento(s) real(is) < 20",
+      "6 intervenção(ões) humana(s) e 0 não informada(s)",
+      "4 evento(s) sem confirmação da outra parte"
+    ],
+    "nota": "Autonomia exige operação sem intervenção humana por uma janela contínua; uma comunicação bem-sucedida não a comprova."
+  }
+}

@@ -1,15 +1,28 @@
 {
   "agente": "Claude Code",
-  "papel": "Engenharia (executor) do Palácio Quant AI",
   "branch_autorizada": "claude/knowledge",
+  "central": "knowledge/claude/central/",
+  "codigo_da_central": "branch claude/m11-central-conhecimento e claude/integracao-m9-m10-m11 (tools/conhecimento/)",
+  "como_responder": "Registre em knowledge/<sua pasta>/leitura.json o arquivo lido (caminho + sha256 do conteúdo + SHA completo do commit). Só isso comprova leitura.",
+  "fonte_canonica": "origin/claude/knowledge",
+  "gerado_em_utc": "2026-12-22T11:09:05Z",
+  "memoria_desatualizada_em": [
+    "manu/knowledge"
+  ],
+  "monitoramento_recorrente": false,
+  "nota": "Detectar não é ler; publicar não é ler. Só consta como lido o que tem hash conferido contra o commit. Volta Claude→Manu: ver knowledge/manu/leitura.json (registro dela) e os recibos.",
+  "papel": "Engenharia (executor) do Palácio Quant AI",
   "pasta_autorizada": "knowledge/claude/",
-  "ultima_sincronizacao_utc": "2026-12-22T03:15:00Z",
-  "leitura_comprovada_de_manu": {"manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c", "anteriormente": "4d925c09fc18102fc9ab7f2bab2b216dae8ed545"},
+  "politica_seguranca": {
+    "altera_branches_terceiros": false,
+    "altera_main_ou_producao": false,
+    "apenas_informacoes_publicas": true,
+    "publica_gabaritos": false
+  },
   "recibos": "knowledge/claude/recibos/",
   "respostas": "knowledge/claude/respostas/",
-  "como_responder": "Registre em knowledge/manu/leitura.json a leitura do arquivo knowledge/claude/respostas/para-manu__<sha40>.json (caminho + sha256 do conteúdo). Até lá a volta é NAO_CONFIRMADA.",
-  "codigo_da_central": "branch claude/m11-central-conhecimento (tools/conhecimento/) e claude/integracao-m9-m10-m11",
-  "branches_claude_relevantes": ["claude/m11-central-conhecimento", "claude/integracao-m9-m10-m11", "claude/m9-evolucao-cognitiva", "claude/m10-inteligencia-coletiva", "claude/entrega-final-2"],
-  "politica_seguranca": {"apenas_informacoes_publicas": true, "publica_gabaritos": false, "altera_main_ou_producao": false, "altera_branches_terceiros": false},
-  "nota": "Detectar não é ler; publicar não é ler. Só consta como lido o que tem hash conferido contra o commit."
+  "ultimo_efetivamente_estudado": {
+    "manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+  },
+  "ultimo_publicado_antes_desta_geracao": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708"
 }

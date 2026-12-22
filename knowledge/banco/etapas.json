@@ -1,0 +1,12 @@
+{
+  "registros": [
+    {
+      "doc": "doc-38ca63e9671f579e",
+      "em": "2026-12-22T03:01:15Z",
+      "etapa": "recebimento",
+      "evidencia": "importador processou sha256 38ca63e9671f",
+      "quem": "manu"
+    }
+  ],
+  "versao": 1
+}

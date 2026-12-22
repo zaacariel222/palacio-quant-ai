@@ -4,6 +4,10 @@
       "arquivos_de_codigo_ou_teste": 681,
       "sha": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6"
     },
+    "origin/claude/integracao-m9-m10-m11": {
+      "arquivos_de_codigo_ou_teste": 719,
+      "sha": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
     "origin/claude/m8-pesquisa-grok": {
       "arquivos_de_codigo_ou_teste": 671,
       "sha": "f6a0a8c96e010c40e955ae73f0f4ac2dbf489e38"
@@ -16,6 +20,10 @@
       "arquivos_de_codigo_ou_teste": 68,
       "sha": "52df411ef76970177f2a32a4a559eb65a17263cb"
     },
+    "origin/grok/knowledge": {
+      "arquivos_de_codigo_ou_teste": 0,
+      "sha": "fa53ba0fde361203faac7092d8c646d63c7f6241"
+    },
     "origin/grok/phase12-advanced-research": {
       "arquivos_de_codigo_ou_teste": 88,
       "sha": "55c61711c57e381f8ced456ed858ab07dbc905a5"
@@ -26,7 +34,7 @@
     },
     "origin/manu/knowledge": {
       "arquivos_de_codigo_ou_teste": 0,
-      "sha": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+      "sha": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
     }
   },
   "divergencias": [],
@@ -1806,6 +1814,1906 @@
       "caminho": "research/homologacao/validar_pipeline_ae.py",
       "ref": "origin/claude/entrega-final-2",
       "sha_commit": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6"
+    },
+    {
+      "caminho": "docs/auditoria/AGENT_QUALITY_REPORT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/auditoria/DATA_INTEGRITY_REPORT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/auditoria/LOSS_INVESTIGATION.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/auditoria/PROFITABILITY_AUDIT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/auditoria/PROTOCOLO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/auditoria/STRATEGY_VALIDATION.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/AGENTS_FUNCTIONAL_STATUS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/BACKUP_AND_RECOVERY.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/BACKUP_VERIFICATION.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/CONTINUOUS_WORKER.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/DOCKER_COMPOSE_TEST.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/FORWARD_TESTING_STATUS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/FRONTEND_3D_CONTRACTS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/OWNER_MANUAL_CHECKLIST.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/PHASE_063_EXECUTIVE_REPORT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/REPOSITORY_INTEGRATION_PLAN.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/SENTINEL_REVIEW.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/SENTINEL_SHADOW.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-3/VPS_INSTALLATION_GUIDE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/AGENTS_AUDIT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/BETA_ENVIRONMENT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/CI_EVIDENCE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/DEPLOY_VPS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/MEASUREMENT.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/VPS_IMPLANTACAO_PRIVADA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/agentes_ciclo_1400_config_oficial.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/auditoria_trabalhador_ultimas.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/beta_ciclos_api.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/contagem_1_antes_reinicio.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/contagem_2_apos_reinicio.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/demo_anonima_rede.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/energia_windows.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/status_3_apos_novo_candle.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-beta-local/status_8_apos_reinicio3.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/agentes_reunioes_1400.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/estado_antes_reinicio.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/estado_depois_reinicio.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/estado_vps.sh",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/handover_pesquisa.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/recursos.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-06-4/evidencia-vps/reunioes.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/ARQUITETURA_IA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/AUDITORIA_AGENTES_FASE07.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/OPERATIONAL_READINESS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/evidencia/atualizacao_ebeb631.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/evidencia/estado_1506.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-07/evidencia/reunioes_1506.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/ALTERNATIVAS_GRATUITAS_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/BENCHMARK_MODELOS_LOCAIS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/STATUS_FASE08.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/benchmark/impacto.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/benchmark/impacto_rodada1.jsonl",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/benchmark/resultado_llama3_2_3b.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/benchmark/resultado_qwen2_5_1_5b.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/benchmark/resultado_qwen2_5_3b.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/publicacao_https.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-08/evidencia/validacao_frontend_vps_contas.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-10/BINANCE_TESTNET.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-10/CONTRATO_BINANCE_TESTNET.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-11/AUDITORIA_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-11/RELATORIO_EXECUTIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/AUDITORIA_AGENTES_E_REDUNDANCIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/RANKING_LABORATORIO_2026-12-15.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/RELATORIO_EXECUTIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/RELATORIO_FASE_12_2.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/auditoria/auditoria_agentes.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/auditoria/auditoria_agentes.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-12/protecao-2fddf5ac538c.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-21/AUDITORIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-22/RELATORIO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-23/RELATORIO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/ACOMPANHAMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/AUDITORIA_24A_24B_24E.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/AUDITORIA_24I.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/CONCLUSAO_24J.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/PLANO_FASE_25.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/PLANO_PARALELO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/PRE_REGISTRO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24/VIABILIDADE_COMERCIAL_24I.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24l/MEGA_BRAIN_24L.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24l/RELATORIO_24L.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/CAMPEONATO_ARQUITETURAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/CUSTOS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/EXCELENCIA_24_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/FICHAS_24_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/MEGA_BRAIN.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/RELATORIO_24M.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/RELATORIO_EXECUTIVO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24m/VALIDACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24n/PLANO_DE_IMPLANTACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24n/RESILIENCIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24n/ROLLBACK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24n/SAUDE_24_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24n/TESTES_DE_FALHAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/AI_ENGINEER.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/AUTONOMOUS_CORE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/AUTONOMY_LIMITS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/INCIDENT_MEMORY.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/RESILIENCE_TESTS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24o/SELF_HEALING.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/CAUSAS_RESULTADOS_NEGATIVOS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/COMPETENCIA_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/INTEGRACAO_COMPLETA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/PRONTIDAO_PRODUCAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/PROTOCOLO_PESQUISA_RENTABILIDADE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/RECUPERACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/RELATORIO_24P.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24p/TESTES_IGNORADOS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24q/ANTES_DEPOIS_13_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24q/COMPATIBILIDADE_VPS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24q/INTELIGENCIA_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24q/RELATORIO_24Q.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24q/TESTES_17_E_SUITE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24r/CAPACIDADE_VPS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24r/INTELIGENCIA_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24r/PLANO_SOMBRA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24r/RELATORIO_24R.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24r/VALIDACAO_LINUX.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/DETECTORES_VALIDACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/DUPLICATAS_OPORTUNIDADES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/LABORATORIO_INTELIGENCIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/MODO_SOMBRA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/MOTOR_OTIMIZACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/RELATORIO_FINAL_24S.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/VIABILIDADE_ECONOMICA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24s/VPS_INTEGRIDADE_CAPACIDADE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/AVALIACAO_COGNITIVA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/CUSTO_REAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/INTELIGENCIA_6_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/PRELIMINAR_DIA1.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/PRELIMINAR_DIA2.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/PROCEDIMENTO_EXECUCAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/PRONTIDAO_SOMBRA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/RELATORIO_24T.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24t/RELATORIO_COGNITIVO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/ACADEMIA_HISTORICA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/APRENDIZADO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/AUDITORIA_COGNITIVA_DEFINITIVA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/CENTRO_TREINAMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/CONCLUSAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/EVOLUCAO_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/HIERARQUIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/INDEPENDENCIA_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/MEMORIA_COLETIVA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/MEMORIA_INDIVIDUAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/PLANO_CONCLUSAO_PRODUTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/RELATORIO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/RELATORIO_MISSAO_NOTURNA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/VALIDACAO_APRENDIZADO_REAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24u/VERIFICACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24v/FICHAS_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24v/RELATORIO_EXECUTIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24w/RELATORIO_EXECUTIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/AUDITORIA_FRONTEND_BACKEND.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/BACKUP_EXTERNO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/CHECKLIST_DE_LANCAMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/CONFERENCIA_TELAS_API.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/DEFEITOS_EM_PRODUCAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/IMPLANTACAO_E_ROLLBACK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/MANUAL_DE_OPERACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/PARECER_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/fase-24x/RECUPERACAO_DE_DESASTRES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/AUDITORIA_REENVIO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/AUTONOMIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/AUTORRECUPERACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/BACKUP_24H.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/BACKUP_AUTONOMO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/CHECKLIST_E_PARECER.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/DEPENDENCIAS_DO_FUNDADOR.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/DIAGNOSTICO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/ENSAIO_ROLLBACK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/FRONTEND.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/INSTALACAO_MONITOR_E_BACKUP.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/M2_SEGURANCA_ESTABILIDADE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/M6_ORCAMENTO_E_COLETOR.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/M6_REVISOR_INDEPENDENTE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/MATRIZ_EVIDENCIAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/MONITORAMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PACOTE_IMPLANTACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PARADA_E_BACKEND.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PARECER_DEFINITIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PARECER_EXTERNO_GROK_28a5d0a.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PENDENCIAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PERDA_TOTAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/PROTECAO_NATIVA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/REAUDITORIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/REAUDITORIA_2.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/RECUPERACAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/RELATORIO_CONSOLIDACAO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/RELATORIO_EXECUTIVO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/RELATORIO_MISSAO_NOTURNA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/RESPOSTA_AUDITORIA_GROK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/REVISAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/REVISAO_FINAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/UNIFICACAO_FRONTEND.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/LEIA-ME.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/RESULTADOS.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/bloqueio_rede.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/carga.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/test_sondas_adaptadas.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/test_sondas_carga.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/test_sondas_revisor.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/finalizacao/sondas_revisor/test_sondas_s5_corrida.py.txt",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/APRENDIZADO_AE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/AUDITORIA_INTELIGENCIA_REAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/AUDITORIA_RECOMENDACOES_GROK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/AUTONOMIA_24H.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/BIBLIOTECA_CONHECIMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/CAMPEONATO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/COMPETICAO_ENGENHEIRO_REVISOR.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/COMPLEXIDADE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/CUSTOS_E_MEMORIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/CUSTOS_REAIS_EXECUCAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/DECOMPOSICAO_CAUSAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/DIAGNOSTICO_RENTABILIDADE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/ECONOMIA_E_EFICIENCIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/ENGENHEIRO_AUTONOMO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/EXPERIENCIA_DO_FUNDADOR.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/GROK_RESEARCH_HANDOFF.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/HIERARQUIA_MEGA_BRAIN.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/HIPOTESES_PRE_REGISTRADAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/INTELIGENCIA_24_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/INVESTIGACAO_EINSTEIN.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/INVESTIGACAO_PREJUIZOS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_CALCULADORA_AMOSTRA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_EXCELENCIA_POR_CARGO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_INTELIGENCIA_COLETIVA_REAL.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_INVESTIGACAO_98_18.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_RESUMO_EXECUTIVO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M10_TREINAMENTO_SEM_API_E_ORCAMENTO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M8_AUDITORIA_GROK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M8_EXPERIMENTO_FILTRO_05.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M8_MEGA_BRAIN_VS_SIMPLES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M9_EVOLUCAO_COGNITIVA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/M9_MAPA_EXISTENTE.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/MATRIZ_HIPOTESES_GROK.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/NAO_OPERAR.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PILOTO_AE_CONFIRMACAO_TETO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PILOTO_AE_TETO_050.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PLANO_DEFINITIVO_CONCLUSAO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PRE_REGISTRO_BAIXA_FREQUENCIA.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PRE_REGISTRO_M5.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PRE_REGISTRO_M8.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/PROTOCOLO_PROSPECTIVO_CONGELADO.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/RENTABILIDADE_M5.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/REVISAO_ESTIMATIVA_10_5_ANOS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/TRES_HIPOTESES_FINANCEIRAS.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/UNIVERSIDADE_DOS_AGENTES.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/agentes_avaliacao.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/amostra_minima_hipoteses.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/aprendizado_ae_simulacao.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/baixa_frequencia.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/baixa_frequencia_agentes.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/baixa_frequencia_dados.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/baixa_frequencia_viabilidade.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/biblioteca_conhecimento.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/campeonato.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/competicao_revisor.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/complexidade.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/decomposicao_causal.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/economia.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/investigacao_einstein.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/investigacao_prejuizos.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_calculadora_amostra.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_custos_chamada.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_excelencia_por_cargo.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_inteligencia_coletiva.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_investigacao_98_18.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_matriz_acertos.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m10_orcamento.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m5_dados.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m5_resultados.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m8_dados.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m8_filtro05.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m8_mega_brain.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/m8_pre_registro.sha256",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/painel_agentes.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/piloto_ae_conclusao.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/piloto_ae_poder.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/revisao_estimativa.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/tempo_agentes.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/dados/universidade.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/01_atlas.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/02_oracle.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/03_pulse.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/04_leviathan.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/05_macro.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/06_vision.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/07_trend.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/08_volume.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/09_flow.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/10_levels.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/11_einstein.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/12_chronos.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/13_multiverse.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/14_neural.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/15_guardian.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/16_capital.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/17_shield.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/18_sentinel.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/19_supervisor.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/20_challenger.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/21_strategist.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/22_magnus.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/23_executor.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "docs/homologacao/fichas_agentes/24_auditor.md",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/amostra_minima.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_agentes.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_analise.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_estatistica.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_estrategias.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_motor.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/bf_viabilidade.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/dados.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/executar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/baixa_frequencia/relatorio.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/campeonato/campeonato.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/campeonato/cp_competidores.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/campeonato/cp_motor.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/campeonato/cp_sinais.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/causal/decompor.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/causal/estat.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/causal/exits.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/competicao_revisor/rv_competicao.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/competicao_revisor/rv_defeitos.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/competicao_revisor/rv_engenheiro.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/competicao_revisor/rv_projeto.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/competicao_revisor/rv_relatorio.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/custos/analisar_custos.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/custos/coletar_livro.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/dados_locais.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/ec_custos.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/ec_livro.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/ec_medicao.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/ec_prompts.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/ec_vps.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/economia/executar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/einstein/investigar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/einstein/nucleo.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/gerar_biblioteca.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/gerar_inteligencia.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/hierarquia/RESULTADO_ALTERNATIVAS.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/hierarquia/gerar_resultado.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_98.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_amostra.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_bateria_m9_agregada.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_cargos.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_cargos_resultados.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_coletiva.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_doc_amostra.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_estat.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_matriz.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/inteligencia_coletiva/ic_orcamento.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/m8_pesquisa/gk_executar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/m8_pesquisa/gk_filtro.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/m8_pesquisa/gk_mega.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/medir_complexidade.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/medir_tempo_agentes.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/piloto_ae_conclusao.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/piloto_ae_poder.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prejuizos/investigar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_avaliador.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_coletor.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_coletor_seguro.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_congelar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_integridade.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_spec.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/pr_trava.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/protocolo_prospectivo.json",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/prospectivo/protocolo_prospectivo.sha256",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/rentabilidade_m5/m5_analise.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/rentabilidade_m5/m5_estrategias.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/rentabilidade_m5/m5_executar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/rentabilidade_m5/m5_funding.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/revisao_estimativa.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/universidade/executar.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/universidade/un_laboratorio.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/universidade/un_relatorio_md.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+    },
+    {
+      "caminho": "research/homologacao/validar_pipeline_ae.py",
+      "ref": "origin/claude/integracao-m9-m10-m11",
+      "sha_commit": "f8b14c6ae5809836bef831b7a78bef635746f5de"
     },
     {
       "caminho": "docs/auditoria/AGENT_QUALITY_REPORT.md",
@@ -5220,31 +7128,39 @@
     {
       "caminho": "knowledge/manu/ESTADO_ATUAL.json",
       "ref": "origin/manu/knowledge",
-      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+      "sha_commit": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
     },
     {
       "caminho": "knowledge/manu/leitura.json",
       "ref": "origin/manu/knowledge",
-      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+      "sha_commit": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
     },
     {
       "caminho": "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json",
       "ref": "origin/manu/knowledge",
-      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+      "sha_commit": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
+    },
+    {
+      "caminho": "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.csv",
+      "ref": "origin/manu/knowledge",
+      "sha_commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0"
     }
   ],
-  "ultima_execucao": "2026-12-22T03:36:32Z",
+  "ultima_execucao": "2026-12-22T11:03:02Z",
   "ultima_publicacao": null,
   "ultimo_commit_detectado": {
     "origin/claude/entrega-final-2": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
+    "origin/claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de",
     "origin/claude/m8-pesquisa-grok": "f6a0a8c96e010c40e955ae73f0f4ac2dbf489e38",
     "origin/claude/m9-evolucao-cognitiva": "0273bd159489ab51207e2ad3e3b1584a760cc19e",
     "origin/grok/global-quant-research": "52df411ef76970177f2a32a4a559eb65a17263cb",
+    "origin/grok/knowledge": "fa53ba0fde361203faac7092d8c646d63c7f6241",
     "origin/grok/phase12-advanced-research": "55c61711c57e381f8ced456ed858ab07dbc905a5",
     "origin/main": "b1ca97445b013d1fe3888a04cd653c15d2085bad",
-    "origin/manu/knowledge": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+    "origin/manu/knowledge": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
   },
   "ultimo_commit_lido": {
+    "origin/grok/knowledge": "fa53ba0fde361203faac7092d8c646d63c7f6241",
     "origin/manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
   },
   "ultimo_commit_validado": {}
