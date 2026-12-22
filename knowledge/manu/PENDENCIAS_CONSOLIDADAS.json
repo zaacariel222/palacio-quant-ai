@@ -1,0 +1,695 @@
+{
+  "tipo": "pendencias_consolidadas_transferencia_final",
+  "versao": "1.0",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "data_hora_brt": "2026-12-22T09:05:00-03:00",
+  "fonte": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json v1.2 @ origin/manu/knowledge b5c905b",
+  "regras": [
+    "Separar rigorosamente DEFEITO_PROGRAMACAO de LIMITACAO_CIENTIFICA e INCONSISTENCIA_DOCUMENTAL.",
+    "Nunca encerrar pendência apenas por declaração do autor; exigir evidência direta em arquivo, diff ou CI.",
+    "Nunca manter pendências comprovadamente corrigidas classificadas como ABERTA.",
+    "Diferenciar implementação, execução pelo autor, reprodução independente e validação prospectiva.",
+    "Nenhuma inteligência (Claude, Grok, ChatGPT ou Manu) está dispensada de auditoria."
+  ],
+  "reconciliacao_26_para_27": {
+    "pergunta_do_fundador": "26 pendências, 15 abertas e 8 encerradas: quais são as três restantes?",
+    "inventario_v1_1_3809410": {
+      "total": 26,
+      "por_situacao": {
+        "ENCERRADA_COM_EVIDENCIA": 8,
+        "ABERTA": 15,
+        "LIMITACAO_ESTRUTURAL": 2,
+        "EM_ANDAMENTO": 1
+      }
+    },
+    "resposta": "As 3 pendências restantes da v1.1 eram 2 LIMITACAO_ESTRUTURAL (PEND-CLD-006, workflow de sincronização ausente na main, decisão do fundador; PEND-GRK-008, Grok opera sob demanda) e 1 EM_ANDAMENTO (PEND-MNU-003, janela de telemetria de 24 h). 15 ABERTA + 8 ENCERRADA_COM_EVIDENCIA + 2 LIMITACAO_ESTRUTURAL + 1 EM_ANDAMENTO = 26.",
+    "tres_restantes": [
+      "PEND-CLD-006",
+      "PEND-GRK-008",
+      "PEND-MNU-003"
+    ],
+    "acrescimo_v1_2": "PEND-GPT-001 (ChatGPT, pacote mae_mfe_chatgpt/, LIMITACAO_CIENTIFICA, ABERTA) adicionada na v1.2 (b5c905b).",
+    "inventario_v1_2": {
+      "total": 27,
+      "por_situacao": {
+        "ENCERRADA_COM_EVIDENCIA": 8,
+        "ABERTA": 16,
+        "LIMITACAO_ESTRUTURAL": 2,
+        "EM_ANDAMENTO": 1
+      }
+    },
+    "soma_confere": true
+  },
+  "resumo": {
+    "total": 27,
+    "por_situacao": {
+      "ENCERRADA_COM_EVIDENCIA": 8,
+      "ABERTA": 16,
+      "LIMITACAO_ESTRUTURAL": 2,
+      "EM_ANDAMENTO": 1
+    },
+    "por_gravidade": {
+      "ALTA": 6,
+      "MÉDIA": 14,
+      "BAIXA": 5,
+      "CRÍTICA": 1,
+      "INFORMATIVA": 1
+    },
+    "por_tipo": {
+      "DEFEITO_PROGRAMACAO": 4,
+      "INCONSISTENCIA_DOCUMENTAL": 11,
+      "LIMITACAO_CIENTIFICA": 7,
+      "OPERACIONAL": 3,
+      "DIVERGENCIA_CUSTO": 2
+    },
+    "por_responsavel": {
+      "Claude": 11,
+      "Fundador": 1,
+      "Grok": 10,
+      "Manu": 4,
+      "ChatGPT": 1
+    },
+    "nao_encerradas": 19
+  },
+  "indice_por_responsavel": {
+    "Claude": {
+      "ENCERRADA_COM_EVIDENCIA": [
+        "PEND-CLD-001",
+        "PEND-CLD-004",
+        "PEND-CLD-005",
+        "PEND-CLD-007",
+        "PEND-CLD-008",
+        "PEND-CLD-009"
+      ],
+      "ABERTA": [
+        "PEND-CLD-002",
+        "PEND-CLD-003",
+        "PEND-CLD-010",
+        "PEND-CLD-011",
+        "PEND-CLD-012"
+      ]
+    },
+    "Fundador": {
+      "LIMITACAO_ESTRUTURAL": [
+        "PEND-CLD-006"
+      ]
+    },
+    "Grok": {
+      "ENCERRADA_COM_EVIDENCIA": [
+        "PEND-GRK-001"
+      ],
+      "ABERTA": [
+        "PEND-GRK-002",
+        "PEND-GRK-003",
+        "PEND-GRK-004",
+        "PEND-GRK-005",
+        "PEND-GRK-006",
+        "PEND-GRK-007",
+        "PEND-GRK-009",
+        "PEND-GRK-010"
+      ],
+      "LIMITACAO_ESTRUTURAL": [
+        "PEND-GRK-008"
+      ]
+    },
+    "Manu": {
+      "ENCERRADA_COM_EVIDENCIA": [
+        "PEND-MNU-001"
+      ],
+      "ABERTA": [
+        "PEND-MNU-002",
+        "PEND-MNU-004"
+      ],
+      "EM_ANDAMENTO": [
+        "PEND-MNU-003"
+      ]
+    },
+    "ChatGPT": {
+      "ABERTA": [
+        "PEND-GPT-001"
+      ]
+    }
+  },
+  "separacao_defeito_vs_limitacao": {
+    "defeitos_programacao": [
+      "PEND-CLD-001",
+      "PEND-CLD-004",
+      "PEND-CLD-011",
+      "PEND-GRK-009"
+    ],
+    "defeitos_programacao_abertos": [
+      "PEND-CLD-011",
+      "PEND-GRK-009"
+    ],
+    "limitacoes_cientificas": [
+      "PEND-CLD-005",
+      "PEND-CLD-008",
+      "PEND-CLD-009",
+      "PEND-GRK-006",
+      "PEND-MNU-002",
+      "PEND-GRK-010",
+      "PEND-GPT-001"
+    ],
+    "limitacoes_cientificas_abertas": [
+      "PEND-GRK-006",
+      "PEND-MNU-002",
+      "PEND-GRK-010",
+      "PEND-GPT-001"
+    ]
+  },
+  "pendencias_do_fundador": {
+    "exigem_intervencao": [
+      "PEND-CLD-006",
+      "PEND-CLD-010",
+      "PEND-CLD-012",
+      "PEND-MNU-004"
+    ],
+    "decisoes_registradas_22_12": [
+      "E1 mantido SUSPENSO até preço oficial verificável e dry-run",
+      "Claude atua exclusivamente como auditor técnico da Universidade",
+      "Universidade V1 preservada integralmente",
+      "Não reescrever histórico Git sem autorização específica"
+    ]
+  },
+  "pendencias": [
+    {
+      "id": "PEND-CLD-001",
+      "responsavel": "Claude",
+      "origem": "claude/m11-central-conhecimento / .github/workflows/conhecimento-sync.yml",
+      "gravidade": "ALTA",
+      "tipo": "DEFEITO_PROGRAMACAO",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "Workflow conhecimento-sync.yml pulava o job inteiro em commits com [skip-sync] mesmo quando código ou testes mudavam (ex.: aa0c742 e f8b14c6 ficaram skipped no GitHub Actions).",
+      "commit_referencia": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Removido o bloqueio global por [skip-sync] em conhecimento-sync.yml e introduzido gatilho por arquivos relevantes (tools/conhecimento/kc_gatilho.py + tests/test_m11_gatilho.py) em claude/m11-central-conhecimento (6edf5a6/5d654d7) e claude/integracao-m9-m10-m11 (85c49bf/20b5402).",
+      "data_encerramento": "2026-12-22T08:14:48-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Corrigido e verificado em claude/m11-central-conhecimento e claude/integracao-m9-m10-m11."
+      },
+      "natureza": "DEFEITO_PROGRAMACAO",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir somente se o CI voltar a pular job com mudança relevante de código/testes em commit [skip-sync] (evidência: execução do workflow no GitHub Actions)."
+    },
+    {
+      "id": "PEND-CLD-002",
+      "responsavel": "Claude",
+      "origem": "claude/knowledge / knowledge/claude/ESTADO_ATUAL.json e leitura.json",
+      "gravidade": "MÉDIA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "leitura.json e sincronizacao.json divergiam sobre o último commit lido da Manu. Em d31f40d e 20b5402, apesar de existir o recibo 2026-12-22-manu-4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0.json, ESTADO_ATUAL.json ainda registra ultimo_efetivamente_estudado['manu/knowledge'] = '820bc5e3d112b8fa3426aa35390b1c00aaa3b21c'.",
+      "commit_referencia": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Correção autônoma pelo Claude no gerador de ESTADO_ATUAL.json / leitura.json."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando knowledge/claude/ESTADO_ATUAL.json e leitura.json (claude/knowledge) registrarem o mesmo último commit efetivamente estudado de manu/knowledge, com recibo e SHA-256 correspondentes, verificado por terceiro no diff. Declaração do Claude não basta.",
+      "observacao_transferencia": "Em claude/knowledge @ a9df339 (08:56 BRT), ESTADO_ATUAL.json ainda registra ultimo_efetivamente_estudado['manu/knowledge'] = 820bc5e; o próprio Claude classifica como parcial. Permanece ABERTA."
+    },
+    {
+      "id": "PEND-CLD-003",
+      "responsavel": "Claude",
+      "origem": "claude/knowledge / knowledge/ESTADO_ATUAL.md e docs/central/INTEGRACOES_E_LIMITES.md",
+      "gravidade": "MÉDIA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "Contradição antiga saiu, mas em d31f40d/5d654d7/20b5402: (1) ESTADO_ATUAL.md diz 'nenhum estudo de outra branch comprovável' para a Manu apesar de knowledge/manu/leitura.json ter SHA-256; (2) seção do Grok cita f8b14c6 (commit do Claude); (3) INTEGRACOES_E_LIMITES.md ainda afirma que o Grok não tem pasta knowledge/grok/ nem leitura registrada.",
+      "commit_referencia": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Correção autônoma pelo Claude nos scripts de geração do estado e na documentação da central."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando ESTADO_ATUAL.md, INTEGRACOES_E_LIMITES.md e a seção do Grok estiverem coerentes entre si e com os arquivos de leitura (manu/knowledge e knowledge/grok/ existentes e com SHA-256), verificado por leitura direta dos arquivos publicados.",
+      "observacao_transferencia": "Em claude/knowledge @ a9df339 (08:56 BRT), ESTADO_ATUAL.json ainda registra ultimo_efetivamente_estudado['manu/knowledge'] = 820bc5e; o próprio Claude classifica como parcial. Permanece ABERTA."
+    },
+    {
+      "id": "PEND-CLD-004",
+      "responsavel": "Claude",
+      "origem": "claude/integracao-m9-m10-m11 / .gitattributes e tests/test_eol_congelados.py",
+      "gravidade": "MÉDIA",
+      "tipo": "DEFEITO_PROGRAMACAO",
+      "data_identificacao": "2026-12-22T07:47:00-03:00",
+      "evidencia_original": "Arquivos congelados com verificação de hash SHA-256 podiam falhar no Windows com core.autocrlf=true; .gitattributes cobria apenas 3 arquivos.",
+      "commit_referencia": "85c49bffe2814e62505882dc1ece5f7a66fc5cf3",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": ".gitattributes ampliado para 14 linhas fixando eol=lf em *.sha256, config/universidade_cargos.json, protocolos M9/AE/M8/prospectivo e knowledge/**, mais e1_fatorial/.gitattributes (* text eol=lf) e tests/test_eol_congelados.py validando checkout limpo com autocrlf=true em claude/integracao-m9-m10-m11 (20b5402).",
+      "data_encerramento": "2026-12-22T08:14:48-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Corrigido em claude/integracao-m9-m10-m11 (apenas portar para m11 se usada isoladamente)."
+      },
+      "natureza": "DEFEITO_PROGRAMACAO",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir se um checkout com core.autocrlf=true quebrar verificação de hash de arquivo congelado."
+    },
+    {
+      "id": "PEND-CLD-005",
+      "responsavel": "Claude",
+      "origem": "claude/integracao-m9-m10-m11 / M10 McNemar voto cego (Achado A1)",
+      "gravidade": "ALTA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "Relatório M10 publicava apenas McNemar p=0,125 (com fusão de acertos) sem registrar p=0,03125 no voto cego (6×0 sem correção; não significativo sob Holm sobre 5 contrastes).",
+      "commit_referencia": "85c49bffe2814e62505882dc1ece5f7a66fc5cf3",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Adicionado research/homologacao/inteligencia_coletiva/ic_voto_cego_mcnemar.py e nota explícita em docs/homologacao/M9_EVOLUCAO_COGNITIVA.md em claude/integracao-m9-m10-m11 (85c49bf/20b5402).",
+      "data_encerramento": "2026-12-22T08:10:33-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Documentado e reproduzível sem chamadas pagas."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir se relatório voltar a publicar p=0,125 sem o p=0,03125 do voto cego e a correção de Holm."
+    },
+    {
+      "id": "PEND-CLD-006",
+      "responsavel": "Fundador",
+      "origem": "main / .github/workflows/conhecimento-sync.yml (Achado A3)",
+      "gravidade": "MÉDIA",
+      "tipo": "OPERACIONAL",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "O workflow conhecimento-sync.yml não existe na branch main (nem em manu/knowledge ou grok/knowledge), impedindo agendamento cron nativo no GitHub Actions.",
+      "commit_referencia": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
+      "situacao": "LIMITACAO_ESTRUTURAL",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": true,
+        "justificativa": "Nenhum agente pode alterar a branch main; apenas Isaac Ariel pode decidir e aprovar o merge do workflow para main se desejar cron nativo."
+      },
+      "natureza": "OUTRA (OPERACIONAL)",
+      "criterio_objetivo_encerramento": "Limitação estrutural. Fecha somente por decisão do fundador: aprovar (ou recusar) o merge do workflow conhecimento-sync.yml para main, ou aceitar monitoramento externo. Nenhum agente pode alterar main."
+    },
+    {
+      "id": "PEND-CLD-007",
+      "responsavel": "Claude",
+      "origem": "claude/knowledge / knowledge/claude/ESTADO_ATUAL.json (Achado A4)",
+      "gravidade": "BAIXA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "ESTADO_ATUAL.json em f7a06ba registrava timestamp futuro 2026-12-22T03:15:00Z.",
+      "commit_referencia": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Substituído por gerado_em_utc='2026-12-22T11:09:05Z' (anterior aos commits de 11:13:53Z e 11:14:19Z) em 5d654d7, d31f40d e 20b5402.",
+      "data_encerramento": "2026-12-22T08:14:19-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Corrigido e verificado."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir se timestamp interno voltar a ficar no futuro em relação ao commit."
+    },
+    {
+      "id": "PEND-CLD-008",
+      "responsavel": "Claude",
+      "origem": "claude/integracao-m9-m10-m11 / docs/homologacao/M9_EVOLUCAO_COGNITIVA.md (Achado A5)",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "M9 afirmava 'o benefício vem da calculadora' sem significância estatística (3×0, p=0,25 no McNemar exato).",
+      "commit_referencia": "85c49bffe2814e62505882dc1ece5f7a66fc5cf3",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Adicionada seção 'Nota de reconciliação M9/M10 (22/12/2026, achado A5 da Manu)' em docs/homologacao/M9_EVOLUCAO_COGNITIVA.md (85c49bf/20b5402), reconhecendo que era atribuição não demonstrada.",
+      "data_encerramento": "2026-12-22T08:10:33-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Reconciliado com evidência documental."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir se a atribuição 'benefício vem da calculadora' voltar sem teste estatístico adequado."
+    },
+    {
+      "id": "PEND-CLD-009",
+      "responsavel": "Claude",
+      "origem": "claude/e1-fatorial / docs/homologacao/E1_FATORIAL.md",
+      "gravidade": "ALTA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T00:47:00-03:00",
+      "evidencia_original": "Experimento E1 do M10 misturava 3 variáveis no braço B (ordem dos campos, ferramenta calculadora e instrução), impossibilitando atribuição causal.",
+      "commit_referencia": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Reformulado em docs/homologacao/E1_FATORIAL.md e research/homologacao/e1_fatorial/e1f_protocolo.json (SHA-256 f35e0d23...2e7f) com 6 braços (subdesenho fatorial 2×2 A/B/C/BC + instrução D/F), análise pré-especificada (permutação por sinal + Holm) e cálculo exato de poder.",
+      "data_encerramento": "2026-12-22T08:14:09-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Desenho metodológico corrigido e congelado por hash; execução segue aguardando autorização."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Encerrada (desenho). A execução do E1 continua SUSPENSA por decisão do fundador e depende de PEND-CLD-010 e PEND-CLD-011."
+    },
+    {
+      "id": "PEND-CLD-010",
+      "responsavel": "Claude",
+      "origem": "claude/e1-fatorial / config/models.yaml e E1_FATORIAL.md §7",
+      "gravidade": "ALTA",
+      "tipo": "DIVERGENCIA_CUSTO",
+      "data_identificacao": "2026-12-22T08:27:00-03:00",
+      "evidencia_original": "Orçamento do piloto E1 (US$ 0,026 esperado / US$ 0,053 máx) usa config/models.yaml (claude-haiku-5-5 = US$ 0,10 entrada / US$ 0,50 saída por 1M tokens). Matemática confere com o YAML, mas o tarifário real cobrado pela API Anthropic para esse modelo precisa ser validado antes de qualquer execução (se a tarifa real for US$ 1,00/US$ 5,00, o piloto custa US$ 0,261 esperado / US$ 0,525 máx).",
+      "commit_referencia": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT: claude/e1-fatorial sem novos commits desde 3dc949c; tarifa oficial verificável ausente. E1 mantido SUSPENSO. Permanece ABERTA.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": true,
+        "justificativa": "Validar preço real da conta Anthropic para o modelo configurado antes de autorizar chamadas pagas do piloto E1."
+      },
+      "natureza": "OUTRA (DIVERGENCIA_CUSTO)",
+      "criterio_objetivo_encerramento": "Fecha somente com preço oficial verificável da Anthropic para o modelo configurado (página/tabela oficial ou fatura/painel da conta, com data e fonte registrada) e recálculo do orçamento do E1 com essa tarifa. Enquanto isso, E1 permanece SUSPENSO.",
+      "observacao_transferencia": "Nova branch remota claude/e1-dryrun @ b6dbebb (22/12 09:02-09:03 BRT), detectada às ~09:06 BRT: publica e1f_dryrun.py, testes, e1f_preco_verificado.json e docs E1_PRECO_VERIFICADO.md / E1_DRYRUN.md. O Claude declara tarifa oficial US$ 0,10/US$ 0,50 por MTok (platform.claude.com) igual a config/models.yaml, e dry-run com 0 chamadas pagas; também aponta custo máximo conservador ~1,9-2,1x o do protocolo por sobrecarga de ferramenta e bloqueio dos desenhos principais pelo teto diário. Status: DETECTADO, NÃO ESTUDADO INTEGRALMENTE, NÃO REEXECUTADO pela Manu. Permanece ABERTA até verificação independente da fonte oficial e reexecução do dry-run por terceiro. E1 continua SUSPENSO por decisão do fundador."
+    },
+    {
+      "id": "PEND-CLD-011",
+      "responsavel": "Claude",
+      "origem": "claude/e1-fatorial / docs/homologacao/E1_FATORIAL.md §8",
+      "gravidade": "MÉDIA",
+      "tipo": "DEFEITO_PROGRAMACAO",
+      "data_identificacao": "2026-12-22T08:27:00-03:00",
+      "evidencia_original": "O commit 3dc949c prepara protocolo e análise, mas ainda não inclui o script executor com integração à Guarda (pago_t.py), conferência obrigatória de e1f_protocolo.sha256 e isolamento stateless entre braços.",
+      "commit_referencia": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT: claude/e1-fatorial sem novos commits desde 3dc949c; dry-run executável ausente. E1 mantido SUSPENSO. Permanece ABERTA.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Claude pode implementar e testar o executor em modo dry-run (0 chamadas pagas) antes da autorização de execução."
+      },
+      "natureza": "DEFEITO_PROGRAMACAO",
+      "criterio_objetivo_encerramento": "Fecha somente com dry-run funcional: script executor versionado, executado com 0 chamadas pagas, integrado à Guarda de orçamento (pago_t.py), conferindo e1f_protocolo.sha256 e isolando braços, com log/saída da execução e testes reproduzidos por terceiro.",
+      "observacao_transferencia": "Nova branch remota claude/e1-dryrun @ b6dbebb (22/12 09:02-09:03 BRT), detectada às ~09:06 BRT: publica e1f_dryrun.py, testes, e1f_preco_verificado.json e docs E1_PRECO_VERIFICADO.md / E1_DRYRUN.md. O Claude declara tarifa oficial US$ 0,10/US$ 0,50 por MTok (platform.claude.com) igual a config/models.yaml, e dry-run com 0 chamadas pagas; também aponta custo máximo conservador ~1,9-2,1x o do protocolo por sobrecarga de ferramenta e bloqueio dos desenhos principais pelo teto diário. Status: DETECTADO, NÃO ESTUDADO INTEGRALMENTE, NÃO REEXECUTADO pela Manu. Permanece ABERTA até verificação independente da fonte oficial e reexecução do dry-run por terceiro. E1 continua SUSPENSO por decisão do fundador."
+    },
+    {
+      "id": "PEND-CLD-012",
+      "responsavel": "Claude",
+      "origem": "claude/controladoria-financeira / documentos de custo fixo",
+      "gravidade": "MÉDIA",
+      "tipo": "DIVERGENCIA_CUSTO",
+      "data_identificacao": "2026-12-22T07:58:00-03:00",
+      "evidencia_original": "Item de domínio auxiliar não utilizado em produção voltou a ser somado em custos fixos apesar de a fase 24-M registrar que não serve à produção; valor de renovação de infraestrutura registrado diverge da tabela pública vigente de renovação.",
+      "commit_referencia": "5b85d4d9882d667211747af4135a3b8a6209b50a",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": true,
+        "justificativa": "Confirmar valor contratual efetivamente pago na VPS de infraestrutura e se [domínio auxiliar omitido] pertence a outro projeto."
+      },
+      "natureza": "OUTRA (DIVERGENCIA_CUSTO)",
+      "criterio_objetivo_encerramento": "Fecha quando o valor contratual efetivamente pago da infraestrutura e a alocação do item de domínio auxiliar (outro projeto ou Palácio) forem confirmados pelo fundador com documento, e a biblioteca de custos for reconciliada com fc_economia."
+    },
+    {
+      "id": "PEND-GRK-001",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / knowledge/grok/auditorias/AUDITORIA_FORENSE.json",
+      "gravidade": "CRÍTICA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:52:00-03:00",
+      "evidencia_original": "AUDITORIA_FORENSE.json (commit a2b9380) mantém 'dados_429_operacoes': 'NAO_DISPONIVEIS', contradizendo diretamente RETIFICACAO_FORENSE.md (69dd038) e RETIFICACAO_02.md (53a646c) publicadas pelo próprio Grok.",
+      "commit_referencia": "a2b938021288eb238b06baf1d73040a093fcc8fa",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Verificado diretamente em origin/grok/knowledge:knowledge/grok/auditorias/AUDITORIA_FORENSE.json (commit 256432c / consolidado em 6576017, 2026-12-22T08:17:47-03:00): campo alterado para 'dados_429_operacoes': 'DISPONIVEIS', com arquivo='research/fase24/auditoria_24k/OPERACOES_24K.json', chave='operacoes' e n=429.",
+      "data_encerramento": "2026-12-22T08:17:47-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Grok deve atualizar AUDITORIA_FORENSE.json na próxima sessão sob demanda."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Encerrada. Reabrir se AUDITORIA_FORENSE.json voltar a declarar os dados das 429 operações indisponíveis."
+    },
+    {
+      "id": "PEND-GRK-002",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / 23 de 25 arquivos em knowledge/grok/",
+      "gravidade": "ALTA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:47:00-03:00",
+      "evidencia_original": "Reincidencia confirmada ate bcff2be (08:31:10 BRT): 28 de 44 arquivos em knowledge/grok/ contem timestamp interno no futuro em relacao ao commit Git real (ex.: lote 6576017 gravado as 08:17-08:18 BRT com 11:20:00Z; RECONSTRUCAO_CANDLES.md gravado as 08:24:50 BRT com 11:25:00Z; SIMULADOR_EXECUCAO.md gravado as 08:10:34 BRT com 12:00:00Z). Apenas 9 ficaram coerentes por coincidencia de minuto arredondado e 7 nao possuem timestamp. [22/12 08:42 BRT] Reincidencia leve nos commits 67d2428 (11:34:12Z) e b59f3ea (11:34:17Z), ambos registrando 2026-12-22T11:35:00Z (+48s/+43s no futuro).",
+      "commit_referencia": "bcff2be",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Grok deve passar a registrar relógio UTC real no momento da gravação."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando todos os timestamps internos novos em knowledge/grok/ forem <= horário do commit Git correspondente em pelo menos 2 publicações consecutivas, verificado por script (timestamp interno vs committer date)."
+    },
+    {
+      "id": "PEND-GRK-003",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / knowledge/grok/leitura.json",
+      "gravidade": "MÉDIA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T08:02:00-03:00",
+      "evidencia_original": "Reincidencia confirmada em bcff2be (08:31:10 BRT): knowledge/grok/leitura.json foi sobrescrito novamente (restam apenas 3 arquivos examinados), continua preso em claude/integracao-m9-m10-m11@f8b14c6 e nao registra hashes SHA-256.",
+      "commit_referencia": "bcff2be",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Reincidência confirmada em b80b309 (08:47 BRT): leitura.json voltou a sobrescrever histórico acumulado, listando apenas 3 arquivos. Permanece ABERTA.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Grok deve adotar registro append-only com SHA-256 em leitura.json."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando leitura.json do Grok for append-only (histórico acumulado preservado), atualizado além de claude/integracao-m9-m10-m11@f8b14c6 e com SHA-256 dos arquivos lidos, verificado em 2 publicações consecutivas."
+    },
+    {
+      "id": "PEND-GRK-004",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / knowledge/grok/pesquisas/INVENTARIO.json",
+      "gravidade": "MÉDIA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T08:27:00-03:00",
+      "evidencia_original": "knowledge/grok/pesquisas/INVENTARIO.json segue congelado desde 7e8ef13 (07:43:16 BRT), omitindo mais de 40 documentos e scripts publicados ate bcff2be.",
+      "commit_referencia": "bcff2be",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Grok deve atualizar INVENTARIO.json a cada nova publicação."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando knowledge/grok/pesquisas/INVENTARIO.json listar todos os documentos e scripts existentes em knowledge/grok/ (confronto automático por git ls-tree)."
+    },
+    {
+      "id": "PEND-GRK-005",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / AUTOPSIA_429.md e TREND_349.md",
+      "gravidade": "MÉDIA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:52:00-03:00",
+      "evidencia_original": "AUTOPSIA_429.md (5338a11) e TREND_349.md (93eeb1c) ainda afirmam ausência de taxas/slippage/resultado bruto individuais nos 429 registros, sem nota de revogação apontando para RETIFICACAO_02.md (53a646c).",
+      "commit_referencia": "5338a11262425b717df88beeb7a92a0429b65716",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Grok deve adicionar cabeçalho de retificação nos documentos superados preservando o histórico."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando AUTOPSIA_429.md e TREND_349.md tiverem nota de retificação apontando para RETIFICACAO_02.md, preservando o texto original."
+    },
+    {
+      "id": "PEND-GRK-006",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / knowledge/grok/pesquisas/HIPOTESES_INEDITAS.json (H-TREND-02)",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T08:02:00-03:00",
+      "evidencia_original": "H-TREND-02 atribui genericamente perdas às recompras pós-TREND em até 24h, mas a reprodução em OPERACOES_24K.json mostra prejuízo concentrado em <=6h (31 ops, 7 vencedoras, -US$ 138,50) e resultado positivo em >6h..24h (137 ops, 43 vencedoras, +US$ 101,01).",
+      "commit_referencia": "a850022996217cc32143a622782d5fa6c4179db0",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Refinamento metodológico do horizonte de cooldown (<=6h) sem alterar hipóteses originais."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Fecha quando o Grok publicar análise que separe o horizonte <=6h (>6h..24h) das recompras pós-TREND, reproduzível sobre OPERACOES_24K.json, sem alterar a hipótese original H-TREND-02."
+    },
+    {
+      "id": "PEND-GRK-007",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / RELATORIO_INICIAL.md e RELATORIO_COMPLEMENTAR_2026-12-22.md",
+      "gravidade": "BAIXA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:47:00-03:00",
+      "evidencia_original": "Repete p=0,125 no McNemar sem mencionar voto cego (p=0,03125), não cita a fonte Coin Metrics (SplyExNtv) já registrada pela Manu em H-20261221-02 e não identificou a mistura de variáveis no E1 original.",
+      "commit_referencia": "91acf94651494288b2f437e06416cac3675381ca",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Atualizável pelo Grok ao ler manu/knowledge e claude/e1-fatorial."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha quando o Grok registrar o p=0,03125 do voto cego, a fonte Coin Metrics (SplyExNtv) de H-20261221-02 e a reformulação fatorial do E1."
+    },
+    {
+      "id": "PEND-GRK-008",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / PROCEDIMENTO_INICIALIZACAO.md",
+      "gravidade": "INFORMATIVA",
+      "tipo": "OPERACIONAL",
+      "data_identificacao": "2026-12-22T07:47:00-03:00",
+      "evidencia_original": "Grok opera sob demanda sem monitoramento recorrente automático, o que introduz latência dependente de acionamento humano.",
+      "commit_referencia": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+      "situacao": "LIMITACAO_ESTRUTURAL",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Comportamento documentado no PROTOCOLO_GROK_SOB_DEMANDA.md."
+      },
+      "natureza": "OUTRA (OPERACIONAL)",
+      "criterio_objetivo_encerramento": "Limitação estrutural (operação sob demanda). Não é defeito; só muda se o fundador definir outro modo de operação para o Grok."
+    },
+    {
+      "id": "PEND-MNU-001",
+      "responsavel": "Manu",
+      "origem": "manu/knowledge / Relatório Diário 22/12/2026",
+      "gravidade": "BAIXA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:45:00-03:00",
+      "evidencia_original": "Versão inicial do relatório diário de 22/12 atribuiu mínima do BTC de US$ 44.422,60 à madrugada de 22/12 (ocorreu em 21/12 17:25 BRT), misturou 13 corretoras de valores de Hong Kong com corretoras cripto e trouxe 6 itens sem link direto e 1 link 404.",
+      "commit_referencia": "d7efef45aaf600af86f51646a31c483a230255a6",
+      "situacao": "ENCERRADA_COM_EVIDENCIA",
+      "evidencia_correcao": "Auditoria individual dos 29 itens publicada em manu/knowledge (commit d7efef4) e Canvas atualizado com link direto, horário da informação, horário da consulta e limitações em cada item.",
+      "data_encerramento": "2026-12-22T07:51:00-03:00",
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Corrigido e auditado."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Encerrada."
+    },
+    {
+      "id": "PEND-MNU-002",
+      "responsavel": "Manu",
+      "origem": "manu/knowledge / knowledge/manu/hipoteses/hipoteses.json (H-20261221-02)",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T07:51:00-03:00",
+      "evidencia_original": "Coin Metrics Community API (SplyExNtv) é hoje a única fonte pública, gratuita e auditável adequada para reservas agregadas de BTC em corretoras (DefiLlama exclui Kraken/Coinbase/Upbit/Bithumb/Deribit; Bitbo 404; CoinGlass 500; CryptoQuant exige chave).",
+      "commit_referencia": "d7efef45aaf600af86f51646a31c483a230255a6",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Manu segue buscando segunda fonte pública gratuita sem substituir reservas por proxies inválidos."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Fecha quando houver segunda fonte pública, gratuita e auditável de reservas agregadas de BTC em corretoras, registrada antes do desfecho; nunca substituir reservas por fluxo líquido, volume, corretora única ou preço."
+    },
+    {
+      "id": "PEND-MNU-003",
+      "responsavel": "Manu",
+      "origem": "manu/knowledge / knowledge/manu/sincronizacao/telemetria_autonomia_24h.json",
+      "gravidade": "BAIXA",
+      "tipo": "OPERACIONAL",
+      "data_identificacao": "2026-12-22T07:47:00-03:00",
+      "evidencia_original": "Janela de observação de 24h (22/12 07:43 BRT -> 23/12 07:43 BRT) em andamento; métricas consolidadas e auditoria de eventos perdidos contra o histórico real do GitHub serão computadas ao final da janela.",
+      "commit_referencia": "0b184dbfa58a7e4d594d5778d280e6a74fed9340",
+      "situacao": "EM_ANDAMENTO",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Consolidada automaticamente após 23/12/2026 07:43 BRT."
+      },
+      "natureza": "OUTRA (OPERACIONAL)",
+      "criterio_objetivo_encerramento": "Fecha com a consolidação das métricas de 24 h após 23/12/2026 07:43 BRT, confrontadas com o histórico real do GitHub. Com as rotinas da Manu pausadas, a janela de 22/12 08:43 BRT a 23/12 07:43 BRT fica sem observação contínua da Manu; o sucessor deve declarar essa lacuna."
+    },
+    {
+      "id": "PEND-MNU-004",
+      "responsavel": "Manu",
+      "origem": "store privado / Biblioteca Histórica Versão A (EVT-002 e campo categoria)",
+      "gravidade": "BAIXA",
+      "tipo": "INCONSISTENCIA_DOCUMENTAL",
+      "data_identificacao": "2026-12-22T07:40:00-03:00",
+      "evidencia_original": "Quebra menor de parêntese em ativos_afetados do EVT-002 consolidado; campo categoria presente na Versão A privada permite inferir caso contrário em 3 categorias se entregue sem remoção.",
+      "commit_referencia": "privado_fora_github",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": true,
+        "justificativa": "Aguarda decisão de Isaac Ariel sobre gerar cópia cega sem o campo categoria antes da entrega privada ao Claude."
+      },
+      "natureza": "OUTRA (INCONSISTENCIA_DOCUMENTAL)",
+      "criterio_objetivo_encerramento": "Fecha por decisão do fundador sobre a versão cega (sem categoria/competencia) e pela correção do parêntese em EVT-002 numa versão nova, preservando a V1 intacta."
+    },
+    {
+      "id": "PEND-GRK-009",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / knowledge/grok/pesquisas/calcular_mae_mfe.py",
+      "gravidade": "ALTA",
+      "tipo": "DEFEITO_PROGRAMACAO",
+      "data_identificacao": "2026-12-22T08:31:00-03:00",
+      "evidencia_original": "Versao original (0a80abd) era stub retornando None. Apos tentativa de correcao (8703566) e autodeclaracao 'SCRIPTS_MAE_MFE_CORRIGIDOS' (d6bf563), teste independente da Manu sobre OPERACOES_24K.json comprovou que calcular_mae_mfe() segue retornando {'mae': None, 'mfe': None, 'status': 'janela_invalida'} para 429/429 operacoes (100% vazios) por procurar ts_entrada_ms/ts_saida_ms em vez das chaves reais 'entrada'/'saida' (ISO string), alem de nao possuir CLI executavel nem validar lacunas internas na janela. [22/12 08:42 BRT] Em 67d2428 (RECALCULO_MAE_MFE.md), Grok reiterou que os scripts estao 'corrigidos' sem alterar calcular_mae_mfe.py desde 8703566; autodeclaracao rejeitada, pendencia mantida ABERTA.",
+      "commit_referencia": "8703566",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Reverificado em 22/12/2026 08:50 BRT até commit b80b309: calcular_mae_mfe.py permanece inalterado desde 8703566 e continua retornando None em 429/429 operações. Permanece ABERTA.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Correcao autonoma pelo Grok na proxima sessao, validada obrigatoriamente por execucao real sobre OPERACOES_24K.json."
+      },
+      "natureza": "DEFEITO_PROGRAMACAO",
+      "criterio_objetivo_encerramento": "Fecha SOMENTE com execução real comprovada: calcular_mae_mfe.py alterado (blob diferente de bc3b4549), executado sobre OPERACOES_24K.json por terceiro, produzindo MAE/MFE numéricos para 429/429 operações (0 None), com saída publicada e reproduzida de forma independente. Autodeclaração 'scripts corrigidos' não encerra.",
+      "observacao_transferencia": "Reconferido em 22/12 ~09:05 BRT: blob de knowledge/grok/pesquisas/calcular_mae_mfe.py em grok/knowledge @ b80b309 é idêntico ao de 8703566 (bc3b4549). Permanece ABERTA / DEFEITO_NAO_CORRIGIDO."
+    },
+    {
+      "id": "PEND-GRK-010",
+      "responsavel": "Grok",
+      "origem": "grok/knowledge / AUDITORIA_MAE_MFE_GESTOR.md e reconstruir_candles.py",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T08:37:00-03:00",
+      "evidencia_original": "AUDITORIA_MAE_MFE_GESTOR.md (8ae186c) reconhece nao ter recalculado os numeros do gestor (297/229/168 e 33/19); calcular_mae_mfe.py nao calcula preco liquido de custos nem fechamento horario acima dos custos; e reconstruir_candles.py cobre 32.784 candles teoricos (2025-02-01..2026-12-15) em 1.366 downloads diarios sequenciais vs. 34.272 candles / 76 arquivos usados pelo gestor. [22/12 08:42 BRT] Gestor publicou pacote ChatGPT em knowledge/grok/auditorias/mae_mfe_chatgpt/ (verificar_429.py, recalculado_429.csv, RESULTADO_429.md em 847c2c1/991c79f/1ee6d72). Manu validou 100% da consistencia aritmetica interna do CSV (429 ops: 131 ganhos, 298 perdas, 168 fechamentos positivos, total -743.51 -> -621.86), mas o proprio documento ressalva nao ser replicacao por terceiro nem execucao dos scripts do Grok. Reproducao independente sobre os 76 ZIPs brutos da Binance Vision permanece pendente.",
+      "commit_referencia": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+      "situacao": "ABERTA",
+      "evidencia_correcao": null,
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": {
+        "necessaria": false,
+        "justificativa": "Alinhar protocolo de reproducao independente com o CSV/metodo do gestor antes de aceitar conclusoes de trajetoria."
+      },
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Fecha quando houver cálculo reproduzível de preço líquido de custos e fechamento horário acima dos custos (297/229/168 e 33/19) com protocolo alinhado ao método do gestor, reproduzido por terceiro sobre os 76 ZIPs da Binance Vision. A reprodução do Claude (claude/mae-mfe-vision @ 9a38791) foi detectada em 22/12 08:59 BRT mas ainda não foi reexecutada pela Manu."
+    },
+    {
+      "id": "PEND-GPT-001",
+      "responsavel": "ChatGPT",
+      "origem": "grok/knowledge / knowledge/grok/auditorias/mae_mfe_chatgpt/ (847c2c1, 991c79f, 1ee6d72)",
+      "gravidade": "MÉDIA",
+      "tipo": "LIMITACAO_CIENTIFICA",
+      "data_identificacao": "2026-12-22T09:00:00-03:00",
+      "evidencia_original": "Pacote mae_mfe_chatgpt/ está implementado e executado pelo autor, com consistência interna 429/429 e spot-check independente de Manu em 1/76 ZIP bruto (BTCUSDT-1h-2025-03.zip, 10/10 ops OK), mas ainda carece de reprodução independente integral sobre todos os 76 ZIPs brutos da Binance Vision (34.272 velas) e de validação prospectiva causal (cenário -US$ 743,51 -> -US$ 621,86 é diagnóstico retrospectivo com execução idealizada e 190 pares sobrepostos).",
+      "commit_referencia": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+      "situacao": "ABERTA",
+      "evidencia_correcao": "Pendente de reprodução independente integral dos 76 ZIPs brutos por terceiro e de eventual desenho causal pré-registrado fora da amostra.",
+      "data_encerramento": null,
+      "necessidade_intervencao_fundador": false,
+      "natureza": "LIMITACAO_CIENTIFICA",
+      "criterio_objetivo_encerramento": "Fecha quando um terceiro reproduzir integralmente os 76 ZIPs brutos da Binance Vision com checksum oficial e reconciliar 429/429 com o pacote do gestor, e houver validação prospectiva pré-registrada fora da amostra para qualquer regra de saída. Claude publicou claude/mae-mfe-vision @ 9a38791 (declara 76/76 ZIPs com checksum e concordância com recalculado_429.csv; congela hash antes de abrir a pasta do gestor). Status: DETECTADO E LIDO PARCIALMENTE (documentação), NÃO REEXECUTADO pela Manu; não encerra a pendência até reexecução independente por outra parte e conferência contra o CSV original do gestor (Palacio_MAE_MFE_429.csv, não publicado)."
+    }
+  ],
+  "commits_detectados_apos_preparacao": {
+    "claude/e1-dryrun": "b6dbebb (novo)",
+    "grok/knowledge": "90a3ea5 (handoff do Grok; calcular_mae_mfe.py inalterado, blob bc3b4549)"
+  }
+}

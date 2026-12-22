@@ -1,0 +1,102 @@
+{
+  "tipo": "controladoria_final_transferencia",
+  "versao": "1.0",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "data_hora_brt": "2026-12-22T09:05:00-03:00",
+  "classificacao_documento": "PÚBLICO SANITIZADO — sem nomes, domínios ou valores contratuais individualizados de outros projetos; detalhamento privado no store da Manu (palacio-quant-ai/custos/privado/)",
+  "fontes": [
+    "knowledge/manu/pesquisas/custos/custo_mensal_incremental_real_2026-12-22.json (48b3959)",
+    "knowledge/manu/pesquisas/custos/correcao_contabil_v3_2026-12-22.md (63eea08/4b139f0)",
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_v3_2026-12-22.json"
+  ],
+  "regra_fundamental": "Separar rigorosamente os 9 conceitos. Nunca somar reclassificação contábil (R$ 141,41/mês) com economia potencial (até R$ 128,98/mês). Nunca tratar consumo medido internamente (US$ 0,6027) como pagamento sem fatura do fornecedor. Nunca considerar economia realizada sem comprovante.",
+  "nove_conceitos": {
+    "1_economia_efetivamente_realizada": {
+      "valor": "R$ 0,00",
+      "evidencia": "nenhum comprovante"
+    },
+    "2_economia_potencial": {
+      "valor": "até R$ 128,98/mês",
+      "natureza": "depende de decisões do fundador antes das renovações de 14/01/2027; não realizada"
+    },
+    "3_reclassificacao_contabil": {
+      "valor": "R$ 141,41/mês",
+      "natureza": "agregado de itens de outros projetos retirados do centro de custo do Palácio; não é custo do Palácio e não é economia"
+    },
+    "4_despesa_contratada": {
+      "valor": "infraestrutura principal já contratada (compartilhada) + domínio .com.br de produção (valor NÃO VERIFICADO)",
+      "natureza": "contratado não significa pago comprovado nem incremental; valores individualizados apenas no registro privado"
+    },
+    "5_despesa_paga": {
+      "valor": "R$ 0,00 / US$ 0,00 auditado",
+      "evidencia": "nenhuma fatura ou recibo auditado"
+    },
+    "6_consumo_medido_internamente": {
+      "valor": "US$ 0,6027",
+      "evidencia": "tabela ai_calls, acumulado 15–18/12/2026; não é pagamento"
+    },
+    "7_cobranca_confirmada_pelo_fornecedor": {
+      "valor": "US$ 0,00",
+      "evidencia": "sem fatura da Anthropic confirmada"
+    },
+    "8_custo_compartilhado": {
+      "itens": "infraestrutura principal (VPS já contratada; preço público de renovação R$ 77,99/mês) e editor front-end em plano compartilhado (NÃO VERIFICADO)",
+      "rateio": "sem rateio aprovado",
+      "tratamento": "não somado ao incremental"
+    },
+    "9_custo_incremental": {
+      "cenario_A": "R$ 0,00/mês",
+      "cenario_B": "estimado US$ 1,50–2,70/mês (até US$ 4,50/mês)"
+    }
+  },
+  "custo_mensal_incremental_real_indispensavel": {
+    "cenario_A": {
+      "descricao": "operação atual em validação/paper, sem novas contratações e sem chamadas de IA",
+      "valor": "R$ 0,00/mês"
+    },
+    "cenario_B": {
+      "descricao": "mínimo indispensável com IA sob demanda",
+      "estimado": "US$ 1,50–2,70/mês",
+      "teto_observado_media_4_dias": "até US$ 4,50/mês",
+      "teto_politica": "US$ 5,00/mês",
+      "confirmado_por_fatura": "US$ 0,00",
+      "natureza": "ESTIMATIVA"
+    },
+    "custos_estimados": "IA: US$ 1,50–2,70/mês em regime; até US$ 4,50/mês; teto US$ 5,00/mês",
+    "custos_efetivamente_pagos_auditados": "R$ 0,00 / US$ 0,00"
+  },
+  "prazos_operacionais": [
+    {
+      "prazo_brt": "23/12/2026 07:43",
+      "item": "fim da janela de telemetria de 24 h (PEND-MNU-003) — observação contínua interrompida pela pausa das rotinas"
+    },
+    {
+      "prazo_brt": "23/12/2026 00:00",
+      "item": "prazo de avaliação de H-20261221-03"
+    },
+    {
+      "prazo_brt": "23/12/2026 18:54",
+      "item": "prazo de avaliação de H-20261221-02"
+    },
+    {
+      "prazo_brt": "26/12/2026 02:00",
+      "item": "prazo de avaliação de H-20261221-01"
+    },
+    {
+      "prazo_brt": "05/01/2027 07:00",
+      "item": "prazo de avaliação de H-20261221-04"
+    },
+    {
+      "prazo_brt": "14/01/2027",
+      "item": "renovações de infraestrutura — decidir antes sobre economia potencial"
+    }
+  ],
+  "limitacoes": [
+    "Nenhuma fatura, recibo ou painel privado foi acessado.",
+    "Valor do domínio .com.br de produção NÃO VERIFICADO.",
+    "Sem critério de rateio aprovado para custos compartilhados.",
+    "Projeção de IA depende do regime de uso e da tarifa real do fornecedor (PEND-CLD-010 aberta).",
+    "Câmbio usado em conversões anteriores segue NÃO VERIFICADO segundo o Claude (PEND-CLD-012)."
+  ],
+  "despesas_desta_entrega": "R$ 0,00"
+}

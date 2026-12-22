@@ -147,5 +147,34 @@
     "fontes_primarias_http200": 21,
     "custo_incremental_brl": 0,
     "arquivo": "knowledge/manu/pesquisas/inteligencia_competitiva_avaliacao_ia_2026-12-22.json"
+  },
+  "status_ciclo": "TRANSFERENCIA_CONCLUIDA_ROTINAS_PAUSADAS",
+  "transferencia_final": {
+    "data_hora_brt": "2026-12-22T09:05:00-03:00",
+    "motivo": "Missão Final de Transferência e Economia de Recursos (Isaac Ariel, 22/12/2026)",
+    "documentos": [
+      "knowledge/manu/HANDOFF_FINAL_MANU.md",
+      "knowledge/manu/MAPA_DE_CONHECIMENTO.md",
+      "knowledge/manu/PENDENCIAS_CONSOLIDADAS.json",
+      "knowledge/manu/CONTROLADORIA_FINAL.json",
+      "knowledge/manu/AUDITORIA_FINAL.md",
+      "knowledge/manu/PROXIMAS_ACOES_CLAUDE.md"
+    ],
+    "rotinas": {
+      "relatorio_diario_0700_brt": "PAUSA_DETERMINADA_PELA_DIRETIVA — consumo da franquia não determinável; execução da pausa cabe ao agente principal (este executor não acessa o painel de rotinas); configurações e históricos preservados",
+      "monitor_github": "PAUSA_DETERMINADA_PELA_DIRETIVA — idem"
+    },
+    "sucessor": "Claude Code",
+    "commits_detectados_apos_ultimo_registro": {
+      "claude/knowledge": "a9df339",
+      "claude/m11-central-conhecimento": "396087f",
+      "claude/mae-mfe-replay": "47aac4b (detectado, não estudado)",
+      "claude/mae-mfe-vision": "9a38791 (documentação lida; não reexecutado)",
+      "grok/knowledge": "90a3ea5 (handoff do Grok detectado, não estudado)",
+      "claude/e1-dryrun": "b6dbebb (detectado ~09:06 BRT, não estudado integralmente)"
+    },
+    "telemetria_24h": "PARCIAL — 88 commits únicos não-Manu na janela até ~09:03 BRT (79 registrados + 9 posteriores); janela encerra 23/12/2026 07:43 BRT",
+    "universidade": "V1 preservada integralmente (privada); V2 não concluída; protocolo para o Claude em AUDITORIA_FINAL.md",
+    "nota_status": "O rótulo registra a determinação da diretiva; a pausa efetiva das rotinas não foi verificada por este executor."
   }
 }
