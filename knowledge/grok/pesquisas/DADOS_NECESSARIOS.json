@@ -1,0 +1,17 @@
+{
+  "indispensaveis": [
+    "sinais_individuais_por_agente_no_momento_da_decisao",
+    "preco_referencia_e_spread_no_momento",
+    "motivo_de_abstencao_quando_nao_opera",
+    "regime_causal_no_momento_da_entrada",
+    "custo_estimado_vs_realizado"
+  ],
+  "uteis_mas_nao_indispensaveis": [
+    "profundidade_do_livro_no_momento",
+    "latencia_de_execucao",
+    "divergencias_entre_agentes"
+  ],
+  "complexidade_desnecessaria_atual": [
+    "registro_completo_de_todos_os_24_agentes_em_toda_decisao_sem_ablacao_previa"
+  ]
+}
