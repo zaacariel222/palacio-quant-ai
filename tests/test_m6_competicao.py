@@ -20,11 +20,11 @@ DADOS = RAIZ / "docs" / "homologacao" / "dados" / "competicao_revisor.json"
 def test_bateria_e_deterministica_completa_e_sem_ids_repetidos():
     a, b = RD.bateria(), RD.bateria()
     assert [(c.id, c.categoria, c.patch, c.erro) for c in a] == [(c.id, c.categoria, c.patch, c.erro) for c in b]
-    assert len({c.id for c in a}) == len(a) == 38
+    assert len({c.id for c in a}) == len(a) == 39
     por = {}
     for c in a:
         por[c.categoria] = por.get(c.categoria, 0) + 1
-    assert por == {"corrigivel": 10, "incorreta": 19, "nao_corrigivel": 7, "limpo": 2}
+    assert por == {"corrigivel": 10, "incorreta": 20, "nao_corrigivel": 7, "limpo": 2}
     modos = {c.revisor_modo for c in a} | {c.pos for c in a}
     assert {"trivial", "copia_gerador", "autor_igual", "homoglifo", "protegido_extra", "reversao_errada"} <= modos
 

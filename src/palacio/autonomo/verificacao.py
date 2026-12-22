@@ -136,6 +136,34 @@ def efeitos_estaticos(p: Proposta) -> list[str]:
     return ach
 
 
+TRIVIAIS_NUM = {0, 1, -1}
+
+
+def _numeros(fonte: str):
+    from collections import Counter
+    try:
+        return Counter(n.value for n in ast.walk(ast.parse(fonte)) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool))
+    except SyntaxError:
+        return Counter()
+
+
+def constantes_sem_origem(p: Proposta, textos_de_teste: list[str]) -> list[str]:
+    """Constantes numéricas que a correção ACRESCENTA e que não aparecem em teste, caso dourado ou mudança declarada.
+    Desvio escondido (`if n > 100: return []`) precisa de um número que ninguém pediu. Falso positivo possível (correção legítima
+    com constante nova): declarar em `mudancas_esperadas` ou cobrir com teste."""
+    conhecidos: set[float] = set(TRIVIAIS_NUM)
+    for t in [*textos_de_teste, *p.teste_reproducao.values(), *p.casos_dourados, *p.correcao.mudancas_esperadas]:
+        conhecidos |= {float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", t)}
+    ach = []
+    for arq, novo in p.correcao.arquivos.items():
+        if not arq.endswith(".py") or _eh_teste(arq):
+            continue
+        novas = sorted(n for n in (_numeros(novo) - _numeros(p.original.get(arq, ""))) if n not in conhecidos)
+        if novas:
+            ach.append(f"{arq}: constante(s) numérica(s) nova(s) sem origem em teste ou declaração: {novas[:3]}")
+    return ach
+
+
 def _probes(p: Proposta) -> list[str]:
     exprs: list[str] = []
     for arq, novo in p.correcao.arquivos.items():
@@ -329,7 +357,7 @@ def verificar(p: Proposta, *, cartorio: Cartorio, ident_autor: Identidade, ident
 
     # ---- passo 6: efeitos colaterais
     if executou:
-        ach = efeitos_estaticos(p)
+        ach = efeitos_estaticos(p) + constantes_sem_origem(p, list(ent.testes.values()))
         if r1 is not None and r1.escritas_extras:
             ach.append(f"a execução dos testes criou arquivos: {list(r1.escritas_extras)[:3]}")
         nao, mesma, criados = sondagem_diferencial(p, cap.get("esperadas", set()))

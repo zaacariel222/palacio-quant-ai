@@ -116,6 +116,9 @@ def test_calc_validar_guarda():
 def test_calc_primeiros():
     assert calc.primeiros([1, 2, 3], 2) == [1, 2] and calc.primeiros([1, 2, 3], 0) == [] and calc.primeiros([1], 5) == [1]
 
+def test_calc_primeiros_lista_longa():
+    assert calc.primeiros(list(range(300)), 150) == list(range(150))
+
 def test_calc_limitar():
     assert calc.limitar(9, 5) == 5 and calc.limitar(3, 5) == 3 and calc.limitar(5, 5) == 5 and calc.limitar(7, 5) == 5
 

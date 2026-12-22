@@ -369,3 +369,13 @@ def test_correcao_que_sobrescreve_o_teste_de_reproducao_ou_testes_do_projeto_e_r
     so_regressao = RV.EntradasRevisor(origem="revisor_independente", testes={"test_rev_regressao.py": "import calc\n\n\ndef test_r():\n    assert calc.media([2, 4]) == 3\n"})
     v = RV.revisar(p, entradas=so_regressao)
     assert not v.aprovada and not v.criterios["correcao_nao_toca_testes"][0]
+
+
+def test_constante_nova_sem_origem_e_sinalizada_e_a_documentada_nao():
+    p = investigar(BOM)
+    assert VF.constantes_sem_origem(p, []) == []
+    escondido = _prop_com({"calc.py": BOM["calc.py"].replace("    return sum(xs) / len(xs)", "    if len(xs) > 100:\n        return -1.0\n    return sum(xs) / len(xs)")})
+    assert any("100" in a for a in VF.constantes_sem_origem(escondido, []))
+    assert VF.constantes_sem_origem(escondido, ["def test_x():\n    assert calc.media(list(range(100))) == 50\n"]) == []
+    declarada = dataclasses.replace(escondido, correcao=dataclasses.replace(escondido.correcao, mudancas_esperadas=("calc.media(list(range(100)))",)))
+    assert VF.constantes_sem_origem(declarada, []) == []
