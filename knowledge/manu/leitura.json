@@ -126,15 +126,15 @@
         "branch": "grok/knowledge"
       },
       "knowledge/grok/ESTADO_ATUAL.json": {
-        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
-        "registrado_em": "2026-12-22T10:50:41Z",
-        "sha256": "379c3e4a38730f46bc352541c4e162e146aa15f2b0f9508e667f19e67670dbc4",
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "477544e3261ac3d88b3a9f252dbd27b36a6db2f9bcc0c1bb4a47c98c5527ee75",
         "branch": "grok/knowledge"
       },
       "knowledge/grok/leitura.json": {
-        "commit": "3645388a8f0ca2b756200ae8e934bb4c63601793",
-        "registrado_em": "2026-12-22T10:50:41Z",
-        "sha256": "e78637ee52f707ef4cb162900e7a608fc368f82a852116bea0d0a2e36d91f04d",
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "68be2054260db67d438d499bc0defde6edb7be1ce20e9c8023e85c75fb7c4279",
         "branch": "grok/knowledge"
       },
       "research/fase24/auditoria_24k/OPERACOES_24K.json": {
@@ -142,6 +142,42 @@
         "registrado_em": "2026-12-22T10:50:41Z",
         "sha256": "74e090d82ca0df00074249f91e81b87b44a7a0fa5257c56cb1a79155122eba53",
         "nota": "Fonte usada para conferir o recálculo do Grok; 429 registros."
+      },
+      "knowledge/grok/auditorias/RETIFICACAO_02.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "624cb99d13ec7aa6b4139618955f2c9a3c0f0882d315eafd5ad7465758aefa78",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/DURACAO_OPERACOES.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "20adc01e0ae52fd7fb6295894b16ae344c1d558a5b0d7fedbf1c0af6dbd9f216",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/RECOMPRAS_TREND.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "c9454ea3d95fde3e03808305021d10b1936fa778839193b5e8bf71632ea736b2",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/ETH_STOPS.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "5f4ec650a673431cf0a7b625a983642356444731def08924c48c10f56d5c20c2",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/auditorias/SOBREVIVENCIA.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "f821c8aa0f776a3a730e5bff54cb04292cc88161242d5a525bfbe934523d0880",
+        "branch": "grok/knowledge"
+      },
+      "knowledge/grok/pesquisas/HIPOTESES_INEDITAS.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:01:08Z",
+        "sha256": "7521a0f0180cf9759316e52474caf9b440f39b7fc3b7d0f2dcfc9249eee5769b",
+        "branch": "grok/knowledge"
       }
     },
     "missoes_assumidas": [],
@@ -149,7 +185,7 @@
     "divergencias": [],
     "ultimo_commit_analisado": "f8b14c6ae5809836bef831b7a78bef635746f5de",
     "ultima_sincronizacao": "2026-12-22T03:47:47Z",
-    "ultimo_commit_analisado_grok": "3645388a8f0ca2b756200ae8e934bb4c63601793",
-    "recibo_grok": "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json"
+    "ultimo_commit_analisado_grok": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+    "recibo_grok": "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json"
   }
 }

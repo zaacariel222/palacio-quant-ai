@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T10:50:41Z",
-  "ultima_sincronizacao_brt": "2026-12-22T07:50:41-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T11:01:08Z",
+  "ultima_sincronizacao_brt": "2026-12-22T08:01:08-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -83,15 +83,16 @@
       "resumo": "Volta conferida pelo Claude; suíte Linux: 2129 aprovados, 0 falhas. Código integrado não auditado."
     },
     "grok/knowledge": {
-      "sha": "3645388a8f0ca2b756200ae8e934bb4c63601793",
-      "data_commit_utc": "2026-12-22T10:50:22Z",
-      "data_commit_brt": "2026-12-22T07:50:22-03:00",
+      "sha": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "data_commit_utc": "2026-12-22T10:55:03Z",
+      "data_commit_brt": "2026-12-22T07:55:03-03:00",
       "status": "ESTUDADO",
       "commits_anteriores_estudados": [
-        "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9"
+        "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+        "3645388a8f0ca2b756200ae8e934bb4c63601793"
       ],
-      "resumo": "Auditoria forense, retificação (dados das 429 operações estavam em OPERACOES_24K.json), autópsia, TREND, stops e viabilidade com capital reduzido. Recibo em knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json.",
-      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json"
+      "resumo": "Segunda retificação (campos individuais de bruto, taxas e deslize preenchidos, confirmado), duração das operações, recompras após TREND, stops ETH vs BTC, sobrevivência e 3 hipóteses propostas. Números conferidos em OPERACOES_24K.json. Recibo em knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json.",
+      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json"
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -139,5 +140,5 @@
     "leitura_da_resposta": "knowledge/manu/leitura.json",
     "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
   },
-  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json"
+  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json"
 }
