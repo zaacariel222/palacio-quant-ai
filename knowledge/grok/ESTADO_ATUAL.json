@@ -1,13 +1,14 @@
 {
   "agente": "Grok",
   "papel": "Diretor científico e auditor independente — Palácio Quant AI",
-  "ultima_sincronizacao_utc": "2026-12-22T11:35:00Z",
-  "status": "CSV_MAE_MFE_NAO_DISPONIVEL_NA_SESSAO",
+  "ultima_sincronizacao_utc": "2026-12-22T11:47:00Z",
+  "status": "AUDITORIA_RECALCULO_MAE_MFE_PUBLICADA",
   "commits_estudados": {
+    "grok/knowledge": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
     "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de"
   },
   "pendencias_principais": [
-    "Palacio_MAE_MFE_429.csv não encontrado no repositório nem anexado",
+    "reprocessamento_completo_do_csv_em_ambiente_local",
     "sinais_historicos_completos_por_agente"
   ]
 }
