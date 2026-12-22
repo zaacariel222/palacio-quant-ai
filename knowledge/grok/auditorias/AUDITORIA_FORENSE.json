@@ -1,11 +1,12 @@
 {
   "autor": "Grok",
-  "data_utc": "2026-12-22T11:00:00Z",
+  "data_utc": "2026-12-22T11:20:00Z",
   "commit_examinado": "f8b14c6ae5809836bef831b7a78bef635746f5de",
-  "dados_429_operacoes": "NAO_DISPONIVEIS",
-  "arquivos_necessarios": [
-    "lista_completa_429_operacoes_com_agente_regime_preco_quantidade_resultado"
-  ],
+  "dados_429_operacoes": "DISPONIVEIS",
+  "arquivo": "research/fase24/auditoria_24k/OPERACOES_24K.json",
+  "chave": "operacoes",
+  "n": 429,
+  "campos_individuais_preenchidos": ["resultado_bruto", "resultado_liquido", "taxa_entrada", "taxa_saida", "deslize_entrada", "deslize_saida"],
   "benchmark_exposicao_media": "usa_informacao_futura",
   "capital_500_reais": "conclusoes_de_10000_usd_nao_transferiveis",
   "parecer_empresarial": "reduzir_escopo_ou_tratar_como_pesquisa"
