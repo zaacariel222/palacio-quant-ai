@@ -1,0 +1,84 @@
+{
+ "fonte": "livro 24-T (fora do repositório), chamadas concluídas por uso devolvido pela API",
+ "chamadas_concluidas": 1170,
+ "custo_total_concluidas_usd": 0.174846,
+ "custo_total_do_livro_com_reservas_usd": 0.353667,
+ "linhas_do_livro": 1630,
+ "entrada_media": 533.5,
+ "saida_media": 192.2,
+ "custo_medio_por_chamada_usd": 0.0001494,
+ "por_dimensao": {
+  "instrucoes": {
+   "chamadas": 90,
+   "entrada_media": 499.7,
+   "saida_media": 150.5,
+   "custo_medio_usd": 0.0001252
+  },
+  "contexto": {
+   "chamadas": 90,
+   "entrada_media": 656.2,
+   "saida_media": 537.1,
+   "custo_medio_usd": 0.0003342
+  },
+  "matematica": {
+   "chamadas": 90,
+   "entrada_media": 503.2,
+   "saida_media": 311.1,
+   "custo_medio_usd": 0.0002059
+  },
+  "contradicao": {
+   "chamadas": 90,
+   "entrada_media": 539.5,
+   "saida_media": 126.7,
+   "custo_medio_usd": 0.0001173
+  },
+  "evidencia_insuficiente": {
+   "chamadas": 90,
+   "entrada_media": 484.7,
+   "saida_media": 93.5,
+   "custo_medio_usd": 9.52e-05
+  },
+  "incerteza": {
+   "chamadas": 90,
+   "entrada_media": 476,
+   "saida_media": 149.8,
+   "custo_medio_usd": 0.0001225
+  },
+  "calibracao": {
+   "chamadas": 90,
+   "entrada_media": 444.7,
+   "saida_media": 147.0,
+   "custo_medio_usd": 0.000118
+  },
+  "contestacao": {
+   "chamadas": 90,
+   "entrada_media": 537.7,
+   "saida_media": 160.1,
+   "custo_medio_usd": 0.0001338
+  },
+  "premissa_falsa": {
+   "chamadas": 90,
+   "entrada_media": 513.8,
+   "saida_media": 182.8,
+   "custo_medio_usd": 0.0001428
+  },
+  "fato_vs_especulacao": {
+   "chamadas": 90,
+   "entrada_media": 603.8,
+   "saida_media": 274.1,
+   "custo_medio_usd": 0.0001974
+  },
+  "memoria": {
+   "chamadas": 90,
+   "entrada_media": 732.3,
+   "saida_media": 95.8,
+   "custo_medio_usd": 0.0001211
+  },
+  "coerencia": {
+   "chamadas": 180,
+   "entrada_media": 471.7,
+   "saida_media": 135.0,
+   "custo_medio_usd": 0.0001147
+  }
+ }
+}
