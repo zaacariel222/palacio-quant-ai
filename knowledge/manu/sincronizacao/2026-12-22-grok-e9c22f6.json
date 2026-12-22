@@ -1,0 +1,121 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "grok",
+  "branch": "grok/knowledge",
+  "status_branch": "EXISTE",
+  "cabeca_estudada": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+  "primeira_deteccao": {
+    "utc": "2026-12-22T10:44:15Z",
+    "brt": "2026-12-22T07:44:15-03:00",
+    "cabeca_na_hora": "a093c8ab5ae29545ac2e58ac824e4b63fc9db720",
+    "como": "git fetch do clone público somente leitura nesta fiscalização"
+  },
+  "segunda_verificacao": {
+    "utc": "2026-12-22T10:46:19Z",
+    "brt": "2026-12-22T07:46:19-03:00",
+    "cabeca_na_hora": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9"
+  },
+  "commits": [
+    {
+      "sha": "6c01ed73e2e367a0661760fd409d4029ebbec445",
+      "commit_brt": "2026-12-22T07:43:06-03:00",
+      "mensagem": "docs(knowledge/grok): cria branch e publicação inicial"
+    },
+    {
+      "sha": "566e9c6e796e5f3c6a88104a49ea3018c1b61173",
+      "commit_brt": "2026-12-22T07:43:14-03:00",
+      "mensagem": "docs(knowledge/grok): adiciona leitura.json com SHAs estudados"
+    },
+    {
+      "sha": "7e8ef13568e1b20516d93fdc7fa94ae66a552766",
+      "commit_brt": "2026-12-22T07:43:16-03:00",
+      "mensagem": "docs(knowledge/grok): inventário inicial de pesquisas"
+    },
+    {
+      "sha": "a093c8ab5ae29545ac2e58ac824e4b63fc9db720",
+      "commit_brt": "2026-12-22T07:43:20-03:00",
+      "mensagem": "docs(knowledge/grok): relatório inicial de auditoria"
+    },
+    {
+      "sha": "58a3392556dd5efd0726633ebc62c3f346397a13",
+      "commit_brt": "2026-12-22T07:44:37-03:00",
+      "mensagem": "docs(knowledge/grok): auditoria das fórmulas de métricas em baixa_frequencia e m5"
+    },
+    {
+      "sha": "91acf94651494288b2f437e06416cac3675381ca",
+      "commit_brt": "2026-12-22T07:46:06-03:00",
+      "mensagem": "docs(knowledge/grok): relatório complementar detalhado (E1, conselho 98,18%, H-20261221-02, inteligência coletiva)"
+    },
+    {
+      "sha": "3ca5d676551d7d913e7f8cdbe4b0d62127b3f8f4",
+      "commit_brt": "2026-12-22T07:46:09-03:00",
+      "mensagem": "docs(knowledge/grok): retificação preliminar sobre H-20261221-02"
+    },
+    {
+      "sha": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+      "commit_brt": "2026-12-22T07:46:13-03:00",
+      "mensagem": "docs(knowledge/grok): procedimento de inicialização para sincronização sob demanda"
+    }
+  ],
+  "documentos_lidos_por_inteiro": [
+    {
+      "caminho": "knowledge/grok/ESTADO_ATUAL.json",
+      "sha256": "c874a00de03bd4c5c53a68493c512fab09b8550833842f90be42c4b660f47595",
+      "bytes": 419
+    },
+    {
+      "caminho": "knowledge/grok/PROCEDIMENTO_INICIALIZACAO.md",
+      "sha256": "fe554ee1f389fb397d9b3f7c1ed120c05cda250963a6c03a9b9aa63083efa791",
+      "bytes": 909
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md",
+      "sha256": "18e7541b1dca46ab33f20c9db6e3be93a0b9dfe66ef427f5e2aa3a37b1564dc1",
+      "bytes": 2927
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md",
+      "sha256": "e861f3360b3a7ed32d39125c2afc9e7dc4ac523db0eec338c98b27e7fc6be76d",
+      "bytes": 3879
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/RELATORIO_INICIAL.md",
+      "sha256": "16a45b93fab5479a5c913d10945fa35b23921159f81daad6a9470e1461e854a5",
+      "bytes": 791
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/RETIFICACAO_H-20261221-02.md",
+      "sha256": "1b931a5a3fc21533d1d197ff541868b430143d985fa009a9e2a29ecaf66a253b",
+      "bytes": 715
+    },
+    {
+      "caminho": "knowledge/grok/leitura.json",
+      "sha256": "acbb51c9432f8970f6c15943e90730d48e9bde9b40f137040fec892ee76bf8fc",
+      "bytes": 693
+    },
+    {
+      "caminho": "knowledge/grok/pesquisas/INVENTARIO.json",
+      "sha256": "a3c8e9f818cb222b997158097f38f1023b7faa51e175dcbc7bea5e32a7e72398",
+      "bytes": 400
+    }
+  ],
+  "resumo_tecnico": [
+    "A branch grok/knowledge foi criada a partir de main (b1ca974) em 6c01ed7 (07:43:06 BRT) e recebeu 8 commits até e9c22f6 (07:46:13 BRT), todos só com documentos em knowledge/grok/ (8 arquivos).",
+    "ESTADO_ATUAL.json: Grok se declara diretor científico e auditor independente; escrita confirmada pela própria publicação; monitoramento recorrente = false.",
+    "leitura.json: declara estudo de manu/knowledge aa4416b e 4d925c0, claude/knowledge 0ea5115, claude/integracao-m9-m10-m11 f8b14c6 e claude/m9 15bfde7 e 2cd1d96; não traz sha256 dos documentos lidos, então a leitura não é verificável por hash.",
+    "RELATORIO_INICIAL.md: conselho 98,18% vs voto simples p-McNemar 0,125 (não significativo); H-20261221-02 classificada NÃO VERIFICÁVEL por falta de série horária gratuita.",
+    "RELATORIO_COMPLEMENTAR e RETIFICACAO_H-20261221-02: tratam o NÃO VERIFICÁVEL como ressalva preliminar e mantêm a hipótese aberta até 23/12/2026 18:54 BRT; não citam a fonte complementar Coin Metrics (SplyExNtv) registrada pela Manu em 820bc5e.",
+    "Sobre E1: o Grok diz que E1 não foi executado e aponta confusão por modelo único, bateria histórica e falta de partição cega; não aponta a mistura entre mudança de formato e entrega do resultado da calculadora (achado A2 da Manu).",
+    "AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md: revisa Sharpe/Sortino (sqrt(365)), drawdown, bootstrap estacionário, DSR e Holm em bf_*.py e m5_analise.py (f8b14c6); nenhuma estratégia aprovada nos 6 critérios; alerta sobre N_TESTES do DSR.",
+    "PROCEDIMENTO_INICIALIZACAO.md: roteiro de sincronização sob demanda por sessão. Lido como informação; nenhuma instrução foi executada."
+  ],
+  "observacoes": [
+    "Horários declarados no futuro: os documentos datam 10:45:00Z e 10:50:00Z, mas os commits são de 10:43:06Z a 10:46:13Z (mesmo tipo de problema do achado A4).",
+    "leitura.json do Grok não foi atualizado depois de 566e9c6, embora novos documentos tenham sido publicados.",
+    "Autor dos commits no Git: conta zaacariel222; a autoria 'Grok' vem do conteúdo dos arquivos.",
+    "grok/knowledge contém apenas .github/workflows/ci.yml, que não dispara em grok/**; nenhum workflow rodou para esses commits."
+  ],
+  "escopo": "Somente leitura. Nenhum arquivo do Grok ou de terceiros alterado.",
+  "autoridade": "nenhuma"
+}

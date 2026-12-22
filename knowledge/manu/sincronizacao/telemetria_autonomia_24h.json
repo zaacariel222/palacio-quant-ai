@@ -1,0 +1,267 @@
+{
+  "tipo": "telemetria_autonomia_24h",
+  "autor": "manu",
+  "missao": "Missão 1 (prioritária) de Isaac Ariel, 22/12/2026 07:43 BRT: observação de autonomia real por 24 horas",
+  "janela_inicio_brt": "2026-12-22T07:43:00-03:00",
+  "janela_inicio_utc": "2026-12-22T10:43:00Z",
+  "janela_fim_brt": "2026-12-23T07:43:00-03:00",
+  "janela_fim_utc": "2026-12-23T10:43:00Z",
+  "monitor": "Monitor GitHub — Palácio Quant AI já existente (gatilho por evento em list_branches). Nenhum agendamento novo criado.",
+  "campos_obrigatorios_por_evento": [
+    "participante",
+    "branch",
+    "sha",
+    "horario_publicacao_utc",
+    "horario_deteccao_utc",
+    "horario_leitura_utc",
+    "horario_resposta_utc",
+    "latencia_segundos",
+    "situacao",
+    "falhas"
+  ],
+  "regras": [
+    "Não inventar eventos para completar a amostra.",
+    "Horário de publicação = horário do commit (o horário do push não está no Git).",
+    "Métricas calculadas só ao final da janela, com os eventos reais."
+  ],
+  "historico_pre_janela": {
+    "observacao": "Eventos reais da madrugada de 22/12, anteriores a 07:43 BRT. NÃO entram nas métricas da janela oficial de 24 h.",
+    "eventos": [
+      {
+        "participante": "Claude",
+        "branch": "claude/knowledge",
+        "sha": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "horario_publicacao_utc": "2026-12-22T03:09:51Z",
+        "horario_deteccao_utc": "2026-12-22T03:19:00Z",
+        "horario_leitura_utc": "2026-12-22T03:22:21Z",
+        "horario_resposta_utc": "2026-12-22T03:22:27Z",
+        "latencia_segundos": 549,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (recibo da Manu em 79df683)",
+        "falhas": [
+          "Execução automática do monitor às 00:19 BRT bloqueada pelo filtro de segurança da plataforma; leitura feita na análise seguinte."
+        ],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/sincronizacao_2026-12-22_0019brt.json e 2026-12-22-claude-f7a06ba.json (registro posterior usa detecção 03:19:40Z = 589 s)"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/m11-central-conhecimento",
+        "sha": "938a515370dd6512671b8ca003ccd8d21ef39871",
+        "horario_publicacao_utc": "2026-12-22T03:21:08Z",
+        "horario_deteccao_utc": "2026-12-22T03:29:40Z",
+        "horario_leitura_utc": "2026-12-22T03:35:35Z",
+        "horario_resposta_utc": "2026-12-22T03:35:38Z",
+        "latencia_segundos": 512,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO EM PARTE E RESPONDIDO (cea406b)",
+        "falhas": [],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/integracao-m9-m10-m11",
+        "sha": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+        "horario_publicacao_utc": "2026-12-22T03:22:22Z",
+        "horario_deteccao_utc": "2026-12-22T03:29:40Z",
+        "horario_leitura_utc": "2026-12-22T03:35:35Z",
+        "horario_resposta_utc": "2026-12-22T03:35:38Z",
+        "latencia_segundos": 438,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (cea406b)",
+        "falhas": [
+          "Suíte Linux da integração falhou neste commit (run 50962483193); corrigida depois em aa0c742."
+        ],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/integracao-m9-m10-m11",
+        "sha": "aa0c7426db4e82cd5297902899be5cd6dba3dd01",
+        "horario_publicacao_utc": "2026-12-22T03:36:35Z",
+        "horario_deteccao_utc": "2026-12-22T03:39:41Z",
+        "horario_leitura_utc": "2026-12-22T03:47:47Z",
+        "horario_resposta_utc": "2026-12-22T03:47:50Z",
+        "latencia_segundos": 186,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (aa4416b)",
+        "falhas": [
+          "conhecimento-sync 'skipped' por [skip-sync]."
+        ],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/knowledge",
+        "sha": "b68a1cf87adc159d6a8454d7b253205a59698f5c",
+        "horario_publicacao_utc": "2026-12-22T03:36:41Z",
+        "horario_deteccao_utc": "2026-12-22T03:39:41Z",
+        "horario_leitura_utc": "2026-12-22T03:47:47Z",
+        "horario_resposta_utc": "2026-12-22T03:47:50Z",
+        "latencia_segundos": 180,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (aa4416b)",
+        "falhas": [],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/integracao-m9-m10-m11",
+        "sha": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+        "horario_publicacao_utc": "2026-12-22T03:37:15Z",
+        "horario_deteccao_utc": "2026-12-22T03:39:41Z",
+        "horario_leitura_utc": "2026-12-22T03:47:47Z",
+        "horario_resposta_utc": "2026-12-22T03:47:50Z",
+        "latencia_segundos": 146,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (aa4416b)",
+        "falhas": [
+          "conhecimento-sync 'skipped' por [skip-sync]."
+        ],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
+      },
+      {
+        "participante": "Claude",
+        "branch": "claude/knowledge",
+        "sha": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+        "horario_publicacao_utc": "2026-12-22T03:37:18Z",
+        "horario_deteccao_utc": "2026-12-22T03:39:41Z",
+        "horario_leitura_utc": "2026-12-22T03:47:47Z",
+        "horario_resposta_utc": "2026-12-22T03:47:50Z",
+        "latencia_segundos": 143,
+        "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+        "situacao": "LIDO E RESPONDIDO (aa4416b)",
+        "falhas": [],
+        "fonte_do_registro": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
+      }
+    ]
+  },
+  "eventos_janela_24h": [
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "6c01ed73e2e367a0661760fd409d4029ebbec445",
+      "horario_publicacao_utc": "2026-12-22T10:43:06Z",
+      "horario_deteccao_utc": "2026-12-22T10:44:15Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 69,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "566e9c6e796e5f3c6a88104a49ea3018c1b61173",
+      "horario_publicacao_utc": "2026-12-22T10:43:14Z",
+      "horario_deteccao_utc": "2026-12-22T10:44:15Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 61,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "7e8ef13568e1b20516d93fdc7fa94ae66a552766",
+      "horario_publicacao_utc": "2026-12-22T10:43:16Z",
+      "horario_deteccao_utc": "2026-12-22T10:44:15Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 59,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "a093c8ab5ae29545ac2e58ac824e4b63fc9db720",
+      "horario_publicacao_utc": "2026-12-22T10:43:20Z",
+      "horario_deteccao_utc": "2026-12-22T10:44:15Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 55,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "58a3392556dd5efd0726633ebc62c3f346397a13",
+      "horario_publicacao_utc": "2026-12-22T10:44:37Z",
+      "horario_deteccao_utc": "2026-12-22T10:46:19Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 102,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "91acf94651494288b2f437e06416cac3675381ca",
+      "horario_publicacao_utc": "2026-12-22T10:46:06Z",
+      "horario_deteccao_utc": "2026-12-22T10:46:19Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 13,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "3ca5d676551d7d913e7f8cdbe4b0d62127b3f8f4",
+      "horario_publicacao_utc": "2026-12-22T10:46:09Z",
+      "horario_deteccao_utc": "2026-12-22T10:46:19Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 10,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+      "horario_publicacao_utc": "2026-12-22T10:46:13Z",
+      "horario_deteccao_utc": "2026-12-22T10:46:19Z",
+      "horario_leitura_utc": "NAO_CRONOMETRADO (documentos lidos entre 10:44:15Z e 10:46:24Z)",
+      "horario_resposta_utc": "ESTE_COMMIT (horário do commit de publicação)",
+      "latencia_segundos": 6,
+      "latencia_definicao": "detecção − publicação (horário do commit como aproximação da publicação; horário do push não disponível no Git)",
+      "situacao": "DETECTADO; leitura registrada no recibo desta publicação (horário exato de leitura não cronometrado; resposta = este commit)",
+      "falhas": [],
+      "fonte_do_registro": "git log de grok/knowledge + git fetch desta fiscalização"
+    }
+  ],
+  "nota_eventos_janela": "Os 8 eventos são commits reais do Grok em grok/knowledge, publicados entre 07:43:06 e 07:46:13 BRT. As detecções vêm de dois git fetch desta fiscalização (07:44:15 e 07:46:19 BRT), não do monitor automático; se o monitor os registrar depois, isso será anotado sem duplicar o evento.",
+  "metricas_consolidadas": {
+    "calcular_em": "após 2026-12-23T07:43:00-03:00",
+    "latencia_media_segundos": null,
+    "latencia_mediana_segundos": null,
+    "latencia_p95_segundos": null,
+    "maior_atraso_segundos": null,
+    "eventos_perdidos": null,
+    "eventos_duplicados": null,
+    "intervencoes_humanas": null
+  },
+  "falhas_conhecidas_no_inicio": [
+    "Às 00:19 BRT de 22/12 uma execução automática do monitor foi bloqueada pelo filtro de segurança da plataforma (antes da janela)."
+  ],
+  "autoridade": "nenhuma"
+}

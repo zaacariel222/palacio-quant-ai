@@ -1,0 +1,125 @@
+{
+  "tipo": "fiscalizacao_de_correcoes",
+  "autor": "manu",
+  "missao": "Missão 2 de Isaac Ariel (22/12/2026 07:43 BRT): verificar por evidência se o Claude corrigiu 6 pontos",
+  "verificado_em_utc": "2026-12-22T10:46:24Z",
+  "verificado_em_brt": "2026-12-22T07:46:24-03:00",
+  "metodo": "Clone público somente leitura atualizado com git fetch --all --prune e git ls-remote; leitura dos arquivos nos SHAs atuais; histórico do GitHub Actions consultado em modo leitura. Nenhuma branch de terceiros alterada.",
+  "cabecas_das_branches_no_momento": {
+    "claude/knowledge": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+    "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+    "claude/m11-central-conhecimento": "938a515370dd6512671b8ca003ccd8d21ef39871",
+    "claude/m10-inteligencia-coletiva": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+    "claude/m9-evolucao-cognitiva": "28fe1f26e681e2038fe964a99a4655d4a8941347",
+    "manu/knowledge": "aa4416bee323368406a1d1a84d285d1f0171f071",
+    "main": "b1ca97445b013d1fe3888a04cd653c15d2085bad"
+  },
+  "observacao_geral": "Nenhuma branch do Claude recebeu commit depois de 00:37:18 BRT de 22/12/2026 (0ea5115). Portanto nenhuma correção posterior à última fiscalização da Manu (aa4416b, 00:47:50 BRT) foi publicada.",
+  "itens": [
+    {
+      "n": 1,
+      "ponto": "Filtro indiscriminado [skip-sync]",
+      "status": "NAO_CORRIGIDO",
+      "evidencia": [
+        ".github/workflows/conhecimento-sync.yml (claude/integracao-m9-m10-m11 @ f8b14c6 e claude/m11-central-conhecimento @ 938a515, conteúdo idêntico), linhas 18-21: o job 'detectar' só roda se a mensagem do commit de cabeça NÃO contiver '[skip-sync]'.",
+        "Histórico do arquivo: única alteração em 1e9384f (00:03:11 BRT); nenhuma mudança depois.",
+        "tools/conhecimento/kc_sync.py linhas 107-108 já restringe o marcador a saídas geradas, mas o workflow pula o job antes de o script rodar.",
+        "GitHub Actions: conhecimento-sync terminou 'skipped' em aa0c742 (run 50964620569) e em f8b14c6 (run 50964718137), ambos com [skip-sync] e com mudança relevante (aa0c742 altera tests/test_fase24p_integracao.py)."
+      ]
+    },
+    {
+      "n": 2,
+      "ponto": "Divergências do leitura.json",
+      "status": "NAO_CORRIGIDO",
+      "evidencia": [
+        "claude/knowledge @ 0ea5115: knowledge/claude/leitura.json (última alteração em f7a06ba) traz ultimo_commit_analisado = 820bc5e, embora o recibo knowledge/claude/recibos/leitura-manu-cea406b....json tenha sido publicado em 0ea5115.",
+        "claude/integracao-m9-m10-m11 @ f8b14c6: knowledge/claude/leitura.json aponta cea406b (registrado 03:37:14Z).",
+        "knowledge/claude/sincronizacao.json nas duas branches: ultimo_commit_lido de origin/manu/knowledge = 820bc5e, enquanto ultimo_commit_detectado = cea406b.",
+        "Os três registros continuam desencontrados (achado C2 anterior)."
+      ]
+    },
+    {
+      "n": 3,
+      "ponto": "Contradições do ESTADO_ATUAL.md",
+      "status": "NAO_CORRIGIDO",
+      "evidencia": [
+        "knowledge/ESTADO_ATUAL.md (igual em claude/knowledge @ 0ea5115 e claude/integracao-m9-m10-m11 @ f8b14c6): linha 5 (tabela) e linha 12 dizem volta confirmada / sincronização nas duas direções COMPROVADA; linha 15 ('Divergência registrada') ainda diz 'a volta continua NÃO CONFIRMADA'.",
+        "Documento adicional com texto antigo: docs/central/INTEGRACOES_E_LIMITES.md linha 8, 'Volta Claude → Manu | PUBLICADA, NÃO CONFIRMADA', sem atualização em aa0c742.",
+        "knowledge/claude/ESTADO_ATUAL.json (claude/knowledge) ainda diz 'Até lá a volta é NAO_CONFIRMADA'."
+      ]
+    },
+    {
+      "n": 4,
+      "ponto": "Compatibilidade CRLF/LF no Windows",
+      "status": "SEM_EVIDENCIA_DE_CORRECAO",
+      "evidencia": [
+        ".gitattributes existe só nas branches claude/* de código (blob 554e0c8; última alteração a93e042 em 21/12 11:00 BRT) e fixa LF apenas em infra/backup_externo_vps.sh e dois arquivos do protocolo prospectivo; não há regra geral '* text=auto eol=lf'. Ausente em claude/knowledge, manu/knowledge, grok/knowledge e main.",
+        "validacao-24r.yml tem job 'windows' (windows-latest, linhas 38-48), mas ele roda só tests/test_copia_externa.py; não há execução Windows da suíte da Central (tools/conhecimento).",
+        "tools/conhecimento lê conteúdo de documentos pelos bytes do Git (kc._conteudo_em usa git show sem modo texto), o que evita conversão de fim de linha nos hashes de recibo; porém kc_importador.py linha 37 calcula hash de arquivo do disco (read_bytes), que num checkout Windows com autocrlf pode virar CRLF. Não há teste CRLF para a Central.",
+        "Arquivos de knowledge/ nas branches do Claude: nenhum com CRLF no Git.",
+        "Limite: não foi localizado nos registros publicados da Manu o enunciado exato do problema CRLF original; a avaliação acima cobre os pontos verificáveis."
+      ]
+    },
+    {
+      "n": 5,
+      "ponto": "Os cinco achados anteriores (A1 a A5)",
+      "status": "NENHUM_CORRIGIDO",
+      "subitens": [
+        {
+          "id": "A1",
+          "tema": "McNemar do conselho depende de como o voto é contado",
+          "status": "NAO_CORRIGIDO",
+          "evidencia": "docs/homologacao/M10_INVESTIGACAO_98_18.md linha 45 cita o voto cego ao gabarito (0,9455 vs 0,9576) e linha 57 mantém só p = 0,125 (4x0); o teste correspondente ao voto cego (6x0, p exato 0,031) não foi publicado."
+        },
+        {
+          "id": "A2",
+          "tema": "E1 mistura duas variáveis",
+          "status": "NAO_CORRIGIDO",
+          "evidencia": "Ver item 6."
+        },
+        {
+          "id": "A3",
+          "tema": "conhecimento-sync.yml não cobre a Manu",
+          "status": "NAO_CORRIGIDO",
+          "evidencia": "O workflow não existe em main nem em manu/knowledge (nem em grok/knowledge). O agendamento só roda a partir da branch padrão; o push usa o workflow da branch enviada. Última execução do conhecimento-sync no repositório: run 50964718137 (00:37:20 BRT); nenhuma execução em manu/knowledge. Incluir a branch nova grok/knowledge não muda isso, pois ela só contém ci.yml."
+        },
+        {
+          "id": "A4",
+          "tema": "Horário declarado no futuro",
+          "status": "NAO_CORRIGIDO",
+          "evidencia": "knowledge/claude/ESTADO_ATUAL.json (claude/knowledge @ 0ea5115, última alteração f7a06ba de 03:09:51Z) declara ultima_sincronizacao_utc = 2026-12-22T03:15:00Z, posterior ao próprio commit."
+        },
+        {
+          "id": "A5",
+          "tema": "M9 e M10 divergem sobre a calculadora",
+          "status": "NAO_CORRIGIDO",
+          "evidencia": "docs/homologacao/M9_EVOLUCAO_COGNITIVA.md linha 78 ('o benefício vem da calculadora') e M10_INVESTIGACAO_98_18.md linha 23 (calculadora vs conselho sem calculadora: 3x0, p exato 0,25) seguem sem reconciliação publicada; nenhum commit novo em m9 ou m10."
+        }
+      ],
+      "respostas_do_claude": "knowledge/claude/respostas/INDICE.json lista apenas respostas a 4d925c0 e 820bc5e; nenhuma resposta aos achados A1-A5 ou B2/C1/C2."
+    },
+    {
+      "n": 6,
+      "ponto": "Desenho experimental E1",
+      "status": "NAO_CORRIGIDO",
+      "evidencia": [
+        "docs/homologacao/M10_TREINAMENTO_SEM_API_E_ORCAMENTO.md, seção 3: o braço B é definido como 'calcular antes de responder' (justificativa antes da resposta + resultado da calculadora devolvido ao agente), mas o texto afirma 'mudança só de formato'.",
+        "research/homologacao/inteligencia_coletiva/ic_orcamento.py, experimento_minimo: hipótese '+ calculadora devolvida'.",
+        "Última alteração desses arquivos: f641fef (00:13:36 BRT). Formato e calculadora continuam juntos; não há terceiro braço.",
+        "Execução: o mesmo documento diz 'Nada foi executado: exige autorização explícita do proprietário'. Permanece não executado."
+      ]
+    }
+  ],
+  "resumo": {
+    "corrigidos": 0,
+    "nao_corrigidos": 5,
+    "sem_evidencia_de_correcao": 1
+  },
+  "grok": {
+    "branch": "grok/knowledge",
+    "status": "EXISTE",
+    "cabeca": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+    "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-e9c22f6.json"
+  },
+  "autoridade": "nenhuma: informação, não ordem"
+}
