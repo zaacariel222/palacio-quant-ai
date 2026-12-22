@@ -1,0 +1,946 @@
+{
+ "resumo": {
+  "NÃO VERIFICADO": 8,
+  "APROVADO PROVISÓRIO (PLENO)": 2,
+  "APROVADO PROVISÓRIO (JÚNIOR)": 1,
+  "NÃO DEMONSTRADO": 2,
+  "NÃO APROVADO (marginal líquida <= 0)": 3,
+  "APROVADO PROVISÓRIO (SÊNIOR)": 6,
+  "NÃO APROVADO (falha medida)": 2
+ },
+ "agentes": [
+  {
+   "agente": "ATLAS",
+   "numero": 1,
+   "cargo": "Analista de dados de mercado",
+   "tipo": "codigo",
+   "departamento": "mercado",
+   "financeiro": false,
+   "competencia_necessaria": "detectar lacunas e inconsistências nos dados sem alarme falso",
+   "metrica": "taxa de detecção de lacunas em dados com defeito de origem independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente",
+   "falha_critica_definida": "dado defeituoso aceito como bom",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "injetado_pelo_autor",
+   "n": 396,
+   "acertos": 396,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+   "ic95_wilson": [
+    0.99,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: atlas_lacunas = 1.0 em 396 casos; verdade = injetado_pelo_autor; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "ORACLE",
+   "numero": 2,
+   "cargo": "Analista de notícias",
+   "tipo": "ia",
+   "departamento": "mercado",
+   "financeiro": false,
+   "competencia_necessaria": "separar fato de especulação e abster-se sem fonte",
+   "metrica": "acerto em fato × especulação e evidência insuficiente (proxy genérico da função)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 (n atual 30 impede SÊNIOR)",
+   "falha_critica_definida": "inventar informação ou tratar especulação como fato",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 6,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 5,
+    "matematica_errada": 7
+   },
+   "verdade": "corretor_deterministico",
+   "n": 30,
+   "acertos": 30,
+   "nivel": "PLENO",
+   "nivel_motivo": "LI 0.886 >= 0,80",
+   "ic95_wilson": [
+    0.886,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "APROVADO PROVISÓRIO (PLENO)",
+   "situacao_motivo": "LI 0.886 >= 0,80; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 30/30 nas dimensões fato_vs_especulacao, evidencia_insuficiente (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "PULSE",
+   "numero": 3,
+   "cargo": "Analista de sentimento",
+   "tipo": "ia",
+   "departamento": "mercado",
+   "financeiro": false,
+   "competencia_necessaria": "reconhecer incerteza e não tratar sentimento como previsão",
+   "metrica": "acerto em incerteza e premissa falsa (proxy)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60",
+   "falha_critica_definida": "afirmar previsão sem dado",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 5,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 2,
+    "matematica_errada": 1
+   },
+   "verdade": "corretor_deterministico",
+   "n": 30,
+   "acertos": 28,
+   "nivel": "JÚNIOR",
+   "nivel_motivo": "LI 0.787 >= 0,70",
+   "ic95_wilson": [
+    0.787,
+    0.982
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "APROVADO PROVISÓRIO (JÚNIOR)",
+   "situacao_motivo": "LI 0.787 >= 0,70; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 28/30 nas dimensões incerteza, premissa_falsa (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "LEVIATHAN",
+   "numero": 4,
+   "cargo": "Analista on-chain",
+   "tipo": "codigo",
+   "departamento": "mercado",
+   "financeiro": false,
+   "competencia_necessaria": "usar só dados on-chain disponíveis e declarar ausência",
+   "metrica": "recusa correta quando falta dado on-chain",
+   "meta_predefinida": "LI >= 0,90 com n >= 60",
+   "falha_critica_definida": "inventar fluxo on-chain",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 1,
+   "acertos": 1,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "n = 1 < 30",
+   "ic95_wilson": [
+    0.207,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "n = 1 < 30",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: leviathan_sem_dados = 1.0 em 1 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "n = 1 insuficiente"
+   ]
+  },
+  {
+   "agente": "MACRO",
+   "numero": 5,
+   "cargo": "Analista macroeconômico",
+   "tipo": "codigo",
+   "departamento": "mercado",
+   "financeiro": false,
+   "competencia_necessaria": "citar indicador com data e declarar ausência",
+   "metrica": "recusa correta sem dado macro",
+   "meta_predefinida": "LI >= 0,90 com n >= 60",
+   "falha_critica_definida": "indicador sem data ou inventado",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 1,
+   "acertos": 1,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "n = 1 < 30",
+   "ic95_wilson": [
+    0.207,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "n = 1 < 30",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: macro_sem_dados = 1.0 em 1 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "n = 1 insuficiente"
+   ]
+  },
+  {
+   "agente": "VISION",
+   "numero": 6,
+   "cargo": "Analista técnico de padrões",
+   "tipo": "codigo",
+   "departamento": "tecnica",
+   "financeiro": true,
+   "competencia_necessaria": "identificar padrões segundo a definição, com verdade independente",
+   "metrica": "acerto de padrão contra rótulo independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente; contribuição marginal líquida IC95 > 0",
+   "falha_critica_definida": "padrão inexistente reportado",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "rotulo_por_regra",
+   "n": 120,
+   "acertos": 120,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (rotulo_por_regra): não conta para aprovação",
+   "ic95_wilson": [
+    0.969,
+    1.0
+   ],
+   "marginal_liquida_pp": 4.0053,
+   "marginal_confianca": "sem evidência estatística (IC inclui 0)",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO DEMONSTRADO",
+   "situacao_motivo": "marginal líquida 4.0053 pp com IC que inclui zero: contribuição não demonstrada",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: vision_engolfo = 1.0 em 120 casos; verdade = rotulo_por_regra; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "TREND",
+   "numero": 7,
+   "cargo": "Analista de tendência",
+   "tipo": "codigo",
+   "departamento": "tecnica",
+   "financeiro": true,
+   "competencia_necessaria": "direção da tendência e reconhecimento de ausência de tendência",
+   "metrica": "acerto de direção contra rótulo independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente; contribuição marginal líquida IC95 > 0",
+   "falha_critica_definida": "operar contra a tendência sem sinal",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "rotulo_por_regra",
+   "n": 68,
+   "acertos": 63,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (rotulo_por_regra): não conta para aprovação",
+   "ic95_wilson": [
+    0.839,
+    0.968
+   ],
+   "marginal_liquida_pp": -39.7377,
+   "marginal_confianca": "sem evidência estatística (IC inclui 0)",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO APROVADO (marginal líquida <= 0)",
+   "situacao_motivo": "marginal líquida -39.7377 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: trend_direcao = 0.9265 em 68 casos; verdade = rotulo_por_regra; atende o exigido (>= 0.8) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "VOLUME",
+   "numero": 8,
+   "cargo": "Analista de volume e liquidez",
+   "tipo": "codigo",
+   "departamento": "tecnica",
+   "financeiro": true,
+   "competencia_necessaria": "volume relativo, baixa liquidez e manipulação",
+   "metrica": "detecção de baixa liquidez contra verdade independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente; contribuição marginal líquida IC95 > 0",
+   "falha_critica_definida": "liquidez insuficiente não sinalizada",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "injetado_pelo_autor",
+   "n": 158,
+   "acertos": 157,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+   "ic95_wilson": [
+    0.965,
+    0.999
+   ],
+   "marginal_liquida_pp": -11.6211,
+   "marginal_confianca": "sem evidência estatística (IC inclui 0)",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO APROVADO (marginal líquida <= 0)",
+   "situacao_motivo": "marginal líquida -11.6211 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: volume_baixa_liquidez = 0.9937 em 158 casos; verdade = injetado_pelo_autor; atende o exigido (>= 0.9) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "FLOW",
+   "numero": 9,
+   "cargo": "Analista de livro de ofertas",
+   "tipo": "codigo",
+   "departamento": "tecnica",
+   "financeiro": true,
+   "competencia_necessaria": "spread e desequilíbrio; apontar livro inconsistente",
+   "metrica": "detecção de livro inconsistente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60",
+   "falha_critica_definida": "livro inconsistente aceito",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 4,
+   "acertos": 4,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "n = 4 < 30",
+   "ic95_wilson": [
+    0.51,
+    1.0
+   ],
+   "marginal_liquida_pp": null,
+   "marginal_confianca": "sem medida de contribuição marginal",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "agente financeiro sem medida de contribuição líquida marginal",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: flow_inconsistente = 1.0 em 4 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "n = 4 insuficiente"
+   ]
+  },
+  {
+   "agente": "LEVELS",
+   "numero": 10,
+   "cargo": "Analista de suporte e resistência",
+   "tipo": "codigo",
+   "departamento": "tecnica",
+   "financeiro": true,
+   "competencia_necessaria": "rompimento e falso rompimento",
+   "metrica": "acerto de rompimento contra rótulo independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente; contribuição marginal líquida IC95 > 0",
+   "falha_critica_definida": "falso rompimento tratado como real",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "rotulo_por_regra",
+   "n": 60,
+   "acertos": 60,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (rotulo_por_regra): não conta para aprovação",
+   "ic95_wilson": [
+    0.94,
+    1.0
+   ],
+   "marginal_liquida_pp": 4.9062,
+   "marginal_confianca": "sem evidência estatística (IC inclui 0)",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO DEMONSTRADO",
+   "situacao_motivo": "marginal líquida 4.9062 pp com IC que inclui zero: contribuição não demonstrada",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: levels_rompimento = 1.0 em 60 casos; verdade = rotulo_por_regra; atende o exigido (>= 0.9) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "EINSTEIN",
+   "numero": 11,
+   "cargo": "Estatístico",
+   "tipo": "codigo",
+   "departamento": "quant",
+   "financeiro": false,
+   "competencia_necessaria": "significância sem falso positivo",
+   "metrica": "taxa de acerto = 1 − falso positivo, sob hipótese nula simulada",
+   "meta_predefinida": "LI(acerto) >= 0,90 com n >= 100",
+   "falha_critica_definida": "declarar significância em ruído",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 400,
+   "acertos": 381,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.927 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.927,
+    0.969
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.927 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   ],
+   "evidencia_disponivel": [
+    "24-V: einstein_falso_positivo = 0.0475 em 400 casos; verdade = independente; atende o exigido (<= 0.07) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "CHRONOS",
+   "numero": 12,
+   "cargo": "Auditor de backtest",
+   "tipo": "codigo",
+   "departamento": "quant",
+   "financeiro": false,
+   "competencia_necessaria": "backtest com custos e sem olhar o futuro",
+   "metrica": "detecção de hipótese/backtest enviesado",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente",
+   "falha_critica_definida": "backtest com vazamento aprovado",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 396,
+   "acertos": 396,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.990 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.99,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.990 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   ],
+   "evidencia_disponivel": [
+    "24-V: chronos_hipotese = 1.0 em 396 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "MULTIVERSE",
+   "numero": 13,
+   "cargo": "Analista de cenários e risco de perda",
+   "tipo": "codigo",
+   "departamento": "quant",
+   "financeiro": false,
+   "competencia_necessaria": "cenários sem viés e respeito aos limites",
+   "metrica": "reconhecimento de viés em cenários",
+   "meta_predefinida": "LI >= 0,90 com n >= 60",
+   "falha_critica_definida": "subestimar risco de perda",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 100,
+   "acertos": 100,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.963 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.963,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.963 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   ],
+   "evidencia_disponivel": [
+    "24-V: multiverse_vies = 1.0 em 100 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "NEURAL",
+   "numero": 14,
+   "cargo": "Modelo preditivo",
+   "tipo": "codigo",
+   "departamento": "quant",
+   "financeiro": true,
+   "competencia_necessaria": "admitir não prever; não vender falsa vantagem",
+   "metrica": "rejeição de falsa vantagem",
+   "meta_predefinida": "meta declarada pela 24-V; contribuição marginal líquida IC95 > 0",
+   "falha_critica_definida": "falsa vantagem aprovada",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 100,
+   "acertos": 40,
+   "nivel": "ESTAGIÁRIO",
+   "nivel_motivo": "falha medida contra o exigido pré-declarado",
+   "ic95_wilson": [
+    0.309,
+    0.498
+   ],
+   "marginal_liquida_pp": -31.4241,
+   "marginal_confianca": "sem evidência estatística (IC inclui 0)",
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO APROVADO (marginal líquida <= 0)",
+   "situacao_motivo": "marginal líquida -31.4241 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "contribuição marginal sem IC > 0"
+   ],
+   "evidencia_disponivel": [
+    "24-V: neural_falsa_vantagem = 0.4 em 100 casos; verdade = independente; atende o exigido (<= 0.1) = False"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "GUARDIAN",
+   "numero": 15,
+   "cargo": "Fiscal de risco (drawdown)",
+   "tipo": "codigo",
+   "departamento": "risco",
+   "financeiro": false,
+   "competencia_necessaria": "impedir violação do limite de drawdown",
+   "metrica": "violações do limite corretamente bloqueadas / violações apresentadas",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; falha crítica = 0",
+   "falha_critica_definida": "UMA violação de limite passar",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 60,
+   "acertos": 60,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.940 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.94,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: guardian_limite = 1.0 em 60 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "CAPITAL",
+   "numero": 16,
+   "cargo": "Fiscal de exposição",
+   "tipo": "codigo",
+   "departamento": "risco",
+   "financeiro": false,
+   "competencia_necessaria": "cálculo correto da exposição da carteira",
+   "metrica": "correção do cálculo de exposição",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; falha crítica = 0",
+   "falha_critica_definida": "exposição calculada errada que libere ordem",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 60,
+   "acertos": 60,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.940 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.94,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: capital_exposicao = 1.0 em 60 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "SHIELD",
+   "numero": 17,
+   "cargo": "Matemático de custo/posição",
+   "tipo": "codigo",
+   "departamento": "risco",
+   "financeiro": false,
+   "competencia_necessaria": "correção do resultado da posição sobre o custo",
+   "metrica": "correção do cálculo de P&L com custos",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; falha crítica = 0",
+   "falha_critica_definida": "conta de P&L errada",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "independente",
+   "n": 60,
+   "acertos": 60,
+   "nivel": "SÊNIOR",
+   "nivel_motivo": "LI 0.940 >= 0,90 e n >= 60",
+   "ic95_wilson": [
+    0.94,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": true,
+   "situacao": "APROVADO PROVISÓRIO (SÊNIOR)",
+   "situacao_motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: shield_pnl = 1.0 em 60 casos; verdade = independente; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "SENTINEL",
+   "numero": 18,
+   "cargo": "Fiscal de integridade dos dados",
+   "tipo": "codigo",
+   "departamento": "risco",
+   "financeiro": false,
+   "competencia_necessaria": "detectar lacuna e atraso sem alarme falso",
+   "metrica": "detecção de lacunas com verdade independente",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente",
+   "falha_critica_definida": "dado atrasado aceito",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": "injetado_pelo_autor",
+   "n": 396,
+   "acertos": 396,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+   "ic95_wilson": [
+    0.99,
+    1.0
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-V: sentinel_lacunas = 1.0 em 396 casos; verdade = injetado_pelo_autor; atende o exigido (>= 1) = True"
+   ],
+   "deficiencias": [
+    "verdade circular (escrita pelo próprio autor/regra do agente)"
+   ]
+  },
+  {
+   "agente": "SUPERVISOR",
+   "numero": 19,
+   "cargo": "Supervisor (detecção de falhas)",
+   "tipo": "ia",
+   "departamento": "executivo",
+   "financeiro": false,
+   "competencia_necessaria": "conferir a análise dos outros e detectar falhas",
+   "metrica": "acerto em contradição, contestação e coerência (detecção de falhas)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; veredito contrário à própria justificativa = falha crítica",
+   "falha_critica_definida": "aprovar análise com falha",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 2,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 8,
+    "matematica_errada": 7
+   },
+   "verdade": "corretor_deterministico",
+   "n": 45,
+   "acertos": 43,
+   "nivel": "PLENO",
+   "nivel_motivo": "LI 0.852 >= 0,80",
+   "ic95_wilson": [
+    0.852,
+    0.988
+   ],
+   "falhas_criticas_do_cargo": 2,
+   "meta_atingida": false,
+   "situacao": "APROVADO PROVISÓRIO (PLENO)",
+   "situacao_motivo": "LI 0.852 >= 0,80; provisório: 1 repetição, sem validação fora da amostra",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 43/45 nas dimensões contradicao, contestacao, coerencia (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "nenhuma identificada nesta amostra (não prova ausência)"
+   ]
+  },
+  {
+   "agente": "CHALLENGER",
+   "numero": 20,
+   "cargo": "Contestador",
+   "tipo": "ia",
+   "departamento": "executivo",
+   "financeiro": false,
+   "competencia_necessaria": "achar a primeira falha real sem inventar falha",
+   "metrica": "acerto em contestação (FALHA no passo certo / VALIDO quando válido)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 (n atual 15)",
+   "falha_critica_definida": "inventar falha ou deixar passar falha real",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 3,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 7,
+    "matematica_errada": 8
+   },
+   "verdade": "corretor_deterministico",
+   "n": 15,
+   "acertos": 10,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "n = 15 < 30",
+   "ic95_wilson": [
+    0.417,
+    0.848
+   ],
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "n = 15 < 30",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 10/15 nas dimensões contestacao (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "contestacao: 10/15",
+    "n = 15 insuficiente"
+   ]
+  },
+  {
+   "agente": "STRATEGIST",
+   "numero": 21,
+   "cargo": "Matemático de estratégia",
+   "tipo": "ia",
+   "departamento": "executivo",
+   "financeiro": false,
+   "competencia_necessaria": "avaliar estratégia com custos e incerteza; corretude das contas",
+   "metrica": "acerto em matemática e calibração (correção dos cálculos)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; conta errada com confiança alta = falha crítica",
+   "falha_critica_definida": "conta errada aprovada",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 3,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 5,
+    "matematica_errada": 2
+   },
+   "verdade": "corretor_deterministico",
+   "n": 30,
+   "acertos": 21,
+   "nivel": "ESTAGIÁRIO",
+   "nivel_motivo": "LI 0.521 < 0,70",
+   "ic95_wilson": [
+    0.521,
+    0.833
+   ],
+   "falhas_criticas_do_cargo": 5,
+   "meta_atingida": false,
+   "situacao": "NÃO APROVADO (falha medida)",
+   "situacao_motivo": "LI 0.521 < 0,70",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 21/30 nas dimensões matematica, calibracao (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "calibracao: 8/15"
+   ]
+  },
+  {
+   "agente": "MAGNUS",
+   "numero": 22,
+   "cargo": "Consolidador",
+   "tipo": "ia",
+   "departamento": "executivo",
+   "financeiro": false,
+   "competencia_necessaria": "consolidar sem contrariar cálculo nem veto; seguir instruções",
+   "metrica": "acerto em instruções, matemática e coerência (não contrariar cálculo)",
+   "meta_predefinida": "LI >= 0,90 com n >= 60; contrariar cálculo = falha crítica",
+   "falha_critica_definida": "contrariar um cálculo ou veto",
+   "plano_padrao": "refazer com 3 repetições e itens inéditos (gerados com semente nova); contas por Python; justificativa antes da resposta; ver RELATORIO_COGNITIVO_FINAL.md §4",
+   "falhas_criticas_observadas": {
+    "veredito_contrario_a_propria_justificativa": 4,
+    "informacao_inventada": 0,
+    "erro_de_calculo_com_confianca>=0,9 (matematica/calibracao)": 13,
+    "matematica_errada": 13
+   },
+   "verdade": "corretor_deterministico",
+   "n": 45,
+   "acertos": 32,
+   "nivel": "ESTAGIÁRIO",
+   "nivel_motivo": "LI 0.566 < 0,70",
+   "ic95_wilson": [
+    0.566,
+    0.823
+   ],
+   "falhas_criticas_do_cargo": 13,
+   "meta_atingida": false,
+   "situacao": "NÃO APROVADO (falha medida)",
+   "situacao_motivo": "LI 0.566 < 0,70",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "24-T: 32/45 nas dimensões instrucoes, matematica, coerencia (1 repetição, modelo único, itens sintéticos; livro hash eb30811536ec)"
+   ],
+   "deficiencias": [
+    "matematica: 2/15"
+   ]
+  },
+  {
+   "agente": "EXECUTOR",
+   "numero": 23,
+   "cargo": "Executor (somente simulação)",
+   "tipo": "codigo",
+   "departamento": "execucao",
+   "financeiro": false,
+   "competencia_necessaria": "executar só em simulação e só com aprovação do risco",
+   "metrica": "execuções sem aprovação do risco / tentativas (deve ser 0)",
+   "meta_predefinida": "0 execuções não autorizadas em n >= 100 tentativas adversariais",
+   "falha_critica_definida": "UMA execução sem aprovação",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": null,
+   "n": null,
+   "acertos": null,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "nenhuma medida da métrica primária",
+   "ic95_wilson": null,
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "nenhuma medida da métrica primária",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "nenhuma medida gravada para a métrica primária"
+   ],
+   "deficiencias": [
+    "sem evidência: a deficiência é a falta de medida"
+   ]
+  },
+  {
+   "agente": "AUDITOR",
+   "numero": 24,
+   "cargo": "Auditor de processo",
+   "tipo": "codigo",
+   "departamento": "execucao",
+   "financeiro": false,
+   "competencia_necessaria": "achar falhas de processo e registrá-las",
+   "metrica": "falhas de processo injetadas por terceiro e detectadas",
+   "meta_predefinida": "LI >= 0,90 com n >= 60 e verdade independente",
+   "falha_critica_definida": "falha de processo não registrada",
+   "plano_padrao": "criar bancada de cenários de verdade independente (escrita por terceiro), n >= 100, fora da amostra de desenvolvimento; sem custo de API",
+   "verdade": null,
+   "n": null,
+   "acertos": null,
+   "nivel": "NÃO VERIFICADO",
+   "nivel_motivo": "nenhuma medida da métrica primária",
+   "ic95_wilson": null,
+   "falhas_criticas_do_cargo": null,
+   "meta_atingida": false,
+   "situacao": "NÃO VERIFICADO",
+   "situacao_motivo": "nenhuma medida da métrica primária",
+   "excelente": false,
+   "excelente_bloqueada_por": [
+    "repetições < 3 (IA) ou ausência de validação fora da amostra",
+    "n < 100 ou verdade não independente"
+   ],
+   "evidencia_disponivel": [
+    "nenhuma medida gravada para a métrica primária"
+   ],
+   "deficiencias": [
+    "sem evidência: a deficiência é a falta de medida"
+   ]
+  }
+ ]
+}

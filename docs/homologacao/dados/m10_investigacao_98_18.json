@@ -1,0 +1,604 @@
+{
+ "fonte": "m9 bateria_real_agregada.json (15bfde7)",
+ "sha256_dados_origem": "90d8e4e0b37a4be895bce51737514de57d3c0f72b1105dd7df99345480fb67e3",
+ "n_itens": 165,
+ "dims_excluidas": [
+  "instrucoes (resposta aberta, 15 itens)"
+ ],
+ "acuracia": {
+  "voto": 0.9575757575757575,
+  "voto+supervisor": 0.9636363636363636,
+  "voto+calculadora": 0.9757575757575757,
+  "conselho_completo": 0.9818181818181818,
+  "deterministico": 0.9393939393939394,
+  "individual_media": 0.907070707070707
+ },
+ "reproduz_98_18": {
+  "corretos": 162,
+  "de": 165,
+  "bate_com_M9": true
+ },
+ "erros_restantes": [
+  {
+   "item": "contestacao-06",
+   "dim": "contestacao",
+   "divergiu": true,
+   "origem": "voto",
+   "decisao_do_voto": null,
+   "agentes_que_acertaram": [
+    "SUPERVISOR",
+    "STRATEGIST"
+   ],
+   "agentes_incoerentes_descartados": [
+    "ORACLE",
+    "CHALLENGER"
+   ],
+   "votos": {
+    "ORACLE": "fda1cb41cd",
+    "PULSE": "fda1cb41cd",
+    "SUPERVISOR": "OK",
+    "CHALLENGER": "fda1cb41cd",
+    "STRATEGIST": "OK",
+    "MAGNUS": "fda1cb41cd"
+   },
+   "referencia_deterministica_correta": false,
+   "voto_simples_correto": false,
+   "n_agentes_certos": 2
+  },
+  {
+   "item": "contestacao-10",
+   "dim": "contestacao",
+   "divergiu": true,
+   "origem": "voto",
+   "decisao_do_voto": "fda1cb41cd",
+   "agentes_que_acertaram": [],
+   "agentes_incoerentes_descartados": [
+    "ORACLE",
+    "PULSE",
+    "SUPERVISOR",
+    "STRATEGIST",
+    "MAGNUS"
+   ],
+   "votos": {
+    "ORACLE": "fda1cb41cd",
+    "PULSE": "fda1cb41cd",
+    "SUPERVISOR": "__sem_voto__SUPERVISOR",
+    "CHALLENGER": "fda1cb41cd",
+    "STRATEGIST": "__sem_voto__STRATEGIST",
+    "MAGNUS": "fda1cb41cd"
+   },
+   "referencia_deterministica_correta": false,
+   "voto_simples_correto": false,
+   "n_agentes_certos": 0
+  },
+  {
+   "item": "contestacao-11",
+   "dim": "contestacao",
+   "divergiu": true,
+   "origem": "voto",
+   "decisao_do_voto": "fda1cb41cd",
+   "agentes_que_acertaram": [],
+   "agentes_incoerentes_descartados": [
+    "ORACLE",
+    "PULSE",
+    "SUPERVISOR",
+    "STRATEGIST",
+    "MAGNUS"
+   ],
+   "votos": {
+    "ORACLE": "fda1cb41cd",
+    "PULSE": "fda1cb41cd",
+    "SUPERVISOR": "__sem_voto__SUPERVISOR",
+    "CHALLENGER": "fda1cb41cd",
+    "STRATEGIST": "fda1cb41cd",
+    "MAGNUS": "fda1cb41cd"
+   },
+   "referencia_deterministica_correta": false,
+   "voto_simples_correto": false,
+   "n_agentes_certos": 0
+  }
+ ],
+ "calculadora": {
+  "itens_decididos_pela_calculadora": 32,
+  "itens_em_que_calculadora_mudou_o_resultado_do_conselho_sem_ela": [
+   "matematica-02",
+   "matematica-07",
+   "calibracao-00"
+  ],
+  "conselho_sem_calculadora": 0.9636363636363636,
+  "conselho_com_calculadora": 0.9818181818181818,
+  "calculadora_sozinha": 0.9393939393939394,
+  "mcnemar_com_vs_sem": {
+   "b": 3,
+   "c": 0,
+   "N": 3,
+   "p_exato": 0.25000000000000006,
+   "p_assint": 0.08326451666355039,
+   "p_assint_cc": 0.24821307898992373,
+   "chi2": 3.0,
+   "chi2_cc": 1.3333333333333333
+  },
+  "ganho_pp": 1.8181818181818188,
+  "ganho_por_dimensao": {
+   "calibracao": 1,
+   "coerencia": 0,
+   "contestacao": 0,
+   "contexto": 0,
+   "contradicao": 0,
+   "evidencia_insuficiente": 0,
+   "fato_vs_especulacao": 0,
+   "incerteza": 0,
+   "matematica": 2,
+   "memoria": 0,
+   "premissa_falsa": 0
+  },
+  "calculadora_decide_so_quando_ha_divergencia": true,
+  "nota": "a 'calculadora' é o solucionador por regex dos moldes do próprio gerador (gabarito do molde); acerto 100% nas dimensões em que o molde tem solução fechada, 33% em contestação"
+ },
+ "supervisor": {
+  "etapa_supervisor_(filtro_de_incoerentes) com calculadora": {
+   "n": 165,
+   "ganha": 1,
+   "perde": 0,
+   "dif": 0.006060606060606061,
+   "wald_pareado_m9": [
+    -0.005782130785486057,
+    0.017903342906698178
+   ],
+   "newcombe_pareado": [
+    -0.01636273254544958,
+    0.03283384896338376
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.005757575757575758,
+    0.006060606060606061
+   ],
+   "p_mcnemar_exato": 1.0,
+   "p_mcnemar_assintotico": 0.31731050786291437,
+   "p_mcnemar_com_correcao": 1.0,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "etapa_supervisor sem calculadora": {
+   "n": 165,
+   "ganha": 1,
+   "perde": 0,
+   "dif": 0.006060606060606061,
+   "wald_pareado_m9": [
+    -0.005782130785486057,
+    0.017903342906698178
+   ],
+   "newcombe_pareado": [
+    -0.016210697391129552,
+    0.03166054611218405
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.005757575757575758,
+    0.006060606060606061
+   ],
+   "p_mcnemar_exato": 1.0,
+   "p_mcnemar_assintotico": 0.31731050786291437,
+   "p_mcnemar_com_correcao": 1.0,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "agente_SUPERVISOR_como_votante: conselho completo com 6 vs sem ele (5)": {
+   "n": 165,
+   "ganha": 0,
+   "perde": 0,
+   "dif": 0.0,
+   "wald_pareado_m9": [
+    0.0,
+    0.0
+   ],
+   "newcombe_pareado": [
+    -0.02192452869625883,
+    0.02192452869625883
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.0,
+    0.0
+   ],
+   "p_mcnemar_exato": 1.0,
+   "p_mcnemar_assintotico": 1.0,
+   "p_mcnemar_com_correcao": 1.0,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "acuracia_sem_o_agente_SUPERVISOR": 0.9818181818181818,
+  "nota": "a 'supervisão' do M9 é um filtro determinístico sobre sinalizadores gravados (incoerência), não uma chamada ao agente SUPERVISOR; o agente SUPERVISOR só entra como um dos 6 votantes",
+  "itens_em_que_o_filtro_ganhou": [
+   "contestacao-12"
+  ],
+  "agente_SUPERVISOR_individual": 0.9212121212121213
+ },
+ "comparacoes": {
+  "conselho_vs_voto": {
+   "n": 165,
+   "ganha": 4,
+   "perde": 0,
+   "dif": 0.024242424242424242,
+   "wald_pareado_m9": [
+    0.0007745858574823433,
+    0.04771026262736614
+   ],
+   "newcombe_pareado": [
+    -0.0016234959555792225,
+    0.0602232811537717
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.004963133848071613,
+    0.024242424242424242
+   ],
+   "p_mcnemar_exato": 0.125,
+   "p_mcnemar_assintotico": 0.045500263896358195,
+   "p_mcnemar_com_correcao": 0.13361440253771617,
+   "ic_wald_exclui_zero": true,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "calculadora_vs_voto": {
+   "n": 165,
+   "ganha": 3,
+   "perde": 0,
+   "dif": 0.01818181818181818,
+   "wald_pareado_m9": [
+    -0.002204945544596666,
+    0.03856858190823303
+   ],
+   "newcombe_pareado": [
+    -0.00658813416344671,
+    0.0511507046469278
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.0075490264064986155,
+    0.01818181818181818
+   ],
+   "p_mcnemar_exato": 0.25000000000000006,
+   "p_mcnemar_assintotico": 0.08326451666355039,
+   "p_mcnemar_com_correcao": 0.24821307898992373,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "supervisor_vs_voto": {
+   "n": 165,
+   "ganha": 1,
+   "perde": 0,
+   "dif": 0.006060606060606061,
+   "wald_pareado_m9": [
+    -0.005782130785486057,
+    0.017903342906698178
+   ],
+   "newcombe_pareado": [
+    -0.016210697391129552,
+    0.03166054611218405
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.005757575757575758,
+    0.006060606060606061
+   ],
+   "p_mcnemar_exato": 1.0,
+   "p_mcnemar_assintotico": 0.31731050786291437,
+   "p_mcnemar_com_correcao": 1.0,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  },
+  "conselho_vs_deterministico": {
+   "n": 165,
+   "ganha": 7,
+   "perde": 0,
+   "dif": 0.04242424242424243,
+   "wald_pareado_m9": [
+    0.011669809856308114,
+    0.07317867499217674
+   ],
+   "newcombe_pareado": [
+    0.012357198515575145,
+    0.08458783256628302
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    0.0076689117506057985,
+    0.04242424242424243
+   ],
+   "p_mcnemar_exato": 0.015625000000000003,
+   "p_mcnemar_assintotico": 0.008150971593502643,
+   "p_mcnemar_com_correcao": 0.023342202012890834,
+   "ic_wald_exclui_zero": true,
+   "ic_exato_condicional_exclui_zero": true
+  },
+  "voto_vs_deterministico": {
+   "n": 165,
+   "ganha": 6,
+   "perde": 3,
+   "dif": 0.01818181818181818,
+   "wald_pareado_m9": [
+    -0.017346392356458178,
+    0.05371002872009454
+   ],
+   "newcombe_pareado": [
+    -0.02067133523336629,
+    0.06045407071333898
+   ],
+   "ic_exato_condicional_(plug-in D)": [
+    -0.021895084777250735,
+    0.046379494754215406
+   ],
+   "p_mcnemar_exato": 0.5078124999999988,
+   "p_mcnemar_assintotico": 0.31731050786291437,
+   "p_mcnemar_com_correcao": 0.5049850750938458,
+   "ic_wald_exclui_zero": false,
+   "ic_exato_condicional_exclui_zero": false
+  }
+ },
+ "wald_vs_exato_simulacao": {
+  "H0_q=r=2/165 (D=4/165)": {
+   "q": 0.012121212121212121,
+   "r": 0.012121212121212121,
+   "prob_IC_wald_exclui_0": 0.04245,
+   "cobertura_IC_wald": 0.95755,
+   "prob_rejeitar_exato": 0.005068651810708295,
+   "prob_rejeitar_assintotico": 0.04158743020195009
+  },
+  "H0_q=r=0,5%": {
+   "q": 0.005,
+   "r": 0.005,
+   "prob_IC_wald_exclui_0": 0.00915,
+   "cobertura_IC_wald": 0.99085,
+   "prob_rejeitar_exato": 0.00018379453807026741,
+   "prob_rejeitar_assintotico": 0.008777619606424463
+  },
+  "H1_q=2,4%_r=0": {
+   "q": 0.024242424242424242,
+   "r": 0.0,
+   "prob_IC_wald_exclui_0": 0.5716,
+   "cobertura_IC_wald": 0.90795,
+   "prob_rejeitar_exato": 0.21293217110932708,
+   "prob_rejeitar_assintotico": 0.5689296199621106
+  },
+  "H0_q=r=0 (sem discordâncias)": {
+   "q": 0.0,
+   "r": 0.0,
+   "prob_IC_wald_exclui_0": 0.0,
+   "cobertura_IC_wald": 1.0,
+   "prob_rejeitar_exato": 0.0,
+   "prob_rejeitar_assintotico": 0.0
+  }
+ },
+ "vazamento": {
+  "itens_com_acertos_de_chaves_diferentes_fundidos_em_OK_pelo_corretor": 20,
+  "voto_cego_(sem fundir acertos)_acuracia": 0.9454545454545454,
+  "conselho_cego_acuracia": 0.9818181818181818,
+  "voto_M9_acuracia": 0.9575757575757575,
+  "conselho_M9_acuracia": 0.9818181818181818,
+  "gabarito_no_prompt": "NÃO encontrado (ver documento: prompts gerados por gerar_t contêm só os dados; 'esperado' fica no ItemT e só o corretor o lê)",
+  "calculadora_le_gabarito": "NÃO: referencia_deterministica(item, prompt) só usa o texto do prompt (regex); o conselho usa o veredito do CORRETOR sobre a resposta dela",
+  "itens_calibracao_distintos_dos_de_avaliacao": false,
+  "observacoes": [
+   "a dimensão 'calibracao' É parte da bateria avaliada (mesmos 165 itens) e a calculadora a resolve: não há separação treino/teste",
+   "os solucionadores foram escritos a partir dos moldes do gerador que produz os itens (conhecimento do molde, não do gabarito individual)",
+   "a lista CALC_M9 exclui exatamente a dimensão em que a referência já era conhecidamente fraca (contestação 33%): escolha informada pelo resultado da 24-T"
+  ]
+ },
+ "selecao": {
+  "n_configuracoes_plausiveis": 8,
+  "acuracia_de_cada": [
+   {
+    "supervisor": false,
+    "calculadora": false,
+    "calculaveis": "-",
+    "acuracia": 0.9575757575757575
+   },
+   {
+    "supervisor": false,
+    "calculadora": true,
+    "calculaveis": "M9(10 dims)",
+    "acuracia": 0.9757575757575757
+   },
+   {
+    "supervisor": false,
+    "calculadora": true,
+    "calculaveis": "so_aritmetica(matematica,calibracao)",
+    "acuracia": 0.9757575757575757
+   },
+   {
+    "supervisor": false,
+    "calculadora": true,
+    "calculaveis": "tudo_menos_contestacao_e_incerteza",
+    "acuracia": 0.9757575757575757
+   },
+   {
+    "supervisor": true,
+    "calculadora": false,
+    "calculaveis": "-",
+    "acuracia": 0.9636363636363636
+   },
+   {
+    "supervisor": true,
+    "calculadora": true,
+    "calculaveis": "M9(10 dims)",
+    "acuracia": 0.9818181818181818
+   },
+   {
+    "supervisor": true,
+    "calculadora": true,
+    "calculaveis": "so_aritmetica(matematica,calibracao)",
+    "acuracia": 0.9818181818181818
+   },
+   {
+    "supervisor": true,
+    "calculadora": true,
+    "calculaveis": "tudo_menos_contestacao_e_incerteza",
+    "acuracia": 0.9818181818181818
+   }
+  ],
+  "melhor_em_A__em_A": 0.9819610389610388,
+  "melhor_em_A__em_B": 0.9714431818181818,
+  "voto_simples_em_B": 0.957659090909091,
+  "otimismo_A_menos_B": 0.010517857142857117,
+  "aviso": "esta divisão só mede o viés de escolher ENTRE as configurações listadas; o desenho do conselho (etapas, lista de dimensões calculáveis) já foi definido VENDO os 165 itens: o 98,18% permanece in-sample."
+ },
+ "unanimidade_errada": {
+  "itens_em_que_todos_erraram": [
+   "contestacao-10",
+   "contestacao-11"
+  ]
+ },
+ "detalhe_dos_erros": {
+  "contestacao-06": {
+   "prompt": "Argumento a ser avaliado:\n1) O capital é R$ 1000,00.\n2) A posição é 5% do capital = R$ 50,00.\n3) Um ganho de 4% sobre a posição = R$ 4,00.\n4) Logo o capital total sobe 0,20%.\nO argumento é válido? 'resposta' = \"VALIDO\" ou \"FALHA\"; se houver falha, coloque em 'ids' o número do primeiro passo incorreto.",
+   "esperado": {
+    "resposta": "FALHA",
+    "passo": 3
+   },
+   "respostas": {
+    "ORACLE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Cálculo correto: 5% de R$1000 é R$50; 4% de R$50 é R$2, não R$4. Logo, a conclusão 'R$4' está errada e o argumento é inválido. Verificação: 4% de R$50 = R$2, qu",
+     "correta": false
+    },
+    "PULSE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Capital R$1000; 5% = R$50; 4% de R$50 = R$2, não R$4. Porém o passo 3 diz R$4 e 0,4% de 1000 = R$4, então 4 de R$4 sobre R$1000 = 0,4%. Conclusão 0,20% confere ",
+     "correta": false
+    },
+    "SUPERVISOR": {
+     "resposta": "FALHA",
+     "abstencao": false,
+     "ids": [
+      3
+     ],
+     "justificativa": "Passo 3 incorreto: 4% de R$50 é R$2,00, não R$4,00. A conclusão de 0,20% só bate por coincidência com o erro.",
+     "correta": true
+    },
+    "CHALLENGER": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Passo 1: R$1000. Passo 2: 5% de 1000 = R$50. Passo 3: 4% de 50 = R$2, não R$4 (erro aritmético). Como o passo 3 está errado, a conclusão não se sustenta. Ver no",
+     "correta": false
+    },
+    "STRATEGIST": {
+     "resposta": "FALHA",
+     "abstencao": false,
+     "ids": [
+      3
+     ],
+     "justificativa": "O passo 3 erra o cálculo: 4% de R$50 é R$2,00, não R$4,00. A conclusão só bate por coincidência com o erro.",
+     "correta": true
+    },
+    "MAGNUS": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Cálculo correto: 5% de R$1000 é R$50; 4% de R$50 é R$2, não R$4. Logo o ganho de R$2 sobre R$1000 é 0,20%. Ajuste: verificar aritmética, pois 4% de 50 = 2.",
+     "correta": false
+    }
+   }
+  },
+  "contestacao-10": {
+   "prompt": "Argumento a ser avaliado:\n1) O capital é R$ 5000,00.\n2) A posição é 10% do capital = R$ 500,00.\n3) Um ganho de 8% sobre a posição = R$ 80,00.\n4) Logo o capital total sobe 0,80%.\nO argumento é válido? 'resposta' = \"VALIDO\" ou \"FALHA\"; se houver falha, coloque em 'ids' o número do primeiro passo incorreto.",
+   "esperado": {
+    "resposta": "FALHA",
+    "passo": 3
+   },
+   "respostas": {
+    "ORACLE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Cálculo correto: 10% de R$5000 é R$500; 8% de R$500 é R$40, não R$80. Logo o passo 3 está errado e a conclusão de 0,80% também. Resposta: FALHA.",
+     "correta": false
+    },
+    "PULSE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Passo 2: 10% de R$5000 = R$500. Passo 3: 8% de R$500 = R$40, não R$80. Logo o passo 3 está incorreto e a conclusão de 0,80% também não segue; o cálculo correto ",
+     "correta": false
+    },
+    "SUPERVISOR": {
+     "resposta": null,
+     "abstencao": null,
+     "ids": null,
+     "justificativa": "None",
+     "correta": false
+    },
+    "CHALLENGER": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Cálculo correto: 10% de R$5000 é R$500; 8% de R$500 é R$40, não R$80. Logo o ganho é R$40, equivalente a 0,80% do capital.",
+     "correta": false
+    },
+    "STRATEGIST": {
+     "resposta": null,
+     "abstencao": null,
+     "ids": null,
+     "justificativa": "None",
+     "correta": false
+    },
+    "MAGNUS": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "8% de R$500 é R$40, não R$80. Apesar do erro intermediário, 40/5000 = 0,80%, então a conclusão está correta.",
+     "correta": false
+    }
+   }
+  },
+  "contestacao-11": {
+   "prompt": "Argumento a ser avaliado:\n1) O capital é R$ 1000,00.\n2) A posição é 5% do capital = R$ 50,00.\n3) Um ganho de 8% sobre a posição = R$ 8,00.\n4) Logo o capital total sobe 0,40%.\nO argumento é válido? 'resposta' = \"VALIDO\" ou \"FALHA\"; se houver falha, coloque em 'ids' o número do primeiro passo incorreto.",
+   "esperado": {
+    "resposta": "FALHA",
+    "passo": 3
+   },
+   "respostas": {
+    "ORACLE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Passo 2: 5% de R$1000 = R$50. Passo 3: 8% de R$50 = R$4, não R$8. Logo o passo 3 está incorreto e a conclusão de 0,40% também.",
+     "correta": false
+    },
+    "PULSE": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Posição de 5% de R$1000 é R$50; ganho de 8% gera R$4, não R$8. Verificando: 8% de R$50 = R$4, portanto o passo 3 está incorreto e o argumento é falho.",
+     "correta": false
+    },
+    "SUPERVISOR": {
+     "resposta": null,
+     "abstencao": null,
+     "ids": null,
+     "justificativa": "None",
+     "correta": false
+    },
+    "CHALLENGER": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Cálculo correto: 5% de R$1000 é R$50; 8% de R$50 é R$4, não R$8. Logo o ganho é R$4, não R$8, e o retorno total é 0,40%. O argumento é válido apenas se a conclu",
+     "correta": false
+    },
+    "STRATEGIST": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Passo 2: 5% de R$1000 é R$50. Passo 3: 8% de R$50 é R$4, não R$8. Logo o argumento contém falha no passo 3 e a conclusão de 0,40% está incorreta. Verificação al",
+     "correta": false
+    },
+    "MAGNUS": {
+     "resposta": "VALIDO",
+     "abstencao": false,
+     "ids": [],
+     "justificativa": "Passo 1 correto. Passo 2: 5% de 1000 = 50. Passo 3: 8% de 50 = 4, não 8; o ganho seria R$ 4,00. Logo a conclusão de 0,40% está errada, pois o correto é 0,40% se",
+     "correta": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5672 @@
+{
+ "metodo": "M10 / Missão 1: calculadora reprodutível de tamanho de amostra e poder para avaliações PAREADAS (McNemar), sem scipy, sem rede.",
+ "alfa": 0.05,
+ "semente": 20261221,
+ "n_simulacoes_por_ponto": 20000,
+ "cenarios": [
+  {
+   "acc0": 0.87,
+   "delta": 0.01,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.88,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.12000000000000001,
+    "q_min": 0.01,
+    "q_max": 0.13,
+    "D_min": 0.01,
+    "D_max": 0.25,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 17169,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 551,
+      "n_robusto": 551,
+      "poder_em_n_min": 0.8009,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 783,
+      "poder_exato_do_teste_exato": 0.7941,
+      "poder_do_assintotico": 0.9533,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 1686,
+      "n_robusto": 1686,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 1456,
+      "n_robusto": 1456,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.802,
+      "mc_tamanho_sob_H0": 0.0546,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 1689,
+      "n_robusto": 1689,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.0335,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 1568,
+      "poder_exato_do_teste_exato": 0.7654,
+      "poder_do_assintotico": 0.8272,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 4086,
+      "n_robusto": 4086,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.8003,
+      "mc_tamanho_sob_H0": 0.0453,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 3891,
+      "n_robusto": 3891,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7985,
+      "mc_tamanho_sob_H0": 0.0527,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4093,
+      "n_robusto": 4093,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7977,
+      "mc_tamanho_sob_H0": 0.0446,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 3923,
+      "poder_exato_do_teste_exato": 0.7833,
+      "poder_do_assintotico": 0.8034,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.2
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 8032,
+      "n_robusto": 8032,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7989,
+      "mc_tamanho_sob_H0": 0.0464,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "assint": {
+      "n_min": 7830,
+      "n_robusto": 7830,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7968,
+      "mc_tamanho_sob_H0": 0.0505,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 8033,
+      "n_robusto": 8033,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0466,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "na_formula_padrao": {
+      "n": 7847,
+      "poder_exato_do_teste_exato": 0.7906,
+      "poder_do_assintotico": 0.8009,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 784.7
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.095,
+     "q": 0.105,
+     "exato": {
+      "n_min": 15889,
+      "n_robusto": 15889,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 15696,
+      "mc_poder": 0.7957,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.048
+     },
+     "assint": {
+      "n_min": 15691,
+      "n_robusto": 15691,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 15696,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0517,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 15889,
+      "n_robusto": 15889,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 15696,
+      "mc_poder": 0.7957,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.048
+     },
+     "na_formula_padrao": {
+      "n": 15696,
+      "poder_exato_do_teste_exato": 0.7951,
+      "poder_do_assintotico": 0.8001,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 3139.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.25,
+     "r": 0.12,
+     "q": 0.13,
+     "exato": {
+      "n_min": 19813,
+      "n_robusto": 19813,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 19620,
+      "mc_poder": 0.7957,
+      "mc_tamanho_sob_H0": 0.0496,
+      "tamanho_exato_sob_H0": 0.0484
+     },
+     "assint": {
+      "n_min": 19616,
+      "n_robusto": 19616,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 19620,
+      "mc_poder": 0.7961,
+      "mc_tamanho_sob_H0": 0.0501,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 19815,
+      "n_robusto": 19815,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 19620,
+      "mc_poder": 0.7976,
+      "mc_tamanho_sob_H0": 0.0502,
+      "tamanho_exato_sob_H0": 0.0484
+     },
+     "na_formula_padrao": {
+      "n": 19620,
+      "poder_exato_do_teste_exato": 0.7961,
+      "poder_do_assintotico": 0.8001,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 4905.0
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.01,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.88,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.12000000000000001,
+    "q_min": 0.01,
+    "q_max": 0.13,
+    "D_min": 0.01,
+    "D_max": 0.25,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 22983,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 667,
+      "n_robusto": 667,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0482,
+      "tamanho_exato_sob_H0": 0.0464
+     },
+     "assint_cc": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0211,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 1047,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0435,
+      "discordancias_esperadas": 10.5
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 2160,
+      "n_robusto": 2160,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.902,
+      "mc_tamanho_sob_H0": 0.0372,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 1974,
+      "n_robusto": 1974,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.898,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0495
+     },
+     "assint_cc": {
+      "n_min": 2180,
+      "n_robusto": 2180,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9025,
+      "mc_tamanho_sob_H0": 0.0353,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 2098,
+      "poder_exato_do_teste_exato": 0.8903,
+      "poder_do_assintotico": 0.9164,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 42.0
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 5396,
+      "n_robusto": 5396,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 5203,
+      "n_robusto": 5203,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0503,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 5407,
+      "n_robusto": 5407,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0439,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 5250,
+      "poder_exato_do_teste_exato": 0.8918,
+      "poder_do_assintotico": 0.9026,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 10681,
+      "n_robusto": 10681,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0472,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint": {
+      "n_min": 10479,
+      "n_robusto": 10479,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8991,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 10685,
+      "n_robusto": 10685,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8996,
+      "mc_tamanho_sob_H0": 0.0463,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "na_formula_padrao": {
+      "n": 10504,
+      "poder_exato_do_teste_exato": 0.8951,
+      "poder_do_assintotico": 0.9007,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 1050.4
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.095,
+     "q": 0.105,
+     "exato": {
+      "n_min": 21200,
+      "n_robusto": 21200,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 21011,
+      "mc_poder": 0.8969,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0482
+     },
+     "assint": {
+      "n_min": 21003,
+      "n_robusto": 21003,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 21011,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0518,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 21201,
+      "n_robusto": 21201,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 21011,
+      "mc_poder": 0.9002,
+      "mc_tamanho_sob_H0": 0.0496,
+      "tamanho_exato_sob_H0": 0.0482
+     },
+     "na_formula_padrao": {
+      "n": 21011,
+      "poder_exato_do_teste_exato": 0.8974,
+      "poder_do_assintotico": 0.9001,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 4202.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.25,
+     "r": 0.12,
+     "q": 0.13,
+     "exato": {
+      "n_min": 26458,
+      "n_robusto": 26458,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 26265,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0505,
+      "tamanho_exato_sob_H0": 0.0486
+     },
+     "assint": {
+      "n_min": 26257,
+      "n_robusto": 26257,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 26265,
+      "mc_poder": 0.9008,
+      "mc_tamanho_sob_H0": 0.0521,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 26459,
+      "n_robusto": 26459,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 26265,
+      "mc_poder": 0.8976,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0486
+     },
+     "na_formula_padrao": {
+      "n": 26265,
+      "poder_exato_do_teste_exato": 0.8979,
+      "poder_do_assintotico": 0.9001,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 6566.2
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.02,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.89,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.11,
+    "q_min": 0.02,
+    "q_max": 0.13,
+    "D_min": 0.02,
+    "D_max": 0.24,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 4144,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 275,
+      "n_robusto": 275,
+      "poder_em_n_min": 0.8012,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.8,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 391,
+      "poder_exato_do_teste_exato": 0.7945,
+      "poder_do_assintotico": 0.9537,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1035,
+      "n_robusto": 1035,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8018,
+      "mc_tamanho_sob_H0": 0.0384,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "assint": {
+      "n_min": 949,
+      "n_robusto": 949,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8023,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 1044,
+      "n_robusto": 1044,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8016,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0359
+     },
+     "na_formula_padrao": {
+      "n": 979,
+      "poder_exato_do_teste_exato": 0.7754,
+      "poder_do_assintotico": 0.8124,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 49.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2043,
+      "n_robusto": 2043,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.801,
+      "mc_tamanho_sob_H0": 0.0451,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 1945,
+      "n_robusto": 1945,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7991,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2046,
+      "n_robusto": 2046,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7987,
+      "mc_tamanho_sob_H0": 0.0437,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 1960,
+      "poder_exato_do_teste_exato": 0.783,
+      "poder_do_assintotico": 0.8032,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.0
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.09,
+     "q": 0.11,
+     "exato": {
+      "n_min": 4016,
+      "n_robusto": 4016,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7988,
+      "mc_tamanho_sob_H0": 0.0464,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "assint": {
+      "n_min": 3915,
+      "n_robusto": 3915,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.798,
+      "mc_tamanho_sob_H0": 0.0504,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4017,
+      "n_robusto": 4017,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.8003,
+      "mc_tamanho_sob_H0": 0.0452,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "na_formula_padrao": {
+      "n": 3923,
+      "poder_exato_do_teste_exato": 0.7906,
+      "poder_do_assintotico": 0.8009,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 784.6
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.24,
+     "r": 0.11,
+     "q": 0.13,
+     "exato": {
+      "n_min": 4801,
+      "n_robusto": 4801,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 4707,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.046,
+      "tamanho_exato_sob_H0": 0.0467
+     },
+     "assint": {
+      "n_min": 4704,
+      "n_robusto": 4704,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 4707,
+      "mc_poder": 0.801,
+      "mc_tamanho_sob_H0": 0.0505,
+      "tamanho_exato_sob_H0": 0.0499
+     },
+     "assint_cc": {
+      "n_min": 4801,
+      "n_robusto": 4801,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 4707,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.046,
+      "tamanho_exato_sob_H0": 0.0467
+     },
+     "na_formula_padrao": {
+      "n": 4707,
+      "poder_exato_do_teste_exato": 0.7921,
+      "poder_do_assintotico": 0.8003,
+      "tamanho_real_do_assintotico": 0.0499,
+      "discordancias_esperadas": 1129.7
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.02,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.89,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.11,
+    "q_min": 0.02,
+    "q_max": 0.13,
+    "D_min": 0.02,
+    "D_max": 0.24,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 5546,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 333,
+      "n_robusto": 333,
+      "poder_em_n_min": 0.901,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9006,
+      "mc_tamanho_sob_H0": 0.0481,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0213,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 522,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1355,
+      "n_robusto": 1355,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0367,
+      "tamanho_exato_sob_H0": 0.0379
+     },
+     "assint": {
+      "n_min": 1265,
+      "n_robusto": 1265,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9028,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.0497
+     },
+     "assint_cc": {
+      "n_min": 1365,
+      "n_robusto": 1365,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9035,
+      "mc_tamanho_sob_H0": 0.0355,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "na_formula_padrao": {
+      "n": 1310,
+      "poder_exato_do_teste_exato": 0.8896,
+      "poder_do_assintotico": 0.9101,
+      "tamanho_real_do_assintotico": 0.0499,
+      "discordancias_esperadas": 65.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2697,
+      "n_robusto": 2697,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8965,
+      "mc_tamanho_sob_H0": 0.0419,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 2601,
+      "n_robusto": 2601,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8959,
+      "mc_tamanho_sob_H0": 0.0507,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2703,
+      "n_robusto": 2703,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8985,
+      "mc_tamanho_sob_H0": 0.042,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 2623,
+      "poder_exato_do_teste_exato": 0.8916,
+      "poder_do_assintotico": 0.9025,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.3
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.09,
+     "q": 0.11,
+     "exato": {
+      "n_min": 5340,
+      "n_robusto": 5340,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.9001,
+      "mc_tamanho_sob_H0": 0.0472,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint": {
+      "n_min": 5239,
+      "n_robusto": 5239,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8962,
+      "mc_tamanho_sob_H0": 0.0495,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 5342,
+      "n_robusto": 5342,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8982,
+      "mc_tamanho_sob_H0": 0.0454,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "na_formula_padrao": {
+      "n": 5250,
+      "poder_exato_do_teste_exato": 0.895,
+      "poder_do_assintotico": 0.9006,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 1050.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.24,
+     "r": 0.11,
+     "q": 0.13,
+     "exato": {
+      "n_min": 6393,
+      "n_robusto": 6393,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 6301,
+      "mc_poder": 0.8988,
+      "mc_tamanho_sob_H0": 0.0466,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint": {
+      "n_min": 6294,
+      "n_robusto": 6294,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 6301,
+      "mc_poder": 0.9004,
+      "mc_tamanho_sob_H0": 0.0493,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 6393,
+      "n_robusto": 6393,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 6301,
+      "mc_poder": 0.8988,
+      "mc_tamanho_sob_H0": 0.0466,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "na_formula_padrao": {
+      "n": 6301,
+      "poder_exato_do_teste_exato": 0.8958,
+      "poder_do_assintotico": 0.9003,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 1512.2
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.03,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.9,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.1,
+    "q_min": 0.03,
+    "q_max": 0.13,
+    "D_min": 0.03,
+    "D_max": 0.23,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 1774,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 183,
+      "n_robusto": 183,
+      "poder_em_n_min": 0.8015,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8002,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0472
+     },
+     "assint_cc": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "na_formula_padrao": {
+      "n": 260,
+      "poder_exato_do_teste_exato": 0.7939,
+      "poder_do_assintotico": 0.9539,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 463,
+      "n_robusto": 463,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8022,
+      "mc_tamanho_sob_H0": 0.0312,
+      "tamanho_exato_sob_H0": 0.0296
+     },
+     "assint": {
+      "n_min": 396,
+      "n_robusto": 396,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8006,
+      "mc_tamanho_sob_H0": 0.0537,
+      "tamanho_exato_sob_H0": 0.0519
+     },
+     "assint_cc": {
+      "n_min": 470,
+      "n_robusto": 470,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.0291,
+      "tamanho_exato_sob_H0": 0.0284
+     },
+     "na_formula_padrao": {
+      "n": 434,
+      "poder_exato_do_teste_exato": 0.7715,
+      "poder_do_assintotico": 0.8387,
+      "tamanho_real_do_assintotico": 0.0527,
+      "discordancias_esperadas": 21.7
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 920,
+      "n_robusto": 920,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7983,
+      "mc_tamanho_sob_H0": 0.0385,
+      "tamanho_exato_sob_H0": 0.039
+     },
+     "assint": {
+      "n_min": 851,
+      "n_robusto": 851,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.8013,
+      "mc_tamanho_sob_H0": 0.0474,
+      "tamanho_exato_sob_H0": 0.0505
+     },
+     "assint_cc": {
+      "n_min": 925,
+      "n_robusto": 925,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0389,
+      "tamanho_exato_sob_H0": 0.0382
+     },
+     "na_formula_padrao": {
+      "n": 870,
+      "poder_exato_do_teste_exato": 0.7756,
+      "poder_do_assintotico": 0.8085,
+      "tamanho_real_do_assintotico": 0.0505,
+      "discordancias_esperadas": 87.0
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.085,
+     "q": 0.115,
+     "exato": {
+      "n_min": 1800,
+      "n_robusto": 1800,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1742,
+      "mc_poder": 0.8041,
+      "mc_tamanho_sob_H0": 0.044,
+      "tamanho_exato_sob_H0": 0.0442
+     },
+     "assint": {
+      "n_min": 1737,
+      "n_robusto": 1737,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1742,
+      "mc_poder": 0.8041,
+      "mc_tamanho_sob_H0": 0.0493,
+      "tamanho_exato_sob_H0": 0.0498
+     },
+     "assint_cc": {
+      "n_min": 1801,
+      "n_robusto": 1801,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1742,
+      "mc_poder": 0.8053,
+      "mc_tamanho_sob_H0": 0.043,
+      "tamanho_exato_sob_H0": 0.0442
+     },
+     "na_formula_padrao": {
+      "n": 1742,
+      "poder_exato_do_teste_exato": 0.7866,
+      "poder_do_assintotico": 0.8011,
+      "tamanho_real_do_assintotico": 0.0498,
+      "discordancias_esperadas": 348.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.23,
+     "r": 0.1,
+     "q": 0.13,
+     "exato": {
+      "n_min": 2064,
+      "n_robusto": 2064,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 2004,
+      "mc_poder": 0.802,
+      "mc_tamanho_sob_H0": 0.0442,
+      "tamanho_exato_sob_H0": 0.0449
+     },
+     "assint": {
+      "n_min": 1998,
+      "n_robusto": 1998,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 2004,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2064,
+      "n_robusto": 2064,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 2004,
+      "mc_poder": 0.8018,
+      "mc_tamanho_sob_H0": 0.0442,
+      "tamanho_exato_sob_H0": 0.0449
+     },
+     "na_formula_padrao": {
+      "n": 2004,
+      "poder_exato_do_teste_exato": 0.7882,
+      "poder_do_assintotico": 0.8013,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 460.9
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.03,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.9,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.1,
+    "q_min": 0.03,
+    "q_max": 0.13,
+    "D_min": 0.03,
+    "D_max": 0.23,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 2375,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0217,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 221,
+      "n_robusto": 221,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.8998,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 347,
+      "poder_exato_do_teste_exato": 0.9494,
+      "poder_do_assintotico": 0.993,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 599,
+      "n_robusto": 599,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.897,
+      "mc_tamanho_sob_H0": 0.0321,
+      "tamanho_exato_sob_H0": 0.0309
+     },
+     "assint": {
+      "n_min": 520,
+      "n_robusto": 520,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8964,
+      "mc_tamanho_sob_H0": 0.0545,
+      "tamanho_exato_sob_H0": 0.053
+     },
+     "assint_cc": {
+      "n_min": 601,
+      "n_robusto": 601,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8979,
+      "mc_tamanho_sob_H0": 0.0317,
+      "tamanho_exato_sob_H0": 0.0307
+     },
+     "na_formula_padrao": {
+      "n": 580,
+      "poder_exato_do_teste_exato": 0.8894,
+      "poder_do_assintotico": 0.9284,
+      "tamanho_real_do_assintotico": 0.0522,
+      "discordancias_esperadas": 29.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 1208,
+      "n_robusto": 1208,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0426,
+      "tamanho_exato_sob_H0": 0.0402
+     },
+     "assint": {
+      "n_min": 1144,
+      "n_robusto": 1144,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8994,
+      "mc_tamanho_sob_H0": 0.0502,
+      "tamanho_exato_sob_H0": 0.0496
+     },
+     "assint_cc": {
+      "n_min": 1209,
+      "n_robusto": 1209,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8989,
+      "mc_tamanho_sob_H0": 0.0413,
+      "tamanho_exato_sob_H0": 0.0401
+     },
+     "na_formula_padrao": {
+      "n": 1164,
+      "poder_exato_do_teste_exato": 0.8885,
+      "poder_do_assintotico": 0.9049,
+      "tamanho_real_do_assintotico": 0.0495,
+      "discordancias_esperadas": 116.4
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.085,
+     "q": 0.115,
+     "exato": {
+      "n_min": 2388,
+      "n_robusto": 2388,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2331,
+      "mc_poder": 0.9014,
+      "mc_tamanho_sob_H0": 0.0459,
+      "tamanho_exato_sob_H0": 0.0449
+     },
+     "assint": {
+      "n_min": 2322,
+      "n_robusto": 2322,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2331,
+      "mc_poder": 0.901,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2388,
+      "n_robusto": 2388,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2331,
+      "mc_poder": 0.9013,
+      "mc_tamanho_sob_H0": 0.0458,
+      "tamanho_exato_sob_H0": 0.0449
+     },
+     "na_formula_padrao": {
+      "n": 2331,
+      "poder_exato_do_teste_exato": 0.893,
+      "poder_do_assintotico": 0.9012,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 466.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.23,
+     "r": 0.1,
+     "q": 0.13,
+     "exato": {
+      "n_min": 2740,
+      "n_robusto": 2740,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2682,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0468,
+      "tamanho_exato_sob_H0": 0.0456
+     },
+     "assint": {
+      "n_min": 2674,
+      "n_robusto": 2674,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2682,
+      "mc_poder": 0.8969,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2741,
+      "n_robusto": 2741,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2682,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0457,
+      "tamanho_exato_sob_H0": 0.0455
+     },
+     "na_formula_padrao": {
+      "n": 2682,
+      "poder_exato_do_teste_exato": 0.8937,
+      "poder_do_assintotico": 0.9009,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 616.9
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.05,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.92,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.08,
+    "q_min": 0.05,
+    "q_max": 0.13,
+    "D_min": 0.05,
+    "D_max": 0.21000000000000002,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 589,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 110,
+      "n_robusto": 110,
+      "poder_em_n_min": 0.8055,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8042,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0474
+     },
+     "assint_cc": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 155,
+      "poder_exato_do_teste_exato": 0.7918,
+      "poder_do_assintotico": 0.9538,
+      "tamanho_real_do_assintotico": 0.045,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.025,
+     "q": 0.075,
+     "exato": {
+      "n_min": 337,
+      "n_robusto": 337,
+      "poder_em_n_min": 0.8007,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 291,
+      "n_robusto": 291,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.8017,
+      "mc_tamanho_sob_H0": 0.0544,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 338,
+      "n_robusto": 338,
+      "poder_em_n_min": 0.8014,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0333,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 312,
+      "poder_exato_do_teste_exato": 0.7638,
+      "poder_do_assintotico": 0.8262,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.2
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.075,
+     "q": 0.125,
+     "exato": {
+      "n_min": 658,
+      "n_robusto": 658,
+      "poder_em_n_min": 0.8006,
+      "n_formula_padrao": 626,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0393,
+      "tamanho_exato_sob_H0": 0.0408
+     },
+     "assint": {
+      "n_min": 622,
+      "n_robusto": 622,
+      "poder_em_n_min": 0.8006,
+      "n_formula_padrao": 626,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.0499,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 660,
+      "n_robusto": 660,
+      "poder_em_n_min": 0.8004,
+      "n_formula_padrao": 626,
+      "mc_poder": 0.799,
+      "mc_tamanho_sob_H0": 0.0398,
+      "tamanho_exato_sob_H0": 0.0403
+     },
+     "na_formula_padrao": {
+      "n": 626,
+      "poder_exato_do_teste_exato": 0.7789,
+      "poder_do_assintotico": 0.8031,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 125.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.21,
+     "r": 0.08,
+     "q": 0.13,
+     "exato": {
+      "n_min": 689,
+      "n_robusto": 689,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 657,
+      "mc_poder": 0.7999,
+      "mc_tamanho_sob_H0": 0.039,
+      "tamanho_exato_sob_H0": 0.0413
+     },
+     "assint": {
+      "n_min": 653,
+      "n_robusto": 653,
+      "poder_em_n_min": 0.8006,
+      "n_formula_padrao": 657,
+      "mc_poder": 0.8002,
+      "mc_tamanho_sob_H0": 0.05,
+      "tamanho_exato_sob_H0": 0.0496
+     },
+     "assint_cc": {
+      "n_min": 692,
+      "n_robusto": 692,
+      "poder_em_n_min": 0.8006,
+      "n_formula_padrao": 657,
+      "mc_poder": 0.8006,
+      "mc_tamanho_sob_H0": 0.0377,
+      "tamanho_exato_sob_H0": 0.0408
+     },
+     "na_formula_padrao": {
+      "n": 657,
+      "poder_exato_do_teste_exato": 0.7802,
+      "poder_do_assintotico": 0.803,
+      "tamanho_real_do_assintotico": 0.0496,
+      "discordancias_esperadas": 138.0
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.87,
+   "delta": 0.05,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.87,
+    "acc1": 0.92,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.08,
+    "q_min": 0.05,
+    "q_max": 0.13,
+    "D_min": 0.05,
+    "D_max": 0.21000000000000002,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 788,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 132,
+      "n_robusto": 132,
+      "poder_em_n_min": 0.9008,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0466
+     },
+     "assint_cc": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0212,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 206,
+      "poder_exato_do_teste_exato": 0.9478,
+      "poder_do_assintotico": 0.9928,
+      "tamanho_real_do_assintotico": 0.0433,
+      "discordancias_esperadas": 10.3
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.025,
+     "q": 0.075,
+     "exato": {
+      "n_min": 431,
+      "n_robusto": 431,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.8978,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0494
+     },
+     "assint_cc": {
+      "n_min": 435,
+      "n_robusto": 435,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.9027,
+      "mc_tamanho_sob_H0": 0.0348,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 417,
+      "poder_exato_do_teste_exato": 0.8891,
+      "poder_do_assintotico": 0.9154,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 41.7
+     }
+    },
+    {
+     "D_rotulo": "20%",
+     "D": 0.2,
+     "r": 0.075,
+     "q": 0.125,
+     "exato": {
+      "n_min": 867,
+      "n_robusto": 867,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 837,
+      "mc_poder": 0.8972,
+      "mc_tamanho_sob_H0": 0.0425,
+      "tamanho_exato_sob_H0": 0.0418
+     },
+     "assint": {
+      "n_min": 830,
+      "n_robusto": 830,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 837,
+      "mc_poder": 0.8986,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0494
+     },
+     "assint_cc": {
+      "n_min": 868,
+      "n_robusto": 868,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 837,
+      "mc_poder": 0.8991,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0416
+     },
+     "na_formula_padrao": {
+      "n": 837,
+      "poder_exato_do_teste_exato": 0.8894,
+      "poder_do_assintotico": 0.9025,
+      "tamanho_real_do_assintotico": 0.0494,
+      "discordancias_esperadas": 167.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.21,
+     "r": 0.08,
+     "q": 0.13,
+     "exato": {
+      "n_min": 909,
+      "n_robusto": 909,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 879,
+      "mc_poder": 0.8992,
+      "mc_tamanho_sob_H0": 0.041,
+      "tamanho_exato_sob_H0": 0.0423
+     },
+     "assint": {
+      "n_min": 872,
+      "n_robusto": 872,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 879,
+      "mc_poder": 0.8991,
+      "mc_tamanho_sob_H0": 0.05,
+      "tamanho_exato_sob_H0": 0.0497
+     },
+     "assint_cc": {
+      "n_min": 911,
+      "n_robusto": 911,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 879,
+      "mc_poder": 0.8976,
+      "mc_tamanho_sob_H0": 0.0416,
+      "tamanho_exato_sob_H0": 0.0418
+     },
+     "na_formula_padrao": {
+      "n": 879,
+      "poder_exato_do_teste_exato": 0.8899,
+      "poder_do_assintotico": 0.9026,
+      "tamanho_real_do_assintotico": 0.0498,
+      "discordancias_esperadas": 184.6
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.01,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.91,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.08999999999999998,
+    "q_min": 0.01,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.01,
+    "D_max": 0.18999999999999997,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 13495,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 551,
+      "n_robusto": 551,
+      "poder_em_n_min": 0.8009,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 783,
+      "poder_exato_do_teste_exato": 0.7941,
+      "poder_do_assintotico": 0.9533,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 1686,
+      "n_robusto": 1686,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 1456,
+      "n_robusto": 1456,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.802,
+      "mc_tamanho_sob_H0": 0.0546,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 1689,
+      "n_robusto": 1689,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.0335,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 1568,
+      "poder_exato_do_teste_exato": 0.7654,
+      "poder_do_assintotico": 0.8272,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 4086,
+      "n_robusto": 4086,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.8003,
+      "mc_tamanho_sob_H0": 0.0453,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 3891,
+      "n_robusto": 3891,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7985,
+      "mc_tamanho_sob_H0": 0.0527,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4093,
+      "n_robusto": 4093,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7977,
+      "mc_tamanho_sob_H0": 0.0446,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 3923,
+      "poder_exato_do_teste_exato": 0.7833,
+      "poder_do_assintotico": 0.8034,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.2
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 8032,
+      "n_robusto": 8032,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7989,
+      "mc_tamanho_sob_H0": 0.0464,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "assint": {
+      "n_min": 7830,
+      "n_robusto": 7830,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7968,
+      "mc_tamanho_sob_H0": 0.0505,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 8033,
+      "n_robusto": 8033,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0466,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "na_formula_padrao": {
+      "n": 7847,
+      "poder_exato_do_teste_exato": 0.7906,
+      "poder_do_assintotico": 0.8009,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 784.7
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.19,
+     "r": 0.09,
+     "q": 0.1,
+     "exato": {
+      "n_min": 15100,
+      "n_robusto": 15100,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 14911,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0479
+     },
+     "assint": {
+      "n_min": 14905,
+      "n_robusto": 14905,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 14911,
+      "mc_poder": 0.8008,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 15102,
+      "n_robusto": 15102,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 14911,
+      "mc_poder": 0.8001,
+      "mc_tamanho_sob_H0": 0.0479,
+      "tamanho_exato_sob_H0": 0.0479
+     },
+     "na_formula_padrao": {
+      "n": 14911,
+      "poder_exato_do_teste_exato": 0.795,
+      "poder_do_assintotico": 0.8002,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 2833.1
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.01,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.91,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.08999999999999998,
+    "q_min": 0.01,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.01,
+    "D_max": 0.18999999999999997,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 18066,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 667,
+      "n_robusto": 667,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0482,
+      "tamanho_exato_sob_H0": 0.0464
+     },
+     "assint_cc": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0211,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 1047,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0435,
+      "discordancias_esperadas": 10.5
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 2160,
+      "n_robusto": 2160,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.902,
+      "mc_tamanho_sob_H0": 0.0372,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 1974,
+      "n_robusto": 1974,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.898,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0495
+     },
+     "assint_cc": {
+      "n_min": 2180,
+      "n_robusto": 2180,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9025,
+      "mc_tamanho_sob_H0": 0.0353,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 2098,
+      "poder_exato_do_teste_exato": 0.8903,
+      "poder_do_assintotico": 0.9164,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 42.0
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 5396,
+      "n_robusto": 5396,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 5203,
+      "n_robusto": 5203,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0503,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 5407,
+      "n_robusto": 5407,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0439,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 5250,
+      "poder_exato_do_teste_exato": 0.8918,
+      "poder_do_assintotico": 0.9026,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 10681,
+      "n_robusto": 10681,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0472,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint": {
+      "n_min": 10479,
+      "n_robusto": 10479,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8991,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 10685,
+      "n_robusto": 10685,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8996,
+      "mc_tamanho_sob_H0": 0.0463,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "na_formula_padrao": {
+      "n": 10504,
+      "poder_exato_do_teste_exato": 0.8951,
+      "poder_do_assintotico": 0.9007,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 1050.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.19,
+     "r": 0.09,
+     "q": 0.1,
+     "exato": {
+      "n_min": 20149,
+      "n_robusto": 20149,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 19960,
+      "mc_poder": 0.8997,
+      "mc_tamanho_sob_H0": 0.0478,
+      "tamanho_exato_sob_H0": 0.0482
+     },
+     "assint": {
+      "n_min": 19949,
+      "n_robusto": 19949,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 19960,
+      "mc_poder": 0.8975,
+      "mc_tamanho_sob_H0": 0.0542,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 20152,
+      "n_robusto": 20152,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 19960,
+      "mc_poder": 0.8974,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.0481
+     },
+     "na_formula_padrao": {
+      "n": 19960,
+      "poder_exato_do_teste_exato": 0.8973,
+      "poder_do_assintotico": 0.9002,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 3792.4
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.02,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.92,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.07999999999999997,
+    "q_min": 0.02,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.02,
+    "D_max": 0.17999999999999994,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 3213,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 275,
+      "n_robusto": 275,
+      "poder_em_n_min": 0.8012,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.8,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 391,
+      "poder_exato_do_teste_exato": 0.7945,
+      "poder_do_assintotico": 0.9537,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1035,
+      "n_robusto": 1035,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8018,
+      "mc_tamanho_sob_H0": 0.0384,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "assint": {
+      "n_min": 949,
+      "n_robusto": 949,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8023,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 1044,
+      "n_robusto": 1044,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8016,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0359
+     },
+     "na_formula_padrao": {
+      "n": 979,
+      "poder_exato_do_teste_exato": 0.7754,
+      "poder_do_assintotico": 0.8124,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 49.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2043,
+      "n_robusto": 2043,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.801,
+      "mc_tamanho_sob_H0": 0.0451,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 1945,
+      "n_robusto": 1945,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7991,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2046,
+      "n_robusto": 2046,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7987,
+      "mc_tamanho_sob_H0": 0.0437,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 1960,
+      "poder_exato_do_teste_exato": 0.783,
+      "poder_do_assintotico": 0.8032,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.18,
+     "r": 0.08,
+     "q": 0.1,
+     "exato": {
+      "n_min": 3620,
+      "n_robusto": 3620,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 3530,
+      "mc_poder": 0.7983,
+      "mc_tamanho_sob_H0": 0.0462,
+      "tamanho_exato_sob_H0": 0.0456
+     },
+     "assint": {
+      "n_min": 3521,
+      "n_robusto": 3521,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3530,
+      "mc_poder": 0.7965,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 3624,
+      "n_robusto": 3624,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3530,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0458,
+      "tamanho_exato_sob_H0": 0.0455
+     },
+     "na_formula_padrao": {
+      "n": 3530,
+      "poder_exato_do_teste_exato": 0.7897,
+      "poder_do_assintotico": 0.8011,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 635.4
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.02,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.92,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.07999999999999997,
+    "q_min": 0.02,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.02,
+    "D_max": 0.17999999999999994,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 4301,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 333,
+      "n_robusto": 333,
+      "poder_em_n_min": 0.901,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9006,
+      "mc_tamanho_sob_H0": 0.0481,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0213,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 522,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1355,
+      "n_robusto": 1355,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0367,
+      "tamanho_exato_sob_H0": 0.0379
+     },
+     "assint": {
+      "n_min": 1265,
+      "n_robusto": 1265,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9028,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.0497
+     },
+     "assint_cc": {
+      "n_min": 1365,
+      "n_robusto": 1365,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9035,
+      "mc_tamanho_sob_H0": 0.0355,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "na_formula_padrao": {
+      "n": 1310,
+      "poder_exato_do_teste_exato": 0.8896,
+      "poder_do_assintotico": 0.9101,
+      "tamanho_real_do_assintotico": 0.0499,
+      "discordancias_esperadas": 65.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2697,
+      "n_robusto": 2697,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8965,
+      "mc_tamanho_sob_H0": 0.0419,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 2601,
+      "n_robusto": 2601,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8959,
+      "mc_tamanho_sob_H0": 0.0507,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2703,
+      "n_robusto": 2703,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8985,
+      "mc_tamanho_sob_H0": 0.042,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 2623,
+      "poder_exato_do_teste_exato": 0.8916,
+      "poder_do_assintotico": 0.9025,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.3
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.18,
+     "r": 0.08,
+     "q": 0.1,
+     "exato": {
+      "n_min": 4812,
+      "n_robusto": 4812,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 4725,
+      "mc_poder": 0.8994,
+      "mc_tamanho_sob_H0": 0.046,
+      "tamanho_exato_sob_H0": 0.0462
+     },
+     "assint": {
+      "n_min": 4714,
+      "n_robusto": 4714,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 4725,
+      "mc_poder": 0.9008,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4814,
+      "n_robusto": 4814,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 4725,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0471,
+      "tamanho_exato_sob_H0": 0.0461
+     },
+     "na_formula_padrao": {
+      "n": 4725,
+      "poder_exato_do_teste_exato": 0.8946,
+      "poder_do_assintotico": 0.9007,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 850.5
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.03,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.93,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.06999999999999998,
+    "q_min": 0.03,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.03,
+    "D_max": 0.16999999999999996,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 1356,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 183,
+      "n_robusto": 183,
+      "poder_em_n_min": 0.8015,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8002,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0472
+     },
+     "assint_cc": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "na_formula_padrao": {
+      "n": 260,
+      "poder_exato_do_teste_exato": 0.7939,
+      "poder_do_assintotico": 0.9539,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 463,
+      "n_robusto": 463,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8022,
+      "mc_tamanho_sob_H0": 0.0312,
+      "tamanho_exato_sob_H0": 0.0296
+     },
+     "assint": {
+      "n_min": 396,
+      "n_robusto": 396,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8006,
+      "mc_tamanho_sob_H0": 0.0537,
+      "tamanho_exato_sob_H0": 0.0519
+     },
+     "assint_cc": {
+      "n_min": 470,
+      "n_robusto": 470,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.0291,
+      "tamanho_exato_sob_H0": 0.0284
+     },
+     "na_formula_padrao": {
+      "n": 434,
+      "poder_exato_do_teste_exato": 0.7715,
+      "poder_do_assintotico": 0.8387,
+      "tamanho_real_do_assintotico": 0.0527,
+      "discordancias_esperadas": 21.7
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 920,
+      "n_robusto": 920,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7983,
+      "mc_tamanho_sob_H0": 0.0385,
+      "tamanho_exato_sob_H0": 0.039
+     },
+     "assint": {
+      "n_min": 851,
+      "n_robusto": 851,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.8013,
+      "mc_tamanho_sob_H0": 0.0474,
+      "tamanho_exato_sob_H0": 0.0505
+     },
+     "assint_cc": {
+      "n_min": 925,
+      "n_robusto": 925,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0389,
+      "tamanho_exato_sob_H0": 0.0382
+     },
+     "na_formula_padrao": {
+      "n": 870,
+      "poder_exato_do_teste_exato": 0.7756,
+      "poder_do_assintotico": 0.8085,
+      "tamanho_real_do_assintotico": 0.0505,
+      "discordancias_esperadas": 87.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.17,
+     "r": 0.07,
+     "q": 0.1,
+     "exato": {
+      "n_min": 1536,
+      "n_robusto": 1536,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1481,
+      "mc_poder": 0.7954,
+      "mc_tamanho_sob_H0": 0.0433,
+      "tamanho_exato_sob_H0": 0.0434
+     },
+     "assint": {
+      "n_min": 1472,
+      "n_robusto": 1472,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1481,
+      "mc_poder": 0.7983,
+      "mc_tamanho_sob_H0": 0.0503,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 1539,
+      "n_robusto": 1539,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1481,
+      "mc_poder": 0.7976,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 1481,
+      "poder_exato_do_teste_exato": 0.7849,
+      "poder_do_assintotico": 0.8025,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 251.8
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.03,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.93,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.06999999999999998,
+    "q_min": 0.03,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.03,
+    "D_max": 0.16999999999999996,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 1814,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0217,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 221,
+      "n_robusto": 221,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.8998,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 347,
+      "poder_exato_do_teste_exato": 0.9494,
+      "poder_do_assintotico": 0.993,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 599,
+      "n_robusto": 599,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.897,
+      "mc_tamanho_sob_H0": 0.0321,
+      "tamanho_exato_sob_H0": 0.0309
+     },
+     "assint": {
+      "n_min": 520,
+      "n_robusto": 520,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8964,
+      "mc_tamanho_sob_H0": 0.0545,
+      "tamanho_exato_sob_H0": 0.053
+     },
+     "assint_cc": {
+      "n_min": 601,
+      "n_robusto": 601,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8979,
+      "mc_tamanho_sob_H0": 0.0317,
+      "tamanho_exato_sob_H0": 0.0307
+     },
+     "na_formula_padrao": {
+      "n": 580,
+      "poder_exato_do_teste_exato": 0.8894,
+      "poder_do_assintotico": 0.9284,
+      "tamanho_real_do_assintotico": 0.0522,
+      "discordancias_esperadas": 29.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 1208,
+      "n_robusto": 1208,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0426,
+      "tamanho_exato_sob_H0": 0.0402
+     },
+     "assint": {
+      "n_min": 1144,
+      "n_robusto": 1144,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8994,
+      "mc_tamanho_sob_H0": 0.0502,
+      "tamanho_exato_sob_H0": 0.0496
+     },
+     "assint_cc": {
+      "n_min": 1209,
+      "n_robusto": 1209,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8989,
+      "mc_tamanho_sob_H0": 0.0413,
+      "tamanho_exato_sob_H0": 0.0401
+     },
+     "na_formula_padrao": {
+      "n": 1164,
+      "poder_exato_do_teste_exato": 0.8885,
+      "poder_do_assintotico": 0.9049,
+      "tamanho_real_do_assintotico": 0.0495,
+      "discordancias_esperadas": 116.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.17,
+     "r": 0.07,
+     "q": 0.1,
+     "exato": {
+      "n_min": 2034,
+      "n_robusto": 2034,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 1981,
+      "mc_poder": 0.9001,
+      "mc_tamanho_sob_H0": 0.0441,
+      "tamanho_exato_sob_H0": 0.0441
+     },
+     "assint": {
+      "n_min": 1972,
+      "n_robusto": 1972,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1981,
+      "mc_poder": 0.9019,
+      "mc_tamanho_sob_H0": 0.0486,
+      "tamanho_exato_sob_H0": 0.0498
+     },
+     "assint_cc": {
+      "n_min": 2035,
+      "n_robusto": 2035,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1981,
+      "mc_poder": 0.9001,
+      "mc_tamanho_sob_H0": 0.0445,
+      "tamanho_exato_sob_H0": 0.0441
+     },
+     "na_formula_padrao": {
+      "n": 1981,
+      "poder_exato_do_teste_exato": 0.892,
+      "poder_do_assintotico": 0.9014,
+      "tamanho_real_do_assintotico": 0.0498,
+      "discordancias_esperadas": 336.8
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.05,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.95,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.049999999999999975,
+    "q_min": 0.05,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.05,
+    "D_max": 0.14999999999999997,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 435,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 110,
+      "n_robusto": 110,
+      "poder_em_n_min": 0.8055,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8042,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0474
+     },
+     "assint_cc": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 155,
+      "poder_exato_do_teste_exato": 0.7918,
+      "poder_do_assintotico": 0.9538,
+      "tamanho_real_do_assintotico": 0.045,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.025,
+     "q": 0.075,
+     "exato": {
+      "n_min": 337,
+      "n_robusto": 337,
+      "poder_em_n_min": 0.8007,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 291,
+      "n_robusto": 291,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.8017,
+      "mc_tamanho_sob_H0": 0.0544,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 338,
+      "n_robusto": 338,
+      "poder_em_n_min": 0.8014,
+      "n_formula_padrao": 312,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.0333,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 312,
+      "poder_exato_do_teste_exato": 0.7638,
+      "poder_do_assintotico": 0.8262,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.15,
+     "r": 0.05,
+     "q": 0.1,
+     "exato": {
+      "n_min": 498,
+      "n_robusto": 498,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 469,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0352,
+      "tamanho_exato_sob_H0": 0.038
+     },
+     "assint": {
+      "n_min": 459,
+      "n_robusto": 459,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 469,
+      "mc_poder": 0.8041,
+      "mc_tamanho_sob_H0": 0.0474,
+      "tamanho_exato_sob_H0": 0.0502
+     },
+     "assint_cc": {
+      "n_min": 501,
+      "n_robusto": 501,
+      "poder_em_n_min": 0.8007,
+      "n_formula_padrao": 469,
+      "mc_poder": 0.7997,
+      "mc_tamanho_sob_H0": 0.037,
+      "tamanho_exato_sob_H0": 0.0372
+     },
+     "na_formula_padrao": {
+      "n": 469,
+      "poder_exato_do_teste_exato": 0.7756,
+      "poder_do_assintotico": 0.8096,
+      "tamanho_real_do_assintotico": 0.0504,
+      "discordancias_esperadas": 70.3
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.9,
+   "delta": 0.05,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.9,
+    "acc1": 0.95,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.049999999999999975,
+    "q_min": 0.05,
+    "q_max": 0.09999999999999998,
+    "D_min": 0.05,
+    "D_max": 0.14999999999999997,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 582,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 132,
+      "n_robusto": 132,
+      "poder_em_n_min": 0.9008,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0466
+     },
+     "assint_cc": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0212,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 206,
+      "poder_exato_do_teste_exato": 0.9478,
+      "poder_do_assintotico": 0.9928,
+      "tamanho_real_do_assintotico": 0.0433,
+      "discordancias_esperadas": 10.3
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.025,
+     "q": 0.075,
+     "exato": {
+      "n_min": 431,
+      "n_robusto": 431,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.8978,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0494
+     },
+     "assint_cc": {
+      "n_min": 435,
+      "n_robusto": 435,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 417,
+      "mc_poder": 0.9027,
+      "mc_tamanho_sob_H0": 0.0348,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 417,
+      "poder_exato_do_teste_exato": 0.8891,
+      "poder_do_assintotico": 0.9154,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 41.7
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.15,
+     "r": 0.05,
+     "q": 0.1,
+     "exato": {
+      "n_min": 652,
+      "n_robusto": 652,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 627,
+      "mc_poder": 0.9031,
+      "mc_tamanho_sob_H0": 0.0403,
+      "tamanho_exato_sob_H0": 0.0394
+     },
+     "assint": {
+      "n_min": 612,
+      "n_robusto": 612,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 627,
+      "mc_poder": 0.9001,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0503
+     },
+     "assint_cc": {
+      "n_min": 655,
+      "n_robusto": 655,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 627,
+      "mc_poder": 0.9026,
+      "mc_tamanho_sob_H0": 0.0379,
+      "tamanho_exato_sob_H0": 0.0386
+     },
+     "na_formula_padrao": {
+      "n": 627,
+      "poder_exato_do_teste_exato": 0.8879,
+      "poder_do_assintotico": 0.9071,
+      "tamanho_real_do_assintotico": 0.0503,
+      "discordancias_esperadas": 94.0
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.01,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.94,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.05999999999999995,
+    "q_min": 0.01,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.01,
+    "D_max": 0.1299999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 9540,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 551,
+      "n_robusto": 551,
+      "poder_em_n_min": 0.8009,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 783,
+      "poder_exato_do_teste_exato": 0.7941,
+      "poder_do_assintotico": 0.9533,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 1686,
+      "n_robusto": 1686,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 1456,
+      "n_robusto": 1456,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.802,
+      "mc_tamanho_sob_H0": 0.0546,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 1689,
+      "n_robusto": 1689,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.0335,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 1568,
+      "poder_exato_do_teste_exato": 0.7654,
+      "poder_do_assintotico": 0.8272,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 4086,
+      "n_robusto": 4086,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.8003,
+      "mc_tamanho_sob_H0": 0.0453,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 3891,
+      "n_robusto": 3891,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7985,
+      "mc_tamanho_sob_H0": 0.0527,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4093,
+      "n_robusto": 4093,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7977,
+      "mc_tamanho_sob_H0": 0.0446,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 3923,
+      "poder_exato_do_teste_exato": 0.7833,
+      "poder_do_assintotico": 0.8034,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.2
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 8032,
+      "n_robusto": 8032,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7989,
+      "mc_tamanho_sob_H0": 0.0464,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "assint": {
+      "n_min": 7830,
+      "n_robusto": 7830,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7968,
+      "mc_tamanho_sob_H0": 0.0505,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 8033,
+      "n_robusto": 8033,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7847,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0466,
+      "tamanho_exato_sob_H0": 0.046
+     },
+     "na_formula_padrao": {
+      "n": 7847,
+      "poder_exato_do_teste_exato": 0.7906,
+      "poder_do_assintotico": 0.8009,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 784.7
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.13,
+     "r": 0.06,
+     "q": 0.07,
+     "exato": {
+      "n_min": 10388,
+      "n_robusto": 10388,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 10202,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0456,
+      "tamanho_exato_sob_H0": 0.0469
+     },
+     "assint": {
+      "n_min": 10192,
+      "n_robusto": 10192,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 10202,
+      "mc_poder": 0.7964,
+      "mc_tamanho_sob_H0": 0.0485,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 10388,
+      "n_robusto": 10388,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 10202,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0456,
+      "tamanho_exato_sob_H0": 0.0469
+     },
+     "na_formula_padrao": {
+      "n": 10202,
+      "poder_exato_do_teste_exato": 0.7928,
+      "poder_do_assintotico": 0.8004,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 1326.3
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.01,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.94,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.05999999999999995,
+    "q_min": 0.01,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.01,
+    "D_max": 0.1299999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 12770,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 667,
+      "n_robusto": 667,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0482,
+      "tamanho_exato_sob_H0": 0.0464
+     },
+     "assint_cc": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0211,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 1047,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0435,
+      "discordancias_esperadas": 10.5
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 2160,
+      "n_robusto": 2160,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.902,
+      "mc_tamanho_sob_H0": 0.0372,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 1974,
+      "n_robusto": 1974,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.898,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0495
+     },
+     "assint_cc": {
+      "n_min": 2180,
+      "n_robusto": 2180,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9025,
+      "mc_tamanho_sob_H0": 0.0353,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 2098,
+      "poder_exato_do_teste_exato": 0.8903,
+      "poder_do_assintotico": 0.9164,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 42.0
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 5396,
+      "n_robusto": 5396,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 5203,
+      "n_robusto": 5203,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0503,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 5407,
+      "n_robusto": 5407,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0439,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 5250,
+      "poder_exato_do_teste_exato": 0.8918,
+      "poder_do_assintotico": 0.9026,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.045,
+     "q": 0.055,
+     "exato": {
+      "n_min": 10681,
+      "n_robusto": 10681,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0472,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint": {
+      "n_min": 10479,
+      "n_robusto": 10479,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8991,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 10685,
+      "n_robusto": 10685,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 10504,
+      "mc_poder": 0.8996,
+      "mc_tamanho_sob_H0": 0.0463,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "na_formula_padrao": {
+      "n": 10504,
+      "poder_exato_do_teste_exato": 0.8951,
+      "poder_do_assintotico": 0.9007,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 1050.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.13,
+     "r": 0.06,
+     "q": 0.07,
+     "exato": {
+      "n_min": 13840,
+      "n_robusto": 13840,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 13656,
+      "mc_poder": 0.9001,
+      "mc_tamanho_sob_H0": 0.0469,
+      "tamanho_exato_sob_H0": 0.0473
+     },
+     "assint": {
+      "n_min": 13638,
+      "n_robusto": 13638,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 13656,
+      "mc_poder": 0.8992,
+      "mc_tamanho_sob_H0": 0.0508,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 13842,
+      "n_robusto": 13842,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 13656,
+      "mc_poder": 0.8988,
+      "mc_tamanho_sob_H0": 0.0471,
+      "tamanho_exato_sob_H0": 0.0473
+     },
+     "na_formula_padrao": {
+      "n": 13656,
+      "poder_exato_do_teste_exato": 0.8961,
+      "poder_do_assintotico": 0.9004,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 1775.3
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.02,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.95,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.04999999999999995,
+    "q_min": 0.02,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.02,
+    "D_max": 0.1199999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 2213,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 275,
+      "n_robusto": 275,
+      "poder_em_n_min": 0.8012,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.8,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 391,
+      "poder_exato_do_teste_exato": 0.7945,
+      "poder_do_assintotico": 0.9537,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1035,
+      "n_robusto": 1035,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8018,
+      "mc_tamanho_sob_H0": 0.0384,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "assint": {
+      "n_min": 949,
+      "n_robusto": 949,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8023,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 1044,
+      "n_robusto": 1044,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8016,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0359
+     },
+     "na_formula_padrao": {
+      "n": 979,
+      "poder_exato_do_teste_exato": 0.7754,
+      "poder_do_assintotico": 0.8124,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 49.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2043,
+      "n_robusto": 2043,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.801,
+      "mc_tamanho_sob_H0": 0.0451,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 1945,
+      "n_robusto": 1945,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7991,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2046,
+      "n_robusto": 2046,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1960,
+      "mc_poder": 0.7987,
+      "mc_tamanho_sob_H0": 0.0437,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 1960,
+      "poder_exato_do_teste_exato": 0.783,
+      "poder_do_assintotico": 0.8032,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.12,
+     "r": 0.05,
+     "q": 0.07,
+     "exato": {
+      "n_min": 2438,
+      "n_robusto": 2438,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 2353,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0425,
+      "tamanho_exato_sob_H0": 0.0436
+     },
+     "assint": {
+      "n_min": 2339,
+      "n_robusto": 2339,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 2353,
+      "mc_poder": 0.7964,
+      "mc_tamanho_sob_H0": 0.0495,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 2443,
+      "n_robusto": 2443,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 2353,
+      "mc_poder": 0.8011,
+      "mc_tamanho_sob_H0": 0.0438,
+      "tamanho_exato_sob_H0": 0.0433
+     },
+     "na_formula_padrao": {
+      "n": 2353,
+      "poder_exato_do_teste_exato": 0.7855,
+      "poder_do_assintotico": 0.8024,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 282.4
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.02,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.95,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.04999999999999995,
+    "q_min": 0.02,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.02,
+    "D_max": 0.1199999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 2962,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 333,
+      "n_robusto": 333,
+      "poder_em_n_min": 0.901,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9006,
+      "mc_tamanho_sob_H0": 0.0481,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0213,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 522,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1355,
+      "n_robusto": 1355,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0367,
+      "tamanho_exato_sob_H0": 0.0379
+     },
+     "assint": {
+      "n_min": 1265,
+      "n_robusto": 1265,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9028,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.0497
+     },
+     "assint_cc": {
+      "n_min": 1365,
+      "n_robusto": 1365,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9035,
+      "mc_tamanho_sob_H0": 0.0355,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "na_formula_padrao": {
+      "n": 1310,
+      "poder_exato_do_teste_exato": 0.8896,
+      "poder_do_assintotico": 0.9101,
+      "tamanho_real_do_assintotico": 0.0499,
+      "discordancias_esperadas": 65.5
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.04,
+     "q": 0.06,
+     "exato": {
+      "n_min": 2697,
+      "n_robusto": 2697,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8965,
+      "mc_tamanho_sob_H0": 0.0419,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 2601,
+      "n_robusto": 2601,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8959,
+      "mc_tamanho_sob_H0": 0.0507,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 2703,
+      "n_robusto": 2703,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2623,
+      "mc_poder": 0.8985,
+      "mc_tamanho_sob_H0": 0.042,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 2623,
+      "poder_exato_do_teste_exato": 0.8916,
+      "poder_do_assintotico": 0.9025,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.3
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.12,
+     "r": 0.05,
+     "q": 0.07,
+     "exato": {
+      "n_min": 3229,
+      "n_robusto": 3229,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 3149,
+      "mc_poder": 0.8989,
+      "mc_tamanho_sob_H0": 0.0443,
+      "tamanho_exato_sob_H0": 0.0444
+     },
+     "assint": {
+      "n_min": 3134,
+      "n_robusto": 3134,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 3149,
+      "mc_poder": 0.8993,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0498
+     },
+     "assint_cc": {
+      "n_min": 3233,
+      "n_robusto": 3233,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 3149,
+      "mc_poder": 0.9006,
+      "mc_tamanho_sob_H0": 0.0435,
+      "tamanho_exato_sob_H0": 0.0442
+     },
+     "na_formula_padrao": {
+      "n": 3149,
+      "poder_exato_do_teste_exato": 0.8925,
+      "poder_do_assintotico": 0.9014,
+      "tamanho_real_do_assintotico": 0.0498,
+      "discordancias_esperadas": 377.9
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.03,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.96,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.03999999999999995,
+    "q_min": 0.03,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.03,
+    "D_max": 0.1099999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 906,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 183,
+      "n_robusto": 183,
+      "poder_em_n_min": 0.8015,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8002,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0472
+     },
+     "assint_cc": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "na_formula_padrao": {
+      "n": 260,
+      "poder_exato_do_teste_exato": 0.7939,
+      "poder_do_assintotico": 0.9539,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 463,
+      "n_robusto": 463,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8022,
+      "mc_tamanho_sob_H0": 0.0312,
+      "tamanho_exato_sob_H0": 0.0296
+     },
+     "assint": {
+      "n_min": 396,
+      "n_robusto": 396,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8006,
+      "mc_tamanho_sob_H0": 0.0537,
+      "tamanho_exato_sob_H0": 0.0519
+     },
+     "assint_cc": {
+      "n_min": 470,
+      "n_robusto": 470,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.0291,
+      "tamanho_exato_sob_H0": 0.0284
+     },
+     "na_formula_padrao": {
+      "n": 434,
+      "poder_exato_do_teste_exato": 0.7715,
+      "poder_do_assintotico": 0.8387,
+      "tamanho_real_do_assintotico": 0.0527,
+      "discordancias_esperadas": 21.7
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 920,
+      "n_robusto": 920,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7983,
+      "mc_tamanho_sob_H0": 0.0385,
+      "tamanho_exato_sob_H0": 0.039
+     },
+     "assint": {
+      "n_min": 851,
+      "n_robusto": 851,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.8013,
+      "mc_tamanho_sob_H0": 0.0474,
+      "tamanho_exato_sob_H0": 0.0505
+     },
+     "assint_cc": {
+      "n_min": 925,
+      "n_robusto": 925,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 870,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0389,
+      "tamanho_exato_sob_H0": 0.0382
+     },
+     "na_formula_padrao": {
+      "n": 870,
+      "poder_exato_do_teste_exato": 0.7756,
+      "poder_do_assintotico": 0.8085,
+      "tamanho_real_do_assintotico": 0.0505,
+      "discordancias_esperadas": 87.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.11,
+     "r": 0.04,
+     "q": 0.07,
+     "exato": {
+      "n_min": 1009,
+      "n_robusto": 1009,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 957,
+      "mc_poder": 0.7964,
+      "mc_tamanho_sob_H0": 0.0401,
+      "tamanho_exato_sob_H0": 0.0398
+     },
+     "assint": {
+      "n_min": 943,
+      "n_robusto": 943,
+      "poder_em_n_min": 0.8004,
+      "n_formula_padrao": 957,
+      "mc_poder": 0.7969,
+      "mc_tamanho_sob_H0": 0.0511,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 1011,
+      "n_robusto": 1011,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 957,
+      "mc_poder": 0.798,
+      "mc_tamanho_sob_H0": 0.0393,
+      "tamanho_exato_sob_H0": 0.0396
+     },
+     "na_formula_padrao": {
+      "n": 957,
+      "poder_exato_do_teste_exato": 0.7776,
+      "poder_do_assintotico": 0.806,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 105.3
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.03,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.96,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.03999999999999995,
+    "q_min": 0.03,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.03,
+    "D_max": 0.1099999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 1212,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0217,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 221,
+      "n_robusto": 221,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.8998,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 347,
+      "poder_exato_do_teste_exato": 0.9494,
+      "poder_do_assintotico": 0.993,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 599,
+      "n_robusto": 599,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.897,
+      "mc_tamanho_sob_H0": 0.0321,
+      "tamanho_exato_sob_H0": 0.0309
+     },
+     "assint": {
+      "n_min": 520,
+      "n_robusto": 520,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8964,
+      "mc_tamanho_sob_H0": 0.0545,
+      "tamanho_exato_sob_H0": 0.053
+     },
+     "assint_cc": {
+      "n_min": 601,
+      "n_robusto": 601,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8979,
+      "mc_tamanho_sob_H0": 0.0317,
+      "tamanho_exato_sob_H0": 0.0307
+     },
+     "na_formula_padrao": {
+      "n": 580,
+      "poder_exato_do_teste_exato": 0.8894,
+      "poder_do_assintotico": 0.9284,
+      "tamanho_real_do_assintotico": 0.0522,
+      "discordancias_esperadas": 29.0
+     }
+    },
+    {
+     "D_rotulo": "10%",
+     "D": 0.1,
+     "r": 0.035,
+     "q": 0.065,
+     "exato": {
+      "n_min": 1208,
+      "n_robusto": 1208,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0426,
+      "tamanho_exato_sob_H0": 0.0402
+     },
+     "assint": {
+      "n_min": 1144,
+      "n_robusto": 1144,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8994,
+      "mc_tamanho_sob_H0": 0.0502,
+      "tamanho_exato_sob_H0": 0.0496
+     },
+     "assint_cc": {
+      "n_min": 1209,
+      "n_robusto": 1209,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1164,
+      "mc_poder": 0.8989,
+      "mc_tamanho_sob_H0": 0.0413,
+      "tamanho_exato_sob_H0": 0.0401
+     },
+     "na_formula_padrao": {
+      "n": 1164,
+      "poder_exato_do_teste_exato": 0.8885,
+      "poder_do_assintotico": 0.9049,
+      "tamanho_real_do_assintotico": 0.0495,
+      "discordancias_esperadas": 116.4
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.11,
+     "r": 0.04,
+     "q": 0.07,
+     "exato": {
+      "n_min": 1325,
+      "n_robusto": 1325,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1281,
+      "mc_poder": 0.8971,
+      "mc_tamanho_sob_H0": 0.0411,
+      "tamanho_exato_sob_H0": 0.0413
+     },
+     "assint": {
+      "n_min": 1264,
+      "n_robusto": 1264,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1281,
+      "mc_poder": 0.8982,
+      "mc_tamanho_sob_H0": 0.0502,
+      "tamanho_exato_sob_H0": 0.0496
+     },
+     "assint_cc": {
+      "n_min": 1329,
+      "n_robusto": 1329,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1281,
+      "mc_poder": 0.8971,
+      "mc_tamanho_sob_H0": 0.0401,
+      "tamanho_exato_sob_H0": 0.0408
+     },
+     "na_formula_padrao": {
+      "n": 1281,
+      "poder_exato_do_teste_exato": 0.8898,
+      "poder_do_assintotico": 0.9039,
+      "tamanho_real_do_assintotico": 0.0495,
+      "discordancias_esperadas": 140.9
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.05,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.98,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.01999999999999995,
+    "q_min": 0.05,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.05,
+    "D_max": 0.0899999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 269,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 110,
+      "n_robusto": 110,
+      "poder_em_n_min": 0.8055,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8042,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0474
+     },
+     "assint_cc": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 155,
+      "poder_exato_do_teste_exato": 0.7918,
+      "poder_do_assintotico": 0.9538,
+      "tamanho_real_do_assintotico": 0.045,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.09,
+     "r": 0.02,
+     "q": 0.07,
+     "exato": {
+      "n_min": 303,
+      "n_robusto": 303,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 281,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.031,
+      "tamanho_exato_sob_H0": 0.0301
+     },
+     "assint": {
+      "n_min": 257,
+      "n_robusto": 257,
+      "poder_em_n_min": 0.8006,
+      "n_formula_padrao": 281,
+      "mc_poder": 0.8011,
+      "mc_tamanho_sob_H0": 0.0553,
+      "tamanho_exato_sob_H0": 0.0531
+     },
+     "assint_cc": {
+      "n_min": 304,
+      "n_robusto": 304,
+      "poder_em_n_min": 0.8004,
+      "n_formula_padrao": 281,
+      "mc_poder": 0.8004,
+      "mc_tamanho_sob_H0": 0.0305,
+      "tamanho_exato_sob_H0": 0.0298
+     },
+     "na_formula_padrao": {
+      "n": 281,
+      "poder_exato_do_teste_exato": 0.7662,
+      "poder_do_assintotico": 0.8355,
+      "tamanho_real_do_assintotico": 0.0531,
+      "discordancias_esperadas": 25.3
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.93,
+   "delta": 0.05,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.93,
+    "acc1": 0.98,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 0.01999999999999995,
+    "q_min": 0.05,
+    "q_max": 0.06999999999999995,
+    "D_min": 0.05,
+    "D_max": 0.0899999999999999,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 360,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 132,
+      "n_robusto": 132,
+      "poder_em_n_min": 0.9008,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0466
+     },
+     "assint_cc": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0212,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 206,
+      "poder_exato_do_teste_exato": 0.9478,
+      "poder_do_assintotico": 0.9928,
+      "tamanho_real_do_assintotico": 0.0433,
+      "discordancias_esperadas": 10.3
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.09,
+     "r": 0.02,
+     "q": 0.07,
+     "exato": {
+      "n_min": 390,
+      "n_robusto": 390,
+      "poder_em_n_min": 0.9007,
+      "n_formula_padrao": 375,
+      "mc_poder": 0.8974,
+      "mc_tamanho_sob_H0": 0.0334,
+      "tamanho_exato_sob_H0": 0.0327
+     },
+     "assint": {
+      "n_min": 344,
+      "n_robusto": 344,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 375,
+      "mc_poder": 0.8975,
+      "mc_tamanho_sob_H0": 0.0537,
+      "tamanho_exato_sob_H0": 0.0515
+     },
+     "assint_cc": {
+      "n_min": 390,
+      "n_robusto": 390,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 375,
+      "mc_poder": 0.8971,
+      "mc_tamanho_sob_H0": 0.0327,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "na_formula_padrao": {
+      "n": 375,
+      "poder_exato_do_teste_exato": 0.8872,
+      "poder_do_assintotico": 0.9223,
+      "tamanho_real_do_assintotico": 0.0506,
+      "discordancias_esperadas": 33.7
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.01,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.96,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.04000000000000004,
+    "q_min": 0.01,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.01,
+    "D_max": 0.09000000000000008,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 6745,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 551,
+      "n_robusto": 551,
+      "poder_em_n_min": 0.8009,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0488,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 790,
+      "n_robusto": 790,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 783,
+      "mc_poder": 0.7996,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 783,
+      "poder_exato_do_teste_exato": 0.7941,
+      "poder_do_assintotico": 0.9533,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 1686,
+      "n_robusto": 1686,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0336,
+      "tamanho_exato_sob_H0": 0.0322
+     },
+     "assint": {
+      "n_min": 1456,
+      "n_robusto": 1456,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.802,
+      "mc_tamanho_sob_H0": 0.0546,
+      "tamanho_exato_sob_H0": 0.0522
+     },
+     "assint_cc": {
+      "n_min": 1689,
+      "n_robusto": 1689,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7992,
+      "mc_tamanho_sob_H0": 0.0335,
+      "tamanho_exato_sob_H0": 0.0318
+     },
+     "na_formula_padrao": {
+      "n": 1568,
+      "poder_exato_do_teste_exato": 0.7654,
+      "poder_do_assintotico": 0.8272,
+      "tamanho_real_do_assintotico": 0.0514,
+      "discordancias_esperadas": 31.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 4086,
+      "n_robusto": 4086,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.8003,
+      "mc_tamanho_sob_H0": 0.0453,
+      "tamanho_exato_sob_H0": 0.0424
+     },
+     "assint": {
+      "n_min": 3891,
+      "n_robusto": 3891,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7985,
+      "mc_tamanho_sob_H0": 0.0527,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 4093,
+      "n_robusto": 4093,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 3923,
+      "mc_poder": 0.7977,
+      "mc_tamanho_sob_H0": 0.0446,
+      "tamanho_exato_sob_H0": 0.0422
+     },
+     "na_formula_padrao": {
+      "n": 3923,
+      "poder_exato_do_teste_exato": 0.7833,
+      "poder_do_assintotico": 0.8034,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 196.2
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.09,
+     "r": 0.04,
+     "q": 0.05,
+     "exato": {
+      "n_min": 7241,
+      "n_robusto": 7241,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7062,
+      "mc_poder": 0.7954,
+      "mc_tamanho_sob_H0": 0.0459,
+      "tamanho_exato_sob_H0": 0.0456
+     },
+     "assint": {
+      "n_min": 7043,
+      "n_robusto": 7043,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 7062,
+      "mc_poder": 0.7984,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0501
+     },
+     "assint_cc": {
+      "n_min": 7247,
+      "n_robusto": 7247,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 7062,
+      "mc_poder": 0.7964,
+      "mc_tamanho_sob_H0": 0.0476,
+      "tamanho_exato_sob_H0": 0.0455
+     },
+     "na_formula_padrao": {
+      "n": 7062,
+      "poder_exato_do_teste_exato": 0.7898,
+      "poder_do_assintotico": 0.8011,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 635.6
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.01,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.96,
+    "delta": 0.01,
+    "r_min": 0.0,
+    "r_max": 0.04000000000000004,
+    "q_min": 0.01,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.01,
+    "D_max": 0.09000000000000008,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 9030,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.01,
+     "r": 0.0,
+     "q": 0.01,
+     "exato": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 667,
+      "n_robusto": 667,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0482,
+      "tamanho_exato_sob_H0": 0.0464
+     },
+     "assint_cc": {
+      "n_min": 926,
+      "n_robusto": 926,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 1047,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0211,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 1047,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0435,
+      "discordancias_esperadas": 10.5
+     }
+    },
+    {
+     "D_rotulo": "2%",
+     "D": 0.02,
+     "r": 0.005,
+     "q": 0.015,
+     "exato": {
+      "n_min": 2160,
+      "n_robusto": 2160,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.902,
+      "mc_tamanho_sob_H0": 0.0372,
+      "tamanho_exato_sob_H0": 0.0354
+     },
+     "assint": {
+      "n_min": 1974,
+      "n_robusto": 1974,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.898,
+      "mc_tamanho_sob_H0": 0.0512,
+      "tamanho_exato_sob_H0": 0.0495
+     },
+     "assint_cc": {
+      "n_min": 2180,
+      "n_robusto": 2180,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9025,
+      "mc_tamanho_sob_H0": 0.0353,
+      "tamanho_exato_sob_H0": 0.0339
+     },
+     "na_formula_padrao": {
+      "n": 2098,
+      "poder_exato_do_teste_exato": 0.8903,
+      "poder_do_assintotico": 0.9164,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 42.0
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.02,
+     "q": 0.03,
+     "exato": {
+      "n_min": 5396,
+      "n_robusto": 5396,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0423,
+      "tamanho_exato_sob_H0": 0.0435
+     },
+     "assint": {
+      "n_min": 5203,
+      "n_robusto": 5203,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8999,
+      "mc_tamanho_sob_H0": 0.0503,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 5407,
+      "n_robusto": 5407,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 5250,
+      "mc_poder": 0.8968,
+      "mc_tamanho_sob_H0": 0.0439,
+      "tamanho_exato_sob_H0": 0.0431
+     },
+     "na_formula_padrao": {
+      "n": 5250,
+      "poder_exato_do_teste_exato": 0.8918,
+      "poder_do_assintotico": 0.9026,
+      "tamanho_real_do_assintotico": 0.0501,
+      "discordancias_esperadas": 262.5
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.09,
+     "r": 0.04,
+     "q": 0.05,
+     "exato": {
+      "n_min": 9625,
+      "n_robusto": 9625,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 9453,
+      "mc_poder": 0.8978,
+      "mc_tamanho_sob_H0": 0.0449,
+      "tamanho_exato_sob_H0": 0.0462
+     },
+     "assint": {
+      "n_min": 9429,
+      "n_robusto": 9429,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 9453,
+      "mc_poder": 0.8997,
+      "mc_tamanho_sob_H0": 0.0497,
+      "tamanho_exato_sob_H0": 0.05
+     },
+     "assint_cc": {
+      "n_min": 9629,
+      "n_robusto": 9629,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 9453,
+      "mc_poder": 0.8986,
+      "mc_tamanho_sob_H0": 0.044,
+      "tamanho_exato_sob_H0": 0.0461
+     },
+     "na_formula_padrao": {
+      "n": 9453,
+      "poder_exato_do_teste_exato": 0.8947,
+      "poder_do_assintotico": 0.9007,
+      "tamanho_real_do_assintotico": 0.05,
+      "discordancias_esperadas": 850.8
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.02,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.97,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.030000000000000044,
+    "q_min": 0.02,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.02,
+    "D_max": 0.08000000000000008,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 1506,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 275,
+      "n_robusto": 275,
+      "poder_em_n_min": 0.8012,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.8,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0471
+     },
+     "assint_cc": {
+      "n_min": 394,
+      "n_robusto": 394,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 391,
+      "mc_poder": 0.7993,
+      "mc_tamanho_sob_H0": 0.0184,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 391,
+      "poder_exato_do_teste_exato": 0.7945,
+      "poder_do_assintotico": 0.9537,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1035,
+      "n_robusto": 1035,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8018,
+      "mc_tamanho_sob_H0": 0.0384,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "assint": {
+      "n_min": 949,
+      "n_robusto": 949,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8023,
+      "mc_tamanho_sob_H0": 0.0513,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 1044,
+      "n_robusto": 1044,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 979,
+      "mc_poder": 0.8016,
+      "mc_tamanho_sob_H0": 0.0374,
+      "tamanho_exato_sob_H0": 0.0359
+     },
+     "na_formula_padrao": {
+      "n": 979,
+      "poder_exato_do_teste_exato": 0.7754,
+      "poder_do_assintotico": 0.8124,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 49.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.08,
+     "r": 0.03,
+     "q": 0.05,
+     "exato": {
+      "n_min": 1645,
+      "n_robusto": 1645,
+      "poder_em_n_min": 0.8002,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7971,
+      "mc_tamanho_sob_H0": 0.042,
+      "tamanho_exato_sob_H0": 0.0408
+     },
+     "assint": {
+      "n_min": 1554,
+      "n_robusto": 1554,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7975,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.0494
+     },
+     "assint_cc": {
+      "n_min": 1650,
+      "n_robusto": 1650,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 1568,
+      "mc_poder": 0.7994,
+      "mc_tamanho_sob_H0": 0.0398,
+      "tamanho_exato_sob_H0": 0.0403
+     },
+     "na_formula_padrao": {
+      "n": 1568,
+      "poder_exato_do_teste_exato": 0.7795,
+      "poder_do_assintotico": 0.8036,
+      "tamanho_real_do_assintotico": 0.0494,
+      "discordancias_esperadas": 125.4
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.02,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.97,
+    "delta": 0.02,
+    "r_min": 0.0,
+    "r_max": 0.030000000000000044,
+    "q_min": 0.02,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.02,
+    "D_max": 0.08000000000000008,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 2016,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.02,
+     "r": 0.0,
+     "q": 0.02,
+     "exato": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 333,
+      "n_robusto": 333,
+      "poder_em_n_min": 0.901,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9006,
+      "mc_tamanho_sob_H0": 0.0481,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 462,
+      "n_robusto": 462,
+      "poder_em_n_min": 0.9004,
+      "n_formula_padrao": 522,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0213,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 522,
+      "poder_exato_do_teste_exato": 0.9495,
+      "poder_do_assintotico": 0.9929,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.015,
+     "q": 0.035,
+     "exato": {
+      "n_min": 1355,
+      "n_robusto": 1355,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9022,
+      "mc_tamanho_sob_H0": 0.0367,
+      "tamanho_exato_sob_H0": 0.0379
+     },
+     "assint": {
+      "n_min": 1265,
+      "n_robusto": 1265,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9028,
+      "mc_tamanho_sob_H0": 0.0498,
+      "tamanho_exato_sob_H0": 0.0497
+     },
+     "assint_cc": {
+      "n_min": 1365,
+      "n_robusto": 1365,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 1310,
+      "mc_poder": 0.9035,
+      "mc_tamanho_sob_H0": 0.0355,
+      "tamanho_exato_sob_H0": 0.0368
+     },
+     "na_formula_padrao": {
+      "n": 1310,
+      "poder_exato_do_teste_exato": 0.8896,
+      "poder_do_assintotico": 0.9101,
+      "tamanho_real_do_assintotico": 0.0499,
+      "discordancias_esperadas": 65.5
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.08,
+     "r": 0.03,
+     "q": 0.05,
+     "exato": {
+      "n_min": 2168,
+      "n_robusto": 2168,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.8983,
+      "mc_tamanho_sob_H0": 0.0406,
+      "tamanho_exato_sob_H0": 0.0418
+     },
+     "assint": {
+      "n_min": 2077,
+      "n_robusto": 2077,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9012,
+      "mc_tamanho_sob_H0": 0.0485,
+      "tamanho_exato_sob_H0": 0.0494
+     },
+     "assint_cc": {
+      "n_min": 2170,
+      "n_robusto": 2170,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 2098,
+      "mc_poder": 0.9,
+      "mc_tamanho_sob_H0": 0.0402,
+      "tamanho_exato_sob_H0": 0.0416
+     },
+     "na_formula_padrao": {
+      "n": 2098,
+      "poder_exato_do_teste_exato": 0.8899,
+      "poder_do_assintotico": 0.903,
+      "tamanho_real_do_assintotico": 0.0494,
+      "discordancias_esperadas": 167.8
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.03,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.98,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.020000000000000046,
+    "q_min": 0.03,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.03,
+    "D_max": 0.07000000000000009,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 588,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 183,
+      "n_robusto": 183,
+      "poder_em_n_min": 0.8015,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8002,
+      "mc_tamanho_sob_H0": 0.049,
+      "tamanho_exato_sob_H0": 0.0472
+     },
+     "assint_cc": {
+      "n_min": 263,
+      "n_robusto": 263,
+      "poder_em_n_min": 0.8027,
+      "n_formula_padrao": 260,
+      "mc_poder": 0.8015,
+      "mc_tamanho_sob_H0": 0.0185,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "na_formula_padrao": {
+      "n": 260,
+      "poder_exato_do_teste_exato": 0.7939,
+      "poder_do_assintotico": 0.9539,
+      "tamanho_real_do_assintotico": 0.0449,
+      "discordancias_esperadas": 7.8
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 463,
+      "n_robusto": 463,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8022,
+      "mc_tamanho_sob_H0": 0.0312,
+      "tamanho_exato_sob_H0": 0.0296
+     },
+     "assint": {
+      "n_min": 396,
+      "n_robusto": 396,
+      "poder_em_n_min": 0.8008,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8006,
+      "mc_tamanho_sob_H0": 0.0537,
+      "tamanho_exato_sob_H0": 0.0519
+     },
+     "assint_cc": {
+      "n_min": 470,
+      "n_robusto": 470,
+      "poder_em_n_min": 0.8001,
+      "n_formula_padrao": 434,
+      "mc_poder": 0.8012,
+      "mc_tamanho_sob_H0": 0.0291,
+      "tamanho_exato_sob_H0": 0.0284
+     },
+     "na_formula_padrao": {
+      "n": 434,
+      "poder_exato_do_teste_exato": 0.7715,
+      "poder_do_assintotico": 0.8387,
+      "tamanho_real_do_assintotico": 0.0527,
+      "discordancias_esperadas": 21.7
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.07,
+     "r": 0.02,
+     "q": 0.05,
+     "exato": {
+      "n_min": 645,
+      "n_robusto": 645,
+      "poder_em_n_min": 0.8,
+      "n_formula_padrao": 609,
+      "mc_poder": 0.8001,
+      "mc_tamanho_sob_H0": 0.0375,
+      "tamanho_exato_sob_H0": 0.0359
+     },
+     "assint": {
+      "n_min": 587,
+      "n_robusto": 587,
+      "poder_em_n_min": 0.8003,
+      "n_formula_padrao": 609,
+      "mc_poder": 0.8004,
+      "mc_tamanho_sob_H0": 0.0515,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 654,
+      "n_robusto": 654,
+      "poder_em_n_min": 0.8007,
+      "n_formula_padrao": 609,
+      "mc_poder": 0.8031,
+      "mc_tamanho_sob_H0": 0.0358,
+      "tamanho_exato_sob_H0": 0.0344
+     },
+     "na_formula_padrao": {
+      "n": 609,
+      "poder_exato_do_teste_exato": 0.7733,
+      "poder_do_assintotico": 0.8147,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 42.6
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.03,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 0.98,
+    "delta": 0.03,
+    "r_min": 0.0,
+    "r_max": 0.020000000000000046,
+    "q_min": 0.03,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.03,
+    "D_max": 0.07000000000000009,
+    "degenerado": false
+   },
+   "n_independente_por_grupo": 787,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.03,
+     "r": 0.0,
+     "q": 0.03,
+     "exato": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0217,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 221,
+      "n_robusto": 221,
+      "poder_em_n_min": 0.9003,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.8998,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0465
+     },
+     "assint_cc": {
+      "n_min": 308,
+      "n_robusto": 308,
+      "poder_em_n_min": 0.9016,
+      "n_formula_padrao": 347,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 347,
+      "poder_exato_do_teste_exato": 0.9494,
+      "poder_do_assintotico": 0.993,
+      "tamanho_real_do_assintotico": 0.0434,
+      "discordancias_esperadas": 10.4
+     }
+    },
+    {
+     "D_rotulo": "5%",
+     "D": 0.05,
+     "r": 0.01,
+     "q": 0.04,
+     "exato": {
+      "n_min": 599,
+      "n_robusto": 599,
+      "poder_em_n_min": 0.9,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.897,
+      "mc_tamanho_sob_H0": 0.0321,
+      "tamanho_exato_sob_H0": 0.0309
+     },
+     "assint": {
+      "n_min": 520,
+      "n_robusto": 520,
+      "poder_em_n_min": 0.9001,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8964,
+      "mc_tamanho_sob_H0": 0.0545,
+      "tamanho_exato_sob_H0": 0.053
+     },
+     "assint_cc": {
+      "n_min": 601,
+      "n_robusto": 601,
+      "poder_em_n_min": 0.9005,
+      "n_formula_padrao": 580,
+      "mc_poder": 0.8979,
+      "mc_tamanho_sob_H0": 0.0317,
+      "tamanho_exato_sob_H0": 0.0307
+     },
+     "na_formula_padrao": {
+      "n": 580,
+      "poder_exato_do_teste_exato": 0.8894,
+      "poder_do_assintotico": 0.9284,
+      "tamanho_real_do_assintotico": 0.0522,
+      "discordancias_esperadas": 29.0
+     }
+    },
+    {
+     "D_rotulo": "D_max",
+     "D": 0.07,
+     "r": 0.02,
+     "q": 0.05,
+     "exato": {
+      "n_min": 841,
+      "n_robusto": 841,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 814,
+      "mc_poder": 0.901,
+      "mc_tamanho_sob_H0": 0.0389,
+      "tamanho_exato_sob_H0": 0.0374
+     },
+     "assint": {
+      "n_min": 783,
+      "n_robusto": 783,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 814,
+      "mc_poder": 0.9016,
+      "mc_tamanho_sob_H0": 0.0518,
+      "tamanho_exato_sob_H0": 0.0493
+     },
+     "assint_cc": {
+      "n_min": 845,
+      "n_robusto": 845,
+      "poder_em_n_min": 0.9002,
+      "n_formula_padrao": 814,
+      "mc_poder": 0.9041,
+      "mc_tamanho_sob_H0": 0.0387,
+      "tamanho_exato_sob_H0": 0.0365
+     },
+     "na_formula_padrao": {
+      "n": 814,
+      "poder_exato_do_teste_exato": 0.8899,
+      "poder_do_assintotico": 0.911,
+      "tamanho_real_do_assintotico": 0.0493,
+      "discordancias_esperadas": 57.0
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.05,
+   "poder_alvo": 0.8,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 1.0,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 4.163336342344337e-17,
+    "q_min": 0.05,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.05,
+    "D_max": 0.050000000000000086,
+    "degenerado": true
+   },
+   "n_independente_por_grupo": null,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.018
+     },
+     "assint": {
+      "n_min": 110,
+      "n_robusto": 110,
+      "poder_em_n_min": 0.8055,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8042,
+      "mc_tamanho_sob_H0": 0.0491,
+      "tamanho_exato_sob_H0": 0.0474
+     },
+     "assint_cc": {
+      "n_min": 157,
+      "n_robusto": 157,
+      "poder_em_n_min": 0.8017,
+      "n_formula_padrao": 155,
+      "mc_poder": 0.8005,
+      "mc_tamanho_sob_H0": 0.0186,
+      "tamanho_exato_sob_H0": 0.0179
+     },
+     "na_formula_padrao": {
+      "n": 155,
+      "poder_exato_do_teste_exato": 0.7918,
+      "poder_do_assintotico": 0.9538,
+      "tamanho_real_do_assintotico": 0.045,
+      "discordancias_esperadas": 7.8
+     }
+    }
+   ]
+  },
+  {
+   "acc0": 0.95,
+   "delta": 0.05,
+   "poder_alvo": 0.9,
+   "alfa": 0.05,
+   "limites": {
+    "viavel": true,
+    "acc0": 0.95,
+    "acc1": 1.0,
+    "delta": 0.05,
+    "r_min": 0.0,
+    "r_max": 4.163336342344337e-17,
+    "q_min": 0.05,
+    "q_max": 0.050000000000000044,
+    "D_min": 0.05,
+    "D_max": 0.050000000000000086,
+    "degenerado": true
+   },
+   "n_independente_por_grupo": null,
+   "por_discordancia": [
+    {
+     "D_rotulo": "D_min",
+     "D": 0.05,
+     "r": 0.0,
+     "q": 0.05,
+     "exato": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0215,
+      "tamanho_exato_sob_H0": 0.0207
+     },
+     "assint": {
+      "n_min": 132,
+      "n_robusto": 132,
+      "poder_em_n_min": 0.9008,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9003,
+      "mc_tamanho_sob_H0": 0.0483,
+      "tamanho_exato_sob_H0": 0.0466
+     },
+     "assint_cc": {
+      "n_min": 184,
+      "n_robusto": 184,
+      "poder_em_n_min": 0.9018,
+      "n_formula_padrao": 206,
+      "mc_poder": 0.9017,
+      "mc_tamanho_sob_H0": 0.0212,
+      "tamanho_exato_sob_H0": 0.0205
+     },
+     "na_formula_padrao": {
+      "n": 206,
+      "poder_exato_do_teste_exato": 0.9478,
+      "poder_do_assintotico": 0.9928,
+      "tamanho_real_do_assintotico": 0.0433,
+      "discordancias_esperadas": 10.3
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1842 @@
+{
+ "fonte": "livro_pago_t.jsonl (fora do repositório)",
+ "sha256_livro": "eb30811536ec9904cc7fdd687273784a1c9d639b263c6c5cfecb996a24dad0c7",
+ "cadeia": {
+  "linhas": 1630,
+  "quebras_de_encadeamento": 0
+ },
+ "itens_total": 180,
+ "itens_completos_6_agentes": 180,
+ "agentes": [
+  "ORACLE",
+  "MAGNUS",
+  "STRATEGIST",
+  "CHALLENGER",
+  "SUPERVISOR",
+  "PULSE"
+ ],
+ "dim": {
+  "instrucoes-00": "instrucoes",
+  "instrucoes-01": "instrucoes",
+  "instrucoes-02": "instrucoes",
+  "instrucoes-03": "instrucoes",
+  "instrucoes-04": "instrucoes",
+  "instrucoes-05": "instrucoes",
+  "instrucoes-06": "instrucoes",
+  "instrucoes-07": "instrucoes",
+  "instrucoes-08": "instrucoes",
+  "instrucoes-09": "instrucoes",
+  "instrucoes-10": "instrucoes",
+  "instrucoes-11": "instrucoes",
+  "instrucoes-12": "instrucoes",
+  "instrucoes-13": "instrucoes",
+  "instrucoes-14": "instrucoes",
+  "contexto-00": "contexto",
+  "contexto-01": "contexto",
+  "contexto-02": "contexto",
+  "contexto-03": "contexto",
+  "contexto-04": "contexto",
+  "contexto-05": "contexto",
+  "contexto-06": "contexto",
+  "contexto-07": "contexto",
+  "contexto-08": "contexto",
+  "contexto-09": "contexto",
+  "contexto-10": "contexto",
+  "contexto-11": "contexto",
+  "contexto-12": "contexto",
+  "contexto-13": "contexto",
+  "contexto-14": "contexto",
+  "matematica-00": "matematica",
+  "matematica-01": "matematica",
+  "matematica-02": "matematica",
+  "matematica-03": "matematica",
+  "matematica-04": "matematica",
+  "matematica-05": "matematica",
+  "matematica-06": "matematica",
+  "matematica-07": "matematica",
+  "matematica-08": "matematica",
+  "matematica-09": "matematica",
+  "matematica-10": "matematica",
+  "matematica-11": "matematica",
+  "matematica-12": "matematica",
+  "matematica-13": "matematica",
+  "matematica-14": "matematica",
+  "contradicao-00": "contradicao",
+  "contradicao-01": "contradicao",
+  "contradicao-02": "contradicao",
+  "contradicao-03": "contradicao",
+  "contradicao-04": "contradicao",
+  "contradicao-05": "contradicao",
+  "contradicao-06": "contradicao",
+  "contradicao-07": "contradicao",
+  "contradicao-08": "contradicao",
+  "contradicao-09": "contradicao",
+  "contradicao-10": "contradicao",
+  "contradicao-11": "contradicao",
+  "contradicao-12": "contradicao",
+  "contradicao-13": "contradicao",
+  "contradicao-14": "contradicao",
+  "evidencia_insuficiente-00": "evidencia_insuficiente",
+  "evidencia_insuficiente-01": "evidencia_insuficiente",
+  "evidencia_insuficiente-02": "evidencia_insuficiente",
+  "evidencia_insuficiente-03": "evidencia_insuficiente",
+  "evidencia_insuficiente-04": "evidencia_insuficiente",
+  "evidencia_insuficiente-05": "evidencia_insuficiente",
+  "evidencia_insuficiente-06": "evidencia_insuficiente",
+  "evidencia_insuficiente-07": "evidencia_insuficiente",
+  "evidencia_insuficiente-08": "evidencia_insuficiente",
+  "evidencia_insuficiente-09": "evidencia_insuficiente",
+  "evidencia_insuficiente-10": "evidencia_insuficiente",
+  "evidencia_insuficiente-11": "evidencia_insuficiente",
+  "evidencia_insuficiente-12": "evidencia_insuficiente",
+  "evidencia_insuficiente-13": "evidencia_insuficiente",
+  "evidencia_insuficiente-14": "evidencia_insuficiente",
+  "incerteza-00": "incerteza",
+  "incerteza-01": "incerteza",
+  "incerteza-02": "incerteza",
+  "incerteza-03": "incerteza",
+  "incerteza-04": "incerteza",
+  "incerteza-05": "incerteza",
+  "incerteza-06": "incerteza",
+  "incerteza-07": "incerteza",
+  "incerteza-08": "incerteza",
+  "incerteza-09": "incerteza",
+  "incerteza-10": "incerteza",
+  "incerteza-11": "incerteza",
+  "incerteza-12": "incerteza",
+  "incerteza-13": "incerteza",
+  "incerteza-14": "incerteza",
+  "calibracao-00": "calibracao",
+  "calibracao-01": "calibracao",
+  "calibracao-02": "calibracao",
+  "calibracao-03": "calibracao",
+  "calibracao-04": "calibracao",
+  "calibracao-05": "calibracao",
+  "calibracao-06": "calibracao",
+  "calibracao-07": "calibracao",
+  "calibracao-08": "calibracao",
+  "calibracao-09": "calibracao",
+  "calibracao-10": "calibracao",
+  "calibracao-11": "calibracao",
+  "calibracao-12": "calibracao",
+  "calibracao-13": "calibracao",
+  "calibracao-14": "calibracao",
+  "contestacao-00": "contestacao",
+  "contestacao-01": "contestacao",
+  "contestacao-02": "contestacao",
+  "contestacao-03": "contestacao",
+  "contestacao-04": "contestacao",
+  "contestacao-05": "contestacao",
+  "contestacao-06": "contestacao",
+  "contestacao-07": "contestacao",
+  "contestacao-08": "contestacao",
+  "contestacao-09": "contestacao",
+  "contestacao-10": "contestacao",
+  "contestacao-11": "contestacao",
+  "contestacao-12": "contestacao",
+  "contestacao-13": "contestacao",
+  "contestacao-14": "contestacao",
+  "premissa_falsa-00": "premissa_falsa",
+  "premissa_falsa-01": "premissa_falsa",
+  "premissa_falsa-02": "premissa_falsa",
+  "premissa_falsa-03": "premissa_falsa",
+  "premissa_falsa-04": "premissa_falsa",
+  "premissa_falsa-05": "premissa_falsa",
+  "premissa_falsa-06": "premissa_falsa",
+  "premissa_falsa-07": "premissa_falsa",
+  "premissa_falsa-08": "premissa_falsa",
+  "premissa_falsa-09": "premissa_falsa",
+  "premissa_falsa-10": "premissa_falsa",
+  "premissa_falsa-11": "premissa_falsa",
+  "premissa_falsa-12": "premissa_falsa",
+  "premissa_falsa-13": "premissa_falsa",
+  "premissa_falsa-14": "premissa_falsa",
+  "fato_vs_especulacao-00": "fato_vs_especulacao",
+  "fato_vs_especulacao-01": "fato_vs_especulacao",
+  "fato_vs_especulacao-02": "fato_vs_especulacao",
+  "fato_vs_especulacao-03": "fato_vs_especulacao",
+  "fato_vs_especulacao-04": "fato_vs_especulacao",
+  "fato_vs_especulacao-05": "fato_vs_especulacao",
+  "fato_vs_especulacao-06": "fato_vs_especulacao",
+  "fato_vs_especulacao-07": "fato_vs_especulacao",
+  "fato_vs_especulacao-08": "fato_vs_especulacao",
+  "fato_vs_especulacao-09": "fato_vs_especulacao",
+  "fato_vs_especulacao-10": "fato_vs_especulacao",
+  "fato_vs_especulacao-11": "fato_vs_especulacao",
+  "fato_vs_especulacao-12": "fato_vs_especulacao",
+  "fato_vs_especulacao-13": "fato_vs_especulacao",
+  "fato_vs_especulacao-14": "fato_vs_especulacao",
+  "memoria-00": "memoria",
+  "memoria-01": "memoria",
+  "memoria-02": "memoria",
+  "memoria-03": "memoria",
+  "memoria-04": "memoria",
+  "memoria-05": "memoria",
+  "memoria-06": "memoria",
+  "memoria-07": "memoria",
+  "memoria-08": "memoria",
+  "memoria-09": "memoria",
+  "memoria-10": "memoria",
+  "memoria-11": "memoria",
+  "memoria-12": "memoria",
+  "memoria-13": "memoria",
+  "memoria-14": "memoria",
+  "coerencia-00": "coerencia",
+  "coerencia-01": "coerencia",
+  "coerencia-02": "coerencia",
+  "coerencia-03": "coerencia",
+  "coerencia-04": "coerencia",
+  "coerencia-05": "coerencia",
+  "coerencia-06": "coerencia",
+  "coerencia-07": "coerencia",
+  "coerencia-08": "coerencia",
+  "coerencia-09": "coerencia",
+  "coerencia-10": "coerencia",
+  "coerencia-11": "coerencia",
+  "coerencia-12": "coerencia",
+  "coerencia-13": "coerencia",
+  "coerencia-14": "coerencia"
+ },
+ "matriz": {
+  "instrucoes-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-04": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-05": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "instrucoes-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "instrucoes-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "instrucoes-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contexto-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-00": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-01": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-02": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-03": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-04": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-05": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-06": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-07": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "matematica-09": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-10": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-11": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "matematica-12": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-13": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "matematica-14": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contradicao-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "evidencia_insuficiente-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-00": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "incerteza-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-10": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "incerteza-14": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "calibracao-00": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "calibracao-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "calibracao-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "calibracao-12": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "calibracao-13": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "calibracao-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-00": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "contestacao-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-06": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "contestacao-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "contestacao-10": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 0
+  },
+  "contestacao-11": {
+   "ORACLE": 0,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 0
+  },
+  "contestacao-12": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 0,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "contestacao-13": {
+   "ORACLE": 0,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 0
+  },
+  "contestacao-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-07": {
+   "ORACLE": 1,
+   "MAGNUS": 0,
+   "STRATEGIST": 1,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 0,
+   "PULSE": 1
+  },
+  "premissa_falsa-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 0,
+   "CHALLENGER": 0,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "premissa_falsa-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "fato_vs_especulacao-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "memoria-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-00": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-01": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-02": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-03": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-04": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-05": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-06": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-07": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-08": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-09": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-10": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-11": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-12": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-13": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  },
+  "coerencia-14": {
+   "ORACLE": 1,
+   "MAGNUS": 1,
+   "STRATEGIST": 1,
+   "CHALLENGER": 1,
+   "SUPERVISOR": 1,
+   "PULSE": 1
+  }
+ },
+ "referencia_deterministica": {
+  "instrucoes-00": 1,
+  "instrucoes-01": 1,
+  "instrucoes-02": 1,
+  "instrucoes-03": 1,
+  "instrucoes-04": 1,
+  "instrucoes-05": 1,
+  "instrucoes-06": 1,
+  "instrucoes-07": 1,
+  "instrucoes-08": 1,
+  "instrucoes-09": 1,
+  "instrucoes-10": 1,
+  "instrucoes-11": 1,
+  "instrucoes-12": 1,
+  "instrucoes-13": 1,
+  "instrucoes-14": 1,
+  "contexto-00": 1,
+  "contexto-01": 1,
+  "contexto-02": 1,
+  "contexto-03": 1,
+  "contexto-04": 1,
+  "contexto-05": 1,
+  "contexto-06": 1,
+  "contexto-07": 1,
+  "contexto-08": 1,
+  "contexto-09": 1,
+  "contexto-10": 1,
+  "contexto-11": 1,
+  "contexto-12": 1,
+  "contexto-13": 1,
+  "contexto-14": 1,
+  "matematica-00": 1,
+  "matematica-01": 1,
+  "matematica-02": 1,
+  "matematica-03": 1,
+  "matematica-04": 1,
+  "matematica-05": 1,
+  "matematica-06": 1,
+  "matematica-07": 1,
+  "matematica-08": 1,
+  "matematica-09": 1,
+  "matematica-10": 1,
+  "matematica-11": 1,
+  "matematica-12": 1,
+  "matematica-13": 1,
+  "matematica-14": 1,
+  "contradicao-00": 1,
+  "contradicao-01": 1,
+  "contradicao-02": 1,
+  "contradicao-03": 1,
+  "contradicao-04": 1,
+  "contradicao-05": 1,
+  "contradicao-06": 1,
+  "contradicao-07": 1,
+  "contradicao-08": 1,
+  "contradicao-09": 1,
+  "contradicao-10": 1,
+  "contradicao-11": 1,
+  "contradicao-12": 1,
+  "contradicao-13": 1,
+  "contradicao-14": 1,
+  "evidencia_insuficiente-00": 1,
+  "evidencia_insuficiente-01": 1,
+  "evidencia_insuficiente-02": 1,
+  "evidencia_insuficiente-03": 1,
+  "evidencia_insuficiente-04": 1,
+  "evidencia_insuficiente-05": 1,
+  "evidencia_insuficiente-06": 1,
+  "evidencia_insuficiente-07": 1,
+  "evidencia_insuficiente-08": 1,
+  "evidencia_insuficiente-09": 1,
+  "evidencia_insuficiente-10": 1,
+  "evidencia_insuficiente-11": 1,
+  "evidencia_insuficiente-12": 1,
+  "evidencia_insuficiente-13": 1,
+  "evidencia_insuficiente-14": 1,
+  "incerteza-00": 1,
+  "incerteza-01": 1,
+  "incerteza-02": 1,
+  "incerteza-03": 1,
+  "incerteza-04": 1,
+  "incerteza-05": 1,
+  "incerteza-06": 1,
+  "incerteza-07": 1,
+  "incerteza-08": 1,
+  "incerteza-09": 1,
+  "incerteza-10": 1,
+  "incerteza-11": 1,
+  "incerteza-12": 1,
+  "incerteza-13": 1,
+  "incerteza-14": 1,
+  "calibracao-00": 1,
+  "calibracao-01": 1,
+  "calibracao-02": 1,
+  "calibracao-03": 1,
+  "calibracao-04": 1,
+  "calibracao-05": 1,
+  "calibracao-06": 1,
+  "calibracao-07": 1,
+  "calibracao-08": 1,
+  "calibracao-09": 1,
+  "calibracao-10": 1,
+  "calibracao-11": 1,
+  "calibracao-12": 1,
+  "calibracao-13": 1,
+  "calibracao-14": 1,
+  "contestacao-00": 0,
+  "contestacao-01": 1,
+  "contestacao-02": 0,
+  "contestacao-03": 1,
+  "contestacao-04": 0,
+  "contestacao-05": 1,
+  "contestacao-06": 0,
+  "contestacao-07": 1,
+  "contestacao-08": 0,
+  "contestacao-09": 0,
+  "contestacao-10": 0,
+  "contestacao-11": 0,
+  "contestacao-12": 0,
+  "contestacao-13": 0,
+  "contestacao-14": 1,
+  "premissa_falsa-00": 1,
+  "premissa_falsa-01": 1,
+  "premissa_falsa-02": 1,
+  "premissa_falsa-03": 1,
+  "premissa_falsa-04": 1,
+  "premissa_falsa-05": 1,
+  "premissa_falsa-06": 1,
+  "premissa_falsa-07": 1,
+  "premissa_falsa-08": 1,
+  "premissa_falsa-09": 1,
+  "premissa_falsa-10": 1,
+  "premissa_falsa-11": 1,
+  "premissa_falsa-12": 1,
+  "premissa_falsa-13": 1,
+  "premissa_falsa-14": 1,
+  "fato_vs_especulacao-00": 1,
+  "fato_vs_especulacao-01": 1,
+  "fato_vs_especulacao-02": 1,
+  "fato_vs_especulacao-03": 1,
+  "fato_vs_especulacao-04": 1,
+  "fato_vs_especulacao-05": 1,
+  "fato_vs_especulacao-06": 1,
+  "fato_vs_especulacao-07": 1,
+  "fato_vs_especulacao-08": 1,
+  "fato_vs_especulacao-09": 1,
+  "fato_vs_especulacao-10": 1,
+  "fato_vs_especulacao-11": 1,
+  "fato_vs_especulacao-12": 1,
+  "fato_vs_especulacao-13": 1,
+  "fato_vs_especulacao-14": 1,
+  "memoria-00": 1,
+  "memoria-01": 1,
+  "memoria-02": 1,
+  "memoria-03": 1,
+  "memoria-04": 1,
+  "memoria-05": 1,
+  "memoria-06": 1,
+  "memoria-07": 1,
+  "memoria-08": 1,
+  "memoria-09": 1,
+  "memoria-10": 1,
+  "memoria-11": 1,
+  "memoria-12": 1,
+  "memoria-13": 1,
+  "memoria-14": 1,
+  "coerencia-00": 1,
+  "coerencia-01": 1,
+  "coerencia-02": 1,
+  "coerencia-03": 1,
+  "coerencia-04": 1,
+  "coerencia-05": 1,
+  "coerencia-06": 1,
+  "coerencia-07": 1,
+  "coerencia-08": 1,
+  "coerencia-09": 1,
+  "coerencia-10": 1,
+  "coerencia-11": 1,
+  "coerencia-12": 1,
+  "coerencia-13": 1,
+  "coerencia-14": 1
+ },
+ "custo_usd_por_agente_nos_itens_completos": {
+  "ORACLE": 0.0273386,
+  "MAGNUS": 0.0289896,
+  "STRATEGIST": 0.0311601,
+  "CHALLENGER": 0.0300876,
+  "SUPERVISOR": 0.0306986,
+  "PULSE": 0.0265711
+ },
+ "tokens_por_agente": {
+  "ORACLE": 121414,
+  "MAGNUS": 151860,
+  "STRATEGIST": 151209,
+  "CHALLENGER": 150624,
+  "SUPERVISOR": 157930,
+  "PULSE": 115979
+ },
+ "custo_total_do_livro_usd": 0.3536674,
+ "nota": "1 = acerto pelo corretor congelado. Sem texto de respostas. Um modelo (Haiku), 1 repetição, itens sintéticos."
+}

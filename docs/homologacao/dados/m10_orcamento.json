@@ -1,0 +1,402 @@
+{
+ "premissas": {
+  "precos_usd_por_milhao": {
+   "haiku": [
+    0.1,
+    0.5
+   ],
+   "sonnet": [
+    2.0,
+    10.0
+   ],
+   "opus": [
+    4.0,
+    20.0
+   ]
+  },
+  "tetos": {
+   "dia": 0.5,
+   "mes": 5.0,
+   "margem_dia": 0.1
+  },
+  "producao_usd_dia": {
+   "regime_16_17_dez": 0.07,
+   "media_4_dias_inclui_15_dez": 0.15,
+   "pico_15_dez": 0.454
+  },
+  "memoria_tokens_entrada": 180,
+  "fator_saida_calcular_antes": 2.0,
+  "deff": 1.8
+ },
+ "custos_medidos": {
+  "fonte": "livro 24-T (fora do repositório), chamadas concluídas por uso devolvido pela API",
+  "chamadas_concluidas": 1170,
+  "custo_total_concluidas_usd": 0.174846,
+  "custo_total_do_livro_com_reservas_usd": 0.353667,
+  "linhas_do_livro": 1630,
+  "entrada_media": 533.5,
+  "saida_media": 192.2,
+  "custo_medio_por_chamada_usd": 0.0001494,
+  "por_dimensao": {
+   "instrucoes": {
+    "chamadas": 90,
+    "entrada_media": 499.7,
+    "saida_media": 150.5,
+    "custo_medio_usd": 0.0001252
+   },
+   "contexto": {
+    "chamadas": 90,
+    "entrada_media": 656.2,
+    "saida_media": 537.1,
+    "custo_medio_usd": 0.0003342
+   },
+   "matematica": {
+    "chamadas": 90,
+    "entrada_media": 503.2,
+    "saida_media": 311.1,
+    "custo_medio_usd": 0.0002059
+   },
+   "contradicao": {
+    "chamadas": 90,
+    "entrada_media": 539.5,
+    "saida_media": 126.7,
+    "custo_medio_usd": 0.0001173
+   },
+   "evidencia_insuficiente": {
+    "chamadas": 90,
+    "entrada_media": 484.7,
+    "saida_media": 93.5,
+    "custo_medio_usd": 9.52e-05
+   },
+   "incerteza": {
+    "chamadas": 90,
+    "entrada_media": 476,
+    "saida_media": 149.8,
+    "custo_medio_usd": 0.0001225
+   },
+   "calibracao": {
+    "chamadas": 90,
+    "entrada_media": 444.7,
+    "saida_media": 147.0,
+    "custo_medio_usd": 0.000118
+   },
+   "contestacao": {
+    "chamadas": 90,
+    "entrada_media": 537.7,
+    "saida_media": 160.1,
+    "custo_medio_usd": 0.0001338
+   },
+   "premissa_falsa": {
+    "chamadas": 90,
+    "entrada_media": 513.8,
+    "saida_media": 182.8,
+    "custo_medio_usd": 0.0001428
+   },
+   "fato_vs_especulacao": {
+    "chamadas": 90,
+    "entrada_media": 603.8,
+    "saida_media": 274.1,
+    "custo_medio_usd": 0.0001974
+   },
+   "memoria": {
+    "chamadas": 90,
+    "entrada_media": 732.3,
+    "saida_media": 95.8,
+    "custo_medio_usd": 0.0001211
+   },
+   "coerencia": {
+    "chamadas": 180,
+    "entrada_media": 471.7,
+    "saida_media": 135.0,
+    "custo_medio_usd": 0.0001147
+   }
+  }
+ },
+ "experimento_minimo": {
+  "hipotese": "calcular antes de responder (+ calculadora devolvida) eleva o acerto aritmético em >= 20 pp sobre o formato atual",
+  "acc0": 0.6,
+  "delta": 0.2,
+  "limites_D": {
+   "viavel": true,
+   "acc0": 0.6,
+   "acc1": 0.8,
+   "delta": 0.2,
+   "r_min": 0.0,
+   "r_max": 0.2,
+   "q_min": 0.2,
+   "q_max": 0.4,
+   "D_min": 0.2,
+   "D_max": 0.6000000000000001,
+   "degenerado": false
+  },
+  "tokens_base": {
+   "entrada": 473.95,
+   "saida": 229.05
+  },
+  "deff_agrupamento": 1.8,
+  "cenarios": [
+   {
+    "D": 0.3,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 61,
+    "itens_ineditos_necessarios": 37,
+    "chamadas": 222,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.0507,
+    "custo_pior_caso_usd": 0.0914,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.3,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 61,
+    "itens_ineditos_necessarios": 37,
+    "chamadas": 666,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.152,
+    "custo_pior_caso_usd": 0.2741,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 2,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.3,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 78,
+    "itens_ineditos_necessarios": 47,
+    "chamadas": 282,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.0643,
+    "custo_pior_caso_usd": 0.1161,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.3,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 78,
+    "itens_ineditos_necessarios": 47,
+    "chamadas": 846,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.193,
+    "custo_pior_caso_usd": 0.3482,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 2,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 2
+   },
+   {
+    "D": 0.4,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 84,
+    "itens_ineditos_necessarios": 51,
+    "chamadas": 306,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.0698,
+    "custo_pior_caso_usd": 0.126,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.4,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 84,
+    "itens_ineditos_necessarios": 51,
+    "chamadas": 918,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.2095,
+    "custo_pior_caso_usd": 0.3779,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 2,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 2
+   },
+   {
+    "D": 0.4,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 107,
+    "itens_ineditos_necessarios": 65,
+    "chamadas": 390,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.089,
+    "custo_pior_caso_usd": 0.1605,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.4,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 107,
+    "itens_ineditos_necessarios": 65,
+    "chamadas": 1170,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.267,
+    "custo_pior_caso_usd": 0.4816,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 2,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 2
+   },
+   {
+    "D": 0.6,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 124,
+    "itens_ineditos_necessarios": 75,
+    "chamadas": 450,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.1027,
+    "custo_pior_caso_usd": 0.1852,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.6,
+    "poder": 0.8,
+    "pares_item_agente_teste_exato": 124,
+    "itens_ineditos_necessarios": 75,
+    "chamadas": 1350,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.308,
+    "custo_pior_caso_usd": 0.5557,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 3,
+    "cabe_no_mes_corrente": false,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 2
+   },
+   {
+    "D": 0.6,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 162,
+    "itens_ineditos_necessarios": 98,
+    "chamadas": 588,
+    "repeticoes": 1,
+    "custo_esperado_usd": 0.1342,
+    "custo_pior_caso_usd": 0.242,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 1,
+    "cabe_no_mes_corrente": true,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 1
+   },
+   {
+    "D": 0.6,
+    "poder": 0.9,
+    "pares_item_agente_teste_exato": 162,
+    "itens_ineditos_necessarios": 98,
+    "chamadas": 1764,
+    "repeticoes": 3,
+    "custo_esperado_usd": 0.4025,
+    "custo_pior_caso_usd": 0.7261,
+    "folga_diaria_usd": 0.25,
+    "dias_minimos": 3,
+    "cabe_no_mes_corrente": false,
+    "folga_mensal_usd": 0.5,
+    "dias_com_producao_em_regime": 3
+   }
+  ]
+ },
+ "comparacao_orcamentos": {
+  "custo_por_chamada_haiku_usd": {
+   "medio_24t": 0.0001494,
+   "calculado_pelo_preco": 0.0001495,
+   "com_memoria_(+180 tokens, premissa)": 0.0001674,
+   "sonnet_mesmo_tamanho": 0.002989
+  },
+  "orcamentos": [
+   {
+    "orcamento_mes": 0.0,
+    "producao": "produção em regime (US$ 0,07/dia)",
+    "livre_para_pesquisa_usd": 0.0,
+    "respeita_tetos_duros": true,
+    "avaliações Haiku simples (1 chamada)": 0,
+    "com memória (+180 tokens de entrada)": 0,
+    "com memória, braço calcular-antes (saída ×2)": 0,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 0,
+    "avaliações Sonnet simples": 0,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 0.0
+   },
+   {
+    "orcamento_mes": 0.0,
+    "producao": "produção média 4 dias (US$ 0,15/dia)",
+    "livre_para_pesquisa_usd": 0.0,
+    "respeita_tetos_duros": true,
+    "avaliações Haiku simples (1 chamada)": 0,
+    "com memória (+180 tokens de entrada)": 0,
+    "com memória, braço calcular-antes (saída ×2)": 0,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 0,
+    "avaliações Sonnet simples": 0,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 0.0
+   },
+   {
+    "orcamento_mes": 5.0,
+    "producao": "produção em regime (US$ 0,07/dia)",
+    "livre_para_pesquisa_usd": 2.9,
+    "respeita_tetos_duros": true,
+    "avaliações Haiku simples (1 chamada)": 19404,
+    "com memória (+180 tokens de entrada)": 17318,
+    "com memória, braço calcular-antes (saída ×2)": 11003,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 2340,
+    "avaliações Sonnet simples": 970,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 16.6
+   },
+   {
+    "orcamento_mes": 5.0,
+    "producao": "produção média 4 dias (US$ 0,15/dia)",
+    "livre_para_pesquisa_usd": 0.5,
+    "respeita_tetos_duros": true,
+    "avaliações Haiku simples (1 chamada)": 3345,
+    "com memória (+180 tokens de entrada)": 2985,
+    "com memória, braço calcular-antes (saída ×2)": 1897,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 403,
+    "avaliações Sonnet simples": 167,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 2.9
+   },
+   {
+    "orcamento_mes": 20.0,
+    "producao": "produção em regime (US$ 0,07/dia)",
+    "livre_para_pesquisa_usd": 17.9,
+    "respeita_tetos_duros": false,
+    "avaliações Haiku simples (1 chamada)": 119772,
+    "com memória (+180 tokens de entrada)": 106897,
+    "com memória, braço calcular-antes (saída ×2)": 67918,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 14447,
+    "avaliações Sonnet simples": 5988,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 102.4
+   },
+   {
+    "orcamento_mes": 20.0,
+    "producao": "produção média 4 dias (US$ 0,15/dia)",
+    "livre_para_pesquisa_usd": 15.5,
+    "respeita_tetos_duros": false,
+    "avaliações Haiku simples (1 chamada)": 103713,
+    "com memória (+180 tokens de entrada)": 92564,
+    "com memória, braço calcular-antes (saída ×2)": 58812,
+    "avaliação pareada A/B, 3 repetições, com memória (6 chamadas)": 12510,
+    "avaliações Sonnet simples": 5185,
+    "baterias_completas_24T_(1.170 chamadas, US$ 0,175)": 88.6
+   }
+  ]
+ }
+}
