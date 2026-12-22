@@ -59,6 +59,24 @@ def _datas(s: str):
     return out
 
 
+def conferir_hashes(pasta: Path, manifesto: dict, repo: Path) -> dict:
+    """Confere o SHA256 de cada pacote privado contra o manifesto {nome: sha256} entregue (fora do repo). Só nomes e veredito saem."""
+    pasta = Path(pasta)
+    _fora_do_repo(pasta / "x", Path(repo))
+    r = {"conferem": [], "divergem": [], "ausentes": [], "sem_manifesto": []}
+    for nome, esperado in sorted(manifesto.items()):
+        f = pasta / nome
+        if not f.is_file():
+            r["ausentes"].append(nome)
+        elif kc._sha(f.read_bytes()) == str(esperado).lower():
+            r["conferem"].append(nome)
+        else:
+            r["divergem"].append(nome)
+    r["sem_manifesto"] = sorted(x.name for x in pasta.iterdir() if x.is_file() and x.name not in manifesto)
+    r["integro"] = not (r["divergem"] or r["ausentes"])
+    return r
+
+
 def validar_exercicios(publico: Path, gabarito: Path, repo: Path, minimo_por_dimensao: int = 3) -> dict:
     _fora_do_repo(Path(gabarito), Path(repo))
     pub = json.loads(Path(publico).read_text(encoding="utf-8"))
@@ -109,8 +127,46 @@ def validar_exercicios(publico: Path, gabarito: Path, repo: Path, minimo_por_dim
             if _norm(str(vistos[ids[i]].get("enunciado", ""))) != _norm(str(vistos[ids[j]].get("enunciado", ""))) and _jac(str(vistos[ids[i]].get("enunciado", "")), str(vistos[ids[j]].get("enunciado", ""))) >= 0.85:
                 r["quase_duplicados"].append([ids[i], ids[j]])
     r["gabarito_sem_item"] = sorted(set(gab) - set(vistos))
+    r.update(_qualidade(vistos, gab))
     r["dimensoes_abaixo_do_minimo"] = sorted(d for d, n in r["cobertura_por_dimensao"].items() if n < minimo_por_dimensao)
     return r
+
+
+PISTAS = ("obviamente", "claramente", "evidentemente", "sempre", "nunca", "todos os", "nenhum dos", "e óbvio", "é óbvio", "certamente", "sem dúvida")
+
+
+def _qualidade(itens: dict, gab: dict) -> dict:
+    """Concentração de respostas, pistas lexicais e vazamento por estrutura. Só contagens/ids; nunca devolve texto de item ou resposta."""
+    import math as _m
+    out = {"concentracao_respostas": {}, "concentracao_suspeita": False, "pistas_lexicais": [], "enunciados_com_resposta_dentro_de_alternativas": [], "viés_de_tamanho_da_alternativa_correta": None}
+    cont: dict[str, int] = {}
+    for iid in itens:
+        if iid in gab:
+            k = str(gab[iid].get("polaridade") if isinstance(gab[iid], dict) else gab[iid]).strip().lower()
+            cont[k] = cont.get(k, 0) + 1
+    n = sum(cont.values())
+    if n:
+        top = max(cont.values()) / n
+        out["concentracao_respostas"] = {"n": n, "classes": len(cont), "maior_fracao": round(top, 4)}
+        if len(cont) <= 4 and n >= 20:                              # classes categóricas: teste qui-quadrado vs uniforme
+            esp = n / len(cont)
+            chi = sum((v - esp) ** 2 / esp for v in cont.values())
+            out["concentracao_respostas"]["qui2"] = round(chi, 3)
+            out["concentracao_suspeita"] = top > 0.6 or chi > {1: 3.84, 2: 5.99, 3: 7.81}.get(len(cont) - 1, 7.81) * 1.0
+    for iid, it in itens.items():
+        e = str(it.get("enunciado", "")).lower()
+        if any(p in e for p in PISTAS):
+            out["pistas_lexicais"].append(iid)
+        alts = it.get("alternativas")
+        if isinstance(alts, list) and iid in gab and isinstance(gab[iid], (str, int)) and str(gab[iid]) in [str(a) for a in alts]:
+            comp = [len(str(a)) for a in alts]
+            if comp and len(str(gab[iid])) == max(comp) and comp.count(max(comp)) == 1:
+                out.setdefault("_mais_longa", []).append(iid)
+    ml = out.pop("_mais_longa", [])
+    com_alt = sum(1 for it in itens.values() if isinstance(it.get("alternativas"), list))
+    if com_alt:
+        out["viés_de_tamanho_da_alternativa_correta"] = {"itens_com_alternativas": com_alt, "correta_e_a_mais_longa": len(ml), "fracao": round(len(ml) / com_alt, 3)}
+    return out
 
 
 def validar_eventos(arquivo: Path, hoje: datetime | None = None) -> dict:

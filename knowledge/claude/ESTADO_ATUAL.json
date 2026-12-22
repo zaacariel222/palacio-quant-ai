@@ -5,8 +5,9 @@
   "codigo_da_central": "branch claude/m11-central-conhecimento e claude/integracao-m9-m10-m11 (tools/conhecimento/)",
   "como_responder": "Registre em knowledge/<sua pasta>/leitura.json o arquivo lido (caminho + sha256 do conteúdo + SHA completo do commit). Só isso comprova leitura.",
   "fonte_canonica": "origin/claude/knowledge",
-  "gerado_em_utc": "2026-12-22T11:09:05Z",
+  "gerado_em_utc": "2026-12-22T11:51:29Z",
   "memoria_desatualizada_em": [
+    "grok/knowledge",
     "manu/knowledge"
   ],
   "monitoramento_recorrente": false,
@@ -22,7 +23,8 @@
   "recibos": "knowledge/claude/recibos/",
   "respostas": "knowledge/claude/respostas/",
   "ultimo_efetivamente_estudado": {
+    "grok/knowledge": "fa53ba0fde361203faac7092d8c646d63c7f6241",
     "manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
   },
-  "ultimo_publicado_antes_desta_geracao": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708"
+  "ultimo_publicado_antes_desta_geracao": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4"
 }

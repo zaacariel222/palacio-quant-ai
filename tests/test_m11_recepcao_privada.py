@@ -79,3 +79,11 @@ def test_eventos_vazamento_fonte_futura_e_recibo_publico_sem_gabarito(base, tmp_
     p = RP.recibo(tmp_path / "k", None, r, "a" * 64)
     txt = p.read_text(encoding="utf-8")
     assert "Quebra" not in txt and "exemplo.invalid" not in txt and "queda" not in txt          # nenhum conteúdo de item no recibo público
+
+
+def test_conferir_hashes_detecta_divergencia_e_ausencia(base):
+    repo, fora = base
+    (fora / "a.json").write_text("a", encoding="utf-8"); (fora / "b.json").write_text("b", encoding="utf-8"); (fora / "extra.json").write_text("x", encoding="utf-8")
+    man = {"a.json": RP.kc._sha(b"a"), "b.json": "0" * 64, "c.json": "1" * 64}
+    r = RP.conferir_hashes(fora, man, repo)
+    assert r["conferem"] == ["a.json"] and r["divergem"] == ["b.json"] and r["ausentes"] == ["c.json"] and r["sem_manifesto"] == ["extra.json"] and not r["integro"]
