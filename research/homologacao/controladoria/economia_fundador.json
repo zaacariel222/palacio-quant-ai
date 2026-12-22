@@ -1,0 +1,619 @@
+{
+ "natureza": "ARITMÉTICA sobre custos documentados; sem projeção de retorno",
+ "premissa_cambio": "R$ 5.5/US$ central (NÃO VERIFICADO); sensibilidade (5.0, 5.5, 6.0)",
+ "categorias": {
+  "VPS": {
+   "classe": "COMPARTILHADO (hospeda toda a plataforma, não só a negociação)",
+   "incremental_para_negociar": "≈ 0 se a VPS já existe; senão R$ 108,99/mês inteiro",
+   "exclusivo_da_pesquisa": "não (a pesquisa roda na máquina de desenvolvimento local)"
+  },
+  "IA": {
+   "classe": "EXCLUSIVO da camada de decisão; ganho financeiro da IA NÃO DEMONSTRADO",
+   "incremental_para_negociar": "US$ 0 em modo regras; ≈ US$ 2,1 medido; teto US$ 5",
+   "exclusivo_da_pesquisa": "avaliação 24-T: ≤ US$ 0,84 uma vez (pontual)"
+  },
+  "dados": {
+   "classe": "EXCLUSIVO da pesquisa/decisão; Binance pública",
+   "incremental_para_negociar": "R$ 0",
+   "exclusivo_da_pesquisa": "R$ 0 (klines/livro públicos)"
+  },
+  "execução": {
+   "classe": "VARIÁVEL com o giro (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps, premissa 5 bps)",
+   "incremental_para_negociar": "proporcional ao nocional negociado",
+   "exclusivo_da_pesquisa": "0 (simulação)"
+  },
+  "não verificados": {
+   "classe": "Lovable, Supabase (free), domínio .com.br, impostos, IOF/câmbio na entrada e saída de BRL",
+   "incremental_para_negociar": "NÃO VERIFICADO",
+   "exclusivo_da_pesquisa": "NÃO VERIFICADO"
+  }
+ },
+ "giro_usado_na_execucao": {
+  "fonte": "sistema original: nocional negociado/capital = 40,53× em 21,5 meses ⇒ 1,885×/mês (429 operações; posição ≈ 4,7% do patrimônio)",
+  "execução_mensal_pct_do_capital": {
+   "medido_conservador_1,2bps": 0.2111,
+   "premissa_simulador_5bps": 0.2828
+  },
+  "aviso": "estratégia de menor giro tem execução proporcionalmente menor; o piso fixo (VPS/IA) não muda"
+ },
+ "custos_fixos_brl_mes_por_cambio": {
+  "5.0": {
+   "A_comprovado_regras": 108.99,
+   "B_comprovado_IA_medida": 119.49,
+   "C_IA_no_teto_US$5": 133.99,
+   "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": 161.75
+  },
+  "5.5": {
+   "A_comprovado_regras": 108.99,
+   "B_comprovado_IA_medida": 120.54,
+   "C_IA_no_teto_US$5": 136.49,
+   "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": 164.25
+  },
+  "6.0": {
+   "A_comprovado_regras": 108.99,
+   "B_comprovado_IA_medida": 121.59,
+   "C_IA_no_teto_US$5": 138.99,
+   "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": 166.75
+  }
+ },
+ "por_capital": [
+  {
+   "capital_brl": 500,
+   "capital_usd_no_cambio": 90.91,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 4.27,
+   "alerta_ordem_minima": "posição típica de ~US$ 4.27 pode ficar abaixo do mínimo de ordem da exchange (valor NÃO VERIFICADO; costuma ser ~US$ 5 a 10)",
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 4.6,
+     "custo_fixo_pct_do_capital_ao_mes": 21.798,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 22.009,
+      "premissa_simulador_5bps": 22.081
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 4.1,
+     "custo_fixo_pct_do_capital_ao_mes": 24.108,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 24.319,
+      "premissa_simulador_5bps": 24.391
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 2.521,
+      "premissa_simulador_5bps": 2.593
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 3.7,
+     "custo_fixo_pct_do_capital_ao_mes": 27.298,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 27.509,
+      "premissa_simulador_5bps": 27.581
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 5.711,
+      "premissa_simulador_5bps": 5.783
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 3.0,
+     "custo_fixo_pct_do_capital_ao_mes": 32.85,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 33.061,
+      "premissa_simulador_5bps": 33.133
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 11.263,
+      "premissa_simulador_5bps": 11.335
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 1000,
+   "capital_usd_no_cambio": 181.82,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 8.55,
+   "alerta_ordem_minima": "posição típica de ~US$ 8.55 pode ficar abaixo do mínimo de ordem da exchange (valor NÃO VERIFICADO; costuma ser ~US$ 5 a 10)",
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 9.2,
+     "custo_fixo_pct_do_capital_ao_mes": 10.899,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 11.11,
+      "premissa_simulador_5bps": 11.182
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 8.3,
+     "custo_fixo_pct_do_capital_ao_mes": 12.054,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 12.265,
+      "premissa_simulador_5bps": 12.337
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 1.366,
+      "premissa_simulador_5bps": 1.438
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 7.3,
+     "custo_fixo_pct_do_capital_ao_mes": 13.649,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 13.86,
+      "premissa_simulador_5bps": 13.932
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 2.961,
+      "premissa_simulador_5bps": 3.033
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 6.1,
+     "custo_fixo_pct_do_capital_ao_mes": 16.425,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 16.636,
+      "premissa_simulador_5bps": 16.708
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 5.737,
+      "premissa_simulador_5bps": 5.809
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 2500,
+   "capital_usd_no_cambio": 454.55,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 21.36,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 22.9,
+     "custo_fixo_pct_do_capital_ao_mes": 4.36,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 4.571,
+      "premissa_simulador_5bps": 4.642
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 20.7,
+     "custo_fixo_pct_do_capital_ao_mes": 4.822,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 5.033,
+      "premissa_simulador_5bps": 5.104
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.673,
+      "premissa_simulador_5bps": 0.745
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 18.3,
+     "custo_fixo_pct_do_capital_ao_mes": 5.46,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 5.671,
+      "premissa_simulador_5bps": 5.742
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 1.311,
+      "premissa_simulador_5bps": 1.383
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 15.2,
+     "custo_fixo_pct_do_capital_ao_mes": 6.57,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 6.781,
+      "premissa_simulador_5bps": 6.853
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 2.422,
+      "premissa_simulador_5bps": 2.493
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 5000,
+   "capital_usd_no_cambio": 909.09,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 42.73,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 45.9,
+     "custo_fixo_pct_do_capital_ao_mes": 2.18,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 2.391,
+      "premissa_simulador_5bps": 2.463
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 41.5,
+     "custo_fixo_pct_do_capital_ao_mes": 2.411,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 2.622,
+      "premissa_simulador_5bps": 2.694
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.442,
+      "premissa_simulador_5bps": 0.514
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 36.6,
+     "custo_fixo_pct_do_capital_ao_mes": 2.73,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 2.941,
+      "premissa_simulador_5bps": 3.013
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.761,
+      "premissa_simulador_5bps": 0.833
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 30.4,
+     "custo_fixo_pct_do_capital_ao_mes": 3.285,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 3.496,
+      "premissa_simulador_5bps": 3.568
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 1.316,
+      "premissa_simulador_5bps": 1.388
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 10000,
+   "capital_usd_no_cambio": 1818.18,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 85.45,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 91.8,
+     "custo_fixo_pct_do_capital_ao_mes": 1.09,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 1.301,
+      "premissa_simulador_5bps": 1.373
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 83.0,
+     "custo_fixo_pct_do_capital_ao_mes": 1.205,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 1.417,
+      "premissa_simulador_5bps": 1.488
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.327,
+      "premissa_simulador_5bps": 0.398
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 73.3,
+     "custo_fixo_pct_do_capital_ao_mes": 1.365,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 1.576,
+      "premissa_simulador_5bps": 1.648
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.486,
+      "premissa_simulador_5bps": 0.558
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 60.9,
+     "custo_fixo_pct_do_capital_ao_mes": 1.643,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 1.854,
+      "premissa_simulador_5bps": 1.925
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.764,
+      "premissa_simulador_5bps": 0.835
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 25000,
+   "capital_usd_no_cambio": 4545.45,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 213.64,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 229.4,
+     "custo_fixo_pct_do_capital_ao_mes": 0.436,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.647,
+      "premissa_simulador_5bps": 0.719
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 207.4,
+     "custo_fixo_pct_do_capital_ao_mes": 0.482,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.693,
+      "premissa_simulador_5bps": 0.765
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.257,
+      "premissa_simulador_5bps": 0.329
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 183.2,
+     "custo_fixo_pct_do_capital_ao_mes": 0.546,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.757,
+      "premissa_simulador_5bps": 0.829
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.321,
+      "premissa_simulador_5bps": 0.393
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 152.2,
+     "custo_fixo_pct_do_capital_ao_mes": 0.657,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.868,
+      "premissa_simulador_5bps": 0.94
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.432,
+      "premissa_simulador_5bps": 0.504
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 50000,
+   "capital_usd_no_cambio": 9090.91,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 427.27,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 458.8,
+     "custo_fixo_pct_do_capital_ao_mes": 0.218,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.429,
+      "premissa_simulador_5bps": 0.501
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 414.8,
+     "custo_fixo_pct_do_capital_ao_mes": 0.241,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.452,
+      "premissa_simulador_5bps": 0.524
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.234,
+      "premissa_simulador_5bps": 0.306
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 366.3,
+     "custo_fixo_pct_do_capital_ao_mes": 0.273,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.484,
+      "premissa_simulador_5bps": 0.556
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.266,
+      "premissa_simulador_5bps": 0.338
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 304.4,
+     "custo_fixo_pct_do_capital_ao_mes": 0.329,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.54,
+      "premissa_simulador_5bps": 0.611
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.322,
+      "premissa_simulador_5bps": 0.393
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  },
+  {
+   "capital_brl": 100000,
+   "capital_usd_no_cambio": 18181.82,
+   "cambio": 5.5,
+   "posicao_tipica_usd_(4,7%)": 854.55,
+   "alerta_ordem_minima": null,
+   "cenarios": {
+    "A_comprovado_regras": {
+     "custo_fixo_mensal_brl": 108.99,
+     "sobrevivencia_operacional_meses_sem_negociar": 917.5,
+     "custo_fixo_pct_do_capital_ao_mes": 0.109,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.32,
+      "premissa_simulador_5bps": 0.392
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.211,
+      "premissa_simulador_5bps": 0.283
+     }
+    },
+    "B_comprovado_IA_medida": {
+     "custo_fixo_mensal_brl": 120.54,
+     "sobrevivencia_operacional_meses_sem_negociar": 829.6,
+     "custo_fixo_pct_do_capital_ao_mes": 0.121,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.332,
+      "premissa_simulador_5bps": 0.403
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.223,
+      "premissa_simulador_5bps": 0.294
+     }
+    },
+    "C_IA_no_teto_US$5": {
+     "custo_fixo_mensal_brl": 136.49,
+     "sobrevivencia_operacional_meses_sem_negociar": 732.7,
+     "custo_fixo_pct_do_capital_ao_mes": 0.136,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.348,
+      "premissa_simulador_5bps": 0.419
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.239,
+      "premissa_simulador_5bps": 0.31
+     }
+    },
+    "D_documentacao_antiga_(inclui_domínio_Hostinger_que_NÃO_serve_a_produção)": {
+     "custo_fixo_mensal_brl": 164.25,
+     "sobrevivencia_operacional_meses_sem_negociar": 608.8,
+     "custo_fixo_pct_do_capital_ao_mes": 0.164,
+     "equilibrio_retorno_bruto_mensal_pct": {
+      "medido_conservador_1,2bps": 0.375,
+      "premissa_simulador_5bps": 0.447
+     },
+     "equilibrio_incremental_se_VPS_ja_existe_pct": {
+      "medido_conservador_1,2bps": 0.266,
+      "premissa_simulador_5bps": 0.338
+     }
+    }
+   },
+   "rentabilidade": {
+    "retorno_liquido_mensal_observado_original_pct_(histórico,_não_previsão)": -0.346,
+    "veredito": "NÃO DEMONSTRADA: nenhuma estratégia tem vantagem comprovada; o equilíbrio acima é um PISO exigido, não uma expectativa"
+   }
+  }
+ ],
+ "sensibilidade_cambio_equilibrio_cenario_B_slippage_medido": {
+  "5.0": {
+   "500": 24.109,
+   "1000": 12.16,
+   "2500": 4.991,
+   "5000": 2.601,
+   "10000": 1.406,
+   "25000": 0.689,
+   "50000": 0.45,
+   "100000": 0.331
+  },
+  "5.5": {
+   "500": 24.319,
+   "1000": 12.265,
+   "2500": 5.033,
+   "5000": 2.622,
+   "10000": 1.417,
+   "25000": 0.693,
+   "50000": 0.452,
+   "100000": 0.332
+  },
+  "6.0": {
+   "500": 24.529,
+   "1000": 12.37,
+   "2500": 5.075,
+   "5000": 2.643,
+   "10000": 1.427,
+   "25000": 0.697,
+   "50000": 0.454,
+   "100000": 0.333
+  }
+ },
+ "interpretacao": [
+  "Sobrevivência operacional: com R$ 500 o capital cobre ~4,6 meses só da VPS, sem negociar; o custo fixo come 21,8% do capital por mês.",
+  "Ponto de equilíbrio: exige retorno BRUTO mensal acima do mostrado; o sistema original teve bruto negativo (−0,3% do nocional/operação) e líquido −0,35%/mês.",
+  "A VPS é custo COMPARTILHADO: se a plataforma existir de qualquer forma, o equilíbrio INCREMENTAL da negociação é bem menor (coluna incremental).",
+  "Nenhum retorno futuro é projetado: sem vantagem demonstrada, o resultado esperado de operar com capital real é perda de custos (fixos + execução)."
+ ]
+}
