@@ -18,7 +18,7 @@
    "exclusivo_da_pesquisa": "R$ 0 (klines/livro públicos)"
   },
   "execução": {
-   "classe": "VARIÁVEL com o giro (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps, premissa 5 bps)",
+   "classe": "VARIÁVEL com o giro (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps (otimista), premissa 5 bps)",
    "incremental_para_negociar": "proporcional ao nocional negociado",
    "exclusivo_da_pesquisa": "0 (simulação)"
   },
@@ -31,7 +31,8 @@
  "giro_usado_na_execucao": {
   "fonte": "sistema original: nocional negociado/capital = 40,53× em 21,5 meses ⇒ 1,885×/mês (429 operações; posição ≈ 4,7% do patrimônio)",
   "execução_mensal_pct_do_capital": {
-   "medido_conservador_1,2bps": 0.2111,
+   "medido_otimista_1bp": 0.2074,
+   "medido_otimista_1,2bps": 0.2111,
    "premissa_simulador_5bps": 0.2828
   },
   "aviso": "estratégia de menor giro tem execução proporcionalmente menor; o piso fixo (VPS/IA) não muda"
@@ -69,11 +70,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 4.6,
      "custo_fixo_pct_do_capital_ao_mes": 21.798,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 22.009,
+      "medido_otimista_1bp": 22.005,
+      "medido_otimista_1,2bps": 22.009,
       "premissa_simulador_5bps": 22.081
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -82,11 +85,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 4.1,
      "custo_fixo_pct_do_capital_ao_mes": 24.108,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 24.319,
+      "medido_otimista_1bp": 24.315,
+      "medido_otimista_1,2bps": 24.319,
       "premissa_simulador_5bps": 24.391
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 2.521,
+      "medido_otimista_1bp": 2.517,
+      "medido_otimista_1,2bps": 2.521,
       "premissa_simulador_5bps": 2.593
      }
     },
@@ -95,11 +100,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 3.7,
      "custo_fixo_pct_do_capital_ao_mes": 27.298,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 27.509,
+      "medido_otimista_1bp": 27.505,
+      "medido_otimista_1,2bps": 27.509,
       "premissa_simulador_5bps": 27.581
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 5.711,
+      "medido_otimista_1bp": 5.707,
+      "medido_otimista_1,2bps": 5.711,
       "premissa_simulador_5bps": 5.783
      }
     },
@@ -108,11 +115,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 3.0,
      "custo_fixo_pct_do_capital_ao_mes": 32.85,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 33.061,
+      "medido_otimista_1bp": 33.057,
+      "medido_otimista_1,2bps": 33.061,
       "premissa_simulador_5bps": 33.133
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 11.263,
+      "medido_otimista_1bp": 11.259,
+      "medido_otimista_1,2bps": 11.263,
       "premissa_simulador_5bps": 11.335
      }
     }
@@ -134,11 +143,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 9.2,
      "custo_fixo_pct_do_capital_ao_mes": 10.899,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 11.11,
+      "medido_otimista_1bp": 11.106,
+      "medido_otimista_1,2bps": 11.11,
       "premissa_simulador_5bps": 11.182
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -147,11 +158,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 8.3,
      "custo_fixo_pct_do_capital_ao_mes": 12.054,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 12.265,
+      "medido_otimista_1bp": 12.261,
+      "medido_otimista_1,2bps": 12.265,
       "premissa_simulador_5bps": 12.337
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 1.366,
+      "medido_otimista_1bp": 1.362,
+      "medido_otimista_1,2bps": 1.366,
       "premissa_simulador_5bps": 1.438
      }
     },
@@ -160,11 +173,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 7.3,
      "custo_fixo_pct_do_capital_ao_mes": 13.649,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 13.86,
+      "medido_otimista_1bp": 13.856,
+      "medido_otimista_1,2bps": 13.86,
       "premissa_simulador_5bps": 13.932
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 2.961,
+      "medido_otimista_1bp": 2.957,
+      "medido_otimista_1,2bps": 2.961,
       "premissa_simulador_5bps": 3.033
      }
     },
@@ -173,11 +188,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 6.1,
      "custo_fixo_pct_do_capital_ao_mes": 16.425,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 16.636,
+      "medido_otimista_1bp": 16.632,
+      "medido_otimista_1,2bps": 16.636,
       "premissa_simulador_5bps": 16.708
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 5.737,
+      "medido_otimista_1bp": 5.733,
+      "medido_otimista_1,2bps": 5.737,
       "premissa_simulador_5bps": 5.809
      }
     }
@@ -199,11 +216,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 22.9,
      "custo_fixo_pct_do_capital_ao_mes": 4.36,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 4.571,
+      "medido_otimista_1bp": 4.567,
+      "medido_otimista_1,2bps": 4.571,
       "premissa_simulador_5bps": 4.642
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -212,11 +231,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 20.7,
      "custo_fixo_pct_do_capital_ao_mes": 4.822,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 5.033,
+      "medido_otimista_1bp": 5.029,
+      "medido_otimista_1,2bps": 5.033,
       "premissa_simulador_5bps": 5.104
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.673,
+      "medido_otimista_1bp": 0.669,
+      "medido_otimista_1,2bps": 0.673,
       "premissa_simulador_5bps": 0.745
      }
     },
@@ -225,11 +246,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 18.3,
      "custo_fixo_pct_do_capital_ao_mes": 5.46,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 5.671,
+      "medido_otimista_1bp": 5.667,
+      "medido_otimista_1,2bps": 5.671,
       "premissa_simulador_5bps": 5.742
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 1.311,
+      "medido_otimista_1bp": 1.307,
+      "medido_otimista_1,2bps": 1.311,
       "premissa_simulador_5bps": 1.383
      }
     },
@@ -238,11 +261,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 15.2,
      "custo_fixo_pct_do_capital_ao_mes": 6.57,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 6.781,
+      "medido_otimista_1bp": 6.777,
+      "medido_otimista_1,2bps": 6.781,
       "premissa_simulador_5bps": 6.853
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 2.422,
+      "medido_otimista_1bp": 2.418,
+      "medido_otimista_1,2bps": 2.422,
       "premissa_simulador_5bps": 2.493
      }
     }
@@ -264,11 +289,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 45.9,
      "custo_fixo_pct_do_capital_ao_mes": 2.18,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 2.391,
+      "medido_otimista_1bp": 2.387,
+      "medido_otimista_1,2bps": 2.391,
       "premissa_simulador_5bps": 2.463
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -277,11 +304,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 41.5,
      "custo_fixo_pct_do_capital_ao_mes": 2.411,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 2.622,
+      "medido_otimista_1bp": 2.618,
+      "medido_otimista_1,2bps": 2.622,
       "premissa_simulador_5bps": 2.694
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.442,
+      "medido_otimista_1bp": 0.438,
+      "medido_otimista_1,2bps": 0.442,
       "premissa_simulador_5bps": 0.514
      }
     },
@@ -290,11 +319,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 36.6,
      "custo_fixo_pct_do_capital_ao_mes": 2.73,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 2.941,
+      "medido_otimista_1bp": 2.937,
+      "medido_otimista_1,2bps": 2.941,
       "premissa_simulador_5bps": 3.013
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.761,
+      "medido_otimista_1bp": 0.757,
+      "medido_otimista_1,2bps": 0.761,
       "premissa_simulador_5bps": 0.833
      }
     },
@@ -303,11 +334,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 30.4,
      "custo_fixo_pct_do_capital_ao_mes": 3.285,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 3.496,
+      "medido_otimista_1bp": 3.492,
+      "medido_otimista_1,2bps": 3.496,
       "premissa_simulador_5bps": 3.568
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 1.316,
+      "medido_otimista_1bp": 1.313,
+      "medido_otimista_1,2bps": 1.316,
       "premissa_simulador_5bps": 1.388
      }
     }
@@ -329,11 +362,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 91.8,
      "custo_fixo_pct_do_capital_ao_mes": 1.09,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 1.301,
+      "medido_otimista_1bp": 1.297,
+      "medido_otimista_1,2bps": 1.301,
       "premissa_simulador_5bps": 1.373
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -342,11 +377,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 83.0,
      "custo_fixo_pct_do_capital_ao_mes": 1.205,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 1.417,
+      "medido_otimista_1bp": 1.413,
+      "medido_otimista_1,2bps": 1.417,
       "premissa_simulador_5bps": 1.488
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.327,
+      "medido_otimista_1bp": 0.323,
+      "medido_otimista_1,2bps": 0.327,
       "premissa_simulador_5bps": 0.398
      }
     },
@@ -355,11 +392,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 73.3,
      "custo_fixo_pct_do_capital_ao_mes": 1.365,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 1.576,
+      "medido_otimista_1bp": 1.572,
+      "medido_otimista_1,2bps": 1.576,
       "premissa_simulador_5bps": 1.648
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.486,
+      "medido_otimista_1bp": 0.482,
+      "medido_otimista_1,2bps": 0.486,
       "premissa_simulador_5bps": 0.558
      }
     },
@@ -368,11 +407,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 60.9,
      "custo_fixo_pct_do_capital_ao_mes": 1.643,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 1.854,
+      "medido_otimista_1bp": 1.85,
+      "medido_otimista_1,2bps": 1.854,
       "premissa_simulador_5bps": 1.925
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.764,
+      "medido_otimista_1bp": 0.76,
+      "medido_otimista_1,2bps": 0.764,
       "premissa_simulador_5bps": 0.835
      }
     }
@@ -394,11 +435,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 229.4,
      "custo_fixo_pct_do_capital_ao_mes": 0.436,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.647,
+      "medido_otimista_1bp": 0.643,
+      "medido_otimista_1,2bps": 0.647,
       "premissa_simulador_5bps": 0.719
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -407,11 +450,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 207.4,
      "custo_fixo_pct_do_capital_ao_mes": 0.482,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.693,
+      "medido_otimista_1bp": 0.69,
+      "medido_otimista_1,2bps": 0.693,
       "premissa_simulador_5bps": 0.765
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.257,
+      "medido_otimista_1bp": 0.254,
+      "medido_otimista_1,2bps": 0.257,
       "premissa_simulador_5bps": 0.329
      }
     },
@@ -420,11 +465,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 183.2,
      "custo_fixo_pct_do_capital_ao_mes": 0.546,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.757,
+      "medido_otimista_1bp": 0.753,
+      "medido_otimista_1,2bps": 0.757,
       "premissa_simulador_5bps": 0.829
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.321,
+      "medido_otimista_1bp": 0.317,
+      "medido_otimista_1,2bps": 0.321,
       "premissa_simulador_5bps": 0.393
      }
     },
@@ -433,11 +480,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 152.2,
      "custo_fixo_pct_do_capital_ao_mes": 0.657,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.868,
+      "medido_otimista_1bp": 0.864,
+      "medido_otimista_1,2bps": 0.868,
       "premissa_simulador_5bps": 0.94
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.432,
+      "medido_otimista_1bp": 0.428,
+      "medido_otimista_1,2bps": 0.432,
       "premissa_simulador_5bps": 0.504
      }
     }
@@ -459,11 +508,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 458.8,
      "custo_fixo_pct_do_capital_ao_mes": 0.218,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.429,
+      "medido_otimista_1bp": 0.425,
+      "medido_otimista_1,2bps": 0.429,
       "premissa_simulador_5bps": 0.501
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -472,11 +523,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 414.8,
      "custo_fixo_pct_do_capital_ao_mes": 0.241,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.452,
+      "medido_otimista_1bp": 0.448,
+      "medido_otimista_1,2bps": 0.452,
       "premissa_simulador_5bps": 0.524
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.234,
+      "medido_otimista_1bp": 0.23,
+      "medido_otimista_1,2bps": 0.234,
       "premissa_simulador_5bps": 0.306
      }
     },
@@ -485,11 +538,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 366.3,
      "custo_fixo_pct_do_capital_ao_mes": 0.273,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.484,
+      "medido_otimista_1bp": 0.48,
+      "medido_otimista_1,2bps": 0.484,
       "premissa_simulador_5bps": 0.556
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.266,
+      "medido_otimista_1bp": 0.262,
+      "medido_otimista_1,2bps": 0.266,
       "premissa_simulador_5bps": 0.338
      }
     },
@@ -498,11 +553,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 304.4,
      "custo_fixo_pct_do_capital_ao_mes": 0.329,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.54,
+      "medido_otimista_1bp": 0.536,
+      "medido_otimista_1,2bps": 0.54,
       "premissa_simulador_5bps": 0.611
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.322,
+      "medido_otimista_1bp": 0.318,
+      "medido_otimista_1,2bps": 0.322,
       "premissa_simulador_5bps": 0.393
      }
     }
@@ -524,11 +581,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 917.5,
      "custo_fixo_pct_do_capital_ao_mes": 0.109,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.32,
+      "medido_otimista_1bp": 0.316,
+      "medido_otimista_1,2bps": 0.32,
       "premissa_simulador_5bps": 0.392
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.211,
+      "medido_otimista_1bp": 0.207,
+      "medido_otimista_1,2bps": 0.211,
       "premissa_simulador_5bps": 0.283
      }
     },
@@ -537,11 +596,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 829.6,
      "custo_fixo_pct_do_capital_ao_mes": 0.121,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.332,
+      "medido_otimista_1bp": 0.328,
+      "medido_otimista_1,2bps": 0.332,
       "premissa_simulador_5bps": 0.403
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.223,
+      "medido_otimista_1bp": 0.219,
+      "medido_otimista_1,2bps": 0.223,
       "premissa_simulador_5bps": 0.294
      }
     },
@@ -550,11 +611,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 732.7,
      "custo_fixo_pct_do_capital_ao_mes": 0.136,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.348,
+      "medido_otimista_1bp": 0.344,
+      "medido_otimista_1,2bps": 0.348,
       "premissa_simulador_5bps": 0.419
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.239,
+      "medido_otimista_1bp": 0.235,
+      "medido_otimista_1,2bps": 0.239,
       "premissa_simulador_5bps": 0.31
      }
     },
@@ -563,11 +626,13 @@
      "sobrevivencia_operacional_meses_sem_negociar": 608.8,
      "custo_fixo_pct_do_capital_ao_mes": 0.164,
      "equilibrio_retorno_bruto_mensal_pct": {
-      "medido_conservador_1,2bps": 0.375,
+      "medido_otimista_1bp": 0.372,
+      "medido_otimista_1,2bps": 0.375,
       "premissa_simulador_5bps": 0.447
      },
      "equilibrio_incremental_se_VPS_ja_existe_pct": {
-      "medido_conservador_1,2bps": 0.266,
+      "medido_otimista_1bp": 0.263,
+      "medido_otimista_1,2bps": 0.266,
       "premissa_simulador_5bps": 0.338
      }
     }

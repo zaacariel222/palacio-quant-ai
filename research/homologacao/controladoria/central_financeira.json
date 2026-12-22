@@ -841,9 +841,15 @@
  },
  "ponto_de_equilibrio": {
   "custo_de_execucao": {
-   "status": "NÃO EXISTE",
-   "motivo": "o resultado bruto já é negativo (−135,58): nem custo zero empata; o multiplo de equilíbrio seria -0.223× (negativo)",
-   "multiplo_formal": -0.2230123920601856
+   "status": "NÃO DEMONSTRADO",
+   "motivo": "O bruto é negativo no ponto central (−135,58) mas não é distinguível de zero (IC95% do bruto por operação [−1,45; 0,85], contém zero); não se conclui que não exista custo suportável. A razão bruto/custo é uma ESTIMATIVA pontual, não uma conclusão.",
+   "estimativa_pontual_bruto_sobre_custo": -0.2230123920601856,
+   "ic95_bruto_por_operacao_usd": [
+    -1.4473136946386949,
+    0.8498653088578085
+   ],
+   "n_operacoes": 429,
+   "bruto_distinguivel_de_zero": false
   },
   "estresse": [
    {

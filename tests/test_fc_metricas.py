@@ -78,7 +78,7 @@ def test_drawdown_nao_recuperado_e_sem_drawdown():
     assert d2["max_drawdown"] == 0 and d2["recuperado"] is True
     assert isinstance(M.calmar(list(np.linspace(100, 150, 60)), 365), NC)            # sem drawdown
     assert isinstance(M.drawdown([100]), NC)
-    assert isinstance(M.drawdown([100, 0, 50]), NC)
+    assert M.drawdown([100, 0, 50])["marcador"] == "RUINA"      # B3: ruína é -100%, não NÃO CALCULÁVEL
 
 
 def test_cagr():
