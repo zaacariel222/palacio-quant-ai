@@ -28,6 +28,10 @@ jobs:
           python-version: "3.12"
       - name: Decidir pelos arquivos alterados (todos os commits do push)
         id: gatilho
+        env:
+          EV_BEFORE: ${{ github.event.before }}
+          EV_SHA: ${{ github.sha }}
+          EV_REF: ${{ github.ref_name }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             python tools/conhecimento/kc_gatilho.py --repo . --antes "$EV_BEFORE" --depois "$EV_SHA" --branch "$EV_REF"
