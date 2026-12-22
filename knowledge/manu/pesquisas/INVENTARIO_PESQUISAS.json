@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T11:01:08Z",
-  "ultima_atualizacao_brt": "2026-12-22T08:01:08-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T11:12:17Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:12:17-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -126,6 +126,22 @@
       "origem": "knowledge/manu/pesquisas/custos/ (biblioteca_custos_2026-12-22.json/.csv e relatorio_custos_2026-12-22.md)",
       "status": "CONCLUIDA_COM_LACUNAS",
       "resultado_resumido": "130 registros com fonte oficial e horário. Taxa base: Binance e Bybit 0,10%/0,10%; OKX Brasil 0,10%/0,40%; Foxbit 0,25%/0,50%; MB 0,30%/0,70%. Desconto BNB 0,075% confirmado como condicional. Hostinger KVM 2: promocional R$ 43,99, renovação R$ 77,99. Divergência interna: domínio .tech (R$ 27,76/mês) voltou a ser somado após a 24-M excluí-lo. Lacunas: Coinbase (login), saques BRL/Pix, saques Bybit, renovação Contabo."
+    },
+    {
+      "id": "RES-CLAUDE-CONTROLADORIA-20261222",
+      "participante": "Claude",
+      "tema": "Controladoria financeira: inventário de métricas, motor unificado fc_metricas, auditoria das 429 operações, decomposição e estresse de custos, economia do fundador, benchmark causal e central financeira",
+      "origem": "claude/controladoria-financeira @5b85d4d (docs/homologacao/CONTROLADORIA_*.md, CENTRAL_FINANCEIRA.md, research/homologacao/controladoria/)",
+      "status": "CONCLUIDA_SIMULACAO_ESTUDADA_PARCIALMENTE",
+      "resultado_resumido": "Simulação: -US$ 743,51 (-7,44%) nas 429 operações, conferido pela Manu; custos US$ 607,93 (81,8%); vantagem antes de custos não demonstrada; 0 de 7 estratégias aprovadas; benchmark B&H equivalente original retrospectivo e mais exposto. Recibo knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json."
+    },
+    {
+      "id": "RES-GROK-MICROESTRUTURA-20261222",
+      "participante": "Grok",
+      "tema": "Microestrutura e eficiência de execução: custos observados vs presumidos, fontes públicas e projeto de simulador de execução",
+      "origem": "grok/knowledge @3e2a571 (knowledge/grok/auditorias/MICROESTRUTURA.md, CUSTOS_EXECUCAO.md, knowledge/grok/pesquisas/SIMULADOR_EXECUCAO.md, DADOS_MICROESTRUTURA.json)",
+      "status": "CONCLUIDA_DOCUMENTAL",
+      "resultado_resumido": "Taxa 0,10% observada; slippage 0,05% é premissa; L2 histórico completo não é gratuito; redução de custos possível só em margem pequena e não resolve o bruto negativo. Recibo knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json."
     }
   ]
 }

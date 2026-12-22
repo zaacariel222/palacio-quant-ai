@@ -1,0 +1,73 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "claude",
+  "branch": "claude/controladoria-financeira",
+  "status_branch": "NOVA_BRANCH",
+  "cabeca_estudada": "5b85d4d9882d667211747af4135a3b8a6209b50a",
+  "base": "f8b14c6ae5809836bef831b7a78bef635746f5de (claude/integracao-m9-m10-m11); único commit novo: 5b85d4d",
+  "evento_monitor": {
+    "sha_informado": "5b85d4d9882d667211747af4135a3b8a6209b50a",
+    "previous_informado": null,
+    "disparo_utc": "2026-12-22T11:09:40.252Z",
+    "disparo_brt": "2026-12-22T08:09:40.252-03:00",
+    "nota": "previous = null: criação da branch claude/controladoria-financeira."
+  },
+  "commit": {
+    "sha": "5b85d4d9882d667211747af4135a3b8a6209b50a",
+    "commit_utc": "2026-12-22T11:02:12Z",
+    "commit_brt": "2026-12-22T08:02:12-03:00",
+    "autor_git": "Claude",
+    "mensagem": "Controladoria Financeira: inventario de metricas, motor unificado fc_metricas, auditoria das 429 operacoes, decomposicao e estresse de custos, economia do fundador, benchmark causal e central financeira",
+    "arquivos": 19,
+    "insercoes": 5070
+  },
+  "leitura_utc": "2026-12-22T11:12:17Z",
+  "leitura_brt": "2026-12-22T08:12:17-03:00",
+  "documentos_lidos_por_inteiro": [
+    {
+      "caminho": "docs/homologacao/CENTRAL_FINANCEIRA.md",
+      "sha256": "82c2799e45f93dcbc1ab6c7e6962274f9efa596e4d7aa00087c20c14dd762de4",
+      "bytes": 6697
+    },
+    {
+      "caminho": "docs/homologacao/CONTROLADORIA_RESPOSTAS.md",
+      "sha256": "d65abfb321e2f7cb690455c8399f44834eafeaedc9cdda96e7e05734e5d0a370",
+      "bytes": 9724
+    },
+    {
+      "caminho": "docs/homologacao/CONTROLADORIA_BENCHMARK.md",
+      "sha256": "2acb97f9bf4b37c0c693de4b603281c33780263dcbb0981427b89ea6a333c943",
+      "bytes": 3880
+    },
+    {
+      "caminho": "docs/homologacao/CONTROLADORIA_INVENTARIO.md",
+      "sha256": "87413a6d3425c2796da4cf6c991a801b2ec37b318faac869408eabc8aa4f234d",
+      "bytes": 13685
+    },
+    {
+      "caminho": "research/homologacao/controladoria/auditoria_429.json",
+      "sha256": "9d470b0971f42ab50c2f3ba2fefe929992e3a10ac44b78ce93d64537d0f098da",
+      "bytes": 4743
+    }
+  ],
+  "escopo_da_leitura": "Os 4 documentos Markdown foram lidos por inteiro e auditoria_429.json foi lido no início (totais). Os scripts .py, os testes e os demais JSON não foram auditados linha a linha; os testes não foram executados localmente (pytest ausente no ambiente) e não há execução da Validação 24-R registrada para esta branch.",
+  "verificacao_independente": {
+    "metodo": "Soma direta dos 429 registros de research/fase24/auditoria_24k/OPERACOES_24K.json @5b85d4d",
+    "resultado": "n=429; bruto -135,577; taxas 405,289; slippage 202,644; líquido -743,509; identidade bruto - taxas - slippage = -743,510. Confere com o declarado (-135,58; 405,29; 202,64; -743,51).",
+    "por_motivo_saida": "alvo 34: líquido +1.052,59; stop 46: líquido -820,33; TREND virou baixa 349: bruto -482,27, líquido -975,76. Confere com CONTROLADORIA_RESPOSTAS.md.",
+    "periodo": "última entrada 2026-12-12T14:00, última saída 2026-12-14T02:00 (horário do registro); nenhum registro posterior a 15/12/2026."
+  },
+  "conteudo_relevante": [
+    "Simulação apenas: perda simulada de US$ 743,51 (-7,44% de US$ 10.000) nas 429 operações; em dinheiro real US$ 0.",
+    "Custos de execução US$ 607,93 = 81,8% da perda (taxas 405,29 observadas a 0,10%/lado; slippage 202,64 é premissa de 5 bps/lado).",
+    "Vantagem antes dos custos não demonstrada: bruto médio por operação -US$ 0,316, IC95% [-1,45; +0,85]. Custo de execução máximo suportável: não existe.",
+    "Benchmark 'comprar-e-manter de exposição equivalente' de bf_analise.py é retrospectivo e mais exposto (84-93% realizados vs 39-64% da estratégia). Com benchmark rebalanceado (B) ou causal (C), o IC inferior fica acima de zero para LF1/LF2/LF3, mas o próprio documento diz que isso NÃO aprova nada: em amostra, DSR 0,73-0,87 < 0,95, PBO de família reduzida 0,33.",
+    "0 de 7 estratégias aprovadas. Contribuição individual dos agentes nas 429 operações: NÃO CALCULÁVEL.",
+    "Custo fixo: R$ 108,99/mês só VPS; R$ 136,75 de documentos anteriores inclui domínio que a 24-M mostrou não servir à produção (D7).",
+    "Recomendação do Claude ao fundador: não colocar capital real sem vantagem demonstrada; decidir sobre a VPS antes de 14/01/2027. É recomendação dele, não decisão tomada."
+  ],
+  "classificacao": "CONFIRMADA quanto aos totais recalculados dos registros simulados; as conclusões de benchmark são exploratórias (em amostra), conforme o próprio documento.",
+  "relacao_com_as_6_correcoes": "O commit não altera .github/workflows/conhecimento-sync.yml, knowledge/ESTADO_ATUAL.md, knowledge/claude/, .gitattributes nem os documentos de E1. O workflow desta branch ainda contém o filtro por [skip-sync] na mensagem (linhas 18-21). conhecimento-sync run 51040794898 terminou success porque a mensagem de 5b85d4d não tem [skip-sync]; isso não demonstra correção do filtro.",
+  "autoridade": "nenhuma: informação, não ordem"
+}

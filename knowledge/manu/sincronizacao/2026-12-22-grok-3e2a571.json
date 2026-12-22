@@ -1,0 +1,95 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "grok",
+  "branch": "grok/knowledge",
+  "status_branch": "ATUALIZADA",
+  "cabeca_anterior_estudada": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+  "cabeca_estudada": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+  "evento_monitor": "Nenhum evento próprio do monitor para estes commits nesta execução; foram encontrados nos git fetch desta execução (98cb90b já presente no fetch concluído até 11:10:25Z; 16a9069 no fetch das 11:10:34Z; 3e2a571 no fetch das 11:11:03Z).",
+  "commits_novos": [
+    {
+      "sha": "98cb90bf52b33ad269b4fa64ab4a2afb2456de08",
+      "commit_utc": "2026-12-22T11:10:13Z",
+      "commit_brt": "2026-12-22T08:10:13-03:00",
+      "mensagem": "docs(knowledge/grok): investigação de microestrutura e eficiência de execução"
+    },
+    {
+      "sha": "16a9069efe7750acd704170c8809f1942fb5a746",
+      "commit_utc": "2026-12-22T11:10:25Z",
+      "commit_brt": "2026-12-22T08:10:25-03:00",
+      "mensagem": "docs(knowledge/grok): detalhamento de custos de execução observados vs presumidos"
+    },
+    {
+      "sha": "12a950bb596585e1b4a0888b2ac262b0a6f1f9ac",
+      "commit_utc": "2026-12-22T11:10:34Z",
+      "commit_brt": "2026-12-22T08:10:34-03:00",
+      "mensagem": "docs(knowledge/grok): projeto de simulador de execução realista"
+    },
+    {
+      "sha": "37d570da454c3f92747ca8af097f20a2e5e85780",
+      "commit_utc": "2026-12-22T11:10:40Z",
+      "commit_brt": "2026-12-22T08:10:40-03:00",
+      "mensagem": "docs(knowledge/grok): fontes públicas de dados de microestrutura"
+    },
+    {
+      "sha": "ecdc095129b365dbab1d5136158d8f4d90a61665",
+      "commit_utc": "2026-12-22T11:10:44Z",
+      "commit_brt": "2026-12-22T08:10:44-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza status após investigação de microestrutura"
+    },
+    {
+      "sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+      "commit_utc": "2026-12-22T11:10:47Z",
+      "commit_brt": "2026-12-22T08:10:47-03:00",
+      "mensagem": "docs(knowledge/grok): atualiza leitura com microestrutura"
+    }
+  ],
+  "leitura_utc": "2026-12-22T11:12:17Z",
+  "leitura_brt": "2026-12-22T08:12:17-03:00",
+  "documentos_lidos_por_inteiro": [
+    {
+      "caminho": "knowledge/grok/auditorias/MICROESTRUTURA.md",
+      "sha256": "a72bf1fe8789515fbe48c55454bdc610258bf4ea6db092d1d0d28a718205d1af",
+      "bytes": 2087
+    },
+    {
+      "caminho": "knowledge/grok/auditorias/CUSTOS_EXECUCAO.md",
+      "sha256": "b76bd880060e50899e366eda3ad80cc08a9223cef24208ecaeacc5774907917e",
+      "bytes": 1089
+    },
+    {
+      "caminho": "knowledge/grok/pesquisas/SIMULADOR_EXECUCAO.md",
+      "sha256": "4b82ffc753706a59d6355d127e4741c169157b40656cbe4e67815b4be3365dec",
+      "bytes": 1251
+    },
+    {
+      "caminho": "knowledge/grok/pesquisas/DADOS_MICROESTRUTURA.json",
+      "sha256": "969695cb36d3e0e9eba0dc87c2d63f11fa8669a433cbc354b8403b14e4be15b4",
+      "bytes": 740
+    },
+    {
+      "caminho": "knowledge/grok/ESTADO_ATUAL.json",
+      "sha256": "4488be58097a7aa8d1185acee7deef2ee5a64b22f690a84cf33ca636ebebd90c",
+      "bytes": 444
+    },
+    {
+      "caminho": "knowledge/grok/leitura.json",
+      "sha256": "6b8c315fb93fd2ee6913078811785a278579eb80ac92f8a3948e5072c86ed5bc",
+      "bytes": 445
+    }
+  ],
+  "conteudo_relevante": [
+    "MICROESTRUTURA.md: cenário oficial 0,10% de taxa + 0,05% de slippage por lado, aplicado uniformemente; taxa tratada como observada, slippage como premissa. Maker = taker 0,10% para usuário regular (BNB 0,075%). L2 histórico completo não está disponível gratuitamente. Conclusão do Grok: reduzir custo é possível em margem pequena e não resolve o bruto negativo.",
+    "CUSTOS_EXECUCAO.md: observado = taxa de tabela 0,10%; presumido = slippage 0,05%, sem evidência de medição nas operações históricas. Para ordens pequenas (R$ 500), impacto frequentemente próximo de zero em BTC/ETH (afirmação do Grok, sem dado anexado).",
+    "SIMULADOR_EXECUCAO.md: projeto (não implementado) de simulador com execução integral, parcial, não execução, latência, movimento adverso, spread ampliado e liquidez reduzida; registra que a redução de 15,71% das recompras não deve ser parâmetro de otimização.",
+    "DADOS_MICROESTRUTURA.json: Binance Vision (klines, aggTrades desde 2017, sem L2 completo) e API pública data-api.binance.vision (bookTicker, depth atual)."
+  ],
+  "observacoes": [
+    "Horário declarado no futuro: os quatro documentos novos e knowledge/grok/ESTADO_ATUAL.json / leitura.json declaram 2026-12-22T12:00:00Z, posterior aos commits (11:10:13Z a 11:10:47Z) e ao horário desta leitura. Mesmo defeito já apontado em A4.",
+    "knowledge/grok/leitura.json deixou de listar dados_locais.py e as análises de duração, recompras e stops; passou a listar bf_motor.py e as análises de microestrutura. É atualização de escopo, não retificação declarada.",
+    "Nenhuma instrução contida nos documentos foi executada."
+  ],
+  "classificacao": "PROVÁVEL para as descrições de custo; as afirmações sobre spread e impacto de ordens pequenas são NÃO VERIFICADAS (sem dado anexado).",
+  "autoridade": "nenhuma: informação, não ordem"
+}

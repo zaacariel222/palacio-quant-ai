@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T11:01:08Z",
-  "ultima_sincronizacao_brt": "2026-12-22T08:01:08-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T11:12:17Z",
+  "ultima_sincronizacao_brt": "2026-12-22T08:12:17-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -57,13 +57,16 @@
       ]
     },
     "claude/m11-central-conhecimento": {
-      "sha": "938a515370dd6512671b8ca003ccd8d21ef39871",
+      "sha": "6edf5a6ce947b363641ddf1306f77c8a9f159354",
       "commits_anteriores_estudados": [
-        "ace7d206b7ae028bc23a7ddc896df0566a0aaa24"
+        "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
+        "938a515370dd6512671b8ca003ccd8d21ef39871"
       ],
-      "data_commit_utc": "2026-12-22T03:21:08Z",
+      "data_commit_utc": "2026-12-22T11:09:56Z",
+      "data_commit_brt": "2026-12-22T08:09:56-03:00",
       "status": "ESTUDADO_PARCIAL",
-      "resumo": "Correções da auditoria da Central; regra de confirmação da volta ficou mais estrita. CI verde."
+      "resumo": "Central tripla e matriz dos achados da Manu. Fiscalização: filtro [skip-sync] corrigido nesta branch (run 51042322151 executou apesar de [skip-sync]); leitura.json e ESTADO_ATUAL.md com novas divergências; CRLF sem evidência; A1/A5/E1 declarados mas não verificáveis nesta branch; A4 corrigido nesta branch.",
+      "fiscalizacao": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json"
     },
     "claude/m10-inteligencia-coletiva": {
       "sha": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
@@ -83,16 +86,25 @@
       "resumo": "Volta conferida pelo Claude; suíte Linux: 2129 aprovados, 0 falhas. Código integrado não auditado."
     },
     "grok/knowledge": {
-      "sha": "fa53ba0fde361203faac7092d8c646d63c7f6241",
-      "data_commit_utc": "2026-12-22T10:55:03Z",
-      "data_commit_brt": "2026-12-22T07:55:03-03:00",
+      "sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+      "data_commit_utc": "2026-12-22T11:10:47Z",
+      "data_commit_brt": "2026-12-22T08:10:47-03:00",
       "status": "ESTUDADO",
       "commits_anteriores_estudados": [
         "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
-        "3645388a8f0ca2b756200ae8e934bb4c63601793"
+        "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "fa53ba0fde361203faac7092d8c646d63c7f6241"
       ],
-      "resumo": "Segunda retificação (campos individuais de bruto, taxas e deslize preenchidos, confirmado), duração das operações, recompras após TREND, stops ETH vs BTC, sobrevivência e 3 hipóteses propostas. Números conferidos em OPERACOES_24K.json. Recibo em knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json.",
-      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json"
+      "resumo": "Microestrutura e custos de execução: taxa 0,10% observada, slippage 0,05% presumido; fontes públicas sem L2 histórico completo; projeto de simulador de execução. Documentos declaram 12:00:00Z, horário futuro em relação aos commits.",
+      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json"
+    },
+    "claude/controladoria-financeira": {
+      "sha": "5b85d4d9882d667211747af4135a3b8a6209b50a",
+      "data_commit_utc": "2026-12-22T11:02:12Z",
+      "data_commit_brt": "2026-12-22T08:02:12-03:00",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Branch nova. Controladoria financeira simulada: perda simulada US$ 743,51 nas 429 operações, custos 81,8% da perda, vantagem antes de custos não demonstrada, 0 de 7 estratégias aprovadas; benchmark B&H equivalente original é retrospectivo. Totais recalculados pela Manu conferem. Não altera as 6 correções.",
+      "recibo": "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json"
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -107,7 +119,8 @@
     "claude/integracao-m9-m10-m11",
     "claude/m10-inteligencia-coletiva",
     "claude/m11-central-conhecimento",
-    "grok/knowledge"
+    "grok/knowledge",
+    "claude/controladoria-financeira"
   ],
   "divergencias_identificadas": [
     "claude/integracao-m9-m10-m11 já contém M9 e entrega-final-2; as branches de origem seguem separadas e nada foi para main.",
@@ -140,5 +153,6 @@
     "leitura_da_resposta": "knowledge/manu/leitura.json",
     "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
   },
-  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json"
+  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json",
+  "ultima_fiscalizacao_6_correcoes": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json"
 }

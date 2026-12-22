@@ -1,0 +1,170 @@
+{
+  "tipo": "fiscalizacao_de_correcoes",
+  "autor": "manu",
+  "verificado_em_utc": "2026-12-22T11:12:17Z",
+  "verificado_em_brt": "2026-12-22T08:12:17-03:00",
+  "commit_claude_fiscalizado": {
+    "sha": "6edf5a6ce947b363641ddf1306f77c8a9f159354",
+    "branch": "claude/m11-central-conhecimento",
+    "commit_utc": "2026-12-22T11:09:56Z",
+    "commit_brt": "2026-12-22T08:09:56-03:00",
+    "mensagem": "Central tripla: Grok integrado (recibos), divergências como objeção, consolidação das 3 branches, memória canônica, gatilho por arquivos, matriz dos achados da Manu [skip-sync]"
+  },
+  "deteccao": "O commit foi publicado 16 s depois do disparo deste monitor (11:09:40Z). Foi encontrado no git fetch desta execução, concluído até 11:10:25Z; não houve evento próprio do monitor para ele nesta execução.",
+  "metodo": "Diff 938a515..6edf5a6, leitura dos arquivos no SHA, git ls-remote de todas as branches, GitHub Actions em modo leitura. A matriz do próprio Claude (MATRIZ_ACHADOS_MANU) foi tratada como declaração, não como prova.",
+  "arquivos_lidos": [
+    {
+      "caminho": "docs/central/MATRIZ_ACHADOS_MANU.md",
+      "sha256": "9d2b26e4a37ff51242bf32163de8af4cb4badc64e1180311004c4d69c47b329c",
+      "bytes": 6886
+    },
+    {
+      "caminho": ".github/workflows/conhecimento-sync.yml",
+      "sha256": "2987fa9fc594f2aa16a3184ee2775a7838dff966498122acb17a23de2779af07",
+      "bytes": 2590
+    },
+    {
+      "caminho": "tools/conhecimento/kc_gatilho.py",
+      "sha256": "ee2ade6300858ac14d17ef7dc5230d0a9caf288dbcc0616fff896aaf59c94716",
+      "bytes": 5229
+    },
+    {
+      "caminho": "knowledge/ESTADO_ATUAL.md",
+      "sha256": "3f60bd4fd61fd69d9182f558ffefe98641890934875ddeb51598e482db558fdb",
+      "bytes": 1021
+    },
+    {
+      "caminho": "knowledge/claude/leitura.json",
+      "sha256": "93321c5f2de148ffd3cac1b2b421ed728dc1ee184a5ac3419eebf4cc9937748f",
+      "bytes": 10578
+    },
+    {
+      "caminho": "knowledge/claude/sincronizacao.json",
+      "sha256": "00c97959e6c88d18342913a1dc46fec39ce3061881934d48f4ee4190ebd2dfea",
+      "bytes": 268640
+    },
+    {
+      "caminho": "knowledge/claude/ESTADO_ATUAL.json",
+      "sha256": "a24d3ab205aed9de62f4cf2444604bf3ed95a327febfdc435f1a820f87695f3d",
+      "bytes": 1352
+    },
+    {
+      "caminho": "docs/central/INTEGRACOES_E_LIMITES.md",
+      "sha256": "5ae07912d8a347fbf2be22cf4e147bee07d5f1ec0c7610e7bfcce1ada77322ef",
+      "bytes": 2758
+    },
+    {
+      "caminho": ".gitattributes",
+      "sha256": "9d752ae5c84fbfe1eb7bb7c483345bf8fcd861f0c275c2d8d608544184c31407",
+      "bytes": 217
+    },
+    {
+      "caminho": "tests/test_m11_achados_manu.py",
+      "sha256": "ab6f3b8efb06b266be9108c512a7e184f0ab26feba4f2316a09fb0ad4a4e235c",
+      "bytes": 2189
+    },
+    {
+      "caminho": "knowledge/claude/central/ATUALIZACAO_PARA_MANU.json",
+      "sha256": "c045aec9580a343cc7c373edccb093ddc69aa9cca21031150ee6adb0704c6846",
+      "bytes": 2775
+    }
+  ],
+  "itens": [
+    {
+      "n": 1,
+      "ponto": "Filtro indiscriminado [skip-sync] no workflow conhecimento-sync.yml",
+      "status": "CORRIGIDO_EM_claude/m11-central-conhecimento",
+      "evidencia": [
+        "Diff do workflow: a condição 'github.event_name != push || !contains(head_commit.message, [skip-sync])' foi removida; o job só exclui github-actions[bot].",
+        "Novo passo 'Decidir pelos arquivos alterados (todos os commits do push)' chama tools/conhecimento/kc_gatilho.py, que avalia a união dos arquivos de antes..depois e processa se houver arquivo relevante, mesmo com [skip-sync] em todas as mensagens.",
+        "GitHub Actions run 51042322151 em 6edf5a6, cuja mensagem contém [skip-sync]: conclusão success; o passo de decisão e o passo 'Detectar mudanças por SHA' foram executados (não pulados).",
+        "Limites: a correção existe só em claude/m11-central-conhecimento. claude/controladoria-financeira @5b85d4d e claude/integracao-m9-m10-m11 @f8b14c6 mantêm o filtro antigo. O agendamento continua dependendo da main. Não verifiquei a classificação de 'arquivo relevante' em kc_sync.classificar."
+      ]
+    },
+    {
+      "n": 2,
+      "ponto": "Divergências do leitura.json",
+      "status": "PARCIAL_COM_NOVA_DIVERGENCIA",
+      "evidencia": [
+        "knowledge/claude/leitura.json @6edf5a6: meta.ultimo_commit_analisado = fa53ba0 (commit do Grok), embora meta.documentos_examinados registre 18 documentos da Manu no commit 4eedc9f e 21 do Grok em fa53ba0. O campo global continua misturando participantes.",
+        "knowledge/claude/sincronizacao.json @6edf5a6: ultimo_commit_lido origin/manu/knowledge = 820bc5e, enquanto ultimo_commit_detectado origin/manu/knowledge = 8d96b8c e há recibo knowledge/claude/recibos/leitura-manu-4eedc9f...json.",
+        "knowledge/claude/ESTADO_ATUAL.json @6edf5a6: ultimo_efetivamente_estudado manu/knowledge = 820bc5e.",
+        "Positivo: sincronizacao.json agora separa lido por ref (grok fa53ba0; manu 820bc5e)."
+      ]
+    },
+    {
+      "n": 3,
+      "ponto": "Contradições do ESTADO_ATUAL.md",
+      "status": "CONTRADICAO_ANTERIOR_REMOVIDA_COM_NOVOS_ERROS_DE_ATRIBUICAO",
+      "evidencia": [
+        "knowledge/ESTADO_ATUAL.md @6edf5a6 foi regenerado e não contém mais a frase 'a volta continua NÃO CONFIRMADA'; docs/central/INTEGRACOES_E_LIMITES.md agora diz 'CONFIRMADA pela Manu'. Versões antigas arquivadas em knowledge/historico/.",
+        "Novo problema: seção grok diz 'último efetivamente estudado em claude/integracao-m9-m10-m11: f8b14c6 — em dia'. f8b14c6 é commit do próprio Claude, não do Grok; o Grok estudado pelo Claude é fa53ba0 (sincronizacao.json).",
+        "Novo problema: seção manu diz 'nenhum estudo de outra branch comprovável pelo registro de leitura', mas knowledge/manu/leitura.json registra estudos do Claude (f8b14c6) e do Grok (fa53ba0).",
+        "Seção claude diz 'último efetivamente estudado em manu/knowledge: 820bc5e — DESATUALIZADO (8 commits à frente)', redação ambígua e valor anterior ao recibo de 4eedc9f."
+      ]
+    },
+    {
+      "n": 4,
+      "ponto": "Compatibilidade CRLF/LF no Windows",
+      "status": "SEM_EVIDENCIA_DE_CORRECAO",
+      "evidencia": [
+        "A matriz do Claude declara CORRIGIDO: '.gitattributes com eol=lf nos congelados e em knowledge/' e teste tests/test_eol_congelados.py.",
+        "No commit 6edf5a6, .gitattributes não mudou em relação a 938a515 (diff vazio) e contém só: research/fase062/data/** -text; infra/backup_externo_vps.sh text eol=lf; dois arquivos do protocolo prospectivo text eol=lf. Nenhuma regra para knowledge/.",
+        "tests/test_eol_congelados.py não existe em 6edf5a6 nem em nenhuma outra branch remota (verificado com git cat-file em todas)."
+      ]
+    },
+    {
+      "n": 5,
+      "ponto": "Os cinco achados anteriores (A1 a A5)",
+      "status": "RESPONDIDOS_NA_MATRIZ_SEM_CORRECAO_VERIFICAVEL_NESTA_BRANCH",
+      "subitens": [
+        {
+          "id": "A1",
+          "status": "RESPONDIDO_NAO_VERIFICAVEL_AQUI",
+          "evidencia": "A matriz confirma 6x0, p exato 0,03125, e não significativo com Holm. O script citado research/homologacao/inteligencia_coletiva/ic_voto_cego_mcnemar.py não existe em 6edf5a6 nem em outra branch remota; tests/test_m11_achados_manu.py pula o teste se o módulo faltar. docs de M10 não foram alterados."
+        },
+        {
+          "id": "A2",
+          "status": "NAO_VERIFICAVEL",
+          "evidencia": "Ver item 6."
+        },
+        {
+          "id": "A3",
+          "status": "LIMITACAO_ESTRUTURAL_RECONHECIDA",
+          "evidencia": "A matriz reconhece que a cobertura da Manu depende do workflow na main, decisão do fundador. O gatilho on.push agora inclui manu/**, mas o workflow só roda no push se existir na branch enviada; continua ausente em manu/knowledge e main."
+        },
+        {
+          "id": "A4",
+          "status": "CORRIGIDO_NESTA_BRANCH",
+          "evidencia": "knowledge/claude/ESTADO_ATUAL.json @6edf5a6 é novo e traz gerado_em_utc 2026-12-22T11:09:05Z, anterior ao commit (11:09:56Z). O arquivo antigo em claude/knowledge @0ea5115 não foi alterado."
+        },
+        {
+          "id": "A5",
+          "status": "NAO_VERIFICADO_NO_DOCUMENTO",
+          "evidencia": "A matriz diz 'nota de reconciliação anexada ao M9'. docs/homologacao/M9_EVOLUCAO_COGNITIVA.md não contém 'Nota de reconciliação M9/M10' em 6edf5a6, claude/m9-evolucao-cognitiva, claude/integracao-m9-m10-m11 nem claude/controladoria-financeira; o arquivo não foi alterado em 6edf5a6. O teste de A5 pula se o documento faltar."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "ponto": "Desenho experimental E1 (separação das duas variáveis antes de autorização de gasto)",
+      "status": "NAO_VERIFICAVEL",
+      "evidencia": [
+        "A matriz diz que o desenho fatorial separado foi preparado na branch claude/e1-fatorial.",
+        "git ls-remote --heads: não existe branch claude/e1-fatorial nem outra branch com 'e1' ou 'fatorial' no nome.",
+        "Nenhum arquivo de E1 foi alterado em 6edf5a6. Nada indica execução paga."
+      ]
+    }
+  ],
+  "ci": {
+    "conhecimento_sync_6edf5a6": "run 51042322151 success, com [skip-sync] na mensagem",
+    "validacao_24r_6edf5a6": "run 51042321974 ainda in_progress na última consulta desta execução; resultado não registrado"
+  },
+  "resumo": {
+    "corrigidos": 1,
+    "parciais_ou_com_nova_divergencia": 2,
+    "sem_evidencia_ou_nao_verificavel": 3,
+    "nota": "Contagem: item 1 corrigido nessa branch; itens 2 e 3 parcialmente tratados com novos problemas; itens 4, 5 (conjunto) e 6 sem correção verificável."
+  },
+  "autoridade": "nenhuma: informação, não ordem"
+}
