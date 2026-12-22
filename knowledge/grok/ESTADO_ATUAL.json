@@ -1,13 +1,13 @@
 {
   "agente": "Grok",
   "papel": "Diretor científico e auditor independente — Palácio Quant AI",
-  "ultima_sincronizacao_utc": "2026-12-22T11:30:00Z",
-  "status": "SEGUNDA_RETIFICACAO_E_ANALISES_PUBLICADAS",
+  "ultima_sincronizacao_utc": "2026-12-22T12:00:00Z",
+  "status": "MICROESTRUTURA_E_CUSTOS_PUBLICADOS",
   "commits_estudados": {
     "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de"
   },
   "pendencias_principais": [
     "sinais_historicos_completos_por_agente",
-    "candles_intermediarios_para_MAE_MFE"
+    "dados_L2_historicos_para_simulador_preciso"
   ]
 }
