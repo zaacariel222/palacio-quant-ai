@@ -1,0 +1,29 @@
+{
+  "hipoteses": [
+    {
+      "id": "H-DUR-01",
+      "nome": "Filtro de volatilidade pré-entrada para reduzir stops prematuros",
+      "mecanismo": "Stops fixos percentuais são mais acionados em ativos de maior ATR. Filtro causal: não entrar se ATR% atual > percentil histórico anterior.",
+      "informacao_antes": "ATR% calculado apenas com candles anteriores à entrada.",
+      "criterio_aprovacao": "Redução de stops e melhoria de DSR em walk-forward, sem piora de drawdown.",
+      "criterio_abandono": "Nenhuma melhoria significativa em 3 folds consecutivos ou aumento de drawdown.",
+      "risco_sobreajuste": "Alto se percentil for otimizado na mesma amostra."
+    },
+    {
+      "id": "H-TREND-02",
+      "nome": "Cooldown mínimo após saída TREND",
+      "mecanismo": "Recompras rápidas após TREND concentraram perdas. Hipótese: aguardar N horas ou confirmação adicional reduz giro sem edge.",
+      "informacao_antes": "Timestamp da última saída TREND e sinal atual.",
+      "criterio_aprovacao": "Melhoria de expectativa líquida em dados prospectivos.",
+      "criterio_abandono": "Perda de oportunidades maiores que a redução de custos."
+    },
+    {
+      "id": "H-STOP-03",
+      "nome": "Stop normalizado por ATR por ativo",
+      "mecanismo": "Mesma regra percentual inadequada para BTC e ETH. Stop = k * ATR recente (k fixo pré-registrado).",
+      "informacao_antes": "ATR calculado até a entrada.",
+      "criterio_aprovacao": "Redução de stops em ETH sem aumento proporcional de drawdown em walk-forward.",
+      "criterio_abandono": "Nenhuma diferença estatisticamente significativa versus stop percentual."
+    }
+  ]
+}
