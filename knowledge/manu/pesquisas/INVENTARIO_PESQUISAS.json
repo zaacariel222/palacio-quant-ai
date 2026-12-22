@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T02:55:00Z",
-  "ultima_atualizacao_brt": "2026-12-21T23:55:00-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T03:22:21Z",
+  "ultima_atualizacao_brt": "2026-12-22T00:22:21-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -41,17 +41,17 @@
       "id": "RES-CLAUDE-M9-COG",
       "participante": "Claude",
       "tema": "M9 — Evolução cognitiva, memória episódica, Reflexion experimental e conselho vs voto simples",
-      "origem": "claude/m9-evolucao-cognitiva (commit 15bfde7)",
+      "origem": "claude/m9-evolucao-cognitiva (commit 28fe1f2)",
       "status": "CONCLUIDA_LABORATORIO",
-      "resultado_resumido": "Conselho completo 0,982 vs voto simples 0,958 (p = 0,125, diferença não significativa). Hipótese matemática do MAGNUS confirmada; SUPERVISOR, PULSE e STRATEGIST refutadas."
+      "resultado_resumido": "Conselho 0,982 x voto simples 0,958 (p = 0,125), in-sample. Deficiência do MAGNUS em matemática confirmada. Nenhum aprendizado demonstrado em agente real. Experimento A-F desenhado, não executado."
     },
     {
       "id": "RES-MANU-REL-20261221",
       "participante": "Manu",
       "tema": "Relatório inicial de inteligência externa (Cripto, Macro, X público, Pesquisa científica e 4 hipóteses abertas)",
-      "origem": "Palácio Quant AI — Relatório Diário 21/12/2026 (em reauditoria independente dos 4 valores-chave)",
-      "status": "EM_REAUDITORIA",
-      "resultado_resumido": "4 hipóteses abertas registradas (H-20261221-01 a H-20261221-04); revalidação independente de BTC, Fear & Greed, S&P 500 e Nasdaq em andamento."
+      "origem": "knowledge/manu/relatorios/2026-12-21 (commit 4d925c0)",
+      "status": "CONCLUIDA_COM_RESSALVA",
+      "resultado_resumido": "Relatório auditado publicado; 4 hipóteses seguem abertas. Ressalva: o preço do Ethereum não foi reauditado e deve ser lido como NÃO VERIFICADO."
     },
     {
       "id": "RES-MANU-BIB-2017-2025",
@@ -59,7 +59,48 @@
       "tema": "Biblioteca histórica de eventos cripto 2017–2025 com casos contrários (meta: 50 eventos)",
       "origem": "Armazenamento privado do projeto (gabaritos não publicados em repositório público)",
       "status": "EM_ANDAMENTO",
-      "resultado_resumido": "Lote 1 concluído (EVT-001 a EVT-010, 10 categorias, 5 casos contrários); Lote 2 (EVT-011 a EVT-020) em construção."
+      "resultado_resumido": "Lotes 1 a 3 gravados em armazenamento privado (EVT-001 a EVT-030); Lote 4 (EVT-031 a EVT-040) em construção."
+    },
+    {
+      "id": "RES-CLAUDE-M9-FUNDING",
+      "participante": "Claude",
+      "tema": "M9 missão 6: funding como sinal de risco em BTC",
+      "origem": "research/m9/fontes/RESULTADO_FUNDING.json (commit 0273bd1)",
+      "status": "CONCLUIDA_EXPLORATORIA",
+      "resultado_resumido": "Melhora não demonstrada nas 3 hipóteses: AUC 0,671 só com volatilidade; 0,670, 0,649 e 0,654 com funding."
+    },
+    {
+      "id": "RES-CLAUDE-M10-COLETIVA",
+      "participante": "Claude",
+      "tema": "M10: inteligência coletiva, investigação do 98,18%, amostra e excelência por cargo",
+      "origem": "claude/m10-inteligencia-coletiva (commit f641fef)",
+      "status": "CONCLUIDA_LABORATORIO",
+      "resultado_resumido": "98,18% in-sample; cerca de 2,3 opiniões independentes (IC95 1,8 a 2,9); 0 de 24 agentes excelentes."
+    },
+    {
+      "id": "RES-CLAUDE-E1",
+      "participante": "Claude",
+      "tema": "E1: calcular antes de responder",
+      "origem": "M10_TREINAMENTO_SEM_API_E_ORCAMENTO.md (commit f641fef)",
+      "status": "PROPOSTA_NAO_EXECUTADA",
+      "resultado_resumido": "51 itens inéditos e 306 chamadas; custo estimado pelo Claude de US$ 0,07 (até US$ 0,13). Depende de autorização de Isaac; desenho com confusão entre formato e calculadora."
+    },
+    {
+      "id": "RES-CLAUDE-M11-CENTRAL",
+      "participante": "Claude",
+      "tema": "M11: Central de Conhecimento e protocolo entre inteligências",
+      "origem": "claude/m11-central-conhecimento (commit ace7d20)",
+      "status": "CONCLUIDA_EXPERIMENTAL",
+      "resultado_resumido": "Leitura por SHA e hash, recibos e respostas; não integrada à main."
+    },
+    {
+      "id": "RES-MANU-MCNEMAR-CEGO",
+      "participante": "Manu",
+      "tema": "Recálculo do conselho x voto cego ao gabarito",
+      "origem": "Dados gravados do M10 (commit f641fef); knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json",
+      "status": "CONCLUIDA",
+      "justificativa_nova_analise": "O M10 não reporta o teste para o voto cego.",
+      "resultado_resumido": "6 ganhos, 0 perdas, p exato 0,031, contra p 0,125 na contagem do M9. Não valida o conselho: in-sample e posterior aos dados."
     }
   ]
 }

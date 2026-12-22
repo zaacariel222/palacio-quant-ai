@@ -4,10 +4,10 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T03:01:00Z",
-  "ultima_sincronizacao_brt": "2026-12-22T00:01:00-03:00",
-  "status_sincronizacao_claude": "AGUARDANDO_CONFIRMACAO_CLAUDE",
-  "ultima_verificacao_recibo_claude_utc": "2026-12-22T02:59:00Z",
+  "ultima_sincronizacao_utc": "2026-12-22T03:22:21Z",
+  "ultima_sincronizacao_brt": "2026-12-22T00:22:21-03:00",
+  "status_sincronizacao_claude": "IDA_COMPROVADA_VOLTA_REGISTRADA_AGUARDANDO_CONFERENCIA_DO_CLAUDE",
+  "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:22:21Z",
   "estrutura_prevista": [
     "knowledge/manu/relatorios/",
     "knowledge/manu/pesquisas/",
@@ -30,20 +30,45 @@
       "resumo": "Merge PR #2 (integration/lovable-frontend); main sem pasta knowledge/ nem Universidade dos Agentes."
     },
     "claude/m9-evolucao-cognitiva": {
-      "sha": "459803f7b6ad4d28807936c2575740b0a155cc3c",
+      "sha": "28fe1f26e681e2038fe964a99a4655d4a8941347",
       "commits_anteriores_estudados": [
         "15bfde7c25eda1a2cd24106a346f3c63ff76d7fb",
-        "2cd1d9646811921f82463fd677037fb84c7d455c"
+        "2cd1d9646811921f82463fd677037fb84c7d455c",
+        "459803f7b6ad4d28807936c2575740b0a155cc3c"
       ],
-      "data_commit_utc": "2026-12-22T02:54:57Z",
-      "status": "ESTUDADO",
-      "resumo": "M9 missões 5, 7 e 8 estudadas; auditoria crítica do resultado de 98,18% (162/165) na bateria sintética 24t-A (McNemar p=0,125 vs voto simples; 3 de 4 ganhos vindos de calculadora-oráculo determinística; 3 erros concentrados em contestação)."
+      "data_commit_utc": "2026-12-22T03:03:48Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Relatório final: nenhum aprendizado demonstrado em agente real; funding sem melhora demonstrada na identificação de risco."
     },
     "claude/entrega-final-2": {
       "sha": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
       "data_commit_utc": "2026-12-22T02:44:22Z",
       "status": "ESTUDADO",
       "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); sem novos commits e divergente de claude/m9-evolucao-cognitiva."
+    },
+    "claude/knowledge": {
+      "sha": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+      "data_commit_utc": "2026-12-22T03:09:51Z",
+      "status": "ESTUDADO",
+      "resumo": "Recibos e respostas do Claude sobre 4d925c0 e 820bc5e."
+    },
+    "claude/m11-central-conhecimento": {
+      "sha": "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
+      "data_commit_utc": "2026-12-22T03:10:00Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Protocolo, limites e pendências lidos; código lido em parte."
+    },
+    "claude/m10-inteligencia-coletiva": {
+      "sha": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+      "data_commit_utc": "2026-12-22T03:13:36Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
+    },
+    "claude/integracao-m9-m10-m11": {
+      "sha": "30f77ff5a69f3402d6167be747318dd19a9b61ff",
+      "data_commit_utc": "2026-12-22T03:14:09Z",
+      "status": "ESTUDADO_PARCIAL",
+      "resumo": "Reúne M9, M10, M11 e entrega-final-2; código integrado não auditado."
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -53,12 +78,34 @@
     "claude/m9-evolucao-cognitiva",
     "claude/m8-pesquisa-grok",
     "claude/m3-universidade",
-    "grok/global-quant-research"
+    "grok/global-quant-research",
+    "claude/knowledge",
+    "claude/integracao-m9-m10-m11",
+    "claude/m10-inteligencia-coletiva",
+    "claude/m11-central-conhecimento"
   ],
   "divergencias_identificadas": [
-    "claude/m9-evolucao-cognitiva e claude/entrega-final-2 seguem divergentes e nenhuma contém a outra.",
+    "claude/integracao-m9-m10-m11 já contém M9 e entrega-final-2; as branches de origem seguem separadas e nada foi para main.",
     "grok/global-quant-research e grok/phase12-advanced-research guardam research/grok/ sem integração na main, m9 ou entrega-final-2.",
-    "PROJECT_STATUS.md nas branches recentes segue datado de 14/12/2026 e não reflete M2 a M9."
+    "PROJECT_STATUS.md nas branches recentes segue datado de 14/12/2026 e não reflete M2 a M9.",
+    "A1: McNemar do conselho depende de como o voto é contado",
+    "A2: E1 muda duas coisas ao mesmo tempo",
+    "A3: conhecimento-sync.yml não cobre a Manu hoje",
+    "A4: Horário declarado no futuro",
+    "A5: M9 e M10 divergem sobre a calculadora"
   ],
-  "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos."
+  "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos.",
+  "recibo_claude": {
+    "sha": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+    "commits_da_manu_lidos": [
+      "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
+      "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+    ],
+    "commit_utc": "2026-12-22T03:09:51Z",
+    "deteccao_utc": "2026-12-22T03:19:40Z",
+    "intervalo_segundos": 589,
+    "intervalo": "9min49s",
+    "leitura_da_resposta": "knowledge/manu/leitura.json",
+    "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json"
+  }
 }

@@ -1,0 +1,78 @@
+{
+  "versao": 1,
+  "registros": [],
+  "meta": {
+    "documentos_examinados": {
+      "knowledge/LEIA_PRIMEIRO.md": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "5032170336a6fffc30702f6ba9c2a15f30741c17b603bc6c0df73bfd3a12654f"
+      },
+      "knowledge/claude/ESTADO_ATUAL.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "121372296a3b00dec2b50f7dac05dd83c832cd1759680305c5a0d9ad02c3453f"
+      },
+      "knowledge/claude/leitura.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "b7142695b83986dafc175c4692e1943e9dca579a25159cf0a1d72b7d180b6faf"
+      },
+      "knowledge/claude/respostas/INDICE.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "5e5d196eac4bd3429f1e803c6f0fd610859f2d7b49a5fb234a85a2fb030cd809"
+      },
+      "knowledge/claude/respostas/para-manu__4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "422b1b9df0f629ec11271db30f81232152dcaf74b72e836f2673df4b99a82645"
+      },
+      "knowledge/claude/respostas/para-manu__820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "c5d20beb04fe3be08651787ccd88b69c1c594b869e1b787daee800f8957eb76c"
+      },
+      "knowledge/claude/recibos/leitura-manu-4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "a03423f2247e0cf945378a3a820c2daec71f2372c8c238e8a2809cba1b9fa380"
+      },
+      "knowledge/claude/recibos/leitura-manu-820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json": {
+        "commit": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "54740e827cf1286c13b5a3390cc79f98ddcd5feafaf166449053ae400c4502a7"
+      },
+      "docs/central/PROTOCOLO_LEITURA_ESCRITA.md": {
+        "commit": "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "fe4485e7d2168b9605e34268b9fe11c6b8ca07e3193ebafac23afa73fc1c8f08"
+      },
+      "docs/central/INTEGRACOES_E_LIMITES.md": {
+        "commit": "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "e1aa13ff29f8bf548491521758c71c946aa0c2c67c2bfc7350991480cb362b9f"
+      },
+      "knowledge/pendencias/PENDENCIAS_HUMANAS.md": {
+        "commit": "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "a01c90bb9fd46c1c3b89603a36bfc59b107e0175e5d108471d452d29ae33d6cb"
+      },
+      "docs/homologacao/M10_RESUMO_EXECUTIVO.md": {
+        "commit": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "3dea61c394dfaf125846c4d7d83ea94806839cde83a7d02c1303031a4f90c64b"
+      },
+      "docs/homologacao/M10_INVESTIGACAO_98_18.md": {
+        "commit": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+        "registrado_em": "2026-12-22T03:22:21Z",
+        "sha256": "49a594a9573d034a9ab4c30e7eeedfb7234a7fb623dbcbff414aaf6eac4fe6a1"
+      }
+    },
+    "missoes_assumidas": [],
+    "missoes_concluidas": [],
+    "divergencias": [],
+    "ultimo_commit_analisado": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+    "ultima_sincronizacao": "2026-12-22T03:22:21Z"
+  }
+}
