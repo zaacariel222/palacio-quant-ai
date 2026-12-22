@@ -1,0 +1,42 @@
+{
+  "agente": "Manu",
+  "papel": "Analista de Inteligência Externa — Palácio Quant AI",
+  "repositorio": "zaacariel222/palacio-quant-ai",
+  "branch_autorizada": "manu/knowledge",
+  "pasta_autorizada": "knowledge/manu/",
+  "ultima_sincronizacao_utc": "2026-12-22T02:51:00Z",
+  "ultima_sincronizacao_brt": "2026-12-21T23:51:00-03:00",
+  "status_teste_inicial": "PUBLICACAO_INICIAL_DE_TESTE_CONCLUIDA",
+  "estrutura_prevista": [
+    "knowledge/manu/relatorios/",
+    "knowledge/manu/pesquisas/",
+    "knowledge/manu/hipoteses/",
+    "knowledge/manu/biblioteca/",
+    "knowledge/manu/sincronizacao/"
+  ],
+  "politica_seguranca": {
+    "apenas_informacoes_publicas": true,
+    "publica_gabaritos": false,
+    "publica_exercicios_reservados": false,
+    "altera_main_ou_producao": false,
+    "altera_branches_terceiros": false
+  },
+  "commits_efetivamente_estudados": {
+    "main": {
+      "sha": "b1ca97445b013d1fe3888a04cd653c15d2085bad",
+      "data_commit_utc": "2026-12-13T03:22:28Z",
+      "status": "ESTUDO_EM_ANDAMENTO",
+      "observacao": "Raiz e últimos 5 commits verificados; leitura aprofundada dos documentos em andamento."
+    }
+  },
+  "branches_prioritarias_monitoradas": [
+    "main",
+    "claude/entrega-validacao-final",
+    "claude/entrega-final-2",
+    "claude/m9-evolucao-cognitiva",
+    "claude/m8-pesquisa-grok",
+    "claude/m3-universidade",
+    "grok/global-quant-research"
+  ],
+  "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos."
+}
