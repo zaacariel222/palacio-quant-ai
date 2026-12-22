@@ -1,0 +1,312 @@
+{
+ "rotulo": "EXPLORATORIO (429 operacoes ja examinadas repetidamente; nao e validacao)",
+ "totais": {
+  "n": 429,
+  "liquido": -743.51,
+  "bruto": -135.58,
+  "lucro_vencedoras": 1629.57,
+  "n_venc": 131
+ },
+ "concentracao_vencedoras": {
+  "gini": 0.5179900753041797,
+  "hhi": 0.014693995247630202,
+  "n_efetivo": 68.05501044117165
+ },
+ "afirmacoes": {
+  "n": 429,
+  "venc": 131,
+  "perd": 298,
+  "zero": 0,
+  "a_adversa": {
+   "low_lt_entrada_estrito (MAE<0, janela [entrada,saida))": [
+    129,
+    298
+   ],
+   "low_le_entrada (MAE<=0)": [
+    131,
+    298
+   ],
+   "MAE<=-0,01%": [
+    126,
+    297
+   ],
+   "MAE<=-1%": [
+    27,
+    242
+   ],
+   "algum_fechamento_horario_abaixo_da_entrada": [
+    88,
+    295
+   ]
+  },
+  "b_maxima": {
+   "high_gt_entrada_estrito": [
+    131,
+    297
+   ],
+   "high_ge_entrada": [
+    131,
+    298
+   ],
+   "algum_fechamento_acima_da_entrada": [
+    131,
+    222
+   ]
+  },
+  "c_divisao": {
+   "nunca_high_ge_pe": 69,
+   "high_ge_pe_sem_fechamento": 61,
+   "fechamento_ge_pe": 168,
+   "com_high_gt_pe_estrito": [
+    69,
+    61
+   ],
+   "de_69_com_high_gt_entrada": 68,
+   "de_69_com_high_eq_entrada": 1,
+   "motivos_168": {
+    "TREND virou baixa (decisão)": 149,
+    "alvo": 0,
+    "stop": 19
+   },
+   "liquido_168": -1127.76,
+   "motivos_61": {
+    "TREND virou baixa (decisão)": 47,
+    "alvo": 0,
+    "stop": 14
+   },
+   "liquido_61": -597.7,
+   "motivos_69": {
+    "TREND virou baixa (decisão)": 56,
+    "alvo": 0,
+    "stop": 13
+   },
+   "liquido_69": -647.62
+  }
+ },
+ "topk": {
+  "10": {
+   "k": 10,
+   "lucro_topk": 346.35,
+   "parcela_do_lucro_das_vencedoras": 0.2125432446112072,
+   "parcela_de_referencia_uniforme": 0.07633587786259542,
+   "liquido_total_sem_topk": -1089.86,
+   "bruto_total_sem_topk": -496.75,
+   "razao_lucro_topk_sobre_liquido_total": -0.4658365127402006,
+   "razao_lucro_topk_sobre_bruto_total": -2.55466831690106,
+   "lucro_vencedoras_sem_topk": 1283.21,
+   "ids": [
+    357,
+    48,
+    358,
+    35,
+    93,
+    97,
+    239,
+    318,
+    121,
+    330
+   ]
+  },
+  "20": {
+   "k": 20,
+   "lucro_topk": 655.2,
+   "parcela_do_lucro_das_vencedoras": 0.402069396094865,
+   "parcela_de_referencia_uniforme": 0.15267175572519084,
+   "liquido_total_sem_topk": -1398.71,
+   "bruto_total_sem_topk": -820.59,
+   "razao_lucro_topk_sobre_liquido_total": -0.8812258686414833,
+   "razao_lucro_topk_sobre_bruto_total": -4.832682164413207,
+   "lucro_vencedoras_sem_topk": 974.37,
+   "ids": [
+    357,
+    48,
+    358,
+    35,
+    93,
+    97,
+    239,
+    318,
+    121,
+    330,
+    377,
+    309,
+    49,
+    116,
+    126,
+    101,
+    94,
+    233,
+    36,
+    1
+   ]
+  },
+  "30": {
+   "k": 30,
+   "lucro_topk": 943.02,
+   "parcela_do_lucro_das_vencedoras": 0.5786965397928971,
+   "parcela_de_referencia_uniforme": 0.22900763358778625,
+   "liquido_total_sem_topk": -1686.53,
+   "bruto_total_sem_topk": -1122.84,
+   "razao_lucro_topk_sobre_liquido_total": -1.2683441363900652,
+   "razao_lucro_topk_sobre_bruto_total": -6.955656097249748,
+   "lucro_vencedoras_sem_topk": 686.54,
+   "ids": [
+    357,
+    48,
+    358,
+    35,
+    93,
+    97,
+    239,
+    318,
+    121,
+    330,
+    377,
+    309,
+    49,
+    116,
+    126,
+    101,
+    94,
+    233,
+    36,
+    1,
+    12,
+    75,
+    163,
+    426,
+    139,
+    412,
+    379,
+    26,
+    187,
+    268
+   ]
+  }
+ },
+ "anatomia": {
+  "10": {
+   "k": 10,
+   "mae_pct_mediana": -0.389,
+   "mae_pct_pior": -2.153,
+   "mae_antes_do_mfe_mediana_pct": -0.389,
+   "mae_antes_do_mfe_pior_pct": -2.153,
+   "mfe_pct_mediana": 7.901,
+   "hora_do_mfe_mediana": 22.5,
+   "duracao_h_mediana": 22.5,
+   "mfe_na_ultima_vela": 10,
+   "motivos": {
+    "alvo": 10
+   },
+   "R1_acionadas": 3,
+   "R1_perda_de_ganho": -112.39,
+   "R2_acionadas": 1,
+   "R2_perda_de_ganho": -35.34,
+   "R3_acionadas": 10,
+   "R3_perda_de_ganho": -287.11,
+   "fechou_abaixo_pe_apos_cobrir": 3,
+   "fechou_abaixo_pe_em_qualquer_hora": 9,
+   "por_ativo": {
+    "BTCUSDT": 3,
+    "ETHUSDT": 7
+   },
+   "semanas_distintas": 9
+  },
+  "20": {
+   "k": 20,
+   "mae_pct_mediana": -0.583,
+   "mae_pct_pior": -2.79,
+   "mae_antes_do_mfe_mediana_pct": -0.583,
+   "mae_antes_do_mfe_pior_pct": -2.79,
+   "mfe_pct_mediana": 7.302,
+   "hora_do_mfe_mediana": 21.5,
+   "duracao_h_mediana": 21.5,
+   "mfe_na_ultima_vela": 20,
+   "motivos": {
+    "alvo": 20
+   },
+   "R1_acionadas": 7,
+   "R1_perda_de_ganho": -238.54,
+   "R2_acionadas": 2,
+   "R2_perda_de_ganho": -66.71,
+   "R3_acionadas": 19,
+   "R3_perda_de_ganho": -551.25,
+   "fechou_abaixo_pe_apos_cobrir": 7,
+   "fechou_abaixo_pe_em_qualquer_hora": 16,
+   "por_ativo": {
+    "BTCUSDT": 6,
+    "ETHUSDT": 14
+   },
+   "semanas_distintas": 15
+  },
+  "30": {
+   "k": 30,
+   "mae_pct_mediana": -0.583,
+   "mae_pct_pior": -2.79,
+   "mae_antes_do_mfe_mediana_pct": -0.583,
+   "mae_antes_do_mfe_pior_pct": -2.79,
+   "mfe_pct_mediana": 7.198,
+   "hora_do_mfe_mediana": 21.5,
+   "duracao_h_mediana": 21.5,
+   "mfe_na_ultima_vela": 27,
+   "motivos": {
+    "alvo": 30
+   },
+   "R1_acionadas": 13,
+   "R1_perda_de_ganho": -417.31,
+   "R2_acionadas": 4,
+   "R2_perda_de_ganho": -125.82,
+   "R3_acionadas": 29,
+   "R3_perda_de_ganho": -809.79,
+   "fechou_abaixo_pe_apos_cobrir": 13,
+   "fechou_abaixo_pe_em_qualquer_hora": 26,
+   "por_ativo": {
+    "BTCUSDT": 8,
+    "ETHUSDT": 22
+   },
+   "semanas_distintas": 25
+  }
+ },
+ "bootstrap_semanal": {
+  "n_blocos": 93,
+  "reps": 10000,
+  "seed": 20261222,
+  "liquido_total_ic95": [
+   -1335.0,
+   -143.9
+  ],
+  "top10": {
+   "share_ic95": [
+    0.1727,
+    0.2715
+   ],
+   "liquido_sem_topk_ic95": [
+    -1665.3,
+    -500.8
+   ],
+   "p_liquido_total_gt0": 0.0079
+  },
+  "top20": {
+   "share_ic95": [
+    0.3274,
+    0.5125
+   ],
+   "liquido_sem_topk_ic95": [
+    -1961.1,
+    -819.1
+   ],
+   "p_liquido_total_gt0": 0.0079
+  },
+  "top30": {
+   "share_ic95": [
+    0.4752,
+    0.6996
+   ],
+   "liquido_sem_topk_ic95": [
+    -2200.5,
+    -1117.6
+   ],
+   "p_liquido_total_gt0": 0.0079
+  }
+ }
+}
