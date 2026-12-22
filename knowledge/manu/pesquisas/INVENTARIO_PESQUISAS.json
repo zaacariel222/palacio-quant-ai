@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T10:50:41Z",
-  "ultima_atualizacao_brt": "2026-12-22T07:50:41-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T10:57:40Z",
+  "ultima_atualizacao_brt": "2026-12-22T07:57:40-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -117,6 +117,14 @@
       "origem": "grok/knowledge (cabeça estudada 3645388)",
       "status": "CONCLUIDA_COM_RETIFICACAO",
       "resultado_resumido": "Primeiro afirmou que os dados das 429 operações não estavam disponíveis; retificou depois de achar research/fase24/auditoria_24k/OPERACOES_24K.json. Agregados recalculados conferem. Afirmações de que taxas, slippage e resultado bruto individuais faltam não conferem. Sinais completos por agente seguem ausentes. AUDITORIA_FORENSE.json ainda diz NAO_DISPONIVEIS."
+    },
+    {
+      "id": "RES-MANU-CUSTOS-20261222",
+      "participante": "Manu",
+      "tema": "Custos reais de operação e infraestrutura: corretoras spot disponíveis no Brasil, VPS 2/4/8 GB (promocional vs renovação), backup, monitoramento, fontes gratuitas de dados e fiscalização de custos presumidos pelo Claude e pelo Grok",
+      "origem": "knowledge/manu/pesquisas/custos/ (biblioteca_custos_2026-12-22.json/.csv e relatorio_custos_2026-12-22.md)",
+      "status": "CONCLUIDA_COM_LACUNAS",
+      "resultado_resumido": "130 registros com fonte oficial e horário. Taxa base: Binance e Bybit 0,10%/0,10%; OKX Brasil 0,10%/0,40%; Foxbit 0,25%/0,50%; MB 0,30%/0,70%. Desconto BNB 0,075% confirmado como condicional. Hostinger KVM 2: promocional R$ 43,99, renovação R$ 77,99. Divergência interna: domínio .tech (R$ 27,76/mês) voltou a ser somado após a 24-M excluí-lo. Lacunas: Coinbase (login), saques BRL/Pix, saques Bybit, renovação Contabo."
     }
   ]
 }
