@@ -1,6 +1,6 @@
 # E1 fatorial: dry-run completo (PEND-CLD-011)
 
-Modulo: `research/homologacao/e1_fatorial/e1f_dryrun.py`. Testes: `tests/test_e1_dryrun.py` (21). Zero rede, zero chave, zero chamada paga.
+Modulo: `research/homologacao/e1_fatorial/e1f_dryrun.py`. Testes: `tests/test_e1_dryrun.py` (20). Zero rede, zero chave, zero chamada paga.
 
 ## O que faz
 1. Le `e1f_protocolo.json` e confere `e1f_protocolo.sha256` (recusa: `HashDivergente`, saida 2).
