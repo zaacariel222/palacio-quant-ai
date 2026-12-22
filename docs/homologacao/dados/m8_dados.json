@@ -1,0 +1,24 @@
+{
+ "dados_diarios": {
+  "BTCUSDT": {
+   "descartadas_pos_corte": 1,
+   "lacunas": 0,
+   "n_candles": 2905,
+   "primeira_data": "2019-01-01",
+   "sha256": "e76db42a77c5e3bf99742557273f35e57eb34a612c3fd02562f8ba6d36606db8",
+   "sha256_linhas_ate_o_corte": "81152ff80d531f01c5ca301fe039601428cea173b96699a569828d82c21ec6fc",
+   "ultima_data": "2026-12-14"
+  },
+  "ETHUSDT": {
+   "descartadas_pos_corte": 1,
+   "lacunas": 0,
+   "n_candles": 2905,
+   "primeira_data": "2019-01-01",
+   "sha256": "f213b9516c5b7875d54ef0b5a891c8498733dcf1b7502986d8982a7334866f18",
+   "sha256_linhas_ate_o_corte": "ec41a1ae06bed8f460675c8919bd10e5459093d8d1e69a8da19fb354625ff726",
+   "ultima_data": "2026-12-14"
+  },
+  "corte_data": "2026-12-14",
+  "corte_open_time_ms": 1797206400000
+ }
+}
