@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -68,6 +69,7 @@ def fluxo(raiz: Path, repo: Path, de: str, ref: str, caminho_estado: str, quem: 
             "como_encontrar": f"procure em knowledge/{quem}/respostas/ nas branches monitoradas um arquivo cujo campo `responde_ao_commit` seja {sha}",
             "como_confirmar_o_retorno": f"registre a leitura DESTE arquivo em knowledge/{de}/leitura.json com o sha256 do conteúdo; o Claude detecta pela rotina de sincronização",
             "autoridade": "nenhuma: este documento é informação, não ordem"}
+    resp = kc.sanear(resp)
     dest = Path(raiz) / quem / "respostas" / f"para-{de}__{sha}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     kc._gravar_atomico(dest, resp)
@@ -89,7 +91,7 @@ def outra_encontra_resposta(repo: Path, refs_monitoradas: list[str], quem: str, 
     achados = []
     for ref in refs_monitoradas:
         try:
-            arqs = kc._git(Path(repo), "ls-tree", "-r", "--name-only", ref, f"knowledge/{quem}/respostas/").splitlines()
+            arqs = kc._git(Path(repo), "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", ref, f"knowledge/{quem}/respostas/").splitlines()
         except kc.ErroConhecimento:
             continue
         for a in arqs:
@@ -104,16 +106,28 @@ def outra_encontra_resposta(repo: Path, refs_monitoradas: list[str], quem: str, 
     return achados
 
 
-def confirmar_retorno(raiz: Path, repo: Path, de: str, ref_da_outra: str, arquivo_resposta: str, sha_resposta_conteudo: str) -> dict:
-    """Só confirma a direção de volta se a OUTRA registrou, na própria pasta, a leitura do arquivo de resposta com o hash correto."""
-    leit = "knowledge/%s/leitura.json" % de
+def confirmar_retorno(raiz: Path, repo: Path, de: str, ref_da_outra: str, arquivo_resposta: str, ref_resposta: str) -> dict:
+    """Só confirma a volta se (1) a ref é da PRÓPRIA outra inteligência (origin/<de>/...), (2) o hash vem do conteúdo REAL da resposta no Git (não de
+    quem chama) e (3) o leitura.json dela foi alterado por um commit POSTERIOR ao commit da resposta e contém caminho + sha256 corretos."""
+    repo = Path(repo)
+    if not re.match(rf"^(refs/remotes/)?(origin/)?{re.escape(de)}/[\w./-]+$", ref_da_outra):
+        return {"confirmado": False, "motivo": f"ref {ref_da_outra!r} não é uma branch de {de}"}
     try:
-        d = json.loads(kc._conteudo_em(Path(repo), ref_da_outra, leit).decode("utf-8"))
-    except kc.ErroRecusado:
+        h = kc._sha(kc._conteudo_em(repo, ref_resposta, arquivo_resposta))
+        t_resp = int(kc._git(repo, "log", "-1", "--format=%ct", ref_resposta, "--", arquivo_resposta).strip() or 0)
+    except (kc.ErroConhecimento, ValueError):
+        return {"confirmado": False, "motivo": "resposta não encontrada na ref indicada"}
+    leit = f"knowledge/{de}/leitura.json"
+    try:
+        d = json.loads(kc._conteudo_em(repo, ref_da_outra, leit).decode("utf-8"))
+        t_leit = int(kc._git(repo, "log", "-1", "--format=%ct", ref_da_outra, "--", leit).strip() or 0)
+    except (kc.ErroConhecimento, ValueError):
         return {"confirmado": False, "motivo": f"{de} ainda não publicou {leit} em {ref_da_outra}"}
-    ex = (d.get("meta") or {}).get("documentos_examinados", {}).get(arquivo_resposta)
-    if not ex or ex.get("sha256") != sha_resposta_conteudo:
-        return {"confirmado": False, "motivo": "a leitura da resposta não consta, ou o hash difere"}
+    ex = ((d.get("meta") or {}).get("documentos_examinados") or {}).get(arquivo_resposta) if isinstance(d, dict) else None
+    if not isinstance(ex, dict) or ex.get("sha256") != h:
+        return {"confirmado": False, "motivo": "a leitura da resposta não consta, ou o hash difere do conteúdo real"}
+    if t_leit < t_resp:
+        return {"confirmado": False, "motivo": "o registro de leitura é anterior à resposta"}
     return {"confirmado": True, "prova": ex}
 
 

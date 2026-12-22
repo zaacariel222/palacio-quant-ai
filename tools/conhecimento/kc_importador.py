@@ -13,7 +13,7 @@ import json
 import math
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,8 +109,10 @@ def importar(raiz: Path, caminho: Path, repo_raiz: Path | None = None, agora: st
     if ordens or kc.achar_injecao(texto):
         estado = "quarentena"
         avisos.append("instrução ou campo de ordem no documento: preservado como dado, sem autoridade" + (f" ({ordens})" if ordens else ""))
-    for f in d["fontes"] if isinstance(d["fontes"], list) else []:
-        alvo = f if isinstance(f, str) else f.get("url", "")
+    if not isinstance(d["fontes"], list) or not all(isinstance(f, (str, dict)) for f in d["fontes"]):
+        raise ErroImportacao("fontes deve ser lista de textos ou objetos")
+    for f in d["fontes"]:
+        alvo = f if isinstance(f, str) else str(f.get("url", ""))
         if alvo.startswith(("docs/", "knowledge/", "research/", "src/")) and repo_raiz and not (Path(repo_raiz) / alvo.split("#")[0]).exists():
             avisos.append(f"referência interna inexistente: {alvo}")
     sha = kc._sha(texto)
@@ -213,7 +215,7 @@ def criar_hipotese(raiz: Path, hid: str, autor: str, criada_em: str, evidencias:
     return {"acao": "criada"}
 
 
-def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: str) -> dict:
+def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: str, por: str) -> dict:
     if resultado not in ("CONFIRMADA", "REJEITADA", "INCONCLUSIVA_NO_PRAZO", "NAO_VERIFICAVEL"):
         raise kc.ErroRecusado("resultado inválido")
     arq = Path(raiz) / "banco" / "hipoteses.json"
@@ -222,11 +224,20 @@ def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: 
         h = next((r for r in d["registros"] if r["id"] == hid), None)
         if not h:
             raise kc.ErroRecusado("hipótese desconhecida")
+        if por not in kc.INTELIGENCIAS + ("fundador",) or por == h["autor"]:
+            raise kc.ErroRecusado("o encerramento exige um avaliador reconhecido e diferente do autor da hipótese")
+        try:
+            t_em = datetime.fromisoformat(em.replace("Z", "+00:00"))
+            t_cr = datetime.fromisoformat(h["criada_em"].replace("Z", "+00:00"))
+        except ValueError:
+            raise kc.ErroRecusado("data de encerramento ilegível")
+        if t_em < t_cr or t_em > datetime.now(timezone.utc) + timedelta(minutes=5):
+            raise kc.ErroRecusado("data de encerramento fora do intervalo [criação, agora]")
         if h["resultado"] is not None:
             raise kc.ErroRecusado("hipótese já encerrada: resultado não pode ser reescrito")
         if len(evidencia.strip()) < 8:
             raise kc.ErroRecusado("encerramento sem evidência")
-        h["resultado"] = {"valor": resultado, "evidencia": evidencia, "em": em, "dentro_do_prazo": em <= h["prazo"]}
+        h["resultado"] = {"valor": resultado, "evidencia": evidencia, "em": em, "avaliador": por, "dentro_do_prazo": em <= h["prazo"]}
         d["versao"] += 1
         kc._gravar_atomico(arq, d)
     return {"acao": "encerrada"}
@@ -344,7 +355,14 @@ def adaptar_relatorio_manu(bruto: dict) -> dict:
 def importar_hipoteses_manu(raiz: Path, bruto: dict) -> dict:
     """Cada hipótese aberta entra no livro imutável com SUAS condições; qualquer alteração futura das condições será recusada."""
     r = {"criadas": [], "duplicadas": [], "recusadas": []}
-    for h in bruto.get("abertas", []):
+    for h in bruto.get("abertas", []) if isinstance(bruto, dict) else []:
+        if not isinstance(h, dict):
+            r["recusadas"].append({"id": None, "motivo": "item de hipótese não é objeto"})
+            continue
+        txt = json.dumps(h, ensure_ascii=False)
+        if kc.achar_segredos(txt) or kc.achar_injecao(txt):
+            r["recusadas"].append({"id": str(h.get("id"))[:40], "motivo": "segredo/e-mail/IP ou instrução indevida no texto externo: não gravado"})
+            continue
         try:
             ev = [e.get("texto", "") if isinstance(e, dict) else str(e) for e in h.get("evidencias", [])]
             res = criar_hipotese(raiz, h["id"], "manu", h["data_criacao_utc"], [e for e in ev if e], h["prazo_avaliacao_utc"], h["condicao_objetiva_confirmacao"],
@@ -353,3 +371,17 @@ def importar_hipoteses_manu(raiz: Path, bruto: dict) -> dict:
         except (kc.ErroRecusado, KeyError) as e:
             r["recusadas"].append({"id": h.get("id"), "motivo": str(e)[:160]})
     return r
+
+
+def verificar_banco(raiz: Path) -> dict:
+    """Confere o livro de hipóteses: o hash das condições é recalculado (edição manual do JSON é detectada) e resultados sem avaliador são apontados."""
+    arq = Path(raiz) / "banco" / "hipoteses.json"
+    erros = []
+    if arq.exists():
+        for h in kc._ler(arq, {"versao": 0, "registros": []})["registros"]:
+            esperado = kc._sha(kc._canon([h["criada_em"], h["prazo"], h["condicao_confirmacao"], h["condicao_rejeicao"], h.get("probabilidade")]))
+            if esperado != h.get("hash_condicoes"):
+                erros.append(f"{h['id']}: condições alteradas depois da criação")
+            if h.get("resultado") and h["resultado"].get("avaliador") in (None, h.get("autor")):
+                erros.append(f"{h['id']}: resultado sem avaliador independente")
+    return {"ok": not erros, "erros": erros}

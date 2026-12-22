@@ -88,8 +88,10 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
     if len(sha) != 40:
         raise kc.ErroRecusado("o recibo exige o SHA completo (40 caracteres)")
     kc._git(repo, "cat-file", "-e", sha + "^{commit}")
-    if not kc._git(repo, "merge-base", "--is-ancestor", sha, ref).strip() == "" and False:
-        pass
+    try:
+        kc._git(repo, "merge-base", "--is-ancestor", sha, ref)
+    except kc.ErroConhecimento:
+        raise kc.ErroRecusado(f"o commit {sha[:12]} não pertence à ref {ref}")
     arquivos = [a for a in kc._git(repo, "ls-tree", "-r", "--name-only", sha, f"knowledge/{de}/").splitlines() if a.endswith((".json", ".md"))]
     if not arquivos:
         raise kc.ErroRecusado(f"nenhum documento de {de} no commit {sha}")
@@ -105,6 +107,9 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
         if a.endswith(".json"):
             try:
                 dados[a] = json.loads(b.decode("utf-8", errors="replace"))
+                if not isinstance(dados[a], dict):
+                    divergencias.append({"documento": a, "tipo": "json_nao_objeto", "detalhe": "a raiz não é um objeto"})
+                    del dados[a]
             except ValueError as e:
                 divergencias.append({"documento": a, "tipo": "json_invalido", "detalhe": str(e)[:100]})
     commit_dt = _t(kc._git(repo, "log", "-1", "--format=%cI", sha).strip())
@@ -137,8 +142,8 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
             if g and commit_dt and g > commit_dt + timedelta(minutes=1):
                 divergencias.append({"documento": a, "tipo": "horario", "detalhe": "gerado depois do commit que o contém"})
             urls = sorted(set(URL.findall(json.dumps(d, ensure_ascii=False))))
-            conf = d.get("informacoes_confirmadas") or []
-            sem_fonte = [c.get("informacao", "")[:50] for c in conf if not (URL.search(json.dumps(c, ensure_ascii=False)) or c.get("fonte") or c.get("fontes"))]
+            conf = [c for c in (d.get("informacoes_confirmadas") or []) if isinstance(c, dict)]
+            sem_fonte = [str(c.get("informacao", ""))[:50] for c in conf if isinstance(c, dict) and not (URL.search(json.dumps(c, ensure_ascii=False)) or c.get("fonte") or c.get("fontes"))]
             validacoes.append({"item": "informações confirmadas citam fonte", "ok": not sem_fonte, "sem_fonte": sem_fonte[:5], "confirmadas": len(conf)})
             validacoes.append({"item": "o que não foi verificado está separado do confirmado", "ok": bool(d.get("informacoes_nao_verificadas")), "nao_verificadas": len(d.get("informacoes_nao_verificadas") or [])})
             validacoes.append({"item": "urls distintas no relatório", "ok": bool(urls), "quantidade": len(urls)})
@@ -174,6 +179,7 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
                                                 "que a Manu leu qualquer coisa nossa (só ela pode provar, com o próprio recibo)", "aprovação operacional de qualquer informação"],
               "estado_das_informacoes": "externo_nao_validado (recebida); nenhuma hipótese foi tratada como confirmada", "autoridade": "nenhuma",
               "como_a_outra_encontra": f"knowledge/{quem}/recibos/ e knowledge/{quem}/respostas/ nas branches {quem}/*; procure `sha_completo_estudado` = {sha}"}
+    recibo = kc.sanear(recibo)
     dest = Path(raiz) / quem / "recibos" / f"leitura-{de}-{sha}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     kc._gravar_atomico(dest, recibo)

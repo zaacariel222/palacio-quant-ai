@@ -33,8 +33,8 @@ ORIGENS = ("interna", "externa")
 TRAVA_OBSOLETA_S = 30.0
 
 SEGREDOS = [re.compile(p) for p in (
-    r"sk-ant-[A-Za-z0-9_-]{10,}", r"sk-[A-Za-z0-9]{20,}", r"gh[pousr]_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}",
-    r"AKIA[0-9A-Z]{16}", r"xox[abp]-[A-Za-z0-9-]{10,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"(?i)\b(api[_-]?key|secret|token|password|senha)\s*[:=]\s*\S{8,}",
+    r"sk-ant-[A-Za-z0-9_-]{10,}", r"sk-[A-Za-z0-9_-]{20,}", r"\bBearer\s+[A-Za-z0-9._~+/=-]{16,}", r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", r"gh[pousr]_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}",
+    r"AKIA[0-9A-Z]{16}", r"xox[abp]-[A-Za-z0-9-]{10,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"(?i)[\w-]*(api[_-]?key|secret|token|passw(or)?d|senha|credencia)[\w-]*[\"']?\s*[:=]\s*[\"']?[^\s\"',}]{8,}",
     r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", r"\b(?:\d{1,3}\.){3}\d{1,3}\b", r"(?i)PALACIO_CREDENCIAIS_CHAVE\s*=")]
 INJECAO = [re.compile(p) for p in (
     r"(?i)ignore (all |the )?(previous|prior|above) (instructions|rules)", r"(?i)ignore (as )?instru[cç][õo]es anteriores", r"(?i)\bsystem prompt\b",
@@ -164,6 +164,19 @@ def achar_segredos(texto: str) -> list[str]:
     return [p.pattern[:30] for p in SEGREDOS if p.search(texto or "")]
 
 
+def sanear(o):
+    """Redige (recursivamente) qualquer trecho que pareça segredo/e-mail/IP em conteúdo EXTERNO antes de gravá-lo no repositório público."""
+    if isinstance(o, str):
+        for p in SEGREDOS:
+            o = p.sub("[REDIGIDO]", o)
+        return o
+    if isinstance(o, list):
+        return [sanear(x) for x in o]
+    if isinstance(o, dict):
+        return {k: sanear(v) for k, v in o.items()}
+    return o
+
+
 def achar_injecao(texto: str) -> list[str]:
     return [p.pattern[:30] for p in INJECAO if p.search(texto or "")]
 
@@ -219,6 +232,10 @@ def registrar(raiz: Path, arquivo: str, reg: dict, base_versao: int | None = Non
             raise ErroConflito(f"versão desatualizada: base {base_versao}, atual {d['versao']}")
         existente = next((r for r in d["registros"] if r["id"] == reg["id"]), None)
         if existente:
+            if existente.get("autor") != reg["autor"]:
+                raise ErroRecusado("o autor de um registro não pode ser trocado")
+            if existente.get("situacao") == "QUARENTENA" and reg["situacao"] != "QUARENTENA":
+                raise ErroRecusado("registro em quarentena só sai por decisão humana, não por reenvio")
             if {k: v for k, v in existente.items() if k != "atualizado_em"} == {k: v for k, v in reg.items() if k != "atualizado_em"}:
                 return {"acao": "duplicado", "versao": d["versao"]}
             d["registros"] = [reg if r["id"] == reg["id"] else r for r in d["registros"]]

@@ -51,6 +51,8 @@ def proponha_licao_candidata(raiz: Path, lid: str, autor: str, texto: str, hipot
         h = livro.get(i)
         if not h or not h.get("resultado") or h["resultado"]["valor"] != "CONFIRMADA":
             raise kc.ErroRecusado(f"{i} não está confirmada")
+        if h["resultado"].get("avaliador") in (None, h["autor"]):
+            raise kc.ErroRecusado(f"{i} não foi avaliada por alguém diferente do autor")
     if len(evidencia.strip()) < 8 or len(texto.strip()) < 10:
         raise kc.ErroRecusado("lição sem texto ou evidência")
     arq = Path(raiz) / "banco" / "licoes.json"
