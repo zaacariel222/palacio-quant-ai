@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T11:25:27Z",
-  "ultima_atualizacao_brt": "2026-12-22T08:25:27-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T11:27:00Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:27:00-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -144,20 +144,19 @@
       "resultado_resumido": "Taxa 0,10% observada; slippage 0,05% é premissa; L2 histórico completo não é gratuito; redução de custos possível só em margem pequena e não resolve o bruto negativo. Recibo knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json."
     },
     {
-      "id": "RES-CLAUDE-E1-FATORIAL",
-      "participante": "Claude",
-      "tema": "Diagnóstico gratuito dos 78 erros da 24-T e desenho fatorial do experimento E1",
-      "origem": "claude/e1-fatorial@3dc949c46f e claude/integracao-m9-m10-m11@20b5402c99",
-      "status": "PREPARADO_NAO_EXECUTADO",
-      "resultado_resumido": "Diagnóstico reproduzível dos 53 erros aritméticos + 25 de contestação da 24-T sem chamadas pagas; protocolo fatorial E1 (ordem × ferramenta × instrução) com hash próprio, aguardando autorização de custo."
-    },
-    {
-      "id": "RES-GROK-TRAJETORIA-CUSTOS-20261222",
-      "participante": "Grok",
-      "tema": "Contraprova de custos reduzidos, trajetória MAE/MFE, entradas/saídas TREND e anatomia das 131 vencedoras",
-      "origem": "grok/knowledge@6576017e23 (commits 256432c..6576017)",
-      "status": "CONCLUIDA_EXPLORATORIA_COM_BLOQUEIO_DADOS",
-      "resultado_resumido": "Mesmo sob taxa reduzida (0,075% + 0,05% deslize), sistema fica em -642,19 líquido nas 429 ops (bruto -135,58). MAE/MFE e replay TREND bloqueados por ausência de candles horários no Git e sinais por agente."
+      "id": "AUD-MANU-MEGABRAIN-20261222",
+      "participante": "Manu",
+      "titulo": "Reauditoria Claude (E1 fatorial 3dc949c, M11 5d654d7, knowledge d31f40d, integracao 20b5402), Fiscalização Grok (3e2a571) e Inventário Central de Pendências",
+      "data_brt": "2026-12-22T08:27:00-03:00",
+      "status": "CONCLUIDA",
+      "arquivos": [
+        "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json",
+        "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.md",
+        "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.json",
+        "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.md",
+        "knowledge/manu/auditorias/reauditoria_claude_grok_2026-12-22.json"
+      ],
+      "resumo": "4/6 correções do Claude encerradas com evidência em 20b5402; E1 fatorial recalculado (US$ 0,0261 / US$ 0,0525 sob models.yaml, com alerta de tarifa real); Grok com AUDITORIA_FORENSE.json contraditório e 23/25 arquivos com timestamp futuro; Inventário Central criado com 24 pendências nas 3 inteligências."
     }
   ]
 }

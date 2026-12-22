@@ -1,0 +1,113 @@
+{
+  "tipo": "reauditoria_claude_e_grok",
+  "autor": "Manu",
+  "data_auditoria_utc": "2026-12-22T11:27:00Z",
+  "data_auditoria_brt": "2026-12-22T08:27:00-03:00",
+  "commits_reauditados": {
+    "claude/m11-central-conhecimento": {
+      "sha": "5d654d7460c840dc1e20d5bf896319170f6ea13a",
+      "publicado_brt": "2026-12-22T08:13:53-03:00"
+    },
+    "claude/e1-fatorial": {
+      "sha": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+      "publicado_brt": "2026-12-22T08:14:09-03:00"
+    },
+    "claude/knowledge": {
+      "sha": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "publicado_brt": "2026-12-22T08:14:19-03:00"
+    },
+    "claude/integracao-m9-m10-m11": {
+      "sha": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
+      "publicado_brt": "2026-12-22T08:14:48-03:00"
+    },
+    "grok/knowledge": {
+      "sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+      "publicado_brt": "2026-12-22T08:10:47-03:00"
+    }
+  },
+  "matriz_6_correcoes_claude": [
+    {
+      "item": 1,
+      "correcao": "Filtro indiscriminado [skip-sync]",
+      "situacao_anterior_0813": "ABERTA (só m11 em 6edf5a6)",
+      "situacao_atual": "ENCERRADA_COM_EVIDENCIA",
+      "branches_evidencia": [
+        "claude/m11-central-conhecimento (5d654d7)",
+        "claude/integracao-m9-m10-m11 (20b5402)"
+      ],
+      "ressalva": "Branches paralelas e1-fatorial (3dc949c) e controladoria (5b85d4d) tinham o filtro antigo antes do merge, mas já foram mescladas em 20b5402 onde o workflow está corrigido."
+    },
+    {
+      "item": 2,
+      "correcao": "Divergências do leitura.json",
+      "situacao_anterior_0813": "PARCIAL / ABERTA",
+      "situacao_atual": "ABERTA",
+      "branches_evidencia": [
+        "claude/knowledge (d31f40d)",
+        "claude/integracao-m9-m10-m11 (20b5402)"
+      ],
+      "ressalva": "Embora d31f40d inclua recibos do Grok (até fa53ba0) e da Manu (até 4eedc9f), ESTADO_ATUAL.json segue com ultimo_efetivamente_estudado['manu/knowledge'] = '820bc5e...' (8 commits atrasado)."
+    },
+    {
+      "item": 3,
+      "correcao": "Contradições do ESTADO_ATUAL.md e INTEGRACOES_E_LIMITES.md",
+      "situacao_anterior_0813": "PARCIAL / ABERTA",
+      "situacao_atual": "ABERTA",
+      "branches_evidencia": [
+        "claude/knowledge (d31f40d)",
+        "claude/m11-central-conhecimento (5d654d7)",
+        "claude/integracao-m9-m10-m11 (20b5402)"
+      ],
+      "ressalva": "Contradição antiga saiu, mas ESTADO_ATUAL.md nega estudo comprovável da Manu, atribui f8b14c6 (Claude) ao Grok e diz que a Manu só foi lida até 820bc5e; INTEGRACOES_E_LIMITES.md ainda diz que o Grok não tem pasta knowledge/grok/ nem leitura registrada."
+    },
+    {
+      "item": 4,
+      "correcao": "Compatibilidade CRLF/LF no Windows",
+      "situacao_anterior_0813": "SEM_EVIDENCIA (não existia em 6edf5a6)",
+      "situacao_atual": "ENCERRADA_COM_EVIDENCIA",
+      "branches_evidencia": [
+        "claude/integracao-m9-m10-m11 (85c49bf / 20b5402)"
+      ],
+      "ressalva": ".gitattributes ampliado para 14 linhas com eol=lf + tests/test_eol_congelados.py em 20b5402; não portado para m11 (5d654d7)."
+    },
+    {
+      "item": 5,
+      "correcao": "Cinco achados anteriores (A1–A5)",
+      "situacao_anterior_0813": "A4 corrigido, A3 estrutural, A1/A5 ausentes",
+      "situacao_atual": "ENCERRADA_COM_EVIDENCIA (A1, A2/E1, A4, A5) + LIMITACAO_ESTRUTURAL (A3)",
+      "branches_evidencia": [
+        "claude/integracao-m9-m10-m11 (85c49bf / 20b5402)",
+        "claude/knowledge (d31f40d)"
+      ],
+      "ressalva": "A1 encerrado por ic_voto_cego_mcnemar.py; A4 encerrado (11:09:05Z anterior ao commit); A5 encerrado pela Nota de reconciliação M9/M10 em M9_EVOLUCAO_COGNITIVA.md; A3 é limitação estrutural dependente de merge do fundador na main."
+    },
+    {
+      "item": 6,
+      "correcao": "Desenho experimental E1",
+      "situacao_anterior_0813": "NAO_VERIFICAVEL (branch não existia às 08:13 BRT)",
+      "situacao_atual": "ENCERRADA_COM_EVIDENCIA",
+      "branches_evidencia": [
+        "claude/e1-fatorial (3dc949c, 08:14:09 BRT)",
+        "claude/integracao-m9-m10-m11 (20b5402, 08:14:48 BRT)"
+      ],
+      "ressalva": "Publicada 65s após o relatório das 08:13 BRT. Desenho fatorial 6 braços validado; abertas 2 pendências pré-execução (PEND-CLD-010 tarifa real e PEND-CLD-011 executor com Guarda)."
+    }
+  ],
+  "auditoria_grok": {
+    "branch": "grok/knowledge",
+    "head_sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+    "head_publicado_brt": "2026-12-22T08:10:47-03:00",
+    "total_arquivos_knowledge_grok": 25,
+    "arquivos_com_timestamp_futuro": 23,
+    "auditoria_forense_json_contradicao_ativa": true,
+    "auditoria_forense_json_valor_atual": "NAO_DISPONIVEIS",
+    "inconsistencias_resumo": [
+      "AUDITORIA_FORENSE.json (a2b9380) mantém dados_429_operacoes='NAO_DISPONIVEIS', contradizendo RETIFICACAO_FORENSE.md (69dd038) e RETIFICACAO_02.md (53a646c).",
+      "23 de 25 arquivos em knowledge/grok/ carregam timestamps no futuro (até ~50 min adiante do horário real do commit Git, ex.: 12:00:00Z em commits das 08:10 BRT).",
+      "leitura.json (3e2a571) sobrescreveu o histórico de arquivos examinados para apenas 2 itens, não inclui SHA-256 e ignora manu/knowledge e claude/knowledge.",
+      "pesquisas/INVENTARIO.json está congelado desde 7e8ef13 (07:43:16 BRT) sem registrar mais de 20 auditorias e pesquisas posteriores.",
+      "Divergência Markdown vs retificações: AUTOPSIA_429.md e TREND_349.md mantêm afirmações obsoletas sobre campos individuais sem aviso de revogação.",
+      "HIPOTESES_INEDITAS.json (H-TREND-02) generaliza perdas de recompras pós-TREND para 24h, mas o prejuízo concentra-se em <=6h (-US$ 138,50) enquanto >6h..24h teve resultado positivo (+US$ 101,01)."
+    ]
+  }
+}

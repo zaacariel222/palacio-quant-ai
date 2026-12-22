@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T11:25:27Z",
-  "ultima_sincronizacao_brt": "2026-12-22T08:25:27-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T11:27:00Z",
+  "ultima_sincronizacao_brt": "2026-12-22T08:27:00-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -13,8 +13,7 @@
     "knowledge/manu/pesquisas/",
     "knowledge/manu/hipoteses/",
     "knowledge/manu/biblioteca/",
-    "knowledge/manu/sincronizacao/",
-    "knowledge/manu/auditorias/"
+    "knowledge/manu/sincronizacao/"
   ],
   "politica_seguranca": {
     "apenas_informacoes_publicas": true,
@@ -49,19 +48,13 @@
     },
     "claude/knowledge": {
       "sha": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
-      "data_commit_utc": "2026-12-22T11:14:19Z",
-      "status": "ESTUDADO_PARCIAL",
-      "resumo": "Recibos de Grok/Manu e central integrados, mas leitura.json ainda mistura participantes e ESTADO_ATUAL.md mantém erros de atribuição."
+      "publicado_brt": "2026-12-22T08:14:19-03:00",
+      "estudado_em_brt": "2026-12-22T08:27:00-03:00"
     },
     "claude/m11-central-conhecimento": {
-      "sha": "0d581ebd1d",
-      "commits_anteriores_estudados": [
-        "6edf5a6ce9",
-        "5d654d7460c840dc1e20d5bf896319170f6ea13a"
-      ],
-      "data_commit_utc": "2026-12-22T11:19:41Z",
-      "status": "ESTUDADO",
-      "resumo": "Telemetria de autonomia (5d654d7) + remoção dos testes A1/A5 da branch m11 (0d581eb) para evitar skips no CI."
+      "sha": "5d654d7460c840dc1e20d5bf896319170f6ea13a",
+      "publicado_brt": "2026-12-22T08:13:53-03:00",
+      "estudado_em_brt": "2026-12-22T08:27:00-03:00"
     },
     "claude/m10-inteligencia-coletiva": {
       "sha": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
@@ -70,26 +63,22 @@
       "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
     },
     "claude/integracao-m9-m10-m11": {
-      "sha": "ef7efbea34",
-      "commits_anteriores_estudados": [
-        "f8b14c6ae5809836bef831b7a78bef635746f5de",
-        "6c126b66eb",
-        "85c49bffe2",
-        "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003"
-      ],
-      "data_commit_utc": "2026-12-22T11:20:06Z",
-      "status": "ESTUDADO_PARCIAL",
-      "resumo": "Encerra por evidência P-CLAUDE-01 ([skip-sync] propagado), P-CLAUDE-04 (.gitattributes + test_eol_congelados.py), P-CLAUDE-05 (A1/A5 em integração) e P-CLAUDE-06 (merge de e1-fatorial); mantém P-CLAUDE-03 (ESTADO_ATUAL.md)."
+      "sha": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
+      "publicado_brt": "2026-12-22T08:14:48-03:00",
+      "estudado_em_brt": "2026-12-22T08:27:00-03:00"
     },
     "grok/knowledge": {
-      "sha": "6576017e2368a49abf86e165d82a6dfffaf1c2ed",
-      "commits_anteriores_estudados": [
-        "fa53ba0fde361203faac7092d8c646d63c7f6241",
-        "3e2a5716c8"
-      ],
-      "data_commit_utc": "2026-12-22T11:18:25Z",
+      "sha": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
+      "data_commit_utc": "2026-12-22T11:10:47Z",
+      "data_commit_brt": "2026-12-22T08:10:47-03:00",
       "status": "ESTUDADO",
-      "resumo": "Encerra P-GROK-01 (AUDITORIA_FORENSE.json = DISPONIVEIS) e P-GROK-02 (retificação microestrutura) + publica contraprova de custos (-642,19) e análises de trajetória; mas reincide em timestamps futuros (11:20:00Z em 9 arquivos) e sobrescreve histórico em leitura.json."
+      "commits_anteriores_estudados": [
+        "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+        "3645388a8f0ca2b756200ae8e934bb4c63601793",
+        "fa53ba0fde361203faac7092d8c646d63c7f6241"
+      ],
+      "resumo": "Microestrutura e custos de execução: taxa 0,10% observada, slippage 0,05% presumido; fontes públicas sem L2 histórico completo; projeto de simulador de execução. Documentos declaram 12:00:00Z, horário futuro em relação aos commits.",
+      "recibo": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json"
     },
     "claude/controladoria-financeira": {
       "sha": "5b85d4d9882d667211747af4135a3b8a6209b50a",
@@ -101,9 +90,8 @@
     },
     "claude/e1-fatorial": {
       "sha": "3dc949c46f753f83e1bc75307d776da1412eafeb",
-      "data_commit_utc": "2026-12-22T11:14:09Z",
-      "status": "ESTUDADO_PARCIAL",
-      "resumo": "Diagnóstico gratuito dos 78 erros 24-T + desenho fatorial do E1 preparado sem chamadas pagas (14 arquivos, protocolo com sha256)."
+      "publicado_brt": "2026-12-22T08:14:09-03:00",
+      "estudado_em_brt": "2026-12-22T08:27:00-03:00"
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -119,7 +107,8 @@
     "claude/m10-inteligencia-coletiva",
     "claude/m11-central-conhecimento",
     "grok/knowledge",
-    "claude/controladoria-financeira"
+    "claude/controladoria-financeira",
+    "claude/e1-fatorial"
   ],
   "divergencias_identificadas": [
     "claude/integracao-m9-m10-m11 já contém M9 e entrega-final-2; as branches de origem seguem separadas e nada foi para main.",
@@ -152,7 +141,17 @@
     "leitura_da_resposta": "knowledge/manu/leitura.json",
     "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
   },
-  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-monitor-1119z.json",
-  "ultima_fiscalizacao_6_correcoes": "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json",
-  "inventario_pendencias": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json"
+  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json",
+  "ultima_fiscalizacao_6_correcoes": {
+    "data_brt": "2026-12-22T08:27:00-03:00",
+    "resumo": "4/6 encerradas com evidência em claude/integracao-m9-m10-m11 @ 20b5402 ([skip-sync], CRLF/LF, A1/A4/A5 e E1 fatorial; A3 é limitação estrutural); 2/6 seguem abertas com contradições novas (leitura.json/ESTADO_ATUAL.json e ESTADO_ATUAL.md/INTEGRACOES_E_LIMITES.md).",
+    "inventario_pendencias": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json",
+    "total_pendencias": 24,
+    "por_situacao": {
+      "ENCERRADA_COM_EVIDENCIA": 7,
+      "ABERTA": 14,
+      "LIMITACAO_ESTRUTURAL": 2,
+      "EM_ANDAMENTO": 1
+    }
+  }
 }

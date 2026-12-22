@@ -1,0 +1,182 @@
+{
+  "tipo": "auditoria_experimento_e1_fatorial",
+  "autor": "Manu",
+  "data_auditoria_utc": "2026-12-22T11:27:00Z",
+  "data_auditoria_brt": "2026-12-22T08:27:00-03:00",
+  "repositorio": "zaacariel222/palacio-quant-ai",
+  "branch_auditada": "claude/e1-fatorial",
+  "commit_auditado": "3dc949c46f753f83e1bc75307d776da1412eafeb",
+  "commit_publicado_brt": "2026-12-22T08:14:09-03:00",
+  "commit_merge_integracao": "20b5402c990b72bcd0e2f8d9d2fa4eeb5fcb1003",
+  "commit_merge_integracao_brt": "2026-12-22T08:14:48-03:00",
+  "arquivos_verificados": {
+    "docs/homologacao/E1_FATORIAL.md": "45c6fc1e95d695e2dadc0fe2812c9bfb233a7d6492b08c6bb4cacb2e34a6902a",
+    "research/homologacao/e1_fatorial/e1f_protocolo.json": "f35e0d2308f72de0029e05ab1bef7e2a33a0207b0bc330f41e35a1e7dbca2e7f",
+    "research/homologacao/e1_fatorial/e1f_desenho.py": "c7e04a61593d87f7a72421283a9999e5cfc21184924abb0ca84f4b6ad14f7be7",
+    "config/models.yaml": "695d8916534c54063f14727c03a6345c20575e7346905efd81facc369343778c"
+  },
+  "hash_protocolo_conferido": true,
+  "chamadas_pagas_executadas": 0,
+  "criterios_verificados": {
+    "1_quantidade_exercicios": {
+      "status": "CONFIRMADA",
+      "detalhe": "Piloto: 24 itens inéditos (12 matemática + 12 calibração). Principal: 80 itens inéditos (40 matemática + 40 calibração), disjuntos do piloto e de 24t-A / 24t-HOLDOUT (semente e1f-2026-12-22)."
+    },
+    "2_quantidade_agentes": {
+      "status": "CONFIRMADA_COM_RESSALVA",
+      "detalhe": "Piloto: 1 agente (MAGNUS). Principal: 3 agentes (MAGNUS, CHALLENGER, SUPERVISOR — pior acerto aritmético na 24-T: 55/90 = 61,1%). Ressalva: em produção (config/models.yaml), MAGNUS e CHALLENGER usam claude-sonnet-5-5, mas o experimento testa todos em claude-haiku-5-5 (limitação científica declarada na seção 3)."
+    },
+    "3_quantidade_chamadas": {
+      "status": "CONFIRMADA",
+      "detalhe": "Piloto (24×1×4 braços A,B,C,F): 144 esperadas (1+1+2+2 = 6/item), 192 máximo (1+1+3+3 = 8/item). Principal 2×2 (80×3×4 braços A,B,C,BC): 1.440 esperadas / 1.920 máx. Principal completo (6 braços): 2.400 esperadas / 3.360 máx."
+    },
+    "4_modelo_utilizado": {
+      "status": "CONFIRMADA_COM_RESSALVA",
+      "detalhe": "claude-haiku-5-5 constante em todos os braços (mesmo da 24-T). Preço interno em config/models.yaml = US$ 0,10 entrada / US$ 0,50 saída por 1M tokens. Ressalva crítica: validar tarifário real cobrado pela API Anthropic para o ID exato do modelo antes de autorizar gasto."
+    },
+    "5_independencia_variaveis": {
+      "status": "CONFIRMADA",
+      "detalhe": "Corrige a mistura de 3 variáveis do E1 original. A, B, C, BC formam 2×2 puro (Ordem × Ferramenta), isolando H_ordem (P1: B−A) e H_ferramenta (P2: C−A); D−C (P3) isola H_instrução condicionada à ferramenta; F−A (P4) replica o pacote original. Limitações científicas declaradas: não testa instrução sem ferramenta (braço G), mantém limite de 30 palavras em B, e P3 está subpotente com 80 itens (poder 0,16 para +6 pp; 0,47 para +10 pp)."
+    },
+    "6_separacao_grupos": {
+      "status": "CONFIRMADA",
+      "detalhe": "Desenho pareado intra-item×agente (mesmos itens nos 6 braços), com braços embaralhados dentro de cada item×agente (semente fixa) para evitar confusão com deriva temporal. Piloto (primeiros 12/dim) e principal (40 seguintes/dim) são estritamente disjuntos."
+    },
+    "7_criterios_interrupcao": {
+      "status": "CONFIRMADA_COM_RESSALVA",
+      "detalhe": "Protocolo exige conferência de e1f_protocolo.sha256 antes de qualquer chamada, reserva do custo máximo via Guarda (pago_t.py, teto diário padrão US$ 0,10), parada após 5 falhas consecutivas de rede (retomável via livro append-only) e critérios operacionais de passagem do piloto (JSON inválido <= 10% em B/C/F, ferramenta chamada >= 80% em F, tokens/chamadas <= 1,5× premissas). Ressalva: o executor de chamadas ainda não existe no commit 3dc949c."
+    },
+    "8_orcamento_esperado": {
+      "status": "CONFIRMADA_MATEMATICAMENTE_COM_RESSALVA_TARIFA",
+      "detalhe": "Recálculo independente reproduz exatamente os números sob config/models.yaml (0,10/0,50 USD/MTok): Piloto = US$ 0,0261 (arredondado US$ 0,026); Principal 2×2 = US$ 0,2452; Principal 6 braços = US$ 0,4439; E1 original corrigido para 2 chamadas no pacote = US$ 0,0881. Premissas dos braços com ferramenta ainda não medidas (objetivo do piloto). Sensibilidade 10× (US$ 1,00/US$ 5,00): piloto = US$ 0,2608."
+    },
+    "9_orcamento_maximo": {
+      "status": "CONFIRMADA_MATEMATICAMENTE_COM_RESSALVA_TARIFA",
+      "detalhe": "Recálculo independente reproduz exatamente o pior caso sob config/models.yaml (entrada +30%, 700 tokens saída/item×braço, 3 chamadas nos braços com ferramenta): Piloto = US$ 0,0525 (arredondado US$ 0,053); Principal 2×2 = US$ 0,5212; Principal 6 braços = US$ 0,8522; E1 original = US$ 0,1685. Sensibilidade 10× (US$ 1,00/US$ 5,00): pior caso do piloto = US$ 0,5249."
+    },
+    "10_existencia_autorizacao": {
+      "status": "CONFIRMADA",
+      "detalhe": "Estado explícito no protocolo e no MD: PREPARADO, NÃO EXECUTADO, 0 chamadas pagas. Exige nova autorização formal e chave do fundador (o orçamento 24-T de US$ 0,84 foi para outra avaliação)."
+    },
+    "11_possibilidade_contaminacao": {
+      "status": "CONTROLADA_COM_RESSALVAS",
+      "detalhe": "Itens inéditos disjuntos de 24t-A e 24t-HOLDOUT; piloto disjunto do principal; só hashes dos itens no protocolo (sem gabaritos); protocolos anteriores congelados e protegidos por SHA-256; calculadora AST genérica sem acesso ao enunciado; ordem dos braços embaralhada. Ressalvas para o futuro executor: garantir isolamento stateless total de histórico/memória entre braços e nunca reutilizar os 24 itens do piloto na análise confirmatória do principal."
+    }
+  },
+  "recalculo_independente_config_models_yaml": {
+    "PILOTO_A_B_C_F": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ],
+      "itens": 24,
+      "agentes": 1,
+      "pares_item_agente": 24,
+      "chamadas_esperadas": 144,
+      "chamadas_max": 192,
+      "custo_esperado_usd": 0.0261,
+      "custo_max_usd": 0.0525
+    },
+    "E1_original_A_vs_pacote": {
+      "bracos": [
+        "A",
+        "F"
+      ],
+      "itens": 51,
+      "agentes": 3,
+      "pares_item_agente": 153,
+      "chamadas_esperadas": 459,
+      "chamadas_max": 612,
+      "custo_esperado_usd": 0.0881,
+      "custo_max_usd": 0.1685
+    },
+    "PRINCIPAL_FATORIAL_2x2_A_B_C_BC": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "BC"
+      ],
+      "itens": 80,
+      "agentes": 3,
+      "pares_item_agente": 240,
+      "chamadas_esperadas": 1440,
+      "chamadas_max": 1920,
+      "custo_esperado_usd": 0.2452,
+      "custo_max_usd": 0.5212
+    },
+    "PRINCIPAL_COMPLETO_6_BRACOS": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "BC",
+        "D",
+        "F"
+      ],
+      "itens": 80,
+      "agentes": 3,
+      "pares_item_agente": 240,
+      "chamadas_esperadas": 2400,
+      "chamadas_max": 3360,
+      "custo_esperado_usd": 0.4439,
+      "custo_max_usd": 0.8522
+    }
+  },
+  "analise_sensibilidade_tarifa_10x_1_5_usd_mtok": {
+    "PILOTO_A_B_C_F_tarifa_1_5": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ],
+      "itens": 24,
+      "agentes": 1,
+      "pares_item_agente": 24,
+      "chamadas_esperadas": 144,
+      "chamadas_max": 192,
+      "custo_esperado_usd": 0.2608,
+      "custo_max_usd": 0.5249
+    },
+    "PRINCIPAL_2x2_tarifa_1_5": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "BC"
+      ],
+      "itens": 80,
+      "agentes": 3,
+      "pares_item_agente": 240,
+      "chamadas_esperadas": 1440,
+      "chamadas_max": 1920,
+      "custo_esperado_usd": 2.4515,
+      "custo_max_usd": 5.2116
+    },
+    "PRINCIPAL_6_BRACOS_tarifa_1_5": {
+      "bracos": [
+        "A",
+        "B",
+        "C",
+        "BC",
+        "D",
+        "F"
+      ],
+      "itens": 80,
+      "agentes": 3,
+      "pares_item_agente": 240,
+      "chamadas_esperadas": 2400,
+      "chamadas_max": 3360,
+      "custo_esperado_usd": 4.4391,
+      "custo_max_usd": 8.5224
+    }
+  },
+  "parecer_geral": "DESENHO_APROVADO_METODOLOGICAMENTE_COM_PENDENCIAS_PRE_EXECUCAO",
+  "pendencias_pre_execucao": [
+    "PEND-CLD-010: validar tarifa real de claude-haiku-5-5 na API Anthropic vs config/models.yaml (0,10/0,50 USD/MTok).",
+    "PEND-CLD-011: implementar e testar em dry-run o executor de chamadas com Guarda (pago_t.py), conferência de e1f_protocolo.sha256 e isolamento stateless entre braços."
+  ]
+}
