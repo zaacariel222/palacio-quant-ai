@@ -21,7 +21,7 @@ ZEROS = "0" * 40
 
 
 def _arquivos(repo: Path, args: list[str]) -> list[str]:
-    return [l for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=d", *args).splitlines() if l]
+    return [l for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-only", *args).splitlines() if l]
 
 
 def _base(repo: Path, depois: str) -> str | None:
@@ -34,7 +34,7 @@ def _base(repo: Path, depois: str) -> str | None:
     return None
 
 
-def decidir(repo: Path, antes: str | None, depois: str, inteligencia: str = "claude") -> dict:
+def decidir(repo: Path, antes: str | None, depois: str, inteligencia: str = "claude", branch: str | None = None) -> dict:
     """Devolve {processar, motivo, tipo, relevantes, rotina, geradas, proprias, commits, skip_sync_em_todos}."""
     repo = Path(repo)
     depois = kc._git(repo, "rev-parse", "--verify", depois + "^{commit}").strip()
@@ -59,12 +59,17 @@ def decidir(repo: Path, antes: str | None, depois: str, inteligencia: str = "cla
             arquivos = _arquivos(repo, [f"{base}...{depois}"]) if base else [l for l in kc._git(repo, "ls-tree", "-r", "--name-only", depois).splitlines()]
             msgs = kc._git(repo, "log", "--format=%s", f"{base}..{depois}").splitlines() if base else []
     msgs = [m for m in msgs if m]
-    proprias = [a for a in arquivos if a.startswith(f"knowledge/{inteligencia}/")]
+    dono = (branch or "").replace("refs/heads/", "").split("/")[0]
+    # "própria" = publicada pela PRÓPRIA branch da inteligência (anti-laço). A mesma pasta alterada por branch de outra inteligência é escrita alheia e dispara.
+    proprias = [a for a in arquivos if a.startswith(f"knowledge/{inteligencia}/")] if (dono == inteligencia or dono not in kc.INTELIGENCIAS) else []
+    alheias = [a for a in arquivos if a.startswith("knowledge/") and len(a.split("/")) > 2 and a.split("/")[1] in kc.INTELIGENCIAS and dono in kc.INTELIGENCIAS and a.split("/")[1] != dono]
     externos = [a for a in arquivos if a not in proprias]
     cls = {c: sorted(a for a in externos if kc_sync.classificar(a) == c) for c in ("relevante", "documentacao_rotina", "saida_gerada")}
     skip_todos = bool(msgs) and all(kc_sync.MARCADOR_SKIP in m for m in msgs)
-    processar = bool(cls["relevante"]) or tipo == "historia_reescrita_ou_antes_ausente"
-    if cls["relevante"]:
+    processar = bool(cls["relevante"]) or bool(alheias) or tipo == "historia_reescrita_ou_antes_ausente"
+    if alheias and not cls["relevante"]:
+        motivo = f"escrita em pasta de outra inteligência ({len(alheias)} arquivo(s)): divergência a registrar"
+    elif cls["relevante"]:
         motivo = ("[skip-sync] ignorado: há arquivo relevante" if skip_todos else "arquivo relevante alterado") + f" ({len(cls['relevante'])})"
     elif tipo == "historia_reescrita_ou_antes_ausente":
         motivo = "histórico reescrito ou SHA anterior ausente: reprocessar a partir da linha de base"
@@ -77,7 +82,7 @@ def decidir(repo: Path, antes: str | None, depois: str, inteligencia: str = "cla
     else:
         motivo = "somente rotina/saída gerada"
     return {"processar": processar, "motivo": motivo, "tipo": tipo, "depois": depois, "commits": len(msgs), "skip_sync_em_todos": skip_todos,
-            "relevantes": cls["relevante"], "rotina": len(cls["documentacao_rotina"]), "geradas": len(cls["saida_gerada"]), "proprias": len(proprias)}
+            "escrita_alheia": sorted(alheias), "relevantes": cls["relevante"], "rotina": len(cls["documentacao_rotina"]), "geradas": len(cls["saida_gerada"]), "proprias": len(proprias)}
 
 
 def main(argv: list[str]) -> int:
@@ -87,8 +92,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--antes", default="")
     p.add_argument("--depois", required=True)
     p.add_argument("--inteligencia", default="claude")
+    p.add_argument("--branch", default="")
     a = p.parse_args(argv)
-    r = decidir(Path(a.repo), a.antes, a.depois, a.inteligencia)
+    r = decidir(Path(a.repo), a.antes, a.depois, a.inteligencia, a.branch or None)
     print(json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True))
     out = __import__("os").environ.get("GITHUB_OUTPUT")
     if out:

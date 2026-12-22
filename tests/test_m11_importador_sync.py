@@ -200,12 +200,14 @@ def test_detectado_nao_e_lido_e_leitura_so_retira_o_que_foi_comprovado(tmp_path,
     SY.detectar(raiz, repo, "manu", ["main"])
     d = SY.carregar(raiz, "manu")
     assert d["ultimo_commit_lido"] == {} and d["pendencias"]                         # detectar não marca leitura
-    assert SY.marcar_leitura_do_registro_de_leitura(raiz, "manu", "main")["retiradas"] == 0
     c = _g(repo, "rev-parse", "HEAD")
+    with pytest.raises(KC.ErroRecusado):                                              # o modo legado (sem commit/repo) não existe mais
+        SY.marcar_leitura_do_registro_de_leitura(raiz, "manu", "main")
+    assert SY.marcar_leitura_do_registro_de_leitura(raiz, "manu", "main", c, repo)["retiradas"] == 0
     with pytest.raises(KC.ErroRecusado):                                              # hash errado não comprova
         KC.registrar_leitura(raiz, repo, "manu", c, {"docs/homologacao/a.md": "0" * 64})
     KC.registrar_leitura(raiz, repo, "manu", c, {"docs/homologacao/a.md": KC._sha("a\n")})
-    assert SY.marcar_leitura_do_registro_de_leitura(raiz, "manu", "main")["retiradas"] == 1
+    assert SY.marcar_leitura_do_registro_de_leitura(raiz, "manu", "main", c, repo)["retiradas"] == 1
     assert SY.carregar(raiz, "manu")["ultimo_commit_lido"] == {"main": c}
     with pytest.raises(KC.ErroRecusado):
         SY.registrar_validacao(raiz, "manu", "main", "f" * 40, "evidência suficiente")
@@ -403,7 +405,7 @@ def test_arquivo_removido_e_nome_com_acento(tmp_path, repo):
     _g(repo, "add", "-A")
     _g(repo, "commit", "-q", "-m", "acento e remoção")
     s = SY.detectar(raiz, repo, "claude", ["main"])["main"]
-    assert s["relevantes"] == ["docs/homologacao/relatório.md"]
+    assert s["relevantes"] == ["docs/homologacao/a.md", "docs/homologacao/relatório.md"]      # remoção de documento relevante também é mudança (achado da revisão independente)
 
 
 def test_leitura_da_outra_inteligencia_e_detectada_e_a_propria_nao(tmp_path, repo):

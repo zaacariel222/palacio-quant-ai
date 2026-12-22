@@ -84,6 +84,12 @@ def tres(tmp_path):
     return r
 
 
+def _prova(r, h):
+    """leitura.json com PROVA: documento + commit + sha256 do blob."""
+    conteudo = subprocess.run(["git", "-C", str(r), "show", f"{h}:knowledge/manu/ESTADO_ATUAL.json"], capture_output=True).stdout
+    return {"meta": {"documentos_examinados": {"knowledge/manu/ESTADO_ATUAL.json": {"commit": h, "sha256": KC._sha(conteudo)}}}}
+
+
 REFS = {"claude": "origin/claude/knowledge", "manu": "origin/manu/knowledge", "grok": "origin/grok/knowledge"}
 
 
@@ -114,7 +120,7 @@ def test_leitura_comprovada_exige_hash_que_confere_e_declarada_nao_basta(tres):
 def test_atualizacao_sob_demanda_mostra_so_novidades_desde_a_ultima_leitura_confirmada(tres):
     h = _g(tres, "rev-parse", "origin/manu/knowledge")
     _g(tres, "checkout", "-q", "grok/knowledge")
-    _w(tres, "knowledge/grok/leitura.json", {"commits_estudados": {"manu/knowledge": [h]}})
+    _w(tres, "knowledge/grok/leitura.json", _prova(tres, h))
     _g(tres, "add", "-A"); _g(tres, "commit", "-q", "-m", "g"); _g(tres, "update-ref", "refs/remotes/origin/grok/knowledge", "refs/heads/grok/knowledge")
     _g(tres, "checkout", "-q", "manu/knowledge")
     _w(tres, "knowledge/manu/relatorios/novo.json", {"a": 1})
@@ -141,7 +147,7 @@ def test_verificacao_do_grok_pega_sha_falso_horario_futuro_e_leitura_sem_hash(tr
 def test_memoria_canonica_mostra_publicado_vs_estudado_e_marca_desatualizada(tres, tmp_path):
     h = _g(tres, "rev-parse", "origin/manu/knowledge")
     _g(tres, "checkout", "-q", "grok/knowledge")
-    _w(tres, "knowledge/grok/leitura.json", {"commits_estudados": {"manu/knowledge": [h]}})
+    _w(tres, "knowledge/grok/leitura.json", _prova(tres, h))
     _g(tres, "add", "-A"); _g(tres, "commit", "-q", "-m", "g"); _g(tres, "update-ref", "refs/remotes/origin/grok/knowledge", "refs/heads/grok/knowledge")
     _g(tres, "checkout", "-q", "manu/knowledge")
     _w(tres, "knowledge/manu/relatorios/novo.json", {"a": 1})
@@ -156,3 +162,27 @@ def test_memoria_canonica_mostra_publicado_vs_estudado_e_marca_desatualizada(tre
     CE.arquivar_e_regravar_estado(raiz, m)
     assert any("820bc5e" in p.read_text(encoding="utf-8") for p in (raiz / "historico").glob("ESTADO_ATUAL_*.md"))      # evidência anterior preservada
     assert "gerado; não edite" in (raiz / "ESTADO_ATUAL.md").read_text(encoding="utf-8") and "DESATUALIZADO" in (raiz / "ESTADO_ATUAL.md").read_text(encoding="utf-8")
+
+
+def test_declarar_o_head_sem_hash_nao_zera_novidades_nem_defasagem(tres):
+    """Achado da revisão independente: declaração de SHA NÃO é leitura comprovada."""
+    h = _g(tres, "rev-parse", "origin/manu/knowledge")
+    _g(tres, "checkout", "-q", "grok/knowledge")
+    _w(tres, "knowledge/grok/leitura.json", {"commits_estudados": {"manu/knowledge": [h]}})
+    _g(tres, "add", "-A"); _g(tres, "commit", "-q", "-m", "g"); _g(tres, "update-ref", "refs/remotes/origin/grok/knowledge", "refs/heads/grok/knowledge")
+    u = CE.atualizacao_para(tres, "grok", REFS)
+    assert u["novidades"]["manu"]["estado"] != "SEM_NOVIDADE" and u["novidades"]["manu"]["base"] == "declarada_sem_prova"
+    m = CE.memoria_canonica(tres, REFS)["participantes"]["grok"]
+    assert m["ultimo_efetivamente_estudado"] == {} and m["declarado_sem_prova"]["manu/knowledge"] == [h]
+
+
+@pytest.mark.parametrize("conteudo", [{"meta": {"documentos_examinados": ["a"]}}, {"meta": "x"}, ["a"], {"commits_estudados": ["a"]}, {"arquivos_lidos": 5}, {"commits_estudados": {"manu/knowledge": [5, None]}}])
+def test_json_hostil_nao_derruba_a_consolidacao(tres, conteudo):
+    _g(tres, "checkout", "-q", "grok/knowledge")
+    _w(tres, "knowledge/grok/leitura.json", conteudo)
+    _w(tres, "knowledge/grok/pesquisas/p.json", {"pendentes": 5, "pesquisas": "x"})
+    _g(tres, "add", "-A"); _g(tres, "commit", "-q", "-m", "hostil"); _g(tres, "update-ref", "refs/remotes/origin/grok/knowledge", "refs/heads/grok/knowledge")
+    c = CE.consolidar(tres, REFS)
+    assert c["resumo"]["documentos_indexados"] >= 6
+    CE.memoria_canonica(tres, REFS, c)
+    CE.atualizacao_para(tres, "grok", REFS, c)

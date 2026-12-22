@@ -75,7 +75,7 @@ def _primeira_vez(repo: Path, ref: str, novo: str) -> list[str]:
             continue
         try:
             kc._git(repo, "rev-parse", "--verify", base + "^{commit}")
-            return [l for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=d", f"{base}...{novo}").splitlines() if l]
+            return [l for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-only", f"{base}...{novo}").splitlines() if l]
         except kc.ErroConhecimento:
             continue
     return [l for l in kc._git(repo, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", novo).splitlines()]
@@ -101,7 +101,7 @@ def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: 
         if velho is None:
             arquivos = _primeira_vez(repo, ref, novo)
         elif _e_ancestral(repo, velho, novo):
-            arquivos = [l.split("\t")[-1] for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-status", "--diff-filter=d", f"{velho}..{novo}").splitlines()]
+            arquivos = [l.split("\t")[-1] for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-status", f"{velho}..{novo}").splitlines()]
             estado = "AVANCOU"
             msgs = kc._git(repo, "log", "--format=%s", f"{velho}..{novo}")
             # [skip-sync] só vale para saídas geradas: nunca esconde mudança relevante (qualquer autor poderia escrever o marcador)
@@ -112,7 +112,12 @@ def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: 
             estado = "HISTORIA_REESCRITA"
             d["divergencias"].append({"ref": ref, "de": velho, "para": novo, "motivo": "o SHA anterior não é ancestral (force-push ou troca de base)", "em": agora or kc.agora_utc()})
             arquivos = [l for l in kc._git(repo, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", novo).splitlines()]
-        arquivos = [a for a in arquivos if not a.startswith(f"knowledge/{inteligencia}/")]      # o que a própria inteligência publica não é pendência dela
+        dono = ref.replace("origin/", "").split("/")[0]                          # quem tem direito de escrever nesta branch
+        alheios = sorted(a for a in arquivos if a.startswith("knowledge/") and len(a.split("/")) > 2 and a.split("/")[1] in kc.INTELIGENCIAS and a.split("/")[1] != dono) if dono in kc.INTELIGENCIAS else []
+        if alheios:                                                              # ninguém escreve silenciosamente na pasta de outra inteligência
+            d["divergencias"].append({"ref": ref, "tipo": "escrita_em_pasta_alheia", "arquivos": alheios[:20], "em": agora or kc.agora_utc()})
+        if dono == inteligencia or dono not in kc.INTELIGENCIAS:                  # a pasta própria nunca é pendência (branch própria ou branch neutra como main)
+            arquivos = [a for a in arquivos if not a.startswith(f"knowledge/{inteligencia}/")]
         cls = {c: [a for a in arquivos if classificar(a) == c] for c in ("relevante", "documentacao_rotina", "saida_gerada")}
         saida[ref] = {"estado": estado, "sha": novo, "relevantes": sorted(cls["relevante"]), "rotina": len(cls["documentacao_rotina"]), "geradas_ignoradas": len(cls["saida_gerada"]),
                       "dispara_leitura": bool(cls["relevante"])}
@@ -133,16 +138,20 @@ def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: 
 def marcar_leitura_do_registro_de_leitura(raiz: Path, inteligencia: str, ref: str, commit: str | None = None, repo: Path | None = None) -> dict:
     """Copia para o registro de sincronização o que `kc.registrar_leitura` JÁ comprovou. Com `commit` (SHA completo) e `repo`: só vale se o commit é
     ancestral de `ref`, e só retira a pendência cujo sha256 examinado é IGUAL ao do blob atual da ref (documento que mudou depois continua pendente).
-    Sem eles, usa o último commit analisado do registro (legado, sem conferência). Não existe atalho para marcar como lido."""
+    `commit` e `repo` são obrigatórios. Não existe atalho para marcar como lido."""
+    if repo is None or not commit:
+        raise kc.ErroRecusado("marcar leitura exige `commit` (SHA completo) e `repo`: o modo legado retirava pendência de documento alterado e foi removido")
     leit = Path(raiz) / inteligencia / "leitura.json"
     d = carregar(raiz, inteligencia)
     if not leit.exists():
         return {"retiradas": 0}
     meta = json.loads(leit.read_text(encoding="utf-8")).get("meta", {})
     exam = meta.get("documentos_examinados", {})
-    if repo is not None and commit:
-        if len(commit) != 40 or not _e_ancestral(Path(repo), commit, ref):
+    if True:
+        if not re.fullmatch(r"[0-9a-f]{40}", commit or "") or not _e_ancestral(Path(repo), commit, ref):
             raise kc.ErroRecusado(f"o commit {commit[:12]} não pertence à ref {ref}")
+        if not any(isinstance(i, dict) and i.get("commit") == commit for i in exam.values()):
+            raise kc.ErroRecusado("nenhum documento examinado no registro de leitura consta com esse commit: não há leitura comprovada dele")
         iguais = set()
         for p, i in exam.items():
             try:
@@ -155,12 +164,6 @@ def marcar_leitura_do_registro_de_leitura(raiz: Path, inteligencia: str, ref: st
         d["ultimo_commit_lido"][ref] = commit
         _salvar(raiz, inteligencia, d)
         return {"retiradas": antes - len(d["pendencias"])}
-    antes = len(d["pendencias"])
-    d["pendencias"] = [p for p in d["pendencias"] if p["caminho"] not in exam]
-    if meta.get("ultimo_commit_analisado"):
-        d["ultimo_commit_lido"][ref] = meta["ultimo_commit_analisado"]
-    _salvar(raiz, inteligencia, d)
-    return {"retiradas": antes - len(d["pendencias"])}
 
 
 def registrar_validacao(raiz: Path, inteligencia: str, ref: str, commit: str, evidencia: str) -> None:
