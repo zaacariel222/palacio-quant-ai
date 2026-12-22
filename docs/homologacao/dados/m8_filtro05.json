@@ -1,0 +1,714 @@
+{
+ "acumulado_expansivo_por_ano": {
+  "2019": {
+   "patrimonio_lf1_usd": 14759.713684,
+   "patrimonio_m81_usd": 15346.371991,
+   "razao_m81_sobre_lf1": 1.039747
+  },
+  "2020": {
+   "patrimonio_lf1_usd": 69442.144906,
+   "patrimonio_m81_usd": 70246.6537,
+   "razao_m81_sobre_lf1": 1.011585
+  },
+  "2021": {
+   "patrimonio_lf1_usd": 210105.157857,
+   "patrimonio_m81_usd": 203514.205225,
+   "razao_m81_sobre_lf1": 0.96863
+  },
+  "2022": {
+   "patrimonio_lf1_usd": 145466.76804,
+   "patrimonio_m81_usd": 137458.851053,
+   "razao_m81_sobre_lf1": 0.94495
+  },
+  "2023": {
+   "patrimonio_lf1_usd": 260272.554386,
+   "patrimonio_m81_usd": 240637.322196,
+   "razao_m81_sobre_lf1": 0.924559
+  },
+  "2024": {
+   "patrimonio_lf1_usd": 312509.576554,
+   "patrimonio_m81_usd": 296658.965646,
+   "razao_m81_sobre_lf1": 0.94928
+  },
+  "2025": {
+   "patrimonio_lf1_usd": 458030.444514,
+   "patrimonio_m81_usd": 383349.034004,
+   "razao_m81_sobre_lf1": 0.836951
+  },
+  "2026": {
+   "patrimonio_lf1_usd": 472994.497356,
+   "patrimonio_m81_usd": 379969.091635,
+   "razao_m81_sobre_lf1": 0.803327
+  }
+ },
+ "bootstrap": {
+  "bloco_medio": 20,
+  "reamostragens": 5000,
+  "semente": 20261223,
+  "tipo": "estacionario"
+ },
+ "bruto_custo_zero": {
+  "lf1": {
+   "operacoes": 219,
+   "queda_maxima_bruta_pct": -47.65672,
+   "retorno_bruto_pct": 6425.57967
+  },
+  "m81": {
+   "operacoes": 224,
+   "queda_maxima_bruta_pct": -45.29727,
+   "retorno_bruto_pct": 5211.161426
+  }
+ },
+ "classificacao": "PARCIALMENTE TESTADA (H-LF1 com limiar 0; aqui só limiar 0,5%)",
+ "conferencia_lf1_reproduz_publicado": {
+  "ops": 219,
+  "publicado_pct": 4629.944974,
+  "reexecutado_pct": 4629.944974
+ },
+ "controle_aleatorio": {
+  "media_pct": 402.305908,
+  "n": 1000,
+  "p5_pct": 1.667168,
+  "p95_pct": 1254.150358,
+  "percentil_da_estrategia": 0.995,
+  "retorno_estrategia_pct": 3699.690916
+ },
+ "estabilidade": {
+  "bh_50_50": {
+   "R1_abaixo_sma200": -0.393881,
+   "R1_acima_sma200": 7.450006,
+   "R2_vol_alta": 2.033295,
+   "R2_vol_baixa": 1.794837,
+   "R2_vol_media": 0.278178,
+   "R3_por_ano": {
+    "2019": 0.651693,
+    "2020": 3.636512,
+    "2021": 2.128368,
+    "2022": -0.665499,
+    "2023": 1.102286,
+    "2024": 0.736516,
+    "2025": -0.088143,
+    "2026": -0.508089
+   },
+   "folds_12m": {
+    "0": 1.24907,
+    "1": 4.087883,
+    "2": 0.547397,
+    "3": -0.397828,
+    "4": 0.615881,
+    "5": 0.767443,
+    "6": -0.180842,
+    "7": -0.473941
+   }
+  },
+  "lf1": {
+   "R1_abaixo_sma200": 0.628622,
+   "R1_acima_sma200": 12.429768,
+   "R2_vol_alta": 0.602972,
+   "R2_vol_baixa": 3.144125,
+   "R2_vol_media": 5.512311,
+   "R3_por_ano": {
+    "2019": 0.475971,
+    "2020": 3.704844,
+    "2021": 2.025614,
+    "2022": -0.307648,
+    "2023": 0.789223,
+    "2024": 0.200701,
+    "2025": 0.465653,
+    "2026": 0.03267
+   },
+   "folds_12m": {
+    "0": 0.810015,
+    "1": 4.653321,
+    "2": 1.053293,
+    "3": -0.141053,
+    "4": 0.24686,
+    "5": 0.339103,
+    "6": 0.260306,
+    "7": 0.245505
+   }
+  },
+  "m81": {
+   "R1_abaixo_sma200": 0.510673,
+   "R1_acima_sma200": 10.741365,
+   "R2_vol_alta": 0.710696,
+   "R2_vol_baixa": 2.56812,
+   "R2_vol_media": 4.675979,
+   "R3_por_ano": {
+    "2019": 0.534637,
+    "2020": 3.577411,
+    "2021": 1.897137,
+    "2022": -0.324574,
+    "2023": 0.750614,
+    "2024": 0.232805,
+    "2025": 0.292221,
+    "2026": -0.008817
+   },
+   "folds_12m": {
+    "0": 0.881777,
+    "1": 4.459673,
+    "2": 0.980889,
+    "3": -0.161638,
+    "4": 0.268296,
+    "5": 0.319081,
+    "6": 0.110046,
+    "7": 0.199192
+   },
+   "folds_12m_bh_equiv": {
+    "0": 0.679421,
+    "1": 2.977791,
+    "2": 0.510027,
+    "3": -0.379842,
+    "4": 0.570983,
+    "5": 0.73183,
+    "6": -0.175996,
+    "7": -0.458529
+   }
+  }
+ },
+ "filtro_pareado_m81_menos_lf1": {
+  "custo_total_usd": {
+   "ic95": [
+    -9630.150658,
+    516.020677
+   ],
+   "lf1": 70180.301399,
+   "m81": 65886.093345,
+   "observado": -4294.208054
+  },
+  "dias_com_alvo_diferente_de_lf1": 81,
+  "dif_retorno_diario_bruto": {
+   "ic95": [
+    -0.000223,
+    2.4e-05
+   ],
+   "observado": -9.5e-05,
+   "p_unilateral": 0.937013
+  },
+  "dif_retorno_diario_liquido": {
+   "ic95": [
+    -0.000229,
+    2.1e-05
+   ],
+   "observado": -0.0001,
+   "p_unilateral": 0.942212
+  },
+  "filtro_reduz_custos": false,
+  "filtro_vale_a_pena": false,
+  "giro_nocional_sobre_capital_por_ano": {
+   "lf1": 594.196474,
+   "m81": 557.838647
+  },
+  "operacoes": {
+   "ic95": [
+    -6.0,
+    15.0
+   ],
+   "lf1": 219,
+   "m81": 224,
+   "observado": 5.0
+  },
+  "pct_dias_com_alvo_diferente_de_lf1": 2.817391
+ },
+ "holm": {
+  "m81 vs bh_equiv": {
+   "p_bruto": 0.172166,
+   "p_holm": 0.344331
+  },
+  "m81 vs caixa": {
+   "p_bruto": 0.001,
+   "p_holm": 0.002999
+  },
+  "m81 vs lf1": {
+   "p_bruto": 0.942212,
+   "p_holm": 0.942212
+  }
+ },
+ "inferencia_oficial": {
+  "T_anos": 7.873973,
+  "dif_retorno_liquido_diario_vs_lf1": {
+   "ic95": [
+    -0.000229,
+    2.1e-05
+   ],
+   "observado": -0.0001,
+   "p_unilateral": 0.942212
+  },
+  "dif_retorno_medio_diario_vs_bh_equiv": {
+   "ic95": [
+    -0.00033,
+    0.001047
+   ],
+   "observado": 0.000337,
+   "p_unilateral": 0.172166
+  },
+  "dif_retorno_medio_diario_vs_caixa": {
+   "ic95": [
+    0.000624,
+    0.002587
+   ],
+   "observado": 0.00156,
+   "p_unilateral": 0.001
+  },
+  "dif_sharpe_vs_bh_equiv": {
+   "ic95": [
+    0.049459,
+    0.969445
+   ],
+   "observado": 0.500323,
+   "p_unilateral": 0.014397
+  },
+  "sharpe_deflacionado": {
+   "N=164": 0.77357,
+   "N=300": 0.710806
+  }
+ },
+ "janela": {
+  "anos": 7.873973,
+  "capital_inicial_usd": 10000.0,
+  "n_dias": 2875,
+  "primeiro_dia_decisao": "2019-01-31",
+  "ultimo_dia": "2026-12-14"
+ },
+ "n_testes_sharpe_deflacionado": [
+  164,
+  300
+ ],
+ "pre_registro_sha256": "7c9914b39c49b70b1b99136951ae119ad4735c5989a47c81364dfe92219d2ed8",
+ "regra": {
+  "L": 30,
+  "limiar_ret30": 0.005
+ },
+ "sistema_original_citado": {
+  "fonte": "docs/homologacao/RENTABILIDADE_M5.md §6; research/fase24/auditoria_24k/OPERACOES_24K.json",
+  "reexecutado": false,
+  "resultado_liquido_usd": -743.51
+ },
+ "tabela": {
+  "baixo": {
+   "bh_50_50": {
+    "custo_estimado_slippage_usd": 28.29714,
+    "custo_observado_taxa_usd": 106.114275,
+    "custos_pct_capital_inicial": 1.344114,
+    "custos_totais_usd": 134.411414,
+    "exposicao_media_pct": 100.0,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 141485.699439,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -77.058786,
+    "resultado_usd": 121370.269992,
+    "retorno_anualizado_pct": 38.69152,
+    "retorno_liquido_pct": 1213.7027,
+    "retorno_medio_mensal_pct": 4.676674,
+    "sharpe": 0.826431,
+    "sortino": 1.188213
+   },
+   "bh_equiv_m81": {
+    "custo_estimado_slippage_usd": 15.38282,
+    "custo_observado_taxa_usd": 57.685577,
+    "custos_pct_capital_inicial": 0.730684,
+    "custos_totais_usd": 73.068397,
+    "exposicao_media_pct": 89.917193,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 76914.102357,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -75.111342,
+    "resultado_usd": 65979.00287,
+    "retorno_anualizado_pct": 29.374504,
+    "retorno_liquido_pct": 659.790029,
+    "retorno_medio_mensal_pct": 3.662686,
+    "sharpe": 0.730521,
+    "sortino": 1.045315
+   },
+   "caixa": {
+    "custo_estimado_slippage_usd": 0.0,
+    "custo_observado_taxa_usd": 0.0,
+    "custos_pct_capital_inicial": 0.0,
+    "custos_totais_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "meses_negativos": 0,
+    "meses_positivos": 0,
+    "nocional_negociado_usd": 0.0,
+    "operacoes": 0,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": 0.0,
+    "resultado_usd": 0.0,
+    "retorno_anualizado_pct": 0.0,
+    "retorno_liquido_pct": 0.0,
+    "retorno_medio_mensal_pct": 0.0,
+    "sharpe": 0.0,
+    "sortino": 0.0
+   },
+   "lf1": {
+    "custo_estimado_slippage_usd": 10147.252279,
+    "custo_observado_taxa_usd": 38052.196045,
+    "custos_pct_capital_inicial": 481.994483,
+    "custos_totais_usd": 48199.448324,
+    "exposicao_media_pct": 55.393845,
+    "meses_negativos": 42,
+    "meses_positivos": 44,
+    "nocional_negociado_usd": 50736261.393328,
+    "operacoes": 219,
+    "pior_sequencia_de_perdas_ops": 14,
+    "profit_factor": 1.80298,
+    "queda_maxima_pct": -48.545271,
+    "resultado_usd": 522213.213656,
+    "retorno_anualizado_pct": 65.658635,
+    "retorno_liquido_pct": 5222.132137,
+    "retorno_medio_mensal_pct": 5.242349,
+    "sharpe": 1.290617,
+    "sortino": 1.978219
+   },
+   "m81": {
+    "custo_estimado_slippage_usd": 9536.920283,
+    "custo_observado_taxa_usd": 35763.451061,
+    "custos_pct_capital_inicial": 453.003713,
+    "custos_totais_usd": 45300.371344,
+    "exposicao_media_pct": 54.310155,
+    "meses_negativos": 38,
+    "meses_positivos": 46,
+    "nocional_negociado_usd": 47684601.414799,
+    "operacoes": 224,
+    "pior_sequencia_de_perdas_ops": 15,
+    "profit_factor": 1.718654,
+    "queda_maxima_pct": -46.161658,
+    "resultado_usd": 419605.234851,
+    "retorno_anualizado_pct": 61.213338,
+    "retorno_liquido_pct": 4196.052349,
+    "retorno_medio_mensal_pct": 4.923264,
+    "sharpe": 1.264574,
+    "sortino": 1.922752
+   }
+  },
+  "elevado": {
+   "bh_50_50": {
+    "custo_estimado_slippage_usd": 141.337436,
+    "custo_observado_taxa_usd": 141.337436,
+    "custos_pct_capital_inicial": 2.826749,
+    "custos_totais_usd": 282.674872,
+    "exposicao_media_pct": 100.0,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 141337.435982,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -77.058786,
+    "resultado_usd": 121094.681269,
+    "retorno_anualizado_pct": 38.654536,
+    "retorno_liquido_pct": 1210.946813,
+    "retorno_medio_mensal_pct": 4.674503,
+    "sharpe": 0.826041,
+    "sortino": 1.187637
+   },
+   "bh_equiv_m81": {
+    "custo_estimado_slippage_usd": 76.921,
+    "custo_observado_taxa_usd": 76.921,
+    "custos_pct_capital_inicial": 1.53842,
+    "custos_totais_usd": 153.842,
+    "exposicao_media_pct": 89.928741,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 76920.999941,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -75.114087,
+    "resultado_usd": 65904.152754,
+    "retorno_anualizado_pct": 29.358311,
+    "retorno_liquido_pct": 659.041528,
+    "retorno_medio_mensal_pct": 3.662239,
+    "sharpe": 0.730301,
+    "sortino": 1.044987
+   },
+   "caixa": {
+    "custo_estimado_slippage_usd": 0.0,
+    "custo_observado_taxa_usd": 0.0,
+    "custos_pct_capital_inicial": 0.0,
+    "custos_totais_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "meses_negativos": 0,
+    "meses_positivos": 0,
+    "nocional_negociado_usd": 0.0,
+    "operacoes": 0,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": 0.0,
+    "resultado_usd": 0.0,
+    "retorno_anualizado_pct": 0.0,
+    "retorno_liquido_pct": 0.0,
+    "retorno_medio_mensal_pct": 0.0,
+    "sharpe": 0.0,
+    "sortino": 0.0
+   },
+   "lf1": {
+    "custo_estimado_slippage_usd": 43492.603808,
+    "custo_observado_taxa_usd": 43492.603808,
+    "custos_pct_capital_inicial": 869.852076,
+    "custos_totais_usd": 86985.207615,
+    "exposicao_media_pct": 55.390272,
+    "meses_negativos": 42,
+    "meses_positivos": 44,
+    "nocional_negociado_usd": 43492603.807663,
+    "operacoes": 219,
+    "pior_sequencia_de_perdas_ops": 14,
+    "profit_factor": 1.704279,
+    "queda_maxima_pct": -49.51053,
+    "resultado_usd": 414913.544572,
+    "retorno_anualizado_pct": 60.988668,
+    "retorno_liquido_pct": 4149.135446,
+    "retorno_medio_mensal_pct": 5.007175,
+    "sharpe": 1.230624,
+    "sortino": 1.883791
+   },
+   "m81": {
+    "custo_estimado_slippage_usd": 40792.284191,
+    "custo_observado_taxa_usd": 40792.284191,
+    "custos_pct_capital_inicial": 815.845684,
+    "custos_totais_usd": 81584.568382,
+    "exposicao_media_pct": 54.315026,
+    "meses_negativos": 38,
+    "meses_positivos": 46,
+    "nocional_negociado_usd": 40792284.190814,
+    "operacoes": 224,
+    "pior_sequencia_de_perdas_ops": 15,
+    "profit_factor": 1.622292,
+    "queda_maxima_pct": -47.101374,
+    "resultado_usd": 329845.49487,
+    "retorno_anualizado_pct": 56.485398,
+    "retorno_liquido_pct": 3298.454949,
+    "retorno_medio_mensal_pct": 4.676996,
+    "sharpe": 1.199958,
+    "sortino": 1.821852
+   }
+  },
+  "estresse": {
+   "bh_50_50": {
+    "custo_estimado_slippage_usd": 282.252339,
+    "custo_observado_taxa_usd": 211.689254,
+    "custos_pct_capital_inicial": 4.939416,
+    "custos_totais_usd": 493.941592,
+    "exposicao_media_pct": 100.0,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 141126.169261,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -77.058786,
+    "resultado_usd": 120701.983523,
+    "retorno_anualizado_pct": 38.601718,
+    "retorno_liquido_pct": 1207.019835,
+    "retorno_medio_mensal_pct": 4.671407,
+    "sharpe": 0.825486,
+    "sortino": 1.186813
+   },
+   "bh_equiv_m81": {
+    "custo_estimado_slippage_usd": 153.861629,
+    "custo_observado_taxa_usd": 115.396222,
+    "custos_pct_capital_inicial": 2.692579,
+    "custos_totais_usd": 269.257851,
+    "exposicao_media_pct": 89.945239,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 76930.814651,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -75.118006,
+    "resultado_usd": 65797.165551,
+    "retorno_anualizado_pct": 29.33514,
+    "retorno_liquido_pct": 657.971656,
+    "retorno_medio_mensal_pct": 3.661601,
+    "sharpe": 0.729987,
+    "sortino": 1.044518
+   },
+   "caixa": {
+    "custo_estimado_slippage_usd": 0.0,
+    "custo_observado_taxa_usd": 0.0,
+    "custos_pct_capital_inicial": 0.0,
+    "custos_totais_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "meses_negativos": 0,
+    "meses_positivos": 0,
+    "nocional_negociado_usd": 0.0,
+    "operacoes": 0,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": 0.0,
+    "resultado_usd": 0.0,
+    "retorno_anualizado_pct": 0.0,
+    "retorno_liquido_pct": 0.0,
+    "retorno_medio_mensal_pct": 0.0,
+    "sharpe": 0.0,
+    "sortino": 0.0
+   },
+   "lf1": {
+    "custo_estimado_slippage_usd": 70144.337612,
+    "custo_observado_taxa_usd": 52608.253209,
+    "custos_pct_capital_inicial": 1227.525908,
+    "custos_totais_usd": 122752.59082,
+    "exposicao_media_pct": 55.385133,
+    "meses_negativos": 42,
+    "meses_positivos": 44,
+    "nocional_negociado_usd": 35072168.805776,
+    "operacoes": 219,
+    "pior_sequencia_de_perdas_ops": 14,
+    "profit_factor": 1.581557,
+    "queda_maxima_pct": -50.919885,
+    "resultado_usd": 298126.565572,
+    "retorno_anualizado_pct": 54.550223,
+    "retorno_liquido_pct": 2981.265656,
+    "retorno_medio_mensal_pct": 4.673285,
+    "sharpe": 1.14504,
+    "sortino": 1.749383
+   },
+   "m81": {
+    "custo_estimado_slippage_usd": 65619.17567,
+    "custo_observado_taxa_usd": 49214.381752,
+    "custos_pct_capital_inicial": 1148.335574,
+    "custos_totais_usd": 114833.557422,
+    "exposicao_media_pct": 54.321956,
+    "meses_negativos": 41,
+    "meses_positivos": 43,
+    "nocional_negociado_usd": 32809587.834798,
+    "operacoes": 224,
+    "pior_sequencia_de_perdas_ops": 15,
+    "profit_factor": 1.50414,
+    "queda_maxima_pct": -48.480279,
+    "resultado_usd": 233176.616112,
+    "retorno_anualizado_pct": 49.972985,
+    "retorno_liquido_pct": 2331.766161,
+    "retorno_medio_mensal_pct": 4.327203,
+    "sharpe": 1.107647,
+    "sortino": 1.678056
+   }
+  },
+  "oficial": {
+   "bh_50_50": {
+    "custo_estimado_slippage_usd": 70.703999,
+    "custo_observado_taxa_usd": 141.407999,
+    "custos_pct_capital_inicial": 2.12112,
+    "custos_totais_usd": 212.111998,
+    "exposicao_media_pct": 100.0,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 141407.998855,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -77.058786,
+    "resultado_usd": 121225.841924,
+    "retorno_anualizado_pct": 38.672146,
+    "retorno_liquido_pct": 1212.258419,
+    "retorno_medio_mensal_pct": 4.675537,
+    "sharpe": 0.826227,
+    "sortino": 1.187911
+   },
+   "bh_equiv_m81": {
+    "custo_estimado_slippage_usd": 38.458859,
+    "custo_observado_taxa_usd": 76.917718,
+    "custos_pct_capital_inicial": 1.153766,
+    "custos_totais_usd": 115.376577,
+    "exposicao_media_pct": 89.923242,
+    "meses_negativos": 41,
+    "meses_positivos": 54,
+    "nocional_negociado_usd": 76917.718124,
+    "operacoes": 2,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": -75.11278,
+    "resultado_usd": 65939.799827,
+    "retorno_anualizado_pct": 29.366025,
+    "retorno_liquido_pct": 659.397998,
+    "retorno_medio_mensal_pct": 3.662452,
+    "sharpe": 0.730406,
+    "sortino": 1.045143
+   },
+   "caixa": {
+    "custo_estimado_slippage_usd": 0.0,
+    "custo_observado_taxa_usd": 0.0,
+    "custos_pct_capital_inicial": 0.0,
+    "custos_totais_usd": 0.0,
+    "exposicao_media_pct": 0.0,
+    "meses_negativos": 0,
+    "meses_positivos": 0,
+    "nocional_negociado_usd": 0.0,
+    "operacoes": 0,
+    "pior_sequencia_de_perdas_ops": 0,
+    "profit_factor": null,
+    "queda_maxima_pct": 0.0,
+    "resultado_usd": 0.0,
+    "retorno_anualizado_pct": 0.0,
+    "retorno_liquido_pct": 0.0,
+    "retorno_medio_mensal_pct": 0.0,
+    "sharpe": 0.0,
+    "sortino": 0.0
+   },
+   "lf1": {
+    "custo_estimado_slippage_usd": 23393.4338,
+    "custo_observado_taxa_usd": 46786.867599,
+    "custos_pct_capital_inicial": 701.803014,
+    "custos_totais_usd": 70180.301399,
+    "exposicao_media_pct": 55.391976,
+    "meses_negativos": 42,
+    "meses_positivos": 44,
+    "nocional_negociado_usd": 46786867.599273,
+    "operacoes": 219,
+    "pior_sequencia_de_perdas_ops": 14,
+    "profit_factor": 1.749779,
+    "queda_maxima_pct": -49.053068,
+    "resultado_usd": 462994.497356,
+    "retorno_anualizado_pct": 63.195391,
+    "retorno_liquido_pct": 4629.944974,
+    "retorno_medio_mensal_pct": 5.119013,
+    "sharpe": 1.259185,
+    "sortino": 1.928724
+   },
+   "m81": {
+    "custo_estimado_slippage_usd": 21962.031115,
+    "custo_observado_taxa_usd": 43924.06223,
+    "custos_pct_capital_inicial": 658.860933,
+    "custos_totais_usd": 65886.093345,
+    "exposicao_media_pct": 54.312709,
+    "meses_negativos": 38,
+    "meses_positivos": 46,
+    "nocional_negociado_usd": 43924062.229925,
+    "operacoes": 224,
+    "pior_sequencia_de_perdas_ops": 15,
+    "profit_factor": 1.666518,
+    "queda_maxima_pct": -46.655924,
+    "resultado_usd": 369969.091635,
+    "retorno_anualizado_pct": 58.719077,
+    "retorno_liquido_pct": 3699.690916,
+    "retorno_medio_mensal_pct": 4.794121,
+    "sharpe": 1.230729,
+    "sortino": 1.869878
+   }
+  }
+ },
+ "veredito": {
+  "criterios": {
+   "1_retorno_liquido_oficial_positivo": true,
+   "2_ic_inferior_dif_vs_bh_equiv_positivo_e_holm_vs_caixa": false,
+   "3_drawdown_menor_ou_igual_ao_bh_50_50": true,
+   "4_retorno_cenario_elevado_positivo": true,
+   "5_regimes_e_folds": true,
+   "6_percentil_controle_aleatorio_ge_95": true
+  },
+  "detalhe_5": {
+   "R2_tercis_positivos_ge_2_de_3": true,
+   "folds_ge_60pct": true,
+   "folds_positivas": "7/8",
+   "grupos_R1R2_positivos_ge_3_de_5": true
+  },
+  "veredito": "REPROVADA"
+ }
+}
