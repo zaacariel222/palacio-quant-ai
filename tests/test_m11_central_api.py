@@ -12,7 +12,7 @@ def test_sem_pasta_diz_indisponivel(tmp_path):
 
 def test_sem_registro_tudo_nao_verificado_e_volta_nao_confirmada(tmp_path):
     (tmp_path / "claude").mkdir()
-    (tmp_path / "claude" / "sincronizacao.json").write_text(json.dumps({"ultimo_commit_detectado": {"r": "a" * 40}, "ultimo_commit_lido": {"r": "a" * 40}, "pendencias": [1, 2], "divergencias": []}), encoding="utf-8")
+    (tmp_path / "claude" / "sincronizacao.json").write_text(json.dumps({"ultimo_commit_detectado": {"origin/manu/knowledge": "a" * 40}, "ultimo_commit_lido": {"origin/manu/knowledge": "a" * 40}, "pendencias": [1, 2], "divergencias": []}), encoding="utf-8")
     (tmp_path / "claude" / "recibos").mkdir()
     (tmp_path / "claude" / "recibos" / "leitura-manu-x.json").write_text("{}", encoding="utf-8")
     r = central_inteligencias(tmp_path)
