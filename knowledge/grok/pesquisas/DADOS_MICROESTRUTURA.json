@@ -1,0 +1,21 @@
+{
+  "fontes": [
+    {
+      "nome": "Binance Vision",
+      "url": "https://data.binance.vision",
+      "conteudo": "klines, aggTrades (desde 2017)",
+      "resolucao": "1m a 1d para klines; trades agregados",
+      "licenca": "Termos Binance (uso de pesquisa geralmente permitido)",
+      "limitacoes": "Sem L2 histórico completo"
+    },
+    {
+      "nome": "Binance Public API (data-api)",
+      "url": "https://data-api.binance.vision",
+      "conteudo": "bookTicker, depth atual, trades recentes",
+      "resolucao": "tempo real / recente",
+      "licenca": "Pública, sem chave",
+      "limitacoes": "Histórico profundo limitado"
+    }
+  ],
+  "nota": "L2 completo histórico gratuito é escasso; fontes recentes ou pagas existem."
+}
