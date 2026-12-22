@@ -20,11 +20,11 @@ import kc  # noqa: E402
 
 # Saídas geradas pela própria automação: nunca disparam nova sincronização (anti-recursão).
 SAIDAS_GERADAS = (re.compile(r"^knowledge/[^/]+/sincronizacao\.json$"), re.compile(r"^knowledge/(sincronizacao|estado_atual)\.json$"),
-                  re.compile(r"^knowledge/ESTADO_ATUAL\.md$"), re.compile(r"^knowledge/historico/"), re.compile(r"^knowledge/banco/(indice|etapas)\.json$"),
-                  re.compile(r"^knowledge/[^/]+/leitura\.json$"))
+                  re.compile(r"^knowledge/ESTADO_ATUAL\.md$"), re.compile(r"^knowledge/historico/"), re.compile(r"^knowledge/banco/(indice|etapas)\.json$"))
 RELEVANTES = (re.compile(r"^docs/(homologacao|finalizacao|auditoria|fase)"), re.compile(r"^research/"), re.compile(r"^src/"), re.compile(r"^config/"),
               re.compile(r"^tests/"), re.compile(r"^\.github/workflows/"), re.compile(r"^knowledge/(manu|grok|claude)/(relatorios|pesquisas|hipoteses|biblioteca|exercicios|auditorias)/"),
-              re.compile(r"^knowledge/[^/]+/ESTADO_ATUAL\.json$"))
+              re.compile(r"^knowledge/[^/]+/ESTADO_ATUAL\.json$"),
+              re.compile(r"^knowledge/[^/]+/(leitura\.json|recibos/|respostas/)"))
 MARCADOR_SKIP = "[skip-sync]"
 PREFIXOS_LEITURA = ("knowledge/", "docs/", "research/homologacao/")
 INICIAL = {"ultimo_commit_detectado": {}, "ultimo_commit_lido": {}, "ultimo_commit_validado": {}, "ultima_publicacao": None, "pendencias": [], "divergencias": [],
@@ -75,10 +75,10 @@ def _primeira_vez(repo: Path, ref: str, novo: str) -> list[str]:
             continue
         try:
             kc._git(repo, "rev-parse", "--verify", base + "^{commit}")
-            return [l for l in kc._git(repo, "diff", "--name-only", f"{base}...{novo}").splitlines() if l]
+            return [l for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=d", f"{base}...{novo}").splitlines() if l]
         except kc.ErroConhecimento:
             continue
-    return [l for l in kc._git(repo, "ls-tree", "-r", "--name-only", novo).splitlines()]
+    return [l for l in kc._git(repo, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", novo).splitlines()]
 
 
 def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: str | None = None) -> dict:
@@ -101,16 +101,18 @@ def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: 
         if velho is None:
             arquivos = _primeira_vez(repo, ref, novo)
         elif _e_ancestral(repo, velho, novo):
-            arquivos = [l.split("\t")[-1] for l in kc._git(repo, "diff", "--name-status", f"{velho}..{novo}").splitlines()]
+            arquivos = [l.split("\t")[-1] for l in kc._git(repo, "-c", "core.quotepath=off", "diff", "--name-status", "--diff-filter=d", f"{velho}..{novo}").splitlines()]
             estado = "AVANCOU"
             msgs = kc._git(repo, "log", "--format=%s", f"{velho}..{novo}")
-            if msgs.strip() and all(MARCADOR_SKIP in m for m in msgs.splitlines() if m):
+            # [skip-sync] só vale para saídas geradas: nunca esconde mudança relevante (qualquer autor poderia escrever o marcador)
+            if msgs.strip() and all(MARCADOR_SKIP in m for m in msgs.splitlines() if m) and not any(classificar(a) == "relevante" for a in arquivos):
                 estado = "IGNORADO_SKIP_SYNC"
                 arquivos = []
         else:
             estado = "HISTORIA_REESCRITA"
             d["divergencias"].append({"ref": ref, "de": velho, "para": novo, "motivo": "o SHA anterior não é ancestral (force-push ou troca de base)", "em": agora or kc.agora_utc()})
-            arquivos = [l for l in kc._git(repo, "ls-tree", "-r", "--name-only", novo).splitlines()]
+            arquivos = [l for l in kc._git(repo, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", novo).splitlines()]
+        arquivos = [a for a in arquivos if not a.startswith(f"knowledge/{inteligencia}/")]      # o que a própria inteligência publica não é pendência dela
         cls = {c: [a for a in arquivos if classificar(a) == c] for c in ("relevante", "documentacao_rotina", "saida_gerada")}
         saida[ref] = {"estado": estado, "sha": novo, "relevantes": sorted(cls["relevante"]), "rotina": len(cls["documentacao_rotina"]), "geradas_ignoradas": len(cls["saida_gerada"]),
                       "dispara_leitura": bool(cls["relevante"])}
