@@ -66,9 +66,9 @@ def test_pipeline_detecta_efeito_plantado_e_nao_o_placebo():
     assert r["metricas_por_variante"]["F"]["custo_usd"] == 0.0
 
 
-def test_resultado_simulado_gravado_tem_rotulo():
-    f = RAIZ / "research/m9/experimento_m9/RESULTADO_SIMULADO.json"
+def test_resultado_simulado_gravado_tem_rotulo(tmp_path):
+    f = tmp_path / "RESULTADO_SIMULADO.json"
     prov = XP.ProvedorSimulado(BASE, {"D": 0.15, "E": 0.25}, {"D": 0.1})
     r = XP.analisar(XP.executar_simulado(prov))
-    f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({**r, "aviso": "efeitos plantados no provedor falso; NÃO é evidência de aprendizado"}, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
+    assert json.loads(f.read_text(encoding="utf-8"))["rotulo"].startswith("SIMULADO")
