@@ -18,6 +18,7 @@ import bf_estrategias as E  # noqa: E402
 import bf_motor as M  # noqa: E402
 import m5_estrategias as S  # noqa: E402
 import pr_coletor as CO  # noqa: E402
+import pr_spec as SP  # noqa: E402
 
 AQUECIMENTO = 30
 PONTOS = (30, 60, 90)
@@ -113,6 +114,7 @@ def _ponto(d, k, n_controle, B):
 
 
 def avaliar(caminho, agora_ms=None, n_controle=1000, B=ES.B) -> dict:
+    SP.verificar_congelamento()          # recusa se o protocolo ou o código congelado mudou
     d = carregar(caminho)
     n = len(d["BTCUSDT"]["t"])
     disp = max(0, n - AQUECIMENTO - 1)

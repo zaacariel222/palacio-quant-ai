@@ -39,9 +39,9 @@ def test_verificacao_usa_so_a_lista_de_modelos_gratuita():
 def test_teto_mensal_do_painel_nunca_passa_o_do_servidor(engine):
     store = Store()
     _, _, g = build(engine, store, lambda *a: answer("WAIT"), ENV, monthly=20.0)
-    assert g.monthly_ceiling == 20.0                                      # padrão do painel = US$ 20
+    assert g.monthly_ceiling == 5.0                                       # teto duro do código (US$ 5) vence o servidor (20) e o painel (20)
     store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0, "monthly_cost_usd": 50}})
-    assert g.monthly_ceiling == 20.0                                      # servidor manda
+    assert g.monthly_ceiling == 5.0
     store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0, "monthly_cost_usd": 0}})
     assert g.why_disconnected("MAGNUS").endswith("orçamento mensal zerado no painel")
     store.put("ai_config", {"budget": {"paid_calls_authorized": True, "daily_cost_usd": 2.0,
@@ -65,7 +65,7 @@ def test_relatorio_mensal_por_agente_com_falhas_e_latencia():
     assert (m["chamadas"], m["ok"], m["falhas"]) == (3, 2, 1)
     assert m["latencia_media_ms"] == 1000 and m["taxa_de_falha"] == pytest.approx(1 / 3, abs=1e-4)
     assert r["por_agente"]["SUPERVISOR"]["formato_invalido"] == 1
-    assert r["custo_usd"] == pytest.approx(0.031) and r["teto_mensal_usd"] == 20.0
+    assert r["custo_usd"] == pytest.approx(0.031) and r["teto_mensal_usd"] == 5.0
 
 
 def test_recusa_ou_corte_do_modelo_registra_o_custo_e_nao_vira_decisao(engine):

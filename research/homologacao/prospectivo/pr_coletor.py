@@ -178,6 +178,8 @@ def parse_klines(rows, symbol):
 
 
 def coletar(caminho, fetch=_fetch_real, agora_ms=None, dormir=time.sleep) -> dict:
+    import pr_spec
+    pr_spec.verificar_congelamento()     # recusa se o protocolo ou o código congelado mudou
     agora = int(time.time() * 1000) if agora_ms is None else int(agora_ms)
     _, ultimo, _ = _estado(_ler(caminho))
     todos, n = [], 0

@@ -145,11 +145,10 @@ class Guarda:
     def _reservas_abertas(self, linhas: list[dict], reservas: list[dict]) -> list[dict]:
         """Reserva sem registro correspondente no livro = chamada que pode ter sido feita e cobrada e não foi gravada (queda, falha de
         escrita, reinício no meio da chamada). Continua contando o custo MÁXIMO: nunca se esquece dinheiro possivelmente gasto."""
-        gravadas: dict[tuple, int] = {}
-        for r in linhas:
+        gravadas: dict[tuple, list[int]] = {}
+        for i, r in enumerate(linhas):
             if r.get("status") != "pulado":
-                k = (r.get("agente"), r.get("chamada"))
-                gravadas[k] = gravadas.get(k, 0) + 1
+                gravadas.setdefault((r.get("agente"), r.get("chamada")), []).append(i)
         abertas = []
         for r in reservas:
             k = (r["agente"], r["chamada"])
@@ -159,8 +158,11 @@ class Guarda:
                         del abertas[i]
                         break
                 continue
-            if gravadas.get(k, 0) > 0:
-                gravadas[k] -= 1
+            # Só casa com linha do livro GRAVADA DEPOIS da reserva (n_livro = tamanho do livro na hora de reservar). Uma linha antiga
+            # com a mesma chave não pode "consumir" uma reserva nova (achado G1 da auditoria).
+            candidatas = [i for i in gravadas.get(k, []) if i >= r.get("n_livro", 0)]
+            if candidatas:
+                gravadas[k].remove(candidatas[0])
             else:
                 abertas.append(r)
         return abertas
@@ -178,7 +180,7 @@ class Guarda:
             isolar_linha_incompleta(self.livro)
             isolar_linha_incompleta(self._caminho_reservas())      # queda no meio da gravação da reserva não inutiliza a Guarda
             self._verificar_tetos(maximo, dia)
-            reg = {"dia": dia, "agente": agente, "chamada": chamada, "maximo": round(maximo, 10), "em": time.time()}
+            reg = {"dia": dia, "agente": agente, "chamada": chamada, "maximo": round(maximo, 10), "em": time.time(), "n_livro": len(self._linhas())}
             with self._caminho_reservas().open("a", encoding="utf-8") as f:
                 f.write(json.dumps(reg, ensure_ascii=False) + "\n")
                 f.flush()

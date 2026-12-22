@@ -72,6 +72,11 @@ class AgentAI(BaseModel):
         return route
 
 
+# Teto DURO do fundador (diretriz): nenhum valor de ambiente ou de painel o ultrapassa. Alterar exige mudar o código e os testes.
+TETO_DURO_DIA_USD = 0.50
+TETO_DURO_MES_USD = 5.0
+
+
 class Budget(BaseModel):
     model_config = ConfigDict(extra="forbid")
     paid_calls_authorized: bool = False
@@ -125,7 +130,7 @@ class Gateway:
     def cost_ceiling(self) -> float:
         """Nunca acima do teto do servidor, seja qual for o valor do painel."""
         budget = self.budget()
-        return min(budget.daily_cost_usd, self.max_daily_usd) if budget.paid_calls_authorized else 0.0
+        return min(budget.daily_cost_usd, self.max_daily_usd, TETO_DURO_DIA_USD) if budget.paid_calls_authorized else 0.0
 
     def agent_config(self, agent: str) -> AgentAI:
         base = self._file_agents.get(agent, {})
@@ -218,8 +223,8 @@ class Gateway:
     def monthly_ceiling(self) -> float | None:
         """Menor entre o teto mensal do servidor e o do painel. None = servidor não exige (testes)."""
         if self.max_monthly_usd is None:
-            return None
-        return min(self.max_monthly_usd, self.budget().monthly_cost_usd)
+            return TETO_DURO_MES_USD
+        return min(self.max_monthly_usd, self.budget().monthly_cost_usd, TETO_DURO_MES_USD)
 
     def month_report(self, now: datetime | None = None) -> dict:
         """Consumo do mês por agente: chamadas, falhas, custo, tokens e latência (média e p95) das chamadas ok."""

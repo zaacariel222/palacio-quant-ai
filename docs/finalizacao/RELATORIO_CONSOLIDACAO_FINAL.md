@@ -28,9 +28,9 @@ Corrigidos nesta entrega (teste vermelho antes, verde depois): identidade do rev
 
 **Abertos, nenhum com gravidade alta** (não escondidos):
 1. Independência do revisor continua parcialmente nominal: um teste trivial (`assert True`) em arquivo novo passa; homoglifos de outros alfabetos não são unificados; `origem` é declarada pelo chamador.
-2. Reserva em voo de `pago_t` pode deixar de contar se já existir linha antiga do livro com a mesma chave (agente, chamada): janela de excesso de ordem de US$ 0,001 por chamada em concorrência entre processos.
-3. Os tetos de US$ 0,50/dia e US$ 5/mês existem como padrão só na Guarda da avaliação; o gateway lê limites do ambiente e `central.py` ainda descreve 0,66 e 20. O consumo da produção é informado à mão. Decisão do fundador necessária para impor o teto duro no gateway.
-4. Congelamento do protocolo prospectivo não é verificado em execução (só por teste), o `.sha256` fica ao lado do JSON e a cadeia do coletor não tem âncora externa; "nunca na VPS/nunca agendado" depende de disciplina.
+2. ~~Reserva em voo sombreada por linha antiga do livro~~ **FECHADA** (22/12): a reserva grava o tamanho do livro (`n_livro`) e só casa com linhas gravadas depois dela.
+3. ~~Tetos de US$ 0,50/dia e US$ 5/mês só na Guarda da avaliação~~ **FECHADA para o gateway**: `TETO_DURO_DIA_USD`/`TETO_DURO_MES_USD` limitam `cost_ceiling` e `monthly_ceiling` acima de qualquer valor de ambiente ou painel (testes de US$ 20 atualizados). **Resta:** o consumo da produção somado à avaliação paga na Guarda ainda é informado à mão pelo operador.
+4. ~~Congelamento não verificado em execução~~ **FECHADA em parte**: `avaliar()` e `coletar()` chamam `verificar_congelamento()` (hash do protocolo ancorado no código + hash do código congelado) e recusam se algo mudou; tag git de âncora externa `prospectivo-congelado-2026-12-21`. **Resta:** lock de arquivo do coletor, cadeia sem âncora do último registro e a regra "nunca na VPS/agendado" por disciplina.
 5. Rótulos da Universidade sugerem mais do que a evidência ("EM TREINAMENTO" = há bateria de código; lições "validadas" estão dentro do ruído).
 6. `ctid` no PostgreSQL não é ordem de inserção (efeito prático desprezível; comentário impreciso).
 7. Não verificados: PostgreSQL real, concorrência real entre processos em `pago_t`, alinhamento do leave-one-out com dados reais recomputados.
