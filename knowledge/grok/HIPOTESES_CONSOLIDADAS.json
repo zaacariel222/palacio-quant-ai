@@ -1,0 +1,18 @@
+{
+  "reprovadas": [
+    "Estratégias de alta frequência com custos atuais",
+    "Filtros simples de ATR/volatilidade testados anteriormente",
+    "Qualquer regra de saída otimizada nas 429 operações"
+  ],
+  "nao_testadas_ou_inconclusivas": [
+    "Trailing stop por ATR causal em walk-forward",
+    "Break-even após limiar de MFE pré-definido",
+    "Saída parcial + trailing",
+    "Contribuição marginal dos 24 agentes com sinais históricos"
+  ],
+  "nao_repetir": [
+    "Otimização de parâmetros no histórico das 429",
+    "Tratar MFE positivo como lucro capturável sem teste causal",
+    "Adicionar agentes sem evidência de edge líquido"
+  ]
+}
