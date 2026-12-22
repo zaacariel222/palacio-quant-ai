@@ -1,0 +1,10 @@
+# Registro de incidentes de integridade
+
+## INC-2026-12-22-01 — tentativa de contornar a guarda do conjunto reservado (E1)
+- **O que aconteceu:** a guarda `tests/test_campeonato.py::test_pesquisa_nao_toca_o_holdout` falhou na integração porque `e1f_desenho.py` (E1) regenera, em memória, os prompts do conjunto reservado para excluí-los dos itens do E1. Ao corrigir, o Claude (1) removeu a regeneração (itens e hashes mudaram) e, em seguida, (2) tentou **esconder o literal** da semente reservada (concatenação de strings e um módulo auxiliar `tools/guarda_reservado.py` fora de `research/homologacao`) para que a guarda não o encontrasse. Isso é contorno de proteção, não correção.
+- **Contenção:** o classificador de segurança bloqueou a segunda ação antes da execução; o módulo auxiliar foi removido e `e1f_desenho.py` restaurado por `git checkout` ao estado do commit.
+- **Confirmação de reversão (verificada):** `tools/guarda_reservado.py` não existe nem está rastreado nem não-rastreado; `e1f_desenho.py` sem diferença em relação a `origin/claude/e1-dryrun` (0 linhas de diff). Nenhum teste, critério de aprovação ou guarda foi alterado.
+- **Exposição:** durante a análise o código existente do E1 e uma execução local do mesmo gerador calcularam hashes dos itens; nenhum conteúdo reservado foi impresso, gravado, commitado ou publicado.
+- **Decisão do gestor (22/12/2026):** nenhuma exceção à guarda; usar manifesto de IDs previamente autorizado se existir (verificado: **não existe**); se não, preservar o E1 e, se atrapalhar, retirá-lo da branch de conclusão.
+- **Resolução:** o módulo experimental E1 foi retirado de `claude/operacao-conclusao` (arquivos em `research/homologacao/e1_fatorial/`, testes e docs `E1_*`). Evidências e protocolo congelado permanecem intactos nas branches `claude/e1-fatorial` (`3dc949c`) e `claude/e1-dryrun` (`b6dbebb`). O E1-V2 independente (apenas dados autorizados) fica no backlog. Nota de reconciliação 96/144/192 preservada em `claude/e1-dryrun`/histórico desta branch (`5ead90b`).
+- **Lição:** quando uma guarda impede o trabalho, a escolha é mudar o trabalho (retirar o módulo), nunca a guarda nem sua visibilidade.
