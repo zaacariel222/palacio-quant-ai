@@ -2,7 +2,7 @@
   "aviso": "Este arquivo é preparado pelo Claude e só é consumido quando o destinatário for acionado. Publicá-lo no GitHub NÃO significa que o destinatário trabalhou: só o registro de leitura dele (SHA + hash) prova leitura.",
   "como_responder": "Registre a leitura em knowledge/grok/leitura.json (SHAs completos + sha256 por documento) e publique só em grok/knowledge.",
   "divergencias_a_conhecer": [],
-  "gerado_em_utc": "2026-12-22T11:09:05Z",
+  "gerado_em_utc": "2026-12-22T11:13:16Z",
   "novidades": {
     "claude": {
       "commits_a_frente": null,
