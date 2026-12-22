@@ -1,0 +1,55 @@
+{
+  "aviso": "Este arquivo é preparado pelo Claude e só é consumido quando o destinatário for acionado. Publicá-lo no GitHub NÃO significa que o destinatário trabalhou: só o registro de leitura dele (SHA + hash) prova leitura.",
+  "como_responder": "Registre a leitura em knowledge/manu/leitura.json (SHAs completos + sha256 por documento) e publique só em manu/knowledge.",
+  "divergencias_a_conhecer": [],
+  "gerado_em_utc": "2026-12-22T11:09:25Z",
+  "novidades": {
+    "claude": {
+      "commits_a_frente": null,
+      "estado": "NOVIDADES",
+      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "ler_nesta_ordem": [
+        "knowledge/claude/ESTADO_ATUAL.json",
+        "knowledge/claude/leitura.json",
+        "knowledge/claude/recibos/leitura-manu-4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json",
+        "knowledge/claude/recibos/leitura-manu-820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json",
+        "knowledge/claude/recibos/leitura-manu-cea406b5013e60cdd99aca9098b922f944d5b9d2.json",
+        "knowledge/claude/respostas/INDICE.json",
+        "knowledge/claude/respostas/para-manu__4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json",
+        "knowledge/claude/respostas/para-manu__820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json"
+      ],
+      "omitidos_por_serem_rotina_ou_gerados": 5,
+      "ultima_leitura_confirmada": null
+    },
+    "grok": {
+      "commits_a_frente": null,
+      "estado": "NOVIDADES",
+      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "ler_nesta_ordem": [
+        "knowledge/grok/ESTADO_ATUAL.json",
+        "knowledge/grok/auditorias/AUDITORIA_FORENSE.json",
+        "knowledge/grok/auditorias/AUDITORIA_FORENSE.md",
+        "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md",
+        "knowledge/grok/auditorias/AUTOPSIA_429.md",
+        "knowledge/grok/auditorias/DURACAO_OPERACOES.md",
+        "knowledge/grok/auditorias/ETH_STOPS.md",
+        "knowledge/grok/auditorias/RECOMPRAS_TREND.md",
+        "knowledge/grok/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md",
+        "knowledge/grok/auditorias/RELATORIO_INICIAL.md",
+        "knowledge/grok/auditorias/RETIFICACAO_02.md",
+        "knowledge/grok/auditorias/RETIFICACAO_FORENSE.md",
+        "knowledge/grok/auditorias/RETIFICACAO_H-20261221-02.md",
+        "knowledge/grok/auditorias/SOBREVIVENCIA.md",
+        "knowledge/grok/auditorias/STOPS_46.md",
+        "knowledge/grok/auditorias/TREND_349.md",
+        "knowledge/grok/leitura.json",
+        "knowledge/grok/pesquisas/HIPOTESES_INEDITAS.json",
+        "knowledge/grok/pesquisas/INVENTARIO.json",
+        "knowledge/grok/pesquisas/VIABILIDADE_ECONOMICA.md"
+      ],
+      "omitidos_por_serem_rotina_ou_gerados": 1,
+      "ultima_leitura_confirmada": null
+    }
+  },
+  "para": "manu"
+}

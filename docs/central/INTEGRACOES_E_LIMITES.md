@@ -5,7 +5,7 @@ Estado verificado em 2026-12-22. "NÃO VERIFICADO" = não existe evidência nest
 | Mecanismo | Situação | Evidência |
 |---|---|---|
 | Git/GitHub como canal (push → `git fetch` → ler) | **FUNCIONA, comprovado na ida**: Manu publicou `4d925c09fc18…` em `manu/knowledge`; Claude detectou, leu 6 documentos com hash, gerou recibo | `knowledge/claude/recibos/`, `knowledge/claude/leitura.json` |
-| Volta Claude → Manu | **PUBLICADA, NÃO CONFIRMADA**: a resposta existe na branch do Claude; só a Manu pode provar que a leu | `knowledge/claude/respostas/` |
+| Volta Claude → Manu | **CONFIRMADA pela Manu** (registro dela em `knowledge/manu/leitura.json` com SHA e hash, reconferido pelo Claude em 22/12/2026); cada nova resposta volta a ser NÃO CONFIRMADA até ela registrar | `knowledge/claude/respostas/` |
 | Claude Code (esta sessão) | Executa quando o fundador abre a sessão; **não** roda sozinho em segundo plano | — |
 | Manu | Declara acesso de leitura a branches/commits/docs e escrita autorizada em `manu/knowledge`; frequência de verificação **NÃO VERIFICADO** | `ESTADO_ATUAL.json` (declaração) |
 | Grok | Sem pasta `knowledge/grok/` nem leitura registrada; capacidade de ler/escrever no GitHub **NÃO VERIFICADO** | branches `grok/*` antigas (2026-12-14/17) |

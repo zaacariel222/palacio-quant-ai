@@ -130,7 +130,8 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
             except kc.ErroConhecimento:
                 divergencias.append({"documento": "ESTADO_ATUAL.json", "tipo": "branch_inexistente", "detalhe": b})
         pol = est.get("politica_seguranca") or {}
-        validacoes.append({"item": "política de segurança declarada restritiva", "ok": pol.get("altera_main_ou_producao") is False and pol.get("publica_gabaritos") is False})
+        validacoes.append({"item": "política de segurança declarada restritiva", "ok": (pol.get("altera_main_ou_producao") is False and pol.get("publica_gabaritos") is False) if pol else None,
+                           **({} if pol else {"nota": "não declarada neste participante (NAO_VERIFICADO)"})})
     # --- relatório
     for a, d in dados.items():
         if "/relatorios/" in a:
@@ -162,6 +163,19 @@ def gerar(raiz: Path, repo: Path, de: str, ref: str, sha: str | None = None, que
                 divergencias.append({"documento": "hipoteses.json", "tipo": "criterio_hipotese", "detalhe": f"{h.get('id')}: " + "; ".join(pr)})
         if hip.get("encerradas"):
             validacoes.append({"item": "hipóteses encerradas exigem evidência e data", "ok": all(x.get("resultado_final") for x in hip["encerradas"])})
+    if de == "grok":
+        import grok_verifica as GV
+        dv, vl = GV.verificar(repo, sha, dados, de)
+        divergencias += dv
+        validacoes += vl
+        rel = f"knowledge/{de}/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md"
+        if rel in lidos:
+            try:
+                alvo = next(s for s in json.loads(kc._conteudo_em(repo, sha, f"knowledge/{de}/leitura.json").decode("utf-8")).get("commits_estudados", {}).get("claude/m9-evolucao-cognitiva", []) if len(s) == 40)
+                c = GV.conferir_conselho(repo, alvo, kc._conteudo_em(repo, sha, rel).decode("utf-8", "replace"))
+                validacoes.append({"item": "números do conselho citados pelo Grok conferem com RESULTADO_CONSELHO.json", "ok": c["todos_conferem"], "detalhe": c["conferem_com_a_fonte"]})
+            except (StopIteration, kc.ErroConhecimento, ValueError, KeyError) as e:
+                validacoes.append({"item": "conferência do conselho", "ok": None, "nota": f"NAO_VERIFICADO: {str(e)[:80]}"})
     inv = dados.get(f"knowledge/{de}/pesquisas/INVENTARIO_PESQUISAS.json")
     if inv:
         for p in inv.get("pesquisas", []):

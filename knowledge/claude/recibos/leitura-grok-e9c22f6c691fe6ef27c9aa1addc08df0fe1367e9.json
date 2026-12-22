@@ -1,0 +1,117 @@
+{
+  "autor": "claude",
+  "autoridade": "nenhuma",
+  "cabeca_da_ref_na_hora": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+  "commit_estudado_e_a_cabeca": true,
+  "como_a_outra_encontra": "knowledge/claude/recibos/ e knowledge/claude/respostas/ nas branches claude/*; procure `sha_completo_estudado` = e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+  "divergencias": [
+    {
+      "detalhe": "lista arquivos lidos sem sha256 por documento: a leitura é DECLARADA, não COMPROVADA",
+      "documento": "leitura.json",
+      "tipo": "leitura_sem_hash"
+    },
+    {
+      "detalhe": "ultima_sincronizacao_utc declarado (10:45:00Z) é posterior ao commit que o contém (10:43:06Z)",
+      "documento": "ESTADO_ATUAL.json",
+      "tipo": "horario"
+    },
+    {
+      "detalhe": "data_utc declarado (10:45:00Z) é posterior ao commit que o contém (10:43:14Z)",
+      "documento": "leitura.json",
+      "tipo": "horario"
+    }
+  ],
+  "documentos_efetivamente_lidos": [
+    {
+      "bytes": 419,
+      "caminho": "knowledge/grok/ESTADO_ATUAL.json",
+      "sha256": "c874a00de03bd4c5c53a68493c512fab09b8550833842f90be42c4b660f47595",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 909,
+      "caminho": "knowledge/grok/PROCEDIMENTO_INICIALIZACAO.md",
+      "sha256": "fe554ee1f389fb397d9b3f7c1ed120c05cda250963a6c03a9b9aa63083efa791",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 2927,
+      "caminho": "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md",
+      "sha256": "18e7541b1dca46ab33f20c9db6e3be93a0b9dfe66ef427f5e2aa3a37b1564dc1",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 3879,
+      "caminho": "knowledge/grok/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md",
+      "sha256": "e861f3360b3a7ed32d39125c2afc9e7dc4ac523db0eec338c98b27e7fc6be76d",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 791,
+      "caminho": "knowledge/grok/auditorias/RELATORIO_INICIAL.md",
+      "sha256": "16a45b93fab5479a5c913d10945fa35b23921159f81daad6a9470e1461e854a5",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 715,
+      "caminho": "knowledge/grok/auditorias/RETIFICACAO_H-20261221-02.md",
+      "sha256": "1b931a5a3fc21533d1d197ff541868b430143d985fa009a9e2a29ecaf66a253b",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 693,
+      "caminho": "knowledge/grok/leitura.json",
+      "sha256": "acbb51c9432f8970f6c15943e90730d48e9bde9b40f137040fec892ee76bf8fc",
+      "utf8_valido": true
+    },
+    {
+      "bytes": 400,
+      "caminho": "knowledge/grok/pesquisas/INVENTARIO.json",
+      "sha256": "a3c8e9f818cb222b997158097f38f1023b7faa51e175dcbc7bea5e32a7e72398",
+      "utf8_valido": true
+    }
+  ],
+  "estado_das_informacoes": "externo_nao_validado (recebida); nenhuma hipótese foi tratada como confirmada",
+  "hipoteses_verificadas_por_criterio": {},
+  "horario_utc": "2026-12-22T10:49:15Z",
+  "leitura_de": "grok",
+  "o_que_este_recibo_nao_afirma": [
+    "que previsões ou hipóteses são fatos",
+    "que valores de mercado do relatório foram reconferidos (sem acesso às fontes: NAO_VERIFICADO)",
+    "que a Manu leu qualquer coisa nossa (só ela pode provar, com o próprio recibo)",
+    "aprovação operacional de qualquer informação"
+  ],
+  "ref_de_origem": "origin/grok/knowledge",
+  "resultado_da_validacao": "ESTRUTURA_VALIDA_COM_DIVERGENCIAS",
+  "sha_completo_estudado": "e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9",
+  "tipo": "recibo_de_leitura",
+  "validacoes": [
+    {
+      "item": "política de segurança declarada restritiva",
+      "ok": false
+    },
+    {
+      "item": "SHAs declarados existem e pertencem à branch citada",
+      "ok": true,
+      "verificados": 6
+    },
+    {
+      "item": "monitoramento recorrente declarado como inexistente (sem promessa de operação contínua)",
+      "ok": true
+    },
+    {
+      "detalhe": {
+        "32 itens da calculadora": true,
+        "4 a favor, 0 contra": true,
+        "93,94% melhor individual pós-hoc": true,
+        "95,76%": true,
+        "98,18%": true,
+        "N_ef 2,15": true,
+        "n=165": true,
+        "p-McNemar 0,125": true
+      },
+      "item": "números do conselho citados pelo Grok conferem com RESULTADO_CONSELHO.json",
+      "ok": true
+    }
+  ]
+}

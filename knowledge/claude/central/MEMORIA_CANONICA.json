@@ -1,0 +1,53 @@
+{
+  "como_usar": "Cada participante lê a própria entrada aqui: `ultimo_publicado` (o que a branch tem agora) e `ultimo_efetivamente_estudado` (o que o registro de leitura comprova). Qualquer SHA escrito à mão em um ESTADO_ATUAL.md é um instantâneo datado, nunca a fonte canônica.",
+  "gerado_em_utc": "2026-12-22T11:09:25Z",
+  "participantes": {
+    "claude": {
+      "estado_atual_declara": {},
+      "fonte_canonica": "origin/claude/knowledge",
+      "memoria_desatualizada": [
+        "manu/knowledge"
+      ],
+      "publicado_em": "2026-12-22T00:37:18-03:00",
+      "ultimo_efetivamente_estudado": {
+        "manu/knowledge": {
+          "commits_de_atraso": 8,
+          "desatualizado": true,
+          "ultimo_estudado": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+        }
+      },
+      "ultimo_publicado": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708"
+    },
+    "grok": {
+      "estado_atual_declara": {},
+      "fonte_canonica": "origin/grok/knowledge",
+      "memoria_desatualizada": [],
+      "publicado_em": "2026-12-22T07:55:03-03:00",
+      "ultimo_efetivamente_estudado": {
+        "claude/integracao-m9-m10-m11": {
+          "commits_de_atraso": null,
+          "desatualizado": false,
+          "ultimo_estudado": "f8b14c6ae5809836bef831b7a78bef635746f5de"
+        }
+      },
+      "ultimo_publicado": "fa53ba0fde361203faac7092d8c646d63c7f6241"
+    },
+    "manu": {
+      "estado_atual_declara": {
+        "claude/entrega-final-2": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
+        "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+        "claude/knowledge": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+        "claude/m10-inteligencia-coletiva": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
+        "claude/m11-central-conhecimento": "938a515370dd6512671b8ca003ccd8d21ef39871",
+        "claude/m9-evolucao-cognitiva": "28fe1f26e681e2038fe964a99a4655d4a8941347",
+        "grok/knowledge": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "main": "b1ca97445b013d1fe3888a04cd653c15d2085bad"
+      },
+      "fonte_canonica": "origin/manu/knowledge",
+      "memoria_desatualizada": [],
+      "publicado_em": "2026-12-22T08:01:45-03:00",
+      "ultimo_efetivamente_estudado": {},
+      "ultimo_publicado": "8d96b8cf0964d22bd858b0cda517924307a6b4cf"
+    }
+  }
+}

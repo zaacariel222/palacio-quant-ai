@@ -82,3 +82,10 @@ Laboratório (`ev_fontes`, `research/m9/fontes/`): a taxa de funding melhora a i
 * `PRE_REGISTRO.md` narrativo não foi gravado (bloqueio da ferramenta); `protocolo.json` cumpre o registro com hash.
 * O relatório `docs/fase-24t/RELATORIO_COGNITIVO_FINAL.md` está desatualizado (descreve 780 respostas; o livro local tem 1.168 válidas); as tabelas dele não foram refeitas aqui, só os testes novos.
 * Não rodei a suíte completa do repositório (instrução de memória): somente `tests/test_m9_*.py` (79 passam, ~50 s); CI não acompanhado.
+
+
+## Nota de reconciliação M9/M10 (22/12/2026, achado A5 da Manu)
+O texto original acima permanece. A frase "o benefício vem da calculadora" é uma ATRIBUIÇÃO não demonstrada. O M10 mostra que os 3 itens que o conselho ganha com a calculadora
+(matematica-02, matematica-07, calibracao-00) coincidem com os itens que ela decidiu, mas 3x0 tem p exato de McNemar = 0,25 (não significativo). Redação válida: "o ganho observado
+coincide com itens decididos pela calculadora; não há significância". Sobre o voto: com o voto cego ao gabarito, conselho vs voto é 6x0 (p exato 0,03125, sem correção para múltiplas
+comparações; com Holm sobre 5 contrastes não atinge o limiar). Ver `research/homologacao/inteligencia_coletiva/ic_voto_cego_mcnemar.py` e `docs/central/MATRIZ_ACHADOS_MANU.md`.

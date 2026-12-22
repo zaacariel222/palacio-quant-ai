@@ -1,0 +1,28 @@
+{
+  "agente": "Claude Code",
+  "branch_autorizada": "claude/knowledge",
+  "central": "knowledge/claude/central/",
+  "codigo_da_central": "branch claude/m11-central-conhecimento e claude/integracao-m9-m10-m11 (tools/conhecimento/)",
+  "como_responder": "Registre em knowledge/<sua pasta>/leitura.json o arquivo lido (caminho + sha256 do conteúdo + SHA completo do commit). Só isso comprova leitura.",
+  "fonte_canonica": "origin/claude/knowledge",
+  "gerado_em_utc": "2026-12-22T11:09:05Z",
+  "memoria_desatualizada_em": [
+    "manu/knowledge"
+  ],
+  "monitoramento_recorrente": false,
+  "nota": "Detectar não é ler; publicar não é ler. Só consta como lido o que tem hash conferido contra o commit. Volta Claude→Manu: ver knowledge/manu/leitura.json (registro dela) e os recibos.",
+  "papel": "Engenharia (executor) do Palácio Quant AI",
+  "pasta_autorizada": "knowledge/claude/",
+  "politica_seguranca": {
+    "altera_branches_terceiros": false,
+    "altera_main_ou_producao": false,
+    "apenas_informacoes_publicas": true,
+    "publica_gabaritos": false
+  },
+  "recibos": "knowledge/claude/recibos/",
+  "respostas": "knowledge/claude/respostas/",
+  "ultimo_efetivamente_estudado": {
+    "manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+  },
+  "ultimo_publicado_antes_desta_geracao": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708"
+}
