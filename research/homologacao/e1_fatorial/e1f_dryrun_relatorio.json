@@ -1,0 +1,311 @@
+{
+ "algum_bloqueado": true,
+ "desenhos": [
+  {
+   "agentes": 3,
+   "avisos": [
+    "acima da parcela diaria da avaliacao na Guarda (0.1): exigiria >= 4 dias com a Guarda atual"
+   ],
+   "bracos": [
+    "A",
+    "F"
+   ],
+   "chamadas_api_max": 612,
+   "chamadas_de_requisicao_planejadas": 306,
+   "custo_max_conservador_usd": 0.313277,
+   "custo_max_se_orcamento_dividido_usd": 0.184941,
+   "desenho": "E1_original_A_vs_pacote",
+   "dias_minimos_pelo_teto_diario": 1,
+   "isolamento": {
+    "chamadas": 306,
+    "ids_unicos": 306,
+    "ok": true
+   },
+   "itens": 51,
+   "motivos_bloqueio": [],
+   "pares_item_agente": 153,
+   "por_braco": {
+    "A": {
+     "chamadas_max": 153,
+     "custo_max_orcamento_item_usd": 0.062509,
+     "custo_max_usd": 0.062509,
+     "entrada_tokens_max": 89587,
+     "pares": 153,
+     "saida_tokens_max": 107100
+    },
+    "F": {
+     "chamadas_max": 459,
+     "custo_max_orcamento_item_usd": 0.122432,
+     "custo_max_usd": 0.250769,
+     "entrada_tokens_max": 901188,
+     "pares": 153,
+     "saida_tokens_max": 321300
+    }
+   },
+   "primeira_chamada": "E1_original_A_vs_pacote|matematica-12|MAGNUS|A",
+   "protocolo_custo_esperado_usd": 0.0881,
+   "protocolo_custo_max_usd": 0.1685,
+   "razao_conservador_sobre_protocolo_max": 1.86,
+   "sha256_sequencia_de_chamadas": "6a8e86b55def257fefa2e3947a0693d5973321b2f4b499bac44efe01b4540f45",
+   "ultima_chamada": "E1_original_A_vs_pacote|calibracao-22|SUPERVISOR|F",
+   "veredito": "LIBERADO_PARA_AUTORIZACAO"
+  },
+  {
+   "agentes": 1,
+   "avisos": [],
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "chamadas_api_max": 192,
+   "chamadas_de_requisicao_planejadas": 96,
+   "custo_max_conservador_usd": 0.097113,
+   "custo_max_se_orcamento_dividido_usd": 0.056851,
+   "desenho": "PILOTO_A_B_C_F",
+   "dias_minimos_pelo_teto_diario": 1,
+   "isolamento": {
+    "chamadas": 96,
+    "ids_unicos": 96,
+    "ok": true
+   },
+   "itens": 24,
+   "motivos_bloqueio": [],
+   "pares_item_agente": 24,
+   "por_braco": {
+    "A": {
+     "chamadas_max": 24,
+     "custo_max_orcamento_item_usd": 0.009721,
+     "custo_max_usd": 0.009721,
+     "entrada_tokens_max": 13211,
+     "pares": 24,
+     "saida_tokens_max": 16800
+    },
+    "B": {
+     "chamadas_max": 24,
+     "custo_max_orcamento_item_usd": 0.009756,
+     "custo_max_usd": 0.009756,
+     "entrada_tokens_max": 13556,
+     "pares": 24,
+     "saida_tokens_max": 16800
+    },
+    "C": {
+     "chamadas_max": 72,
+     "custo_max_orcamento_item_usd": 0.018421,
+     "custo_max_usd": 0.038552,
+     "entrada_tokens_max": 133521,
+     "pares": 24,
+     "saida_tokens_max": 50400
+    },
+    "F": {
+     "chamadas_max": 72,
+     "custo_max_orcamento_item_usd": 0.018953,
+     "custo_max_usd": 0.039085,
+     "entrada_tokens_max": 138846,
+     "pares": 24,
+     "saida_tokens_max": 50400
+    }
+   },
+   "primeira_chamada": "PILOTO_A_B_C_F|matematica-00|MAGNUS|F",
+   "protocolo_custo_esperado_usd": 0.0261,
+   "protocolo_custo_max_usd": 0.0525,
+   "razao_conservador_sobre_protocolo_max": 1.85,
+   "sha256_sequencia_de_chamadas": "60c5fec61f518e4c5a98906f3b5bda944c5afa3b23c5c8589063dc6c8ed21e64",
+   "ultima_chamada": "PILOTO_A_B_C_F|calibracao-11|MAGNUS|B",
+   "veredito": "LIBERADO_PARA_AUTORIZACAO"
+  },
+  {
+   "agentes": 3,
+   "avisos": [
+    "acima da parcela diaria da avaliacao na Guarda (0.1): exigiria >= 18 dias com a Guarda atual",
+    "acima do teto total da avaliacao na Guarda (0.84)"
+   ],
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "BC",
+    "D",
+    "F"
+   ],
+   "chamadas_api_max": 3360,
+   "chamadas_de_requisicao_planejadas": 1440,
+   "custo_max_conservador_usd": 1.753977,
+   "custo_max_se_orcamento_dividido_usd": 0.948729,
+   "desenho": "PRINCIPAL_COMPLETO_6_BRACOS",
+   "dias_minimos_pelo_teto_diario": 5,
+   "isolamento": {
+    "chamadas": 1440,
+    "ids_unicos": 1440,
+    "ok": true
+   },
+   "itens": 80,
+   "motivos_bloqueio": [
+    "custo maximo 1.7540 + producao hoje 0.0000 + margem 0.1 > teto diario 0.5"
+   ],
+   "pares_item_agente": 240,
+   "por_braco": {
+    "A": {
+     "chamadas_max": 240,
+     "custo_max_orcamento_item_usd": 0.097674,
+     "custo_max_usd": 0.097674,
+     "entrada_tokens_max": 136741,
+     "pares": 240,
+     "saida_tokens_max": 168000
+    },
+    "B": {
+     "chamadas_max": 240,
+     "custo_max_orcamento_item_usd": 0.098025,
+     "custo_max_usd": 0.098025,
+     "entrada_tokens_max": 140247,
+     "pares": 240,
+     "saida_tokens_max": 168000
+    },
+    "BC": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.18665,
+     "custo_max_usd": 0.387962,
+     "entrada_tokens_max": 1359621,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    },
+    "C": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.185598,
+     "custo_max_usd": 0.38691,
+     "entrada_tokens_max": 1349103,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    },
+    "D": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.189863,
+     "custo_max_usd": 0.391175,
+     "entrada_tokens_max": 1391748,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    },
+    "F": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.190919,
+     "custo_max_usd": 0.392231,
+     "entrada_tokens_max": 1402308,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    }
+   },
+   "primeira_chamada": "PRINCIPAL_COMPLETO_6_BRACOS|matematica-12|MAGNUS|D",
+   "protocolo_custo_esperado_usd": 0.4439,
+   "protocolo_custo_max_usd": 0.8522,
+   "razao_conservador_sobre_protocolo_max": 2.06,
+   "sha256_sequencia_de_chamadas": "5e325e25341056d6361c065491696c30440a87e95b4e45da149ffd0e0dc9a5f0",
+   "ultima_chamada": "PRINCIPAL_COMPLETO_6_BRACOS|calibracao-51|SUPERVISOR|A",
+   "veredito": "BLOQUEADO"
+  },
+  {
+   "agentes": 3,
+   "avisos": [
+    "acima da parcela diaria da avaliacao na Guarda (0.1): exigiria >= 10 dias com a Guarda atual",
+    "acima do teto total da avaliacao na Guarda (0.84)"
+   ],
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "BC"
+   ],
+   "chamadas_api_max": 1920,
+   "chamadas_de_requisicao_planejadas": 960,
+   "custo_max_conservador_usd": 0.970571,
+   "custo_max_se_orcamento_dividido_usd": 0.567947,
+   "desenho": "PRINCIPAL_FATORIAL_2x2_A_B_C_BC",
+   "dias_minimos_pelo_teto_diario": 3,
+   "isolamento": {
+    "chamadas": 960,
+    "ids_unicos": 960,
+    "ok": true
+   },
+   "itens": 80,
+   "motivos_bloqueio": [
+    "custo maximo 0.9706 + producao hoje 0.0000 + margem 0.1 > teto diario 0.5"
+   ],
+   "pares_item_agente": 240,
+   "por_braco": {
+    "A": {
+     "chamadas_max": 240,
+     "custo_max_orcamento_item_usd": 0.097674,
+     "custo_max_usd": 0.097674,
+     "entrada_tokens_max": 136741,
+     "pares": 240,
+     "saida_tokens_max": 168000
+    },
+    "B": {
+     "chamadas_max": 240,
+     "custo_max_orcamento_item_usd": 0.098025,
+     "custo_max_usd": 0.098025,
+     "entrada_tokens_max": 140247,
+     "pares": 240,
+     "saida_tokens_max": 168000
+    },
+    "BC": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.18665,
+     "custo_max_usd": 0.387962,
+     "entrada_tokens_max": 1359621,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    },
+    "C": {
+     "chamadas_max": 720,
+     "custo_max_orcamento_item_usd": 0.185598,
+     "custo_max_usd": 0.38691,
+     "entrada_tokens_max": 1349103,
+     "pares": 240,
+     "saida_tokens_max": 504000
+    }
+   },
+   "primeira_chamada": "PRINCIPAL_FATORIAL_2x2_A_B_C_BC|matematica-12|MAGNUS|B",
+   "protocolo_custo_esperado_usd": 0.2452,
+   "protocolo_custo_max_usd": 0.5212,
+   "razao_conservador_sobre_protocolo_max": 1.86,
+   "sha256_sequencia_de_chamadas": "dc82baf887908514f9e39d7942a63e202bf7d84da49175e64eb192621026b840",
+   "ultima_chamada": "PRINCIPAL_FATORIAL_2x2_A_B_C_BC|calibracao-51|SUPERVISOR|A",
+   "veredito": "BLOQUEADO"
+  }
+ ],
+ "guarda_pago_t_tetos_padrao_lidos_por_AST": {
+  "margem_dia": 0.1,
+  "teto_avaliacao": 0.84,
+  "teto_dia_avaliacao": 0.1,
+  "teto_dia_total": 0.5,
+  "teto_mes_total": 5.0
+ },
+ "modelo": "claude-haiku-5-5",
+ "modo": "DRY-RUN (sem rede, sem chave, 0 chamadas pagas)",
+ "preco_verificado": {
+  "consultado_em": "2026-12-22T08:55:00-03:00",
+  "entrada": 0.1,
+  "entrada_alta": 0.5,
+  "fonte": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "limite_faixa": 100000,
+  "saida": 0.5,
+  "saida_alta": 2.5,
+  "tokens_sistema_ferramenta": 406
+ },
+ "premissas_conservadoras": {
+  "chars_por_token": 3.0,
+  "envelope_tokens": 64,
+  "ferramenta": "406 tokens de sistema (tool_choice any, o maior) + esquema; ate 3 chamadas",
+  "margem": 1.25,
+  "producao_hoje_usd": 0.0,
+  "producao_mes_usd": 0.0,
+  "saida": "teto max_tokens inteiro em toda chamada",
+  "tetos_duros_usd": {
+   "dia": 0.5,
+   "margem_dia": 0.1,
+   "mes": 5.0
+  }
+ },
+ "protocolo_sha256": "f35e0d2308f72de0029e05ab1bef7e2a33a0207b0bc330f41e35a1e7dbca2e7f"
+}
