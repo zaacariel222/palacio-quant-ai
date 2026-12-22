@@ -1,0 +1,147 @@
+{
+ "natureza": "EXPLORATORIO; reexecucao de ciclo completo a partir de candles, sem rede, sem IA",
+ "periodo": [
+  "2025-03-01",
+  "2026-12-15T23:00"
+ ],
+ "capital_inicial_usdt": 10000,
+ "reproduz_24j": {
+  "operacoes": 429,
+  "liquido_usdt": -743.51
+ },
+ "base": {
+  "operacoes_fechadas": 429,
+  "ordens_executadas": 858,
+  "compras": 429,
+  "ganhadoras": 131,
+  "liquido_realizado_usdt": -743.51,
+  "taxas_usdt": 405.29,
+  "derrapagem_usdt": 202.64,
+  "bruto_antes_de_custos_usdt": -135.58,
+  "posicoes_abertas_no_fim_usdt": {},
+  "patrimonio_final_marcado": 9256.49,
+  "retorno_marcado_pct": -7.44,
+  "patrimonio_final_liquidando_com_custo": 9256.49,
+  "retorno_liquidando_pct": -7.44,
+  "queda_maxima_horaria_pct": -8.18,
+  "decisoes": {
+   "WAIT": 20526,
+   "BUY": 845,
+   "HOLD": 9720,
+   "CLOSE": 349
+  },
+  "recusas_do_risco": {
+   "ordem duplicada": 392,
+   "circuit breaker: perdas consecutivas": 24
+  },
+  "saidas_trend_suprimidas_em_ciclos": 0,
+  "por_motivo_saida": {
+   "take_profit": {
+    "n": 34,
+    "liquido": 1052.59,
+    "dur_mediana_h": 22.5
+   },
+   "stop_loss": {
+    "n": 46,
+    "liquido": -820.33,
+    "dur_mediana_h": 10.5
+   },
+   "trend_virou_baixa": {
+    "n": 349,
+    "liquido": -975.76,
+    "dur_mediana_h": 23
+   }
+  },
+  "duracao_mediana_h": 22
+ },
+ "sem_saida_trend": {
+  "operacoes_fechadas": 218,
+  "ordens_executadas": 436,
+  "compras": 218,
+  "ganhadoras": 72,
+  "liquido_realizado_usdt": -351.5,
+  "taxas_usdt": 210.63,
+  "derrapagem_usdt": 105.32,
+  "bruto_antes_de_custos_usdt": -35.55,
+  "posicoes_abertas_no_fim_usdt": {},
+  "patrimonio_final_marcado": 9648.5,
+  "retorno_marcado_pct": -3.51,
+  "patrimonio_final_liquidando_com_custo": 9648.5,
+  "retorno_liquidando_pct": -3.51,
+  "queda_maxima_horaria_pct": -6.34,
+  "decisoes": {
+   "WAIT": 11575,
+   "BUY": 437,
+   "HOLD": 19428
+  },
+  "recusas_do_risco": {
+   "ordem duplicada": 218,
+   "circuit breaker: perdas consecutivas": 1
+  },
+  "saidas_trend_suprimidas_em_ciclos": 7634,
+  "por_motivo_saida": {
+   "take_profit": {
+    "n": 72,
+    "liquido": 2282.37,
+    "dur_mediana_h": 76.0
+   },
+   "stop_loss": {
+    "n": 146,
+    "liquido": -2633.87,
+    "dur_mediana_h": 41.5
+   }
+  },
+  "duracao_mediana_h": 49.0
+ },
+ "ic_diferenca_sem_saida_menos_base": {
+  "dias": 654,
+  "bloco_dias": 14,
+  "reamostras": 5000,
+  "semente": 20261222,
+  "diferenca_total_pontos_pct_observada": 4.2,
+  "ic95_pontos_pct": [
+   -1.1,
+   11.05
+  ],
+  "dias_com_diferenca_positiva_pct": 48.3
+ },
+ "retorno_por_trimestre_pct": {
+  "2025T1": {
+   "base": -0.24,
+   "sem_saida_trend": -0.7
+  },
+  "2025T2": {
+   "base": -1.6,
+   "sem_saida_trend": 0.74
+  },
+  "2025T3": {
+   "base": 0.36,
+   "sem_saida_trend": 1.75
+  },
+  "2025T4": {
+   "base": -2.71,
+   "sem_saida_trend": -1.42
+  },
+  "2026T1": {
+   "base": 0.01,
+   "sem_saida_trend": -1.81
+  },
+  "2026T2": {
+   "base": -1.55,
+   "sem_saida_trend": -1.42
+  },
+  "2026T3": {
+   "base": 0.25,
+   "sem_saida_trend": 3.36
+  },
+  "2026T4": {
+   "base": -2.15,
+   "sem_saida_trend": -3.93
+  }
+ },
+ "referencias": {
+  "BTCUSDT_comprar_e_manter_pct": -47.16,
+  "ETHUSDT_comprar_e_manter_pct": -37.67
+ },
+ "nota_rotulo": "chave 'trend_virou_baixa' = origem 'nucleo' nas fills (saida por decisao do TREND), renomeada apos a execucao; numeros inalterados"
+}

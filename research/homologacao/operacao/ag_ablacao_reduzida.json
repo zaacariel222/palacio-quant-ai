@@ -1,0 +1,126 @@
+{
+ "natureza": "EXPLORATORIO; reexecucao reduzida da ablacao 24-X",
+ "periodo": [
+  "2026-10-12",
+  "2026-12-12"
+ ],
+ "fora_de_todas_as_rodadas": [
+  "MULTIVERSE",
+  "NEURAL",
+  "CHRONOS"
+ ],
+ "base": {
+  "ciclos": 2928,
+  "decisoes_diferentes": 0,
+  "erros": 0,
+  "compras": 32,
+  "retorno_pct": -1.937,
+  "delta_retorno_pp_ao_retirar": 0.0
+ },
+ "sem": {
+  "TREND": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 649,
+   "erros": 0,
+   "compras": 0,
+   "retorno_pct": 0.0,
+   "delta_retorno_pp_ao_retirar": 1.937
+  },
+  "VOLUME": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 110,
+   "erros": 0,
+   "compras": 36,
+   "retorno_pct": -2.187,
+   "delta_retorno_pp_ao_retirar": -0.25
+  },
+  "SENTINEL": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "CHALLENGER": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 649,
+   "erros": 0,
+   "compras": 0,
+   "retorno_pct": 0.0,
+   "delta_retorno_pp_ao_retirar": 1.937
+  },
+  "MAGNUS": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 649,
+   "erros": 0,
+   "compras": 0,
+   "retorno_pct": 0.0,
+   "delta_retorno_pp_ao_retirar": 1.937
+  },
+  "GUARDIAN": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "CAPITAL": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "SHIELD": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "ATLAS": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "SUPERVISOR": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "STRATEGIST": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "EXECUTOR": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  },
+  "AUDITOR": {
+   "ciclos": 2928,
+   "decisoes_diferentes": 0,
+   "erros": 0,
+   "compras": 32,
+   "retorno_pct": -1.937,
+   "delta_retorno_pp_ao_retirar": 0.0
+  }
+ }
+}
