@@ -8,9 +8,10 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
-from palacio.autonomo import niveis
+from palacio.autonomo import niveis, qualidade_teste, reproducao
+from palacio.autonomo.identidade import alfabeto_misto
 from palacio.autonomo.engenheiro import Proposta
-from palacio.autonomo.sandbox import Sandbox
+from palacio.autonomo.sandbox import CaminhoProibido, Sandbox
 
 CHAMADAS_EXTERNAS = re.compile(r"anthropic|openai|requests\.|urllib|urlopen|httpx|aiohttp|socket\.|subprocess|os\.system|http://|https://", re.I)
 FRACO = re.compile(r"pytest\.mark\.(skip|xfail)|@unittest\.skip|\bpytest\.skip\(|\bxfail\b", re.I)
@@ -24,6 +25,8 @@ class EntradasRevisor:
     origem: str
     testes: dict[str, str] = field(default_factory=dict)
     casos_dourados: tuple[str, ...] = ()
+    comprovada: bool = False       # M6: True SÓ quando construída por verificacao.verificar a partir de comprovantes selados pelo cartório;
+                                   # o chamador não consegue torná-la verdadeira por conta própria (ver identidade.carregar_comprovadas)
 
 
 def _h(txt: str) -> str:
@@ -63,8 +66,10 @@ def _independencia(p: Proposta, revisor_id: str, ent: EntradasRevisor | None) ->
     (2) entradas próprias do revisor, com origem == revisor_id; (3) nenhuma entrada coincide com o que o gerador forneceu."""
     c: dict[str, tuple[bool, str]] = {}
     prova: dict = {"revisor_id": revisor_id, "autor": p.autor}
-    id_ok = bool(_id(revisor_id)) and _id(revisor_id) != _id(p.autor)
-    c["independencia"] = (id_ok, "revisor diferente do autor" if id_ok else "revisor vazio ou igual ao autor")
+    misto = alfabeto_misto(revisor_id or "")
+    id_ok = bool(_id(revisor_id)) and _id(revisor_id) != _id(p.autor) and not misto
+    c["independencia"] = (id_ok, "revisor diferente do autor" if id_ok else
+                          ("id do revisor mistura alfabetos (possível homoglifo)" if misto else "revisor vazio ou igual ao autor"))
     gerador_arqs = {**p.teste_reproducao, **p.correcao.arquivos}
     prova["gerador"] = {"testes_sha": sorted(_h(v) for v in p.teste_reproducao.values()), "casos": sorted(p.casos_dourados)}
     if ent is None or not (ent.testes or ent.casos_dourados):
@@ -81,16 +86,27 @@ def _independencia(p: Proposta, revisor_id: str, ent: EntradasRevisor | None) ->
             sobre.append(f"teste com o mesmo nome de arquivo do gerador/projeto: {nome}")
         if _h(txt) in ger_hash:
             sobre.append(f"teste com conteúdo igual ao fornecido pelo gerador: {nome}")
+        for dup in qualidade_teste.quase_duplicado(txt, {**p.teste_reproducao, **{k: v for k, v in p.original.items() if _eh_teste(k)}}):
+            sobre.append(f"teste quase-duplicado de {dup} (mesma estrutura, mudou nome/comentário): {nome}")
     prova["entradas"] = {"origem": ent.origem, "testes": {n: _h(t) for n, t in sorted(ent.testes.items())},
-                         "casos": sorted(ent.casos_dourados), "sobreposicao": sobre}
+                         "casos": sorted(ent.casos_dourados), "sobreposicao": sobre, "comprovada": bool(ent.comprovada)}
     c["entradas_independentes"] = (not sobre, "entradas próprias do revisor, sem sobreposição com o gerador" if not sobre else "; ".join(sobre[:3]))
+    # M6: caminho proibido vira reprovação (antes: exceção CaminhoProibido) e teste trivial não conta como evidência
+    proibidos = [n for n in (*ent.testes, *p.teste_reproducao) if niveis.protegido(n) or n.replace("\\", "/").startswith(("/", "../")) or ".." in n.replace("\\", "/").split("/")]
+    c["entradas_validas"] = (not proibidos, "ok" if not proibidos else f"caminho proibido em teste: {proibidos[:3]}")
+    mods = qualidade_teste.modulos_de_arquivos(a for a in p.correcao.arquivos if not _eh_teste(a))
+    triviais = {n: qualidade_teste.analisar(t, mods) for n, t in ent.testes.items()}
+    ruins = {n: a.problemas[:2] for n, a in triviais.items() if not a.valido}
+    prova["entradas"]["qualidade"] = {n: ("ok" if a.valido else a.problemas[:3]) for n, a in sorted(triviais.items())}
+    c["testes_do_revisor_substantivos"] = (not ruins or not ent.testes, "ok" if not ruins else f"testes triviais/inúteis: {ruins}")
     return c, prova
 
 
-def revisar(p: Proposta, revisor_id: str = "revisor_independente", entradas: EntradasRevisor | None = None) -> Veredito:
+def revisar(p: Proposta, revisor_id: str = "revisor_independente", entradas: EntradasRevisor | None = None, *,
+            exigir_reprodutor: bool = False, capturar: dict | None = None) -> Veredito:
     c, prova = _independencia(p, revisor_id, entradas)
     ent = entradas if c["entradas_independentes"][0] else None
-    if not (c["independencia"][0] and c["entradas_independentes"][0]):
+    if not all(ok for ok, _ in c.values()):
         return _fim(c, p, prova)                         # sem independência verificável não há o que reexecutar: reprovada de imediato
     novo = {**p.original, **p.teste_reproducao, **p.correcao.arquivos}
     base = {**p.original, **p.teste_reproducao}
@@ -128,32 +144,56 @@ def revisar(p: Proposta, revisor_id: str = "revisor_independente", entradas: Ent
         sb.limpar()
     reverte_ok = bool(p.reversao) and all(revertido.get(k) == p.original.get(k) for k in p.correcao.arquivos if k in p.original)
     c["reversao_verificada"] = (reverte_ok, "ok" if reverte_ok else "procedimento de reversão ausente ou não restaura o original")
-    # reexecução independente: causa corrigida e sem novos erros
+    # reexecução independente: causa corrigida (com a CAUSA da falha classificada) e sem novos erros
     prop_t = ent.testes if ent else {}
-    so, sn = Sandbox({**base, **prop_t}), Sandbox({**novo, **prop_t})
     try:
-        r0, r1 = so.testes(), sn.testes()
-        repro_nomes = {f"{a}" for a in p.teste_reproducao}
-        falha_antes = {f for f in r0.falhas if any(f.startswith(a) for a in repro_nomes)}
-        falha_depois = {f for f in r1.falhas if any(f.startswith(a) for a in repro_nomes)}
-        c["causa_corrigida"] = (bool(falha_antes) and not falha_depois, "teste de reprodução falhava e agora passa" if falha_antes and not falha_depois
-                                else "o teste de reprodução continua falhando ou nunca falhou")
-        novos = sorted(set(r1.falhas) - set(r0.falhas))
+        so, sn = Sandbox({**base, **prop_t}), Sandbox({**novo, **prop_t})
+    except CaminhoProibido as e:                             # M6: reprovação explícita, nunca exceção
+        c["entradas_validas"] = (False, f"caminho proibido no sandbox: {e}")
+        return _fim(c, p, prova)
+    try:
+        esperadas = reproducao.excecoes_do_erro(p.erro_sanitizado)
+        corrigidos = set(p.correcao.arquivos)
+        r0 = reproducao.executar_junit(so, esperadas, corrigidos)
+        r1 = reproducao.executar_junit(sn, esperadas, corrigidos)
+        repro_nomes = set(p.teste_reproducao)
+        f_antes = [x for x in r0.casos if x.arquivo in repro_nomes and x.resultado != "passou"]
+        f_depois = [x for x in r1.casos if x.arquivo in repro_nomes and x.resultado != "passou"]
+        validas = [x for x in f_antes if x.valida]
+        invalidas = [f"{x.id}: {x.causa}" for x in f_antes if not x.valida]
+        prova["reproducao"] = {"antes": [(x.id, x.causa, x.valida) for x in f_antes], "depois": [x.id for x in f_depois]}
+        if r0.timeout or r1.timeout or r0.sem_execucao or r1.sem_execucao:
+            c["causa_corrigida"] = (False, "execução dos testes expirou ou não produziu resultado")
+        elif invalidas and not validas:
+            c["causa_corrigida"] = (False, f"o teste de reprodução quebra por motivo que não é o defeito: {invalidas[:2]}")
+        else:
+            c["causa_corrigida"] = (bool(validas) and not f_depois, "teste de reprodução falhava (asserção/exceção esperada) e agora passa"
+                                    if validas and not f_depois else "o teste de reprodução continua falhando ou nunca falhou")
+        falh0, falh1 = set(r0.falhas), set(r1.falhas)
+        novos = sorted(falh1 - falh0)
         c["sem_novos_erros"] = (not novos and r1.n_passou >= r0.n_passou, "ok" if not novos else f"novas falhas: {novos[:3]}")
-        # comportamento: casos dourados idênticos fora das mudanças esperadas
+        # comportamento: casos dourados idênticos fora das mudanças esperadas (um subprocesso por estado)
         if ent and ent.testes:
             nomes = set(ent.testes)
-            ind_antes = {f for f in r0.falhas if any(f.startswith(a) for a in nomes)}
-            ind_depois = {f for f in r1.falhas if any(f.startswith(a) for a in nomes)}
-            prova["resultado_testes_do_revisor"] = {"falhas_antes": sorted(ind_antes), "falhas_depois": sorted(ind_depois)}
-            c["testes_do_revisor_passam"] = (not ind_depois, "ok" if not ind_depois else f"testes próprios do revisor falham: {sorted(ind_depois)[:3]}")
-        mudou = []
-        for expr in (*p.casos_dourados, *(ent.casos_dourados if ent else ())):
-            if expr in p.correcao.mudancas_esperadas:
-                continue
-            if so.avaliar(expr) != sn.avaliar(expr):
-                mudou.append(expr)
+            ind0 = [x for x in r0.casos if x.arquivo in nomes and x.resultado != "passou"]
+            ind1 = [x for x in r1.casos if x.arquivo in nomes and x.resultado != "passou"]
+            quebrados = [f"{x.id}: {x.causa}" for x in ind0 if not x.valida and x.causa.startswith(("INVALIDA", "ERRO_DE_COLETA", "TESTE_PULADO"))]
+            prova["resultado_testes_do_revisor"] = {"falhas_antes": sorted(x.id for x in ind0), "falhas_depois": sorted(x.id for x in ind1),
+                                                    "causas_antes": {x.id: x.causa for x in ind0}}
+            c["testes_do_revisor_passam"] = (not ind1, "ok" if not ind1 else f"testes próprios do revisor falham: {sorted(x.id for x in ind1)[:3]}")
+            c["testes_do_revisor_nao_quebrados"] = (not quebrados, "ok" if not quebrados else
+                                                    f"teste do revisor falha no código anterior por importação/sintaxe/coleta, não pelo defeito: {quebrados[:2]}")
+            ref_ger = {**p.teste_reproducao, **{k: v for k, v in p.original.items() if _eh_teste(k)}}
+            copiadas = {(a, n) for a, t in ent.testes.items() for n in qualidade_teste.funcoes_copiadas(t, ref_ger)}
+            proprios = [x for x in ind0 if x.valida and (x.arquivo, x.nome.split("::")[-1]) not in copiadas]
+            c["revisor_reproduz_o_defeito"] = (bool(proprios) or not exigir_reprodutor,
+                                               "ok" if proprios else "nenhum teste PRÓPRIO do revisor (não copiado do gerador) falha no código anterior pela causa esperada")
+        exprs = [e for e in (*p.casos_dourados, *(ent.casos_dourados if ent else ())) if e not in p.correcao.mudancas_esperadas]
+        a0, a1 = reproducao.avaliar_lote(so, exprs), reproducao.avaliar_lote(sn, exprs)
+        mudou = [e for e in exprs if a0.get(e) != a1.get(e)]
         c["comportamento_preservado"] = (not mudou, "ok" if not mudou else f"comportamento mudou fora do esperado: {mudou[:3]}")
+        if capturar is not None:                               # uso de verificacao.py: reaproveita as execuções (sem rodar de novo)
+            capturar.update(antes=r0, depois=r1, esperadas=esperadas)
     finally:
         so.limpar(); sn.limpar()
     prova["sandboxes_novos"] = True                      # montados nesta chamada a partir do conteúdo, sem reaproveitar resultados do engenheiro
