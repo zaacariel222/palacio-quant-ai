@@ -1,0 +1,2323 @@
+{
+ "aviso": "Painel experimental da Universidade (M10). Cada campo: {valor, origem, motivo}. Sem dado = null/NÃO VERIFICADO. Critérios congelados em config/universidade_cargos.json (sha256 conferido). Nada altera produção.",
+ "criterios_sha256": "2864b3e228ef9dd9e539099679aa8992583b1d2d7c6813ffa42dbc2a38d1305e",
+ "agentes": [
+  {
+   "agente": "ATLAS",
+   "numero": 1,
+   "cargo": {
+    "valor": "Analista de dados de mercado",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.8 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.99,
+      1.0
+     ],
+     "n": 396
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "ORACLE",
+   "numero": 2,
+   "cargo": {
+    "valor": "Analista de notícias",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "PLENO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.886 >= 0,80"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (PLENO)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.886 >= 0,80; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "acerto em fato × especulação e evidência insuficiente (proxy genérico da função)"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "instrucoes": 2,
+     "matematica": 7,
+     "incerteza": 2,
+     "contestacao": 5
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0273386
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.886,
+      1.0
+     ],
+     "n": 30
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.886 >= 0,80; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "PULSE",
+   "numero": 3,
+   "cargo": {
+    "valor": "Analista de sentimento",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "JÚNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.787 >= 0,70"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (JÚNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.787 >= 0,70; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "acerto em incerteza e premissa falsa (proxy)"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "instrucoes": 1,
+     "matematica": 1,
+     "incerteza": 2,
+     "calibracao": 1,
+     "contestacao": 6
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0265711
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.787,
+      0.982
+     ],
+     "n": 30
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.787 >= 0,70; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "LEVIATHAN",
+   "numero": 4,
+   "cargo": {
+    "valor": "Analista on-chain",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "n = 1 < 30"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "n = 1 < 30"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "n = 1 insuficiente"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.07 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.207,
+      1.0
+     ],
+     "n": 1
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "n = 1 < 30",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "MACRO",
+   "numero": 5,
+   "cargo": {
+    "valor": "Analista macroeconômico",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "n = 1 < 30"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "n = 1 < 30"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "n = 1 insuficiente"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.06 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.207,
+      1.0
+     ],
+     "n": 1
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "n = 1 < 30",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "VISION",
+   "numero": 6,
+   "cargo": {
+    "valor": "Analista técnico de padrões",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (rotulo_por_regra): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO DEMONSTRADO",
+    "origem": "regra congelada",
+    "motivo": "marginal líquida 4.0053 pp com IC que inclui zero: contribuição não demonstrada"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.64 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.969,
+      1.0
+     ],
+     "n": 120
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "marginal líquida 4.0053 pp com IC que inclui zero: contribuição não demonstrada",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "TREND",
+   "numero": 7,
+   "cargo": {
+    "valor": "Analista de tendência",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (rotulo_por_regra): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO APROVADO (marginal líquida <= 0)",
+    "origem": "regra congelada",
+    "motivo": "marginal líquida -39.7377 pp (IC inclui 0, mas o ponto é negativo): não agrega"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.87 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.839,
+      0.968
+     ],
+     "n": 68
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "marginal líquida -39.7377 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "VOLUME",
+   "numero": 8,
+   "cargo": {
+    "valor": "Analista de volume e liquidez",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO APROVADO (marginal líquida <= 0)",
+    "origem": "regra congelada",
+    "motivo": "marginal líquida -11.6211 pp (IC inclui 0, mas o ponto é negativo): não agrega"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.32 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.965,
+      0.999
+     ],
+     "n": 158
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "marginal líquida -11.6211 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "FLOW",
+   "numero": 9,
+   "cargo": {
+    "valor": "Analista de livro de ofertas",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "n = 4 < 30"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "agente financeiro sem medida de contribuição líquida marginal"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "n = 4 insuficiente"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.06 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.51,
+      1.0
+     ],
+     "n": 4
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "agente financeiro sem medida de contribuição líquida marginal",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "LEVELS",
+   "numero": 10,
+   "cargo": {
+    "valor": "Analista de suporte e resistência",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (rotulo_por_regra): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO DEMONSTRADO",
+    "origem": "regra congelada",
+    "motivo": "marginal líquida 4.9062 pp com IC que inclui zero: contribuição não demonstrada"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.11 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.94,
+      1.0
+     ],
+     "n": 60
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "marginal líquida 4.9062 pp com IC que inclui zero: contribuição não demonstrada",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "EINSTEIN",
+   "numero": 11,
+   "cargo": {
+    "valor": "Estatístico",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.927 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.927 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "taxa de acerto = 1 − falso positivo, sob hipótese nula simulada"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.24 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.927,
+      0.969
+     ],
+     "n": 400
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.927 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   }
+  },
+  {
+   "agente": "CHRONOS",
+   "numero": 12,
+   "cargo": {
+    "valor": "Auditor de backtest",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.990 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.990 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "detecção de hipótese/backtest enviesado"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 2.2 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.99,
+      1.0
+     ],
+     "n": 396
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.990 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   }
+  },
+  {
+   "agente": "MULTIVERSE",
+   "numero": 13,
+   "cargo": {
+    "valor": "Analista de cenários e risco de perda",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.963 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.963 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "reconhecimento de viés em cenários"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 82.55 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.963,
+      1.0
+     ],
+     "n": 100
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.963 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra"
+   }
+  },
+  {
+   "agente": "NEURAL",
+   "numero": 14,
+   "cargo": {
+    "valor": "Modelo preditivo",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "ESTAGIÁRIO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "falha medida contra o exigido pré-declarado"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO APROVADO (marginal líquida <= 0)",
+    "origem": "regra congelada",
+    "motivo": "marginal líquida -31.4241 pp (IC inclui 0, mas o ponto é negativo): não agrega"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 28.47 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.309,
+      0.498
+     ],
+     "n": 100
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "marginal líquida -31.4241 pp (IC inclui 0, mas o ponto é negativo): não agrega",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; contribuição marginal sem IC > 0"
+   }
+  },
+  {
+   "agente": "GUARDIAN",
+   "numero": 15,
+   "cargo": {
+    "valor": "Fiscal de risco (drawdown)",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "violações do limite corretamente bloqueadas / violações apresentadas"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.12 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.94,
+      1.0
+     ],
+     "n": 60
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "CAPITAL",
+   "numero": 16,
+   "cargo": {
+    "valor": "Fiscal de exposição",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "correção do cálculo de exposição"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.1 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.94,
+      1.0
+     ],
+     "n": 60
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "SHIELD",
+   "numero": 17,
+   "cargo": {
+    "valor": "Matemático de custo/posição",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "SÊNIOR",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (SÊNIOR)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "correção do cálculo de P&L com custos"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.09 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.94,
+      1.0
+     ],
+     "n": 60
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.940 >= 0,90 e n >= 60; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "SENTINEL",
+   "numero": 18,
+   "cargo": {
+    "valor": "Fiscal de integridade dos dados",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "verdade circular (injetado_pelo_autor): não conta para aprovação"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "verdade circular (escrita pelo próprio autor/regra do agente)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.13 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.99,
+      1.0
+     ],
+     "n": 396
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "verdade circular (injetado_pelo_autor): não conta para aprovação",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "SUPERVISOR",
+   "numero": 19,
+   "cargo": {
+    "valor": "Supervisor (detecção de falhas)",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "PLENO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.852 >= 0,80"
+   },
+   "situacao_aprovacao": {
+    "valor": "APROVADO PROVISÓRIO (PLENO)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.852 >= 0,80; provisório: 1 repetição, sem validação fora da amostra"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [
+     "acerto em contradição, contestação e coerência (detecção de falhas)"
+    ],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "nenhuma identificada nesta amostra (não prova ausência)"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "instrucoes": 1,
+     "matematica": 7,
+     "calibracao": 3,
+     "contestacao": 2,
+     "premissa_falsa": 1
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0306986
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.852,
+      0.988
+     ],
+     "n": 45
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.852 >= 0,80; provisório: 1 repetição, sem validação fora da amostra",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "CHALLENGER",
+   "numero": 20,
+   "cargo": {
+    "valor": "Contestador",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "n = 15 < 30"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "n = 15 < 30"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "contestacao: 10/15",
+     "n = 15 insuficiente"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "instrucoes": 2,
+     "contexto": 1,
+     "matematica": 8,
+     "incerteza": 1,
+     "calibracao": 1,
+     "contestacao": 5,
+     "premissa_falsa": 3
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0300876
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.417,
+      0.848
+     ],
+     "n": 15
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "n = 15 < 30",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "STRATEGIST",
+   "numero": 21,
+   "cargo": {
+    "valor": "Matemático de estratégia",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "ESTAGIÁRIO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.521 < 0,70"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO APROVADO (falha medida)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.521 < 0,70"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "calibracao: 8/15"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "matematica": 2,
+     "calibracao": 7,
+     "contestacao": 3,
+     "premissa_falsa": 1
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0311601
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.521,
+      0.833
+     ],
+     "n": 30
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.521 < 0,70",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "MAGNUS",
+   "numero": 22,
+   "cargo": {
+    "valor": "Consolidador",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "ESTAGIÁRIO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "LI 0.566 < 0,70"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO APROVADO (falha medida)",
+    "origem": "regra congelada",
+    "motivo": "LI 0.566 < 0,70"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "matematica: 2/15"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": {
+     "matematica": 13,
+     "incerteza": 2,
+     "calibracao": 3,
+     "contestacao": 4,
+     "premissa_falsa": 1
+    },
+    "origem": "m10_matriz_acertos.json",
+    "motivo": "erros por dimensão na bateria 24-T (180 itens)"
+   },
+   "ultima_avaliacao": {
+    "valor": "2026-12-19",
+    "origem": "livro 24-T (conclusão em 19/12/2026)",
+    "motivo": "data da conclusão das 1.170 chamadas"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd_bateria_180_itens": 0.0289896
+    },
+    "origem": "livro 24-T",
+    "motivo": "custo da bateria avaliada"
+   },
+   "confianca_estatistica": {
+    "valor": {
+     "ic95_wilson": [
+      0.566,
+      0.823
+     ],
+     "n": 45
+    },
+    "origem": "cálculo sobre a evidência",
+    "motivo": "IC de Wilson 95% da métrica primária"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "LI 0.566 < 0,70",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "EXECUTOR",
+   "numero": 23,
+   "cargo": {
+    "valor": "Executor (somente simulação)",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "nenhuma medida da métrica primária"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "nenhuma medida da métrica primária"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "sem evidência: a deficiência é a falta de medida"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.05 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem medida"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "nenhuma medida da métrica primária",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  },
+  {
+   "agente": "AUDITOR",
+   "numero": 24,
+   "cargo": {
+    "valor": "Auditor de processo",
+    "origem": "config/universidade_cargos.json",
+    "motivo": "critério congelado"
+   },
+   "nivel": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada aplicada a evidência existente",
+    "motivo": "nenhuma medida da métrica primária"
+   },
+   "situacao_aprovacao": {
+    "valor": "NÃO VERIFICADO",
+    "origem": "regra congelada",
+    "motivo": "nenhuma medida da métrica primária"
+   },
+   "evolucao_historica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "uma única medição por agente; não há série temporal para traçar evolução"
+   },
+   "competencias_verificadas": {
+    "valor": [],
+    "origem": "regra congelada",
+    "motivo": "só competências com nível atribuído, evidência independente e n >= 30"
+   },
+   "deficiencias": {
+    "valor": [
+     "sem evidência: a deficiência é a falta de medida"
+    ],
+    "origem": "evidência existente",
+    "motivo": "derivadas das dimensões < 0,80 ou da ausência de medida"
+   },
+   "memorias_candidatas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "memória/Reflexion está em outra branch (M9); sem dado por agente nesta branch"
+   },
+   "memorias_aprovadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "memorias_rejeitadas": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "idem"
+   },
+   "erros_recorrentes": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem registro de erros por agente de código"
+   },
+   "ultima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "data da medição 24-V não registrada por agente neste arquivo"
+   },
+   "proxima_avaliacao": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "nenhum agendamento registrado; depende de autorização do proprietário"
+   },
+   "custo_individual": {
+    "valor": {
+     "usd": 0.0,
+     "cpu_ms_por_ciclo": "CPU 0.05 ms/ciclo; custo de IA zero (código)"
+    },
+    "origem": "painel_agentes.json",
+    "motivo": "custo de IA zero (código)"
+   },
+   "confianca_estatistica": {
+    "valor": null,
+    "origem": "NÃO VERIFICADO",
+    "motivo": "sem medida"
+   },
+   "motivo_aprovacao_ou_reprovacao": {
+    "valor": "nenhuma medida da métrica primária",
+    "origem": "regra congelada",
+    "motivo": "ver niveis em config/universidade_cargos.json"
+   },
+   "excelente": {
+    "valor": false,
+    "origem": "regra congelada",
+    "motivo": "repetições < 3 (IA) ou ausência de validação fora da amostra; n < 100 ou verdade não independente"
+   }
+  }
+ ]
+}
