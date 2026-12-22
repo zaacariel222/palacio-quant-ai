@@ -1,0 +1,65 @@
+{
+  "tipo": "registro_evidencia_gestor",
+  "versao": "1.0",
+  "autor": "Manu",
+  "data_registro_utc": "2026-12-22T11:37:00Z",
+  "data_registro_brt": "2026-12-22T08:37:00-03:00",
+  "classificacao_obrigatoria": "EVIDENCIA_PRODUZIDA_PELO_GESTOR — PENDENTE_DE_REPRODUCAO_INDEPENDENTE",
+  "aviso_epistemologico": "Estes resultados NAO constituem prova de rentabilidade nem estrategia aprovada. MFE/MAE descrevem trajetoria ex-post e nao garantem lucro capturavel por regra causal ex-ante.",
+  "fonte_informacao": "Diretriz do Mega Brain ([t13u], 22/12/2026 08:31 BRT — Missao 7)",
+  "base_reconstrucao_informada_pelo_gestor": {
+    "total_operacoes": 429,
+    "total_candles": 34272,
+    "total_arquivos_historicos": 76
+  },
+  "denominadores_verificados_em_OPERACOES_24K": {
+    "arquivo": "research/fase24/auditoria_24k/OPERACOES_24K.json",
+    "sha256": "74e090d82ca0df00074249f91e81b87b44a7a0fa5257c56cb1a79155122eba53",
+    "total_operacoes": 429,
+    "operacoes_perdedoras_resultado_liquido_menor_zero": 298,
+    "operacoes_vencedoras_resultado_liquido_maior_zero": 131,
+    "operacoes_encerradas_por_stop": 46,
+    "status_denominadores": "CONFIRMADA"
+  },
+  "resultados_informados_pelo_gestor": {
+    "operacoes_perdedoras": {
+      "total": 298,
+      "movimento_favoravel_bruto": {
+        "quantidade": 297,
+        "pct_sobre_298": 99.66
+      },
+      "preco_suficiente_para_superar_custos": {
+        "quantidade": 229,
+        "pct_sobre_298": 76.85
+      },
+      "fechamento_horario_acima_dos_custos": {
+        "quantidade": 168,
+        "pct_sobre_298": 56.38
+      }
+    },
+    "operacoes_em_stop": {
+      "total": 46,
+      "preco_favoravel_superior_aos_custos": {
+        "quantidade": 33,
+        "pct_sobre_46": 71.74
+      },
+      "fechamento_horario_acima_dos_custos": {
+        "quantidade": 19,
+        "pct_sobre_46": 41.3
+      }
+    },
+    "status_contagens_trajetoria": "EVIDENCIA_PRODUZIDA_PELO_GESTOR — PENDENTE_DE_REPRODUCAO_INDEPENDENTE"
+  },
+  "requisitos_para_reproducao_independente": [
+    "1. Distinguir pico ex-post (MFE) de regra causal ex-ante de saida, evitando vies de retrospectiva (look-ahead).",
+    "2. Verificar a definicao exata dos custos bidirecionais (taxa de entrada/saida, spread real observado e slippage de execucao).",
+    "3. Auditar a ambiguidade intrabar (ordem de high e low dentro da mesma vela 1h) e a convencao exata de abertura/fechamento na entrada e saida.",
+    "4. Conferir a cobertura temporal e origem exata dos 34.272 candles / 76 arquivos historicos (e disponibilizar o CSV de conferencia para recalculo independente).",
+    "5. Corrigir previamente o script calcular_mae_mfe.py do Grok (PEND-GRK-009), que atualmente retorna None em 100% das 429 operacoes reais."
+  ],
+  "situacao_demais_participantes": {
+    "Grok": "Publicou AUDITORIA_MAE_MFE_GESTOR.md (8ae186c) reconhecendo nao ter o arquivo Palacio_MAE_MFE_429.csv nem ter recalculado os numeros; seu script calcular_mae_mfe.py segue quebrado (PEND-GRK-009).",
+    "Claude": "Ainda nao publicou reproducao independente da trajetoria horaria das 429 operacoes.",
+    "Manu": "Confirmou os denominadores (429 totais, 298 perdedoras, 46 stops) em OPERACOES_24K.json e registrou formalmente a evidencia como pendente de reproducao independente."
+  }
+}

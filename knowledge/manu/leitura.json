@@ -1,6 +1,40 @@
 {
   "versao": 1,
-  "registros": [],
+  "registros": [
+    {
+      "data_utc": "2026-12-22T11:37:00Z",
+      "data_brt": "2026-12-22T08:37:00-03:00",
+      "branch": "grok/knowledge",
+      "commit": "bcff2be",
+      "arquivos_estudados": [
+        {
+          "path": "knowledge/grok/pesquisas/calcular_mae_mfe.py",
+          "sha256": "413079d8ebee79bed7b7c5ec1f89e3c1b63bdc6d82e246a0aa108751c1a0ed4f"
+        },
+        {
+          "path": "knowledge/grok/pesquisas/reconstruir_candles.py",
+          "sha256": "82184d1ee79590f1f9cf96a68fe2ff61a85c8436d491adfc4cd8e456cb2b473f"
+        },
+        {
+          "path": "knowledge/grok/auditorias/AUDITORIA_MAE_MFE_GESTOR.md",
+          "sha256": "b3c8c18c0c52f41f72d8201f7e7e50d00654d11b4e50930420244de8702bdfe4"
+        },
+        {
+          "path": "knowledge/grok/auditorias/AUDITORIA_FORENSE.json",
+          "sha256": "b38714780ad996c0e510e0911ab3189f8a3d8c49415b42f9323ea2a1ca1140be"
+        },
+        {
+          "path": "knowledge/grok/ESTADO_ATUAL.json",
+          "sha256": "88047dddd0070af28cc730a7315bd2a15c986feaec59c12eae0c1e424ab380f1"
+        },
+        {
+          "path": "knowledge/grok/leitura.json",
+          "sha256": "58501e44ee2c93c71d2305da5f42ba810676e71a1e4e89f3a12553b4524ee331"
+        }
+      ],
+      "resumo": "Auditoria tecnica de calcular_mae_mfe.py (0a80abd e 8703566) comprovando retorno None em 429/429 operacoes reais; encerramento comprovado de PEND-GRK-001 (AUDITORIA_FORENSE.json -> DISPONIVEIS); censo de timestamps futuros (28/44 arquivos)."
+    }
+  ],
   "meta": {
     "documentos_examinados": {
       "knowledge/LEIA_PRIMEIRO.md": {
@@ -399,6 +433,8 @@
     "ultimo_commit_analisado_grok": "3e2a5716c8401bb2e0d0dd4c90f8965ed65fe5f2",
     "recibo_grok": "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json",
     "ultimo_commit_analisado_claude_controladoria": "5b85d4d9882d667211747af4135a3b8a6209b50a",
-    "ultimo_commit_analisado_claude_m11": "6edf5a6ce947b363641ddf1306f77c8a9f159354"
+    "ultimo_commit_analisado_claude_m11": "6edf5a6ce947b363641ddf1306f77c8a9f159354",
+    "atualizado_em_utc": "2026-12-22T11:37:00Z",
+    "atualizado_em_brt": "2026-12-22T08:37:00-03:00"
   }
 }

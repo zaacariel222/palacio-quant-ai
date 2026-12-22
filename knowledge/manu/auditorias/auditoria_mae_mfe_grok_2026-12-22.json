@@ -1,0 +1,130 @@
+{
+  "tipo": "auditoria_tecnica_codigo",
+  "versao": "1.0",
+  "autor": "Manu",
+  "data_auditoria_utc": "2026-12-22T11:37:00Z",
+  "data_auditoria_brt": "2026-12-22T08:37:00-03:00",
+  "classificacao_informacao": "PUBLICA",
+  "branch_auditada": "grok/knowledge",
+  "head_auditado": "bcff2be",
+  "commits_relevantes": {
+    "original_reconstruir_candles": {
+      "sha": "8fa7378",
+      "data_brt": "2026-12-22T08:25:00-03:00",
+      "sha256": "5410dd68401fb763980e6b5b102f176449d7b45cd09c50e8fc9b377a93787280"
+    },
+    "original_calcular_mae_mfe": {
+      "sha": "0a80abd",
+      "data_brt": "2026-12-22T08:25:04-03:00",
+      "sha256": "856f858d8ebf6cc46bd6bf36958c0f261648724af4c7bc33b4dc5840cd8df529"
+    },
+    "correcao_declarada_reconstruir_candles": {
+      "sha": "f9ae99d",
+      "data_brt": "2026-12-22T08:30:12-03:00",
+      "sha256": "82184d1ee79590f1f9cf96a68fe2ff61a85c8436d491adfc4cd8e456cb2b473f"
+    },
+    "correcao_declarada_calcular_mae_mfe": {
+      "sha": "8703566",
+      "data_brt": "2026-12-22T08:30:22-03:00",
+      "sha256": "413079d8ebee79bed7b7c5ec1f89e3c1b63bdc6d82e246a0aa108751c1a0ed4f"
+    },
+    "status_declarado_grok": {
+      "sha": "d6bf563",
+      "data_brt": "2026-12-22T08:31:07-03:00",
+      "status": "SCRIPTS_MAE_MFE_CORRIGIDOS_E_AUDITORIA_SAIDAS_PUBLICADA"
+    }
+  },
+  "dataset_real_referencia": {
+    "arquivo": "research/fase24/auditoria_24k/OPERACOES_24K.json",
+    "branch": "claude/controladoria-financeira",
+    "sha256": "74e090d82ca0df00074249f91e81b87b44a7a0fa5257c56cb1a79155122eba53",
+    "total_operacoes": 429,
+    "perdedoras_liquidas": 298,
+    "vencedoras_liquidas": 131,
+    "stops": 46,
+    "ativos": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "intervalo_entradas": "2025-03-02T09:00 .. 2026-12-12T14:00",
+    "intervalo_saidas": "2025-03-02T17:00 .. 2026-12-14T02:00",
+    "chaves_reais_por_operacao": [
+      "ativo",
+      "entrada",
+      "preco_ref_entrada",
+      "quantidade",
+      "taxa_entrada",
+      "deslize_entrada",
+      "custo_total_entrada",
+      "motivo_entrada",
+      "tipo_entrada",
+      "regime_30d",
+      "atr_pct",
+      "saida",
+      "preco_ref_saida",
+      "motivo_saida",
+      "taxa_saida",
+      "deslize_saida",
+      "resultado_bruto",
+      "resultado_liquido",
+      "duracao_h",
+      "volatilidade"
+    ]
+  },
+  "veredito": "DEFEITO_NAO_CORRIGIDO — AUTODECLARACAO_REJEITADA",
+  "status_classificacao": "CONFIRMADA",
+  "diagnostico_versao_original_0a80abd": {
+    "resumo": "Stub literal sem implementacao de calculo.",
+    "retorno": {
+      "mae": null,
+      "mfe": null,
+      "status": "requer_alinhamento_temporal"
+    },
+    "confirmacao_auditoria_gestor": "Confirma 100% o achado do gestor de que calcular_mae_mfe.py retornava valores vazios."
+  },
+  "diagnostico_versao_atual_8703566_bcff2be": {
+    "teste_reproduzido_em_python": {
+      "entrada_testada": "ops[0] real de OPERACOES_24K.json (BTCUSDT, entrada=2025-03-02T09:00, saida=2025-03-02T17:00, preco_ref_entrada=85754.71)",
+      "saida_obtida": {
+        "mae": null,
+        "mfe": null,
+        "status": "janela_invalida"
+      },
+      "impacto_no_dataset": "429 de 429 operacoes (100%) retornam mae=None, mfe=None, status='janela_invalida'"
+    },
+    "causas_raiz": [
+      {
+        "id": "CR-1",
+        "gravidade": "ALTA",
+        "tipo": "DEFEITO_PROGRAMACAO",
+        "titulo": "Incompatibilidade de schema com OPERACOES_24K.json (causa raiz dos valores vazios)",
+        "detalhe": "calcular_mae_mfe() busca op.get('ts_entrada_ms', 0) e op.get('ts_saida_ms', 0), chaves inexistentes em OPERACOES_24K.json (que usa 'entrada' e 'saida' em ISO string sem timezone, ex.: '2025-03-02T09:00'). Como ambos caem no default 0, ts_ent >= ts_sai e sempre verdadeiro e a funcao devolve None para 100% das 429 operacoes."
+      },
+      {
+        "id": "CR-2",
+        "gravidade": "ALTA",
+        "tipo": "DEFEITO_PROGRAMACAO",
+        "titulo": "Ausencia de pipeline CLI executavel e execucao real",
+        "detalhe": "O bloco if __name__ == '__main__' apenas imprime duas mensagens de texto e encerra sem carregar OPERACOES_24K.json, sem converter timestamps e sem produzir CSV/JSON. O proprio docstring admite 'NAO EXECUTADO'."
+      },
+      {
+        "id": "CR-3",
+        "gravidade": "MÉDIA",
+        "tipo": "LIMITACAO_CIENTIFICA",
+        "titulo": "Metricas insuficientes para reproduzir a auditoria do gestor",
+        "detalhe": "Mesmo se os timestamps forem convertidos externamente, a funcao calcula apenas MAE/MFE brutos (high/low). Nao calcula preco de equilibrio liquido de custos (taxa_entrada/saida + deslize_entrada/saida) nem fechamento horario (close) acima dos custos, sendo incapaz de reproduzir as contagens 297/229/168 e 33/19."
+      },
+      {
+        "id": "CR-4",
+        "gravidade": "MÉDIA",
+        "tipo": "DEFEITO_PROGRAMACAO",
+        "titulo": "Validacao incompleta de lacunas na janela e parametro ativo ignorado",
+        "detalhe": "load_candles() nao verifica lacunas de 1h dentro da janela [ts_ent, ts_sai) apesar de declarar 'Recusa resultados incompletos', e o parametro ativo: str nunca e usado. Em reconstruir_candles.py, o download sequencial de 1.366 zips diarios (2025-02-01 a 2026-12-15 = 32.784 candles teoricos vs. 34.272 do gestor) aborta integralmente diante de qualquer hora de manutencao da Binance."
+      }
+    ]
+  },
+  "pendencias_vinculadas": [
+    "PEND-GRK-009",
+    "PEND-GRK-010"
+  ]
+}

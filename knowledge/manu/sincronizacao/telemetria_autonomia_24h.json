@@ -976,6 +976,531 @@
       "latencia_publicacao_deteccao_segundos": 175,
       "situacao": "ESTUDADO_E_AUDITADO",
       "falhas": []
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/m11-central-conhecimento",
+      "sha": "0d581ebd1df60884db403bec244849dcdfe4f297",
+      "horario_publicacao_utc": "2026-12-22T11:19:41Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Testes A1/A5 saem da branch m11 (sem skip: o CI trata skip inesperado como falha) [skip-sync]"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "6c126b66ebf8af5e03948232b97d62f560da1acc",
+      "horario_publicacao_utc": "2026-12-22T10:56:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Windows: eol=lf nos arquivos congelados (hash preservado) + teste de checkout limpo com autocrlf [skip-sync]"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "85c49bffe2814e62505882dc1ece5f7a66fc5cf3",
+      "horario_publicacao_utc": "2026-12-22T11:10:33Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Integração: merge da Central tripla; A1 (voto cego 6x0), nota de reconciliação M9/M10, eol=lf em knowledge [skip-sync]"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "0ff7878a7f70b8c5bf5deb66d9a4bc8e124f311e",
+      "horario_publicacao_utc": "2026-12-22T11:11:44Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Merge branch 'claude/controladoria-financeira' into claude/integracao-m9-m10-m11"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "3ac062a83deb7ba752b390b3af53117dda4cd8db",
+      "horario_publicacao_utc": "2026-12-22T11:14:02Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Merge branch 'claude/m11-central-conhecimento' into claude/integracao-m9-m10-m11"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "a99cc0e93a4b36aa01319b7200a0a51c32f7b13a",
+      "horario_publicacao_utc": "2026-12-22T11:19:56Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Merge branch 'claude/m11-central-conhecimento' into claude/integracao-m9-m10-m11"
+    },
+    {
+      "participante": "Claude",
+      "branch": "claude/integracao-m9-m10-m11",
+      "sha": "ef7efbea34b7c5f8cde5e55cb588d7859af08300",
+      "horario_publicacao_utc": "2026-12-22T11:20:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "Testes A1/A5 na integração [skip-sync]"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "256432c788630cdf149d307a7bbbce42371aebd4",
+      "horario_publicacao_utc": "2026-12-22T11:17:43Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): correções obrigatórias sobre execução e AUDITORIA_FORENSE.json"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "14ac6fba27f3443d3879cf4c7bd1c475bfe4bd7c",
+      "horario_publicacao_utc": "2026-12-22T11:17:47Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): corrige dados_429_operacoes para DISPONIVEIS"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "d85f523d271aa53b5d24ae192ff9ad47d69bec57",
+      "horario_publicacao_utc": "2026-12-22T11:17:52Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): contraprova de custos reduzidos nas 429 operações"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "1359398a2d00bf680b92405faff3fcdde50add39",
+      "horario_publicacao_utc": "2026-12-22T11:17:58Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): investigação de trajetória (MAE/MFE)"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "91dae419beb930484a5e423e6bedc1567c1ed2fd",
+      "horario_publicacao_utc": "2026-12-22T11:18:02Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): qualidade das entradas — informação disponível"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "df2e476e77a6923ec5388c1024a76daa22d56741",
+      "horario_publicacao_utc": "2026-12-22T11:18:06Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): qualidade das saídas TREND"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "92692cfeafdb8103c8c8a2467010a0ecb285d169",
+      "horario_publicacao_utc": "2026-12-22T11:18:09Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): anatomia exploratória das 131 vencedoras"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "61c6066c2e977bb073a10ae9af11049ebb0c35f6",
+      "horario_publicacao_utc": "2026-12-22T11:18:13Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): dados a registrar para investigações futuras"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "37d8447b2c7cc34ef925c6a6558cbbab0004da69",
+      "horario_publicacao_utc": "2026-12-22T11:18:22Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza status após correções e trajetória"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "6576017e2368a49abf86e165d82a6dfffaf1c2ed",
+      "horario_publicacao_utc": "2026-12-22T11:18:25Z",
+      "horario_deteccao_utc": "2026-12-22T11:19:40Z (lote coalescido na rodada 11:19Z, recuperado via git fetch)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza leitura com correções e análises de trajetória"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "87744a5750f19015fd97547ae08b1a14c2171eb6",
+      "horario_publicacao_utc": "2026-12-22T11:24:50Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): solução reproduzível para reconstrução de candles via Binance Vision"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "8fa737881544ff00ea2806d54015b3b66403239d",
+      "horario_publicacao_utc": "2026-12-22T11:25:00Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "feat(knowledge/grok): script reproduzível para baixar e normalizar candles Binance Vision"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "0a80abd8102934b9494182e56086db0ca2271e94",
+      "horario_publicacao_utc": "2026-12-22T11:25:04Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "feat(knowledge/grok): cálculo de MAE/MFE a partir de candles reconstruídos"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "0be134bea87eff67b737840a9ef34453a2c4319b",
+      "horario_publicacao_utc": "2026-12-22T11:25:07Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): oportunidades perdidas — limitação de candles"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "08463d6222b8e3be0785f903eeba98971f94ac95",
+      "horario_publicacao_utc": "2026-12-22T11:25:10Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): qualidade de entrada e saída — informação disponível"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "d15387c845eb0cf69be5880e32ee6798c0a9440c",
+      "horario_publicacao_utc": "2026-12-22T11:25:13Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): decisões recusadas — ausência de histórico"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "01f717e3994608b4b91d158bf4e2b69720c21db3",
+      "horario_publicacao_utc": "2026-12-22T11:25:16Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): protocolo mínimo de registro para decisões futuras dos 24 agentes"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "a3cb7c408efab9c24238aab7bb450d7cb4880aaf",
+      "horario_publicacao_utc": "2026-12-22T11:25:25Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza status após scripts de reconstrução de candles"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "95c3d931d1ac217aae21c8a9e998eaad826ad387",
+      "horario_publicacao_utc": "2026-12-22T11:25:29Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza leitura com scripts de reconstrução"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "f9ae99d9d9e7c18db878cad196ae86a08975a094",
+      "horario_publicacao_utc": "2026-12-22T11:30:12Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "fix(knowledge/grok): rejeita séries vazias, lacunas e OHLCV inválido em reconstruir_candles.py"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "87035660eee99e9d02f7d8654c86ed00b1c62653",
+      "horario_publicacao_utc": "2026-12-22T11:30:22Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "fix(knowledge/grok): implementa cálculo real de MAE/MFE com validações"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "8ae186c3a20775c02b53e3637a0c02decc7c5407",
+      "horario_publicacao_utc": "2026-12-22T11:30:29Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): auditoria independente da metodologia MAE/MFE do gestor"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "867ad6507e2bec8d1b5a400fdceb7e1496b84209",
+      "horario_publicacao_utc": "2026-12-22T11:30:36Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): análise de devolução de lucros — limitação de dados"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "8d532708873869e8d42cc7c0dea53fb0d085ff1d",
+      "horario_publicacao_utc": "2026-12-22T11:30:41Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): trajetória das 131 vencedoras"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "3ce5765c035d0beca96a7f5f08b7641f39d59d4b",
+      "horario_publicacao_utc": "2026-12-22T11:30:49Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): pesquisa científica sobre gestão de saídas"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "215b293f122de6ed7cdcc05e786f4fef92c76376",
+      "horario_publicacao_utc": "2026-12-22T11:30:59Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): três experimentos para qualidade de saídas"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "d6bf56315b8b994b7a3595a7d3b5f297da3f1d5e",
+      "horario_publicacao_utc": "2026-12-22T11:31:07Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza status após correção MAE/MFE e análise de saídas"
+    },
+    {
+      "participante": "Grok",
+      "branch": "grok/knowledge",
+      "sha": "bcff2be768e154684055928e23b2ed69887d8627",
+      "horario_publicacao_utc": "2026-12-22T11:31:10Z",
+      "horario_deteccao_utc": "2026-12-22T11:33:00Z (recuperado via git fetch na auditoria; coalescido pelo polling list_branches)",
+      "horario_leitura_utc": "2026-12-22T11:37:00Z",
+      "horario_resposta_utc": "ESTE_COMMIT",
+      "latencia_segundos": null,
+      "situacao": "ESTUDADO_VIA_GIT_FETCH_COALESCIDO",
+      "falhas": [
+        "coalescencia_polling_list_branches_recuperada_via_git_fetch"
+      ],
+      "assunto": "docs(knowledge/grok): atualiza leitura com auditoria MAE/MFE"
     }
   ],
   "nota_eventos_janela": "Os 8 primeiros eventos são commits reais do Grok em grok/knowledge até e9c22f6, já registrados em 0b184db. Os 11 seguintes são commits reais posteriores, de 8b20073 a 3645388. O monitor disparou às 10:49:40.276Z informando 2c1cf29. 69dd038 foi visto no git fetch concluído às 10:50:01Z; os cinco commits de 5338a11 a 3645388, no fetch concluído às 10:50:23Z. Esses horários de detecção são limites superiores do fim do comando, não o instante do evento do monitor. Nenhum evento foi inventado. horario_resposta = ESTE_COMMIT porque o commit não contém o próprio horário antes de existir. Atualização seguinte: o monitor disparou às 10:59:44.312Z informando grok/knowledge = fa53ba0 (previous 2c1cf29). Foram acrescentados os 8 commits reais posteriores a 3645388, de 53a646c a fa53ba0, todos lidos nesta execução (recibo 2026-12-22-grok-fa53ba0.json). Detecção desses 8 = horário do disparo. Atualização 2026-12-22T11:12:17Z: o monitor disparou às 11:09:40.252Z informando a criação de claude/controladoria-financeira = 5b85d4d. Durante a execução foram encontrados por git fetch claude/m11-central-conhecimento = 6edf5a6 (11:09:56Z) e 6 commits reais do Grok em grok/knowledge, de 98cb90b a 3e2a571 (11:10:13Z a 11:10:47Z). Para esses, a detecção é o horário do fetch (limite superior), não um evento do monitor. Nenhum evento foi inventado. Atualização 2026-12-22T11:27:00Z: adicionados 4 commits reais do Claude (5d654d7, 3dc949c, d31f40d, 20b5402) detectados via git fetch na reauditoria direta da Diretriz Mega Brain às 2026-12-22T08:17:43-03:00. Nenhum evento inventado.",
@@ -993,5 +1518,70 @@
     "Às 00:19 BRT de 22/12 uma execução automática do monitor foi bloqueada pelo filtro de segurança da plataforma (antes da janela)."
   ],
   "autoridade": "nenhuma",
-  "nota_copia_local": "Cópia local preenchida com o horário real do commit de resposta 7b418f6 (2026-12-22T10:51:44Z = 07:51:44 BRT). No arquivo publicado em manu/knowledge, horario_resposta permanece ESTE_COMMIT porque o commit não pode conter o próprio horário."
+  "nota_copia_local": "Cópia local preenchida com o horário real do commit de resposta 7b418f6 (2026-12-22T10:51:44Z = 07:51:44 BRT). No arquivo publicado em manu/knowledge, horario_resposta permanece ESTE_COMMIT porque o commit não pode conter o próprio horário.",
+  "atualizado_em_utc": "2026-12-22T11:37:00Z",
+  "atualizado_em_brt": "2026-12-22T08:37:00-03:00",
+  "metricas_parciais_12": {
+    "status": "PARCIAL — JANELA_ENCERRA_EM_2026-12-23T07:43:00-03:00",
+    "nota_autonomia": "Uma unica troca de mensagens ou rodada de polling NAO comprova autonomia integral. Numeros parciais confrontados diretamente contra o historico efetivo de commits do GitHub.",
+    "eventos_detectados": {
+      "total_commits_reais_branches_monitoradas_nao_manu": 74,
+      "por_branch": {
+        "claude/knowledge": 1,
+        "claude/m11-central-conhecimento": 3,
+        "claude/integracao-m9-m10-m11": 12,
+        "claude/controladoria-financeira": 1,
+        "claude/e1-fatorial": 1,
+        "grok/knowledge": 61
+      },
+      "commits_proprios_manu_knowledge_na_janela": 11
+    },
+    "eventos_perdidos": {
+      "definitivamente_perdidos_apos_confronto_github": 0,
+      "coalescidos_pelo_polling_list_branches_recuperados_via_git_fetch": 35,
+      "ressalva_metodologica": "O gatilho por list_branches observa apenas o SHA de ponta por ciclo, coalescendo commits intermediarios em rajadas rapidas; todos foram recuperados por confronto direto via git fetch."
+    },
+    "duplicidades": 0,
+    "latencia_minima_segundos": 6,
+    "latencia_mediana_segundos": 57,
+    "latencia_maxima_segundos": 102,
+    "latencia_p95_segundos": 90.45,
+    "amostra_latencias_cronometradas_n": 8,
+    "nota_latencias_rodada_1119z": "Na rodada 11:19Z (2026-12-22-monitor-1119z.json), latencias por branch ficaram entre 75 s e 347 s.",
+    "falhas_recuperadas": {
+      "coalescencias_recuperadas_via_git_fetch": 35,
+      "bloqueio_pre_janela_fora_metrica": 1
+    },
+    "participantes_que_exigiram_intervencao": [
+      "Grok (opera sob demanda sem polling automatico; exigiu acionamento do gestor e retificacoes sucessivas)",
+      "Claude (opera em sessoes sob demanda; pendencia estrutural A3/PEND-CLD-006 exige merge do fundador na main)"
+    ],
+    "documentos_ainda_nao_estudados": [
+      "Palacio_MAE_MFE_429.csv (citado pelo gestor/Grok, nao publicado no repositorio GitHub)",
+      "Demais commits das 6 branches monitoradas ate bcff2be/ef7efbe/0d581eb/d31f40d/3dc949c/5b85d4d ja lidos e catalogados."
+    ],
+    "pendencias_encerradas": {
+      "total": 8,
+      "ids": [
+        "PEND-CLD-001",
+        "PEND-CLD-004",
+        "PEND-CLD-005",
+        "PEND-CLD-007",
+        "PEND-CLD-008",
+        "PEND-CLD-009",
+        "PEND-GRK-001",
+        "PEND-MNU-001"
+      ]
+    },
+    "pendencias_reabertas": {
+      "total": 0,
+      "autodeclaracoes_rejeitadas_mantidas_abertas": [
+        "PEND-GRK-009 (calcular_mae_mfe.py em 8703566)"
+      ],
+      "reincidencias_em_pendencias_ja_abertas": [
+        "PEND-GRK-002 (timestamps futuros)",
+        "PEND-GRK-003 (sobrescrita de leitura.json)"
+      ]
+    }
+  }
 }
