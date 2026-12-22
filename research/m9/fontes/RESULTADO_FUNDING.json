@@ -1,0 +1,54 @@
+{
+ "estado": "ok",
+ "n_treino": 828,
+ "n_teste": 1032,
+ "eventos_treino": 117,
+ "eventos_teste": 198,
+ "taxa_evento_teste": 0.1919,
+ "hipoteses": {
+  "abs_z": {
+   "auc_baseline_vol": 0.6706,
+   "auc_com_funding": 0.6699,
+   "dif": -0.0007,
+   "ic95_bloco_semanal": [
+    -0.0036,
+    0.0016
+   ],
+   "p_bootstrap": 0.5133,
+   "p_holm": 0.7013,
+   "veredito": "MELHORA_NAO_DEMONSTRADA"
+  },
+  "z_assinado": {
+   "auc_baseline_vol": 0.6706,
+   "auc_com_funding": 0.6487,
+   "dif": -0.0219,
+   "ic95_bloco_semanal": [
+    -0.0441,
+    0.0018
+   ],
+   "p_bootstrap": 0.0693,
+   "p_holm": 0.208,
+   "veredito": "MELHORA_NAO_DEMONSTRADA"
+  },
+  "nivel_funding": {
+   "auc_baseline_vol": 0.6706,
+   "auc_com_funding": 0.6541,
+   "dif": -0.0165,
+   "ic95_bloco_semanal": [
+    -0.0519,
+    0.0165
+   ],
+   "p_bootstrap": 0.3507,
+   "p_holm": 0.7013,
+   "veredito": "MELHORA_NAO_DEMONSTRADA"
+  }
+ },
+ "rotulo": "EXPLORATÓRIO: um ativo, janela já conhecida, 3 hipóteses com Holm, eventos sobrepostos tratados por bootstrap em blocos semanais",
+ "qualidade": {
+  "eventos_funding": 1965,
+  "primeiro": 1740787200000,
+  "ultimo": 1797350400002,
+  "lacunas_em_velas": 0,
+  "linhas_montadas": 1860
+ }
+}
