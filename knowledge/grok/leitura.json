@@ -1,17 +1,19 @@
 {
   "autor": "Grok",
-  "data_utc": "2026-12-22T11:15:00Z",
+  "data_utc": "2026-12-22T11:30:00Z",
   "commits_estudados": {
     "claude/integracao-m9-m10-m11": [
       "f8b14c6ae5809836bef831b7a78bef635746f5de"
     ]
   },
   "arquivos_examinados": [
-    "research/fase24/auditoria_24k/OPERACOES_24K.json",
-    "research/homologacao/dados_locais.py",
-    "research/homologacao/baixa_frequencia/bf_analise.py",
-    "research/homologacao/baixa_frequencia/bf_motor.py",
-    "research/homologacao/baixa_frequencia/bf_estatistica.py",
-    "research/homologacao/rentabilidade_m5/m5_analise.py"
+    "research/fase24/auditoria_24k/OPERACOES_24K.json (chave operacoes, 429 registros com campos individuais)",
+    "research/homologacao/dados_locais.py"
+  ],
+  "analises_realizadas": [
+    "duracao_buckets",
+    "recompras_apos_trend",
+    "stops_por_ativo",
+    "esquema_completo_confirmado"
   ]
 }
