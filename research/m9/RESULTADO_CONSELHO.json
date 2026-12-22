@@ -1,0 +1,163 @@
+{
+ "rotulo": "LABORATÓRIO sobre respostas gravadas (24-T, 1 repetição, modelo único); nenhuma IA chamada",
+ "n_itens": 165,
+ "acuracia": {
+  "individual_media": 0.9071,
+  "melhor_individual_escolhido_depois_de_ver": 0.9394,
+  "voto_simples": 0.9576,
+  "voto+supervisor": 0.9636,
+  "voto+calculadora": 0.9758,
+  "conselho_completo": 0.9818,
+  "deterministico": 0.9394
+ },
+ "ic95_conselho": [
+  0.9479,
+  0.9938
+ ],
+ "ic95_voto": [
+  0.915,
+  0.9793
+ ],
+ "diferencas_pareadas": {
+  "conselho_vs_voto": {
+   "dif": 0.0242,
+   "ic95": [
+    0.0008,
+    0.0477
+   ],
+   "ganha": 4,
+   "perde": 0,
+   "p_mcnemar": 0.125
+  },
+  "voto+supervisor_vs_voto": {
+   "dif": 0.0061,
+   "ic95": [
+    -0.0058,
+    0.0179
+   ],
+   "ganha": 1,
+   "perde": 0,
+   "p_mcnemar": 1.0
+  },
+  "calculadora_vs_voto": {
+   "dif": 0.0182,
+   "ic95": [
+    -0.0022,
+    0.0386
+   ],
+   "ganha": 3,
+   "perde": 0,
+   "p_mcnemar": 0.25
+  },
+  "conselho_vs_deterministico": {
+   "dif": 0.0424,
+   "ic95": [
+    0.0117,
+    0.0732
+   ],
+   "ganha": 7,
+   "perde": 0,
+   "p_mcnemar": 0.0156
+  },
+  "voto_vs_deterministico": {
+   "dif": 0.0182,
+   "ic95": [
+    -0.0173,
+    0.0537
+   ],
+   "ganha": 6,
+   "perde": 3,
+   "p_mcnemar": 0.5078
+  },
+  "voto_vs_individual_medio": 0.0505
+ },
+ "chamadas": {
+  "individual": 165,
+  "voto_simples": 990,
+  "conselho_completo": 1066,
+  "deterministico": 0
+ },
+ "custo_estimado_usd": {
+  "individual": 0.0267,
+  "voto_simples": 0.1603,
+  "conselho_completo": 0.1726,
+  "deterministico": 0.0
+ },
+ "concordancia": {
+  "unanimes": 127,
+  "fracao_unanime": 0.77,
+  "itens_com_divergencia": 38,
+  "phi_medio_entre_erros": 0.359,
+  "n_efetivo_opinioes_independentes": 2.15
+ },
+ "maioria_errou_mas_alguem_acertou": 5,
+ "por_dimensao": {
+  "calibracao": {
+   "n": 15,
+   "voto": 0.933,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "coerencia": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "contestacao": {
+   "n": 15,
+   "voto": 0.733,
+   "conselho": 0.8,
+   "deterministico": 0.333
+  },
+  "contexto": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "contradicao": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "evidencia_insuficiente": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "fato_vs_especulacao": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "incerteza": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "matematica": {
+   "n": 15,
+   "voto": 0.867,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "memoria": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  },
+  "premissa_falsa": {
+   "n": 15,
+   "voto": 1.0,
+   "conselho": 1.0,
+   "deterministico": 1.0
+  }
+ },
+ "itens_decididos_pela_calculadora": 32
+}

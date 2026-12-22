@@ -1,0 +1,177 @@
+{
+ "nome": "M9 A-F (separado do piloto A/E congelado)",
+ "config": {
+  "agentes": [
+   "MAGNUS",
+   "CHALLENGER",
+   "ORACLE",
+   "SUPERVISOR",
+   "PULSE",
+   "STRATEGIST"
+  ],
+  "n_treino": 40,
+  "n_validacao": 30,
+  "n_final_por_agente": 72,
+  "licoes_por_agente": 3,
+  "tokens_memoria_max": 400,
+  "max_tokens_saida": 700,
+  "delta_alvo": 0.1,
+  "psi_assumido": 0.2,
+  "poder": 0.8,
+  "modelo": "claude-haiku-5-5",
+  "metrica_primaria": "acerto por item, pareado, partição final",
+  "n_final_total": 432,
+  "justificativa_n": "n_pooled=419 para delta=0,10, psi=0,20, alpha=0,0125, poder 80%, DEFF=1,9 (ver tabela_amostra); 72 x 6 = 432",
+  "blocos": "agente|tag (cluster bootstrap)",
+  "holdout_prospectivo": "NÃO USADO",
+  "chamadas_pagas_nesta_fase": 0
+ },
+ "variantes": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "comparacoes_primarias": [
+  [
+   "C",
+   "A"
+  ],
+  [
+   "C",
+   "B"
+  ],
+  [
+   "E",
+   "C"
+  ],
+  [
+   "E",
+   "D"
+  ]
+ ],
+ "correcao": "Holm sobre 4",
+ "criterio_de_melhoria": "diferença pareada >= 0,05 E p de Holm < 0,05 na partição final; senão NÃO demonstrado",
+ "metricas": [
+  "acerto",
+  "reincidência (erro em tags com erro no treino)",
+  "calibração (Brier)",
+  "contestação (CHALLENGER)",
+  "generalização (controle fora da família)",
+  "alucinação (controle sem dado)",
+  "custo por resposta correta",
+  "novos erros (A certo, variante errado)"
+ ],
+ "itens_sha256": "5fccd7ca88523c9a50ef21b7a0cca12875c2c1f784693e62c1b9b35c6beffd33",
+ "arquivos_sha256": {
+  "src/palacio/evolucao/ev_exercicios.py": "b0c6faf48963b793f38652f63e093e5d0e020749833ed3c64269130aae5cdf23",
+  "src/palacio/evolucao/ev_experimento.py": "c2578415c7ae5807f38890af7b74d9b05ffa267853b76ce8a8dee024773484d6"
+ },
+ "tabela_amostra": {
+  "deff": 1.9,
+  "premissas": "ICC=0,10 e blocos de 10 itens (PREMISSA, não medida); psi = discordância entre variantes (PREMISSA); poder 80%; delta absoluto",
+  "alpha_primario_holm_4": 0.0125,
+  "alpha_por_agente_24_testes": 0.0020833333333333333,
+  "linhas": [
+   {
+    "delta": 0.05,
+    "psi": 0.1,
+    "n_pooled_4_primarias": 843,
+    "n_por_agente_se_confirmar_cada_agente": 1162,
+    "n_sem_correcao_nem_deff": 312
+   },
+   {
+    "delta": 0.05,
+    "psi": 0.2,
+    "n_pooled_4_primarias": 1690,
+    "n_por_agente_se_confirmar_cada_agente": 2330,
+    "n_sem_correcao_nem_deff": 626
+   },
+   {
+    "delta": 0.05,
+    "psi": 0.3,
+    "n_pooled_4_primarias": 2538,
+    "n_por_agente_se_confirmar_cada_agente": 3497,
+    "n_sem_correcao_nem_deff": 940
+   },
+   {
+    "delta": 0.1,
+    "psi": 0.1,
+    "n_pooled_4_primarias": 207,
+    "n_por_agente_se_confirmar_cada_agente": 286,
+    "n_sem_correcao_nem_deff": 77
+   },
+   {
+    "delta": 0.1,
+    "psi": 0.2,
+    "n_pooled_4_primarias": 419,
+    "n_por_agente_se_confirmar_cada_agente": 578,
+    "n_sem_correcao_nem_deff": 155
+   },
+   {
+    "delta": 0.1,
+    "psi": 0.3,
+    "n_pooled_4_primarias": 631,
+    "n_por_agente_se_confirmar_cada_agente": 870,
+    "n_sem_correcao_nem_deff": 234
+   },
+   {
+    "delta": 0.15,
+    "psi": 0.1,
+    "n_pooled_4_primarias": 89,
+    "n_por_agente_se_confirmar_cada_agente": 124,
+    "n_sem_correcao_nem_deff": 33
+   },
+   {
+    "delta": 0.15,
+    "psi": 0.2,
+    "n_pooled_4_primarias": 183,
+    "n_por_agente_se_confirmar_cada_agente": 254,
+    "n_sem_correcao_nem_deff": 68
+   },
+   {
+    "delta": 0.15,
+    "psi": 0.3,
+    "n_pooled_4_primarias": 278,
+    "n_por_agente_se_confirmar_cada_agente": 383,
+    "n_sem_correcao_nem_deff": 103
+   }
+  ]
+ },
+ "orcamento": {
+  "rotulo": "ESTIMADO (tokens medidos no livro real; produção e margem são premissas)",
+  "chamadas_total": 3498,
+  "custo_esperado_usd": 0.6385,
+  "custo_pior_caso_usd": 2.0342,
+  "parcela_diaria_usd": 0.31,
+  "dias_esperado": 3,
+  "dias_pior_caso": 7,
+  "folga_mensal_usd": 2.3,
+  "cabe_no_mes_esperado": true,
+  "cabe_no_mes_pior_caso": true,
+  "meses_pior_caso_se_nao_couber": null,
+  "avaliar_6_agentes_uma_vez": {
+   "chamadas": 432,
+   "custo_esperado_usd": 0.0674,
+   "custo_pior_caso_usd": 0.2374,
+   "referencia_medida": "bateria real 24-T: 1.240 chamadas cobradas = US$ 0,1934 (uso devolvido pela API)"
+  }
+ },
+ "manutencao_mensal": {
+  "rotulo": "ESTIMADO",
+  "premissas": {
+   "n_regressao_por_agente": 60,
+   "licoes_novas_por_agente_mes": 4,
+   "n_validacao": 30
+  },
+  "custo_mensal_esperado_usd": 0.3305,
+  "custo_mensal_pior_caso_usd": 1.0581,
+  "folga_mensal_apos_producao_usd": 2.3,
+  "cabe_esperado": true,
+  "cabe_pior_caso": true
+ },
+ "holdout_e_dados_prospectivos": "NÃO USADOS",
+ "chamadas_pagas": 0
+}
