@@ -1,0 +1,629 @@
+{
+ "alfa_holm_primeiro_passo": 0.0125,
+ "contrastes": {
+  "P1": {
+   "acc0": 0.61,
+   "cenarios": [
+    {
+     "D": 0.2,
+     "delta": 0.1,
+     "discordancia": "D_moderada",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 168,
+      "itens_com_3_agentes": 101,
+      "pares_efetivos_exato": 168
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 229,
+      "itens_com_3_agentes": 138,
+      "pares_efetivos_exato": 229
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.685,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.472
+    },
+    {
+     "D": 0.3,
+     "delta": 0.1,
+     "discordancia": "D_alta",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 249,
+      "itens_com_3_agentes": 150,
+      "pares_efetivos_exato": 249
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 344,
+      "itens_com_3_agentes": 207,
+      "pares_efetivos_exato": 344
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.505,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.295
+    },
+    {
+     "D": 0.3,
+     "delta": 0.2,
+     "discordancia": "D_moderada",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 61,
+      "itens_com_3_agentes": 37,
+      "pares_efetivos_exato": 61
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 84,
+      "itens_com_3_agentes": 51,
+      "pares_efetivos_exato": 84
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.992,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.969
+    },
+    {
+     "D": 0.4,
+     "delta": 0.2,
+     "discordancia": "D_alta",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 84,
+      "itens_com_3_agentes": 51,
+      "pares_efetivos_exato": 84
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 114,
+      "itens_com_3_agentes": 69,
+      "pares_efetivos_exato": 114
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.956,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.872
+    },
+    {
+     "D": 0.4,
+     "delta": 0.3,
+     "discordancia": "D_moderada",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 36,
+      "itens_com_3_agentes": 22,
+      "pares_efetivos_exato": 36
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 49,
+      "itens_com_3_agentes": 30,
+      "pares_efetivos_exato": 49
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 1.0
+    },
+    {
+     "D": 0.48,
+     "delta": 0.3,
+     "discordancia": "D_alta",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 44,
+      "itens_com_3_agentes": 27,
+      "pares_efetivos_exato": 44
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 60,
+      "itens_com_3_agentes": 36,
+      "pares_efetivos_exato": 60
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.997
+    }
+   ],
+   "n_pares_efetivos_do_desenho_principal": 133,
+   "nota": "ordem dos campos, mesmas 30 palavras"
+  },
+  "P2": {
+   "acc0": 0.61,
+   "cenarios": [
+    {
+     "D": 0.2,
+     "delta": 0.1,
+     "discordancia": "D_moderada",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 168,
+      "itens_com_3_agentes": 101,
+      "pares_efetivos_exato": 168
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 229,
+      "itens_com_3_agentes": 138,
+      "pares_efetivos_exato": 229
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.685,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.472
+    },
+    {
+     "D": 0.3,
+     "delta": 0.1,
+     "discordancia": "D_alta",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 249,
+      "itens_com_3_agentes": 150,
+      "pares_efetivos_exato": 249
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 344,
+      "itens_com_3_agentes": 207,
+      "pares_efetivos_exato": 344
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.505,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.295
+    },
+    {
+     "D": 0.3,
+     "delta": 0.2,
+     "discordancia": "D_moderada",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 61,
+      "itens_com_3_agentes": 37,
+      "pares_efetivos_exato": 61
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 84,
+      "itens_com_3_agentes": 51,
+      "pares_efetivos_exato": 84
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.992,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.969
+    },
+    {
+     "D": 0.4,
+     "delta": 0.2,
+     "discordancia": "D_alta",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 84,
+      "itens_com_3_agentes": 51,
+      "pares_efetivos_exato": 84
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 114,
+      "itens_com_3_agentes": 69,
+      "pares_efetivos_exato": 114
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.956,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.872
+    },
+    {
+     "D": 0.4,
+     "delta": 0.3,
+     "discordancia": "D_moderada",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 36,
+      "itens_com_3_agentes": 22,
+      "pares_efetivos_exato": 36
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 49,
+      "itens_com_3_agentes": 30,
+      "pares_efetivos_exato": 49
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 1.0
+    },
+    {
+     "D": 0.48,
+     "delta": 0.3,
+     "discordancia": "D_alta",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 44,
+      "itens_com_3_agentes": 27,
+      "pares_efetivos_exato": 44
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 60,
+      "itens_com_3_agentes": 36,
+      "pares_efetivos_exato": 60
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.997
+    }
+   ],
+   "n_pares_efetivos_do_desenho_principal": 133,
+   "nota": "ferramenta disponivel, sem mandar usar"
+  },
+  "P3": {
+   "acc0": 0.8,
+   "cenarios": [
+    {
+     "D": 0.13,
+     "delta": 0.03,
+     "discordancia": "D_moderada",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 1185,
+      "itens_com_3_agentes": 711,
+      "pares_efetivos_exato": 1185
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 1657,
+      "itens_com_3_agentes": 995,
+      "pares_efetivos_exato": 1657
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.109,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.035
+    },
+    {
+     "D": 0.23,
+     "delta": 0.03,
+     "discordancia": "D_alta",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 2064,
+      "itens_com_3_agentes": 1239,
+      "pares_efetivos_exato": 2064
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 2902,
+      "itens_com_3_agentes": 1742,
+      "pares_efetivos_exato": 2902
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.077,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.024
+    },
+    {
+     "D": 0.16,
+     "delta": 0.06,
+     "discordancia": "D_moderada",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 368,
+      "itens_com_3_agentes": 221,
+      "pares_efetivos_exato": 368
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 514,
+      "itens_com_3_agentes": 309,
+      "pares_efetivos_exato": 514
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.33,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.16
+    },
+    {
+     "D": 0.26,
+     "delta": 0.06,
+     "discordancia": "D_alta",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 592,
+      "itens_com_3_agentes": 356,
+      "pares_efetivos_exato": 592
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 828,
+      "itens_com_3_agentes": 497,
+      "pares_efetivos_exato": 828
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.217,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.093
+    },
+    {
+     "D": 0.2,
+     "delta": 0.1,
+     "discordancia": "D_moderada",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 168,
+      "itens_com_3_agentes": 101,
+      "pares_efetivos_exato": 168
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 229,
+      "itens_com_3_agentes": 138,
+      "pares_efetivos_exato": 229
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.685,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.472
+    },
+    {
+     "D": 0.3,
+     "delta": 0.1,
+     "discordancia": "D_alta",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 249,
+      "itens_com_3_agentes": 150,
+      "pares_efetivos_exato": 249
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 344,
+      "itens_com_3_agentes": 207,
+      "pares_efetivos_exato": 344
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.505,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.295
+    }
+   ],
+   "n_pares_efetivos_do_desenho_principal": 133,
+   "nota": "instrucao dado que a ferramenta existe (base ja alta: teto)"
+  },
+  "P4": {
+   "acc0": 0.61,
+   "cenarios": [
+    {
+     "D": 0.25,
+     "delta": 0.15,
+     "discordancia": "D_moderada",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 92,
+      "itens_com_3_agentes": 56,
+      "pares_efetivos_exato": 92
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 127,
+      "itens_com_3_agentes": 77,
+      "pares_efetivos_exato": 127
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.933,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.828
+    },
+    {
+     "D": 0.35,
+     "delta": 0.15,
+     "discordancia": "D_alta",
+     "efeito": "pessimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 129,
+      "itens_com_3_agentes": 78,
+      "pares_efetivos_exato": 129
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 179,
+      "itens_com_3_agentes": 108,
+      "pares_efetivos_exato": 179
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.816,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.631
+    },
+    {
+     "D": 0.35,
+     "delta": 0.25,
+     "discordancia": "D_moderada",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 45,
+      "itens_com_3_agentes": 27,
+      "pares_efetivos_exato": 45
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 62,
+      "itens_com_3_agentes": 38,
+      "pares_efetivos_exato": 62
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.999,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.997
+    },
+    {
+     "D": 0.45,
+     "delta": 0.25,
+     "discordancia": "D_alta",
+     "efeito": "central",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 60,
+      "itens_com_3_agentes": 36,
+      "pares_efetivos_exato": 60
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 82,
+      "itens_com_3_agentes": 50,
+      "pares_efetivos_exato": 82
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 0.993,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 0.97
+    },
+    {
+     "D": 0.43,
+     "delta": 0.35,
+     "discordancia": "D_moderada",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 27,
+      "itens_com_3_agentes": 17,
+      "pares_efetivos_exato": 27
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 38,
+      "itens_com_3_agentes": 23,
+      "pares_efetivos_exato": 38
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 1.0
+    },
+    {
+     "D": 0.43,
+     "delta": 0.35,
+     "discordancia": "D_alta",
+     "efeito": "otimista",
+     "n_para_80pct_alfa_0_05": {
+      "itens_com_1_agente": 27,
+      "itens_com_3_agentes": 17,
+      "pares_efetivos_exato": 27
+     },
+     "n_para_80pct_alfa_holm": {
+      "itens_com_1_agente": 38,
+      "itens_com_3_agentes": 23,
+      "pares_efetivos_exato": 38
+     },
+     "poder_exato_alfa_0_05_com_80_itens_x_3_agentes": 1.0,
+     "poder_exato_alfa_holm_com_80_itens_x_3_agentes": 1.0
+    }
+   ],
+   "n_pares_efetivos_do_desenho_principal": 133,
+   "nota": "pacote inteiro contra o original (pergunta do E1 M10)"
+  }
+ },
+ "custos": {
+  "E1_original_A_vs_pacote": {
+   "agentes": 3,
+   "bracos": [
+    "A",
+    "F"
+   ],
+   "chamadas_esperadas": 459,
+   "chamadas_max": 612,
+   "custo_esperado_usd": 0.0881,
+   "custo_max_usd": 0.1685,
+   "itens": 51,
+   "pares_item_agente": 153
+  },
+  "PILOTO_A_B_C_F": {
+   "agentes": 1,
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "chamadas_esperadas": 144,
+   "chamadas_max": 192,
+   "custo_esperado_usd": 0.0261,
+   "custo_max_usd": 0.0525,
+   "itens": 24,
+   "pares_item_agente": 24
+  },
+  "PRINCIPAL_COMPLETO_6_BRACOS": {
+   "agentes": 3,
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "BC",
+    "D",
+    "F"
+   ],
+   "chamadas_esperadas": 2400,
+   "chamadas_max": 3360,
+   "custo_esperado_usd": 0.4439,
+   "custo_max_usd": 0.8522,
+   "itens": 80,
+   "pares_item_agente": 240
+  },
+  "PRINCIPAL_FATORIAL_2x2_A_B_C_BC": {
+   "agentes": 3,
+   "bracos": [
+    "A",
+    "B",
+    "C",
+    "BC"
+   ],
+   "chamadas_esperadas": 1440,
+   "chamadas_max": 1920,
+   "custo_esperado_usd": 0.2452,
+   "custo_max_usd": 0.5212,
+   "itens": 80,
+   "pares_item_agente": 240
+  }
+ },
+ "deff": 1.8,
+ "icc": 0.4,
+ "interacao": {
+  "D_assumida": 0.4,
+  "alfa": 0.05,
+  "itens_1_agente_por_efeito": {
+   "0.1": 628,
+   "0.2": 157,
+   "0.3": 70,
+   "0.4": 40
+  },
+  "itens_3_agentes_por_efeito": {
+   "0.1": 377,
+   "0.2": 95,
+   "0.3": 42,
+   "0.4": 24
+  },
+  "metodo": "aproximacao normal (NAO exata); o desenho principal (80 itens x 3 agentes) detecta interacao >= ~0,22 com poder 80% (alfa 0,05, sem multiplicidade); tratar I1 como exploratorio",
+  "poder": 0.8
+ },
+ "metodo": "E1 fatorial: tamanho de amostra, poder e custo (sem API, sem tabelas inventadas: tudo calculado aqui a partir de premissas DECLARADAS).",
+ "piloto": {
+  "acerto_base_assumido_MAGNUS": 0.47,
+  "ic95_clopper_pearson_da_discordancia_D_[lo,hi,meia_largura]": {
+   "0.2": [
+    0.071,
+    0.422,
+    0.175
+   ],
+   "0.4": [
+    0.221,
+    0.634,
+    0.206
+   ],
+   "0.6": [
+    0.366,
+    0.779,
+    0.206
+   ]
+  },
+  "leitura": "24 itens detectam so efeitos grandes (>= ~0,30 com D ~ 0,5: poder ~ 0,5-0,8); estimam D com meia-largura ~ 0,2; servem para tokens, chamadas, falhas de formato/ferramenta e para checar se A cai perto de 0,47 em itens novos. NAO decidem hipoteses.",
+  "pares": 24,
+  "poder_mcnemar_exato_alfa_0_05": {
+   "delta=0.15, D=0.3": 0.144,
+   "delta=0.25, D=0.4": 0.381,
+   "delta=0.3, D=0.5": 0.457,
+   "delta=0.4, D=0.5": 0.799
+  },
+  "prob_de_ver_ao_menos_1_falha_de_ferramenta_em_n_itens": {
+   "taxa_real=0.05": 0.708,
+   "taxa_real=0.1": 0.92,
+   "taxa_real=0.2": 0.995
+  }
+ },
+ "premissa": "efeitos sao hipoteses; so acc0 = 0,61 (55/90 dos 3 agentes) e 0,47 (MAGNUS 14/30) vem da 24-T",
+ "verificacao_simulada": [
+  {
+   "acc0": 0.61,
+   "agentes": 3,
+   "alfa": 0.0125,
+   "cenario": "P1 central D_moderada",
+   "delta": 0.2,
+   "itens": 80,
+   "n_sim": 600,
+   "poder_aprox_exato_n_efetivo": 0.969,
+   "poder_simulado_permutacao_por_item": 0.9783333333333334,
+   "q": 0.25,
+   "r": 0.05
+  },
+  {
+   "acc0": 0.61,
+   "agentes": 3,
+   "alfa": 0.0125,
+   "cenario": "P2 central D_alta",
+   "delta": 0.2,
+   "itens": 80,
+   "n_sim": 600,
+   "poder_aprox_exato_n_efetivo": 0.872,
+   "poder_simulado_permutacao_por_item": 0.8783333333333333,
+   "q": 0.3,
+   "r": 0.1
+  },
+  {
+   "acc0": 0.61,
+   "agentes": 3,
+   "alfa": 0.0125,
+   "cenario": "P4 central D_moderada",
+   "delta": 0.25,
+   "itens": 80,
+   "n_sim": 600,
+   "poder_aprox_exato_n_efetivo": 0.997,
+   "poder_simulado_permutacao_por_item": 0.9983333333333333,
+   "q": 0.3,
+   "r": 0.05
+  },
+  {
+   "alfa": 0.0125,
+   "cenario": "tamanho sob H0 (q = r = 0,10)",
+   "n_sim": 600,
+   "taxa_de_rejeicao_simulada": 0.008333333333333333
+  }
+ ]
+}
