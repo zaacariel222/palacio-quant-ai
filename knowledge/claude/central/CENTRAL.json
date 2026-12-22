@@ -1,33 +1,161 @@
 {
-  "desatualizadas": [],
+  "desatualizadas": [
+    {
+      "commits_a_frente": 16,
+      "head_atual": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "quem": "claude",
+      "sobre": "manu",
+      "ultimo_estudado": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+    },
+    {
+      "commits_a_frente": 42,
+      "head_atual": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "quem": "claude",
+      "sobre": "grok",
+      "ultimo_estudado": "fa53ba0fde361203faac7092d8c646d63c7f6241"
+    },
+    {
+      "commits_a_frente": 1,
+      "head_atual": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "quem": "manu",
+      "sobre": "claude",
+      "ultimo_estudado": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708"
+    },
+    {
+      "commits_a_frente": 42,
+      "head_atual": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "quem": "manu",
+      "sobre": "grok",
+      "ultimo_estudado": "fa53ba0fde361203faac7092d8c646d63c7f6241"
+    }
+  ],
   "divergencias": [],
   "documentos": {
     "knowledge/claude/ESTADO_ATUAL.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
-      "indexado": true,
-      "lido_por": {
-        "grok": "nao_registrada",
-        "manu": "comprovada"
-      },
-      "sha256": "121372296a3b00dec2b50f7dac05dd83c832cd1759680305c5a0d9ad02c3453f"
-    },
-    "knowledge/claude/leitura.json": {
-      "autor": "claude",
-      "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
         "manu": "desatualizada"
       },
-      "sha256": "b7142695b83986dafc175c4692e1943e9dca579a25159cf0a1d72b7d180b6faf"
+      "sha256": "a24d3ab205aed9de62f4cf2444604bf3ed95a327febfdc435f1a820f87695f3d"
+    },
+    "knowledge/claude/autonomia/EVENTOS.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "0d48cf78652419851f56f4b3e1031d1bcc757dfdee4b1cae36114d34bb1f4498"
+    },
+    "knowledge/claude/autonomia/RESUMO.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "b72871f70c923047dc4823b2cfa2b8eda4c5d93c25e036775949dc67a0be3bcc"
+    },
+    "knowledge/claude/central/ATUALIZACAO_PARA_GROK.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "a080094c833bbe269bd13f3bc9ed0f8618a8d973d3637806109da42e9425b0e7"
+    },
+    "knowledge/claude/central/ATUALIZACAO_PARA_MANU.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "comprovada"
+      },
+      "sha256": "c045aec9580a343cc7c373edccb093ddc69aa9cca21031150ee6adb0704c6846"
+    },
+    "knowledge/claude/central/CENTRAL.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "c7117925c7e855b79ef0131d98238956c45cb128c1526905a756fbd8a882297b"
+    },
+    "knowledge/claude/central/MEMORIA_CANONICA.json": {
+      "autor": "claude",
+      "classe": "documentacao_rotina",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "d2b6f34e6d6bd7c553e353dd2fad400c1ab6699302fddfbac8b2f59f53cba926"
+    },
+    "knowledge/claude/leitura.json": {
+      "autor": "claude",
+      "classe": "relevante",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "desatualizada"
+      },
+      "sha256": "93321c5f2de148ffd3cac1b2b421ed728dc1ee184a5ac3419eebf4cc9937748f"
+    },
+    "knowledge/claude/recibos/leitura-grok-a093c8ab5ae29545ac2e58ac824e4b63fc9db720.json": {
+      "autor": "claude",
+      "classe": "relevante",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "17e20942f0cf3d163bd00181c73db29b61d8e0d9fffd0ad602e7467624674d60"
+    },
+    "knowledge/claude/recibos/leitura-grok-e9c22f6c691fe6ef27c9aa1addc08df0fe1367e9.json": {
+      "autor": "claude",
+      "classe": "relevante",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "4e72fb6c86d8e4390f1caa0d8943661518ca89eb35b497c77823f3f2d0aff622"
+    },
+    "knowledge/claude/recibos/leitura-grok-fa53ba0fde361203faac7092d8c646d63c7f6241.json": {
+      "autor": "claude",
+      "classe": "relevante",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "abc4549cb8489cd772c8e054da68037d3ea62e01b3ba6fc6df8a371de6115b92"
     },
     "knowledge/claude/recibos/leitura-manu-4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -35,10 +163,21 @@
       },
       "sha256": "a03423f2247e0cf945378a3a820c2daec71f2372c8c238e8a2809cba1b9fa380"
     },
+    "knowledge/claude/recibos/leitura-manu-4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0.json": {
+      "autor": "claude",
+      "classe": "relevante",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
+      "indexado": true,
+      "lido_por": {
+        "grok": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "885d355bd4186fd24a1d013307ec4d1da87d0c173d434ae67ecaa6000feccb6d"
+    },
     "knowledge/claude/recibos/leitura-manu-820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -49,7 +188,7 @@
     "knowledge/claude/recibos/leitura-manu-cea406b5013e60cdd99aca9098b922f944d5b9d2.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -60,7 +199,7 @@
     "knowledge/claude/respostas/INDICE.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -71,7 +210,7 @@
     "knowledge/claude/respostas/para-manu__4d925c09fc18102fc9ab7f2bab2b216dae8ed545.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -82,7 +221,7 @@
     "knowledge/claude/respostas/para-manu__820bc5e3d112b8fa3426aa35390b1c00aaa3b21c.json": {
       "autor": "claude",
       "classe": "relevante",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
@@ -93,87 +232,164 @@
     "knowledge/claude/sincronizacao.json": {
       "autor": "claude",
       "classe": "saida_gerada",
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "indexado": true,
       "lido_por": {
         "grok": "nao_registrada",
-        "manu": "nao_registrada"
+        "manu": "comprovada"
       },
-      "sha256": "b40875901e085ddedd4f2034a65639b98622ecaa2ffe5ad97b4937b68b19b09f"
+      "sha256": "00c97959e6c88d18342913a1dc46fec39ce3061881934d48f4ee4190ebd2dfea"
     },
     "knowledge/grok/ESTADO_ATUAL.json": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
-        "manu": "comprovada"
+        "claude": "desatualizada",
+        "manu": "desatualizada"
       },
-      "sha256": "477544e3261ac3d88b3a9f252dbd27b36a6db2f9bcc0c1bb4a47c98c5527ee75"
+      "sha256": "e3e785ed6974ba3299dc78882c4de045e2635844a80a30821e9cb928d8fe945d"
     },
     "knowledge/grok/PROCEDIMENTO_INICIALIZACAO.md": {
       "autor": "grok",
       "classe": "documentacao_rotina",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "nao_registrada"
       },
       "sha256": "fe554ee1f389fb397d9b3f7c1ed120c05cda250963a6c03a9b9aa63083efa791"
     },
-    "knowledge/grok/auditorias/AUDITORIA_FORENSE.json": {
+    "knowledge/grok/auditorias/ANATOMIA_VENCEDORAS.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
-      "indexado": true,
-      "lido_por": {
-        "claude": "nao_registrada",
-        "manu": "comprovada"
-      },
-      "sha256": "9e6ae6b490f65997e40e8ad19f179edd2ed668531689359d32e5df1f9dd93d30"
-    },
-    "knowledge/grok/auditorias/AUDITORIA_FORENSE.md": {
-      "autor": "grok",
-      "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
-      "indexado": true,
-      "lido_por": {
-        "claude": "nao_registrada",
-        "manu": "comprovada"
-      },
-      "sha256": "d6ab37ed6eba197ee665d7976f57973a198e68ee133736844e8ad6721d2e6233"
-    },
-    "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md": {
-      "autor": "grok",
-      "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "nao_registrada"
       },
+      "sha256": "c702d25febf80800fe0dcbc1f76f706427a33a9fe608feafcbfd1d7a77eef5a6"
+    },
+    "knowledge/grok/auditorias/AUDITORIA_FORENSE.json": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "desatualizada",
+        "manu": "desatualizada"
+      },
+      "sha256": "b38714780ad996c0e510e0911ab3189f8a3d8c49415b42f9323ea2a1ca1140be"
+    },
+    "knowledge/grok/auditorias/AUDITORIA_FORENSE.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "comprovada"
+      },
+      "sha256": "d6ab37ed6eba197ee665d7976f57973a198e68ee133736844e8ad6721d2e6233"
+    },
+    "knowledge/grok/auditorias/AUDITORIA_MAE_MFE_GESTOR.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "b3c8c18c0c52f41f72d8201f7e7e50d00654d11b4e50930420244de8702bdfe4"
+    },
+    "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "nao_registrada"
+      },
       "sha256": "18e7541b1dca46ab33f20c9db6e3be93a0b9dfe66ef427f5e2aa3a37b1564dc1"
+    },
+    "knowledge/grok/auditorias/AUDITORIA_RECALCULO_MAE_MFE.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "0e5d1d60ce9ad672930a83928765415a80b33af518d0fb48fa970e03aa0abd1e"
     },
     "knowledge/grok/auditorias/AUTOPSIA_429.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "comprovada"
+      },
+      "sha256": "3c2d8ce36f4a15d5ab11dfdf0abd5b6f9a7128b6b243f08a120f9c3c20a2da2b"
+    },
+    "knowledge/grok/auditorias/CONTRAPROVA_CUSTOS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "20e770b7deda9a80686e2dc7a93e1887062f0e1daf1b60ee60365ffa12260f26"
+    },
+    "knowledge/grok/auditorias/CUSTOS_EXECUCAO.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "comprovada"
       },
-      "sha256": "3c2d8ce36f4a15d5ab11dfdf0abd5b6f9a7128b6b243f08a120f9c3c20a2da2b"
+      "sha256": "b76bd880060e50899e366eda3ad80cc08a9223cef24208ecaeacc5774907917e"
+    },
+    "knowledge/grok/auditorias/DECISOES_RECUSADAS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "c45714ca0c3c8ec35ee6e27b5fb8d00e2dc8a240a9b43558782e376ba351a9c7"
+    },
+    "knowledge/grok/auditorias/DEVOLUCAO_LUCROS_168.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "81764fe0eabfdf5a380420b4b76bdd7d0de1916f76a466ce7abeab3aed84a18b"
     },
     "knowledge/grok/auditorias/DURACAO_OPERACOES.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "20adc01e0ae52fd7fb6295894b16ae344c1d558a5b0d7fedbf1c0af6dbd9f216"
@@ -181,21 +397,98 @@
     "knowledge/grok/auditorias/ETH_STOPS.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "comprovada"
+      },
+      "sha256": "5f4ec650a673431cf0a7b625a983642356444731def08924c48c10f56d5c20c2"
+    },
+    "knowledge/grok/auditorias/MICROESTRUTURA.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "comprovada"
       },
-      "sha256": "5f4ec650a673431cf0a7b625a983642356444731def08924c48c10f56d5c20c2"
+      "sha256": "a72bf1fe8789515fbe48c55454bdc610258bf4ea6db092d1d0d28a718205d1af"
+    },
+    "knowledge/grok/auditorias/OPORTUNIDADES_PERDIDAS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "8eae8e788ad91d47a048f6134302c26ab45ab94bc0716628aadd9bf59b6f6f36"
+    },
+    "knowledge/grok/auditorias/PESQUISA_CIENTIFICA_SAIDAS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "85d54a2a5c6e629d1b1f30f6c19990300c167012f8a642d339ae52d9e834709e"
+    },
+    "knowledge/grok/auditorias/QUALIDADE_ENTRADAS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "e349bac30d0be364acdce72b0ccc841a0fedf74ae8a8c7cec869dd5a4b501e14"
+    },
+    "knowledge/grok/auditorias/QUALIDADE_ENTRADA_SAIDA.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "23a19a880ffdebe12cde9e2ffcbbceac3e8f01b7411d1b7aab04582d2600edae"
+    },
+    "knowledge/grok/auditorias/QUALIDADE_SAIDAS.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "b0a30f37a25c793d89bd43fb47c2934bca10b50dc42457b8ce57ce543874fc67"
+    },
+    "knowledge/grok/auditorias/RECALCULO_MAE_MFE.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "b818b116be88de4a565802f296600c50b1875692b03ca04243aba30b488fc865"
     },
     "knowledge/grok/auditorias/RECOMPRAS_TREND.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "c9454ea3d95fde3e03808305021d10b1936fa778839193b5e8bf71632ea736b2"
@@ -203,10 +496,10 @@
     "knowledge/grok/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "nao_registrada"
       },
       "sha256": "e861f3360b3a7ed32d39125c2afc9e7dc4ac523db0eec338c98b27e7fc6be76d"
@@ -214,10 +507,10 @@
     "knowledge/grok/auditorias/RELATORIO_INICIAL.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "nao_registrada"
       },
       "sha256": "16a45b93fab5479a5c913d10945fa35b23921159f81daad6a9470e1461e854a5"
@@ -225,10 +518,10 @@
     "knowledge/grok/auditorias/RETIFICACAO_02.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "624cb99d13ec7aa6b4139618955f2c9a3c0f0882d315eafd5ad7465758aefa78"
@@ -236,10 +529,10 @@
     "knowledge/grok/auditorias/RETIFICACAO_FORENSE.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "e0e3d96ceb3112cb0bc7163a7b140d33473ff683bfd58eb0f9f0a7665a633dd9"
@@ -247,21 +540,32 @@
     "knowledge/grok/auditorias/RETIFICACAO_H-20261221-02.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "1b931a5a3fc21533d1d197ff541868b430143d985fa009a9e2a29ecaf66a253b"
+    },
+    "knowledge/grok/auditorias/RETIFICACAO_MICROESTRUTURA.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "nao_registrada"
       },
-      "sha256": "1b931a5a3fc21533d1d197ff541868b430143d985fa009a9e2a29ecaf66a253b"
+      "sha256": "ea4208dc920e0225960db30c35659c089b5b8638c3acbb891c508175b9560a13"
     },
     "knowledge/grok/auditorias/SOBREVIVENCIA.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "f821c8aa0f776a3a730e5bff54cb04292cc88161242d5a525bfbe934523d0880"
@@ -269,43 +573,98 @@
     "knowledge/grok/auditorias/STOPS_46.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "b3dc6f4d03939b33e68879bc204f275c16ce5bdb166dfeb44d181ec90e21604d"
     },
-    "knowledge/grok/auditorias/TREND_349.md": {
+    "knowledge/grok/auditorias/TRAJETORIA_OPERACOES.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "81a037b3ae26bd896dddccb56dcecc0ecbb64123ad5e7939d9a266cb8f6d5060"
+    },
+    "knowledge/grok/auditorias/TRAJETORIA_VENCEDORAS_131.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "4d1cd102dede88f3034217a1805a7afb4460df183faed80b634547b1ba8bace0"
+    },
+    "knowledge/grok/auditorias/TREND_349.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "e590ab38ed53f109c3d424b82a6b802af77431a41da2e676694ebd8f8c5fc9e8"
     },
+    "knowledge/grok/auditorias/mae_mfe_chatgpt/RESULTADO_429.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "25ad03a758e056ffa745e183b53fe7faf97e8b86577aa8a7a75c6bd24810c940"
+    },
     "knowledge/grok/leitura.json": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "desatualizada",
+        "manu": "desatualizada"
+      },
+      "sha256": "9f9b3ab932cfec0cd8696ca127f8466bc703b95504e68ac6fd4df18e71880e02"
+    },
+    "knowledge/grok/pesquisas/DADOS_MICROESTRUTURA.json": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "comprovada"
       },
-      "sha256": "68be2054260db67d438d499bc0defde6edb7be1ce20e9c8023e85c75fb7c4279"
+      "sha256": "969695cb36d3e0e9eba0dc87c2d63f11fa8669a433cbc354b8403b14e4be15b4"
+    },
+    "knowledge/grok/pesquisas/DADOS_NECESSARIOS.json": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "9f2ad6868968e2c8b118d411a9209580757a97a162653614a5a26f65a1a41cd8"
     },
     "knowledge/grok/pesquisas/HIPOTESES_INEDITAS.json": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "7521a0f0180cf9759316e52474caf9b440f39b7fc3b7d0f2dcfc9249eee5769b"
@@ -313,21 +672,65 @@
     "knowledge/grok/pesquisas/INVENTARIO.json": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "a3c8e9f818cb222b997158097f38f1023b7faa51e175dcbc7bea5e32a7e72398"
+    },
+    "knowledge/grok/pesquisas/PROTOCOLO_EXPERIMENTAL_SAIDAS.json": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "manu": "nao_registrada"
       },
-      "sha256": "a3c8e9f818cb222b997158097f38f1023b7faa51e175dcbc7bea5e32a7e72398"
+      "sha256": "1c4b6045a1e62c44a9fe0525c340c8f9563c86e1b8f0bccec158d3f125f74e07"
+    },
+    "knowledge/grok/pesquisas/PROTOCOLO_REGISTRO_24_AGENTES.json": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "710e39456f6ae161aafec6e7fa768d4bf1c4c76b94f319a49498e32a9ba55f94"
+    },
+    "knowledge/grok/pesquisas/RECONSTRUCAO_CANDLES.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "nao_registrada"
+      },
+      "sha256": "7b8fc046dde51e968cf71d9655a2db84ab3b81e0cd53516c6b50a274e685252f"
+    },
+    "knowledge/grok/pesquisas/SIMULADOR_EXECUCAO.md": {
+      "autor": "grok",
+      "classe": "relevante",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "manu": "comprovada"
+      },
+      "sha256": "4b82ffc753706a59d6355d127e4741c169157b40656cbe4e67815b4be3365dec"
     },
     "knowledge/grok/pesquisas/VIABILIDADE_ECONOMICA.md": {
       "autor": "grok",
       "classe": "relevante",
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "manu": "comprovada"
       },
       "sha256": "aaf572739c074082682b06e5fcd74126ad8c479de5f8b5dc0aa26b491bebe710"
@@ -335,18 +738,139 @@
     "knowledge/manu/ESTADO_ATUAL.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "desatualizada",
         "grok": "nao_registrada"
       },
-      "sha256": "290467f3e9314c024bc401e957bc858277a10a4c484787d5390d6299b00a2bcd"
+      "sha256": "62ae50ab57e345c3e9400a8b0bd0b691e6d4f8b754bf523b9a1cdce5e43d80cc"
+    },
+    "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "0c5d1b34429b25fda4d22cfb5f0acd707e90eafbca799d3805372640091fc425"
+    },
+    "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "bdf352625e83b91c2112b4797068beee3111c047ad5697283958f51ecfebf5c7"
+    },
+    "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "10bd46c2258bd8123daeabcf96cd2dcaf690955cad39cb485c2cd0a2010cabe1"
+    },
+    "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "be45e289a19a91617f586b420e3f3b56735d8545ca71e45fcb3c4a026ad4a9bd"
+    },
+    "knowledge/manu/auditorias/auditoria_mae_mfe_grok_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "5f8f74c25ade6e4d0d2e06f249918ef147269f45ad68051a28eaed7fa17c7122"
+    },
+    "knowledge/manu/auditorias/auditoria_mae_mfe_grok_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "2bf3804db6496b8bf4031ef4b6a1bd48faf52b5b4309767da7380d388f95024a"
+    },
+    "knowledge/manu/auditorias/auditoria_privacidade_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "7a0b33c3d53078a875b4b5c4656786a764ca556289bbd2d3554c41dba6918ec1"
+    },
+    "knowledge/manu/auditorias/auditoria_privacidade_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "73bd1a2b359ff78510a180f52a49436633c423d8aae321c3c885f6eaff007433"
+    },
+    "knowledge/manu/auditorias/reauditoria_claude_grok_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "87f4b2699f992cdb087edbc210b6f0d283b310406c5c784bcd0e1cdf4d5d9d63"
+    },
+    "knowledge/manu/auditorias/registro_evidencia_gestor_429_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "8c4b33251ff498445769f2efc1af1a1e4df2a8a97fdd21ee0935d8e03e85585b"
+    },
+    "knowledge/manu/auditorias/registro_evidencia_gestor_429_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "28c68d236672b22043fba34f0a4429cfbb58802772f360b606a36d698c26f8b2"
     },
     "knowledge/manu/hipoteses/hipoteses.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "comprovada",
@@ -357,7 +881,7 @@
     "knowledge/manu/hipoteses/hipoteses.md": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "comprovada",
@@ -368,43 +892,131 @@
     "knowledge/manu/leitura.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
-      "indexado": true,
-      "lido_por": {
-        "claude": "nao_registrada",
-        "grok": "nao_registrada"
-      },
-      "sha256": "2ce48d325c3eb69d3de582d409b6aee7642190dfaf4b3fca041dd9b8c586333c"
-    },
-    "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json": {
-      "autor": "manu",
-      "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "desatualizada",
         "grok": "nao_registrada"
       },
-      "sha256": "b13f5247b5cbbfdb576893d0dd2c48f30c40a3ec23fcda8497aa5a629d5382ee"
+      "sha256": "5964f606f6d63307e92e29097cada5784815b991e424a0990186335389d56eae"
+    },
+    "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "desatualizada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "b73b4392dce3388c5ffa9a798fac386962adb0cbb8d3d7bab75768ca35c51e0d"
     },
     "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "940201d09df7f109e8df26694d2b4cd1c054146fcc18886bdfd674819c06ef71"
+    },
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_v2_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "grok": "nao_registrada"
       },
-      "sha256": "940201d09df7f109e8df26694d2b4cd1c054146fcc18886bdfd674819c06ef71"
+      "sha256": "0448848f529376edf66bf379409738a63ed071089416b92bf52003005e959247"
+    },
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_v3_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "ea32a002b121fa690c19cb7f03900a7fd0d6b84741a48c3966788073e2f754ce"
+    },
+    "knowledge/manu/pesquisas/custos/controladoria_custos_v2_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "ac0d41e841fb6649aab61274a745863e010713a24ee336b35faa4c7271010182"
+    },
+    "knowledge/manu/pesquisas/custos/correcao_contabil_v3_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "b92bb2817ca9ffb934d61db47a76c8ad0f00d667f166d5d40470a82a941ad86a"
+    },
+    "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "7919de3e79e635a825fa6afcdf78b016f1eccf2bf9994c41f63510c47e0f59f5"
+    },
+    "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "8cc4caf3df93d2dc9638525af8480f08b163c37291d408e4ef07f3b28d302763"
+    },
+    "knowledge/manu/pesquisas/custos/protocolo_spread_longitudinal_14d_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "db8e909cef34842742f935535762874eef29547328ecd16f8b933364707ee221"
+    },
+    "knowledge/manu/pesquisas/custos/protocolo_spread_longitudinal_14d_2026-12-22.md": {
+      "autor": "manu",
+      "classe": "relevante",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "8feea5efa526775592695e575e452b41b12e9c46156d0eeee3366c05defbfce9"
     },
     "knowledge/manu/pesquisas/custos/relatorio_custos_2026-12-22.md": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "3e9051e7092df46f8acf821af72333f8ba3c7b2c663ad14cbb0d15f786d39cb4"
@@ -412,7 +1024,7 @@
     "knowledge/manu/relatorios/2026-12-21.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "comprovada",
@@ -423,7 +1035,7 @@
     "knowledge/manu/relatorios/2026-12-21.md": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "comprovada",
@@ -434,10 +1046,10 @@
     "knowledge/manu/relatorios/2026-12-22.json": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "0efd9aeddf8e0705bdaa3840eb76dc84993b7ee459c31040f94fd18a33bf60fb"
@@ -445,21 +1057,32 @@
     "knowledge/manu/relatorios/2026-12-22.md": {
       "autor": "manu",
       "classe": "relevante",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "ee46589cb5b9a0b6e9141effa34d8e2e2d2ab88948b320b772a4e67fd1b5861a"
+    },
+    "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json": {
+      "autor": "manu",
+      "classe": "documentacao_rotina",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "grok": "nao_registrada"
       },
-      "sha256": "ee46589cb5b9a0b6e9141effa34d8e2e2d2ab88948b320b772a4e67fd1b5861a"
+      "sha256": "4d5584962556efba414dd9efaf3db5c348c4869a3e0cd84b6bc6154691abb031"
     },
     "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "50d3365c1d6c80db149f82f0248757bc1c844d86b805a1a2da9ed9c845d9939b"
@@ -467,10 +1090,10 @@
     "knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "cce3cb0834bfa14815db93ced8012913ae2d7980862313b20a680629f60af21e"
@@ -478,10 +1101,10 @@
     "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "697b757254528f49afbc1dc0860210bde2e6f0d8010de076391f188d009d7f9f"
@@ -489,21 +1112,32 @@
     "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "3ee97934f9b3eeaf9b2fc5e9b6f76116c07daae4b6b03c79595d55eb93b555b2"
+    },
+    "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json": {
+      "autor": "manu",
+      "classe": "documentacao_rotina",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "grok": "nao_registrada"
       },
-      "sha256": "3ee97934f9b3eeaf9b2fc5e9b6f76116c07daae4b6b03c79595d55eb93b555b2"
+      "sha256": "4730514dedb207ecd3f5a61635cb8d9a2691cac5d50328ae74f280406f2a25c6"
     },
     "knowledge/manu/sincronizacao/2026-12-22-grok-e9c22f6.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
-        "claude": "nao_registrada",
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "6d5a2f8a1388a7e601560e93f6bcd0d0ce846f4e0b80c7eaf04fa48bb549530e"
@@ -511,7 +1145,7 @@
     "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
@@ -519,31 +1153,53 @@
       },
       "sha256": "a20d6ea20465476fd82415f5ee595f3998344ebe3bbd50fed91b7f1105951a12"
     },
-    "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22.json": {
+    "knowledge/manu/sincronizacao/2026-12-22-monitor-1119z.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "3f5a07ee69d198ee43daafcf635816c2c5b5bec3a37cb8879276429373bcb4d8"
+    },
+    "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22.json": {
+      "autor": "manu",
+      "classe": "documentacao_rotina",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "comprovada",
         "grok": "nao_registrada"
       },
       "sha256": "b9272f4b02a85e8d392bbfdf03eddcee906d4c5459f8a74e735f58b2428af933"
     },
-    "knowledge/manu/sincronizacao/telemetria_autonomia_24h.json": {
+    "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json": {
       "autor": "manu",
       "classe": "documentacao_rotina",
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "indexado": true,
       "lido_por": {
         "claude": "nao_registrada",
         "grok": "nao_registrada"
       },
-      "sha256": "918def7b623a815a387f5c638730f62c737fe0e6245dd107435e596154f240b0"
+      "sha256": "7f5966ef0a8eac184ecdcb138c153af0b8836337d9395b36c49ccbb31cfcca43"
+    },
+    "knowledge/manu/sincronizacao/telemetria_autonomia_24h.json": {
+      "autor": "manu",
+      "classe": "documentacao_rotina",
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
+      "indexado": true,
+      "lido_por": {
+        "claude": "desatualizada",
+        "grok": "nao_registrada"
+      },
+      "sha256": "9e5658a8dc27ae39740a12d915f13975f64d44729049c29173fbacdd1e711b62"
     }
   },
   "duplicados": [],
-  "gerado_em_utc": "2026-12-22T11:13:16Z",
+  "gerado_em_utc": "2026-12-22T11:51:29Z",
   "missoes_incompletas": [
     {
       "item": "RES-MANU-BIB-2017-2025: EM_ANDAMENTO",
@@ -560,37 +1216,40 @@
   ],
   "participantes": {
     "claude": {
-      "commit_data": "2026-12-22T00:37:18-03:00",
-      "declara_ter_estudado": {},
-      "documentos_publicados": 9,
-      "head": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "commit_data": "2026-12-22T08:14:19-03:00",
+      "declara_ter_estudado_sem_prova": {},
+      "documentos_publicados": 19,
+      "head": "d31f40da7ae5fd6a769ab1cb54994865cfcbebd4",
       "ref": "origin/claude/knowledge"
     },
     "grok": {
-      "commit_data": "2026-12-22T07:55:03-03:00",
-      "declara_ter_estudado": {
+      "commit_data": "2026-12-22T08:47:14-03:00",
+      "declara_ter_estudado_sem_prova": {
         "claude/integracao-m9-m10-m11": [
           "f8b14c6ae5809836bef831b7a78bef635746f5de"
+        ],
+        "grok/knowledge": [
+          "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0"
         ]
       },
-      "documentos_publicados": 21,
-      "head": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+      "documentos_publicados": 45,
+      "head": "b80b3097eff40890ef661d9cdad12b895731464a",
       "ref": "origin/grok/knowledge"
     },
     "manu": {
-      "commit_data": "2026-12-22T08:01:45-03:00",
-      "declara_ter_estudado": {},
-      "documentos_publicados": 19,
-      "head": "8d96b8cf0964d22bd858b0cda517924307a6b4cf",
+      "commit_data": "2026-12-22T08:43:37-03:00",
+      "declara_ter_estudado_sem_prova": {},
+      "documentos_publicados": 42,
+      "head": "0d647bd75959210cd0758cd1179faad351ed3998",
       "ref": "origin/manu/knowledge"
     }
   },
   "regra": "INDEXADO != LIDO: a central só indexa; leitura exige registro do próprio participante (comprovada = sha256 confere).",
   "resumo": {
-    "com_leitura_pendente_de_alguem": 48,
-    "desatualizadas": 0,
+    "com_leitura_pendente_de_alguem": 93,
+    "desatualizadas": 4,
     "divergencias": 0,
-    "documentos_indexados": 49,
+    "documentos_indexados": 106,
     "duplicados": 0,
     "missoes_incompletas": 3
   }

@@ -30,7 +30,7 @@ jobs:
         id: gatilho
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            python tools/conhecimento/kc_gatilho.py --repo . --antes "${{ github.event.before }}" --depois "${{ github.sha }}"
+            python tools/conhecimento/kc_gatilho.py --repo . --antes "${{ github.event.before }}" --depois "${{ github.sha }}" --branch "${{ github.ref_name }}"
           else
             echo "processar=true" >> "$GITHUB_OUTPUT"
           fi

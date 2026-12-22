@@ -32,7 +32,7 @@ def fluxo(raiz: Path, repo: Path, de: str, ref: str, caminho_estado: str, quem: 
     # 2. LEITURA (comprovada: commit + documento + hash do conteúdo real)
     conteudo = kc._conteudo_em(repo, sha, caminho_estado)
     kc.registrar_leitura(raiz, repo, quem, sha, {caminho_estado: kc._sha(conteudo)})
-    sy.marcar_leitura_do_registro_de_leitura(raiz, quem, ref)
+    sy.marcar_leitura_do_registro_de_leitura(raiz, quem, ref, sha, repo)
     rel["etapas"]["leitura"] = {"commit": sha, "documento": caminho_estado, "sha256": kc._sha(conteudo)}
     # 3. ANÁLISE (verificações objetivas; as declarações da outra inteligência continuam sendo dado não confiável)
     est = sy.ler_estado_publicado(repo, sha, caminho_estado)

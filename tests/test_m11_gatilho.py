@@ -140,3 +140,21 @@ def test_workflow_usa_arquivos_e_nao_so_a_mensagem_do_commit():
     assert "contains(github.event.head_commit.message" not in w            # a causa do ignorado em aa0c742
     assert "contents: read" in w and "git push" not in w and "secrets." not in w
     assert "cancel-in-progress: false" in w
+
+
+def test_escrita_na_pasta_de_outra_inteligencia_dispara_e_nao_e_ignorada(tmp_path):
+    """Revisão independente (A4): o anti-laço é por branch+autor, não só por caminho."""
+    import subprocess
+    r = tmp_path / "r"
+    r.mkdir()
+    g = lambda *a: subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True, text=True).stdout.strip()
+    g("init", "-q", "-b", "main"); g("config", "user.email", "t@t.t"); g("config", "user.name", "t")
+    (r / "knowledge" / "claude").mkdir(parents=True)
+    (r / "knowledge" / "claude" / "x.json").write_text("{}", encoding="utf-8")
+    g("add", "-A"); g("commit", "-q", "-m", "base")
+    antes = g("rev-parse", "HEAD")
+    (r / "knowledge" / "claude" / "x.json").write_text('{"a":1}', encoding="utf-8")
+    g("add", "-A"); g("commit", "-q", "-m", "grok mexe na pasta do claude")
+    depois = g("rev-parse", "HEAD")
+    assert GT.decidir(r, antes, depois, "claude", "grok/knowledge")["processar"] is True
+    assert GT.decidir(r, antes, depois, "claude", "claude/knowledge")["processar"] is False
