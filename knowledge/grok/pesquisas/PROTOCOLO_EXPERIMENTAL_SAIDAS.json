@@ -1,0 +1,32 @@
+{
+  "experimentos": [
+    {
+      "id": "E1_trailing_volatilidade",
+      "mecanismo": "Trailing stop baseado em ATR causal",
+      "fundamentacao": "Reduzir giveback preservando vencedoras que toleram recuo",
+      "informacao_disponivel": "ATR e preço até o momento",
+      "formula": "stop = max_price - k * ATR_n",
+      "criterio_aprovacao": "Expectativa líquida superior ao baseline em walk-forward, com DSR > 0,5",
+      "criterio_abandono": "Redução de vencedoras grandes > 30% ou expectativa pior"
+    },
+    {
+      "id": "E2_break_even_apos_mfe",
+      "mecanismo": "Mover stop para break-even após MFE atingir limiar causal",
+      "fundamentacao": "Proteger operações que já mostraram movimento favorável",
+      "informacao_disponivel": "MFE realizado até o momento (sem futuro)",
+      "formula": "if mfe_atual > threshold: stop = entry",
+      "criterio_aprovacao": "Redução de losses que tinham MFE positivo sem cortar winners medianos",
+      "criterio_abandono": "Aumento de drawdown ou expectancy negativa"
+    },
+    {
+      "id": "E3_saida_parcial",
+      "mecanismo": "Saída parcial em alvo intermediário + trailing no restante",
+      "fundamentacao": "Capturar parte do movimento e deixar o restante correr",
+      "informacao_disponivel": "Preço e ATR até o momento",
+      "formula": "fechar 50% em +1R, trailing no restante",
+      "criterio_aprovacao": "Expectativa e Sortino superiores em validação temporal",
+      "criterio_abandono": "Custos adicionais não compensados ou piora de expectancy"
+    }
+  ],
+  "nota": "Nenhum parâmetro escolhido após observar as 429 operações. Testes exclusivamente prospectivos ou walk-forward."
+}
