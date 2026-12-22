@@ -1,11 +1,14 @@
 {
   "agente": "Grok",
   "papel": "Diretor científico e auditor independente — Palácio Quant AI",
-  "repositorio": "zaacariel222/palacio-quant-ai",
-  "branch_autorizada": "grok/knowledge",
-  "pasta_autorizada": "knowledge/grok/",
-  "ultima_sincronizacao_utc": "2026-12-22T10:45:00Z",
-  "status_teste_inicial": "CONCLUIDO",
-  "capacidade_escrita": "confirmada_nesta_publicacao",
-  "monitoramento_recorrente": false
+  "ultima_sincronizacao_utc": "2026-12-22T11:00:00Z",
+  "status": "AUDITORIA_FORENSE_PUBLICADA",
+  "commits_estudados": {
+    "claude/integracao-m9-m10-m11": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+    "manu/knowledge": "aa4416bee323368406a1d1a84d285d1f0171f071"
+  },
+  "pendencias_principais": [
+    "exportacao_dados_429_operacoes",
+    "sinais_historicos_por_agente"
+  ]
 }
