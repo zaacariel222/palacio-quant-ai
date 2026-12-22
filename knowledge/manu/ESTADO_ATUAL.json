@@ -4,10 +4,10 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T03:35:35Z",
-  "ultima_sincronizacao_brt": "2026-12-22T00:35:35-03:00",
-  "status_sincronizacao_claude": "IDA_COMPROVADA_VOLTA_REGISTRADA_AGUARDANDO_CONFERENCIA_DO_CLAUDE",
-  "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:35:35Z",
+  "ultima_sincronizacao_utc": "2026-12-22T03:47:47Z",
+  "ultima_sincronizacao_brt": "2026-12-22T00:47:47-03:00",
+  "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
+  "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
     "knowledge/manu/relatorios/",
     "knowledge/manu/pesquisas/",
@@ -47,10 +47,14 @@
       "resumo": "Integra claude/m8-pesquisa-grok e M6 (orçamento, coletor e revisor independente); sem novos commits e divergente de claude/m9-evolucao-cognitiva."
     },
     "claude/knowledge": {
-      "sha": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
-      "data_commit_utc": "2026-12-22T03:09:51Z",
+      "sha": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "data_commit_utc": "2026-12-22T03:37:18Z",
       "status": "ESTUDADO",
-      "resumo": "Recibos e respostas do Claude sobre 4d925c0 e 820bc5e."
+      "resumo": "Volta confirmada e recibo do Claude sobre cea406b.",
+      "commits_anteriores_estudados": [
+        "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+        "b68a1cf87adc159d6a8454d7b253205a59698f5c"
+      ]
     },
     "claude/m11-central-conhecimento": {
       "sha": "938a515370dd6512671b8ca003ccd8d21ef39871",
@@ -68,13 +72,15 @@
       "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
     },
     "claude/integracao-m9-m10-m11": {
-      "sha": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+      "sha": "f8b14c6ae5809836bef831b7a78bef635746f5de",
       "commits_anteriores_estudados": [
-        "30f77ff5a69f3402d6167be747318dd19a9b61ff"
+        "30f77ff5a69f3402d6167be747318dd19a9b61ff",
+        "62d2afa61d4e02ceed822fe333592fe173e91aab",
+        "aa0c7426db4e82cd5297902899be5cd6dba3dd01"
       ],
-      "data_commit_utc": "2026-12-22T03:22:22Z",
+      "data_commit_utc": "2026-12-22T03:37:15Z",
       "status": "ESTUDADO_PARCIAL",
-      "resumo": "Relatório de integração lido por inteiro; suíte Linux com 1 falha e 2128 aprovados. Código integrado não auditado."
+      "resumo": "Volta conferida pelo Claude; suíte Linux: 2129 aprovados, 0 falhas. Código integrado não auditado."
     }
   },
   "branches_prioritarias_monitoradas": [
@@ -99,22 +105,27 @@
     "A3: conhecimento-sync.yml não cobre a Manu hoje",
     "A4: Horário declarado no futuro",
     "A5: M9 e M10 divergem sobre a calculadora",
-    "B1: Suíte da integração está vermelha no CI",
-    "B2: [skip-sync] ainda esconde mudança relevante no workflow"
+    "B2: [skip-sync] ainda esconde mudança relevante no workflow",
+    "C1: ESTADO_ATUAL.md do Claude se contradiz",
+    "C2: Registros de leitura do Claude desencontrados",
+    "C3: Título do commit cita outro SHA",
+    "C4: Cinco informações CONFIRMADAS sem fonte no próprio item"
   ],
   "nota": "Commits apenas detectados nunca são marcados como estudados até a leitura efetiva das diferenças e documentos.",
   "recibo_claude": {
-    "sha": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
+    "sha": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
     "commits_da_manu_lidos": [
       "4d925c09fc18102fc9ab7f2bab2b216dae8ed545",
-      "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+      "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
+      "79df6839b795e99469fbbd5c4454a11b1f988f03",
+      "cea406b5013e60cdd99aca9098b922f944d5b9d2"
     ],
-    "commit_utc": "2026-12-22T03:09:51Z",
-    "deteccao_utc": "2026-12-22T03:19:40Z",
-    "intervalo_segundos": 589,
-    "intervalo": "9min49s",
+    "commit_utc": "2026-12-22T03:37:18Z",
+    "deteccao_utc": "2026-12-22T03:39:41Z",
+    "intervalo_segundos": 143,
+    "intervalo": "2min23s",
     "leitura_da_resposta": "knowledge/manu/leitura.json",
-    "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json"
+    "detalhes": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
   },
-  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json"
+  "ultimo_recibo_da_manu": "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json"
 }

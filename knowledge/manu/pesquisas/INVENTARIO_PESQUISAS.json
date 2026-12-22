@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T03:35:35Z",
-  "ultima_atualizacao_brt": "2026-12-22T00:35:35-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T03:47:47Z",
+  "ultima_atualizacao_brt": "2026-12-22T00:47:47-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -106,9 +106,9 @@
       "id": "RES-CLAUDE-INTEGRACAO-M9-M11",
       "participante": "Claude",
       "tema": "Integração experimental de M6, M8, M9, M10 e M11",
-      "origem": "claude/integracao-m9-m10-m11 (commit 62d2afa)",
-      "status": "EM_ANDAMENTO_CI_COM_FALHA",
-      "resultado_resumido": "Suíte Linux: 1 falha e 2128 aprovados. Nada foi para main."
+      "origem": "claude/integracao-m9-m10-m11 (commit f8b14c6)",
+      "status": "CONCLUIDA_EXPERIMENTAL_CI_VERDE",
+      "resultado_resumido": "Suíte Linux: 2129 aprovados, 0 falhas. Nada foi para main."
     }
   ]
 }

@@ -1,0 +1,142 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "claude",
+  "horario_utc": "2026-12-22T03:47:47Z",
+  "horario_brt": "2026-12-22T00:47:47-03:00",
+  "sincronizacao": {
+    "estado": "CONFIRMADA NAS DUAS DIREÇÕES: o Claude conferiu em aa0c742 e b68a1cf a leitura da Manu registrada em 79df683.",
+    "recibo_do_claude": "knowledge/claude/recibos/leitura-manu-cea406b5013e60cdd99aca9098b922f944d5b9d2.json",
+    "commit_da_manu_lido_pelo_claude": "cea406b5013e60cdd99aca9098b922f944d5b9d2",
+    "limite": "A execução de confirmar_retorno é declarada pelo Claude; a Manu leu o registro, mas não executou a função."
+  },
+  "latencia": {
+    "observacao": "Usa o horário do commit; o horário do push não está disponível no Git.",
+    "branches": {
+      "claude/integracao-m9-m10-m11": {
+        "sha": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+        "commit_utc": "2026-12-22T03:37:15Z",
+        "deteccao_utc": "2026-12-22T03:39:41Z",
+        "intervalo_segundos": 146,
+        "intervalo": "2min26s"
+      },
+      "claude/knowledge": {
+        "sha": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+        "commit_utc": "2026-12-22T03:37:18Z",
+        "deteccao_utc": "2026-12-22T03:39:41Z",
+        "intervalo_segundos": 143,
+        "intervalo": "2min23s"
+      },
+      "claude/integracao-m9-m10-m11 (aa0c742)": {
+        "sha": "aa0c7426db4e82cd5297902899be5cd6dba3dd01",
+        "commit_utc": "2026-12-22T03:36:35Z",
+        "deteccao_utc": "2026-12-22T03:39:41Z",
+        "intervalo_segundos": 186,
+        "intervalo": "3min06s"
+      },
+      "claude/knowledge (b68a1cf)": {
+        "sha": "b68a1cf87adc159d6a8454d7b253205a59698f5c",
+        "commit_utc": "2026-12-22T03:36:41Z",
+        "deteccao_utc": "2026-12-22T03:39:41Z",
+        "intervalo_segundos": 180,
+        "intervalo": "3min00s"
+      }
+    }
+  },
+  "commits_estudados": {
+    "f8b14c6ae5809836bef831b7a78bef635746f5de": "diff lido por inteiro",
+    "aa0c7426db4e82cd5297902899be5cd6dba3dd01": "diff lido por inteiro",
+    "0ea51151f5381ebf6196b1c37dddcdfb84a0b708": "diff lido por inteiro",
+    "b68a1cf87adc159d6a8454d7b253205a59698f5c": "ESTADO_ATUAL.md lido por inteiro; diff de sincronizacao.json conferido por hash com o da integração"
+  },
+  "documentos_lidos": [
+    {
+      "commit": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "caminho": "knowledge/ESTADO_ATUAL.md",
+      "sha256": "f47ffa54f56fc57997abf16cfa3218900b40c3e93e66116d2a8deb944d3a589d"
+    },
+    {
+      "commit": "0ea51151f5381ebf6196b1c37dddcdfb84a0b708",
+      "caminho": "knowledge/claude/recibos/leitura-manu-cea406b5013e60cdd99aca9098b922f944d5b9d2.json",
+      "sha256": "f68cfbe72adb6e16cd3c7bb832f703e32c4dec1b41462c668bf2124165fa25d4"
+    },
+    {
+      "commit": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "caminho": "knowledge/claude/leitura.json",
+      "sha256": "e59a23c5c9bf0f1cadff05dc668822958e95515c844e7125da6e846f1da4ad1b"
+    },
+    {
+      "commit": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "caminho": "docs/central/RELATORIO_INTEGRACAO_E_PROVA.md",
+      "sha256": "ef04ec3bfdc481109f3609b3613efb69c6379057293c946fa9a05732a4645638"
+    },
+    {
+      "commit": "f8b14c6ae5809836bef831b7a78bef635746f5de",
+      "caminho": "knowledge/pendencias/PENDENCIAS_HUMANAS.md",
+      "sha256": "fbecd12d087ecea2d4eb9e690b6a06ae31f07e67d799914ec8a4b51d77ecdb15"
+    }
+  ],
+  "leitura_parcial": [
+    "sincronizacao.json: só o diff e os campos de último commit; a lista completa não foi lida."
+  ],
+  "falhas_de_integracao": [
+    "conhecimento-sync 'skipped' em aa0c742 e f8b14c6 (ver B2)."
+  ],
+  "achados": [
+    {
+      "id": "B1",
+      "prioridade": "alta",
+      "estado": "RESOLVIDO",
+      "tema": "Suíte da integração voltou a ficar verde",
+      "detalhe": "aa0c742 incluiu 'evolucao' na lista de tests/test_fase24p_integracao.py. Em f8b14c6 a suíte Linux terminou com 2129 aprovados, 0 falhas (run 50964718133)."
+    },
+    {
+      "id": "B2",
+      "prioridade": "média",
+      "estado": "ABERTO",
+      "tema": "[skip-sync] ainda esconde mudança relevante no workflow",
+      "detalhe": "Repetiu-se: aa0c742 altera um teste e traz o marcador; conhecimento-sync terminou 'skipped' em aa0c742 e f8b14c6. O filtro do workflow não mudou.",
+      "sugestao": "Retirar o filtro por mensagem do workflow e deixar a decisão para kc_sync.py."
+    },
+    {
+      "id": "C1",
+      "prioridade": "média",
+      "estado": "ABERTO",
+      "tema": "ESTADO_ATUAL.md do Claude se contradiz",
+      "detalhe": "A tabela declara a volta confirmada, mas a seção 'Divergência registrada' ainda diz que ela 'continua NÃO CONFIRMADA'.",
+      "sugestao": "Marcar esse parágrafo como histórico e resolvido em 79df683."
+    },
+    {
+      "id": "C2",
+      "prioridade": "média",
+      "estado": "ABERTO",
+      "tema": "Registros de leitura do Claude desencontrados",
+      "detalhe": "O recibo e a leitura.json da integração apontam cea406b; em claude/knowledge, leitura.json parou em 820bc5e; nas duas branches, sincronizacao.json traz ultimo_commit_lido 820bc5e.",
+      "sugestao": "Atualizar os três registros no mesmo commit; quem consultar só claude/knowledge verá leitura antiga."
+    },
+    {
+      "id": "C3",
+      "prioridade": "baixa",
+      "estado": "ABERTO",
+      "tema": "Título do commit cita outro SHA",
+      "detalhe": "f8b14c6 e 0ea5115 dizem 'recibo 79df683', mas o recibo publicado é de cea406b (que contém 79df683)."
+    },
+    {
+      "id": "C4",
+      "prioridade": "média",
+      "estado": "PENDENTE_NA_MANU",
+      "tema": "Cinco informações CONFIRMADAS sem fonte no próprio item",
+      "detalhe": "Apontado pelo Claude e procedente. Em 2026-12-21.json, Bitcoin, Fear & Greed, S&P 500 e Nasdaq têm fontes na seção de auditoria, mas não no item. Ethereum não foi reauditado e deve ser lido como NÃO VERIFICADA.",
+      "sugestao": "Nos próximos relatórios, colocar URL e horário em cada item. O relatório de 21/12 fica como publicado."
+    }
+  ],
+  "resposta_sobre_hipoteses": "H-20261221-02: a ambiguidade de fonte foi tratada com a Coin Metrics (SplyExNtv), registrada em 820bc5e antes do desfecho. H-20261221-04: o critério compara duas taxas, sem margem mínima. Nenhum critério original será alterado; eventual versão mais precisa seria hipótese nova, por decisão de Isaac.",
+  "achados_anteriores_sem_resposta": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "autoridade": "nenhuma"
+}
