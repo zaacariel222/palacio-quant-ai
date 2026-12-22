@@ -10,12 +10,12 @@ CORTE = dt.date(2026, 12, 16)  # reservado: dia >= CORTE nunca baixado
 def lista():
     itens = []
     for a in ATIVOS:
-        y, m = 2025, 3
+        y, m = 2025, 1  # 2025-01/02 nao cobrem operacoes (aquecimento); lista final de 76 conferida contra a cobertura 34.272 velas
         while (y, m) < (2026, 12):
             itens.append((a, "monthly", f"{y:04d}-{m:02d}"))
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
         d = dt.date(2026, 12, 1)
-        while d <= dt.date(2026, 12, 14):  # ultima saida das 429 ops: 2026-12-14T02
+        while d <= dt.date(2026, 12, 15):  # ultima saida das 429 ops: 2026-12-14T02; 12-15 ainda < corte 12-16
             itens.append((a, "daily", d.isoformat()))
             d += dt.timedelta(days=1)
     for a, per, tag in itens:  # trava de seguranca

@@ -1,8 +1,28 @@
 {
  "fonte": "https://data.binance.vision",
- "total": 70,
- "verificados": 70,
+ "total": 76,
+ "verificados": 76,
  "itens": [
+  {
+   "ativo": "BTCUSDT",
+   "periodo": "monthly",
+   "tag": "2025-01",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip",
+   "sha256": "e7f2aaa5396a8062a57ab29ce9fab2d76b2c84ec58815d4ab7b3fe16f78c7118",
+   "sha256_oficial": "e7f2aaa5396a8062a57ab29ce9fab2d76b2c84ec58815d4ab7b3fe16f78c7118",
+   "verificado": true,
+   "tamanho_bytes": 44655
+  },
+  {
+   "ativo": "BTCUSDT",
+   "periodo": "monthly",
+   "tag": "2025-02",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-02.zip",
+   "sha256": "7420f55c93f61d7e734fc9d2507c7f2fcb5eaf48112277cecd241d4e1dbf3bd5",
+   "sha256_oficial": "7420f55c93f61d7e734fc9d2507c7f2fcb5eaf48112277cecd241d4e1dbf3bd5",
+   "verificado": true,
+   "tamanho_bytes": 40203
+  },
   {
    "ativo": "BTCUSDT",
    "periodo": "monthly",
@@ -354,6 +374,36 @@
    "tamanho_bytes": 1616
   },
   {
+   "ativo": "BTCUSDT",
+   "periodo": "daily",
+   "tag": "2026-12-15",
+   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-15.zip",
+   "sha256": "1b31410547bb4c135afcf1c63ac8f6fce379c011adbca614d20f30e505f70f4a",
+   "sha256_oficial": "1b31410547bb4c135afcf1c63ac8f6fce379c011adbca614d20f30e505f70f4a",
+   "verificado": true,
+   "tamanho_bytes": 1643
+  },
+  {
+   "ativo": "ETHUSDT",
+   "periodo": "monthly",
+   "tag": "2025-01",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2025-01.zip",
+   "sha256": "f7350a6f3b51de466a0db52ba890cf296d4faeb6e84811b9606f87ad39ccf3ec",
+   "sha256_oficial": "f7350a6f3b51de466a0db52ba890cf296d4faeb6e84811b9606f87ad39ccf3ec",
+   "verificado": true,
+   "tamanho_bytes": 42253
+  },
+  {
+   "ativo": "ETHUSDT",
+   "periodo": "monthly",
+   "tag": "2025-02",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2025-02.zip",
+   "sha256": "40c2f73850422d47ca7d044959cecc39ff3416f6e3c88f30636da4a01a0b6e31",
+   "sha256_oficial": "40c2f73850422d47ca7d044959cecc39ff3416f6e3c88f30636da4a01a0b6e31",
+   "verificado": true,
+   "tamanho_bytes": 38410
+  },
+  {
    "ativo": "ETHUSDT",
    "periodo": "monthly",
    "tag": "2025-03",
@@ -702,6 +752,16 @@
    "sha256_oficial": "33cdf15eff7598b37c1400dbcb3cdf1642a8de99e8b3a75c26ef2db532739828",
    "verificado": true,
    "tamanho_bytes": 1530
+  },
+  {
+   "ativo": "ETHUSDT",
+   "periodo": "daily",
+   "tag": "2026-12-15",
+   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-12-15.zip",
+   "sha256": "171827a10f2919f15795f38973681a5b265f07c3cb6a4d777b60686bede44afa",
+   "sha256_oficial": "171827a10f2919f15795f38973681a5b265f07c3cb6a4d777b60686bede44afa",
+   "verificado": true,
+   "tamanho_bytes": 1534
   }
  ]
 }
