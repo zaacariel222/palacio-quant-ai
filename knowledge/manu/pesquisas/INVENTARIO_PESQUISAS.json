@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T03:22:21Z",
-  "ultima_atualizacao_brt": "2026-12-22T00:22:21-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T03:35:35Z",
+  "ultima_atualizacao_brt": "2026-12-22T00:35:35-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -89,9 +89,9 @@
       "id": "RES-CLAUDE-M11-CENTRAL",
       "participante": "Claude",
       "tema": "M11: Central de Conhecimento e protocolo entre inteligências",
-      "origem": "claude/m11-central-conhecimento (commit ace7d20)",
+      "origem": "claude/m11-central-conhecimento (commit 938a515)",
       "status": "CONCLUIDA_EXPERIMENTAL",
-      "resultado_resumido": "Leitura por SHA e hash, recibos e respostas; não integrada à main."
+      "resultado_resumido": "Leitura por SHA e hash, recibos e respostas; correções da auditoria independente aplicadas; não integrada à main."
     },
     {
       "id": "RES-MANU-MCNEMAR-CEGO",
@@ -101,6 +101,14 @@
       "status": "CONCLUIDA",
       "justificativa_nova_analise": "O M10 não reporta o teste para o voto cego.",
       "resultado_resumido": "6 ganhos, 0 perdas, p exato 0,031, contra p 0,125 na contagem do M9. Não valida o conselho: in-sample e posterior aos dados."
+    },
+    {
+      "id": "RES-CLAUDE-INTEGRACAO-M9-M11",
+      "participante": "Claude",
+      "tema": "Integração experimental de M6, M8, M9, M10 e M11",
+      "origem": "claude/integracao-m9-m10-m11 (commit 62d2afa)",
+      "status": "EM_ANDAMENTO_CI_COM_FALHA",
+      "resultado_resumido": "Suíte Linux: 1 falha e 2128 aprovados. Nada foi para main."
     }
   ]
 }

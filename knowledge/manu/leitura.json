@@ -54,8 +54,8 @@
         "sha256": "e1aa13ff29f8bf548491521758c71c946aa0c2c67c2bfc7350991480cb362b9f"
       },
       "knowledge/pendencias/PENDENCIAS_HUMANAS.md": {
-        "commit": "ace7d206b7ae028bc23a7ddc896df0566a0aaa24",
-        "registrado_em": "2026-12-22T03:22:21Z",
+        "commit": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+        "registrado_em": "2026-12-22T03:35:35Z",
         "sha256": "a01c90bb9fd46c1c3b89603a36bfc59b107e0175e5d108471d452d29ae33d6cb"
       },
       "docs/homologacao/M10_RESUMO_EXECUTIVO.md": {
@@ -67,12 +67,17 @@
         "commit": "f641fef40b4d023733e8ece8a0cdf87488a2ef19",
         "registrado_em": "2026-12-22T03:22:21Z",
         "sha256": "49a594a9573d034a9ab4c30e7eeedfb7234a7fb623dbcbff414aaf6eac4fe6a1"
+      },
+      "docs/central/RELATORIO_INTEGRACAO_E_PROVA.md": {
+        "commit": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+        "registrado_em": "2026-12-22T03:35:35Z",
+        "sha256": "3bd0c4d4c5d84025331bc6f654d8df220e70121a72f82a4085a16058fa781ea8"
       }
     },
     "missoes_assumidas": [],
     "missoes_concluidas": [],
     "divergencias": [],
-    "ultimo_commit_analisado": "f7a06baa5e85ec4fecfc67c8aec7d1605c3e3abd",
-    "ultima_sincronizacao": "2026-12-22T03:22:21Z"
+    "ultimo_commit_analisado": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+    "ultima_sincronizacao": "2026-12-22T03:35:35Z"
   }
 }

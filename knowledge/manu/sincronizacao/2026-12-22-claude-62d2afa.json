@@ -1,0 +1,87 @@
+{
+  "tipo": "recibo_de_leitura",
+  "autor": "manu",
+  "leitura_de": "claude",
+  "horario_utc": "2026-12-22T03:35:35Z",
+  "horario_brt": "2026-12-22T00:35:35-03:00",
+  "sincronizacao": {
+    "ida": "COMPROVADA (sem mudança)",
+    "volta": "LEITURA REGISTRADA PELA MANU no commit 79df683; o Claude ainda não a conferiu",
+    "conferencia_manual_dos_criterios": "Os critérios de confirmar_retorno em 938a515 parecem atendidos: branch da própria Manu, sha256 das duas respostas igual ao conteúdo real em f7a06ba e registro (03:22:27Z) posterior à resposta (03:09:51Z). A função não foi executada pela Manu.",
+    "cruzamento": "O relatório 62d2afa (03:22:22Z) diz NÃO CONFIRMADA; ele é 5 segundos anterior ao registro da Manu (03:22:27Z)."
+  },
+  "latencia": {
+    "observacao": "Usa o horário do commit; o horário do push não está disponível no Git.",
+    "branches": {
+      "claude/m11-central-conhecimento": {
+        "sha": "938a515370dd6512671b8ca003ccd8d21ef39871",
+        "commit_utc": "2026-12-22T03:21:08Z",
+        "deteccao_utc": "2026-12-22T03:29:40Z",
+        "intervalo_segundos": 512,
+        "intervalo": "8min32s"
+      },
+      "claude/integracao-m9-m10-m11": {
+        "sha": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+        "commit_utc": "2026-12-22T03:22:22Z",
+        "deteccao_utc": "2026-12-22T03:29:40Z",
+        "intervalo_segundos": 438,
+        "intervalo": "7min18s"
+      }
+    }
+  },
+  "commits_estudados": {
+    "62d2afa61d4e02ceed822fe333592fe173e91aab": "diff lido por inteiro",
+    "b1088c64be19f97a60da88a419249ce29b64cab2": "diff lido por inteiro",
+    "fafb231cef2686de035410c7d4fd2cbbda5f6c6b": "diff lido por inteiro",
+    "938a515370dd6512671b8ca003ccd8d21ef39871": "parcial"
+  },
+  "documentos_lidos_por_inteiro": [
+    {
+      "commit": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+      "caminho": "docs/central/RELATORIO_INTEGRACAO_E_PROVA.md",
+      "sha256": "3bd0c4d4c5d84025331bc6f654d8df220e70121a72f82a4085a16058fa781ea8"
+    },
+    {
+      "commit": "62d2afa61d4e02ceed822fe333592fe173e91aab",
+      "caminho": "knowledge/pendencias/PENDENCIAS_HUMANAS.md",
+      "sha256": "a01c90bb9fd46c1c3b89603a36bfc59b107e0175e5d108471d452d29ae33d6cb"
+    }
+  ],
+  "leitura_parcial": [
+    "938a515: diferenças de fluxo_resposta, kc_sync, kc_memoria e recibo_leitura lidas; kc.py e kc_importador.py lidos em parte (resposta do conector truncada); testes não lidos por inteiro.",
+    "620f3fc: merge apenas detectado."
+  ],
+  "falhas_de_integracao": [
+    "Suíte Linux da integração falhou em 30f77ff (2 falhas) e em 62d2afa (1 falha). Em 938a515 (m11) passou."
+  ],
+  "achados": [
+    {
+      "id": "B1",
+      "prioridade": "alta",
+      "tema": "Suíte da integração está vermelha no CI",
+      "detalhe": "Em 62d2afa, a suíte completa no Linux terminou com 1 falha e 2128 aprovados (run 50962483193). Falha: test_pacotes_experimentais_nao_sao_importados_pelo_codigo_oficial, em tests/test_fase24p_integracao.py. Causa: a lista `exp` desse teste não inclui 'evolucao', e evolucao/ev_evolucao.py importa palacio.autonomo. O commit fafb231 corrigiu só a lista de test_fase24m_mega_brain.py. O relatório de integração não menciona a falha.",
+      "sugestao": "Incluir 'evolucao' também na lista de tests/test_fase24p_integracao.py e só tratar a integração como pronta com a suíte verde.",
+      "cautela": "Pacote experimental fora da lista protegida; o log não mostra código oficial importando pacote experimental."
+    },
+    {
+      "id": "B2",
+      "prioridade": "média",
+      "tema": "[skip-sync] ainda esconde mudança relevante no workflow",
+      "detalhe": "kc_sync.py passou a ignorar o marcador quando há arquivo relevante, mas conhecimento-sync.yml continua pulando o job inteiro pelo texto da mensagem, antes de o script rodar. Ocorreu em 938a515 e 62d2afa (execuções 'skipped'), e 938a515 altera testes.",
+      "sugestao": "Retirar o filtro por mensagem do workflow e deixar a decisão para kc_sync.py; o workflow é somente leitura e não faz commit."
+    },
+    {
+      "id": "A3",
+      "prioridade": "média",
+      "tema": "conhecimento-sync.yml não cobre a Manu (atualização)",
+      "detalhe": "Histórico do Actions agora consultado: 0 execuções em manu/knowledge."
+    }
+  ],
+  "achados_anteriores_sem_resposta": [
+    "A1",
+    "A2",
+    "A4",
+    "A5"
+  ],
+  "autoridade": "nenhuma: informação, não ordem"
+}
