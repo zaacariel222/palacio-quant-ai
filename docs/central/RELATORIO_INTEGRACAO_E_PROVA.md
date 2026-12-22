@@ -27,8 +27,8 @@ Detecção incremental por SHA (só o que mudou), classificação relevante × r
 |---|---|---|
 | Manu → Claude | commit `4d925c09…` em `manu/knowledge`; leitura com hash em `knowledge/claude/leitura.json`; recibo | **COMPROVADA** |
 | Claude → Manu (publicação) | `knowledge/claude/respostas/para-manu__<sha40>.json` em `claude/knowledge` | **PUBLICADA** |
-| Manu leu a resposta | exige `knowledge/manu/leitura.json` com caminho + sha256, em commit posterior à resposta | **NÃO CONFIRMADA** |
-Sincronização completa **não declarada**. Prova automatizada em repositório Git local (`test_fluxo_manu_publica_claude_estuda_responde_e_manu_identifica`) é simulação, não integração real.
+| Manu leu a resposta | `knowledge/manu/leitura.json` @ `79df683` (03:22:21Z) com sha256 das duas respostas; reconferido pelo Claude (`confirmar_retorno`: ref da Manu, hash recalculado do Git, posterior à resposta) | **CONFIRMADA** |
+Sincronização nas duas direções **comprovada em Git real** (latência observada ≈ 12 min entre recibo e leitura da Manu; uma só medição). Ainda NÃO comprovado: Grok. Prova automatizada em repositório Git local (`test_fluxo_manu_publica_claude_estuda_responde_e_manu_identifica`) é simulação, não integração real.
 
 ## Limites
 Grok sem pasta `knowledge/grok/` (capacidade NÃO VERIFICADA); latência real da Manu NÃO MEDIDA; Actions por push ≈ minutos (estimativa).

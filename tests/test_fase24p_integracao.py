@@ -285,7 +285,7 @@ def test_diagnostico_classifica_erros_de_provedor(erro, causa):
 def test_pacotes_experimentais_nao_sao_importados_pelo_codigo_oficial():
     from pathlib import Path
     src = Path(__file__).resolve().parents[1] / "src" / "palacio"
-    exp = ("mega_brain", "resiliencia", "autonomo", "homologacao", "aprimoramento", "sombra", "cognicao", "verificacao", "coletivo")
+    exp = ("mega_brain", "resiliencia", "autonomo", "homologacao", "aprimoramento", "sombra", "cognicao", "verificacao", "coletivo", "evolucao")
     oficiais = [p for p in src.rglob("*.py") if not any(e in p.parts for e in exp)]
     for e in exp:
         assert not [p.name for p in oficiais if f"palacio.{e}" in p.read_text(encoding="utf-8")], e

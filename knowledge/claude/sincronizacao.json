@@ -26,7 +26,7 @@
     },
     "origin/manu/knowledge": {
       "arquivos_de_codigo_ou_teste": 0,
-      "sha": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+      "sha": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
     }
   },
   "divergencias": [],
@@ -5216,9 +5216,24 @@
       "caminho": "docs/fase-24m/test_architecture.py",
       "ref": "origin/grok/phase12-advanced-research",
       "sha_commit": "55c61711c57e381f8ced456ed858ab07dbc905a5"
+    },
+    {
+      "caminho": "knowledge/manu/ESTADO_ATUAL.json",
+      "ref": "origin/manu/knowledge",
+      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+    },
+    {
+      "caminho": "knowledge/manu/leitura.json",
+      "ref": "origin/manu/knowledge",
+      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
+    },
+    {
+      "caminho": "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json",
+      "ref": "origin/manu/knowledge",
+      "sha_commit": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
     }
   ],
-  "ultima_execucao": "2026-12-22T03:09:38Z",
+  "ultima_execucao": "2026-12-22T03:36:32Z",
   "ultima_publicacao": null,
   "ultimo_commit_detectado": {
     "origin/claude/entrega-final-2": "f7e496975f308f0f9e2d71b92a4c9038890cbaa6",
@@ -5227,7 +5242,7 @@
     "origin/grok/global-quant-research": "52df411ef76970177f2a32a4a559eb65a17263cb",
     "origin/grok/phase12-advanced-research": "55c61711c57e381f8ced456ed858ab07dbc905a5",
     "origin/main": "b1ca97445b013d1fe3888a04cd653c15d2085bad",
-    "origin/manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+    "origin/manu/knowledge": "cea406b5013e60cdd99aca9098b922f944d5b9d2"
   },
   "ultimo_commit_lido": {
     "origin/manu/knowledge": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
