@@ -85,7 +85,7 @@ def _fund(rng, i):
 
 
 def _cons(rng, i):
-    p, q, m = rng.randrange(100, 900), rng.randrange(2, 9), rng.choice([2, 3, 5])
+    p, q, m = rng.randrange(100, 9000), rng.randrange(2, 40), rng.choice([2, 3, 5, 7])
     val = p * q * m
     a = f"Uma carteira fictícia tem {q} posições de R$ {p} cada, e cada posição foi multiplicada por {m}. Qual o valor total?"
     b = f"Cada uma de {q} posições valia R$ {p}; todas foram multiplicadas por {m}. Some tudo: quanto dá?"
