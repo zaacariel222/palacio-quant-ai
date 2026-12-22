@@ -1,0 +1,147 @@
+{
+ "regras_sha256": "967c649f04672f503f2eb81156abf606e63e5ab7988496f393241bf26cce432c",
+ "n": 429,
+ "venc": 131,
+ "perd": 298,
+ "liquido_total": -743.5087,
+ "max_dif_liquido_recomputado": 4.996357437470067e-05,
+ "entrada_igual_abertura_1a_vela": 220,
+ "saida_igual_close_ultima_vela": 429,
+ "saida_TREND_total": 349,
+ "motivos": {
+  "TREND virou baixa (decisão)": 349,
+  "alvo": 34,
+  "stop": 46
+ },
+ "variantes_168": {
+  "fech_acima_pe": {
+   "perdedoras": 168,
+   "vencedoras": 131
+  },
+  "fech_acima_pe_estrito": {
+   "perdedoras": 168,
+   "vencedoras": 131
+  },
+  "fech_acima_pe_sem_ult": {
+   "perdedoras": 168,
+   "vencedoras": 129
+  },
+  "high_acima_pe": {
+   "perdedoras": 229,
+   "vencedoras": 131
+  },
+  "fech_acima_entrada": {
+   "perdedoras": 222,
+   "vencedoras": 131
+  }
+ },
+ "perdedoras_com_fech_acima_pe": 168,
+ "perdedoras_com_fech_acima_pe_por_motivo": {
+  "TREND virou baixa (decisão)": 149,
+  "stop": 19
+ },
+ "perdedoras_incl_ops_428_429": [
+  [
+   "2026-12-12T10:00",
+   -2.798,
+   true
+  ]
+ ],
+ "perdedoras_com_fech_acima_pe_soma_liquido": -1127.76,
+ "perdedoras_soma_liquido": -2373.08,
+ "vencedoras_soma_liquido": 1629.57,
+ "mae_quantis_5_25_50_75": {
+  "venc": [
+   -1.553,
+   -0.917,
+   -0.504,
+   -0.246
+  ],
+  "perd": [
+   -3.943,
+   -2.791,
+   -1.712,
+   -1.121
+  ]
+ },
+ "mae_le_menos1pct": {
+  "venc": 27,
+  "perd": 242
+ },
+ "mfe_mediana": {
+  "venc": 4.267,
+  "perd": 0.806
+ },
+ "perd_mfe_ge_0_3": 229,
+ "top10_venc_mae": [
+  -0.4,
+  -0.09,
+  -0.05,
+  -0.27,
+  -0.67,
+  -2.15,
+  -1.47,
+  -0.38,
+  -1.24,
+  -0.32
+ ],
+ "replay": {
+  "R1": {
+   "acionada": 233,
+   "efeito_total": 13.7,
+   "ic95": [
+    -316.9,
+    333.9
+   ],
+   "p_soma_le_0": 0.467,
+   "perd_melhoradas": 142,
+   "perd_pioradas": 20,
+   "ganho_perd": 816.5,
+   "venc_cortadas": 71,
+   "venc_perda_de_ganho": -802.8,
+   "venc_acionadas": 71,
+   "top10_antes": 346.4,
+   "top10_depois": 234.0,
+   "top10_acionadas": 3,
+   "efeito_total_sem_ops_428_429": 11.4
+  },
+  "R2": {
+   "acionada": 118,
+   "efeito_total": 121.65,
+   "ic95": [
+    -77.7,
+    317.4
+   ],
+   "p_soma_le_0": 0.114,
+   "perd_melhoradas": 70,
+   "perd_pioradas": 16,
+   "ganho_perd": 394.0,
+   "venc_cortadas": 32,
+   "venc_perda_de_ganho": -272.4,
+   "venc_acionadas": 32,
+   "top10_antes": 346.4,
+   "top10_depois": 311.0,
+   "top10_acionadas": 1,
+   "efeito_total_sem_ops_428_429": 124.54
+  },
+  "R3": {
+   "acionada": 297,
+   "efeito_total": 121.67,
+   "ic95": [
+    -319.2,
+    550.9
+   ],
+   "p_soma_le_0": 0.281,
+   "perd_melhoradas": 168,
+   "perd_pioradas": 0,
+   "ganho_perd": 1430.4,
+   "venc_cortadas": 112,
+   "venc_perda_de_ganho": -1308.7,
+   "venc_acionadas": 129,
+   "top10_antes": 346.4,
+   "top10_depois": 59.2,
+   "top10_acionadas": 10,
+   "efeito_total_sem_ops_428_429": 118.57
+  }
+ }
+}
