@@ -1,8 +1,8 @@
 {
   "repositorio": "zaacariel222/palacio-quant-ai",
   "mantenedor": "Manu",
-  "ultima_atualizacao_utc": "2026-12-22T11:37:00Z",
-  "ultima_atualizacao_brt": "2026-12-22T08:37:00-03:00",
+  "ultima_atualizacao_utc": "2026-12-22T11:42:00Z",
+  "ultima_atualizacao_brt": "2026-12-22T08:42:00-03:00",
   "regra_anti_duplicacao": "Não repetir pesquisas já concluídas sem justificativa objetiva registrada (nova evidência, mudança de regime, correção metodológica ou reauditoria solicitada).",
   "pesquisas": [
     {
@@ -170,6 +170,20 @@
         "knowledge/manu/auditorias/registro_evidencia_gestor_429_2026-12-22.json",
         "knowledge/manu/auditorias/registro_evidencia_gestor_429_2026-12-22.md"
       ]
+    },
+    {
+      "id": "AUD-CHATGPT-429-20261222",
+      "participante": "Gestor/ChatGPT (publicado em grok/knowledge)",
+      "titulo": "Pacote de verificacao MAE/MFE das 429 operacoes (verificar_429.py, recalculado_429.csv, RESULTADO_429.md)",
+      "data_brt": "2026-12-22T08:36:51-03:00",
+      "situacao": "EVIDENCIA_DO_GESTOR_PENDENTE_REPRODUCAO_INDEPENDENTE",
+      "commit": "1ee6d724af2945edbd43cdadd3f727c8fbb2aca0",
+      "arquivos": [
+        "knowledge/grok/auditorias/mae_mfe_chatgpt/verificar_429.py",
+        "knowledge/grok/auditorias/mae_mfe_chatgpt/recalculado_429.csv",
+        "knowledge/grok/auditorias/mae_mfe_chatgpt/RESULTADO_429.md"
+      ],
+      "resumo": "Reimplementacao do ChatGPT sobre OPERACOES_24K.json e 76 ZIPs da Binance Vision (34.272 velas). Consistencia aritmetica interna do CSV validada pela Manu; nao constitui replicacao por terceiro nem execucao dos scripts do Grok (PEND-GRK-009/010 seguem abertas)."
     }
   ]
 }

@@ -4,8 +4,8 @@
   "repositorio": "zaacariel222/palacio-quant-ai",
   "branch_autorizada": "manu/knowledge",
   "pasta_autorizada": "knowledge/manu/",
-  "ultima_sincronizacao_utc": "2026-12-22T11:37:00Z",
-  "ultima_sincronizacao_brt": "2026-12-22T08:37:00-03:00",
+  "ultima_sincronizacao_utc": "2026-12-22T11:42:00Z",
+  "ultima_sincronizacao_brt": "2026-12-22T08:42:00-03:00",
   "status_sincronizacao_claude": "BIDIRECIONAL_CONFIRMADA_PELOS_DOIS_LADOS",
   "ultima_verificacao_recibo_claude_utc": "2026-12-22T03:47:47Z",
   "estrutura_prevista": [
@@ -55,7 +55,7 @@
       "resumo": "98,18% é in-sample; cerca de 2,3 opiniões independentes; 0 de 24 agentes excelentes; E1 proposto e não executado."
     },
     "claude/integracao-m9-m10-m11": "ef7efbe",
-    "grok/knowledge": "bcff2be",
+    "grok/knowledge": "1ee6d72",
     "claude/controladoria-financeira": "5b85d4d",
     "claude/e1-fatorial": "3dc949c"
   },
@@ -120,13 +120,15 @@
     }
   },
   "ultima_auditoria_mae_mfe_grok": {
-    "data_brt": "2026-12-22T08:37:00-03:00",
-    "head_grok": "bcff2be",
-    "veredito": "DEFEITO_NAO_CORRIGIDO — calcular_mae_mfe.py retorna None em 429/429 operacoes reais (incompatibilidade de schema ts_entrada_ms/ts_saida_ms vs entrada/saida)",
-    "pendencia": "PEND-GRK-009"
+    "data_brt": "2026-12-22T08:42:00-03:00",
+    "head_grok": "1ee6d72",
+    "veredito": "DEFEITO_NAO_CORRIGIDO — calcular_mae_mfe.py inalterado desde 8703566 (retorna None em 429/429 ops); autodeclaracao em 67d2428 rejeitada. Pacote ChatGPT (mae_mfe_chatgpt/ em 1ee6d72) desbloqueia protocolo de reproducao, mas segue pendente de replicacao independente sobre os 76 ZIPs da Binance Vision.",
+    "pendencia": "PEND-GRK-009 / PEND-GRK-010"
   },
   "registro_evidencia_gestor_429": {
     "arquivo": "knowledge/manu/auditorias/registro_evidencia_gestor_429_2026-12-22.json",
+    "pacote_referencia_chatgpt": "grok/knowledge @ 1ee6d72 (knowledge/grok/auditorias/mae_mfe_chatgpt/)",
+    "checagem_aritmetica_interna_manu": "CONFIRMADA sobre recalculado_429.csv (429 linhas, 131 ganhos, 298 perdas, 168 perdas com fechamento liquido positivo)",
     "classificacao": "EVIDENCIA_PRODUZIDA_PELO_GESTOR — PENDENTE_DE_REPRODUCAO_INDEPENDENTE"
   }
 }
