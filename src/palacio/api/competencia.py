@@ -70,7 +70,7 @@ def central_inteligencias(raiz: Path | None = None) -> dict:
             "recibos_de_leitura": recibos, "respostas_publicadas": resps,
         }
     hip = ler(base / "banco" / "hipoteses.json") or {"registros": []}
-    estado = {"ida_claude_leu_manu": bool(out["claude"]["ultimo_commit_lido"] != "NAO_VERIFICADO" and out["claude"]["recibos_de_leitura"]),
+    estado = {"ida_claude_leu_manu": bool(isinstance(out["claude"]["ultimo_commit_lido"], dict) and any("manu" in k for k in out["claude"]["ultimo_commit_lido"]) and any(r.startswith("leitura-manu-") for r in out["claude"]["recibos_de_leitura"])),
               "volta_manu_leu_resposta": "NAO_CONFIRMADA (só vale com registro de leitura publicado pela própria Manu em knowledge/manu/)" if not out["manu"]["registro_proprio"] else "VERIFICAR em knowledge/manu/leitura.json"}
     return {"disponivel": True, "simulado": False, "origem": "knowledge/", "inteligencias": out, "hipoteses": {"total": len(hip["registros"]),
             "abertas": sum(1 for h in hip["registros"] if not h.get("resultado"))}, "sincronizacao_bidirecional": estado,
