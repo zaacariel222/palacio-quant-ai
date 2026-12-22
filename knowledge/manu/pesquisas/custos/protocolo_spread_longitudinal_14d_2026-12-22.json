@@ -1,0 +1,218 @@
+{
+  "titulo": "Protocolo Longitudinal de Spread Real — 14 dias — Palácio Quant AI",
+  "versao": "1.0.0",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "missao": "Diretriz Mega Brain [t13u] — Missão 5",
+  "data": "2026-12-22",
+  "horario_geracao_brt": "~08:45 BRT",
+  "status": "PROTOCOLO PREPARADO — NÃO INICIADO. Nenhuma coleta longitudinal executada; nada instalado; nenhum agendamento criado; nenhuma ordem executada.",
+  "amostra_piloto_preservada": {
+    "fonte": "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.{json,md}",
+    "registros": 183,
+    "combinacoes_corretora_par": 16,
+    "periodo": "22/12/2026, aproximadamente 8 minutos (manhã, dia útil)",
+    "classificacao": "AMOSTRA PILOTO",
+    "declaracao": "Os 183 registros são preservados como amostra piloto e NÃO substituem os custos oficiais do Palácio Quant AI."
+  },
+  "pares_prioritarios": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "BTC/BRL",
+    "ETH/BRL"
+  ],
+  "corretoras_e_pares": [
+    {
+      "corretora": "Binance",
+      "pares": [
+        "BTC/USDT",
+        "ETH/USDT",
+        "BTC/BRL",
+        "ETH/BRL"
+      ]
+    },
+    {
+      "corretora": "OKX Brasil",
+      "pares": [
+        "BTC/USDT",
+        "ETH/USDT",
+        "BTC/BRL",
+        "ETH/BRL"
+      ]
+    },
+    {
+      "corretora": "Bybit",
+      "pares": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "nao_suportados": [
+        "BTC/BRL",
+        "ETH/BRL"
+      ]
+    },
+    {
+      "corretora": "Foxbit",
+      "pares": [
+        "BTC/USDT",
+        "ETH/USDT",
+        "BTC/BRL",
+        "ETH/BRL"
+      ]
+    },
+    {
+      "corretora": "Mercado Bitcoin",
+      "pares": [
+        "BTC/BRL",
+        "ETH/BRL"
+      ],
+      "observacao": "Pares USDT fora do foco da API pública testada; respeitar limite de taxa/Cloudflare."
+    }
+  ],
+  "duracao": "14 dias corridos",
+  "estratificacao_obrigatoria": {
+    "faixa_horaria_brt": {
+      "madrugada": "00:00–05:59",
+      "manha": "06:00–11:59",
+      "tarde": "12:00–17:59",
+      "noite": "18:00–23:59"
+    },
+    "tipo_dia": {
+      "dias_uteis": "segunda a sexta (feriados registrados à parte)",
+      "finais_de_semana": "sábado e domingo"
+    },
+    "regime_volatilidade": {
+      "metrica": "amplitude da vela horária (high-low)/open em bps do par na Binance",
+      "baixa": "< P25",
+      "normal": "P25 a P90",
+      "alta": "> P90",
+      "limiares_fixados_antes_da_coleta_bps": {
+        "BTC/USDT": {
+          "P25": 62.45,
+          "P90": 183.04
+        },
+        "ETH/USDT": {
+          "P25": 61.71,
+          "P90": 200.73
+        },
+        "BTC/BRL": {
+          "P25": 60.72,
+          "P90": 175.58
+        },
+        "ETH/BRL": {
+          "P25": 53.81,
+          "P90": 186.67
+        }
+      },
+      "fonte_limiares": "investigacao_spread_real_2026-12-22 (336 klines 1h, 08/12 09:00 a 22/12 08:00 BRT). Limiares congelados para não ajustar critérios após ver resultados."
+    }
+  },
+  "cobertura_minima": {
+    "por_estrato_e_combinacao_corretora_par": "mínimo de 30 observações válidas por faixa horária, por tipo de dia e por regime; estratos abaixo disso são reportados como INSUFICIENTE",
+    "dias": "14 dias corridos incluindo ao menos 2 fins de semana completos (4 dias)",
+    "observacao": "Estratos se cruzam (ex.: madrugada de fim de semana com alta volatilidade); reportar também cruzamentos quando houver N suficiente."
+  },
+  "schema_observacao_10_campos": [
+    {
+      "campo": "timestamp_utc",
+      "tipo": "string ISO-8601 UTC (sufixo Z)",
+      "descricao": "Instante da consulta ao livro, em UTC. Derivar faixa BRT (UTC-3) e dia da semana na análise."
+    },
+    {
+      "campo": "melhor_compra",
+      "tipo": "número (moeda de cotação)",
+      "descricao": "Melhor bid (best bid) no topo do livro."
+    },
+    {
+      "campo": "melhor_venda",
+      "tipo": "número (moeda de cotação)",
+      "descricao": "Melhor ask (best ask) no topo do livro."
+    },
+    {
+      "campo": "preco_medio",
+      "tipo": "número",
+      "descricao": "(melhor_compra + melhor_venda) / 2."
+    },
+    {
+      "campo": "spread_bps",
+      "tipo": "número",
+      "descricao": "(melhor_venda - melhor_compra) / preco_medio * 10000. Spread observado no topo; não é spread anunciado."
+    },
+    {
+      "campo": "profundidade",
+      "tipo": "objeto",
+      "descricao": "Quantidade e notional disponível nos N primeiros níveis de compra e venda (N=20) e notional acumulado até R$ 500 por lado."
+    },
+    {
+      "campo": "impacto_estimado_r500",
+      "tipo": "número (bps) ou null",
+      "descricao": "IMPACTO ESTIMADO NO LIVRO para ordem de R$ 500 (VWAP dos níveis vs. preco_medio), por lado. NÃO é execução realizada. null se a profundidade não cobrir R$ 500. Para pares USDT, converter R$ 500 pela cotação USDT/BRL observada e registrar a taxa de conversão."
+    },
+    {
+      "campo": "taxa_aplicavel",
+      "tipo": "objeto",
+      "descricao": "Taxa maker/taker pública da corretora para o nível base (VIP 0), em bps, com fonte e data de verificação; indicar se condicional (ex.: desconto por token)."
+    },
+    {
+      "campo": "latencia_consulta_ms",
+      "tipo": "número",
+      "descricao": "Tempo entre envio da requisição e recebimento completo da resposta."
+    },
+    {
+      "campo": "qualidade_dado",
+      "tipo": "enum",
+      "descricao": "VALIDA | LIVRO_CRUZADO (bid>=ask) | PROFUNDIDADE_INSUFICIENTE | RESPOSTA_ATRASADA (latência acima do limite) | ERRO_HTTP | LIMITE_TAXA | DADO_DESATUALIZADO (timestamp da corretora antigo, quando disponível). Somente VALIDA entra nas estatísticas; as demais são contadas e reportadas."
+    }
+  ],
+  "separacao_conceitual": {
+    "spread_anunciado": "Não há spread fixo anunciado no livro spot das corretoras avaliadas.",
+    "spread_observado": "Diferença entre melhor venda e melhor compra no topo do livro (spread_bps).",
+    "impacto_estimado_no_livro": "Custo teórico de atravessar o livro para R$ 500 no instante do snapshot (impacto_estimado_r500). É estimativa baseada no livro visível.",
+    "execucao_efetivamente_realizada": "Preço efetivamente obtido em ordem executada, incluindo latência, fila, mudanças do livro e taxas cobradas. NÃO é medido por este protocolo, pois nenhuma ordem será executada."
+  },
+  "estatisticas_previstas": [
+    "mediana",
+    "média",
+    "percentil 90",
+    "percentil 95",
+    "percentil 99",
+    "cobertura temporal por estrato",
+    "quantidade de observações válidas e inválidas por qualidade_dado"
+  ],
+  "uso_das_rotinas_existentes": {
+    "rotinas_existentes": [
+      "Relatório diário da Manu às 07:00 BRT",
+      "Monitor GitHub por evento (gatilho em mudanças de branches)"
+    ],
+    "pode": [
+      "Relatório diário 07:00 BRT: acrescentar 1 snapshot por combinação corretora/par durante a execução já existente, sem novo agendamento. Em 14 dias: no máximo 14 observações por combinação, todas na faixa da manhã (06–12 BRT) e majoritariamente em dias úteis (10 úteis + 4 de fim de semana). Serve como verificação de sanidade diária e detecção de mudanças grosseiras.",
+      "Monitor GitHub: por ser disparado por eventos de commit, não tem horário fixo; snapshots oportunistas durante disparos podem cair em outras faixas, mas são irregulares, enviesados para horários de publicação e não garantem cobertura de madrugada, fins de semana ou alta volatilidade. Registrar esses pontos apenas como oportunistas, separados da amostra planejada.",
+      "Análise: calcular a posteriori, com klines 1h públicos gratuitos da Binance, o regime de volatilidade de cada horário observado, sem custo."
+    ],
+    "nao_pode_ou_insuficiente": [
+      "As duas rotinas não cobrem de forma representativa madrugada, tarde e noite, nem garantem amostra em alta/baixa volatilidade.",
+      "Não alterar o gatilho ou a frequência do Monitor GitHub nem criar rotina nova sem autorização.",
+      "Não instalar coletor na VPS sem autorização."
+    ],
+    "exige_autorizacao_futura": "Coleta passiva externa dedicada (ex.: 1 snapshot a cada 5 min por 14 dias = 4.032 observações por combinação; ou a cada 15 min = 1.344), em infraestrutura já contratada ou em execução agendada, usando apenas APIs públicas gratuitas. Requer autorização explícita do fundador antes de instalar ou agendar qualquer coisa.",
+    "cobertura_esperada_com_rotinas_existentes": {
+      "observacoes_planejadas_por_combinacao": 14,
+      "faixas_cobertas": [
+        "manha"
+      ],
+      "faixas_nao_cobertas": [
+        "madrugada",
+        "tarde",
+        "noite"
+      ],
+      "conclusao": "Amostra das rotinas existentes NÃO é longitudinal representativa; apenas piloto ampliado/sanidade."
+    }
+  },
+  "restricoes": [
+    "Não instalar nada na VPS.",
+    "Não criar agendamentos adicionais sem autorização.",
+    "Não executar ordens.",
+    "Não usar APIs pagas.",
+    "Não substituir custos oficiais do Palácio com base no piloto."
+  ],
+  "criterios_pre_registrados": "Limiares de volatilidade, estratos, schema e cobertura mínima ficam fixados neste protocolo antes de qualquer coleta longitudinal."
+}

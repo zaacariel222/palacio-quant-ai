@@ -1,0 +1,1000 @@
+[... earlier output omitted: 2379 lines, 112855 characters dropped from the start ...]
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido pelo provedor; revisão recomendada até 2027-01-22 ou antes de qualquer decisão",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-UR-01",
+      "categoria": "monitoramento",
+      "provedor": "UptimeRobot",
+      "servico": "Plano Free",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "50 monitores, intervalo de 5 min, sem monitoramento SSL (só pagos)",
+      "fonte_oficial": "https://uptimerobot.com/pricing/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-UR-02",
+      "categoria": "monitoramento",
+      "provedor": "UptimeRobot",
+      "servico": "Solo",
+      "custo": "9 (anual) / 10 (mensal)",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "permanente",
+      "condicoes": "Intervalo de 60 s",
+      "fonte_oficial": "https://uptimerobot.com/pricing/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido pelo provedor; revisão recomendada até 2027-01-22 ou antes de qualquer decisão",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-BS-01",
+      "categoria": "monitoramento",
+      "provedor": "Better Stack",
+      "servico": "Observabilidade Free (uso pessoal)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "10 monitores e heartbeats, 1 status page, alertas Slack e e-mail; 3 GB logs retidos 3 dias",
+      "fonte_oficial": "https://betterstack.com/pricing",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-GF-01",
+      "categoria": "monitoramento",
+      "provedor": "Grafana Cloud",
+      "servico": "Free",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "10k séries ativas/mês, retenção de 14 dias, suporte comunitário",
+      "fonte_oficial": "https://grafana.com/pricing/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Pro: taxa de plataforma 19 USD/mês",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-HC-01",
+      "categoria": "monitoramento",
+      "provedor": "Healthchecks.io",
+      "servico": "Hobbyist",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "20 jobs, 100 registros de log por job",
+      "fonte_oficial": "https://healthchecks.io/pricing/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Monitora rotinas (cron), não disponibilidade HTTP",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "MON-PR-01",
+      "categoria": "monitoramento",
+      "provedor": "Prometheus + Node Exporter",
+      "servico": "Auto-hospedado (código aberto)",
+      "custo": "0",
+      "moeda": "-",
+      "periodicidade": "-",
+      "tipo_preco": "gratuito",
+      "condicoes": "Já previsto em infra/prometheus.yml do repositório; consome RAM/disco da própria VPS",
+      "fonte_oficial": "https://prometheus.io/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "PROVAVEL",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Licença e consumo não reavaliados nesta execução",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-01",
+      "categoria": "fonte_dados_candles",
+      "provedor": "Binance",
+      "servico": "API pública de dados de mercado (klines) — data-api.binance.vision",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Gratuito, sem chave; histórico de BTCUSDT 1h desde 2017-08 (candle de 2017-08-17 retornado); limite de peso por IP conforme documentação oficial",
+      "fonte_oficial": "https://data-api.binance.vision/api/v3/klines ; https://raw.githubusercontent.com/binance/binance-spot-api-docs/master/rest-api.md",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Termos de uso de dados da Binance aplicáveis",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-02",
+      "categoria": "fonte_dados_candles",
+      "provedor": "Binance",
+      "servico": "Binance Public Data (data.binance.vision) — arquivos diários/mensais",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Gratuito; todos os símbolos; diários no dia seguinte, mensais na primeira segunda do mês",
+      "fonte_oficial": "https://raw.githubusercontent.com/binance/binance-public-data/master/README.md",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:54",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Timestamps spot em microssegundos desde 01/01/2025",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-03",
+      "categoria": "fonte_dados_candles",
+      "provedor": "CoinGecko",
+      "servico": "API Demo gratuita",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "0 USD/mês; 100 chamadas/min e 10.000 chamadas/mês; atribuição exigida",
+      "fonte_oficial": "https://www.coingecko.com/en/api/pricing",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:54",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Planos pagos a partir de 35 USD/mês",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-04",
+      "categoria": "fonte_dados_candles",
+      "provedor": "Yahoo Finance",
+      "servico": "Endpoint de gráfico BTC-USD",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Respondeu HTTP 200 sem chave; termos/limites não verificados",
+      "fonte_oficial": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "PROVAVEL",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Endpoint não documentado oficialmente como API pública; risco de bloqueio",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-05",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "Cointelegraph",
+      "servico": "RSS",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200, 30 itens",
+      "fonte_oficial": "https://cointelegraph.com/rss",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Uso sujeito aos termos do site",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-06",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "CoinDesk",
+      "servico": "RSS",
+      "custo": "NAO_VERIFICADO",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 429 com página de verificação (Vercel Security Checkpoint) em duas tentativas",
+      "fonte_oficial": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "NAO_VERIFICADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Indisponível para coleta automatizada nesta execução",
+      "classificacao_custo_principal": "custo_nao_verificado",
+      "classificacoes_custo_aplicaveis": [
+        "custo_nao_verificado"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Informação indisponível publicamente (exige login, painel privado ou retornou erro/bloqueio)."
+    },
+    {
+      "id": "DAD-07",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "SEC",
+      "servico": "RSS de comunicados à imprensa",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200, 25 itens",
+      "fonte_oficial": "https://www.sec.gov/news/pressreleases.rss",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "SEC exige User-Agent identificado em alguns acessos",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-08",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "Federal Reserve",
+      "servico": "RSS de comunicados",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200, 20 itens",
+      "fonte_oficial": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-09",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "GDELT",
+      "servico": "DOC 2.0 API",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 429: limite de 1 requisição a cada 5 segundos; janela de busca dos últimos 3 meses segundo o anúncio oficial",
+      "fonte_oficial": "https://api.gdeltproject.org/api/v2/doc/doc ; https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "PROVAVEL",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Respeitar intervalo; histórico profundo exige outros conjuntos GDELT",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-10",
+      "categoria": "fonte_dados_noticias",
+      "provedor": "CryptoPanic",
+      "servico": "API",
+      "custo": "NAO_VERIFICADO",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Página de desenvolvedores respondeu 200, mas sem conteúdo legível de planos/limites",
+      "fonte_oficial": "https://cryptopanic.com/developers/api/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "NAO_VERIFICADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "custo_nao_verificado",
+      "classificacoes_custo_aplicaveis": [
+        "custo_nao_verificado"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Informação indisponível publicamente (exige login, painel privado ou retornou erro/bloqueio)."
+    },
+    {
+      "id": "DAD-11",
+      "categoria": "fonte_dados_open_interest",
+      "provedor": "Binance Futures",
+      "servico": "/fapi/v1/openInterest e /futures/data/openInterestHist",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave; openInterestHist só guarda período recente (limite exato não verificado nesta execução)",
+      "fonte_oficial": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=3",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Documentação developers.binance.com bloqueada por WAF",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-12",
+      "categoria": "fonte_dados_open_interest",
+      "provedor": "Bybit",
+      "servico": "/v5/market/open-interest",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave",
+      "fonte_oficial": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=1h&limit=3",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-13",
+      "categoria": "fonte_dados_open_interest",
+      "provedor": "OKX",
+      "servico": "/api/v5/public/open-interest",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave",
+      "fonte_oficial": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-14",
+      "categoria": "fonte_dados_funding",
+      "provedor": "Binance Futures",
+      "servico": "/fapi/v1/fundingRate",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave; histórico por startTime/endTime",
+      "fonte_oficial": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=3",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-15",
+      "categoria": "fonte_dados_funding",
+      "provedor": "Bybit",
+      "servico": "/v5/market/funding/history",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave",
+      "fonte_oficial": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=3",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-16",
+      "categoria": "fonte_dados_funding",
+      "provedor": "OKX",
+      "servico": "/api/v5/public/funding-rate e funding-rate-history",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave",
+      "fonte_oficial": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-17",
+      "categoria": "fonte_dados_macro",
+      "provedor": "FRED (St. Louis Fed)",
+      "servico": "CSV público fredgraph.csv (DGS10)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave; DGS10 desde 1962-01-02",
+      "fonte_oficial": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:53",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "API oficial FRED exige chave gratuita; página de docs não respondeu",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-18",
+      "categoria": "fonte_dados_macro",
+      "provedor": "BLS",
+      "servico": "API pública v1 (CPI CUUR0000SA0)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave; v1 tem limites diários menores que v2 com chave (limites exatos não verificados: página 403)",
+      "fonte_oficial": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-19",
+      "categoria": "fonte_dados_macro",
+      "provedor": "BCE",
+      "servico": "Data Portal API (EXR USD/EUR)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave, formato csvdata",
+      "fonte_oficial": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-20",
+      "categoria": "fonte_dados_macro",
+      "provedor": "U.S. Treasury",
+      "servico": "Fiscal Data API (avg_interest_rates)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 sem chave",
+      "fonte_oficial": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-21",
+      "categoria": "fonte_dados_fluxos_etf",
+      "provedor": "Farside Investors",
+      "servico": "Tabela pública Bitcoin ETF Flow (US$m)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200; página HTML sem API; último dia listado 21 Dec 2026",
+      "fonte_oficial": "https://farside.co.uk/btc/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Coleta exige leitura de HTML (scraping); 'All rights reserved' — uso interno, sem redistribuição",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-22",
+      "categoria": "fonte_dados_fluxos_etf",
+      "provedor": "SoSoValue",
+      "servico": "ETF US BTC spot",
+      "custo": "NAO_VERIFICADO",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 403 nesta execução",
+      "fonte_oficial": "https://sosovalue.com/assets/etf/us-btc-spot",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "NAO_VERIFICADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Não foi possível verificar",
+      "classificacao_custo_principal": "custo_nao_verificado",
+      "classificacoes_custo_aplicaveis": [
+        "custo_nao_verificado"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Informação indisponível publicamente (exige login, painel privado ou retornou erro/bloqueio)."
+    },
+    {
+      "id": "DAD-23",
+      "categoria": "fonte_dados_onchain",
+      "provedor": "Coin Metrics",
+      "servico": "Community API — SplyExNtv (BTC)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Gratuito sem chave; licença Creative Commons; 10 requisições por janela de 6 s por IP; dados retornados com status 'flash'",
+      "fonte_oficial": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv ; https://docs.coinmetrics.io/packages/coin-metrics-community-data",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Subconjunto do dado profissional; revisar status flash/revisado",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-24",
+      "categoria": "fonte_dados_onchain",
+      "provedor": "Blockchain.com",
+      "servico": "API stats e charts",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200 na segunda tentativa (primeira sem resposta)",
+      "fonte_oficial": "https://api.blockchain.info/stats",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:53",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Campo total_fees_btc veio negativo no stats — qualidade a checar",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-25",
+      "categoria": "fonte_dados_onchain",
+      "provedor": "Mempool.space",
+      "servico": "API REST de taxas recomendadas",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200",
+      "fonte_oficial": "https://mempool.space/api/v1/fees/recommended",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    },
+    {
+      "id": "DAD-26",
+      "categoria": "fonte_dados_onchain",
+      "provedor": "DefiLlama",
+      "servico": "API gratuita (TVL por chain)",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "HTTP 200; hosts gratuitos não leem chave e têm limite de taxa (valor exato não extraído)",
+      "fonte_oficial": "https://api.llama.fi/v2/chains ; https://api-docs.defillama.com/",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:52",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "Foco em DeFi/TVL, não em reservas de corretoras",
+      "classificacao_custo_principal": "preco_sujeito_a_condicoes",
+      "classificacoes_custo_aplicaveis": [
+        "preco_sujeito_a_condicoes",
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa ou gratuidade condicionada a volume, tier, token, prazo ou cota de uso."
+    },
+    {
+      "id": "DAD-27",
+      "categoria": "fonte_dados_monitoramento",
+      "provedor": "UptimeRobot / Better Stack / Grafana Cloud / Healthchecks.io",
+      "servico": "Planos gratuitos",
+      "custo": "0",
+      "moeda": "USD",
+      "periodicidade": "mensal",
+      "tipo_preco": "gratuito",
+      "condicoes": "Ver registros MON-*",
+      "fonte_oficial": "ver registros MON-*",
+      "data_verificacao": "2026-12-22",
+      "horario_consulta_brt": "07:51",
+      "status_evidencia": "CONFIRMADA",
+      "prazo_validade": "Sem prazo garantido; planos gratuitos podem mudar; revisão recomendada até 2027-03-22",
+      "limitacoes": "",
+      "classificacao_custo_principal": "preco_publico",
+      "classificacoes_custo_aplicaveis": [
+        "preco_publico"
+      ],
+      "escopo_alocacao": "REFERENCIA_MERCADO",
+      "justificativa_classificacao": "Tarifa pública padrão de tabela aberta sem contrato privado."
+    }
+  ],
+  "inventario_recursos_fundador_sanitizado": [
+    {
+      "id": "FUND-01",
+      "conceito_contabil_v3": [
+        "despesa_contratada",
+        "custo_compartilhado"
+      ],
+      "classificacao_v2_anterior": "preco_contratual",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "ver registro privado"
+    },
+    {
+      "id": "FUND-02",
+      "conceito_contabil_v3": [
+        "consumo_medido_internamente",
+        "custo_incremental"
+      ],
+      "classificacao_v2_anterior": "preco_efetivamente_pago",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "US$ 0,6027 (consumo medido em ai_calls, 15–18/12/2026)",
+      "correcao_v3": "v2: preco_efetivamente_pago -> v3: consumo_medido_internamente (sem fatura confirmada)"
+    },
+    {
+      "id": "FUND-03",
+      "conceito_contabil_v3": [
+        "custo_estimado",
+        "custo_incremental"
+      ],
+      "classificacao_v2_anterior": "custo_estimado",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "projeção; ver v2"
+    },
+    {
+      "id": "FUND-04",
+      "conceito_contabil_v3": [
+        "custo_incremental"
+      ],
+      "classificacao_v2_anterior": "custo_incremental",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "R$ 0,00"
+    },
+    {
+      "id": "FUND-05",
+      "conceito_contabil_v3": [
+        "custo_incremental"
+      ],
+      "classificacao_v2_anterior": "preco_sujeito_a_condicoes",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "R$ 0,00 (plano gratuito; uso pela produção NÃO VERIFICADO)"
+    },
+    {
+      "id": "FUND-06",
+      "conceito_contabil_v3": [
+        "despesa_contratada"
+      ],
+      "classificacao_v2_anterior": "custo_nao_verificado",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "NÃO VERIFICADO"
+    },
+    {
+      "id": "FUND-07",
+      "conceito_contabil_v3": [
+        "custo_compartilhado"
+      ],
+      "classificacao_v2_anterior": "custo_compartilhado",
+      "escopo_alocacao": "COMPARTILHADO_FUNDADOR",
+      "valor_publicado": "NÃO VERIFICADO"
+    },
+    {
+      "id": "FUND-08",
+      "conceito_contabil_v3": [
+        "custo_incremental"
+      ],
+      "classificacao_v2_anterior": "custo_incremental",
+      "escopo_alocacao": "PALACIO_QUANT_AI",
+      "valor_publicado": "R$ 0,00"
+    }
+  ],
+  "itens_outros_projetos_agregados": {
+    "ids": "FUND-09 a FUND-12",
+    "quantidade_itens": 4,
+    "conceito_contabil_v3": "reclassificacao_contabil",
+    "valor_agregado": "R$ 141,41/mês",
+    "escopo_alocacao": "OUTRO_PROJETO_NAO_ALOCAR",
+    "detalhamento": "somente no registro privado do store"
+  },
+  "oportunidades_economia_sanitizadas": [
+    {
+      "conceito_contabil_v3": "economia_potencial",
+      "valor": "até R$ 128,98/mês",
+      "depende_de": "decisões do fundador e confirmação de valores no painel",
+      "prazo": "antes de 14/01/2027",
+      "detalhamento": "somente no registro privado do store"
+    },
+    {
+      "id": "ECO-04",
+      "conceito_contabil_v3": "custo_incremental",
+      "valor": "R$ 0,00",
+      "acao": "Absorver módulos novos (coleta passiva de spread, backups, monitoramento) na infraestrutura já contratada, se autorizado."
+    },
+    {
+      "id": "ECO-06",
+      "conceito_contabil_v3": "economia_potencial",
+      "valor": "não quantificada em moeda",
+      "acao": "Otimizar chamadas de IA somente após experimentos autorizados."
+    },
+    {
+      "id": "ECO-07",
+      "conceito_contabil_v3": "custo_incremental",
+      "valor": "R$ 0,00",
+      "acao": "Usar exclusivamente fontes públicas gratuitas já validadas."
+    }
+  ],
+  "registro_privado": "Detalhamento contratual individualizado: store privado palacio-quant-ai/custos/privado/biblioteca_custos_v3_2026-12-22_PRIVADO.json",
+  "fiscalizacao_custos_presumidos_v1": [
+    {
+      "id": "FIS-01",
+      "tema": "Taxa spot Binance 0,10%/lado",
+      "onde": "src/palacio/custos.py linhas 13-14 (blob 1f18abc, idêntico nas 5 branches do Claude); main e grok/* usam Decimal(\"0.1\") em broker.py linha 53",
+      "presumido": "TAXA_PCT = 0,10% por lado",
+      "documentado_hoje": "Binance regular 0,100% maker / 0,100% taker",
+      "classificacao": "CONFERE",
+      "observacao": "Válido para Binance/Bybit VIP 0. Não vale para Mercado Bitcoin (0,30%/0,70%), Foxbit (0,25%/0,50%) nem OKX Brasil (0,10%/0,40%)."
+    },
+    {
+      "id": "FIS-02",
+      "tema": "Desconto BNB 0,075%",
+      "onde": "research/homologacao/economia/ec_custos.py linha 14; docs/homologacao/ECONOMIA_E_EFICIENCIA.md linha 89; docs/homologacao/CUSTOS_REAIS_EXECUCAO.md linha 8",
+      "presumido": "0,075% marcado NÃO VERIFICADO (rótulo promocional ambíguo)",
+      "documentado_hoje": "Tabela oficial mostra coluna 'BNB 25% off': regular 0,07500% / 0,07500%",
+      "classificacao": "ATUALIZACAO_DE_STATUS",
+      "observacao": "Passa a CONFIRMADO como desconto CONDICIONAL (exige pagar taxas com BNB). A coluna USDC mostra 'Standard / 0.095%', coerente com a ambiguidade relatada pelo Claude."
+    },
+    {
+      "id": "FIS-03",
+      "tema": "Slippage 0,05%/lado e spread 0,02% no backtest",
+      "onde": "src/palacio/custos.py linha 14; src/palacio/backtest/engine.py linha 21 (spread_pct = 0.02); research/grok/phase09/costs.py linhas 34-36",
+      "presumido": "5 bps de derrapagem por lado; backtest soma meio spread de 1 bp por lado",
+      "documentado_hoje": "Spread ao vivo 07:54 BRT: BTCUSDT 0,0022 bps, ETHUSDT 0,0676 bps (Binance); BTCBRL Binance 0,5414 bps; BTC-BRL OKX 6,11 bps; btcbrl Foxbit 3,52 bps; BTC-BRL Mercado Bitcoin 46,83 bps",
+      "classificacao": "CONSERVADOR_PARA_USDT__PODE_SER_OTIMISTA_PARA_BRL_EM_CORRETORA_LOCAL",
+      "observacao": "Para BTCUSDT/ETHUSDT a premissa é pessimista (como o HF-3 já mediu). Se algum dia o projeto simular pares BRL em MB/Foxbit/OKX, o spread observado supera 1 bp por lado em vários casos. Uma foto só; não é média."
+    },
+    {
+      "id": "FIS-04",
+      "tema": "Domínio somado ao custo fixo",
+      "onde": "docs/homologacao/ECONOMIA_E_EFICIENCIA.md linhas 11 e 97; research/homologacao/economia/ec_custos.py (INFRA dominio_brl_mes); docs/homologacao/GROK_RESEARCH_HANDOFF.md linha 200; docs/finalizacao/DIAGNOSTICO_FINAL.md linha 8",
+      "presumido": "Custo fixo mensal documentado = VPS + valor mensal de domínio de outro projeto do fundador (nome e valores individualizados no registro privado e em v1)",
+      "documentado_hoje": "docs/fase-24m/CUSTOS.md linha 15 (mesmo branch): o domínio somado não aponta para a VPS e não aparece na configuração da produção; domínio .com.br da produção NÃO VERIFICADO",
+      "classificacao": "DIVERGENCIA_INTERNA",
+      "observacao": "Os documentos posteriores reincorporam um domínio que a 24-M excluiu, superestimando o custo fixo do Palácio enquanto o domínio real (.com.br) segue sem valor verificado. Texto original integral preservado em biblioteca_custos_2026-12-22.json (v1) e v2; sanitizado aqui por privacidade.",
+      "sanitizado_v3": true
+    },
+    {
+      "id": "FIS-05",
+      "tema": "VPS Hostinger KVM 2 e preço após 14/01/2027",
+      "onde": "docs/fase-24m/CUSTOS.md linha 10; docs/homologacao/ECONOMIA_E_EFICIENCIA.md linhas 11 e 167",
+      "presumido": "R$ 108,99/mês; preço de renovação NÃO VERIFICADO",
+      "documentado_hoje": "Hostinger BR: KVM 2 (2 vCPU, 8 GB) preço cheio riscado R$ 108,99; promocional R$ 43,99/mês em 24 meses; renovação R$ 77,99/mês",
+      "classificacao": "LACUNA_PARCIALMENTE_PREENCHIDA",
+      "observacao": "O preço público de renovação do KVM 2 hoje é R$ 77,99/mês, abaixo dos R$ 108,99 documentados. O valor aplicado ao contrato existente só pode ser confirmado pelo proprietário no painel; nada foi consultado lá."
+    },
+    {
+      "id": "FIS-06",
+      "tema": "Preço de VPS de 2 GB e 4 GB",
+      "onde": "docs/homologacao/ECONOMIA_E_EFICIENCIA.md linha 15 e seção 5 (linhas 150-160)",
+      "presumido": "NÃO VERIFICADO (nenhum preço no repositório)",
+      "documentado_hoje": "2 GB: Vultr US$ 10, DigitalOcean US$ 12, Hetzner CPX12 € 9,99; 4 GB: DigitalOcean US$ 24, Vultr US$ 20, Hetzner CPX22 € 16,99, Hostinger KVM 1 renovação R$ 59,99 (promo R$ 29,99)",
+      "classificacao": "LACUNA_PREENCHIDA",
+      "observacao": "A estimativa do Claude de que 2 GB não é recomendado (uso ~1,9 GB) continua válida como dimensionamento; preços não mudam essa conclusão técnica."
+    },
+    {
+      "id": "FIS-07",
+      "tema": "Anuidade do Mercado Bitcoin",
+      "onde": "não citada nos documentos de custo examinados",
+      "presumido": "—",
+      "documentado_hoje": "MB cobra 'Serviço de Infraestrutura MB' R$ 46,80/ano (R$ 3,90/mês), primeira cobrança a partir de 20/12/2026 para contas antigas",
+      "classificacao": "CUSTO_NOVO_NAO_MAPEADO",
+      "observacao": "Só importa se o MB for usado como fonte/conta; hoje o projeto usa dados públicos da Binance."
+    },
+    {
+      "id": "FIS-08",
+      "tema": "Preços de IA (Anthropic)",
+      "onde": "config/models.yaml linhas 21-22; docs/fase-24m/CUSTOS.md linha 56",
+      "presumido": "Haiku 5.5 US$ 0,10/0,50 e Sonnet 5.5 US$ 2/10 por milhão de tokens",
+      "documentado_hoje": "Página oficial de preços: Haiku 5.5 US$ 0,10 (entrada até 100 mil tokens) / 0,50; Sonnet 5.5 US$ 2 / 10",
+      "classificacao": "CONFERE",
+      "observacao": "Haiku acima de 100 mil tokens de entrada custa mais (US$ 0,50 de entrada na tabela oficial); irrelevante para os limites atuais por chamada."
+    },
+    {
+      "id": "FIS-09",
+      "tema": "Grok — custo 0,15%/lado e capital de R$ 500",
+      "onde": "grok/knowledge knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md linha 30; AUDITORIA_FORENSE.md linha 29; pesquisas/VIABILIDADE_ECONOMICA.md linhas 6-11 (commit 12626d2)",
+      "presumido": "0,15% oficial por lado; 'ordens mínimas podem bloquear posições'; custos fixos consomem percentual elevado de R$ 500",
+      "documentado_hoje": "0,15% = 0,10% taxa + 0,05% derrapagem, coerente com src/palacio/custos.py. Mínimos: Binance BTCUSDT 5 USDT, BTCBRL 10 BRL; MB R$ 0,90; Bybit 5 USDT",
+      "classificacao": "CONFERE_COM_RESSALVA",
+      "observacao": "A afirmação sobre ordens mínimas é plausível só para posições muito pequenas: R$ 500 (~US$ 90) está acima dos mínimos de 5 USDT/10 BRL, salvo frações pequenas de posição. O Grok não quantificou custos fixos; com VPS atual, o custo fixo mensal supera o próprio capital de R$ 500."
+    },
+    {
+      "id": "FIS-10",
+      "tema": "Grok — cenários de custo",
+      "onde": "grok/global-quant-research e grok/phase12-advanced-research: research/grok/phase09/costs.py linhas 34-36",
+      "presumido": "simulator 0,10% + 0,05%; backtest + 0,01% meio spread; adverse 2x",
+      "documentado_hoje": "Taxa Binance 0,10% confere; slippage e spread são premissas conservadoras para pares USDT",
+      "classificacao": "CONFERE",
+      "observacao": "Arquivos de dezembro (14 e 17/12), anteriores às branches de conhecimento."
+    }
+  ],
+  "nao_verificados_v1": [
+    "COR-BIN-12 — Binance — Saque BRL (fiat)",
+    "COR-BIN-13 — Binance — Conversão (Convert) — custo/spread",
+    "COR-MB-09 — Mercado Bitcoin — Saque em reais via Pix — taxa",
+    "COR-BYB-05 — Bybit — Saque on-chain — taxa",
+    "COR-CB-01 — Coinbase — Advanced — maker/taker da faixa inicial",
+    "COR-CB-02 — Coinbase — Pix / saque BRL no Brasil",
+    "DAD-06 — CoinDesk — RSS",
+    "DAD-10 — CryptoPanic — API",
+    "DAD-22 — SoSoValue — ETF US BTC spot"
+  ],
+  "nota_sanitizacao_v3": "Os 130 registros de mercado estão íntegros. Na seção fiscalizacao_custos_presumidos_v1, apenas FIS-04 foi sanitizado (nome/valor de outro projeto)."
+}

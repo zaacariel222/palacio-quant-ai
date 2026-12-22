@@ -1,0 +1,172 @@
+{
+  "titulo": "Auditoria de Privacidade — manu/knowledge (versão sanitizada)",
+  "classificacao_documento": "PÚBLICO SANITIZADO — não reproduz dados sensíveis",
+  "autor": "Manu (Analista de Inteligência Externa)",
+  "missao": "Diretriz Mega Brain [t13u] — Missão 2",
+  "data": "22/12/2026 ~08:45 BRT",
+  "branch_auditada": "origin/manu/knowledge @ b6fb82c",
+  "arquivos_auditados": 34,
+  "taxonomia_risco": {
+    "informacoes_comerciais_privadas": "Dados de negócio não públicos do projeto ou do fundador (contratos, planos, decisões comerciais).",
+    "dados_contratuais_individualizados": "Valores, datas de vencimento/renovação e condições de contratos específicos do fundador.",
+    "informacoes_de_clientes": "Dados de clientes do fundador ou do projeto.",
+    "enderecos_de_servidores": "IPs, hostnames privados, portas ou detalhes de acesso a servidores.",
+    "credenciais": "Senhas, chaves de API, tokens, chaves privadas.",
+    "identificadores_privados": "E-mails, IDs de conta/projeto/chat, documentos pessoais.",
+    "custos_pessoais_do_fundador": "Despesas pessoais ou de uso compartilhado do fundador.",
+    "informacoes_de_outros_projetos": "Nomes, domínios e custos de outros projetos do fundador."
+  },
+  "classes": {
+    "PÚBLICO": "Conteúdo de fontes públicas ou operacional sem dado privado.",
+    "INTERNO": "Metadados operacionais do projeto ou referências pontuais a custos documentados internamente; exposição baixa/moderada.",
+    "CONFIDENCIAL": "Dados contratuais individualizados, custos pessoais ou de outros projetos do fundador.",
+    "RESTRITO": "Credenciais, dados de clientes ou identificadores privados sensíveis."
+  },
+  "contagem_por_classe": {
+    "PÚBLICO": 24,
+    "INTERNO": 8,
+    "CONFIDENCIAL": 2,
+    "RESTRITO": 0
+  },
+  "classificacao_por_arquivo": {
+    "knowledge/manu/ESTADO_ATUAL.json": "PÚBLICO",
+    "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json": "INTERNO",
+    "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.md": "INTERNO",
+    "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.json": "PÚBLICO",
+    "knowledge/manu/auditorias/auditoria_e1_fatorial_2026-12-22.md": "PÚBLICO",
+    "knowledge/manu/auditorias/reauditoria_claude_grok_2026-12-22.json": "PÚBLICO",
+    "knowledge/manu/hipoteses/hipoteses.json": "PÚBLICO",
+    "knowledge/manu/hipoteses/hipoteses.md": "PÚBLICO",
+    "knowledge/manu/leitura.json": "PÚBLICO",
+    "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json": "INTERNO",
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.csv": "PÚBLICO",
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.json": "INTERNO",
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_v2_2026-12-22.csv": "PÚBLICO",
+    "knowledge/manu/pesquisas/custos/biblioteca_custos_v2_2026-12-22.json": "CONFIDENCIAL",
+    "knowledge/manu/pesquisas/custos/controladoria_custos_v2_2026-12-22.md": "CONFIDENCIAL",
+    "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.json": "INTERNO",
+    "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.md": "INTERNO",
+    "knowledge/manu/pesquisas/custos/relatorio_custos_2026-12-22.md": "INTERNO",
+    "knowledge/manu/relatorios/2026-12-21.json": "PÚBLICO",
+    "knowledge/manu/relatorios/2026-12-21.md": "PÚBLICO",
+    "knowledge/manu/relatorios/2026-12-22.json": "PÚBLICO",
+    "knowledge/manu/relatorios/2026-12-22.md": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json": "INTERNO",
+    "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-grok-3e2a571.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-grok-e9c22f6.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-grok-fa53ba0.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/2026-12-22-monitor-1119z.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22_6edf5a6.json": "PÚBLICO",
+    "knowledge/manu/sincronizacao/telemetria_autonomia_24h.json": "PÚBLICO"
+  },
+  "achados_resumo": [
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/biblioteca_custos_v2_2026-12-22.json",
+      "classe": "CONFIDENCIAL",
+      "relevancia": "RELEVANTE",
+      "tipos": [
+        "dados_contratuais_individualizados",
+        "informacoes_de_outros_projetos",
+        "custos_pessoais_do_fundador",
+        "informacoes_comerciais_privadas"
+      ],
+      "quantidade_locais": 7
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/controladoria_custos_v2_2026-12-22.md",
+      "classe": "CONFIDENCIAL",
+      "relevancia": "RELEVANTE",
+      "tipos": [
+        "dados_contratuais_individualizados",
+        "informacoes_de_outros_projetos",
+        "custos_pessoais_do_fundador"
+      ],
+      "quantidade_locais": 6
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.json",
+      "classe": "INTERNO",
+      "relevancia": "MODERADA",
+      "tipos": [
+        "informacoes_de_outros_projetos",
+        "dados_contratuais_individualizados"
+      ],
+      "quantidade_locais": 1
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/relatorio_custos_2026-12-22.md",
+      "classe": "INTERNO",
+      "relevancia": "MODERADA",
+      "tipos": [
+        "informacoes_de_outros_projetos"
+      ],
+      "quantidade_locais": 2
+    },
+    {
+      "arquivo": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.json",
+      "classe": "INTERNO",
+      "relevancia": "MODERADA",
+      "tipos": [
+        "informacoes_de_outros_projetos"
+      ],
+      "quantidade_locais": 1
+    },
+    {
+      "arquivo": "knowledge/manu/auditorias/INVENTARIO_PENDENCIAS.md",
+      "classe": "INTERNO",
+      "relevancia": "MODERADA",
+      "tipos": [
+        "informacoes_de_outros_projetos"
+      ],
+      "quantidade_locais": 2
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json",
+      "classe": "INTERNO",
+      "relevancia": "BAIXA",
+      "tipos": [
+        "informacoes_de_outros_projetos"
+      ],
+      "quantidade_locais": 1
+    },
+    {
+      "arquivo": "knowledge/manu/sincronizacao/2026-12-22-claude-5b85d4d.json",
+      "classe": "INTERNO",
+      "relevancia": "BAIXA",
+      "tipos": [
+        "dados_contratuais_individualizados"
+      ],
+      "quantidade_locais": 1
+    },
+    {
+      "arquivo": "knowledge/manu/pesquisas/custos/investigacao_spread_real_2026-12-22.json e .md",
+      "classe": "INTERNO",
+      "relevancia": "BAIXA",
+      "tipos": [
+        "informacoes_comerciais_privadas"
+      ],
+      "quantidade_locais": 1
+    }
+  ],
+  "categorias_sem_ocorrencia": [
+    "enderecos_de_servidores",
+    "credenciais",
+    "identificadores_privados",
+    "informacoes_de_clientes"
+  ],
+  "exposicao_anterior_relevante": "Sim: 2 arquivos CONFIDENCIAIS publicados em b6fb82c contêm dados contratuais individualizados e informações de outros projetos do fundador; 6 arquivos INTERNO contêm referências pontuais. Detalhe (arquivo, linha, tipo) entregue ao fundador apenas no relatório privado.",
+  "contexto": "Os documentos-fonte do Claude (ex.: docs/fase-24m/CUSTOS.md em origin/claude/controladoria-financeira) já contêm parte desses dados no mesmo repositório público; a exposição não é exclusiva de manu/knowledge.",
+  "recomendacoes_estruturais": [
+    "Publicar em repositório público apenas valores agregados/anonimizados de custos do fundador; detalhamento contratual fica no store privado.",
+    "Adotar verificação de privacidade antes de cada publicação em manu/knowledge.",
+    "Sanitização futura, se autorizada, deve ser feita por novo commit (append-only), sem reescrever histórico.",
+    "Limpeza de histórico só com autorização explícita do fundador.",
+    "Os novos arquivos v3 desta entrega já seguem a regra de sanitização."
+  ],
+  "historico_reescrito": false
+}
