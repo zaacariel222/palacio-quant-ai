@@ -1,0 +1,567 @@
+{
+  "gerado_em": "2026-12-22T12:26:22.826771+00:00",
+  "ambiente": "isolado: tmp dirs, SQLite descartável, corretora falsa, sem rede, sem chaves reais",
+  "dinheiro_real": false,
+  "duracao_s": 3.5,
+  "nivel_de_evidencia": "TESTADO EM AMBIENTE ISOLADO (nao e operacao real)",
+  "resumo": {
+    "fluxo_completo": "APROVADO",
+    "perda_de_conexao": "APROVADO",
+    "processo_interrompido_e_retomada": "APROVADO",
+    "dados_incorretos": "APROVADO",
+    "ordem_duplicada": "APROVADO",
+    "saldo_insuficiente": "APROVADO",
+    "retorno_apos_reinicializacao": "APROVADO",
+    "falha_parcial_preenchimento": "APROVADO",
+    "parada_global": "APROVADO",
+    "restauracao_de_backup": "APROVADO",
+    "venda_duplicada": "APROVADO"
+  },
+  "cenarios": [
+    {
+      "cenario": "fluxo_completo",
+      "descricao": "dados -> análise (agentes, modo regras) -> decisão -> risco -> compra simulada -> posição vigiada -> stop-loss -> contabilização -> painel",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "",
+      "verificacoes": [
+        {
+          "verificacao": "dados recebidos e analisados: 1 reunião por ativo",
+          "ok": true,
+          "valor": "1"
+        },
+        {
+          "verificacao": "análise produziu relatórios dos agentes",
+          "ok": true,
+          "valor": "24"
+        },
+        {
+          "verificacao": "modo regras sem IA: todos os sinais WAIT (nenhuma operação sem sinal)",
+          "ok": true,
+          "valor": "{}"
+        },
+        {
+          "verificacao": "carteira inalterada sem decisão de compra",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "motor de risco aprovou e a compra simulada executou",
+          "ok": true,
+          "valor": "()"
+        },
+        {
+          "verificacao": "posição aberta com proteção (stop/take) gravada",
+          "ok": true,
+          "valor": "{'BTCUSDT': {'stop': '97.145548500', 'take': '106.159053000'}}"
+        },
+        {
+          "verificacao": "custo aplicado (taxa > 0)",
+          "ok": true,
+          "valor": "0.5002500"
+        },
+        {
+          "verificacao": "preço dentro da faixa: posição mantida",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "queda: stop-loss encerrou a posição inteira",
+          "ok": true,
+          "valor": "['stop_loss']"
+        },
+        {
+          "verificacao": "posição zerada e reconciliação do livro confere",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "contabilização: perda realizada negativa e taxas > 0",
+          "ok": true,
+          "valor": "{'realized_pnl': -51.425025, 'fees_paid': 0.9500249999999999, 'trades': 2}"
+        },
+        {
+          "verificacao": "painel (wallet) sem posições abertas após o encerramento",
+          "ok": true,
+          "valor": "[]"
+        },
+        {
+          "verificacao": "health informa dinheiro real = False",
+          "ok": true,
+          "valor": "simulacao"
+        }
+      ],
+      "evidencia": {
+        "patrimonio_final": "9948.574975",
+        "pnl_realizado": "-51.425025",
+        "taxas": "0.9500249999999999",
+        "operacoes": 2,
+        "saude": {
+          "status": "ok",
+          "mode": "simulacao",
+          "real_money": false
+        }
+      }
+    },
+    {
+      "cenario": "perda_de_conexao",
+      "descricao": "corretora/dados lançam erro ou timeout: sem ordem às cegas, sem derrubar o ciclo",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_service_api::test_service_survives_exchange_outage; test_m2_resiliencia_testnet::test_corretora_fora_do_ar_*",
+      "verificacoes": [
+        {
+          "verificacao": "fonte de dados fora do ar: ciclo não quebra e não gera reunião",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "saúde fica 'degraded' e o erro é registrado",
+          "ok": true,
+          "valor": "degraded"
+        },
+        {
+          "verificacao": "nenhuma posição aberta por causa da falha",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "compra com a corretora fora: nenhuma ordem chegou à corretora e nada foi executado",
+          "ok": true,
+          "valor": "[]"
+        },
+        {
+          "verificacao": "carteira da conta não ganhou posição",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "a rede voltando NÃO cria ordem sozinha",
+          "ok": true,
+          "valor": null
+        }
+      ],
+      "evidencia": {
+        "resultado_primeira_tentativa": "sem cotação da corretora: replicação abortada (nenhuma ordem criada)",
+        "reconciliacao_apos_voltar": {
+          "ok": true,
+          "problemas": []
+        },
+        "conta_parada_apos_reconciliar": false,
+        "observacao": "ordem de resultado desconhecido nunca é reenviada sozinha; exige conciliação humana (regra do projeto)"
+      }
+    },
+    {
+      "cenario": "processo_interrompido_e_retomada",
+      "descricao": "kill no meio (antes/depois de gravar) e retomada sem duplicar ordem",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_fase24p_recuperacao (kill externo pelo pid); test_m2_resiliencia_testnet::test_reinicio_com_ordem_enviando_*; test_auditoria_externa::test_d1_reinicio_no_meio_da_importacao_*",
+      "verificacoes": [
+        {
+          "verificacao": "compra executada no processo 1",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "processo 2 recarrega a posição do banco",
+          "ok": true,
+          "valor": "{'BTCUSDT': Decimal('5')}"
+        },
+        {
+          "verificacao": "mesma decisão após o 'reinício' NÃO executa de novo",
+          "ok": true,
+          "valor": "('ordem duplicada',)"
+        },
+        {
+          "verificacao": "uma única execução registrada",
+          "ok": true,
+          "valor": "1"
+        },
+        {
+          "verificacao": "corretora processou e a resposta se perdeu: resultado 'incerta'",
+          "ok": true,
+          "valor": "incerta"
+        },
+        {
+          "verificacao": "após reabrir e reconciliar: exatamente 1 compra na corretora",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "posição recuperada pela reconciliação (sem reenviar)",
+          "ok": true,
+          "valor": "{'BTCUSDT': Decimal('0.00199')}"
+        },
+        {
+          "verificacao": "repetir a mesma decisão depois do reinício não envia segunda ordem",
+          "ok": true,
+          "valor": "['recusada']"
+        }
+      ],
+      "evidencia": {
+        "execucoes_simulador": 1,
+        "ordens_na_corretora_falsa": 1
+      }
+    },
+    {
+      "cenario": "dados_incorretos",
+      "descricao": "preço <=0, NaN, timestamp velho, cotação inconsistente: nada é operado",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_risk::test_blocks / test_rejects_invalid_numbers; test_fase10_testnet::test_preco_da_decisao_distante_*",
+      "verificacoes": [
+        {
+          "verificacao": "cotação com preco_zero é recusada antes de chegar ao motor",
+          "ok": true,
+          "valor": "recusado na entrada (ValidationError)"
+        },
+        {
+          "verificacao": "cotação com preco_negativo é recusada antes de chegar ao motor",
+          "ok": true,
+          "valor": "recusado na entrada (ValidationError)"
+        },
+        {
+          "verificacao": "cotação com preco_NaN é recusada antes de chegar ao motor",
+          "ok": true,
+          "valor": "recusado na entrada (ValidationError)"
+        },
+        {
+          "verificacao": "cotação com preco_infinito é recusada antes de chegar ao motor",
+          "ok": true,
+          "valor": "recusado na entrada (ValidationError)"
+        },
+        {
+          "verificacao": "timestamp velho (300 s): bloqueado como desatualizado",
+          "ok": true,
+          "valor": "('cotação de BTCUSDT desatualizada ou no futuro',)"
+        },
+        {
+          "verificacao": "cotação inconsistente com o preço da decisão: bloqueada",
+          "ok": true,
+          "valor": "('preço da decisão distante da cotação atual',)"
+        },
+        {
+          "verificacao": "volatilidade desconhecida: bloqueada",
+          "ok": true,
+          "valor": "('volatilidade desconhecida',)"
+        },
+        {
+          "verificacao": "sem cotação: bloqueada",
+          "ok": true,
+          "valor": "('sem cotação de BTCUSDT',)"
+        },
+        {
+          "verificacao": "decisão com quantidade_zero é recusada na construção do contrato",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "decisão com quantidade_negativa é recusada na construção do contrato",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "decisão com preco_decisao_NaN é recusada na construção do contrato",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "nenhuma execução ocorreu em todo o cenário",
+          "ok": true,
+          "valor": null
+        }
+      ],
+      "evidencia": {
+        "entradas_recusadas": {
+          "preco_zero": "recusado na entrada (ValidationError)",
+          "preco_negativo": "recusado na entrada (ValidationError)",
+          "preco_NaN": "recusado na entrada (ValidationError)",
+          "preco_infinito": "recusado na entrada (ValidationError)"
+        }
+      }
+    },
+    {
+      "cenario": "ordem_duplicada",
+      "descricao": "mesmo id/chave: uma única ordem, no simulador e na corretora (client id)",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_risk::test_duplicate_is_not_executed_twice; test_m2_resiliencia_testnet::test_mesma_decisao_em_8_threads_*; test_fase10_testnet::test_mesma_decisao_nunca_vira_duas_ordens",
+      "verificacoes": [
+        {
+          "verificacao": "simulador: mesma decisão duas vezes -> 'ordem duplicada'",
+          "ok": true,
+          "valor": "('ordem duplicada',)"
+        },
+        {
+          "verificacao": "simulador: outra decisão com a mesma chave do candle também é barrada",
+          "ok": true,
+          "valor": "('ordem duplicada',)"
+        },
+        {
+          "verificacao": "simulador: 1 execução",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "testnet falsa: 3 envios da mesma decisão -> 1 ordem na corretora",
+          "ok": true,
+          "valor": "1"
+        }
+      ],
+      "evidencia": {
+        "execucoes_simulador": 1,
+        "ordens_corretora": 1
+      }
+    },
+    {
+      "cenario": "saldo_insuficiente",
+      "descricao": "caixa/saldo menor que a ordem: recusa sem efeito colateral",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_fase10_testnet::test_rejeicao_da_corretora_fica_registrada; test_protection (exposição projetada)",
+      "verificacoes": [
+        {
+          "verificacao": "simulador com caixa 100: compra de 500 é recusada",
+          "ok": true,
+          "valor": "('saldo insuficiente', 'exposição por ativo acima do limite', 'exposição total acima do limite')"
+        },
+        {
+          "verificacao": "caixa e posições intactos",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "testnet falsa com 10 USDT: corretora rejeita (ou o código recusa antes) e fica registrado",
+          "ok": true,
+          "valor": "recusada"
+        },
+        {
+          "verificacao": "nenhuma posição criada na carteira da conta",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "nenhuma ordem executada na corretora",
+          "ok": true,
+          "valor": null
+        }
+      ],
+      "evidencia": {
+        "resultado_testnet": "recusada",
+        "motivos": [
+          "saldo de teste insuficiente na corretora"
+        ]
+      }
+    },
+    {
+      "cenario": "retorno_apos_reinicializacao",
+      "descricao": "Service novo sobre a mesma pasta recupera carteira e parada",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_service_api::test_service_analyses_each_candle_once_even_after_restart; test_emergency_stop_is_persisted; test_protection::test_protection_survives_restart_and_tampering_halts",
+      "verificacoes": [
+        {
+          "verificacao": "posições recuperadas iguais",
+          "ok": true,
+          "valor": "{'BTCUSDT': '5'}"
+        },
+        {
+          "verificacao": "caixa recuperado igual",
+          "ok": true,
+          "valor": "9499.2497500"
+        },
+        {
+          "verificacao": "parada de emergência persistiu após reiniciar",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "o simulador do processo novo está em HALT",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "livro reconcilia no processo novo",
+          "ok": true,
+          "valor": null
+        }
+      ],
+      "evidencia": {
+        "posicoes": {
+          "BTCUSDT": "5"
+        },
+        "halt": true
+      }
+    },
+    {
+      "cenario": "falha_parcial_preenchimento",
+      "descricao": "corretora executa só metade: a carteira registra exatamente o executado",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_auditoria_externa::test_d1_historico_parcial_*, test_d5_venda_parcial_incerta_*",
+      "verificacoes": [
+        {
+          "verificacao": "ordem registrada como 'parcial'",
+          "ok": true,
+          "valor": "['parcial']"
+        },
+        {
+          "verificacao": "posição = exatamente a metade da quantidade pedida à corretora",
+          "ok": true,
+          "valor": "{'pedida': Decimal('0.00199'), 'posicao': {'BTCUSDT': Decimal('0.000995')}}"
+        },
+        {
+          "verificacao": "apenas 1 ordem enviada",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "repetir a mesma decisão não completa a ordem por conta própria",
+          "ok": true,
+          "valor": "['recusada']"
+        }
+      ],
+      "evidencia": {
+        "status": "parcial",
+        "posicao": {
+          "BTCUSDT": "0.000995"
+        }
+      }
+    },
+    {
+      "cenario": "parada_global",
+      "descricao": "parada de emergência: nenhuma COMPRA nova; saída (CLOSE/stop-loss) continua permitida por desenho",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_risk::test_halt_blocks_buys_but_allows_close; test_protection::test_stop_works_while_halted_*; test_fase10_testnet::test_parada_de_emergencia_*",
+      "verificacoes": [
+        {
+          "verificacao": "emergency_stop devolve halted=True",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "compra nova após a parada é bloqueada ('sistema em HALT')",
+          "ok": true,
+          "valor": "('sistema em HALT',)"
+        },
+        {
+          "verificacao": "stop-loss continua funcionando durante a parada (saída protetora permitida)",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "posição encerrada pela proteção",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "retomada só ocorre com o livro reconciliado (resume executa e limpa o halt)",
+          "ok": true,
+          "valor": "True"
+        },
+        {
+          "verificacao": "conta testnet parada: compra recusada e nenhuma ordem enviada",
+          "ok": true,
+          "valor": "['conta parada: parada de emergência']"
+        }
+      ],
+      "evidencia": {
+        "motivo_testnet": [
+          "conta parada: parada de emergência"
+        ],
+        "pnl_apos_stop": "-51.425025"
+      }
+    },
+    {
+      "cenario": "restauracao_de_backup",
+      "descricao": "backup -> corrompe o original -> restaura em pasta vazia -> hash confere; pacote adulterado é recusado",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_fase064_backup_contas; test_ensaio_restauracao; test_ensaio_perda_total",
+      "verificacoes": [
+        {
+          "verificacao": "há banco(s) de carteira para salvar",
+          "ok": true,
+          "valor": "['06384242683ba5c452993a17be482c36.db']"
+        },
+        {
+          "verificacao": "pacote gerado e verificado (manifesto + sha256)",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "original corrompido de fato (SQLite recusa abrir)",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "hash do restaurado == sha256 do manifesto",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "banco restaurado abre e passa integrity_check",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "restaurar sobre pasta não vazia é recusado (nada sobrescrito)",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "contas da testnet restauradas ficam travadas até conferência humana (marca RESTAURADO)",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "pacote adulterado é recusado na verificação",
+          "ok": true,
+          "valor": null
+        }
+      ],
+      "evidencia": {
+        "sha256_origem_antes_de_corromper": {
+          "testnet/06384242683ba5c452993a17be482c36.db": "42f67cde08aaa4db17432058fdd3521a7199a1dfd4afe740ca486d6b49226302"
+        },
+        "sha256_restaurado": {
+          "testnet/06384242683ba5c452993a17be482c36.db": "967ddeeb833858961bbc361a80f016c36f6e30c97aa812fe354cef606e1e4964"
+        }
+      }
+    },
+    {
+      "cenario": "venda_duplicada",
+      "descricao": "fechar duas vezes / vender sem posição: nenhuma segunda venda",
+      "resultado": "APROVADO",
+      "teste_equivalente_na_suite": "test_protection::test_automatic_exit_*; test_m2_resiliencia_testnet::test_stop_loss_concorrente_com_vigilancia_vende_uma_vez",
+      "verificacoes": [
+        {
+          "verificacao": "1º fechamento executa e zera a posição",
+          "ok": true,
+          "valor": "()"
+        },
+        {
+          "verificacao": "2º fechamento (nova id) não vende nada",
+          "ok": true,
+          "valor": "('sem posição para reduzir (sem venda a descoberto)',)"
+        },
+        {
+          "verificacao": "venda a descoberto é recusada",
+          "ok": true,
+          "valor": "('sem posição para reduzir (sem venda a descoberto)',)"
+        },
+        {
+          "verificacao": "stop-loss após fechamento manual não vende de novo",
+          "ok": true,
+          "valor": null
+        },
+        {
+          "verificacao": "exatamente 2 execuções (compra + 1 venda)",
+          "ok": true,
+          "valor": "2"
+        },
+        {
+          "verificacao": "testnet falsa: 3 pedidos de venda com a mesma chave -> 1 venda",
+          "ok": true,
+          "valor": "1"
+        }
+      ],
+      "evidencia": {
+        "execucoes_simulador": 2,
+        "vendas_corretora": 1
+      }
+    }
+  ]
+}
