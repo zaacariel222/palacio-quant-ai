@@ -1,7 +1,7 @@
 """Economia do fundador por capital (Controladoria, item 6). Só aritmética sobre custos DOCUMENTADOS; nenhuma projeção de retorno.
 
 Fontes: docs/fase-24m/CUSTOS.md (VPS R$ 108,99/mês; domínios da Hostinger NÃO servem a produção; IA medida ≈ US$ 2,1/mês, teto US$ 5),
-docs/homologacao/CUSTOS_REAIS_EXECUCAO.md (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps, premissa do simulador 5 bps),
+docs/homologacao/CUSTOS_REAIS_EXECUCAO.md (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps (OTIMISTA frente à premissa do simulador de 5 bps)),
 docs/homologacao/ECONOMIA_E_EFICIENCIA.md (cenários de custo fixo), docs/fase-24t/CUSTO_REAL.md (avaliação 24-T ≤ US$ 0,84, pontual).
 CÂMBIO: premissa declarada de R$ 5,50/US$ (NÃO VERIFICADO; sensibilidade 5,00 e 6,00). Lovable/Supabase/impostos/IOF/domínio .com.br: NÃO VERIFICADOS (fora da conta).
 Definições: sobrevivência operacional = quantos meses o capital cobre o custo fixo SEM negociar; ponto de equilíbrio = retorno BRUTO mensal necessário para pagar
@@ -23,8 +23,7 @@ CAMBIO_CENTRAL = 5.5
 VPS = 108.99                    # R$/mês; paga até 14/01/2027; preço após: NÃO VERIFICADO
 DOMINIO_HOSTINGER_NAO_PALACIO = round(333.08 / 12, 2)   # 27,76: documentado em ECONOMIA_E_EFICIENCIA, mas CUSTOS.md mostra que NÃO serve a produção
 IA_USD = {"regras": 0.0, "medido_~2,1": 2.1, "teto_5": 5.0}
-TAXA_LADO = 0.0010
-SLIP_LADO = {"medido_conservador_1,2bps": 0.00012, "premissa_simulador_5bps": 0.0005}
+from fc_constantes import SLIP_LADO, TAXA_LADO, ROTULO_SLIP_1_2BPS  # noqa: E402  (B6: constantes únicas, com fonte, em fc_constantes.py)
 # do sistema original (429 operações, 21,5 meses): nocional negociado por mês / capital
 TURNOVER_MES_ORIGINAL = 40.5289 / 21.5            # notional(ent+saída)/capital por mês; fc_decomposicao (fc_metricas.turnover)
 RETORNO_LIQUIDO_MENSAL_OBSERVADO = -0.0744 / 21.5  # −7,44% em 21,5 meses; histórico, não previsão
@@ -48,7 +47,7 @@ CATEGORIAS = {
     "IA": {"classe": "EXCLUSIVO da camada de decisão; ganho financeiro da IA NÃO DEMONSTRADO", "incremental_para_negociar": "US$ 0 em modo regras; ≈ US$ 2,1 medido; teto US$ 5",
            "exclusivo_da_pesquisa": "avaliação 24-T: ≤ US$ 0,84 uma vez (pontual)"},
     "dados": {"classe": "EXCLUSIVO da pesquisa/decisão; Binance pública", "incremental_para_negociar": "R$ 0", "exclusivo_da_pesquisa": "R$ 0 (klines/livro públicos)"},
-    "execução": {"classe": "VARIÁVEL com o giro (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps, premissa 5 bps)", "incremental_para_negociar": "proporcional ao nocional negociado",
+    "execução": {"classe": "VARIÁVEL com o giro (taxa 0,10%/lado verificada; slippage medido ≤ 1,2 bps (otimista), premissa 5 bps)", "incremental_para_negociar": "proporcional ao nocional negociado",
                  "exclusivo_da_pesquisa": "0 (simulação)"},
     "não verificados": {"classe": "Lovable, Supabase (free), domínio .com.br, impostos, IOF/câmbio na entrada e saída de BRL", "incremental_para_negociar": "NÃO VERIFICADO", "exclusivo_da_pesquisa": "NÃO VERIFICADO"},
 }
@@ -85,7 +84,7 @@ def gerar() -> dict:
                                       "aviso": "estratégia de menor giro tem execução proporcionalmente menor; o piso fixo (VPS/IA) não muda"},
            "custos_fixos_brl_mes_por_cambio": {str(c): {k: round(v["total"], 2) for k, v in fixos(c).items()} for c in CAMBIOS},
            "por_capital": [linha(c, CAMBIO_CENTRAL) for c in CAPITAIS_BRL],
-           "sensibilidade_cambio_equilibrio_cenario_B_slippage_medido": {str(c): {str(cap): linha(cap, c)["cenarios"]["B_comprovado_IA_medida"]["equilibrio_retorno_bruto_mensal_pct"]["medido_conservador_1,2bps"]
+           "sensibilidade_cambio_equilibrio_cenario_B_slippage_medido": {str(c): {str(cap): linha(cap, c)["cenarios"]["B_comprovado_IA_medida"]["equilibrio_retorno_bruto_mensal_pct"][ROTULO_SLIP_1_2BPS]
                                                                                 for cap in CAPITAIS_BRL} for c in CAMBIOS},
            "interpretacao": [
                "Sobrevivência operacional: com R$ 500 o capital cobre ~4,6 meses só da VPS, sem negociar; o custo fixo come 21,8% do capital por mês.",
@@ -101,7 +100,7 @@ def main():
     dest.write_text(json.dumps(M.para_json(d), ensure_ascii=False, indent=1) + "\n", "utf-8")
     for l in d["por_capital"]:
         c = l["cenarios"]["B_comprovado_IA_medida"]
-        print(l["capital_brl"], c["custo_fixo_mensal_brl"], c["sobrevivencia_operacional_meses_sem_negociar"], c["equilibrio_retorno_bruto_mensal_pct"], c["equilibrio_incremental_se_VPS_ja_existe_pct"]["medido_conservador_1,2bps"], l["alerta_ordem_minima"] is not None)
+        print(l["capital_brl"], c["custo_fixo_mensal_brl"], c["sobrevivencia_operacional_meses_sem_negociar"], c["equilibrio_retorno_bruto_mensal_pct"], c["equilibrio_incremental_se_VPS_ja_existe_pct"][ROTULO_SLIP_1_2BPS], l["alerta_ordem_minima"] is not None)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@
 | Patrimônio final | 9,256.49 (-7.44%) | SIMULADO |
 | Resultado bruto (preço de referência) | -135.58 | SIMULADO |
 | Taxas (0,10%/lado) | -405.29 | SIMULADO |
-| Slippage (0,05%/lado, premissa) | -202.64 | SIMULADO |
+| Slippage (0,05%/lado, premissa do simulador) | -202.64 | SIMULADO |
 | **Líquido** | **-743.51** | SIMULADO |
 | Custos acumulados (taxas + slippage) | 607.93 | SIMULADO |
 
@@ -110,7 +110,7 @@ Baixa frequência (diário 2019–2026, em amostra): diferença média diária d
 
 ## Ponto de equilíbrio
 
-* Custo de execução máximo suportável: **NÃO EXISTE** (bruto já negativo).
+* Custo de execução máximo suportável: **NÃO DEMONSTRADO**. O bruto é negativo no ponto central (−135,58) mas não é distinguível de zero (IC95% do bruto por operação [−1,45; 0,85], contém zero); não se conclui que não exista custo suportável. A razão bruto/custo é uma ESTIMATIVA pontual, não uma conclusão. Estimativa pontual bruto/custo = -0.223×.
 
 | Múltiplo dos custos | Líquido (US$) | Retorno |
 |---|---|---|
@@ -121,7 +121,7 @@ Baixa frequência (diário 2019–2026, em amostra): diferença média diária d
 | 2.0× | -1,351.44 | -13.51% |
 | 3.0× | -1,959.38 | -19.59% |
 
-Piso de retorno BRUTO mensal para cobrir custo fixo + execução (cenário B: VPS + IA medida; slippage medido; câmbio 5,5 NÃO VERIFICADO), por capital em R$: 500: 24.32%; 1000: 12.27%; 2500: 5.03%; 5000: 2.62%; 10000: 1.42%; 25000: 0.69%; 50000: 0.45%; 100000: 0.33%.
+Piso de retorno BRUTO mensal para cobrir custo fixo + execução (cenário B: VPS + IA medida; slippage medido máx. 1,2 bps, OTIMISTA frente aos 5 bps do simulador; câmbio 5,5 NÃO VERIFICADO), por capital em R$: 500: 24.32%; 1000: 12.27%; 2500: 5.03%; 5000: 2.62%; 10000: 1.42%; 25000: 0.69%; 50000: 0.45%; 100000: 0.33%.
 
 ## Limites
 

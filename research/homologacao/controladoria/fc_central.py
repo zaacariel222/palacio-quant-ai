@@ -6,6 +6,7 @@ Uso: python fc_central.py   (regera research/homologacao/controladoria/central_f
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -17,6 +18,7 @@ RAIZ = AQUI.parents[2]
 sys.path.insert(0, str(AQUI))
 import fc_auditoria_429 as AUD  # noqa: E402
 import fc_decomposicao as DEC  # noqa: E402
+import fc_constantes as CT  # noqa: E402
 import fc_economia as ECO  # noqa: E402
 import fc_metricas as M  # noqa: E402
 
@@ -56,6 +58,36 @@ def serie_mensal(ops, curva):
     return out
 
 
+def _leitura_recuperacao(dd) -> str:
+    if not isinstance(dd, dict):
+        return "recuperação NÃO CALCULÁVEL: " + (dd.motivo if isinstance(dd, M.NaoCalculavel) else str(dd.get("motivo", "")))
+    if dd.get("ruina"):
+        return "RUINA: patrimônio ≤ 0; drawdown −100%; sem recuperação"
+    return "o patrimônio recuperou o pico antes do fim da janela" if dd["recuperado"] and not dd["submerso_no_fim"] else \
+        "o patrimônio NÃO recuperou o pico até o fim da janela (submerso)"
+
+
+def _leitura_comparacao(sis_pct, bh: dict) -> str:
+    vs_bh = "perdeu menos que" if all(sis_pct > v for v in bh.values()) else "NÃO perdeu menos que (em todos os ativos)"
+    vs_caixa = "perdeu para o caixa" if sis_pct < 0 else ("empatou com o caixa" if sis_pct == 0 else "superou o caixa")
+    return f"o sistema {vs_bh} comprar-e-manter, mas {vs_caixa}; 'perder menos que o mercado' não é vantagem"
+
+
+def fmt(x, f: str = ".2f", pre: str = "", suf: str = "") -> str:
+    """Formatação segura (B4): NÃO CALCULÁVEL (objeto ou dict serializado) vira 'NÃO CALCULÁVEL (motivo)'; nunca TypeError."""
+    if isinstance(x, M.NaoCalculavel):
+        return f"NÃO CALCULÁVEL ({x.motivo})"
+    if isinstance(x, dict) and "status" in x:
+        return f"NÃO CALCULÁVEL ({x.get('motivo', '')})"
+    if x is None:
+        return "—"
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return str(x)
+    return f"{pre}{v:{f}}{suf}" if math.isfinite(v) else "NÃO CALCULÁVEL (valor não finito)"
+
+
 def montar() -> dict:
     ops_json, comp = AUD.carregar()
     aud = AUD.auditar(ops_json, comp)
@@ -82,12 +114,12 @@ def montar() -> dict:
                                                                                               "curva_diaria_igual_a_capital_mais_realizado_dias": f'{aud["caixa_vs_curva_diaria"]["dias_curva_igual_a_capital_mais_realizado"]}/{aud["caixa_vs_curva_diaria"]["dias_sem_posicao_aberta"]}'}},
         "serie_mensal": serie_mensal(ops_json["operacoes"], curva),
         "risco_e_recuperacao": {"drawdown": dec["metricas_curva_diaria_(motor_unificado)"]["drawdown"], "ulcer_pct": dec["metricas_curva_diaria_(motor_unificado)"]["ulcer"],
-                                "leitura": "o patrimônio NÃO recuperou o pico até o fim da janela (submerso)"},
+                                "leitura": _leitura_recuperacao(dec["metricas_curva_diaria_(motor_unificado)"]["drawdown"])},
         "metricas_curva": dec["metricas_curva_diaria_(motor_unificado)"],
         "metricas_por_operacao": dec["metricas_por_operacao"],
         "estrategias_avaliadas": estrategias_avaliadas(),
-        "comparacao": {"caixa_pct": 0.0, "sistema_original_pct": round(100 * (eq[-1] / AUD.CAPITAL - 1), 2), "comprar_e_manter_pct": {"BTCUSDT": -47.16, "ETHUSDT": -37.67},
-                       "leitura": "o sistema perdeu menos que comprar-e-manter, mas perdeu para o caixa; 'perder menos que o mercado' não é vantagem",
+        "comparacao": {"caixa_pct": 0.0, "sistema_original_pct": round(100 * (eq[-1] / AUD.CAPITAL - 1), 2), "comprar_e_manter_pct": dict(CT.COMPRAR_MANTER_PCT),
+                       "leitura": _leitura_comparacao(100 * (eq[-1] / AUD.CAPITAL - 1), CT.COMPRAR_MANTER_PCT),
                        "benchmark_causal_baixa_frequencia": bench},
         "contribuicao_por_agente": {
             "429_operacoes": dec["agentes"]["contribuicao_individual"],
@@ -104,16 +136,36 @@ def montar() -> dict:
                                   "veredito": "SEM vantagem demonstrada; 0 estratégias aprovadas"},
         "ponto_de_equilibrio": {"custo_de_execucao": dec["estresse_de_custos"]["custo_maximo_suportavel"], "estresse": dec["estresse_de_custos"]["grade"],
                                 "custo_fixo_mensal_brl_(câmbio 5,5; NÃO VERIFICADO)": {k: round(v["total"], 2) for k, v in ECO.fixos(5.5).items()},
-                                "capital_vs_equilibrio_bruto_mensal_pct_(cenário_B_slippage_medido)": {str(l["capital_brl"]): l["cenarios"]["B_comprovado_IA_medida"]["equilibrio_retorno_bruto_mensal_pct"]["medido_conservador_1,2bps"] for l in eco["por_capital"]}},
+                                "capital_vs_equilibrio_bruto_mensal_pct_(cenário_B_slippage_medido)": {str(l["capital_brl"]): l["cenarios"]["B_comprovado_IA_medida"]["equilibrio_retorno_bruto_mensal_pct"][CT.ROTULO_SLIP_1_2BPS] for l in eco["por_capital"]}},
         "limites": aud["limites"] + ["sem rota de API/painel: central apenas em arquivos (extensão somente leitura ao painel é trabalho futuro)",
                                      "custos de estresse escalam os mesmos 429 negócios (sem refazer o replay com patrimônio diferente)"],
     }
     return c
 
 
+def _linha_drawdown(dd, c) -> str:
+    ul = fmt(c["risco_e_recuperacao"]["ulcer_pct"])
+    if not isinstance(dd, dict):
+        return f"* Drawdown: {fmt(dd)}; Ulcer {ul}."
+    n = c["metricas_curva"]["n_obs"]
+    if dd.get("ruina"):
+        return f"* **RUINA**: drawdown máximo −100,00% (equity ≤ 0 na observação {dd['indice_ruina']}); sem recuperação; Ulcer {ul}."
+    return (f"* Drawdown máximo {100 * dd['max_drawdown']:.2f}%; duração submersa máxima {dd['duracao_max_submersa_obs']} dias (de {n}); "
+            f"**recuperado: {'sim' if dd['recuperado'] else 'NÃO'}**; Ulcer {ul}.")
+
+
+def _linha_equilibrio(ce: dict) -> str:
+    base = f"* Custo de execução máximo suportável: **{ce['status']}**"
+    if ce["status"] == "EXISTE":
+        return base + f" (múltiplo dos custos oficiais: {fmt(ce['multiplo'], '.3f')}×)."
+    return base + f". {ce.get('motivo', '')} Estimativa pontual bruto/custo = {fmt(ce.get('estimativa_pontual_bruto_sobre_custo'), '.3f')}×."
+
+
 def md(c: dict) -> str:
     r, p = c["resultado_429"], c["patrimonio"]
     dd = c["risco_e_recuperacao"]["drawdown"]
+    mc, mo = c["metricas_curva"], c["metricas_por_operacao"]
+    br = lambda x: f"{x:.2f}".replace(".", ",")
     L = ["# Central Financeira (experimental)", "",
          f"> {c['rotulo']}. Gerada por `research/homologacao/controladoria/fc_central.py`; dados em `research/homologacao/controladoria/central_financeira.json`.", "",
          "## Origem dos dados", "",
@@ -123,13 +175,13 @@ def md(c: dict) -> str:
          "## Patrimônio e resultado (429 operações, 01/03/2025 a 15/12/2026)", "",
          "| Item | Valor (US$) | Rótulo |", "|---|---|---|",
          f"| Capital inicial | {p['inicial']:,.2f} | SIMULADO |", f"| Patrimônio final | {p['final']:,.2f} ({p['retorno_liquido_pct']:+.2f}%) | SIMULADO |",
-         f"| Resultado bruto (preço de referência) | {r['bruto']:,.2f} | SIMULADO |", f"| Taxas (0,10%/lado) | {r['taxas']:,.2f} | SIMULADO |",
-         f"| Slippage (0,05%/lado, premissa) | {r['slippage']:,.2f} | SIMULADO |", f"| **Líquido** | **{r['liquido']:,.2f}** | SIMULADO |",
+         f"| Resultado bruto (preço de referência) | {r['bruto']:,.2f} | SIMULADO |", f"| Taxas ({br(100 * CT.TAXA_LADO)}%/lado) | {r['taxas']:,.2f} | SIMULADO |",
+         f"| Slippage ({br(100 * CT.SLIP_SIMULADOR_LADO)}%/lado, premissa do simulador) | {r['slippage']:,.2f} | SIMULADO |", f"| **Líquido** | **{r['liquido']:,.2f}** | SIMULADO |",
          f"| Custos acumulados (taxas + slippage) | {r['custos_acumulados']:,.2f} | SIMULADO |", "",
          f"Auditoria: totais conferem com os registros = {all(v is True for k, v in r['auditoria'].items() if isinstance(v, bool))}; curva diária = capital + realizado em {r['auditoria']['curva_diaria_igual_a_capital_mais_realizado_dias']} dias sem posição aberta.", "",
          "## Risco e recuperação (curva diária)", "",
-         f"* Drawdown máximo {100 * dd['max_drawdown']:.2f}%; duração submersa máxima {dd['duracao_max_submersa_obs']} dias (de {c['metricas_curva']['n_obs']}); **recuperado: {'sim' if dd['recuperado'] else 'NÃO'}**; Ulcer {c['risco_e_recuperacao']['ulcer_pct']:.2f}.",
-         f"* Sharpe {c['metricas_curva']['sharpe']:.2f}; Sortino {c['metricas_curva']['sortino']:.2f}; Calmar {c['metricas_curva']['calmar']:.2f}; PSR(>0) {c['metricas_curva']['psr_vs_0']:.3f}. Por operação: acerto {100 * c['metricas_por_operacao']['taxa_acerto']:.1f}%, profit factor {c['metricas_por_operacao']['profit_factor']:.3f} (bruto {c['metricas_por_operacao']['profit_factor_bruto']:.3f}), expectativa líquida US$ {c['metricas_por_operacao']['expectativa']:.2f}.", "",
+         _linha_drawdown(dd, c),
+         f"* Sharpe {fmt(mc['sharpe'])}; Sortino {fmt(mc['sortino'])}; Calmar {fmt(mc['calmar'])}; PSR(>0) {fmt(mc['psr_vs_0'], '.3f')}. Por operação: acerto {fmt(100 * mo['taxa_acerto'] if M.calculavel(mo['taxa_acerto']) else mo['taxa_acerto'], '.1f', suf='%')}, profit factor {fmt(mo['profit_factor'], '.3f')} (bruto {fmt(mo['profit_factor_bruto'], '.3f')}), expectativa líquida US$ {fmt(mo['expectativa'])}.", "",
          "## Evolução mensal (por mês de saída)", "", "| Mês | Op. fechadas | Líquido mês | Bruto acum. | Custos acum. | Líquido acum. | Patrimônio fim do mês |", "|---|---|---|---|---|---|---|"]
     for m in c["serie_mensal"]:
         L.append(f"| {m['mes']} | {m['operacoes_fechadas']} | {m['liquido_mes']} | {m['bruto_acum']} | {m['custos_acum']} | {m['liquido_acum']} | {m['patrimonio_fim_do_mes_(MTM)']} |")
@@ -138,7 +190,7 @@ def md(c: dict) -> str:
         L.append(f"| {e['id']} | {e['veredito']} | {e.get('retorno_liquido_pct_historico', e.get('resultado_liquido_usd', '—'))} | {e.get('queda_maxima_pct', '—')} | {e.get('nome', '')} |")
     L += ["", f"Aprovadas: {len(c['estrategias_avaliadas']['aprovadas'])}. Todas exploratórias (histórico inteiro já consultado).", "",
           "## Comparação", "", "| Alternativa | Retorno no período | Rótulo |", "|---|---|---|", "| Caixa | 0,00% | — |", f"| Sistema original | {c['comparacao']['sistema_original_pct']:+.2f}% | SIMULADO |",
-          "| Comprar e manter BTC / ETH | −47,16% / −37,67% | REAL |", ""]
+          "| Comprar e manter BTC / ETH | " + " / ".join(f"{v:+.2f}%".replace("-", "−").replace(".", ",") for v in c["comparacao"]["comprar_e_manter_pct"].values()) + " | REAL |", ""]
     b = c["comparacao"]["benchmark_causal_baixa_frequencia"]
     if "estrategias" in b:
         L += ["Baixa frequência (diário 2019–2026, em amostra): diferença média diária da estratégia contra o B&H de mesma exposição média (pb/dia; IC95%):", "",
@@ -158,14 +210,14 @@ def md(c: dict) -> str:
           f"* Execução: US$ {cd['execucao_por_operacao_usd']:.3f} por operação; US$ {cd['execucao_por_ciclo_de_decisao_usd']:.4f} por ciclo de decisão ({cd['ciclos_de_decisao']:,} ciclos). IA nas 429 operações: zero (desligada).",
           f"* IA em produção (REAL): mediana US$ {cd['IA_por_hora_reuniao_mediana_usd']:.4f} e média US$ {cd['IA_por_hora_reuniao_media_usd']:.4f} por hora-reunião; benefício financeiro da IA NÃO DEMONSTRADO.", "",
           "## Evidência estatística", "",
-          f"* Bruto por operação: média US$ {c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['media']:.3f}, IC95% [{c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][0]:.2f}; {c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][1]:.2f}] (inclui zero).",
+          f"* Bruto por operação: média US$ {c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['media']:.3f}, IC95% [{c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][0]:.2f}; {c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][1]:.2f}] (" + ("inclui zero" if c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][0] <= 0 <= c['evidencia_estatistica']['bruto_por_operacao_bootstrap']['ic95'][1] else "NÃO inclui zero") + ").",
           "* Veredito: " + c["evidencia_estatistica"]["veredito"] + ".", "",
           "## Ponto de equilíbrio", "",
-          f"* Custo de execução máximo suportável: **{c['ponto_de_equilibrio']['custo_de_execucao']['status']}** (bruto já negativo).", "",
+          _linha_equilibrio(c['ponto_de_equilibrio']['custo_de_execucao']), "",
           "| Múltiplo dos custos | Líquido (US$) | Retorno |", "|---|---|---|"]
     for g in c["ponto_de_equilibrio"]["estresse"]:
         L.append(f"| {g['multiplo_dos_custos_oficiais']}× | {g['liquido']:,.2f} | {g['retorno_liquido_pct']:.2f}% |")
-    L += ["", "Piso de retorno BRUTO mensal para cobrir custo fixo + execução (cenário B: VPS + IA medida; slippage medido; câmbio 5,5 NÃO VERIFICADO), por capital em R$: " +
+    L += ["", "Piso de retorno BRUTO mensal para cobrir custo fixo + execução (cenário B: VPS + IA medida; slippage medido máx. 1,2 bps, OTIMISTA frente aos 5 bps do simulador; câmbio 5,5 NÃO VERIFICADO), por capital em R$: " +
           "; ".join(f"{k}: {v:.2f}%" for k, v in c["ponto_de_equilibrio"]["capital_vs_equilibrio_bruto_mensal_pct_(cenário_B_slippage_medido)"].items()) + ".", "",
           "## Limites", ""] + [f"* {x}" for x in c["limites"]]
     return "\n".join(L) + "\n"

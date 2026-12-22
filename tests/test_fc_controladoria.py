@@ -58,7 +58,7 @@ def test_decomposicao_identidade_e_estresse(fontes):
     assert g[1.0]["liquido"] == pytest.approx(-743.51, abs=0.02)
     # linearidade
     assert g[2.0]["liquido"] - g[1.0]["liquido"] == pytest.approx(g[1.0]["liquido"] - g[0.0]["liquido"], abs=0.02)
-    assert d["estresse_de_custos"]["custo_maximo_suportavel"]["status"] == "NÃO EXISTE"
+    assert d["estresse_de_custos"]["custo_maximo_suportavel"]["status"] == "NÃO DEMONSTRADO"
     ci = d["perderia_dinheiro_com_custo_zero"]["bootstrap_bruto_por_operacao_usd"]["ic95"]
     assert ci[0] < 0 < ci[1]                         # bruto indistinguível de zero
 
@@ -83,7 +83,7 @@ def test_decomposicao_json_sem_nan_inf(fontes):
 def test_economia_premissas_e_monotonia():
     e = ECO.gerar()
     assert [l["capital_brl"] for l in e["por_capital"]] == [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
-    eq = [l["cenarios"]["A_comprovado_regras"]["equilibrio_retorno_bruto_mensal_pct"]["medido_conservador_1,2bps"] for l in e["por_capital"]]
+    eq = [l["cenarios"]["A_comprovado_regras"]["equilibrio_retorno_bruto_mensal_pct"][ECO.ROTULO_SLIP_1_2BPS] for l in e["por_capital"]]
     assert all(a > b for a, b in zip(eq, eq[1:]))                # mais capital => piso menor
     a500 = e["por_capital"][0]["cenarios"]["A_comprovado_regras"]
     assert a500["custo_fixo_mensal_brl"] == pytest.approx(108.99)
@@ -123,6 +123,6 @@ def test_central_gerada_e_rotulada():
     c = json.loads(j.read_text("utf-8"))
     assert "SIMULAÇÃO" in c["rotulo"] and set(c["origem_dos_dados"]) >= {"REAL", "SIMULADO", "SINTETICO"}
     assert c["resultado_429"]["liquido"] == pytest.approx(-743.51, abs=0.01)
-    assert c["ponto_de_equilibrio"]["custo_de_execucao"]["status"] == "NÃO EXISTE"
+    assert c["ponto_de_equilibrio"]["custo_de_execucao"]["status"] == "NÃO DEMONSTRADO"
     assert c["estrategias_avaliadas"]["aprovadas"] == []
     json.dumps(c, allow_nan=False)

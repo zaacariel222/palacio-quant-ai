@@ -100,11 +100,20 @@ def retornos_de_equity(eq) -> np.ndarray | NaoCalculavel:
     if e.size < 2:
         return NaoCalculavel("equity com menos de 2 pontos")
     if np.any(e <= 0):
-        return NaoCalculavel("equity não positiva: retorno simples indefinido")
+        return NaoCalculavel(_motivo_ruina(e))
     return e[1:] / e[:-1] - 1.0
 
 
+def _finito(*xs) -> bool:
+    try:
+        return all(math.isfinite(float(x)) for x in xs)
+    except (TypeError, ValueError):
+        return False
+
+
 def cagr(eq_ini: float, eq_fim: float, dias: float) -> float | NaoCalculavel:
+    if not _finito(eq_ini, eq_fim, dias):
+        return NaoCalculavel("entrada não finita (NaN/inf/ausente) em cagr")
     if not (eq_ini > 0):
         return NaoCalculavel("equity inicial não positiva")
     if dias < MIN_DIAS_CAGR:
@@ -115,6 +124,35 @@ def cagr(eq_ini: float, eq_fim: float, dias: float) -> float | NaoCalculavel:
 
 
 # ------------------------------------------------------------------ drawdown
+def _drawdown_ruina(e: np.ndarray) -> dict:
+    """RUÍNA (equity ≤ 0 em algum ponto): o drawdown é exatamente −100% a partir daí e nunca se recupera (sem aporte).
+    Retornos simples, Sharpe, Sortino, Calmar e Ulcer ficam NÃO CALCULÁVEIS (ver `_motivo_ruina`)."""
+    i_ruina = int(np.nonzero(e <= 0)[0][0])
+    pico = float(e[:i_ruina].max())
+    i_pico = int(np.nonzero(e[:i_ruina] == pico)[0][0])
+    return {"max_drawdown": -1.0, "marcador": "RUINA", "ruina": True, "indice_ruina": i_ruina, "indice_pico": i_pico, "indice_fundo": i_ruina,
+            "duracao_max_submersa_obs": _dur_submersa_ruina(e, i_ruina),
+            "recuperado": False, "recuperacao_obs_do_fundo": None, "obs_do_pico_ao_fundo": int(i_ruina - i_pico), "submerso_no_fim": True, "drawdown_final": -1.0}
+
+
+def _dur_submersa_ruina(e, i_ruina) -> int:
+    pico = np.maximum.accumulate(e[:i_ruina])
+    sub = (e[:i_ruina] / pico - 1.0) < 0
+    # a sequência submersa que termina na ruína segue até o fim da série (nunca recupera); compara com as corridas anteriores
+    k = i_ruina
+    while k > 0 and sub[k - 1]:
+        k -= 1
+    dur_max = atual = 0
+    for x in sub[:k]:
+        atual = atual + 1 if x else 0
+        dur_max = max(dur_max, atual)
+    return int(max(dur_max, e.size - k))
+
+
+def _motivo_ruina(e: np.ndarray) -> str:
+    return f"RUINA: equity ≤ 0 na observação {int(np.nonzero(e <= 0)[0][0])}; retorno simples e razões derivadas indefinidos (drawdown = −100%)"
+
+
 def drawdown(eq) -> dict | NaoCalculavel:
     """Máximo drawdown (fração ≤ 0), duração do pior período submerso, tempo até recuperar o pico (em observações).
     `recuperacao_obs`: None se NÃO recuperou até o fim da série (declarado em `recuperado`)."""
@@ -124,8 +162,10 @@ def drawdown(eq) -> dict | NaoCalculavel:
         return erro
     if e.size < 2:
         return NaoCalculavel("equity com menos de 2 pontos")
+    if e[0] <= 0:
+        return NaoCalculavel("equity inicial não positiva")
     if np.any(e <= 0):
-        return NaoCalculavel("equity não positiva")
+        return _drawdown_ruina(e)
     pico = np.maximum.accumulate(e)
     dd = e / pico - 1.0
     i_fundo = int(np.argmin(dd))
@@ -156,8 +196,10 @@ def ulcer_index(eq) -> float | NaoCalculavel:
     erro = _limpa(e)
     if erro is not None:
         return erro
-    if e.size < 2 or np.any(e <= 0):
-        return NaoCalculavel("equity insuficiente ou não positiva")
+    if e.size < 2:
+        return NaoCalculavel("equity com menos de 2 pontos")
+    if np.any(e <= 0):
+        return NaoCalculavel(_motivo_ruina(e))
     dd = (e / np.maximum.accumulate(e) - 1.0) * 100.0
     return float(math.sqrt(float(np.mean(dd ** 2))))
 
@@ -168,21 +210,27 @@ def _precheck_razao(r, periodos_ano, min_obs):
     erro = _limpa(a)
     if erro is not None:
         return erro
-    if not (periodos_ano and periodos_ano > 0):
-        return NaoCalculavel("periodos_ano (anualização) não informado")
+    if not _finito(periodos_ano) or not periodos_ano > 0:
+        return NaoCalculavel("periodos_ano deve ser finito e > 0")
+    if not _finito(min_obs) or min_obs < 2:
+        return NaoCalculavel("min_obs deve ser ≥ 2 (desvio amostral exige ao menos 2 observações)")
     if a.size < min_obs:
         return NaoCalculavel(f"amostra de {a.size} < mínimo {min_obs}")
     return a
+
+
+def _variancia_zero(a: np.ndarray) -> bool:
+    """Guarda ÚNICO de variância nula (Sharpe, PSR, DSR): tolerância relativa à magnitude da média (ruído de ponto flutuante em série constante)."""
+    return bool(float(a.std(ddof=1)) <= 1e-15 * max(1.0, abs(float(a.mean()))))
 
 
 def sharpe(r, periodos_ano: float, min_obs: int = MIN_OBS) -> float | NaoCalculavel:
     a = _precheck_razao(r, periodos_ano, min_obs)
     if isinstance(a, NaoCalculavel):
         return a
-    sd = float(a.std(ddof=1))
-    if sd <= 1e-15 * max(1.0, abs(float(a.mean()))):
+    if _variancia_zero(a):
         return NaoCalculavel("variância zero: Sharpe indefinido (não é 0)")
-    return float(a.mean() / sd * math.sqrt(periodos_ano))
+    return float(a.mean() / float(a.std(ddof=1)) * math.sqrt(periodos_ano))
 
 
 def sortino(r, periodos_ano: float, min_obs: int = MIN_OBS) -> float | NaoCalculavel:
@@ -200,9 +248,15 @@ def calmar(eq, periodos_ano: float, dias: float | None = None) -> float | NaoCal
     erro = _limpa(e)
     if erro is not None:
         return erro
+    if not _finito(periodos_ano) or not periodos_ano > 0:
+        return NaoCalculavel("periodos_ano deve ser finito e > 0")
+    if dias is not None and not _finito(dias):
+        return NaoCalculavel("dias não finito")
     d = drawdown(e)
     if isinstance(d, NaoCalculavel):
         return d
+    if d.get("ruina"):
+        return NaoCalculavel(_motivo_ruina(e))
     if d["max_drawdown"] == 0:
         return NaoCalculavel("sem drawdown: Calmar indefinido")
     dias = dias if dias is not None else (e.size - 1) * 365.0 / periodos_ano
@@ -243,7 +297,9 @@ def profit_factor(pnls) -> float | NaoCalculavel:
 
 def turnover(nocional_negociado: float, capital_medio: float, dias: float | None = None) -> dict | NaoCalculavel:
     """Nocional negociado (compras + vendas) / capital médio. `anualizado` só se a janela for informada e ≥ MIN_DIAS_CAGR."""
-    if not (capital_medio and capital_medio > 0) or nocional_negociado < 0:
+    if not _finito(nocional_negociado, capital_medio) or (dias is not None and not _finito(dias)):
+        return NaoCalculavel("entrada não finita (NaN/inf/ausente) em turnover")
+    if not capital_medio > 0 or nocional_negociado < 0:
         return NaoCalculavel("capital médio ausente ou nocional negativo")
     t = float(nocional_negociado / capital_medio)
     out = {"turnover_periodo": t}
@@ -271,10 +327,12 @@ def psr(r, sr_ref_por_periodo: float = 0.0, min_obs: int = MIN_OBS) -> float | N
     erro = _limpa(a)
     if erro is not None:
         return erro
+    if not _finito(min_obs) or min_obs < 2:
+        return NaoCalculavel("min_obs deve ser ≥ 2")
     if a.size < min_obs:
         return NaoCalculavel(f"amostra de {a.size} < mínimo {min_obs}")
-    if a.std(ddof=1) <= 0:
-        return NaoCalculavel("variância zero: PSR indefinido")
+    if _variancia_zero(a):
+        return NaoCalculavel("variância zero: PSR indefinido (mesmo guarda do Sharpe)")
     sr, g3, g4 = _momentos(a)
     den2 = 1.0 - g3 * sr + (g4 - 1.0) / 4.0 * sr * sr
     if den2 <= 0:
@@ -299,8 +357,12 @@ def dsr(r, n_tentativas: int, var_sr_tentativas: float | None = None, min_obs: i
     erro = _limpa(a)
     if erro is not None:
         return erro
+    if not _finito(min_obs) or min_obs < 2:
+        return NaoCalculavel("min_obs deve ser ≥ 2")
     if a.size < min_obs:
         return NaoCalculavel(f"amostra de {a.size} < mínimo {min_obs}")
+    if _variancia_zero(a):
+        return NaoCalculavel("variância zero: DSR indefinido (mesmo guarda do Sharpe)")
     premissa = "informada"
     v = var_sr_tentativas
     if v is None:
@@ -315,6 +377,12 @@ def dsr(r, n_tentativas: int, var_sr_tentativas: float | None = None, min_obs: i
 
 
 # ------------------------------------------------------------------ PBO (CSCV)
+def _sharpe_cols(x: np.ndarray) -> np.ndarray:
+    """Sharpe por coluna sem anualizar; variância zero => NaN (excluída, NUNCA Sharpe 0)."""
+    sd = x.std(axis=0, ddof=1)
+    zero = sd <= 1e-15 * np.maximum(1.0, np.abs(x.mean(axis=0)))
+    return np.where(zero, np.nan, x.mean(axis=0) / np.where(zero, 1.0, sd))
+
 def pbo_cscv(matriz, n_blocos: int = 16, max_combinacoes: int = 20000) -> dict | NaoCalculavel:
     """Probability of Backtest Overfitting (Bailey, Borwein, López de Prado, Zhu) por validação cruzada simetricamente combinatória.
     `matriz`: T x N retornos (colunas = configurações/estratégias testadas). Métrica de desempenho = Sharpe do bloco (sem anualizar).
@@ -338,21 +406,34 @@ def pbo_cscv(matriz, n_blocos: int = 16, max_combinacoes: int = 20000) -> dict |
     tam = t // n_blocos
     blocos = [m[i * tam:(i + 1) * tam] for i in range(n_blocos)]   # descarta o resto (t % n_blocos) do final: declarado
     logits = []
+    divisoes_com_exclusao = divisoes_descartadas = 0
+    cols_zero_global = int(np.isnan(_sharpe_cols(m)).sum())
     for treino in itertools.combinations(range(n_blocos), n_blocos // 2):
         teste = [b for b in range(n_blocos) if b not in treino]
         a_in = np.vstack([blocos[b] for b in treino])
         a_out = np.vstack([blocos[b] for b in teste])
-        def sh(x):
-            sd = x.std(axis=0, ddof=1)
-            return np.where(sd > 0, x.mean(axis=0) / np.where(sd > 0, sd, 1.0), 0.0)
-        s_in, s_out = sh(a_in), sh(a_out)
-        best = int(np.argmax(s_in))                                # empate: menor índice (determinístico)
-        rank = 1 + int((s_out < s_out[best]).sum())                # 1..N
-        w = rank / (n + 1.0)
+        s_in, s_out = _sharpe_cols(a_in), _sharpe_cols(a_out)
+        valido = np.isfinite(s_in) & np.isfinite(s_out)            # variância zero em treino OU teste: coluna excluída DESTA divisão
+        n_eff = int(valido.sum())
+        if n_eff < n:
+            divisoes_com_exclusao += 1
+        if n_eff < 2:
+            divisoes_descartadas += 1
+            continue
+        idx = np.nonzero(valido)[0]
+        si, so = s_in[idx], s_out[idx]
+        best = int(np.argmax(si))                                  # empate no treino: menor índice (determinístico; declarado)
+        menor, igual = int((so < so[best]).sum()), int((so == so[best]).sum())
+        rank = 1 + menor + (igual - 1) / 2.0                       # empates fora da amostra: rank médio (não "pior rank")
+        w = rank / (n_eff + 1.0)
         logits.append(math.log(w / (1.0 - w)))
+    if not logits:
+        return NaoCalculavel("todas as divisões têm < 2 configurações com variância não nula")
     lg = np.asarray(logits)
     return {"pbo": float((lg <= 0).mean()), "n_combinacoes": comb, "n_configuracoes": n, "obs_por_bloco": tam,
-            "obs_descartadas": int(t - tam * n_blocos), "logit_mediano": float(np.median(lg))}
+            "obs_descartadas": int(t - tam * n_blocos), "logit_mediano": float(np.median(lg)),
+            "colunas_variancia_zero_global": cols_zero_global, "divisoes_com_coluna_excluida": divisoes_com_exclusao,
+            "divisoes_descartadas": divisoes_descartadas, "tratamento_empates": "rank médio fora da amostra; empate no treino: menor índice"}
 
 
 # ------------------------------------------------------------------ resumos
@@ -362,8 +443,12 @@ def resumo_serie(eq, periodos_ano: float = 365.0, capital: float | None = None, 
     cap = capital if capital is not None else (float(e[0]) if e.size else 0.0)
     out = {"n_obs": int(e.size), "periodos_ano": periodos_ano, "capital_inicial": cap}
     if isinstance(r, NaoCalculavel):
-        for k in ("lucro_liquido", "retorno_liquido", "cagr", "drawdown", "ulcer", "sharpe", "sortino", "calmar", "psr_vs_0"):
+        for k in ("lucro_liquido", "retorno_liquido", "cagr", "ulcer", "sharpe", "sortino", "calmar", "psr_vs_0"):
             out[k] = r
+        out["drawdown"] = drawdown(e)          # na ruína: −100% com marcador RUINA (não NÃO CALCULÁVEL)
+        if e.size and e[0] > 0 and _finito(*e) and e.size >= 2:
+            out["lucro_liquido"] = float(e[-1] - e[0])
+            out["retorno_liquido"] = retorno(float(e[-1] - e[0]), cap)
         return para_json_ready(out)
     dias = (e.size - 1) * 365.0 / periodos_ano
     out.update({"lucro_liquido": float(e[-1] - e[0]), "retorno_liquido": retorno(float(e[-1] - e[0]), cap),

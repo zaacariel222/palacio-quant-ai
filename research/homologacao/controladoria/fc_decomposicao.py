@@ -18,6 +18,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import fc_auditoria_429 as AUD  # noqa: E402
+import fc_constantes as CT  # noqa: E402
 import fc_metricas as M  # noqa: E402
 
 SEMENTE = 20261221
@@ -55,7 +56,19 @@ def bootstrap_media(x, b=5000, seed=SEMENTE):
             "p_unilateral_media_maior_que_0": float((1 + (m <= 0).sum()) / (b + 1)), "b": b, "semente": seed}
 
 
-def estresse(bruto, taxas, slip, nocional_total):
+def _nao_demonstrado(bruto, custo, ic, n):
+    """B5: bruto ≤ 0 no ponto central NÃO prova que não existe custo suportável: se o IC do bruto por operação contém 0, a ausência é NÃO DEMONSTRADA."""
+    est = (bruto / custo) if custo > 0 else None
+    br = lambda x: f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace("-", "−")
+    txt_ic = f" (IC95% do bruto por operação [{br(ic[0])}; {br(ic[1])}]" + (", contém zero" if ic[0] <= 0 <= ic[1] else ", NÃO contém zero") + ")" if ic else ""
+    return {"status": "NÃO DEMONSTRADO",
+            "motivo": f"O bruto é negativo no ponto central ({br(bruto)}) mas não é distinguível de zero{txt_ic}; não se conclui que não exista custo suportável. "
+                      "A razão bruto/custo é uma ESTIMATIVA pontual, não uma conclusão.",
+            "estimativa_pontual_bruto_sobre_custo": est, "ic95_bruto_por_operacao_usd": ic, "n_operacoes": n,
+            "bruto_distinguivel_de_zero": (not (ic[0] <= 0 <= ic[1])) if ic else None}
+
+
+def estresse(bruto, taxas, slip, nocional_total, ic95_bruto_por_operacao=None, n_operacoes=None):
     linhas = []
     for m in MULTIPLOS:
         liq = bruto - m * (taxas + slip)
@@ -66,9 +79,7 @@ def estresse(bruto, taxas, slip, nocional_total):
     custo = taxas + slip
     be = (bruto / custo) if custo > 0 else None
     return {"grade": linhas,
-            "custo_maximo_suportavel": ({"multiplo": be, "status": "EXISTE"} if (be is not None and be > 0) else
-                                        {"status": "NÃO EXISTE", "motivo": "o resultado bruto já é negativo (−135,58): nem custo zero empata; o multiplo de equilíbrio seria "
-                                                                            f"{(bruto / custo):.3f}× (negativo)", "multiplo_formal": (bruto / custo)}),
+            "custo_maximo_suportavel": ({"multiplo": be, "status": "EXISTE"} if (be is not None and be > 0) else _nao_demonstrado(bruto, custo, ic95_bruto_por_operacao, n_operacoes)),
             "premissa_linear": "mesmos 429 negócios; custo escala linearmente com o nocional (verificado por operação em fc_auditoria_429)"}
 
 
@@ -88,7 +99,8 @@ def decompor(ops_json=None, comp_json=None) -> dict:
                                "nota": "bruto negativo contribui 18,2% da perda; taxas 54,5%; slippage 27,3% (aditivo, sem sobreposição)"}
     out["contrafactuais_isolados_NAO_SOMAR"] = {
         "custo_zero": round(B, 2), "slippage_zero_so": round(B - taxas, 2), "taxa_zero_so": round(B - slip, 2),
-        "slippage_medido_~1bp_por_lado_(CUSTOS_REAIS)_e_taxa_oficial": round(B - taxas - 1e-4 * nocional / 1 * 1.0, 2),
+        "slippage_medido_otimista_1bp_por_lado_e_taxa_oficial": round(B - taxas - CT.SLIP_MEDIDO_TIPICO_LADO * nocional, 2),
+        "slippage_medido_otimista_1,2bps_por_lado_e_taxa_oficial": round(B - taxas - CT.SLIP_MEDIDO_MAXIMO_LADO * nocional, 2),
         "aviso": "cada linha altera UMA coisa; zerar taxa e zerar slippage não se somam a −743,51 + ambos (a soma dos dois ganhos isolados = os custos totais, mas "
                  "só porque a identidade é aditiva aqui; efeitos de segunda ordem, como tamanho de posição e circuit breaker, NÃO estão incluídos)."}
     out["perderia_dinheiro_com_custo_zero"] = {
@@ -133,7 +145,7 @@ def decompor(ops_json=None, comp_json=None) -> dict:
                       "decisoes_24_agentes_vs_6_modulos": "0 diferenças em 31.440 ciclos (COMPARACAO_24J): a contribuição individual dos 24 agentes ao resultado das 429 operações é NÃO CALCULÁVEL (decisões idênticas ao núcleo TREND-regras; IA desligada)",
                       "contribuicao_individual": M.NaoCalculavel("sem registro de votos por agente nas 429 operações e sem ablação nesse sistema")}
     # estresse
-    out["estresse_de_custos"] = estresse(B, taxas, slip, nocional)
+    out["estresse_de_custos"] = estresse(B, taxas, slip, nocional, out["perderia_dinheiro_com_custo_zero"]["bootstrap_bruto_por_operacao_usd"]["ic95"], n)
     out["equilibrio_por_subconjunto_(post-hoc, NÃO é achado)"] = {
         "48h+": out["por_duracao_(desfecho; pós-hoc)"]["48h+"]["multiplo_de_custo_de_equilibrio"],
         "lateral": out["por_regime_30d_(conhecido_na_entrada; pós-hoc)"]["lateral"]["multiplo_de_custo_de_equilibrio"],
