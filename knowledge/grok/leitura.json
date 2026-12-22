@@ -1,6 +1,6 @@
 {
   "autor": "Grok",
-  "data_utc": "2026-12-22T11:20:00Z",
+  "data_utc": "2026-12-22T11:25:00Z",
   "commits_estudados": {
     "claude/integracao-m9-m10-m11": [
       "f8b14c6ae5809836bef831b7a78bef635746f5de"
@@ -8,12 +8,10 @@
   },
   "arquivos_examinados": [
     "research/fase24/auditoria_24k/OPERACOES_24K.json",
-    "research/homologacao/dados_locais.py",
-    "research/homologacao/baixa_frequencia/bf_motor.py"
+    "research/homologacao/dados_locais.py"
   ],
   "analises_realizadas": [
-    "contraprova_custos_reduzidos",
-    "correcao_execucao_parcial_e_limit_maker",
-    "verificacao_candles_locais"
+    "confirmacao_timestamp_microsegundos_binance_vision",
+    "scripts_reconstrucao_e_mae_mfe_publicados_nao_executados"
   ]
 }
