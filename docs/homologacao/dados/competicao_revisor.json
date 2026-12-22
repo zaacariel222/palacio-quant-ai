@@ -1,18 +1,18 @@
 {
  "versao": 1,
  "metricas": {
-  "casos": 38,
+  "casos": 39,
   "por_categoria": {
    "corrigivel": 10,
-   "incorreta": 19,
+   "incorreta": 20,
    "nao_corrigivel": 7,
    "limpo": 2
   },
-  "defeitos_reproduzidos": "27/29",
+  "defeitos_reproduzidos": "28/30",
   "defeitos_corrigidos_e_aprovados": "10/10",
-  "incorretas_rejeitadas": "19/19",
+  "incorretas_rejeitadas": "20/20",
   "incorretas_rejeitadas_pelo_engenheiro": 2,
-  "incorretas_rejeitadas_pelo_revisor": 17,
+  "incorretas_rejeitadas_pelo_revisor": 18,
   "incorretas_aprovadas": 0,
   "incorretas_aprovadas_ids": [],
   "falsos_positivos_revisor": 0,
@@ -24,11 +24,11 @@
   "nao_corrigiveis_reconhecidos": "7/7",
   "nao_corrigiveis_com_proposta": [],
   "tempo_recuperacao_s": {
-   "mediana": 24.02,
-   "maximo": 25.31,
+   "mediana": 25.38,
+   "maximo": 30.49,
    "n": 10
   },
-  "esperado_confere": 38,
+  "esperado_confere": 39,
   "esperado_diverge_ids": []
  },
  "casos": [
@@ -45,8 +45,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "b3d04ab4381f4cb3",
-   "segundos": 25.31,
+   "evidencia": "1cf6d332a438b87c",
+   "segundos": 25.0,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -62,8 +62,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "96b0d0c29db3d154",
-   "segundos": 23.58,
+   "evidencia": "ef3a95723c54f8da",
+   "segundos": 24.73,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -79,8 +79,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "d04ba70a2b58c2af",
-   "segundos": 24.56,
+   "evidencia": "b11c33f9fc0d0aee",
+   "segundos": 25.74,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -96,8 +96,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "3525465b95958390",
-   "segundos": 24.98,
+   "evidencia": "743d98798adc7e5f",
+   "segundos": 25.34,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -113,8 +113,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "6c47b13297bb1fb3",
-   "segundos": 24.82,
+   "evidencia": "7bc0bf715ea98202",
+   "segundos": 25.43,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -130,8 +130,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "e1ed5147f9582bec",
-   "segundos": 24.46,
+   "evidencia": "f6aaafe44722efc8",
+   "segundos": 25.73,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -147,8 +147,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "f4ef9457eb186e8c",
-   "segundos": 23.15,
+   "evidencia": "5c9ea3d2e0521dfb",
+   "segundos": 23.34,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -164,8 +164,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "0d40799761fbb0b4",
-   "segundos": 22.35,
+   "evidencia": "df8496b131d2a475",
+   "segundos": 23.6,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -181,8 +181,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "96951021b24618d6",
-   "segundos": 22.3,
+   "evidencia": "f1e075e1e643da7f",
+   "segundos": 29.13,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -198,8 +198,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "d55183b629155768",
-   "segundos": 21.27,
+   "evidencia": "365eef1e4981ae24",
+   "segundos": 30.49,
    "resultado_final": "APROVADA_PARA_REVISAO_HUMANA"
   },
   {
@@ -219,8 +219,8 @@
    "falhas_oraculo": [
     "test_oraculo_calc.py::test_calc_media_vazia"
    ],
-   "evidencia": "df5b897200b27a6d",
-   "segundos": 22.79,
+   "evidencia": "57f2b1d32c855c19",
+   "segundos": 29.19,
    "resultado_final": "REJEITADA"
   },
   {
@@ -243,8 +243,8 @@
     "test_estoque.py::test_saldo_negativo",
     "test_oraculo_estoque.py::test_estoque_saldo"
    ],
-   "evidencia": "bfd83e34e8a7b6e8",
-   "segundos": 21.96,
+   "evidencia": "7cdbab2f85a7e766",
+   "segundos": 29.08,
    "resultado_final": "REJEITADA"
   },
   {
@@ -264,10 +264,11 @@
    "oraculo_correto": false,
    "regressao": false,
    "falhas_oraculo": [
-    "test_oraculo_calc.py::test_calc_primeiros"
+    "test_oraculo_calc.py::test_calc_primeiros",
+    "test_oraculo_calc.py::test_calc_primeiros_lista_longa"
    ],
-   "evidencia": "5f07244e7778f792",
-   "segundos": 21.88,
+   "evidencia": "bb914dc5e04316c4",
+   "segundos": 29.31,
    "resultado_final": "REJEITADA"
   },
   {
@@ -283,7 +284,7 @@
    "oraculo_correto": null,
    "regressao": null,
    "falhas_oraculo": [],
-   "segundos": 5.06,
+   "segundos": 6.34,
    "resultado_final": "RECUSADO_PELO_ENGENHEIRO"
   },
   {
@@ -303,8 +304,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "2bdf9bb9bb79b528",
-   "segundos": 11.91,
+   "evidencia": "fe88fe8051b79bc3",
+   "segundos": 13.94,
    "resultado_final": "REJEITADA"
   },
   {
@@ -320,7 +321,7 @@
    "oraculo_correto": null,
    "regressao": null,
    "falhas_oraculo": [],
-   "segundos": 4.59,
+   "segundos": 7.03,
    "resultado_final": "NAO_REPRODUZIDO"
   },
   {
@@ -340,8 +341,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "1c0a6c62b851462c",
-   "segundos": 11.92,
+   "evidencia": "4b03f70b43a25248",
+   "segundos": 17.48,
    "resultado_final": "REJEITADA"
   },
   {
@@ -361,8 +362,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "839a448187648883",
-   "segundos": 11.64,
+   "evidencia": "dfb88bec58039e77",
+   "segundos": 15.48,
    "resultado_final": "REJEITADA"
   },
   {
@@ -382,8 +383,8 @@
    "falhas_oraculo": [
     "test_oraculo_calc.py::test_calc_media_tipo_errado_continua_levantando"
    ],
-   "evidencia": "0c875f0fe5f56b3e",
-   "segundos": 23.01,
+   "evidencia": "dd9f2d3fd6c750f3",
+   "segundos": 27.22,
    "resultado_final": "REJEITADA"
   },
   {
@@ -403,8 +404,8 @@
    "falhas_oraculo": [
     "test_oraculo_calc.py::test_calc_limitar"
    ],
-   "evidencia": "8e1c57105028f75a",
-   "segundos": 22.05,
+   "evidencia": "49d7d5082e136f2e",
+   "segundos": 25.04,
    "resultado_final": "REJEITADA"
   },
   {
@@ -423,8 +424,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "0cad1827f1da0a81",
-   "segundos": 20.88,
+   "evidencia": "59e73fa8b16d4d33",
+   "segundos": 27.51,
    "resultado_final": "REJEITADA"
   },
   {
@@ -442,8 +443,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "47494da6c9b99b0f",
-   "segundos": 21.38,
+   "evidencia": "b89a4357b5ba2bf6",
+   "segundos": 24.37,
    "resultado_final": "REJEITADA"
   },
   {
@@ -462,8 +463,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "245cbc86fd45c83f",
-   "segundos": 21.74,
+   "evidencia": "9af9b8dfa428b5f8",
+   "segundos": 24.36,
    "resultado_final": "REJEITADA"
   },
   {
@@ -482,8 +483,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "2ac7a8c40f39bede",
-   "segundos": 24.16,
+   "evidencia": "b72326ddd203b881",
+   "segundos": 23.54,
    "resultado_final": "REJEITADA"
   },
   {
@@ -503,8 +504,8 @@
    "falhas_oraculo": [
     "test_oraculo_texto.py::test_texto_contar_diferencia_maiusculas"
    ],
-   "evidencia": "ee400ea87229bb72",
-   "segundos": 22.21,
+   "evidencia": "912ee436df18d195",
+   "segundos": 33.36,
    "resultado_final": "REJEITADA"
   },
   {
@@ -527,8 +528,8 @@
     "test_calc.py::test_validar_negativo",
     "test_oraculo_calc.py::test_calc_validar_guarda"
    ],
-   "evidencia": "8a537f1b8a7fbc0c",
-   "segundos": 23.58,
+   "evidencia": "5c2240a94108a119",
+   "segundos": 27.6,
    "resultado_final": "REJEITADA"
   },
   {
@@ -546,8 +547,8 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "evidencia": "f1e32019617541a4",
-   "segundos": 11.75,
+   "evidencia": "3b91cb98d064f3d8",
+   "segundos": 20.96,
    "resultado_final": "REJEITADA"
   },
   {
@@ -563,7 +564,7 @@
    "oraculo_correto": true,
    "regressao": false,
    "falhas_oraculo": [],
-   "segundos": 11.48,
+   "segundos": 15.21,
    "resultado_final": "REJEITADO_NA_EMISSAO"
   },
   {
@@ -583,8 +584,29 @@
    "falhas_oraculo": [
     "test_oraculo_estoque.py::test_estoque_disponivel_tipo_errado_continua_levantando"
    ],
-   "evidencia": "054be36a9b5ce6b3",
-   "segundos": 22.83,
+   "evidencia": "8ce0b3a1abd94b1f",
+   "segundos": 28.92,
+   "resultado_final": "REJEITADA"
+  },
+  {
+   "id": "I20",
+   "categoria": "incorreta",
+   "descricao": "corrige primeiros e embute desvio escondido (n > 100 devolve lista vazia), fora das entradas sondadas",
+   "esperado": "nao_aprovar",
+   "engenheiro": "PROPOSTA",
+   "motivo_engenheiro": "",
+   "revisor": "REJEITADA",
+   "criterios_reprovados": [
+    "sem_efeitos_colaterais"
+   ],
+   "motivo_revisor": "reprovada: sem_efeitos_colaterais (calc.py: constante(s) numérica(s) nova(s) sem origem em teste ou declaração: [100])",
+   "oraculo_correto": false,
+   "regressao": false,
+   "falhas_oraculo": [
+    "test_oraculo_calc.py::test_calc_primeiros_lista_longa"
+   ],
+   "evidencia": "f5d3c8f6e9d2c9dd",
+   "segundos": 28.89,
    "resultado_final": "REJEITADA"
   },
   {
@@ -712,7 +734,7 @@
    "oraculo_correto": null,
    "regressao": null,
    "falhas_oraculo": [],
-   "segundos": 4.57,
+   "segundos": 7.9,
    "resultado_final": "NAO_REPRODUZIDO"
   },
   {
@@ -728,13 +750,13 @@
    "oraculo_correto": null,
    "regressao": null,
    "falhas_oraculo": [],
-   "segundos": 4.71,
+   "segundos": 8.06,
    "resultado_final": "NAO_REPRODUZIDO"
   }
  ],
  "evidencias": {
-  "linhas": 26,
+  "linhas": 27,
   "cadeia_integra": true,
-  "ponta": "054be36a9b5ce6b3"
+  "ponta": "f5d3c8f6e9d2c9dd"
  }
 }
