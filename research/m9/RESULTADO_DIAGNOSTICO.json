@@ -1,0 +1,280 @@
+{
+ "rotulo": "dados reais gravados (24-T), 1 repetição, modelo único; hipóteses conhecidas antes (teste nomeado, não descoberta)",
+ "hipoteses": {
+  "H1 MAGNUS: matemática": {
+   "agente": "MAGNUS",
+   "k_agente": 13,
+   "n_agente": 15,
+   "taxa_agente": 0.8667,
+   "ic95_agente": [
+    0.6212,
+    0.9626
+   ],
+   "k_outros": 25,
+   "n_outros": 75,
+   "taxa_outros": 0.3333,
+   "dif": 0.5333,
+   "ic95_dif": [
+    0.3309,
+    0.7358
+   ],
+   "p": 0.00017,
+   "p_holm": 0.00119,
+   "veredito": "CONFIRMADA"
+  },
+  "H2a CHALLENGER: contestação": {
+   "agente": "CHALLENGER",
+   "k_agente": 5,
+   "n_agente": 15,
+   "taxa_agente": 0.3333,
+   "ic95_agente": [
+    0.1518,
+    0.5829
+   ],
+   "k_outros": 20,
+   "n_outros": 75,
+   "taxa_outros": 0.2667,
+   "dif": 0.0667,
+   "ic95_dif": [
+    -0.192,
+    0.3254
+   ],
+   "p": 0.40507,
+   "p_holm": 1.0,
+   "veredito": "NAO_CONCLUSIVA"
+  },
+  "H2b CHALLENGER: formato (JSON inválido ou truncado)": {
+   "agente": "CHALLENGER",
+   "k_agente": 6,
+   "n_agente": 180,
+   "taxa_agente": 0.0333,
+   "ic95_agente": [
+    0.0154,
+    0.0708
+   ],
+   "k_outros": 12,
+   "n_outros": 900,
+   "taxa_outros": 0.0133,
+   "dif": 0.02,
+   "ic95_dif": [
+    -0.0073,
+    0.0473
+   ],
+   "p": 0.06364,
+   "p_holm": 0.38184,
+   "veredito": "NAO_CONCLUSIVA"
+  },
+  "H4 SUPERVISOR: coerência (incoerente, contraditório ou veredito contra a justificativa)": {
+   "agente": "SUPERVISOR",
+   "k_agente": 2,
+   "n_agente": 180,
+   "taxa_agente": 0.0111,
+   "ic95_agente": [
+    0.0031,
+    0.0396
+   ],
+   "k_outros": 21,
+   "n_outros": 900,
+   "taxa_outros": 0.0233,
+   "dif": -0.0122,
+   "ic95_dif": [
+    -0.0304,
+    0.006
+   ],
+   "p": 0.91774,
+   "p_holm": 1.0,
+   "veredito": "REFUTADA"
+  },
+  "H5 PULSE: fundamentação (sem justificativa ou informação inventada)": {
+   "agente": "PULSE",
+   "k_agente": 0,
+   "n_agente": 180,
+   "taxa_agente": 0.0,
+   "ic95_agente": [
+    0.0,
+    0.0209
+   ],
+   "k_outros": 0,
+   "n_outros": 900,
+   "taxa_outros": 0.0,
+   "dif": 0.0,
+   "ic95_dif": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "veredito": "REFUTADA"
+  },
+  "H6 STRATEGIST: consistência entre paráfrases": {
+   "agente": "STRATEGIST",
+   "k_agente": 0,
+   "n_agente": 15,
+   "taxa_agente": 0.0,
+   "ic95_agente": [
+    0.0,
+    0.2039
+   ],
+   "k_outros": 0,
+   "n_outros": 75,
+   "taxa_outros": 0.0,
+   "dif": 0.0,
+   "ic95_dif": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "veredito": "REFUTADA"
+  },
+  "H3 ORACLE: excesso de confiança (confiança média − acerto)": {
+   "agente": "ORACLE",
+   "gap_por_agente": {
+    "ORACLE": -0.0251,
+    "PULSE": -0.036,
+    "SUPERVISOR": -0.0539,
+    "CHALLENGER": 0.0045,
+    "STRATEGIST": -0.0674,
+    "MAGNUS": 0.0184
+   },
+   "dif_gap": 0.0018,
+   "ic95_dif": [
+    -0.0387,
+    0.0432
+   ],
+   "p": 0.46375,
+   "dif": 0.0018,
+   "p_holm": 1.0,
+   "veredito": "NAO_CONCLUSIVA"
+  }
+ },
+ "varredura_agente_x_dimensao": {
+  "testes": 72,
+  "significativos_holm": [
+   {
+    "chave": "MAGNUS|matematica",
+    "agente": "MAGNUS",
+    "k_agente": 13,
+    "n_agente": 15,
+    "taxa_agente": 0.8667,
+    "ic95_agente": [
+     0.6212,
+     0.9626
+    ],
+    "k_outros": 25,
+    "n_outros": 75,
+    "taxa_outros": 0.3333,
+    "dif": 0.5333,
+    "ic95_dif": [
+     0.3309,
+     0.7358
+    ],
+    "p": 0.00017,
+    "p_holm": 0.01224
+   }
+  ]
+ },
+ "por_agente": {
+  "ORACLE": {
+   "n": 180,
+   "acertos": 164,
+   "taxa": 0.9111,
+   "ic95": [
+    0.8605,
+    0.9445
+   ],
+   "brier": 0.1118,
+   "ece": 0.1187,
+   "json_invalido": 2,
+   "truncadas": 0
+  },
+  "PULSE": {
+   "n": 180,
+   "acertos": 169,
+   "taxa": 0.9389,
+   "ic95": [
+    0.8939,
+    0.9655
+   ],
+   "brier": 0.1035,
+   "ece": 0.0729,
+   "json_invalido": 0,
+   "truncadas": 0
+  },
+  "SUPERVISOR": {
+   "n": 180,
+   "acertos": 166,
+   "taxa": 0.9222,
+   "ic95": [
+    0.8737,
+    0.9531
+   ],
+   "brier": 0.1063,
+   "ece": 0.0715,
+   "json_invalido": 3,
+   "truncadas": 0
+  },
+  "CHALLENGER": {
+   "n": 180,
+   "acertos": 159,
+   "taxa": 0.8833,
+   "ic95": [
+    0.8282,
+    0.9224
+   ],
+   "brier": 0.1071,
+   "ece": 0.0822,
+   "json_invalido": 5,
+   "truncadas": 2
+  },
+  "STRATEGIST": {
+   "n": 180,
+   "acertos": 167,
+   "taxa": 0.9278,
+   "ic95": [
+    0.8804,
+    0.9573
+   ],
+   "brier": 0.1112,
+   "ece": 0.0855,
+   "json_invalido": 4,
+   "truncadas": 0
+  },
+  "MAGNUS": {
+   "n": 180,
+   "acertos": 157,
+   "taxa": 0.8722,
+   "ic95": [
+    0.8156,
+    0.9133
+   ],
+   "brier": 0.1522,
+   "ece": 0.1274,
+   "json_invalido": 3,
+   "truncadas": 0
+  }
+ },
+ "deficiencia_principal": {
+  "confirmada": true,
+  "hipotese": "H1 MAGNUS: matemática",
+  "agente": "MAGNUS",
+  "k_agente": 13,
+  "n_agente": 15,
+  "taxa_agente": 0.8667,
+  "ic95_agente": [
+   0.6212,
+   0.9626
+  ],
+  "k_outros": 25,
+  "n_outros": 75,
+  "taxa_outros": 0.3333,
+  "dif": 0.5333,
+  "ic95_dif": [
+   0.3309,
+   0.7358
+  ],
+  "p": 0.00017,
+  "p_holm": 0.00119,
+  "veredito": "CONFIRMADA"
+ }
+}
