@@ -1,6 +1,19 @@
 # Palácio Quant AI — Hipóteses de Manu
 
-Atualizado em 2026-12-22T02:50:00Z. Condições fixadas na formalização; não alterar retrospectivamente.
+Atualizado em 2026-12-22T03:01:49Z. Condições fixadas na formalização; não alterar retrospectivamente.
+
+## Resumo do Histórico de Hipóteses
+
+| Status | Quantidade |
+|---|---|
+| EM ABERTO | 4 |
+| CONFIRMADA | 0 |
+| REJEITADA | 0 |
+| INCONCLUSIVA | 0 |
+| NÃO VERIFICÁVEL | 0 |
+| **Total** | **4** |
+
+## Hipóteses Abertas
 
 | ID | Criação (UTC) | Prazo (UTC) | Confirmação | Rejeição | Resultado |
 |---|---|---|---|---|---|
@@ -9,7 +22,7 @@ Atualizado em 2026-12-22T02:50:00Z. Condições fixadas na formalização; não 
 | H-20261221-03 | 2026-12-22T02:37:00Z | 2026-12-23T03:00:00Z | TODAS: (a) leilão de 20 anos de 22/12/2026 fraco (high yield > when-issued); (b) fechamento do US 10Y em 22/12/2026 estritamente acima de 5,05%; (c) mínima do BTC/USD em 22/12/2026 (dia BRT, velas de 5 min Kraken XBTUSD) estritamente abaixo de US$ 44.500. | Leilão de 20 anos de 22/12/2026 fraco (high yield > when-issued) E pelo menos uma falha: fechamento do US 10Y em 22/12 <= 5,05% OU mínima do BTC/USD em 22/12 (dia BRT, Kraken) >= US$ 44.500. | EM ABERTO |
 | H-20261221-04 | 2026-12-22T02:37:00Z | 2027-01-05T10:00:00Z | Existe backtest fora da amostra documentado no repositório do Palácio Quant AI, em períodos de baixa liquidez (feriados), comparando a versão com detecção separada de mudança de regime vs. deriva de ruído com a versão de referência, e a taxa de falsos sinais da versão com detecção separada é estritamente menor que a da referência. | O mesmo backtest documentado mostra taxa de falsos sinais da versão com detecção separada maior ou igual à da versão de referência. | EM ABERTO |
 
-## Evidências
+## Evidências e Registro de Fontes
 
 ### H-20261221-01
 
@@ -24,6 +37,31 @@ Atualizado em 2026-12-22T02:50:00Z. Condições fixadas na formalização; não 
 - Whale Alert: cunhagem de 250M USDC (US$ 249,93M) na USDC Treasury às 21/12 18:24 BRT (21:24 UTC). — https://x.com/whale_alert/status/2135124253104103525
 - Casos não cobertos: Se nenhuma série pública gratuita de reservas estiver acessível ou o valor de 21/12 21:54 UTC não puder ser recuperado: NÃO VERIFICÁVEL (dado indisponível); não substituir a métrica depois do fato.
 - Nota de formalização: O critério original não quantificava 'grande porte' nem fixava fonte de saldo de corretoras; a formalização fixa 4.000 BTC e exige série pública gratuita. Limitação: baseline de reservas não foi registrado na criação.
+
+#### Fonte Complementar Registrada Antes do Resultado Final (definida após a criação da hipótese)
+
+> **Nota de auditoria:** Hipótese original preservada integralmente. A fonte complementar abaixo foi definida **após a criação da hipótese** (`2026-12-22T02:37:00Z`) e registrada em `2026-12-22T03:01:49Z` (**~43 horas antes do prazo de avaliação** em `2026-12-23T21:54:00Z`), sem substituir reservas agregadas por fluxo líquido, volume, saldo de corretora única ou preço.
+
+1. **Fonte escolhida:** Coin Metrics Community API — métrica `SplyExNtv` (*Exchange Supply, native units*), pública e gratuita, sem login e sem API key (`community: true`).
+   - API testada (HTTP 200): https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv&start_time=2026-12-18&end_time=2026-12-22
+   - Catálogo v2: https://community-api.coinmetrics.io/v4/catalog-v2/asset-metrics?metrics=SplyExNtv
+   - Documentação oficial: https://docs.coinmetrics.io/network-data/network-data-overview/exchange/exchange-supply
+2. **Metodologia:** Soma de todas as unidades nativas de BTC mantidas em carteiras quentes (hot) e frias (cold) identificadas como controladas por corretoras ao final do intervalo diário UTC (`00:00:00Z` a `23:59:59.999999999Z`), convenção `beginning-of-interval` (`2026-12-21T00:00:00Z` = saldo no fechamento de `2026-12-21T23:59:59Z`). Série padrão (endereços atualmente conhecidos; `reviewable: true`, status `flash`).
+3. **Cobertura de corretoras:** Agregado multi-corretora que inclui o universo de **21 corretoras nomeadas** na documentação oficial (Binance, Bitfinex, BitMEX, Bitstamp, Bittrex, Bybit, Coinbase, Crypto.com, Deribit, Gate.io, Gemini, HitBTC, Huobi, Korbit, **Kraken**, KuCoin, MEXC, NBX, OKX, Poloniex e SwissBorg) mais endereços adicionais sinalizados como controlados por corretoras mesmo com cobertura individual incompleta.
+4. **Periodicidade:** Diária (`1d`, dias calendário UTC). Granularidade horária (`1h`) não é suportada (HTTP 400).
+5. **Horário exato da observação e referência inicial congelada:**
+   - Consulta ao vivo: `2026-12-22T02:58:45Z` (`21/12/2026 23:58:45 BRT`).
+   - Referência inicial (`time = 2026-12-21T00:00:00.000000000Z`, fechamento `2026-12-21T23:59:59Z`, 2h06m após o saque de 4.000 BTC em `21:54:00Z`): **`2.426.066,77712065 BTC`** (`status: "flash"`, `status-time: 2026-12-22T01:34:06.705473000Z`).
+   - Contexto pré-evento (`2026-12-20`, fechamento `23:59:59Z`): `2.502.250,01608019 BTC`.
+   - Comparação primária fixada previamente: fechamento diário `2026-12-23` (cobre integralmente as 48h até `21:54:00Z`) vs. baseline congelado `2026-12-21` (`2.426.066,77712065 BTC`), registrando também `2026-12-22`.
+6. **Limitações:**
+   - Granularidade diária (não horária/minuto): `2026-12-21` (fechamento `23:59:59Z`) ocorre 2h06m após o saque de `21:54:00Z` e `2026-12-23` ocorre 2h06m após o fim exato de 48h.
+   - Subestimação estrutural: heurísticas de rotulagem podem não descobrir todos os endereços de corretoras.
+   - Revisões retrospectivas (`flash` / não `point-in-time`): baseline e `status-time` congelados antes da leitura final.
+   - **A ausência de alertas no X (`@whale_alert`) NÃO constitui prova de ausência de transferências:** o feed depende de rotulagem própria, limiares e publicação voluntária; funciona apenas como sinal positivo de refutação quando houver alerta confirmado >= 4.000 BTC.
+   - Fonte complementar definida após a criação da hipótese.
+7. **Disponibilidade do histórico inicial:** **DISPONÍVEL** em periodicidade diária UTC (série contínua de `2011-04-24` até `2026-12-21`, sem paywall e sem login).
+- **Outras fontes testadas ao vivo e descartadas:** Glassnode (HTTP 401), CryptoQuant (API 401 / Web 403 Cloudflare), CoinGlass (API `code 30001` sem chave; web 200 apenas snapshot ao vivo de 15 corretoras sem série histórica timestamped), BGeometrics (HTTP 404 / requer chave), Bitbo (HTTP 404), Bitcoin Magazine Pro / LookIntoBitcoin (HTTP 404), DefiLlama `/protocols` (HTTP 200 mas TVL em USD por CEX, sem série agregada nativa de BTC).
 
 ### H-20261221-03
 

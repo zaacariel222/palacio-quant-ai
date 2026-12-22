@@ -1,7 +1,7 @@
 {
   "projeto": "Palácio Quant AI",
   "autor": "Manu",
-  "atualizado_em_utc": "2026-12-22T02:50:00Z",
+  "atualizado_em_utc": "2026-12-22T03:01:49Z",
   "regra": "Condições objetivas fixadas na formalização e imutáveis retrospectivamente.",
   "campos_obrigatorios": [
     "id",
@@ -63,7 +63,148 @@
       "fonte_de_verificacao": "https://x.com/whale_alert + série pública gratuita de reservas de BTC em corretoras (identificar e registrar antes do prazo)",
       "criterio_original_publicado": "Monitorar Whale Alert e saldo/fluxo de exchanges públicas até 23/12. Transferências reversas de grande porte para exchanges refutam a hipótese.",
       "nota_formalizacao": "O critério original não quantificava 'grande porte' nem fixava fonte de saldo de corretoras; a formalização fixa 4.000 BTC e exige série pública gratuita. Limitação: baseline de reservas não foi registrado na criação.",
-      "resultado_final": "EM ABERTO"
+      "resultado_final": "EM ABERTO",
+      "fonte_complementar_registrada": {
+        "definida_apos_criacao_da_hipotese": true,
+        "registrada_em_utc": "2026-12-22T03:01:49Z",
+        "registrada_antes_do_resultado_final": true,
+        "aviso_metodologico": "Fonte complementar definida após a criação da hipótese (criada em 2026-12-22T02:37:00Z) e registrada antes do prazo de avaliação (2026-12-23T21:54:00Z), preservando integralmente a hipótese original e sem substituir reservas agregadas por fluxo líquido, volume, saldo de corretora única ou preço.",
+        "fonte_escolhida": {
+          "nome": "Coin Metrics Community API — SplyExNtv (Exchange Supply, native units)",
+          "url_api_testada": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv&start_time=2026-12-18&end_time=2026-12-22",
+          "url_catalogo_v2": "https://community-api.coinmetrics.io/v4/catalog-v2/asset-metrics?metrics=SplyExNtv",
+          "url_documentacao_oficial": "https://docs.coinmetrics.io/network-data/network-data-overview/exchange/exchange-supply",
+          "acesso": "Pública e gratuita, sem login, sem API key e sem paywall (community: true)."
+        },
+        "metodologia": "Soma de todas as unidades nativas de BTC mantidas em carteiras quentes (hot) e frias (cold) identificadas pela Coin Metrics como controladas por corretoras ao final do intervalo diário UTC (00:00:00Z a 23:59:59.999999999Z). Utiliza convenção beginning-of-interval: o timestamp 2026-12-21T00:00:00Z representa o saldo ao final de 2026-12-21T23:59:59Z. Reflete endereços atualmente conhecidos como pertencentes às corretoras (série padrão, não point-in-time; reviewable: true, status 'flash').",
+        "cobertura_corretoras": {
+          "tipo": "Agregado multi-corretora (hot e cold wallets)",
+          "quantidade_nomeadas_doc_oficial": 21,
+          "corretoras_nomeadas": [
+            "Binance",
+            "Bitfinex",
+            "BitMEX",
+            "Bitstamp",
+            "Bittrex",
+            "Bybit",
+            "Coinbase",
+            "Crypto.com",
+            "Deribit",
+            "Gate.io",
+            "Gemini",
+            "HitBTC",
+            "Huobi",
+            "Korbit",
+            "Kraken",
+            "KuCoin",
+            "MEXC",
+            "NBX",
+            "OKX",
+            "Poloniex",
+            "SwissBorg"
+          ],
+          "inclui_kraken": true,
+          "observacao": "Conforme documentação oficial da Coin Metrics, SplyExNtv inclui todos os endereços sinalizados como controlados por corretoras, mesmo quando a cobertura individual de determinada corretora não está completa."
+        },
+        "periodicidade": "Diária (1d, dias calendário UTC). Granularidade horária (1h) não é suportada pela API pública (testada ao vivo: HTTP 400).",
+        "horario_observacao": {
+          "consulta_ao_vivo_utc": "2026-12-22T02:58:45Z",
+          "consulta_ao_vivo_brt": "2026-12-21T23:58:45-03:00",
+          "referencia_inicial_time_api": "2026-12-21T00:00:00.000000000Z",
+          "referencia_inicial_fechamento_utc": "2026-12-21T23:59:59Z",
+          "referencia_inicial_valor_btc": 2426066.77712065,
+          "referencia_inicial_status": "flash",
+          "referencia_inicial_status_time_utc": "2026-12-22T01:34:06.705473000Z",
+          "contexto_pre_evento_2026_12_20_btc": 2502250.01608019,
+          "regra_comparacao_fixada_previamente": "Comparar o fechamento diário de 2026-12-23 (time=2026-12-23T00:00:00Z, fechamento 2026-12-23T23:59:59Z, primeira leitura que cobre integralmente a janela de 48h encerrada em 2026-12-23T21:54:00Z) contra o baseline congelado de 2026-12-21 (2.426.066,77712065 BTC), registrando também 2026-12-22 para transparência."
+        },
+        "limitacoes": [
+          "Periodicidade diária (1d): o baseline de 2026-12-21 (fechamento 23:59:59Z) ocorre 2h06m após o saque de 4.000 BTC da Kraken (21:54:00Z), já incorporando esse saque e movimentações até o fim do dia UTC; analogamente, o fechamento de 2026-12-23 ocorre 2h06m após o término exato da janela de 48h (21:54:00Z).",
+          "Subestimação estrutural: segundo a própria Coin Metrics, SplyExNtv subestima o saldo real total porque heurísticas de rotulagem podem não identificar todos os endereços controlados por corretoras.",
+          "Possibilidade de revisão retrospectiva (status 'flash' / não point-in-time): novos endereços descobertos posteriormente podem alterar valores históricos; por isso o valor de referência inicial (2.426.066,77712065 BTC) e seu status-time foram congelados neste registro antes da leitura final.",
+          "A ausência de alertas no X (@whale_alert) NÃO constitui prova de ausência de transferências: o feed público depende de rotulagem própria, limiares de valor e publicação voluntária; funciona apenas como critério positivo de refutação caso registre depósito >= 4.000 BTC para corretora identificada, nunca como prova negativa de ausência de transferências.",
+          "Fonte complementar definida após a criação da hipótese (registrada ~43 horas antes do prazo de avaliação, antes de conhecer o resultado final)."
+        ],
+        "disponibilidade_historico_inicial": {
+          "disponivel": true,
+          "intervalo_historico_api": "2011-04-24T00:00:00Z até 2026-12-21T00:00:00Z",
+          "detalhe": "Histórico diário completo disponível gratuitamente sem login, incluindo a data da janela inicial (2026-12-21 = 2.426.066,77712065 BTC) e o dia anterior pré-evento (2026-12-20 = 2.502.250,01608019 BTC). Não há série pública gratuita com granularidade horária/minuto exata para 21:54:00Z."
+        },
+        "fontes_testadas_ao_vivo": [
+          {
+            "fonte": "Coin Metrics Community API (SplyExNtv)",
+            "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv&start_time=2026-12-18&end_time=2026-12-22",
+            "status_http": 200,
+            "paywall_ou_login": "Não (gratuita, sem API key, community: true)",
+            "cobertura": "Multi-corretora (21 corretoras nomeadas incluindo Kraken + endereços adicionais sinalizados como corretoras; hot e cold wallets)",
+            "historico_inicial": "Disponível (diário 1d UTC de 2011-04-24 até 2026-12-21; 2026-12-21 = 2.426.066,77712065 BTC)",
+            "decisao": "SELECIONADA"
+          },
+          {
+            "fonte": "Glassnode API (distribution/balance_exchanges)",
+            "url": "https://api.glassnode.com/v1/metrics/distribution/balance_exchanges?a=BTC",
+            "status_http": 401,
+            "paywall_ou_login": "Sim (401 Authorization Required — exige API key / plano pago)",
+            "cobertura": "Multi-corretora (inaccessible sem autenticação)",
+            "historico_inicial": "Indisponível sem API key",
+            "decisao": "DESCARTADA (paywall/login)"
+          },
+          {
+            "fonte": "CryptoQuant API & Web (exchange-flows/reserve)",
+            "url": "https://api.cryptoquant.com/v1/btc/exchange-flows/reserve?exchange=all_exchange&window=day",
+            "status_http": "401 (API) / 403 (Web Cloudflare)",
+            "paywall_ou_login": "Sim (API retorna 401 Token does not exist; página pública retorna 403 Cloudflare)",
+            "cobertura": "Multi-corretora (inaccessible sem token)",
+            "historico_inicial": "Indisponível sem autenticação",
+            "decisao": "DESCARTADA (paywall/Cloudflare)"
+          },
+          {
+            "fonte": "CoinGlass API & Web (/Balance)",
+            "url": "https://www.coinglass.com/Balance",
+            "status_http": "200 (API code 30001: API key missing / Web 200 tabela ao vivo)",
+            "paywall_ou_login": "API exige chave (code 30001); página web pública acessível sem login",
+            "cobertura": "15 corretoras nomeadas (Total ao vivo na consulta: 2.681.968,67 BTC)",
+            "historico_inicial": "Indisponível em série histórica com timestamp para 21/12 21:54 UTC (página web exibe apenas snapshot ao vivo e variações 24h/7d/30d)",
+            "decisao": "DESCARTADA como série primária (sem série histórica timestamped gratuita)"
+          },
+          {
+            "fonte": "BGeometrics (bitcoin-data.com)",
+            "url": "https://bitcoin-data.com/v1/exchange-reserve",
+            "status_http": 404,
+            "paywall_ou_login": "Exige registro e API key no header; endpoint de reservas em corretoras inexistente (404)",
+            "cobertura": "Focado em métricas on-chain da blockchain (UTXO, SOPR, MVRV, NVT), não reservas agregadas de corretoras",
+            "historico_inicial": "Indisponível",
+            "decisao": "DESCARTADA (404 / requer API key)"
+          },
+          {
+            "fonte": "Bitbo Charts (exchange-reserves)",
+            "url": "https://charts.bitbo.io/exchange-reserves/",
+            "status_http": 404,
+            "paywall_ou_login": "Não encontrado (404)",
+            "cobertura": "Indisponível",
+            "historico_inicial": "Indisponível",
+            "decisao": "DESCARTADA (404)"
+          },
+          {
+            "fonte": "Bitcoin Magazine Pro / LookIntoBitcoin (bitcoin-exchange-balances)",
+            "url": "https://www.bitcoinmagazinepro.com/charts/bitcoin-exchange-balances/",
+            "status_http": 404,
+            "paywall_ou_login": "Não encontrado (404)",
+            "cobertura": "Indisponível",
+            "historico_inicial": "Indisponível",
+            "decisao": "DESCARTADA (404)"
+          },
+          {
+            "fonte": "DefiLlama CEX Transparency API (/protocols)",
+            "url": "https://api.llama.fi/protocols",
+            "status_http": 200,
+            "paywall_ou_login": "Não (gratuita)",
+            "cobertura": "Protocolos individuais de CEX em TVL USD (não expõe série agregada nativa de reservas de BTC em corretoras)",
+            "historico_inicial": "Não fornece série agregada nativa de BTC em corretoras",
+            "decisao": "DESCARTADA (não é série agregada de reservas de BTC; evitar proxy indevido)"
+          }
+        ]
+      }
     },
     {
       "id": "H-20261221-03",
@@ -123,5 +264,13 @@
       "resultado_final": "EM ABERTO"
     }
   ],
-  "encerradas": []
+  "encerradas": [],
+  "resumo_historico": {
+    "EM_ABERTO": 4,
+    "CONFIRMADA": 0,
+    "REJEITADA": 0,
+    "INCONCLUSIVA": 0,
+    "NAO_VERIFICAVEL": 0,
+    "total": 4
+  }
 }
