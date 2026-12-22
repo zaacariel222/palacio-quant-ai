@@ -46,13 +46,28 @@ def nivel(operacao: str) -> str:
     return CATALOGO.get(operacao, VERMELHO)
 
 
+# M6: confundíveis visuais (cirílico/grego/letras de largura total já vão por NFKC) -> latim. Lista conservadora das letras
+# visualmente indistinguíveis em fontes comuns; a rejeição de ids com alfabetos misturados (identidade.alfabeto_misto) cobre o resto.
+CONFUNDIVEIS = {
+    # cirílico
+    "а": "a", "в": "b", "г": "r", "е": "e", "ё": "e", "з": "3", "и": "n", "й": "n", "к": "k", "м": "m", "н": "h", "о": "o", "п": "n",
+    "р": "p", "с": "c", "т": "t", "у": "y", "ф": "f", "х": "x", "ц": "u", "ч": "4", "ь": "b", "ы": "bl", "і": "i", "ї": "i", "ј": "j",
+    "ѕ": "s", "ԁ": "d", "ԛ": "q", "ԝ": "w", "ӏ": "l", "һ": "h", "ѡ": "w", "ҝ": "k", "ү": "y", "ө": "o", "ӓ": "a", "ӧ": "o",
+    # grego
+    "α": "a", "β": "b", "γ": "y", "ε": "e", "ζ": "z", "η": "n", "ι": "i", "κ": "k", "μ": "u", "ν": "v", "ο": "o", "π": "n", "ρ": "p",
+    "σ": "o", "ς": "c", "τ": "t", "υ": "u", "χ": "x", "ω": "w", "θ": "o", "δ": "d", "λ": "l",
+}
+
+
 def normalizar_id(x: str) -> str:
-    """Identidade comparável: NFKC, sem caracteres invisíveis (largura zero, controle, hífen suave), espaços colapsados, sem caixa.
-    Homoglifos de outros alfabetos (ex.: cirílico) NÃO são unificados: limite conhecido, documentado."""
+    """Identidade comparável: NFKC, sem caracteres invisíveis (largura zero, controle, hífen suave), espaços colapsados, sem caixa
+    e com confundíveis cirílico/grego mapeados para o latim (M6). Ids com alfabetos misturados são rejeitados à parte
+    (identidade.alfabeto_misto); letras de outros alfabetos sem lookalike latino não são alteradas."""
     import unicodedata
     t = unicodedata.normalize("NFKC", x or "")
     t = "".join(c for c in t if unicodedata.category(c) not in ("Cf", "Cc") or c.isspace())
-    return " ".join(t.split()).casefold()
+    t = " ".join(t.split()).casefold()
+    return "".join(CONFUNDIVEIS.get(c, c) for c in t)
 
 
 def protegido(caminho: str) -> bool:
