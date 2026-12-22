@@ -15,4 +15,9 @@ ROTULO_SLIP_1_2BPS = "medido_otimista_1,2bps"
 ROTULO_SLIP_SIM = "premissa_simulador_5bps"
 SLIP_LADO = {ROTULO_SLIP_1BP: SLIP_MEDIDO_TIPICO_LADO, ROTULO_SLIP_1_2BPS: SLIP_MEDIDO_MAXIMO_LADO, ROTULO_SLIP_SIM: SLIP_SIMULADOR_LADO}
 
+# totais do registro das 429 operacoes (recalculados do zero em Decimal pela controladoria e pela revisao independente)
+TOTAL_TAXAS_429 = 405.29
+TOTAL_SLIPPAGE_429 = 202.64
+CUSTO_IDA_VOLTA = 2 * (TAXA_LADO + SLIP_SIMULADOR_LADO)   # 0,003 (0,30%)
+
 COMPRAR_MANTER_PCT = {"BTCUSDT": -47.16, "ETHUSDT": -37.67}   # COMPARACAO_24J

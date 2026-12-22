@@ -79,6 +79,7 @@ Leitura (descritiva, exploratória):
 - Todas as top-30 saíram por alvo e a maior máxima ocorre na **última vela** em 10/10, 20/20 e 27/30; isso é em parte artefato (a vela de saída de alvo contém o movimento até o alvo, e o MFE inclui essa vela), então "tempo até o MFE = duração" não é evidência de que o ganho aparece tarde.
 - MAE antes de vencer é pequena (mediana -0,4% a -0,6%; só uma das 10 maiores passou de -2%): as grandes vencedoras aparecem "limpas" na janela, mas isso é conhecimento retrospectivo.
 - R3 interrompe todas as 10 maiores e destrói US$ 287 dos 346; R2 poupa 9 das 10; R1 intermédia. Mesmo achado da auditoria anterior, aqui estratificado por top-k. Não é recomendação de regra.
+- **Efeito líquido total (todas as 429, não só top-10):** R2 e R3 somam +121,7 contra o original (R2: IC −78 a +317; R3: IC −319 a +551; ambos contêm zero; os IC do replay são por operação, otimistas, ver `mv_analise.py`). Ou seja, o dano nas top-10 é compensado pelo ganho nas perdedoras; a leitura isolada do dano às grandes vencedoras não deve ser tomada como efeito líquido da regra.
 - Fechar abaixo do equilíbrio depois de cobrir custos acontece em 3 das 10 maiores (30%) e 13 das 30 (43%): "devolução temporária" é comum também entre as grandes vencedoras, o que limita qualquer saída de proteção baseada nisso.
 
 ### Características observáveis ANTES da entrada (apenas lista; NÃO testadas aqui; investigação pré-registrada em etapa separada)

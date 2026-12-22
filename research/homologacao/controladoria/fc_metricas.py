@@ -21,6 +21,8 @@ _N = NormalDist()
 EULER = 0.5772156649015329
 MIN_OBS = 30          # amostra mínima para métricas de razão (declarada; parametrizável)
 MIN_DIAS_CAGR = 30    # anualizar menos que isso é extrapolação sem sentido
+PERIODOS_ANO_MIN, PERIODOS_ANO_MAX = 0.01, 1e7   # faixa razoável para inferir a janela em dias (de 1 obs a cada ~100 anos até ~3 por segundo)
+N_TENTATIVAS_MAX = 1e15                          # acima disso 1-1/N não é distinguível de 1 em ponto flutuante
 
 
 @dataclass(frozen=True)
@@ -120,7 +122,13 @@ def cagr(eq_ini: float, eq_fim: float, dias: float) -> float | NaoCalculavel:
         return NaoCalculavel(f"janela de {dias:g} dias < {MIN_DIAS_CAGR}: anualizar seria extrapolação")
     if eq_fim <= 0:
         return -1.0                       # perda total: -100% a.a. é exato, não é extrapolação de dado ausente
-    return float((eq_fim / eq_ini) ** (365.0 / dias) - 1.0)
+    try:
+        v = (eq_fim / eq_ini) ** (365.0 / dias) - 1.0
+    except OverflowError:
+        return NaoCalculavel("overflow ao anualizar (razão de equity e janela fora da faixa de ponto flutuante)")
+    if not math.isfinite(v):
+        return NaoCalculavel("CAGR não finito")
+    return float(v)
 
 
 # ------------------------------------------------------------------ drawdown
@@ -252,6 +260,8 @@ def calmar(eq, periodos_ano: float, dias: float | None = None) -> float | NaoCal
         return NaoCalculavel("periodos_ano deve ser finito e > 0")
     if dias is not None and not _finito(dias):
         return NaoCalculavel("dias não finito")
+    if dias is None and not PERIODOS_ANO_MIN <= periodos_ano <= PERIODOS_ANO_MAX:
+        return NaoCalculavel(f"periodos_ano={periodos_ano:g} fora da faixa razoável [{PERIODOS_ANO_MIN:g}; {PERIODOS_ANO_MAX:g}] para inferir a janela")
     d = drawdown(e)
     if isinstance(d, NaoCalculavel):
         return d
@@ -329,6 +339,8 @@ def psr(r, sr_ref_por_periodo: float = 0.0, min_obs: int = MIN_OBS) -> float | N
         return erro
     if not _finito(min_obs) or min_obs < 2:
         return NaoCalculavel("min_obs deve ser ≥ 2")
+    if not _finito(sr_ref_por_periodo):
+        return NaoCalculavel("sr_ref não finito (NaN/inf/ausente) em PSR")
     if a.size < min_obs:
         return NaoCalculavel(f"amostra de {a.size} < mínimo {min_obs}")
     if _variancia_zero(a):
@@ -342,8 +354,12 @@ def psr(r, sr_ref_por_periodo: float = 0.0, min_obs: int = MIN_OBS) -> float | N
 
 def sharpe_maximo_esperado(n_tentativas: int, var_sr: float) -> float | NaoCalculavel:
     """SR0 por período: sqrt(V) * ((1-γ) Φ⁻¹(1-1/N) + γ Φ⁻¹(1-1/(N e))). Exige N ≥ 2."""
+    if not _finito(n_tentativas, var_sr):
+        return NaoCalculavel("n_tentativas ou variância não finitos (NaN/inf/ausente)")
     if n_tentativas < 2:
         return NaoCalculavel("N < 2: não há seleção a deflacionar")
+    if n_tentativas > N_TENTATIVAS_MAX:
+        return NaoCalculavel(f"N > {N_TENTATIVAS_MAX:g}: fora da faixa numérica (1-1/N indistinguível de 1)")
     if not (var_sr > 0):
         return NaoCalculavel("variância dos Sharpe entre tentativas ausente/não positiva")
     return float(math.sqrt(var_sr) * ((1 - EULER) * _N.inv_cdf(1 - 1.0 / n_tentativas)
@@ -442,6 +458,16 @@ def resumo_serie(eq, periodos_ano: float = 365.0, capital: float | None = None, 
     r = retornos_de_equity(e)
     cap = capital if capital is not None else (float(e[0]) if e.size else 0.0)
     out = {"n_obs": int(e.size), "periodos_ano": periodos_ano, "capital_inicial": cap}
+    if not (_finito(periodos_ano) and PERIODOS_ANO_MIN <= periodos_ano <= PERIODOS_ANO_MAX):
+        nc = NaoCalculavel(f"periodos_ano={periodos_ano!r} inválido (finito e em [{PERIODOS_ANO_MIN:g}; {PERIODOS_ANO_MAX:g}]): janela e anualização indefinidas")
+        for k in ("cagr", "sharpe", "sortino", "calmar"):
+            out[k] = nc
+        out["psr_vs_0"] = psr(r, 0.0, min_obs) if not isinstance(r, NaoCalculavel) else r      # PSR é por período: não depende de periodos_ano
+        out["drawdown"], out["ulcer"] = drawdown(e), ulcer_index(e)
+        if e.size >= 2 and _finito(*e) and e[0] > 0:
+            out["lucro_liquido"] = float(e[-1] - e[0])
+            out["retorno_liquido"] = retorno(float(e[-1] - e[0]), cap)
+        return para_json_ready(out)
     if isinstance(r, NaoCalculavel):
         for k in ("lucro_liquido", "retorno_liquido", "cagr", "ulcer", "sharpe", "sortino", "calmar", "psr_vs_0"):
             out[k] = r

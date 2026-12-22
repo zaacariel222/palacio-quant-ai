@@ -11,7 +11,11 @@ import math
 
 import numpy as np
 
-TAXA, SLIP = 0.001, 0.0005
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controladoria"))
+from fc_constantes import SLIP_SIMULADOR_LADO as SLIP, TAXA_LADO as TAXA  # noqa: E402  (definicao unica dos custos)
 PASSO = {"BTCUSDT": 0.00001, "ETHUSDT": 0.0001}      # NÃO VERIFICADO (valores da corretora vêm em tempo de execução)
 LIMITE_ATIVO, LIMITE_TOTAL, MAX_POS = 0.10, 0.30, 3
 EPS = 1e-9
