@@ -114,9 +114,9 @@ def test_hipotese_nao_pode_ter_condicoes_alteradas_nem_resultado_reescrito(tmp_p
     assert IM.criar_hipotese(raiz, **args)["acao"] == "duplicado"
     with pytest.raises(KC.ErroRecusado, match="retroativamente"):
         IM.criar_hipotese(raiz, **{**args, "confirma_se": "BTC fecha acima de 44000"})
-    IM.encerrar_hipotese(raiz, "H1", "REJEITADA", "fechamento 43000 em 27/12 (fonte X)", "2026-12-21T20:00:00Z", "claude")
+    IM.encerrar_hipotese(raiz, "H1", "REJEITADA", "fechamento 43000 em 27/12 (fonte X)", "2026-12-21T20:00:00Z", "claude", criterio_cumprido=True)
     with pytest.raises(KC.ErroRecusado, match="já encerrada"):
-        IM.encerrar_hipotese(raiz, "H1", "CONFIRMADA", "mudei de ideia depois", "2026-12-21T21:00:00Z", "claude")
+        IM.encerrar_hipotese(raiz, "H1", "CONFIRMADA", "mudei de ideia depois", "2026-12-21T21:00:00Z", "claude", criterio_cumprido=True)
     with pytest.raises(KC.ErroRecusado):
         IM.criar_hipotese(raiz, **{**args, "hid": "H2", "rejeita_se": ""})
 
@@ -241,9 +241,9 @@ import kc_memoria as MEM  # noqa: E402
 
 
 def _hip(raiz, n, res=None):
-    IM.criar_hipotese(raiz, f"H{n}", "manu", "2026-12-21T07:00:00Z", ["fonte"], "2026-12-28T00:00:00Z", f"X sobe acima de {n}0", f"X cai abaixo de {n}")
+    IM.criar_hipotese(raiz, f"H{n}", "manu", "2026-12-21T07:00:00Z", ["fonte"], "2026-12-21T19:00:00Z", f"X sobe acima de {n}0", f"X cai abaixo de {n}")
     if res:
-        IM.encerrar_hipotese(raiz, f"H{n}", res, "evidência do encerramento", "2026-12-21T20:00:00Z", "claude")
+        IM.encerrar_hipotese(raiz, f"H{n}", res, "evidência do encerramento", "2026-12-21T20:00:00Z", "claude", criterio_cumprido=True)
 
 
 def test_as_nove_categorias_sao_distintas_e_derivadas_dos_livros(tmp_path):
@@ -435,7 +435,7 @@ def test_encerramento_exige_avaliador_diferente_e_data_valida(tmp_path):
     IM.criar_hipotese(raiz, "H1", "manu", "2026-12-21T07:00:00Z", ["f"], "2026-12-28T00:00:00Z", "sobe 10", "cai 10")
     for por, em in (("manu", "2026-12-21T20:00:00Z"), ("intruso", "2026-12-21T20:00:00Z"), ("claude", "1999-01-01T00:00:00Z"), ("claude", "2999-01-01T00:00:00Z")):
         with pytest.raises(KC.ErroRecusado):
-            IM.encerrar_hipotese(raiz, "H1", "CONFIRMADA", "evidência suficiente", em, por)
+            IM.encerrar_hipotese(raiz, "H1", "CONFIRMADA", "evidência suficiente", em, por, criterio_cumprido=True)
 
 
 def test_recibo_com_documento_malformado_nao_derruba_a_leitura(tmp_path, repo):

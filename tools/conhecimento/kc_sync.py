@@ -130,15 +130,31 @@ def detectar(raiz: Path, repo: Path, inteligencia: str, refs: list[str], agora: 
     return saida
 
 
-def marcar_leitura_do_registro_de_leitura(raiz: Path, inteligencia: str, ref: str) -> dict:
-    """Copia para o registro de sincronização o que `kc.registrar_leitura` JÁ comprovou (commit e hash); retira das pendências só o que consta como
-    examinado com o mesmo sha de conteúdo. Não existe atalho para marcar como lido."""
+def marcar_leitura_do_registro_de_leitura(raiz: Path, inteligencia: str, ref: str, commit: str | None = None, repo: Path | None = None) -> dict:
+    """Copia para o registro de sincronização o que `kc.registrar_leitura` JÁ comprovou. Com `commit` (SHA completo) e `repo`: só vale se o commit é
+    ancestral de `ref`, e só retira a pendência cujo sha256 examinado é IGUAL ao do blob atual da ref (documento que mudou depois continua pendente).
+    Sem eles, usa o último commit analisado do registro (legado, sem conferência). Não existe atalho para marcar como lido."""
     leit = Path(raiz) / inteligencia / "leitura.json"
     d = carregar(raiz, inteligencia)
     if not leit.exists():
         return {"retiradas": 0}
     meta = json.loads(leit.read_text(encoding="utf-8")).get("meta", {})
     exam = meta.get("documentos_examinados", {})
+    if repo is not None and commit:
+        if len(commit) != 40 or not _e_ancestral(Path(repo), commit, ref):
+            raise kc.ErroRecusado(f"o commit {commit[:12]} não pertence à ref {ref}")
+        iguais = set()
+        for p, i in exam.items():
+            try:
+                if kc._sha(kc._conteudo_em(Path(repo), ref, p)) == i.get("sha256"):
+                    iguais.add(p)
+            except kc.ErroConhecimento:
+                continue
+        antes = len(d["pendencias"])
+        d["pendencias"] = [p for p in d["pendencias"] if not (p["ref"] == ref and p["caminho"] in iguais)]
+        d["ultimo_commit_lido"][ref] = commit
+        _salvar(raiz, inteligencia, d)
+        return {"retiradas": antes - len(d["pendencias"])}
     antes = len(d["pendencias"])
     d["pendencias"] = [p for p in d["pendencias"] if p["caminho"] not in exam]
     if meta.get("ultimo_commit_analisado"):

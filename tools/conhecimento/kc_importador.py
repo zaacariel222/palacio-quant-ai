@@ -215,7 +215,7 @@ def criar_hipotese(raiz: Path, hid: str, autor: str, criada_em: str, evidencias:
     return {"acao": "criada"}
 
 
-def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: str, por: str) -> dict:
+def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: str, por: str, criterio_cumprido: bool = False) -> dict:
     if resultado not in ("CONFIRMADA", "REJEITADA", "INCONCLUSIVA_NO_PRAZO", "NAO_VERIFICAVEL"):
         raise kc.ErroRecusado("resultado inválido")
     arq = Path(raiz) / "banco" / "hipoteses.json"
@@ -233,6 +233,8 @@ def encerrar_hipotese(raiz: Path, hid: str, resultado: str, evidencia: str, em: 
             raise kc.ErroRecusado("data de encerramento ilegível")
         if t_em < t_cr or t_em > datetime.now(timezone.utc) + timedelta(minutes=5):
             raise kc.ErroRecusado("data de encerramento fora do intervalo [criação, agora]")
+        if t_em < datetime.fromisoformat(h["prazo"].replace("Z", "+00:00")) and not (criterio_cumprido and resultado in ("CONFIRMADA", "REJEITADA")):
+            raise kc.ErroRecusado("encerramento antes do prazo só com critério objetivo cumprido (CONFIRMADA/REJEITADA); NÃO_VERIFICÁVEL e INCONCLUSIVA esperam o prazo")
         if h["resultado"] is not None:
             raise kc.ErroRecusado("hipótese já encerrada: resultado não pode ser reescrito")
         if len(evidencia.strip()) < 8:

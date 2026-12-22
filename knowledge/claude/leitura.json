@@ -2,42 +2,207 @@
   "meta": {
     "divergencias": [],
     "documentos_examinados": {
+      "knowledge/grok/ESTADO_ATUAL.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "477544e3261ac3d88b3a9f252dbd27b36a6db2f9bcc0c1bb4a47c98c5527ee75"
+      },
+      "knowledge/grok/PROCEDIMENTO_INICIALIZACAO.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "fe554ee1f389fb397d9b3f7c1ed120c05cda250963a6c03a9b9aa63083efa791"
+      },
+      "knowledge/grok/auditorias/AUDITORIA_FORENSE.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "9e6ae6b490f65997e40e8ad19f179edd2ed668531689359d32e5df1f9dd93d30"
+      },
+      "knowledge/grok/auditorias/AUDITORIA_FORENSE.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "d6ab37ed6eba197ee665d7976f57973a198e68ee133736844e8ad6721d2e6233"
+      },
+      "knowledge/grok/auditorias/AUDITORIA_METRICAS_BAIXA_FREQUENCIA.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "18e7541b1dca46ab33f20c9db6e3be93a0b9dfe66ef427f5e2aa3a37b1564dc1"
+      },
+      "knowledge/grok/auditorias/AUTOPSIA_429.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "3c2d8ce36f4a15d5ab11dfdf0abd5b6f9a7128b6b243f08a120f9c3c20a2da2b"
+      },
+      "knowledge/grok/auditorias/DURACAO_OPERACOES.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "20adc01e0ae52fd7fb6295894b16ae344c1d558a5b0d7fedbf1c0af6dbd9f216"
+      },
+      "knowledge/grok/auditorias/ETH_STOPS.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "5f4ec650a673431cf0a7b625a983642356444731def08924c48c10f56d5c20c2"
+      },
+      "knowledge/grok/auditorias/RECOMPRAS_TREND.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "c9454ea3d95fde3e03808305021d10b1936fa778839193b5e8bf71632ea736b2"
+      },
+      "knowledge/grok/auditorias/RELATORIO_COMPLEMENTAR_2026-12-22.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "e861f3360b3a7ed32d39125c2afc9e7dc4ac523db0eec338c98b27e7fc6be76d"
+      },
+      "knowledge/grok/auditorias/RELATORIO_INICIAL.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "16a45b93fab5479a5c913d10945fa35b23921159f81daad6a9470e1461e854a5"
+      },
+      "knowledge/grok/auditorias/RETIFICACAO_02.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "624cb99d13ec7aa6b4139618955f2c9a3c0f0882d315eafd5ad7465758aefa78"
+      },
+      "knowledge/grok/auditorias/RETIFICACAO_FORENSE.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "e0e3d96ceb3112cb0bc7163a7b140d33473ff683bfd58eb0f9f0a7665a633dd9"
+      },
+      "knowledge/grok/auditorias/RETIFICACAO_H-20261221-02.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "1b931a5a3fc21533d1d197ff541868b430143d985fa009a9e2a29ecaf66a253b"
+      },
+      "knowledge/grok/auditorias/SOBREVIVENCIA.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "f821c8aa0f776a3a730e5bff54cb04292cc88161242d5a525bfbe934523d0880"
+      },
+      "knowledge/grok/auditorias/STOPS_46.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "b3dc6f4d03939b33e68879bc204f275c16ce5bdb166dfeb44d181ec90e21604d"
+      },
+      "knowledge/grok/auditorias/TREND_349.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "e590ab38ed53f109c3d424b82a6b802af77431a41da2e676694ebd8f8c5fc9e8"
+      },
+      "knowledge/grok/leitura.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "68be2054260db67d438d499bc0defde6edb7be1ce20e9c8023e85c75fb7c4279"
+      },
+      "knowledge/grok/pesquisas/HIPOTESES_INEDITAS.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "7521a0f0180cf9759316e52474caf9b440f39b7fc3b7d0f2dcfc9249eee5769b"
+      },
+      "knowledge/grok/pesquisas/INVENTARIO.json": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "a3c8e9f818cb222b997158097f38f1023b7faa51e175dcbc7bea5e32a7e72398"
+      },
+      "knowledge/grok/pesquisas/VIABILIDADE_ECONOMICA.md": {
+        "commit": "fa53ba0fde361203faac7092d8c646d63c7f6241",
+        "registrado_em": "2026-12-22T11:03:00Z",
+        "sha256": "aaf572739c074082682b06e5fcd74126ad8c479de5f8b5dc0aa26b491bebe710"
+      },
       "knowledge/manu/ESTADO_ATUAL.json": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:38Z",
-        "sha256": "008dba0d0e73ed140c6a04b4c78f8a11febddd2ea227cf95ce9020503d28ee0e"
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "f3800b0216814ddbca5e3def0ab8cd97c71e1cec2084cec8bc51fec61bb6b622"
       },
       "knowledge/manu/hipoteses/hipoteses.json": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:20Z",
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
         "sha256": "75af9e4ea934356a150c02e285afba3ea1a3309ffe67e756d8d394fce29e3756"
       },
       "knowledge/manu/hipoteses/hipoteses.md": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:20Z",
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
         "sha256": "45772b2312ac031350220613f6667b04320864b4850c015e324953e3986ad08d"
       },
+      "knowledge/manu/leitura.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "81391cdd4ad67e2b74d72fbb91a6941c51ee432bcbb9c6794e44601ae2c210f0"
+      },
       "knowledge/manu/pesquisas/INVENTARIO_PESQUISAS.json": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:20Z",
-        "sha256": "706c31ad849636834a8bef3b4d20fbbb9ca4c28dbe371203a57be7957604d04c"
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "6495c0ff091a481ff6961250e53b4d6a9c603088cefbf1428fefacd13e0aa1bf"
+      },
+      "knowledge/manu/pesquisas/custos/biblioteca_custos_2026-12-22.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "940201d09df7f109e8df26694d2b4cd1c054146fcc18886bdfd674819c06ef71"
+      },
+      "knowledge/manu/pesquisas/custos/relatorio_custos_2026-12-22.md": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "3e9051e7092df46f8acf821af72333f8ba3c7b2c663ad14cbb0d15f786d39cb4"
       },
       "knowledge/manu/relatorios/2026-12-21.json": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:20Z",
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
         "sha256": "596250d9e04accab47043b76f5895f38999b1493ffc07e2cb613d469457e3957"
       },
       "knowledge/manu/relatorios/2026-12-21.md": {
-        "commit": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c",
-        "registrado_em": "2026-12-22T03:09:20Z",
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
         "sha256": "da67d1d2e53c446196a4aa7fd68e52bc96b963e94660e9ae16b797f371287c64"
+      },
+      "knowledge/manu/relatorios/2026-12-22.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "0efd9aeddf8e0705bdaa3840eb76dc84993b7ee459c31040f94fd18a33bf60fb"
+      },
+      "knowledge/manu/relatorios/2026-12-22.md": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "ee46589cb5b9a0b6e9141effa34d8e2e2d2ab88948b320b772a4e67fd1b5861a"
+      },
+      "knowledge/manu/sincronizacao/2026-12-22-claude-62d2afa.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "50d3365c1d6c80db149f82f0248757bc1c844d86b805a1a2da9ed9c845d9939b"
+      },
+      "knowledge/manu/sincronizacao/2026-12-22-claude-f7a06ba.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "cce3cb0834bfa14815db93ced8012913ae2d7980862313b20a680629f60af21e"
+      },
+      "knowledge/manu/sincronizacao/2026-12-22-claude-f8b14c6.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "697b757254528f49afbc1dc0860210bde2e6f0d8010de076391f188d009d7f9f"
+      },
+      "knowledge/manu/sincronizacao/2026-12-22-grok-3645388.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "3ee97934f9b3eeaf9b2fc5e9b6f76116c07daae4b6b03c79595d55eb93b555b2"
+      },
+      "knowledge/manu/sincronizacao/2026-12-22-grok-e9c22f6.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "6d5a2f8a1388a7e601560e93f6bcd0d0ce846f4e0b80c7eaf04fa48bb549530e"
+      },
+      "knowledge/manu/sincronizacao/fiscalizacao_2026-12-22.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "b9272f4b02a85e8d392bbfdf03eddcee906d4c5459f8a74e735f58b2428af933"
+      },
+      "knowledge/manu/sincronizacao/telemetria_autonomia_24h.json": {
+        "commit": "4eedc9fe1bba61c320d4a28ccd8c3d417a5cf6f0",
+        "registrado_em": "2026-12-22T11:01:12Z",
+        "sha256": "0f7a84b1922592a55228d9cd0e70e7bfcfefa4cf19941c40117c35f8a270be02"
       }
     },
     "missoes_assumidas": [],
     "missoes_concluidas": [],
-    "ultima_sincronizacao": "2026-12-22T03:09:38Z",
-    "ultimo_commit_analisado": "820bc5e3d112b8fa3426aa35390b1c00aaa3b21c"
+    "ultima_sincronizacao": "2026-12-22T11:03:00Z",
+    "ultimo_commit_analisado": "fa53ba0fde361203faac7092d8c646d63c7f6241"
   },
   "registros": [],
-  "versao": 4
+  "versao": 8
 }
