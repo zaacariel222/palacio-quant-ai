@@ -3,7 +3,7 @@
 name: Validação 24-R (Linux, somente testes)
 on:
   push:
-    branches: ["claude/fase-24r-validacao", "claude/fase-24s-integridade", "claude/fase-24t-inteligencia-real", "claude/fase-24u-mega-brain-evolution", "claude/fase-24v-evolucao-agentes", "claude/fase-24w-excelencia", "claude/fase-24x-conclusao", "claude/finalizacao-seguranca", "claude/homologacao-autonomia-inteligencia", "claude/hml-autonomia-simulada", "claude/hml-inteligencia-agentes", "claude/hml-laboratorio", "claude/hml-hierarquia", "claude/hml-engenheiro", "claude/hml-painel", "claude/correcao-dirigida-h1-h2", "claude/entrega-validacao-final", "claude/entrega-final-2", "claude/m6-revisor-independente", "claude/m6-orcamento-coletor", "claude/m8-pesquisa-grok", "claude/m9-evolucao-cognitiva", "claude/m10-inteligencia-coletiva", "claude/m11-central-conhecimento", "claude/integracao-m9-m10-m11"]
+    branches: ["claude/fase-24r-validacao", "claude/fase-24s-integridade", "claude/fase-24t-inteligencia-real", "claude/fase-24u-mega-brain-evolution", "claude/fase-24v-evolucao-agentes", "claude/fase-24w-excelencia", "claude/fase-24x-conclusao", "claude/finalizacao-seguranca", "claude/homologacao-autonomia-inteligencia", "claude/hml-autonomia-simulada", "claude/hml-inteligencia-agentes", "claude/hml-laboratorio", "claude/hml-hierarquia", "claude/hml-engenheiro", "claude/hml-painel", "claude/correcao-dirigida-h1-h2", "claude/entrega-validacao-final", "claude/entrega-final-2", "claude/m6-revisor-independente", "claude/m6-orcamento-coletor", "claude/m8-pesquisa-grok", "claude/m9-evolucao-cognitiva", "claude/m10-inteligencia-coletiva", "claude/m11-central-conhecimento", "claude/integracao-m9-m10-m11", "claude/operacao-conclusao"]
 permissions:
   contents: read
 jobs:
