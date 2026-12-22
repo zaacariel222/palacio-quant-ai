@@ -1,0 +1,2125 @@
+{
+  "titulo": "Investigacao de Spread Real e Custo Efetivo de Execucao — Palacio Quant AI",
+  "versao": "1.0.0",
+  "autor": "Manu (Analista de Inteligencia Externa)",
+  "missao": "Diretriz Mega Brain [t12u] — Missao 5 (Investigacao de Spread Real)",
+  "data_verificacao": "2026-12-22",
+  "horario_geracao_brt": "2026-12-22 08:28 BRT",
+  "aviso_representatividade": "AMOSTRA PILOTO INTRADAY (terca-feira, 22/12/2026, ~08:20-08:25 BRT, N=6 a 13 por par). NAO e suficiente ainda para representar finais de semana, todos os horarios ou regimes extremos de alta/baixa volatilidade. Nenhuma fonte publica gratuita fornece historico de bookTicker/orderbook spot para esses pares; a representatividade completa exige coleta longitudinal passiva (ex.: 14 dias na VPS KVM 2 ja contratada, custo incremental R$ 0,00).",
+  "total_observacoes_validas_piloto": 183,
+  "pares_cobertos": 16,
+  "pares_nao_suportados": [
+    "Bybit | BTC/BRL (Not supported symbols)",
+    "Bybit | ETH/BRL (Not supported symbols)",
+    "Mercado Bitcoin | BTC/USDT e ETH/USDT (foco BRL na API v4 testada)"
+  ],
+  "fontes_historicas_gratuitas_verificadas": [
+    {
+      "fonte": "Binance Public Data (data.binance.vision — spot/daily)",
+      "url_testada": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/spot/daily/",
+      "status_http": 200,
+      "possui_bookTicker_ou_depth_spot_historico": false,
+      "datasets_disponiveis": [
+        "aggTrades",
+        "klines",
+        "trades"
+      ],
+      "evidencia": "HEAD em spot/daily/bookTicker/BTCUSDT retornou HTTP 404; listagem S3 oficial confirma apenas aggTrades, klines e trades."
+    },
+    {
+      "fonte": "Binance Public Data (data.binance.vision — futures/um/daily)",
+      "url_testada": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2026-12-20.zip",
+      "status_http": 200,
+      "possui_bookTicker_ou_depth_spot_historico": false,
+      "datasets_disponiveis": [
+        "bookDepth (apenas futuros perpetuos USD-M, 553 KB/dia)",
+        "aggTrades",
+        "klines"
+      ],
+      "evidencia": "Nao substitui spot nem cobre pares BRL (inexistentes em futuros USD-M). bookTicker recente em futures/um tambem retornou HTTP 404."
+    },
+    {
+      "fonte": "Bybit Public Historical Data (public.bybit.com/spot/)",
+      "url_testada": "https://public.bybit.com/spot/BTCUSDT/",
+      "status_http": 200,
+      "possui_bookTicker_ou_depth_spot_historico": false,
+      "datasets_disponiveis": [
+        "trades CSV.gz ate 2022-12-21 apenas"
+      ],
+      "evidencia": "Arquivo historico spot congelado em dez/2022; apenas trades, sem orderbook/quotes. Pares BTCBRL e ETHBRL nao suportados na Bybit spot."
+    },
+    {
+      "fonte": "APIs REST publicas de Orderbook ao vivo (Binance data-api, OKX, Bybit, Mercado Bitcoin, Foxbit)",
+      "url_testada": "data-api.binance.vision / okx.com / api.bybit.com / api.mercadobitcoin.net / api.foxbit.com.br",
+      "status_http": 200,
+      "possui_bookTicker_ou_depth_spot_historico": false,
+      "datasets_disponiveis": [
+        "Snapshots em tempo real de depth (top 20-25 niveis) sem custo e sem login"
+      ],
+      "evidencia": "Permitem coleta longitudinal passiva gratuita na VPS KVM 2 ja contratada (custo incremental R$ 0,00)."
+    }
+  ],
+  "separacao_conceitual": {
+    "spread_anunciado": "Nenhuma das 5 corretoras anuncia spread fixo no livro spot (preco formado por livro de ofertas aberto). Servicos instantaneos/Convert embutem spread nao publicado em tabela fixa.",
+    "spread_observado": "(best_ask - best_bid) / mid * 10000 em bps, medido diretamente no topo do livro.",
+    "custo_efetivo_execucao": "Impacto real no livro (VWAP ate o notional alvo nos 20 primeiros niveis vs. mid) + taxa taker oficial permanente (1 lado ou ida-e-volta)."
+  },
+  "resultados_amostra_piloto": [
+    {
+      "corretora": "Binance",
+      "par": "BTC/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 13,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:17 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 13,
+        "media": 0.5334,
+        "mediana": 0.3486,
+        "p90": 0.9143,
+        "p95": 1.41,
+        "p99": 1.9863,
+        "min": 0.0387,
+        "max": 2.1304
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.2667,
+            "mediana": 0.1743,
+            "p90": 0.4571,
+            "p95": 0.705,
+            "p99": 0.9932,
+            "min": 0.0194,
+            "max": 1.0652
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.2667,
+            "mediana": 10.1743,
+            "p90": 10.4571,
+            "p95": 10.705,
+            "p99": 10.9932,
+            "min": 10.0194,
+            "max": 11.0652
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.5334,
+            "mediana": 20.3486,
+            "p90": 20.9143,
+            "p95": 21.41,
+            "p99": 21.9863,
+            "min": 20.0387,
+            "max": 22.1304
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.4737,
+            "mediana": 0.461,
+            "p90": 0.7479,
+            "p95": 0.8875,
+            "p99": 1.0297,
+            "min": 0.175,
+            "max": 1.0652
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.4737,
+            "mediana": 10.461,
+            "p90": 10.7479,
+            "p95": 10.8875,
+            "p99": 11.0297,
+            "min": 10.175,
+            "max": 11.0652
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.9473,
+            "mediana": 20.9221,
+            "p90": 21.4958,
+            "p95": 21.775,
+            "p99": 22.0593,
+            "min": 20.35,
+            "max": 22.1304
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 1.6676,
+            "mediana": 1.7055,
+            "p90": 1.8932,
+            "p95": 1.9316,
+            "p99": 1.9546,
+            "min": 1.1725,
+            "max": 1.9603
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 11.6676,
+            "mediana": 11.7055,
+            "p90": 11.8932,
+            "p95": 11.9316,
+            "p99": 11.9546,
+            "min": 11.1725,
+            "max": 11.9603
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 23.3351,
+            "mediana": 23.4111,
+            "p90": 23.7865,
+            "p95": 23.8632,
+            "p99": 23.9092,
+            "min": 22.345,
+            "max": 23.9206
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Binance",
+      "par": "BTC/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 13,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:16 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 13,
+        "media": 0.0022,
+        "mediana": 0.0022,
+        "p90": 0.0022,
+        "p95": 0.0022,
+        "p99": 0.0022,
+        "min": 0.0022,
+        "max": 0.0022
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.0011,
+            "mediana": 0.0011,
+            "p90": 0.0011,
+            "p95": 0.0011,
+            "p99": 0.0011,
+            "min": 0.0011,
+            "max": 0.0011
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.0011,
+            "mediana": 10.0011,
+            "p90": 10.0011,
+            "p95": 10.0011,
+            "p99": 10.0011,
+            "min": 10.0011,
+            "max": 10.0011
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.0022,
+            "mediana": 20.0022,
+            "p90": 20.0022,
+            "p95": 20.0022,
+            "p99": 20.0022,
+            "min": 20.0022,
+            "max": 20.0022
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.0032,
+            "mediana": 0.0011,
+            "p90": 0.0011,
+            "p95": 0.0121,
+            "p99": 0.0252,
+            "min": 0.0011,
+            "max": 0.0285
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.0032,
+            "mediana": 10.0011,
+            "p90": 10.0011,
+            "p95": 10.0121,
+            "p99": 10.0252,
+            "min": 10.0011,
+            "max": 10.0285
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.0064,
+            "mediana": 20.0022,
+            "p90": 20.0022,
+            "p95": 20.0241,
+            "p99": 20.0504,
+            "min": 20.0022,
+            "max": 20.057
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Binance",
+      "par": "ETH/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:19 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 5.6455,
+        "mediana": 5.7556,
+        "p90": 6.8412,
+        "p95": 7.7036,
+        "p99": 8.5314,
+        "min": 2.775,
+        "max": 8.7383
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 2.8228,
+            "mediana": 2.8778,
+            "p90": 3.4206,
+            "p95": 3.8518,
+            "p99": 4.2657,
+            "min": 1.3875,
+            "max": 4.3692
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 12.8228,
+            "mediana": 12.8778,
+            "p90": 13.4206,
+            "p95": 13.8518,
+            "p99": 14.2657,
+            "min": 11.3875,
+            "max": 14.3692
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 25.6455,
+            "mediana": 25.7556,
+            "p90": 26.8412,
+            "p95": 27.7036,
+            "p99": 28.5314,
+            "min": 22.775,
+            "max": 28.7383
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 2.9533,
+            "mediana": 3.1942,
+            "p90": 3.4325,
+            "p95": 3.8592,
+            "p99": 4.2676,
+            "min": 1.6379,
+            "max": 4.3697
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 12.9533,
+            "mediana": 13.1942,
+            "p90": 13.4325,
+            "p95": 13.8592,
+            "p99": 14.2676,
+            "min": 11.6379,
+            "max": 14.3697
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 25.9066,
+            "mediana": 26.3884,
+            "p90": 26.865,
+            "p95": 27.7185,
+            "p99": 28.5352,
+            "min": 23.2757,
+            "max": 28.7393
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 4.0682,
+            "mediana": 3.6893,
+            "p90": 4.6778,
+            "p95": 5.5476,
+            "p99": 6.3789,
+            "min": 2.9515,
+            "max": 6.5868
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 14.0682,
+            "mediana": 13.6893,
+            "p90": 14.6778,
+            "p95": 15.5476,
+            "p99": 16.3789,
+            "min": 12.9515,
+            "max": 16.5868
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 28.1364,
+            "mediana": 27.3785,
+            "p90": 29.3556,
+            "p95": 31.0952,
+            "p99": 32.7579,
+            "min": 25.903,
+            "max": 33.1735
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Binance",
+      "par": "ETH/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 13,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:18 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 13,
+        "media": 0.0677,
+        "mediana": 0.0677,
+        "p90": 0.0678,
+        "p95": 0.0678,
+        "p99": 0.0678,
+        "min": 0.0676,
+        "max": 0.0678
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.0339,
+            "mediana": 0.0338,
+            "p90": 0.0339,
+            "p95": 0.0339,
+            "p99": 0.0339,
+            "min": 0.0338,
+            "max": 0.0339
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.0339,
+            "mediana": 10.0338,
+            "p90": 10.0339,
+            "p95": 10.0339,
+            "p99": 10.0339,
+            "min": 10.0338,
+            "max": 10.0339
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.0677,
+            "mediana": 20.0677,
+            "p90": 20.0678,
+            "p95": 20.0678,
+            "p99": 20.0678,
+            "min": 20.0676,
+            "max": 20.0678
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 13,
+          "impacto_livro_1_lado_bps": {
+            "n": 13,
+            "media": 0.0339,
+            "mediana": 0.0338,
+            "p90": 0.0339,
+            "p95": 0.0339,
+            "p99": 0.0339,
+            "min": 0.0338,
+            "max": 0.0339
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 13,
+            "media": 10.0339,
+            "mediana": 10.0338,
+            "p90": 10.0339,
+            "p95": 10.0339,
+            "p99": 10.0339,
+            "min": 10.0338,
+            "max": 10.0339
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 13,
+            "media": 20.0677,
+            "mediana": 20.0677,
+            "p90": 20.0678,
+            "p95": 20.0678,
+            "p99": 20.0678,
+            "min": 20.0676,
+            "max": 20.0678
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Bybit",
+      "par": "BTC/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.0219,
+        "mediana": 0.022,
+        "p90": 0.022,
+        "p95": 0.022,
+        "p99": 0.022,
+        "min": 0.0219,
+        "max": 0.022
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.011,
+            "mediana": 0.011,
+            "p90": 0.011,
+            "p95": 0.011,
+            "p99": 0.011,
+            "min": 0.011,
+            "max": 0.011
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 10.011,
+            "mediana": 10.011,
+            "p90": 10.011,
+            "p95": 10.011,
+            "p99": 10.011,
+            "min": 10.011,
+            "max": 10.011
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 20.0219,
+            "mediana": 20.022,
+            "p90": 20.022,
+            "p95": 20.022,
+            "p99": 20.022,
+            "min": 20.0219,
+            "max": 20.022
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.011,
+            "mediana": 0.011,
+            "p90": 0.011,
+            "p95": 0.011,
+            "p99": 0.011,
+            "min": 0.011,
+            "max": 0.011
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 10.011,
+            "mediana": 10.011,
+            "p90": 10.011,
+            "p95": 10.011,
+            "p99": 10.011,
+            "min": 10.011,
+            "max": 10.011
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 20.0219,
+            "mediana": 20.022,
+            "p90": 20.022,
+            "p95": 20.022,
+            "p99": 20.022,
+            "min": 20.0219,
+            "max": 20.022
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Bybit",
+      "par": "ETH/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 10.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.0677,
+        "mediana": 0.0677,
+        "p90": 0.0677,
+        "p95": 0.0677,
+        "p99": 0.0677,
+        "min": 0.0676,
+        "max": 0.0677
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.0338,
+            "mediana": 0.0338,
+            "p90": 0.0339,
+            "p95": 0.0339,
+            "p99": 0.0339,
+            "min": 0.0338,
+            "max": 0.0339
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 10.0338,
+            "mediana": 10.0338,
+            "p90": 10.0339,
+            "p95": 10.0339,
+            "p99": 10.0339,
+            "min": 10.0338,
+            "max": 10.0339
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 20.0677,
+            "mediana": 20.0677,
+            "p90": 20.0677,
+            "p95": 20.0677,
+            "p99": 20.0677,
+            "min": 20.0676,
+            "max": 20.0677
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.066,
+            "mediana": 0.0338,
+            "p90": 0.0876,
+            "p95": 0.2134,
+            "p99": 0.3307,
+            "min": 0.0338,
+            "max": 0.36
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 10.066,
+            "mediana": 10.0338,
+            "p90": 10.0876,
+            "p95": 10.2134,
+            "p99": 10.3307,
+            "min": 10.0338,
+            "max": 10.36
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 20.132,
+            "mediana": 20.0677,
+            "p90": 20.1752,
+            "p95": 20.4269,
+            "p99": 20.6614,
+            "min": 20.0676,
+            "max": 20.72
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Foxbit",
+      "par": "BTC/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 25.0,
+      "taxa_taker_oficial_bps": 50.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.9751,
+        "mediana": 0.0387,
+        "p90": 2.1348,
+        "p95": 3.0421,
+        "p99": 3.8951,
+        "min": 0.0387,
+        "max": 4.1084
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.6564,
+            "mediana": 0.794,
+            "p90": 1.0692,
+            "p95": 1.521,
+            "p99": 1.9476,
+            "min": 0.0408,
+            "max": 2.0542
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 50.6564,
+            "mediana": 50.794,
+            "p90": 51.0692,
+            "p95": 51.521,
+            "p99": 51.9476,
+            "min": 50.0408,
+            "max": 52.0542
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 101.3129,
+            "mediana": 101.5881,
+            "p90": 102.1384,
+            "p95": 103.0421,
+            "p99": 103.8951,
+            "min": 100.0815,
+            "max": 104.1084
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 1.1836,
+            "mediana": 1.1875,
+            "p90": 1.4083,
+            "p95": 1.6994,
+            "p99": 1.9832,
+            "min": 0.7222,
+            "max": 2.0542
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 51.1836,
+            "mediana": 51.1875,
+            "p90": 51.4083,
+            "p95": 51.6994,
+            "p99": 51.9832,
+            "min": 50.7222,
+            "max": 52.0542
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 102.3672,
+            "mediana": 102.375,
+            "p90": 102.8166,
+            "p95": 103.3989,
+            "p99": 103.9665,
+            "min": 101.4444,
+            "max": 104.1084
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 1.5254,
+            "mediana": 1.6745,
+            "p90": 1.947,
+            "p95": 2.0007,
+            "p99": 2.0457,
+            "min": 0.7823,
+            "max": 2.0569
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 51.5254,
+            "mediana": 51.6745,
+            "p90": 51.947,
+            "p95": 52.0007,
+            "p99": 52.0457,
+            "min": 50.7823,
+            "max": 52.0569
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 103.0509,
+            "mediana": 103.349,
+            "p90": 103.8941,
+            "p95": 104.0014,
+            "p99": 104.0913,
+            "min": 101.5646,
+            "max": 104.1138
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Foxbit",
+      "par": "BTC/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 25.0,
+      "taxa_taker_oficial_bps": 50.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 34.9251,
+        "mediana": 35.4081,
+        "p90": 37.4782,
+        "p95": 37.7463,
+        "p99": 37.9393,
+        "min": 29.5621,
+        "max": 37.9876
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 18.7933,
+            "mediana": 18.9533,
+            "p90": 19.1831,
+            "p95": 19.2038,
+            "p99": 19.2222,
+            "min": 17.4044,
+            "max": 19.2268
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 68.7933,
+            "mediana": 68.9533,
+            "p90": 69.1831,
+            "p95": 69.2038,
+            "p99": 69.2222,
+            "min": 67.4044,
+            "max": 69.2268
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 137.5866,
+            "mediana": 137.9066,
+            "p90": 138.3662,
+            "p95": 138.4075,
+            "p99": 138.4444,
+            "min": 134.8087,
+            "max": 138.4536
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 18.826,
+            "mediana": 18.9737,
+            "p90": 19.2449,
+            "p95": 19.252,
+            "p99": 19.2526,
+            "min": 17.4267,
+            "max": 19.2528
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 68.826,
+            "mediana": 68.9737,
+            "p90": 69.2449,
+            "p95": 69.252,
+            "p99": 69.2526,
+            "min": 67.4267,
+            "max": 69.2528
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 137.6521,
+            "mediana": 137.9474,
+            "p90": 138.4898,
+            "p95": 138.5039,
+            "p99": 138.5052,
+            "min": 134.8534,
+            "max": 138.5055
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Foxbit",
+      "par": "ETH/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 25.0,
+      "taxa_taker_oficial_bps": 50.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.5273,
+        "mediana": 0.1791,
+        "p90": 1.4096,
+        "p95": 1.5404,
+        "p99": 1.6448,
+        "min": 0.1194,
+        "max": 1.6709
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.56,
+            "mediana": 0.4011,
+            "p90": 1.0895,
+            "p95": 1.5301,
+            "p99": 1.9437,
+            "min": 0.0597,
+            "max": 2.0471
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 50.56,
+            "mediana": 50.4011,
+            "p90": 51.0895,
+            "p95": 51.5301,
+            "p99": 51.9437,
+            "min": 50.0597,
+            "max": 52.0471
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 101.1201,
+            "mediana": 100.8023,
+            "p90": 102.1789,
+            "p95": 103.0602,
+            "p99": 103.8875,
+            "min": 100.1194,
+            "max": 104.0943
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 1.2614,
+            "mediana": 1.1393,
+            "p90": 1.9068,
+            "p95": 2.1131,
+            "p99": 2.2796,
+            "min": 0.6812,
+            "max": 2.3212
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 51.2614,
+            "mediana": 51.1393,
+            "p90": 51.9068,
+            "p95": 52.1131,
+            "p99": 52.2796,
+            "min": 50.6812,
+            "max": 52.3212
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 102.5228,
+            "mediana": 102.2786,
+            "p90": 103.8136,
+            "p95": 104.2263,
+            "p99": 104.5592,
+            "min": 101.3623,
+            "max": 104.6424
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 2.4482,
+            "mediana": 2.4123,
+            "p90": 2.8984,
+            "p95": 3.0461,
+            "p99": 3.1897,
+            "min": 1.6665,
+            "max": 3.2256
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 52.4482,
+            "mediana": 52.4123,
+            "p90": 52.8984,
+            "p95": 53.0461,
+            "p99": 53.1897,
+            "min": 51.6665,
+            "max": 53.2256
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 104.8965,
+            "mediana": 104.8247,
+            "p90": 105.7967,
+            "p95": 106.0923,
+            "p99": 106.3795,
+            "min": 103.333,
+            "max": 106.4513
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Foxbit",
+      "par": "ETH/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 25.0,
+      "taxa_taker_oficial_bps": 50.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:21:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 32.1553,
+        "mediana": 31.7305,
+        "p90": 34.848,
+        "p95": 35.0124,
+        "p99": 35.1452,
+        "min": 28.8778,
+        "max": 35.1784
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 16.1524,
+            "mediana": 15.8782,
+            "p90": 17.424,
+            "p95": 17.6259,
+            "p99": 17.8093,
+            "min": 15.0372,
+            "max": 17.8552
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 66.1524,
+            "mediana": 65.8782,
+            "p90": 67.424,
+            "p95": 67.6259,
+            "p99": 67.8093,
+            "min": 65.0372,
+            "max": 67.8552
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 132.3049,
+            "mediana": 131.7564,
+            "p90": 134.848,
+            "p95": 135.2518,
+            "p99": 135.6187,
+            "min": 130.0744,
+            "max": 135.7104
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 16.1548,
+            "mediana": 15.8785,
+            "p90": 17.424,
+            "p95": 17.6342,
+            "p99": 17.8257,
+            "min": 15.0465,
+            "max": 17.8736
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 66.1548,
+            "mediana": 65.8785,
+            "p90": 67.424,
+            "p95": 67.6342,
+            "p99": 67.8257,
+            "min": 65.0465,
+            "max": 67.8736
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 132.3096,
+            "mediana": 131.757,
+            "p90": 134.848,
+            "p95": 135.2683,
+            "p99": 135.6514,
+            "min": 130.0931,
+            "max": 135.7471
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Mercado Bitcoin",
+      "par": "BTC/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 30.0,
+      "taxa_taker_oficial_bps": 70.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 6,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:20:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 6,
+        "media": 36.8592,
+        "mediana": 36.9482,
+        "p90": 43.9716,
+        "p95": 44.9245,
+        "p99": 45.6868,
+        "min": 29.0625,
+        "max": 45.8774
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 18.4296,
+            "mediana": 18.4741,
+            "p90": 21.9858,
+            "p95": 22.4622,
+            "p99": 22.8434,
+            "min": 14.5312,
+            "max": 22.9387
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 88.4296,
+            "mediana": 88.4741,
+            "p90": 91.9858,
+            "p95": 92.4622,
+            "p99": 92.8434,
+            "min": 84.5312,
+            "max": 92.9387
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 176.8592,
+            "mediana": 176.9482,
+            "p90": 183.9716,
+            "p95": 184.9245,
+            "p99": 185.6868,
+            "min": 169.0625,
+            "max": 185.8774
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 18.43,
+            "mediana": 18.4741,
+            "p90": 21.9858,
+            "p95": 22.4622,
+            "p99": 22.8434,
+            "min": 14.5312,
+            "max": 22.9387
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 88.43,
+            "mediana": 88.4741,
+            "p90": 91.9858,
+            "p95": 92.4622,
+            "p99": 92.8434,
+            "min": 84.5312,
+            "max": 92.9387
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 176.86,
+            "mediana": 176.9482,
+            "p90": 183.9716,
+            "p95": 184.9245,
+            "p99": 185.6868,
+            "min": 169.0625,
+            "max": 185.8774
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 19.678,
+            "mediana": 19.5756,
+            "p90": 24.605,
+            "p95": 24.6536,
+            "p99": 24.6925,
+            "min": 14.5451,
+            "max": 24.7022
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 89.678,
+            "mediana": 89.5756,
+            "p90": 94.605,
+            "p95": 94.6536,
+            "p99": 94.6925,
+            "min": 84.5451,
+            "max": 94.7022
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 179.3559,
+            "mediana": 179.1511,
+            "p90": 189.21,
+            "p95": 189.3072,
+            "p99": 189.385,
+            "min": 169.0902,
+            "max": 189.4044
+          }
+        }
+      }
+    },
+    {
+      "corretora": "Mercado Bitcoin",
+      "par": "ETH/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 30.0,
+      "taxa_taker_oficial_bps": 70.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 6,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:20:59 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 6,
+        "media": 3.1724,
+        "mediana": 2.3795,
+        "p90": 5.9477,
+        "p95": 6.5423,
+        "p99": 7.018,
+        "min": 1.1898,
+        "max": 7.1369
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 13.4575,
+            "mediana": 13.6473,
+            "p90": 14.6378,
+            "p95": 14.8218,
+            "p99": 14.969,
+            "min": 11.869,
+            "max": 15.0058
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 83.4575,
+            "mediana": 83.6473,
+            "p90": 84.6378,
+            "p95": 84.8218,
+            "p99": 84.969,
+            "min": 81.869,
+            "max": 85.0058
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 166.9151,
+            "mediana": 167.2945,
+            "p90": 169.2757,
+            "p95": 169.6437,
+            "p99": 169.9381,
+            "min": 163.7379,
+            "max": 170.0117
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 26.4977,
+            "mediana": 22.3562,
+            "p90": 39.1219,
+            "p95": 42.0214,
+            "p99": 44.3409,
+            "min": 15.9563,
+            "max": 44.9208
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 96.4977,
+            "mediana": 92.3562,
+            "p90": 109.1219,
+            "p95": 112.0214,
+            "p99": 114.3409,
+            "min": 85.9563,
+            "max": 114.9208
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 192.9955,
+            "mediana": 184.7124,
+            "p90": 218.2438,
+            "p95": 224.0427,
+            "p99": 228.6819,
+            "min": 171.9126,
+            "max": 229.8416
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 6,
+          "impacto_livro_1_lado_bps": {
+            "n": 6,
+            "media": 54.2267,
+            "mediana": 53.4905,
+            "p90": 75.3889,
+            "p95": 85.1036,
+            "p99": 92.8754,
+            "min": 25.9048,
+            "max": 94.8183
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 6,
+            "media": 124.2267,
+            "mediana": 123.4905,
+            "p90": 145.3889,
+            "p95": 155.1036,
+            "p99": 162.8754,
+            "min": 95.9048,
+            "max": 164.8183
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 6,
+            "media": 248.4533,
+            "mediana": 246.981,
+            "p90": 290.7779,
+            "p95": 310.2072,
+            "p99": 325.7507,
+            "min": 191.8096,
+            "max": 329.6366
+          }
+        }
+      }
+    },
+    {
+      "corretora": "OKX",
+      "par": "BTC/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 40.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:20 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 5.8451,
+        "mediana": 5.387,
+        "p90": 8.1749,
+        "p95": 8.1749,
+        "p99": 8.1749,
+        "min": 2.4422,
+        "max": 8.1749
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 2.9226,
+            "mediana": 2.6935,
+            "p90": 4.0875,
+            "p95": 4.0875,
+            "p99": 4.0875,
+            "min": 1.2211,
+            "max": 4.0875
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 42.9226,
+            "mediana": 42.6935,
+            "p90": 44.0875,
+            "p95": 44.0875,
+            "p99": 44.0875,
+            "min": 41.2211,
+            "max": 44.0875
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 85.8451,
+            "mediana": 85.387,
+            "p90": 88.1749,
+            "p95": 88.1749,
+            "p99": 88.1749,
+            "min": 82.4422,
+            "max": 88.1749
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 4.4608,
+            "mediana": 4.0875,
+            "p90": 5.1992,
+            "p95": 7.0631,
+            "p99": 8.8404,
+            "min": 3.2209,
+            "max": 9.2847
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 44.4608,
+            "mediana": 44.0875,
+            "p90": 45.1992,
+            "p95": 47.0631,
+            "p99": 48.8404,
+            "min": 43.2209,
+            "max": 49.2847
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 88.9217,
+            "mediana": 88.1749,
+            "p90": 90.3984,
+            "p95": 94.1262,
+            "p99": 97.6808,
+            "min": 86.4418,
+            "max": 98.5694
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 5.248,
+            "mediana": 4.4617,
+            "p90": 6.5683,
+            "p95": 9.6717,
+            "p99": 12.6283,
+            "min": 3.2354,
+            "max": 13.3674
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 45.248,
+            "mediana": 44.4617,
+            "p90": 46.5683,
+            "p95": 49.6717,
+            "p99": 52.6283,
+            "min": 43.2354,
+            "max": 53.3674
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 90.496,
+            "mediana": 88.9234,
+            "p90": 93.1366,
+            "p95": 99.3434,
+            "p99": 105.2566,
+            "min": 86.4707,
+            "max": 106.7349
+          }
+        }
+      }
+    },
+    {
+      "corretora": "OKX",
+      "par": "BTC/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 40.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:20 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.0219,
+        "mediana": 0.0219,
+        "p90": 0.022,
+        "p95": 0.022,
+        "p99": 0.022,
+        "min": 0.0219,
+        "max": 0.022
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.011,
+            "mediana": 0.011,
+            "p90": 0.011,
+            "p95": 0.011,
+            "p99": 0.011,
+            "min": 0.011,
+            "max": 0.011
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 40.011,
+            "mediana": 40.011,
+            "p90": 40.011,
+            "p95": 40.011,
+            "p99": 40.011,
+            "min": 40.011,
+            "max": 40.011
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 80.0219,
+            "mediana": 80.0219,
+            "p90": 80.022,
+            "p95": 80.022,
+            "p99": 80.022,
+            "min": 80.0219,
+            "max": 80.022
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.0249,
+            "mediana": 0.011,
+            "p90": 0.0354,
+            "p95": 0.0853,
+            "p99": 0.1323,
+            "min": 0.011,
+            "max": 0.1441
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 40.0249,
+            "mediana": 40.011,
+            "p90": 40.0354,
+            "p95": 40.0853,
+            "p99": 40.1323,
+            "min": 40.011,
+            "max": 40.1441
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 80.0498,
+            "mediana": 80.0219,
+            "p90": 80.0708,
+            "p95": 80.1707,
+            "p99": 80.2646,
+            "min": 80.0219,
+            "max": 80.2881
+          }
+        }
+      }
+    },
+    {
+      "corretora": "OKX",
+      "par": "ETH/BRL",
+      "moeda_cotacao": "BRL",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 40.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:20 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 21.623,
+        "mediana": 17.221,
+        "p90": 39.6277,
+        "p95": 41.7885,
+        "p99": 42.0492,
+        "min": 15.7751,
+        "max": 42.1143
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "BRL_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 10.9184,
+            "mediana": 8.7904,
+            "p90": 19.8138,
+            "p95": 20.8942,
+            "p99": 21.0246,
+            "min": 7.8876,
+            "max": 21.0572
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 50.9184,
+            "mediana": 48.7904,
+            "p90": 59.8138,
+            "p95": 60.8942,
+            "p99": 61.0246,
+            "min": 47.8876,
+            "max": 61.0572
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 101.8368,
+            "mediana": 97.5807,
+            "p90": 119.6277,
+            "p95": 121.7885,
+            "p99": 122.0492,
+            "min": 95.7751,
+            "max": 122.1143
+          }
+        },
+        "BRL_500": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 10.9404,
+            "mediana": 8.7904,
+            "p90": 19.8138,
+            "p95": 20.8942,
+            "p99": 21.0246,
+            "min": 7.8876,
+            "max": 21.0572
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 50.9404,
+            "mediana": 48.7904,
+            "p90": 59.8138,
+            "p95": 60.8942,
+            "p99": 61.0246,
+            "min": 47.8876,
+            "max": 61.0572
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 101.8808,
+            "mediana": 97.5807,
+            "p90": 119.6277,
+            "p95": 121.7885,
+            "p99": 122.0492,
+            "min": 95.7751,
+            "max": 122.1143
+          }
+        },
+        "BRL_5000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 14.1009,
+            "mediana": 14.4724,
+            "p90": 20.3096,
+            "p95": 20.8942,
+            "p99": 21.0246,
+            "min": 9.0844,
+            "max": 21.0572
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 54.1009,
+            "mediana": 54.4724,
+            "p90": 60.3096,
+            "p95": 60.8942,
+            "p99": 61.0246,
+            "min": 49.0844,
+            "max": 61.0572
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 108.2019,
+            "mediana": 108.9449,
+            "p90": 120.6193,
+            "p95": 121.7885,
+            "p99": 122.0492,
+            "min": 98.1687,
+            "max": 122.1143
+          }
+        }
+      }
+    },
+    {
+      "corretora": "OKX",
+      "par": "ETH/USDT",
+      "moeda_cotacao": "USDT",
+      "taxa_maker_oficial_bps": 10.0,
+      "taxa_taker_oficial_bps": 40.0,
+      "spread_anunciado": "Nao anunciado (livro de ofertas aberto com preco variavel; servicos Convert/Instant embutem spread nao tabelado publicamente)",
+      "observacoes_validas": 12,
+      "cobertura_temporal_brt": {
+        "inicio": "2026-12-22 08:20:09 BRT",
+        "fim": "2026-12-22 08:28:20 BRT"
+      },
+      "spread_observado_topo_bps": {
+        "n": 12,
+        "media": 0.0677,
+        "mediana": 0.0677,
+        "p90": 0.0678,
+        "p95": 0.0678,
+        "p99": 0.0678,
+        "min": 0.0676,
+        "max": 0.0678
+      },
+      "custo_efetivo_execucao_depth_top20": {
+        "USDT_100": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.0339,
+            "mediana": 0.0339,
+            "p90": 0.0339,
+            "p95": 0.0339,
+            "p99": 0.0339,
+            "min": 0.0338,
+            "max": 0.0339
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 40.0339,
+            "mediana": 40.0339,
+            "p90": 40.0339,
+            "p95": 40.0339,
+            "p99": 40.0339,
+            "min": 40.0338,
+            "max": 40.0339
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 80.0677,
+            "mediana": 80.0677,
+            "p90": 80.0678,
+            "p95": 80.0678,
+            "p99": 80.0678,
+            "min": 80.0676,
+            "max": 80.0678
+          }
+        },
+        "USDT_1000": {
+          "observacoes_cobertas_top20": 12,
+          "impacto_livro_1_lado_bps": {
+            "n": 12,
+            "media": 0.1307,
+            "mediana": 0.0744,
+            "p90": 0.3088,
+            "p95": 0.3399,
+            "p99": 0.3589,
+            "min": 0.0338,
+            "max": 0.3636
+          },
+          "custo_efetivo_taker_1_lado_bps": {
+            "n": 12,
+            "media": 40.1307,
+            "mediana": 40.0744,
+            "p90": 40.3088,
+            "p95": 40.3399,
+            "p99": 40.3589,
+            "min": 40.0338,
+            "max": 40.3636
+          },
+          "custo_efetivo_taker_ida_volta_bps": {
+            "n": 12,
+            "media": 80.2614,
+            "mediana": 80.1488,
+            "p90": 80.6175,
+            "p95": 80.6798,
+            "p99": 80.7178,
+            "min": 80.0676,
+            "max": 80.7273
+          }
+        }
+      }
+    }
+  ],
+  "caracterizacao_regimes_volatilidade_klines_14d": {
+    "ETHUSDT": {
+      "horas_analisadas": 336,
+      "cobertura_brt": {
+        "inicio": "2026-12-08 09:00 BRT",
+        "fim": "2026-12-22 08:00 BRT"
+      },
+      "amplitude_horaria_bps_geral": {
+        "n": 336,
+        "media": 107.2227,
+        "mediana": 86.3345,
+        "p90": 200.7318,
+        "p95": 250.3248,
+        "p99": 349.8267,
+        "min": 22.4728,
+        "max": 441.4465
+      },
+      "dia_util_amplitude_bps": {
+        "n": 240,
+        "media": 118.3864,
+        "mediana": 93.8026,
+        "p90": 218.4711,
+        "p95": 259.4164,
+        "p99": 380.1692,
+        "min": 24.1394,
+        "max": 441.4465
+      },
+      "fim_de_semana_amplitude_bps": {
+        "n": 96,
+        "media": 79.3137,
+        "mediana": 60.1932,
+        "p90": 144.5901,
+        "p95": 194.1278,
+        "p99": 228.2814,
+        "min": 22.4728,
+        "max": 314.2201
+      },
+      "limiar_baixa_volatilidade_p25_bps": 61.71,
+      "limiar_alta_volatilidade_p90_bps": 200.73,
+      "por_faixa_horaria_brt": {
+        "00-06h": {
+          "n": 84,
+          "media": 92.3934,
+          "mediana": 75.3875,
+          "p90": 162.2403,
+          "p95": 204.2175,
+          "p99": 242.5399,
+          "min": 33.6034,
+          "max": 258.8791
+        },
+        "06-12h": {
+          "n": 84,
+          "media": 111.5371,
+          "mediana": 83.5001,
+          "p90": 216.0469,
+          "p95": 276.6413,
+          "p99": 402.0203,
+          "min": 23.0336,
+          "max": 441.4465
+        },
+        "12-18h": {
+          "n": 84,
+          "media": 109.8679,
+          "mediana": 92.5078,
+          "p90": 213.3158,
+          "p95": 252.1528,
+          "p99": 285.0312,
+          "min": 22.4728,
+          "max": 326.2277
+        },
+        "18-24h": {
+          "n": 84,
+          "media": 115.0927,
+          "mediana": 91.8896,
+          "p90": 202.7271,
+          "p95": 242.8864,
+          "p99": 348.4671,
+          "min": 32.0235,
+          "max": 421.5823
+        }
+      },
+      "nota_metodologica": "Klines 1h caracterizam regimes de volatilidade (dias uteis vs. fim de semana, horarios, alta vs. baixa volatilidade), mas NAO medem spread bid/ask."
+    },
+    "BTCUSDT": {
+      "horas_analisadas": 336,
+      "cobertura_brt": {
+        "inicio": "2026-12-08 09:00 BRT",
+        "fim": "2026-12-22 08:00 BRT"
+      },
+      "amplitude_horaria_bps_geral": {
+        "n": 336,
+        "media": 100.3998,
+        "mediana": 84.5409,
+        "p90": 183.0413,
+        "p95": 226.1762,
+        "p99": 291.5956,
+        "min": 20.4442,
+        "max": 352.7587
+      },
+      "dia_util_amplitude_bps": {
+        "n": 240,
+        "media": 112.1448,
+        "mediana": 91.9899,
+        "p90": 201.5744,
+        "p95": 236.176,
+        "p99": 302.1004,
+        "min": 20.4442,
+        "max": 352.7587
+      },
+      "fim_de_semana_amplitude_bps": {
+        "n": 96,
+        "media": 71.0372,
+        "mediana": 60.8164,
+        "p90": 128.4375,
+        "p95": 141.6978,
+        "p99": 205.0003,
+        "min": 23.9604,
+        "max": 251.2605
+      },
+      "limiar_baixa_volatilidade_p25_bps": 62.45,
+      "limiar_alta_volatilidade_p90_bps": 183.04,
+      "por_faixa_horaria_brt": {
+        "00-06h": {
+          "n": 84,
+          "media": 89.4194,
+          "mediana": 76.9518,
+          "p90": 157.0518,
+          "p95": 178.0613,
+          "p99": 211.9452,
+          "min": 36.0856,
+          "max": 236.0423
+        },
+        "06-12h": {
+          "n": 84,
+          "media": 102.0306,
+          "mediana": 83.9544,
+          "p90": 207.2299,
+          "p95": 241.2021,
+          "p99": 291.454,
+          "min": 20.4442,
+          "max": 350.5155
+        },
+        "12-18h": {
+          "n": 84,
+          "media": 103.0227,
+          "mediana": 86.8094,
+          "p90": 183.1076,
+          "p95": 246.4037,
+          "p99": 307.4631,
+          "min": 23.9604,
+          "max": 352.7587
+        },
+        "18-24h": {
+          "n": 84,
+          "media": 107.1265,
+          "mediana": 92.9739,
+          "p90": 174.3464,
+          "p95": 223.5807,
+          "p99": 273.0567,
+          "min": 27.6367,
+          "max": 304.6034
+        }
+      },
+      "nota_metodologica": "Klines 1h caracterizam regimes de volatilidade (dias uteis vs. fim de semana, horarios, alta vs. baixa volatilidade), mas NAO medem spread bid/ask."
+    },
+    "BTCBRL": {
+      "horas_analisadas": 336,
+      "cobertura_brt": {
+        "inicio": "2026-12-08 09:00 BRT",
+        "fim": "2026-12-22 08:00 BRT"
+      },
+      "amplitude_horaria_bps_geral": {
+        "n": 336,
+        "media": 99.5322,
+        "mediana": 84.4153,
+        "p90": 175.5845,
+        "p95": 218.0706,
+        "p99": 297.8222,
+        "min": 20.3148,
+        "max": 360.599
+      },
+      "dia_util_amplitude_bps": {
+        "n": 240,
+        "media": 111.4082,
+        "mediana": 94.6045,
+        "p90": 192.9481,
+        "p95": 226.8264,
+        "p99": 305.5701,
+        "min": 20.3148,
+        "max": 360.599
+      },
+      "fim_de_semana_amplitude_bps": {
+        "n": 96,
+        "media": 69.8424,
+        "mediana": 58.0968,
+        "p90": 122.0008,
+        "p95": 140.9767,
+        "p99": 197.2415,
+        "min": 22.5264,
+        "max": 244.7362
+      },
+      "limiar_baixa_volatilidade_p25_bps": 60.72,
+      "limiar_alta_volatilidade_p90_bps": 175.58,
+      "por_faixa_horaria_brt": {
+        "00-06h": {
+          "n": 84,
+          "media": 85.1485,
+          "mediana": 75.6975,
+          "p90": 154.1169,
+          "p95": 184.429,
+          "p99": 226.438,
+          "min": 30.5021,
+          "max": 229.1508
+        },
+        "06-12h": {
+          "n": 84,
+          "media": 102.0522,
+          "mediana": 87.3232,
+          "p90": 196.1612,
+          "p95": 228.4284,
+          "p99": 283.2139,
+          "min": 20.3148,
+          "max": 360.599
+        },
+        "12-18h": {
+          "n": 84,
+          "media": 102.117,
+          "mediana": 85.0072,
+          "p90": 166.6207,
+          "p95": 211.3883,
+          "p99": 305.1307,
+          "min": 22.5264,
+          "max": 316.606
+        },
+        "18-24h": {
+          "n": 84,
+          "media": 108.8113,
+          "mediana": 97.0894,
+          "p90": 178.8886,
+          "p95": 207.6223,
+          "p99": 273.2969,
+          "min": 30.5528,
+          "max": 307.3537
+        }
+      },
+      "nota_metodologica": "Klines 1h caracterizam regimes de volatilidade (dias uteis vs. fim de semana, horarios, alta vs. baixa volatilidade), mas NAO medem spread bid/ask."
+    },
+    "ETHBRL": {
+      "horas_analisadas": 336,
+      "cobertura_brt": {
+        "inicio": "2026-12-08 09:00 BRT",
+        "fim": "2026-12-22 08:00 BRT"
+      },
+      "amplitude_horaria_bps_geral": {
+        "n": 336,
+        "media": 98.4762,
+        "mediana": 77.714,
+        "p90": 186.669,
+        "p95": 235.1686,
+        "p99": 325.8389,
+        "min": 9.9925,
+        "max": 445.6972
+      },
+      "dia_util_amplitude_bps": {
+        "n": 240,
+        "media": 109.9108,
+        "mediana": 92.6529,
+        "p90": 200.4609,
+        "p95": 251.1322,
+        "p99": 350.675,
+        "min": 12.9826,
+        "max": 445.6972
+      },
+      "fim_de_semana_amplitude_bps": {
+        "n": 96,
+        "media": 69.8897,
+        "mediana": 53.4893,
+        "p90": 132.2295,
+        "p95": 177.3463,
+        "p99": 302.0027,
+        "min": 9.9925,
+        "max": 303.1154
+      },
+      "limiar_baixa_volatilidade_p25_bps": 53.81,
+      "limiar_alta_volatilidade_p90_bps": 186.67,
+      "por_faixa_horaria_brt": {
+        "00-06h": {
+          "n": 84,
+          "media": 79.1744,
+          "mediana": 64.8781,
+          "p90": 154.8455,
+          "p95": 186.4638,
+          "p99": 232.1878,
+          "min": 17.8255,
+          "max": 261.4428
+        },
+        "06-12h": {
+          "n": 84,
+          "media": 102.4286,
+          "mediana": 74.8348,
+          "p90": 189.6724,
+          "p95": 291.6237,
+          "p99": 377.7731,
+          "min": 12.9826,
+          "max": 445.6972
+        },
+        "12-18h": {
+          "n": 84,
+          "media": 103.2336,
+          "mediana": 85.7848,
+          "p90": 197.3645,
+          "p95": 230.44,
+          "p99": 291.9069,
+          "min": 9.9925,
+          "max": 303.1154
+        },
+        "18-24h": {
+          "n": 84,
+          "media": 109.0681,
+          "mediana": 87.244,
+          "p90": 185.9204,
+          "p95": 237.0064,
+          "p99": 338.3421,
+          "min": 18.4491,
+          "max": 437.579
+        }
+      },
+      "nota_metodologica": "Klines 1h caracterizam regimes de volatilidade (dias uteis vs. fim de semana, horarios, alta vs. baixa volatilidade), mas NAO medem spread bid/ask."
+    }
+  },
+  "plano_coleta_representativa_sem_custo": {
+    "onde_executar": "VPS Hostinger KVM 2 ja contratada pelo fundador (custo incremental R$ 0,00)",
+    "frequencia_sugerida": "1 snapshot a cada 5 minutos por 14 dias (4.032 observacoes/par) cobrindo 10 dias uteis, 4 dias de fim de semana e todas as 4 faixas horarias BRT",
+    "estratificacao": "Cruzar cada snapshot com a amplitude horaria em tempo real para rotular baixa volatilidade (<= P25), normal e alta volatilidade (>= P90)",
+    "regra": "Nao criar nova rotina agora sem necessidade/autorizacao; incorporar ao coletor da VPS somente quando autorizado."
+  }
+}
